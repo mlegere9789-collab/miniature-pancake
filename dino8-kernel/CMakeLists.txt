@@ -108,8 +108,10 @@ add_library(dino8_kernel STATIC
   src/mesh_sq28.cpp
   src/modifiers_sq29.cpp
   src/colornodes_sq29.cpp
+  src/cmpnodes_censusnineteen.cpp
   src/geonodes_sq29.cpp
   src/geonodes_more_sq29.cpp
+  src/geonodes_census17.cpp
   src/cad2d_draft2d.cpp
   src/matrixnodes_sq30.cpp
   src/shadernodes_more_sq29.cpp
@@ -118,11 +120,13 @@ add_library(dino8_kernel STATIC
   src/animops_sq29.cpp
   src/renderanim2_sq30.cpp
   src/rigmath_sq31.cpp
+  src/gh_censustwentyfour.cpp
   src/gh_censusfourteen.cpp
   src/rigsolve_fifteen.cpp
   src/objops_sq29.cpp
   src/meshobj_sq32.cpp
   src/select_sq17.cpp
+  src/nodeeditor_census20.cpp
   src/vertex_weights.cpp
   src/threemf.cpp
   src/gltf.cpp

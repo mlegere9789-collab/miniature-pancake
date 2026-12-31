@@ -1,0 +1,1879 @@
+{
+ "batch_id": "p2-census20",
+ "branch": "w0-p2-census20",
+ "scope_note": "These 30 credits cover an own pure-data model of node-editor document state (nodes, links, selection, flags, zone pairs, per-node item lists) and its create, remove, duplicate, toggle, select and item operators with undo, pinned by tables from a second, functional Python implementation of the stated model; none claims the reference application's own defaults or behaviours, which stay in the open remainder rows.",
+ "rows": [
+  {
+   "id": "D8-BLENDER-NODE-0004",
+   "tests": [
+    "extra::FamNodeEditorStateRow0004"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "effect cases of the table: the node is created with the next unused id, the given position and the row's type code, is the only selected node and the active node, and every other node is deselected and otherwise unchanged"
+    },
+    {
+     "id": "c2",
+     "text": "undo cases of the table: one undo restores the previous document exactly, id counter included, so the next node gets the id the undone one had; undo on an untouched editor does nothing"
+    },
+    {
+     "id": "c3",
+     "text": "refusal and no-change cases of the table: a type code of zero or less is refused with std::invalid_argument and a valid code of 1 is accepted"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census20_gate/census20_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-8202"
+   ],
+   "claim_map": {
+    "file": "dino8-kernel/src/nodeeditor_census20.cpp",
+    "functions": {
+     "AddNode": [
+      [
+       52,
+       66
+      ]
+     ],
+     "Commit": [
+      [
+       48,
+       50
+      ]
+     ],
+     "Undo": [
+      [
+       258,
+       263
+      ]
+     ]
+    },
+    "helpers_anonymous_namespace_lines": [
+     [
+      8,
+      38
+     ]
+    ]
+   }
+  },
+  {
+   "id": "D8-BLENDER-NODE-0005",
+   "tests": [
+    "extra::FamNodeEditorStateRow0005"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "effect cases of the table: the node is created with the next unused id, the given position and the row's type code, is the only selected node and the active node, and every other node is deselected and otherwise unchanged"
+    },
+    {
+     "id": "c2",
+     "text": "undo cases of the table: one undo restores the previous document exactly, id counter included, so the next node gets the id the undone one had; undo on an untouched editor does nothing"
+    },
+    {
+     "id": "c3",
+     "text": "refusal and no-change cases of the table: a type code of zero or less is refused with std::invalid_argument and a valid code of 1 is accepted"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census20_gate/census20_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-8203"
+   ],
+   "claim_map": {
+    "file": "dino8-kernel/src/nodeeditor_census20.cpp",
+    "functions": {
+     "AddNode": [
+      [
+       52,
+       66
+      ]
+     ],
+     "Commit": [
+      [
+       48,
+       50
+      ]
+     ],
+     "Undo": [
+      [
+       258,
+       263
+      ]
+     ]
+    },
+    "helpers_anonymous_namespace_lines": [
+     [
+      8,
+      38
+     ]
+    ]
+   }
+  },
+  {
+   "id": "D8-BLENDER-NODE-0007",
+   "tests": [
+    "extra::FamNodeEditorStateRow0007"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "effect cases of the table: the node is created with the next unused id, the given position and the row's type code, is the only selected node and the active node, and every other node is deselected and otherwise unchanged"
+    },
+    {
+     "id": "c2",
+     "text": "undo cases of the table: one undo restores the previous document exactly, id counter included, so the next node gets the id the undone one had; undo on an untouched editor does nothing"
+    },
+    {
+     "id": "c3",
+     "text": "refusal and no-change cases of the table: a type code of zero or less is refused with std::invalid_argument and a valid code of 1 is accepted"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census20_gate/census20_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-8205"
+   ],
+   "claim_map": {
+    "file": "dino8-kernel/src/nodeeditor_census20.cpp",
+    "functions": {
+     "AddNode": [
+      [
+       52,
+       66
+      ]
+     ],
+     "Commit": [
+      [
+       48,
+       50
+      ]
+     ],
+     "Undo": [
+      [
+       258,
+       263
+      ]
+     ]
+    },
+    "helpers_anonymous_namespace_lines": [
+     [
+      8,
+      38
+     ]
+    ]
+   }
+  },
+  {
+   "id": "D8-BLENDER-NODE-0014",
+   "tests": [
+    "extra::FamNodeEditorStateRow0014"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "effect cases of the table: the node is created with the next unused id, the given position and the row's type code, is the only selected node and the active node, and every other node is deselected and otherwise unchanged"
+    },
+    {
+     "id": "c2",
+     "text": "undo cases of the table: one undo restores the previous document exactly, id counter included, so the next node gets the id the undone one had; undo on an untouched editor does nothing"
+    },
+    {
+     "id": "c3",
+     "text": "refusal and no-change cases of the table: a type code of zero or less is refused with std::invalid_argument and a valid code of 1 is accepted"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census20_gate/census20_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-8206"
+   ],
+   "claim_map": {
+    "file": "dino8-kernel/src/nodeeditor_census20.cpp",
+    "functions": {
+     "AddNode": [
+      [
+       52,
+       66
+      ]
+     ],
+     "Commit": [
+      [
+       48,
+       50
+      ]
+     ],
+     "Undo": [
+      [
+       258,
+       263
+      ]
+     ]
+    },
+    "helpers_anonymous_namespace_lines": [
+     [
+      8,
+      38
+     ]
+    ]
+   }
+  },
+  {
+   "id": "D8-BLENDER-NODE-0017",
+   "tests": [
+    "extra::FamNodeEditorStateRow0017"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "effect cases of the table: the node is created with the next unused id, the given position and the row's type code, is the only selected node and the active node, and every other node is deselected and otherwise unchanged"
+    },
+    {
+     "id": "c2",
+     "text": "undo cases of the table: one undo restores the previous document exactly, id counter included, so the next node gets the id the undone one had; undo on an untouched editor does nothing"
+    },
+    {
+     "id": "c3",
+     "text": "refusal and no-change cases of the table: a type code of zero or less is refused with std::invalid_argument and a valid code of 1 is accepted"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census20_gate/census20_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-8208"
+   ],
+   "claim_map": {
+    "file": "dino8-kernel/src/nodeeditor_census20.cpp",
+    "functions": {
+     "AddNode": [
+      [
+       52,
+       66
+      ]
+     ],
+     "Commit": [
+      [
+       48,
+       50
+      ]
+     ],
+     "Undo": [
+      [
+       258,
+       263
+      ]
+     ]
+    },
+    "helpers_anonymous_namespace_lines": [
+     [
+      8,
+      38
+     ]
+    ]
+   }
+  },
+  {
+   "id": "D8-BLENDER-NODE-0002",
+   "tests": [
+    "extra::FamNodeEditorStateRow0002"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "effect cases of the table: an input node and an output node of the row's zone kind are created with consecutive ids, the output 300 to the right of the input at the same height, each the partner of the other, both selected and the input active, every other node deselected and otherwise unchanged"
+    },
+    {
+     "id": "c2",
+     "text": "undo cases of the table: one undo restores the previous document exactly (the selection, the flags and the active node included)"
+    },
+    {
+     "id": "c3",
+     "text": "refusal and no-change cases of the table: a zone kind outside 1 to 4 is refused with std::invalid_argument and kinds 1 and 4 are accepted"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census20_gate/census20_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-8201"
+   ],
+   "claim_map": {
+    "file": "dino8-kernel/src/nodeeditor_census20.cpp",
+    "functions": {
+     "AddZone": [
+      [
+       68,
+       89
+      ]
+     ],
+     "Commit": [
+      [
+       48,
+       50
+      ]
+     ],
+     "Undo": [
+      [
+       258,
+       263
+      ]
+     ]
+    },
+    "helpers_anonymous_namespace_lines": [
+     [
+      8,
+      38
+     ]
+    ]
+   }
+  },
+  {
+   "id": "D8-BLENDER-NODE-0016",
+   "tests": [
+    "extra::FamNodeEditorStateRow0016"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "effect cases of the table: an input node and an output node of the row's zone kind are created with consecutive ids, the output 300 to the right of the input at the same height, each the partner of the other, both selected and the input active, every other node deselected and otherwise unchanged"
+    },
+    {
+     "id": "c2",
+     "text": "undo cases of the table: one undo restores the previous document exactly (the selection, the flags and the active node included)"
+    },
+    {
+     "id": "c3",
+     "text": "refusal and no-change cases of the table: a zone kind outside 1 to 4 is refused with std::invalid_argument and kinds 1 and 4 are accepted"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census20_gate/census20_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-8207"
+   ],
+   "claim_map": {
+    "file": "dino8-kernel/src/nodeeditor_census20.cpp",
+    "functions": {
+     "AddZone": [
+      [
+       68,
+       89
+      ]
+     ],
+     "Commit": [
+      [
+       48,
+       50
+      ]
+     ],
+     "Undo": [
+      [
+       258,
+       263
+      ]
+     ]
+    },
+    "helpers_anonymous_namespace_lines": [
+     [
+      8,
+      38
+     ]
+    ]
+   }
+  },
+  {
+   "id": "D8-BLENDER-NODE-0006",
+   "tests": [
+    "extra::FamNodeEditorStateRow0006"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "effect cases of the table: an input node and an output node of the row's zone kind are created with consecutive ids, the output 300 to the right of the input at the same height, each the partner of the other, both selected and the input active, every other node deselected and otherwise unchanged"
+    },
+    {
+     "id": "c2",
+     "text": "undo cases of the table: one undo restores the previous document exactly (the selection, the flags and the active node included)"
+    },
+    {
+     "id": "c3",
+     "text": "refusal and no-change cases of the table: a zone kind outside 1 to 4 is refused with std::invalid_argument and kinds 1 and 4 are accepted"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census20_gate/census20_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-8204"
+   ],
+   "claim_map": {
+    "file": "dino8-kernel/src/nodeeditor_census20.cpp",
+    "functions": {
+     "AddZone": [
+      [
+       68,
+       89
+      ]
+     ],
+     "Commit": [
+      [
+       48,
+       50
+      ]
+     ],
+     "Undo": [
+      [
+       258,
+       263
+      ]
+     ]
+    },
+    "helpers_anonymous_namespace_lines": [
+     [
+      8,
+      38
+     ]
+    ]
+   }
+  },
+  {
+   "id": "D8-BLENDER-NODE-0020",
+   "tests": [
+    "extra::FamNodeEditorStateRow0020"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "effect cases of the table: an input node and an output node of the row's zone kind are created with consecutive ids, the output 300 to the right of the input at the same height, each the partner of the other, both selected and the input active, every other node deselected and otherwise unchanged"
+    },
+    {
+     "id": "c2",
+     "text": "undo cases of the table: one undo restores the previous document exactly (the selection, the flags and the active node included)"
+    },
+    {
+     "id": "c3",
+     "text": "refusal and no-change cases of the table: a zone kind outside 1 to 4 is refused with std::invalid_argument and kinds 1 and 4 are accepted"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census20_gate/census20_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-8209"
+   ],
+   "claim_map": {
+    "file": "dino8-kernel/src/nodeeditor_census20.cpp",
+    "functions": {
+     "AddZone": [
+      [
+       68,
+       89
+      ]
+     ],
+     "Commit": [
+      [
+       48,
+       50
+      ]
+     ],
+     "Undo": [
+      [
+       258,
+       263
+      ]
+     ]
+    },
+    "helpers_anonymous_namespace_lines": [
+     [
+      8,
+      38
+     ]
+    ]
+   }
+  },
+  {
+   "id": "D8-BLENDER-NODE-0026",
+   "tests": [
+    "extra::FamNodeEditorStateRow0026"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "effect cases of the table: a new item (serial numbers count up from 1 per node) is placed directly after the active item, or first in an empty list, and becomes the active item; the other items and the other nodes are unchanged"
+    },
+    {
+     "id": "c2",
+     "text": "undo cases of the table: one undo restores the previous document exactly, serial counter included"
+    },
+    {
+     "id": "c3",
+     "text": "refusal and no-change cases of the table: a node of another type, an unknown node and a full list (8 items) leave the document unchanged and store no undo step, while a list of 7 accepts one more and a full list accepts one after a removal"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census20_gate/census20_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-8210"
+   ],
+   "claim_map": {
+    "file": "dino8-kernel/src/nodeeditor_census20.cpp",
+    "functions": {
+     "AddItem": [
+      [
+       220,
+       229
+      ]
+     ],
+     "Commit": [
+      [
+       48,
+       50
+      ]
+     ],
+     "Find": [
+      [
+       40,
+       43
+      ]
+     ],
+     "FindOfKind": [
+      [
+       44,
+       47
+      ]
+     ],
+     "Undo": [
+      [
+       258,
+       263
+      ]
+     ]
+    },
+    "helpers_anonymous_namespace_lines": [
+     [
+      8,
+      38
+     ]
+    ]
+   }
+  },
+  {
+   "id": "D8-BLENDER-NODE-0027",
+   "tests": [
+    "extra::FamNodeEditorStateRow0027"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "effect cases of the table: the item at the given index swaps places with its neighbour in the given direction, the active item stays the same item, and nothing else changes"
+    },
+    {
+     "id": "c2",
+     "text": "undo cases of the table: one undo restores the previous document exactly, active item included"
+    },
+    {
+     "id": "c3",
+     "text": "refusal and no-change cases of the table: a move off either end, an index out of range, a node of another type and a step other than -1 or 1 (refused with std::invalid_argument) leave the document unchanged and store no undo step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census20_gate/census20_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-8211"
+   ],
+   "claim_map": {
+    "file": "dino8-kernel/src/nodeeditor_census20.cpp",
+    "functions": {
+     "Commit": [
+      [
+       48,
+       50
+      ]
+     ],
+     "Find": [
+      [
+       40,
+       43
+      ]
+     ],
+     "FindOfKind": [
+      [
+       44,
+       47
+      ]
+     ],
+     "MoveItem": [
+      [
+       231,
+       244
+      ]
+     ],
+     "Undo": [
+      [
+       258,
+       263
+      ]
+     ]
+    },
+    "helpers_anonymous_namespace_lines": [
+     [
+      8,
+      38
+     ]
+    ]
+   }
+  },
+  {
+   "id": "D8-BLENDER-NODE-0028",
+   "tests": [
+    "extra::FamNodeEditorStateRow0028"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "effect cases of the table: the item at the given index is gone, the items after it keep their order, the active item stays the same item or, when the active one was removed, becomes the item now at that index (the last one when it was last), and no other node changes"
+    },
+    {
+     "id": "c2",
+     "text": "undo cases of the table: one undo restores the previous document exactly, active item included"
+    },
+    {
+     "id": "c3",
+     "text": "refusal and no-change cases of the table: an index out of range, an empty list, a node of another type and an unknown node leave the document unchanged and store no undo step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census20_gate/census20_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-8212"
+   ],
+   "claim_map": {
+    "file": "dino8-kernel/src/nodeeditor_census20.cpp",
+    "functions": {
+     "Commit": [
+      [
+       48,
+       50
+      ]
+     ],
+     "Find": [
+      [
+       40,
+       43
+      ]
+     ],
+     "FindOfKind": [
+      [
+       44,
+       47
+      ]
+     ],
+     "RemoveItem": [
+      [
+       246,
+       256
+      ]
+     ],
+     "Undo": [
+      [
+       258,
+       263
+      ]
+     ]
+    },
+    "helpers_anonymous_namespace_lines": [
+     [
+      8,
+      38
+     ]
+    ]
+   }
+  },
+  {
+   "id": "D8-BLENDER-NODE-0029",
+   "tests": [
+    "extra::FamNodeEditorStateRow0029"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "effect cases of the table: a new item (serial numbers count up from 1 per node) is placed directly after the active item, or first in an empty list, and becomes the active item; the other items and the other nodes are unchanged"
+    },
+    {
+     "id": "c2",
+     "text": "undo cases of the table: one undo restores the previous document exactly, serial counter included"
+    },
+    {
+     "id": "c3",
+     "text": "refusal and no-change cases of the table: a node of another type, an unknown node and a full list (8 items) leave the document unchanged and store no undo step, while a list of 7 accepts one more and a full list accepts one after a removal"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census20_gate/census20_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-8213"
+   ],
+   "claim_map": {
+    "file": "dino8-kernel/src/nodeeditor_census20.cpp",
+    "functions": {
+     "AddItem": [
+      [
+       220,
+       229
+      ]
+     ],
+     "Commit": [
+      [
+       48,
+       50
+      ]
+     ],
+     "Find": [
+      [
+       40,
+       43
+      ]
+     ],
+     "FindOfKind": [
+      [
+       44,
+       47
+      ]
+     ],
+     "Undo": [
+      [
+       258,
+       263
+      ]
+     ]
+    },
+    "helpers_anonymous_namespace_lines": [
+     [
+      8,
+      38
+     ]
+    ]
+   }
+  },
+  {
+   "id": "D8-BLENDER-NODE-0030",
+   "tests": [
+    "extra::FamNodeEditorStateRow0030"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "effect cases of the table: the item at the given index swaps places with its neighbour in the given direction, the active item stays the same item, and nothing else changes"
+    },
+    {
+     "id": "c2",
+     "text": "undo cases of the table: one undo restores the previous document exactly, active item included"
+    },
+    {
+     "id": "c3",
+     "text": "refusal and no-change cases of the table: a move off either end, an index out of range, a node of another type and a step other than -1 or 1 (refused with std::invalid_argument) leave the document unchanged and store no undo step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census20_gate/census20_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-8214"
+   ],
+   "claim_map": {
+    "file": "dino8-kernel/src/nodeeditor_census20.cpp",
+    "functions": {
+     "Commit": [
+      [
+       48,
+       50
+      ]
+     ],
+     "Find": [
+      [
+       40,
+       43
+      ]
+     ],
+     "FindOfKind": [
+      [
+       44,
+       47
+      ]
+     ],
+     "MoveItem": [
+      [
+       231,
+       244
+      ]
+     ],
+     "Undo": [
+      [
+       258,
+       263
+      ]
+     ]
+    },
+    "helpers_anonymous_namespace_lines": [
+     [
+      8,
+      38
+     ]
+    ]
+   }
+  },
+  {
+   "id": "D8-BLENDER-NODE-0031",
+   "tests": [
+    "extra::FamNodeEditorStateRow0031"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "effect cases of the table: the item at the given index is gone, the items after it keep their order, the active item stays the same item or, when the active one was removed, becomes the item now at that index (the last one when it was last), and no other node changes"
+    },
+    {
+     "id": "c2",
+     "text": "undo cases of the table: one undo restores the previous document exactly, active item included"
+    },
+    {
+     "id": "c3",
+     "text": "refusal and no-change cases of the table: an index out of range, an empty list, a node of another type and an unknown node leave the document unchanged and store no undo step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census20_gate/census20_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-8215"
+   ],
+   "claim_map": {
+    "file": "dino8-kernel/src/nodeeditor_census20.cpp",
+    "functions": {
+     "Commit": [
+      [
+       48,
+       50
+      ]
+     ],
+     "Find": [
+      [
+       40,
+       43
+      ]
+     ],
+     "FindOfKind": [
+      [
+       44,
+       47
+      ]
+     ],
+     "RemoveItem": [
+      [
+       246,
+       256
+      ]
+     ],
+     "Undo": [
+      [
+       258,
+       263
+      ]
+     ]
+    },
+    "helpers_anonymous_namespace_lines": [
+     [
+      8,
+      38
+     ]
+    ]
+   }
+  },
+  {
+   "id": "D8-BLENDER-NODE-0035",
+   "tests": [
+    "extra::FamNodeEditorStateRow0035"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "effect cases of the table: a new item (serial numbers count up from 1 per node) is placed directly after the active item, or first in an empty list, and becomes the active item; the other items and the other nodes are unchanged"
+    },
+    {
+     "id": "c2",
+     "text": "undo cases of the table: one undo restores the previous document exactly, serial counter included"
+    },
+    {
+     "id": "c3",
+     "text": "refusal and no-change cases of the table: a node of another type, an unknown node and a full list (8 items) leave the document unchanged and store no undo step, while a list of 7 accepts one more and a full list accepts one after a removal"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census20_gate/census20_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-8216"
+   ],
+   "claim_map": {
+    "file": "dino8-kernel/src/nodeeditor_census20.cpp",
+    "functions": {
+     "AddItem": [
+      [
+       220,
+       229
+      ]
+     ],
+     "Commit": [
+      [
+       48,
+       50
+      ]
+     ],
+     "Find": [
+      [
+       40,
+       43
+      ]
+     ],
+     "FindOfKind": [
+      [
+       44,
+       47
+      ]
+     ],
+     "Undo": [
+      [
+       258,
+       263
+      ]
+     ]
+    },
+    "helpers_anonymous_namespace_lines": [
+     [
+      8,
+      38
+     ]
+    ]
+   }
+  },
+  {
+   "id": "D8-BLENDER-NODE-0036",
+   "tests": [
+    "extra::FamNodeEditorStateRow0036"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "effect cases of the table: the item at the given index swaps places with its neighbour in the given direction, the active item stays the same item, and nothing else changes"
+    },
+    {
+     "id": "c2",
+     "text": "undo cases of the table: one undo restores the previous document exactly, active item included"
+    },
+    {
+     "id": "c3",
+     "text": "refusal and no-change cases of the table: a move off either end, an index out of range, a node of another type and a step other than -1 or 1 (refused with std::invalid_argument) leave the document unchanged and store no undo step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census20_gate/census20_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-8217"
+   ],
+   "claim_map": {
+    "file": "dino8-kernel/src/nodeeditor_census20.cpp",
+    "functions": {
+     "Commit": [
+      [
+       48,
+       50
+      ]
+     ],
+     "Find": [
+      [
+       40,
+       43
+      ]
+     ],
+     "FindOfKind": [
+      [
+       44,
+       47
+      ]
+     ],
+     "MoveItem": [
+      [
+       231,
+       244
+      ]
+     ],
+     "Undo": [
+      [
+       258,
+       263
+      ]
+     ]
+    },
+    "helpers_anonymous_namespace_lines": [
+     [
+      8,
+      38
+     ]
+    ]
+   }
+  },
+  {
+   "id": "D8-BLENDER-NODE-0037",
+   "tests": [
+    "extra::FamNodeEditorStateRow0037"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "effect cases of the table: the item at the given index is gone, the items after it keep their order, the active item stays the same item or, when the active one was removed, becomes the item now at that index (the last one when it was last), and no other node changes"
+    },
+    {
+     "id": "c2",
+     "text": "undo cases of the table: one undo restores the previous document exactly, active item included"
+    },
+    {
+     "id": "c3",
+     "text": "refusal and no-change cases of the table: an index out of range, an empty list, a node of another type and an unknown node leave the document unchanged and store no undo step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census20_gate/census20_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-8218"
+   ],
+   "claim_map": {
+    "file": "dino8-kernel/src/nodeeditor_census20.cpp",
+    "functions": {
+     "Commit": [
+      [
+       48,
+       50
+      ]
+     ],
+     "Find": [
+      [
+       40,
+       43
+      ]
+     ],
+     "FindOfKind": [
+      [
+       44,
+       47
+      ]
+     ],
+     "RemoveItem": [
+      [
+       246,
+       256
+      ]
+     ],
+     "Undo": [
+      [
+       258,
+       263
+      ]
+     ]
+    },
+    "helpers_anonymous_namespace_lines": [
+     [
+      8,
+      38
+     ]
+    ]
+   }
+  },
+  {
+   "id": "D8-BLENDER-NODE-0048",
+   "tests": [
+    "extra::FamNodeEditorStateRow0048"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "effect cases of the table: a new item (serial numbers count up from 1 per node) is placed directly after the active item, or first in an empty list, and becomes the active item; the other items and the other nodes are unchanged"
+    },
+    {
+     "id": "c2",
+     "text": "undo cases of the table: one undo restores the previous document exactly, serial counter included"
+    },
+    {
+     "id": "c3",
+     "text": "refusal and no-change cases of the table: a node of another type, an unknown node and a full list (8 items) leave the document unchanged and store no undo step, while a list of 7 accepts one more and a full list accepts one after a removal"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census20_gate/census20_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-8219"
+   ],
+   "claim_map": {
+    "file": "dino8-kernel/src/nodeeditor_census20.cpp",
+    "functions": {
+     "AddItem": [
+      [
+       220,
+       229
+      ]
+     ],
+     "Commit": [
+      [
+       48,
+       50
+      ]
+     ],
+     "Find": [
+      [
+       40,
+       43
+      ]
+     ],
+     "FindOfKind": [
+      [
+       44,
+       47
+      ]
+     ],
+     "Undo": [
+      [
+       258,
+       263
+      ]
+     ]
+    },
+    "helpers_anonymous_namespace_lines": [
+     [
+      8,
+      38
+     ]
+    ]
+   }
+  },
+  {
+   "id": "D8-BLENDER-NODE-0049",
+   "tests": [
+    "extra::FamNodeEditorStateRow0049"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "effect cases of the table: the item at the given index swaps places with its neighbour in the given direction, the active item stays the same item, and nothing else changes"
+    },
+    {
+     "id": "c2",
+     "text": "undo cases of the table: one undo restores the previous document exactly, active item included"
+    },
+    {
+     "id": "c3",
+     "text": "refusal and no-change cases of the table: a move off either end, an index out of range, a node of another type and a step other than -1 or 1 (refused with std::invalid_argument) leave the document unchanged and store no undo step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census20_gate/census20_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-8220"
+   ],
+   "claim_map": {
+    "file": "dino8-kernel/src/nodeeditor_census20.cpp",
+    "functions": {
+     "Commit": [
+      [
+       48,
+       50
+      ]
+     ],
+     "Find": [
+      [
+       40,
+       43
+      ]
+     ],
+     "FindOfKind": [
+      [
+       44,
+       47
+      ]
+     ],
+     "MoveItem": [
+      [
+       231,
+       244
+      ]
+     ],
+     "Undo": [
+      [
+       258,
+       263
+      ]
+     ]
+    },
+    "helpers_anonymous_namespace_lines": [
+     [
+      8,
+      38
+     ]
+    ]
+   }
+  },
+  {
+   "id": "D8-BLENDER-NODE-0050",
+   "tests": [
+    "extra::FamNodeEditorStateRow0050"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "effect cases of the table: the item at the given index is gone, the items after it keep their order, the active item stays the same item or, when the active one was removed, becomes the item now at that index (the last one when it was last), and no other node changes"
+    },
+    {
+     "id": "c2",
+     "text": "undo cases of the table: one undo restores the previous document exactly, active item included"
+    },
+    {
+     "id": "c3",
+     "text": "refusal and no-change cases of the table: an index out of range, an empty list, a node of another type and an unknown node leave the document unchanged and store no undo step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census20_gate/census20_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-8221"
+   ],
+   "claim_map": {
+    "file": "dino8-kernel/src/nodeeditor_census20.cpp",
+    "functions": {
+     "Commit": [
+      [
+       48,
+       50
+      ]
+     ],
+     "Find": [
+      [
+       40,
+       43
+      ]
+     ],
+     "FindOfKind": [
+      [
+       44,
+       47
+      ]
+     ],
+     "RemoveItem": [
+      [
+       246,
+       256
+      ]
+     ],
+     "Undo": [
+      [
+       258,
+       263
+      ]
+     ]
+    },
+    "helpers_anonymous_namespace_lines": [
+     [
+      8,
+      38
+     ]
+    ]
+   }
+  },
+  {
+   "id": "D8-BLENDER-NODE-0057",
+   "tests": [
+    "extra::FamNodeEditorStateRow0057"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "effect cases of the table: every selected node is gone together with every link that touches one, a zone partner left behind loses its partner link, the active node is cleared only when it was removed, ids are not reused, and unselected nodes and the links between them are unchanged"
+    },
+    {
+     "id": "c2",
+     "text": "undo cases of the table: one undo restores the previous document exactly (the selection, the flags and the active node included)"
+    },
+    {
+     "id": "c3",
+     "text": "refusal and no-change cases of the table: with nothing selected or an empty editor nothing happens and no undo step is stored; the link set-up used by the table refuses a self link, an unknown end and a repeated link and accepts another socket pair"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census20_gate/census20_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-8222"
+   ],
+   "claim_map": {
+    "file": "dino8-kernel/src/nodeeditor_census20.cpp",
+    "functions": {
+     "AddLink": [
+      [
+       91,
+       104
+      ]
+     ],
+     "Commit": [
+      [
+       48,
+       50
+      ]
+     ],
+     "DeleteSelected": [
+      [
+       106,
+       122
+      ]
+     ],
+     "Find": [
+      [
+       40,
+       43
+      ]
+     ],
+     "Undo": [
+      [
+       258,
+       263
+      ]
+     ]
+    },
+    "helpers_anonymous_namespace_lines": [
+     [
+      8,
+      38
+     ]
+    ]
+   }
+  },
+  {
+   "id": "D8-BLENDER-NODE-0066",
+   "tests": [
+    "extra::FamNodeEditorStateRow0066"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "effect cases of the table: every selected node is copied with the next ids in order, the same values and items, moved by the given offset, the links between two selected nodes are copied between their copies, the sources are deselected, the copies selected, the copy of the active node is active (the last copy when the active node was not copied), a zone partner outside the selection is not carried over"
+    },
+    {
+     "id": "c2",
+     "text": "undo cases of the table: one undo restores the previous document exactly (the selection, the flags and the active node included)"
+    },
+    {
+     "id": "c3",
+     "text": "refusal and no-change cases of the table: with nothing selected nothing happens and no undo step is stored"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census20_gate/census20_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-8223"
+   ],
+   "claim_map": {
+    "file": "dino8-kernel/src/nodeeditor_census20.cpp",
+    "functions": {
+     "Commit": [
+      [
+       48,
+       50
+      ]
+     ],
+     "DuplicateSelected": [
+      [
+       124,
+       161
+      ]
+     ],
+     "Undo": [
+      [
+       258,
+       263
+      ]
+     ]
+    },
+    "helpers_anonymous_namespace_lines": [
+     [
+      8,
+      38
+     ]
+    ]
+   }
+  },
+  {
+   "id": "D8-BLENDER-NODE-0133",
+   "tests": [
+    "extra::FamNodeEditorStateRow0133"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "effect cases of the table: the mute flag of every selected node flips and nothing else of any node changes"
+    },
+    {
+     "id": "c2",
+     "text": "undo cases of the table: one undo restores the previous document exactly (the selection, the flags and the active node included)"
+    },
+    {
+     "id": "c3",
+     "text": "refusal and no-change cases of the table: with nothing selected or an empty editor nothing happens and no undo step is stored, and a flag code outside 0 to 4 is refused with std::invalid_argument"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census20_gate/census20_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-8226"
+   ],
+   "claim_map": {
+    "file": "dino8-kernel/src/nodeeditor_census20.cpp",
+    "functions": {
+     "Commit": [
+      [
+       48,
+       50
+      ]
+     ],
+     "ToggleFlag": [
+      [
+       163,
+       177
+      ]
+     ],
+     "Undo": [
+      [
+       258,
+       263
+      ]
+     ]
+    },
+    "helpers_anonymous_namespace_lines": [
+     [
+      8,
+      38
+     ]
+    ]
+   }
+  },
+  {
+   "id": "D8-BLENDER-NODE-0110",
+   "tests": [
+    "extra::FamNodeEditorStateRow0110"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "effect cases of the table: the collapse flag of every selected node flips and nothing else of any node changes"
+    },
+    {
+     "id": "c2",
+     "text": "undo cases of the table: one undo restores the previous document exactly (the selection, the flags and the active node included)"
+    },
+    {
+     "id": "c3",
+     "text": "refusal and no-change cases of the table: with nothing selected or an empty editor nothing happens and no undo step is stored, and a flag code outside 0 to 4 is refused with std::invalid_argument"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census20_gate/census20_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-8225"
+   ],
+   "claim_map": {
+    "file": "dino8-kernel/src/nodeeditor_census20.cpp",
+    "functions": {
+     "Commit": [
+      [
+       48,
+       50
+      ]
+     ],
+     "ToggleFlag": [
+      [
+       163,
+       177
+      ]
+     ],
+     "Undo": [
+      [
+       258,
+       263
+      ]
+     ]
+    },
+    "helpers_anonymous_namespace_lines": [
+     [
+      8,
+      38
+     ]
+    ]
+   }
+  },
+  {
+   "id": "D8-BLENDER-NODE-0144",
+   "tests": [
+    "extra::FamNodeEditorStateRow0144"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "effect cases of the table: the preview flag of every selected node flips and nothing else of any node changes"
+    },
+    {
+     "id": "c2",
+     "text": "undo cases of the table: one undo restores the previous document exactly (the selection, the flags and the active node included)"
+    },
+    {
+     "id": "c3",
+     "text": "refusal and no-change cases of the table: with nothing selected or an empty editor nothing happens and no undo step is stored, and a flag code outside 0 to 4 is refused with std::invalid_argument"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census20_gate/census20_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-8228"
+   ],
+   "claim_map": {
+    "file": "dino8-kernel/src/nodeeditor_census20.cpp",
+    "functions": {
+     "Commit": [
+      [
+       48,
+       50
+      ]
+     ],
+     "ToggleFlag": [
+      [
+       163,
+       177
+      ]
+     ],
+     "Undo": [
+      [
+       258,
+       263
+      ]
+     ]
+    },
+    "helpers_anonymous_namespace_lines": [
+     [
+      8,
+      38
+     ]
+    ]
+   }
+  },
+  {
+   "id": "D8-BLENDER-NODE-0142",
+   "tests": [
+    "extra::FamNodeEditorStateRow0142"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "effect cases of the table: the options display flag of every selected node flips and nothing else of any node changes"
+    },
+    {
+     "id": "c2",
+     "text": "undo cases of the table: one undo restores the previous document exactly (the selection, the flags and the active node included)"
+    },
+    {
+     "id": "c3",
+     "text": "refusal and no-change cases of the table: with nothing selected or an empty editor nothing happens and no undo step is stored, and a flag code outside 0 to 4 is refused with std::invalid_argument"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census20_gate/census20_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-8227"
+   ],
+   "claim_map": {
+    "file": "dino8-kernel/src/nodeeditor_census20.cpp",
+    "functions": {
+     "Commit": [
+      [
+       48,
+       50
+      ]
+     ],
+     "ToggleFlag": [
+      [
+       163,
+       177
+      ]
+     ],
+     "Undo": [
+      [
+       258,
+       263
+      ]
+     ]
+    },
+    "helpers_anonymous_namespace_lines": [
+     [
+      8,
+      38
+     ]
+    ]
+   }
+  },
+  {
+   "id": "D8-BLENDER-NODE-0109",
+   "tests": [
+    "extra::FamNodeEditorStateRow0109"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "effect cases of the table: the hidden-socket display flag of every selected node flips and nothing else of any node changes"
+    },
+    {
+     "id": "c2",
+     "text": "undo cases of the table: one undo restores the previous document exactly (the selection, the flags and the active node included)"
+    },
+    {
+     "id": "c3",
+     "text": "refusal and no-change cases of the table: with nothing selected or an empty editor nothing happens and no undo step is stored, and a flag code outside 0 to 4 is refused with std::invalid_argument"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census20_gate/census20_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-8224"
+   ],
+   "claim_map": {
+    "file": "dino8-kernel/src/nodeeditor_census20.cpp",
+    "functions": {
+     "Commit": [
+      [
+       48,
+       50
+      ]
+     ],
+     "ToggleFlag": [
+      [
+       163,
+       177
+      ]
+     ],
+     "Undo": [
+      [
+       258,
+       263
+      ]
+     ]
+    },
+    "helpers_anonymous_namespace_lines": [
+     [
+      8,
+      38
+     ]
+    ]
+   }
+  },
+  {
+   "id": "D8-BLENDER-NODE-0157",
+   "tests": [
+    "extra::FamNodeEditorStateRow0157"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "effect cases of the table: the three modes (replace, extend, toggle) change which nodes are selected as stated, the node becomes active when it ends selected, id 0 with replace deselects everything, and no node value other than selection changes"
+    },
+    {
+     "id": "c2",
+     "text": "undo cases of the table: one undo restores the previous document exactly (the selection, the flags and the active node included)"
+    },
+    {
+     "id": "c3",
+     "text": "refusal and no-change cases of the table: an unknown id, id 0 with extend or toggle, re-selecting the only selected node, and replace by id 0 with nothing selected change nothing (no undo step except where the selection really changed), and a mode outside 0 to 2 is refused with std::invalid_argument"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census20_gate/census20_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-8229"
+   ],
+   "claim_map": {
+    "file": "dino8-kernel/src/nodeeditor_census20.cpp",
+    "functions": {
+     "Commit": [
+      [
+       48,
+       50
+      ]
+     ],
+     "Find": [
+      [
+       40,
+       43
+      ]
+     ],
+     "Select": [
+      [
+       179,
+       202
+      ]
+     ],
+     "Undo": [
+      [
+       258,
+       263
+      ]
+     ]
+    },
+    "helpers_anonymous_namespace_lines": [
+     [
+      8,
+      38
+     ]
+    ]
+   }
+  },
+  {
+   "id": "D8-BLENDER-NODE-0158",
+   "tests": [
+    "extra::FamNodeEditorStateRow0158"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "effect cases of the table: the four actions (select, deselect, invert, toggle) set the selection of every node as stated and change nothing else"
+    },
+    {
+     "id": "c2",
+     "text": "undo cases of the table: one undo restores the previous document exactly (the selection, the flags and the active node included)"
+    },
+    {
+     "id": "c3",
+     "text": "refusal and no-change cases of the table: an action that changes nothing stores no undo step, and an action outside 0 to 3 is refused with std::invalid_argument"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census20_gate/census20_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-8230"
+   ],
+   "claim_map": {
+    "file": "dino8-kernel/src/nodeeditor_census20.cpp",
+    "functions": {
+     "Commit": [
+      [
+       48,
+       50
+      ]
+     ],
+     "SelectAll": [
+      [
+       204,
+       218
+      ]
+     ],
+     "Undo": [
+      [
+       258,
+       263
+      ]
+     ]
+    },
+    "helpers_anonymous_namespace_lines": [
+     [
+      8,
+      38
+     ]
+    ]
+   }
+  }
+ ]
+}
