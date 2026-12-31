@@ -1,0 +1,34 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/exchange_options.h",
+"line": 57,
+"original": "MkChoice(\"dwg.export_layer_mapping\", {\"keep\", \"by_category\", \"custom_table\"}, \"keep\"),",
+"mutated": "MkChoice(\"dwg.export_layer_mapping\", {\"keep\", \"by_category\", \"custom_table\"}, \"by_category\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/exchange_options.h",
+"line": 57,
+"original": "MkChoice(\"dwg.export_layer_mapping\", {\"keep\", \"by_category\", \"custom_table\"}, \"keep\"),",
+"mutated": "MkChoice(\"dwg.export_layer_mappingx\", {\"keep\", \"by_category\", \"custom_table\"}, \"keep\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/exchange_options.h",
+"line": 57,
+"original": "MkChoice(\"dwg.export_layer_mapping\", {\"keep\", \"by_category\", \"custom_table\"}, \"keep\"),",
+"mutated": "MkChoice(\"dwg.export_layer_mapping\", {\"keepz\", \"by_category\", \"custom_table\"}, \"keep\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/exchange_options.h",
+"line": 57,
+"original": "MkChoice(\"dwg.export_layer_mapping\", {\"keep\", \"by_category\", \"custom_table\"}, \"keep\"),",
+"mutated": "MkChoice(\"dwg.export_layer_mapping\", {\"keep\", \"by_category\"}, \"keep\"),",
+"status": "killed",
+"round": "last word dropped"
+}
+]

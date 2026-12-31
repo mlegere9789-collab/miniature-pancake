@@ -1,0 +1,34 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/exchange_options.h",
+"line": 53,
+"original": "MkChoice(\"ifc.export_file_format\", {\"ifc\", \"ifcxml\", \"ifczip\"}, \"ifc\"),",
+"mutated": "MkChoice(\"ifc.export_file_format\", {\"ifc\", \"ifcxml\", \"ifczip\"}, \"ifcxml\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/exchange_options.h",
+"line": 53,
+"original": "MkChoice(\"ifc.export_file_format\", {\"ifc\", \"ifcxml\", \"ifczip\"}, \"ifc\"),",
+"mutated": "MkChoice(\"ifc.export_file_formatx\", {\"ifc\", \"ifcxml\", \"ifczip\"}, \"ifc\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/exchange_options.h",
+"line": 53,
+"original": "MkChoice(\"ifc.export_file_format\", {\"ifc\", \"ifcxml\", \"ifczip\"}, \"ifc\"),",
+"mutated": "MkChoice(\"ifc.export_file_format\", {\"ifcz\", \"ifcxml\", \"ifczip\"}, \"ifc\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/exchange_options.h",
+"line": 53,
+"original": "MkChoice(\"ifc.export_file_format\", {\"ifc\", \"ifcxml\", \"ifczip\"}, \"ifc\"),",
+"mutated": "MkChoice(\"ifc.export_file_format\", {\"ifc\", \"ifcxml\"}, \"ifc\"),",
+"status": "killed",
+"round": "last word dropped"
+}
+]

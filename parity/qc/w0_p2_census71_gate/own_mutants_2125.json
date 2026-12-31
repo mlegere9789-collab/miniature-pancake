@@ -1,0 +1,34 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/exchange_options.h",
+"line": 51,
+"original": "MkChoice(\"dwg.import_unit\", {\"auto\", \"mm\", \"cm\", \"m\", \"inch\", \"foot\"}, \"auto\"),",
+"mutated": "MkChoice(\"dwg.import_unit\", {\"auto\", \"mm\", \"cm\", \"m\", \"inch\", \"foot\"}, \"mm\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/exchange_options.h",
+"line": 51,
+"original": "MkChoice(\"dwg.import_unit\", {\"auto\", \"mm\", \"cm\", \"m\", \"inch\", \"foot\"}, \"auto\"),",
+"mutated": "MkChoice(\"dwg.import_unitx\", {\"auto\", \"mm\", \"cm\", \"m\", \"inch\", \"foot\"}, \"auto\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/exchange_options.h",
+"line": 51,
+"original": "MkChoice(\"dwg.import_unit\", {\"auto\", \"mm\", \"cm\", \"m\", \"inch\", \"foot\"}, \"auto\"),",
+"mutated": "MkChoice(\"dwg.import_unit\", {\"autoz\", \"mm\", \"cm\", \"m\", \"inch\", \"foot\"}, \"auto\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/exchange_options.h",
+"line": 51,
+"original": "MkChoice(\"dwg.import_unit\", {\"auto\", \"mm\", \"cm\", \"m\", \"inch\", \"foot\"}, \"auto\"),",
+"mutated": "MkChoice(\"dwg.import_unit\", {\"auto\", \"mm\", \"cm\", \"m\", \"inch\"}, \"auto\"),",
+"status": "killed",
+"round": "last word dropped"
+}
+]

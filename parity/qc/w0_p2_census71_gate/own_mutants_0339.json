@@ -1,0 +1,34 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/exchange_options.h",
+"line": 43,
+"original": "MkChoice(\"dwg.link_reference_mode\", {\"overlay\", \"attach\"}, \"overlay\"),",
+"mutated": "MkChoice(\"dwg.link_reference_mode\", {\"overlay\", \"attach\"}, \"attach\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/exchange_options.h",
+"line": 43,
+"original": "MkChoice(\"dwg.link_reference_mode\", {\"overlay\", \"attach\"}, \"overlay\"),",
+"mutated": "MkChoice(\"dwg.link_reference_modex\", {\"overlay\", \"attach\"}, \"overlay\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/exchange_options.h",
+"line": 43,
+"original": "MkChoice(\"dwg.link_reference_mode\", {\"overlay\", \"attach\"}, \"overlay\"),",
+"mutated": "MkChoice(\"dwg.link_reference_mode\", {\"overlayz\", \"attach\"}, \"overlay\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/exchange_options.h",
+"line": 43,
+"original": "MkChoice(\"dwg.link_reference_mode\", {\"overlay\", \"attach\"}, \"overlay\"),",
+"mutated": "MkChoice(\"dwg.link_reference_mode\", {\"overlay\"}, \"overlay\"),",
+"status": "killed",
+"round": "last word dropped"
+}
+]

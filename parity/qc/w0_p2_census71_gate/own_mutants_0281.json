@@ -1,0 +1,34 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/exchange_options.h",
+"line": 30,
+"original": "MkChoice(\"ifc.type_mapping_mode\", {\"automatic\", \"custom_table\"}, \"automatic\"),",
+"mutated": "MkChoice(\"ifc.type_mapping_mode\", {\"automatic\", \"custom_table\"}, \"custom_table\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/exchange_options.h",
+"line": 30,
+"original": "MkChoice(\"ifc.type_mapping_mode\", {\"automatic\", \"custom_table\"}, \"automatic\"),",
+"mutated": "MkChoice(\"ifc.type_mapping_modex\", {\"automatic\", \"custom_table\"}, \"automatic\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/exchange_options.h",
+"line": 30,
+"original": "MkChoice(\"ifc.type_mapping_mode\", {\"automatic\", \"custom_table\"}, \"automatic\"),",
+"mutated": "MkChoice(\"ifc.type_mapping_mode\", {\"automaticz\", \"custom_table\"}, \"automatic\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/exchange_options.h",
+"line": 30,
+"original": "MkChoice(\"ifc.type_mapping_mode\", {\"automatic\", \"custom_table\"}, \"automatic\"),",
+"mutated": "MkChoice(\"ifc.type_mapping_mode\", {\"automatic\"}, \"automatic\"),",
+"status": "killed",
+"round": "last word dropped"
+}
+]

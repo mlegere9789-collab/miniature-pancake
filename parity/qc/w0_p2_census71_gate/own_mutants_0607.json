@@ -1,0 +1,34 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/exchange_options.h",
+"line": 72,
+"original": "MkChoice(\"cad.insert_layer_handling\", {\"keep\", \"merge_to_current\"}, \"keep\"),",
+"mutated": "MkChoice(\"cad.insert_layer_handling\", {\"keep\", \"merge_to_current\"}, \"merge_to_current\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/exchange_options.h",
+"line": 72,
+"original": "MkChoice(\"cad.insert_layer_handling\", {\"keep\", \"merge_to_current\"}, \"keep\"),",
+"mutated": "MkChoice(\"cad.insert_layer_handlingx\", {\"keep\", \"merge_to_current\"}, \"keep\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/exchange_options.h",
+"line": 72,
+"original": "MkChoice(\"cad.insert_layer_handling\", {\"keep\", \"merge_to_current\"}, \"keep\"),",
+"mutated": "MkChoice(\"cad.insert_layer_handling\", {\"keepz\", \"merge_to_current\"}, \"keep\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/exchange_options.h",
+"line": 72,
+"original": "MkChoice(\"cad.insert_layer_handling\", {\"keep\", \"merge_to_current\"}, \"keep\"),",
+"mutated": "MkChoice(\"cad.insert_layer_handling\", {\"keep\"}, \"keep\"),",
+"status": "killed",
+"round": "last word dropped"
+}
+]

@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/exchange_options.h",
+"line": 26,
+"original": "MkText(\"cad.translator_setup_name\", \"Default\", 64, false),",
+"mutated": "MkText(\"cad.translator_setup_name\", \"DefaultX\", 64, false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/exchange_options.h",
+"line": 26,
+"original": "MkText(\"cad.translator_setup_name\", \"Default\", 64, false),",
+"mutated": "MkText(\"cad.translator_setup_namex\", \"Default\", 64, false),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/exchange_options.h",
+"line": 26,
+"original": "MkText(\"cad.translator_setup_name\", \"Default\", 64, false),",
+"mutated": "MkText(\"cad.translator_setup_name\", \"Default\", 65, false),",
+"status": "killed",
+"round": "text length limit raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/exchange_options.h",
+"line": 26,
+"original": "MkText(\"cad.translator_setup_name\", \"Default\", 64, false),",
+"mutated": "MkText(\"cad.translator_setup_name\", \"Default\", 63, false),",
+"status": "killed",
+"round": "text length limit lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/exchange_options.h",
+"line": 26,
+"original": "MkText(\"cad.translator_setup_name\", \"Default\", 64, false),",
+"mutated": "MkText(\"cad.translator_setup_name\", \"Default\", 64, true),",
+"status": "killed",
+"round": "empty text flag flipped"
+}
+]

@@ -1,0 +1,34 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/exchange_options.h",
+"line": 29,
+"original": "MkChoice(\"ifc.property_mapping_mode\", {\"none\", \"by_name\", \"custom_table\"}, \"by_name\"),",
+"mutated": "MkChoice(\"ifc.property_mapping_mode\", {\"none\", \"by_name\", \"custom_table\"}, \"none\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/exchange_options.h",
+"line": 29,
+"original": "MkChoice(\"ifc.property_mapping_mode\", {\"none\", \"by_name\", \"custom_table\"}, \"by_name\"),",
+"mutated": "MkChoice(\"ifc.property_mapping_modex\", {\"none\", \"by_name\", \"custom_table\"}, \"by_name\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/exchange_options.h",
+"line": 29,
+"original": "MkChoice(\"ifc.property_mapping_mode\", {\"none\", \"by_name\", \"custom_table\"}, \"by_name\"),",
+"mutated": "MkChoice(\"ifc.property_mapping_mode\", {\"nonez\", \"by_name\", \"custom_table\"}, \"by_name\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/exchange_options.h",
+"line": 29,
+"original": "MkChoice(\"ifc.property_mapping_mode\", {\"none\", \"by_name\", \"custom_table\"}, \"by_name\"),",
+"mutated": "MkChoice(\"ifc.property_mapping_mode\", {\"none\", \"by_name\"}, \"by_name\"),",
+"status": "killed",
+"round": "last word dropped"
+}
+]

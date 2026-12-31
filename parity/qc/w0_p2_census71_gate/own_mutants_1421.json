@@ -1,0 +1,34 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/exchange_options.h",
+"line": 47,
+"original": "MkChoice(\"ifc.export_schema\", {\"ifc2x3\", \"ifc4\", \"ifc4x3\"}, \"ifc4\"),",
+"mutated": "MkChoice(\"ifc.export_schema\", {\"ifc2x3\", \"ifc4\", \"ifc4x3\"}, \"ifc2x3\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/exchange_options.h",
+"line": 47,
+"original": "MkChoice(\"ifc.export_schema\", {\"ifc2x3\", \"ifc4\", \"ifc4x3\"}, \"ifc4\"),",
+"mutated": "MkChoice(\"ifc.export_schemax\", {\"ifc2x3\", \"ifc4\", \"ifc4x3\"}, \"ifc4\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/exchange_options.h",
+"line": 47,
+"original": "MkChoice(\"ifc.export_schema\", {\"ifc2x3\", \"ifc4\", \"ifc4x3\"}, \"ifc4\"),",
+"mutated": "MkChoice(\"ifc.export_schema\", {\"ifc2x3z\", \"ifc4\", \"ifc4x3\"}, \"ifc4\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/exchange_options.h",
+"line": 47,
+"original": "MkChoice(\"ifc.export_schema\", {\"ifc2x3\", \"ifc4\", \"ifc4x3\"}, \"ifc4\"),",
+"mutated": "MkChoice(\"ifc.export_schema\", {\"ifc2x3\", \"ifc4\"}, \"ifc4\"),",
+"status": "killed",
+"round": "last word dropped"
+}
+]

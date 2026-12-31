@@ -1,0 +1,34 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/exchange_options.h",
+"line": 44,
+"original": "MkChoice(\"dxf.import_encoding\", {\"auto\", \"utf8\", \"ansi1252\"}, \"auto\"),",
+"mutated": "MkChoice(\"dxf.import_encoding\", {\"auto\", \"utf8\", \"ansi1252\"}, \"utf8\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/exchange_options.h",
+"line": 44,
+"original": "MkChoice(\"dxf.import_encoding\", {\"auto\", \"utf8\", \"ansi1252\"}, \"auto\"),",
+"mutated": "MkChoice(\"dxf.import_encodingx\", {\"auto\", \"utf8\", \"ansi1252\"}, \"auto\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/exchange_options.h",
+"line": 44,
+"original": "MkChoice(\"dxf.import_encoding\", {\"auto\", \"utf8\", \"ansi1252\"}, \"auto\"),",
+"mutated": "MkChoice(\"dxf.import_encoding\", {\"autoz\", \"utf8\", \"ansi1252\"}, \"auto\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/exchange_options.h",
+"line": 44,
+"original": "MkChoice(\"dxf.import_encoding\", {\"auto\", \"utf8\", \"ansi1252\"}, \"auto\"),",
+"mutated": "MkChoice(\"dxf.import_encoding\", {\"auto\", \"utf8\"}, \"auto\"),",
+"status": "killed",
+"round": "last word dropped"
+}
+]

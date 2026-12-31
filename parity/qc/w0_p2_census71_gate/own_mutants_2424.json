@@ -1,0 +1,34 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/exchange_options.h",
+"line": 60,
+"original": "MkChoice(\"dwg.export_text_mode\", {\"single_line\", \"multiline\"}, \"multiline\"),",
+"mutated": "MkChoice(\"dwg.export_text_mode\", {\"single_line\", \"multiline\"}, \"single_line\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/exchange_options.h",
+"line": 60,
+"original": "MkChoice(\"dwg.export_text_mode\", {\"single_line\", \"multiline\"}, \"multiline\"),",
+"mutated": "MkChoice(\"dwg.export_text_modex\", {\"single_line\", \"multiline\"}, \"multiline\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/exchange_options.h",
+"line": 60,
+"original": "MkChoice(\"dwg.export_text_mode\", {\"single_line\", \"multiline\"}, \"multiline\"),",
+"mutated": "MkChoice(\"dwg.export_text_mode\", {\"single_linez\", \"multiline\"}, \"multiline\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/exchange_options.h",
+"line": 60,
+"original": "MkChoice(\"dwg.export_text_mode\", {\"single_line\", \"multiline\"}, \"multiline\"),",
+"mutated": "MkChoice(\"dwg.export_text_mode\", {\"multiline\"}, \"multiline\"),",
+"status": "killed",
+"round": "last word dropped"
+}
+]

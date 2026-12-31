@@ -1,0 +1,34 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/exchange_options.h",
+"line": 45,
+"original": "MkChoice(\"dxf.export_version\", {\"r12\", \"2000\", \"2004\", \"2007\", \"2010\", \"2013\", \"2018\"}, \"2018\"),",
+"mutated": "MkChoice(\"dxf.export_version\", {\"r12\", \"2000\", \"2004\", \"2007\", \"2010\", \"2013\", \"2018\"}, \"r12\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/exchange_options.h",
+"line": 45,
+"original": "MkChoice(\"dxf.export_version\", {\"r12\", \"2000\", \"2004\", \"2007\", \"2010\", \"2013\", \"2018\"}, \"2018\"),",
+"mutated": "MkChoice(\"dxf.export_versionx\", {\"r12\", \"2000\", \"2004\", \"2007\", \"2010\", \"2013\", \"2018\"}, \"2018\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/exchange_options.h",
+"line": 45,
+"original": "MkChoice(\"dxf.export_version\", {\"r12\", \"2000\", \"2004\", \"2007\", \"2010\", \"2013\", \"2018\"}, \"2018\"),",
+"mutated": "MkChoice(\"dxf.export_version\", {\"r12z\", \"2000\", \"2004\", \"2007\", \"2010\", \"2013\", \"2018\"}, \"2018\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/exchange_options.h",
+"line": 45,
+"original": "MkChoice(\"dxf.export_version\", {\"r12\", \"2000\", \"2004\", \"2007\", \"2010\", \"2013\", \"2018\"}, \"2018\"),",
+"mutated": "MkChoice(\"dxf.export_version\", {\"2000\", \"2004\", \"2007\", \"2010\", \"2013\", \"2018\"}, \"2018\"),",
+"status": "killed",
+"round": "last word dropped"
+}
+]

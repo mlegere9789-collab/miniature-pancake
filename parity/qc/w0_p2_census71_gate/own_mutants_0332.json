@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/exchange_options.h",
+"line": 65,
+"original": "MkSwitch(\"dwg.read_recover_errors\", false),",
+"mutated": "MkSwitch(\"dwg.read_recover_errors\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/exchange_options.h",
+"line": 65,
+"original": "MkSwitch(\"dwg.read_recover_errors\", false),",
+"mutated": "MkSwitch(\"dwg.read_recover_errorsx\", false),",
+"status": "killed",
+"round": "key renamed"
+}
+]

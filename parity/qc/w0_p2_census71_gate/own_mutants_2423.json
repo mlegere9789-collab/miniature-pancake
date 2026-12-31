@@ -1,0 +1,34 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/exchange_options.h",
+"line": 59,
+"original": "MkChoice(\"dwg.export_hatch_mode\", {\"native\", \"lines\", \"none\"}, \"native\"),",
+"mutated": "MkChoice(\"dwg.export_hatch_mode\", {\"native\", \"lines\", \"none\"}, \"lines\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/exchange_options.h",
+"line": 59,
+"original": "MkChoice(\"dwg.export_hatch_mode\", {\"native\", \"lines\", \"none\"}, \"native\"),",
+"mutated": "MkChoice(\"dwg.export_hatch_modex\", {\"native\", \"lines\", \"none\"}, \"native\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/exchange_options.h",
+"line": 59,
+"original": "MkChoice(\"dwg.export_hatch_mode\", {\"native\", \"lines\", \"none\"}, \"native\"),",
+"mutated": "MkChoice(\"dwg.export_hatch_mode\", {\"nativez\", \"lines\", \"none\"}, \"native\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/exchange_options.h",
+"line": 59,
+"original": "MkChoice(\"dwg.export_hatch_mode\", {\"native\", \"lines\", \"none\"}, \"native\"),",
+"mutated": "MkChoice(\"dwg.export_hatch_mode\", {\"native\", \"lines\"}, \"native\"),",
+"status": "killed",
+"round": "last word dropped"
+}
+]

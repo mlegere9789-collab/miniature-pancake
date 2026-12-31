@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/exchange_options.h",
+"line": 31,
+"original": "MkText(\"ifc.custom_property_set_name\", \"\", 64, true),",
+"mutated": "MkText(\"ifc.custom_property_set_name\", \"X\", 64, true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/exchange_options.h",
+"line": 31,
+"original": "MkText(\"ifc.custom_property_set_name\", \"\", 64, true),",
+"mutated": "MkText(\"ifc.custom_property_set_namex\", \"\", 64, true),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/exchange_options.h",
+"line": 31,
+"original": "MkText(\"ifc.custom_property_set_name\", \"\", 64, true),",
+"mutated": "MkText(\"ifc.custom_property_set_name\", \"\", 65, true),",
+"status": "killed",
+"round": "text length limit raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/exchange_options.h",
+"line": 31,
+"original": "MkText(\"ifc.custom_property_set_name\", \"\", 64, true),",
+"mutated": "MkText(\"ifc.custom_property_set_name\", \"\", 63, true),",
+"status": "killed",
+"round": "text length limit lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/exchange_options.h",
+"line": 31,
+"original": "MkText(\"ifc.custom_property_set_name\", \"\", 64, true),",
+"mutated": "MkText(\"ifc.custom_property_set_name\", \"\", 64, false),",
+"status": "killed",
+"round": "empty text flag flipped"
+}
+]

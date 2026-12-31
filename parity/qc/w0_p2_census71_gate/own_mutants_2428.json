@@ -1,0 +1,50 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/exchange_options.h",
+"line": 63,
+"original": "MkWhole(\"dwg.export_rounding_digits\", 3, -3, 8),",
+"mutated": "MkWhole(\"dwg.export_rounding_digits\", 4, -3, 8),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/exchange_options.h",
+"line": 63,
+"original": "MkWhole(\"dwg.export_rounding_digits\", 3, -3, 8),",
+"mutated": "MkWhole(\"dwg.export_rounding_digitsx\", 3, -3, 8),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/exchange_options.h",
+"line": 63,
+"original": "MkWhole(\"dwg.export_rounding_digits\", 3, -3, 8),",
+"mutated": "MkWhole(\"dwg.export_rounding_digits\", 3, -2, 8),",
+"status": "killed",
+"round": "lower bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/exchange_options.h",
+"line": 63,
+"original": "MkWhole(\"dwg.export_rounding_digits\", 3, -3, 8),",
+"mutated": "MkWhole(\"dwg.export_rounding_digits\", 3, -4, 8),",
+"status": "killed",
+"round": "lower bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/exchange_options.h",
+"line": 63,
+"original": "MkWhole(\"dwg.export_rounding_digits\", 3, -3, 8),",
+"mutated": "MkWhole(\"dwg.export_rounding_digits\", 3, -3, 9),",
+"status": "killed",
+"round": "upper bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/exchange_options.h",
+"line": 63,
+"original": "MkWhole(\"dwg.export_rounding_digits\", 3, -3, 8),",
+"mutated": "MkWhole(\"dwg.export_rounding_digits\", 3, -3, 7),",
+"status": "killed",
+"round": "upper bound lowered"
+}
+]

@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/exchange_options.h",
+"line": 67,
+"original": "MkSwitch(\"dwg.import_merge_coplanar\", true),",
+"mutated": "MkSwitch(\"dwg.import_merge_coplanar\", false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/exchange_options.h",
+"line": 67,
+"original": "MkSwitch(\"dwg.import_merge_coplanar\", true),",
+"mutated": "MkSwitch(\"dwg.import_merge_coplanarx\", true),",
+"status": "killed",
+"round": "key renamed"
+}
+]
