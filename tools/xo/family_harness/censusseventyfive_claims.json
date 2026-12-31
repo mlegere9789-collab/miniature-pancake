@@ -1,14 +1,14 @@
 {
  "file": "dino8-kernel/include/dino8/kernel/archicad_library_options.h",
- "note": "Claimed code: the library options header (BuildRegistry, Registry, FindSpec and Model Has/Get/Number/Set/Undo/Redo/UndoDepth/RedoDepth/Save/Load/Reset, lines 21-164) and, because every row relies on it, the typed settings table of model_settings_table.h reused unchanged from census38 (TrimBlanks, Lower, the Mk builders, RealText, AllDigits and Canonical for all six kinds, lines 34-267; its own Model class, lines 269-354, is not used by these rows and is not claimed). Every mutant the tool generates (--max-per-line 100, --max 3000, above the candidate count, nothing sampled out). The Mk builder calls in BuildRegistry (defaults, bounds, words, limits, keys) are initialisers the generated gate does not mutate, so 300 hand-made mutants (own_mutants_*.json; twelve kinds of change applied to every option line plus three precisions of the real text format string, all killed) cover them.",
+ "note": "Claimed code: the library options header (BuildRegistry, Registry, FindSpec and Model Has/Get/Number/Set/Undo/Redo/UndoDepth/RedoDepth/Save/Load/Reset, lines 21-164) and, because every row relies on it, the typed settings table of model_settings_table.h reused unchanged from census38 (TrimBlanks, Lower, the Mk builders, RealText, AllDigits and Canonical for the five kinds these rows use: switch, word list, whole number, real number and text, lines 36-91, 100-108, 184-245 and 257-267; the colour builder and colour grammar (lines 92-98 and 246-256), the table's own registry and FindSpec (lines 111-182) and its own Model class (lines 269-354) are not used by these rows and are not claimed). Every mutant the tool generates (--max-per-line 100, --max 3000, above the candidate count, nothing sampled out). The Mk builder calls in BuildRegistry (defaults, bounds, words, limits, keys) are initialisers the generated gate does not mutate, so 309 hand-made mutants (own_mutants_*.json; twelve kinds of change applied to every option line plus three precisions of the real text format string, all killed) cover them.",
  "tests_run": "all 60 tests of the family",
  "groups": [
   {
    "gate": "parity/qc/w0_p2_census75_gate/settings.json",
    "file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
-   "lines": "34-267",
+   "lines": "36-91, 100-108, 184-245, 257-267",
    "what": "the typed settings table: blank trimming, builders, number text, grammar and canonical spelling of every kind",
-   "excluded": "its Model class (lines 269-354), which these rows do not use",
+   "excluded": "the colour builder and grammar (92-98, 246-256), its own registry and FindSpec (111-182) and its Model class (269-354), which these rows do not use",
    "rows": [
     "D8-ARCHICAD-CENSUS-0475",
     "D8-ARCHICAD-CENSUS-0476",

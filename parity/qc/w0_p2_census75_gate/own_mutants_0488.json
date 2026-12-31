@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_library_options.h",
+"line": 36,
+"original": "MkText(\"gdl.title_text\", \"Title\", 48, false),",
+"mutated": "MkText(\"gdl.title_text\", \"TitleX\", 48, false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_library_options.h",
+"line": 36,
+"original": "MkText(\"gdl.title_text\", \"Title\", 48, false),",
+"mutated": "MkText(\"gdl.title_textx\", \"Title\", 48, false),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_library_options.h",
+"line": 36,
+"original": "MkText(\"gdl.title_text\", \"Title\", 48, false),",
+"mutated": "MkText(\"gdl.title_text\", \"Title\", 49, false),",
+"status": "killed",
+"round": "text length limit raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_library_options.h",
+"line": 36,
+"original": "MkText(\"gdl.title_text\", \"Title\", 48, false),",
+"mutated": "MkText(\"gdl.title_text\", \"Title\", 47, false),",
+"status": "killed",
+"round": "text length limit lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_library_options.h",
+"line": 36,
+"original": "MkText(\"gdl.title_text\", \"Title\", 48, false),",
+"mutated": "MkText(\"gdl.title_text\", \"Title\", 48, true),",
+"status": "killed",
+"round": "empty text flag flipped"
+}
+]

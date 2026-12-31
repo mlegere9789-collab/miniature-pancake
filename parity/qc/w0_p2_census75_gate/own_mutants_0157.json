@@ -1,0 +1,34 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_library_options.h",
+"line": 50,
+"original": "MkChoice(\"library.door_kind\", {\"single\", \"double\", \"sliding\", \"garage\"}, \"single\"),",
+"mutated": "MkChoice(\"library.door_kind\", {\"single\", \"double\", \"sliding\", \"garage\"}, \"double\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_library_options.h",
+"line": 50,
+"original": "MkChoice(\"library.door_kind\", {\"single\", \"double\", \"sliding\", \"garage\"}, \"single\"),",
+"mutated": "MkChoice(\"library.door_kindx\", {\"single\", \"double\", \"sliding\", \"garage\"}, \"single\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_library_options.h",
+"line": 50,
+"original": "MkChoice(\"library.door_kind\", {\"single\", \"double\", \"sliding\", \"garage\"}, \"single\"),",
+"mutated": "MkChoice(\"library.door_kind\", {\"singlez\", \"double\", \"sliding\", \"garage\"}, \"single\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_library_options.h",
+"line": 50,
+"original": "MkChoice(\"library.door_kind\", {\"single\", \"double\", \"sliding\", \"garage\"}, \"single\"),",
+"mutated": "MkChoice(\"library.door_kind\", {\"single\", \"double\", \"sliding\"}, \"single\"),",
+"status": "killed",
+"round": "last word dropped"
+}
+]

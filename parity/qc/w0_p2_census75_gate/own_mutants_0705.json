@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_library_options.h",
+"line": 61,
+"original": "MkSwitch(\"window.interior_sill\", true),",
+"mutated": "MkSwitch(\"window.interior_sill\", false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_library_options.h",
+"line": 61,
+"original": "MkSwitch(\"window.interior_sill\", true),",
+"mutated": "MkSwitch(\"window.interior_sillx\", true),",
+"status": "killed",
+"round": "key renamed"
+}
+]
