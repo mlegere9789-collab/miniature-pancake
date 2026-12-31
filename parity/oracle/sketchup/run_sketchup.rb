@@ -408,6 +408,6 @@ UI.start_timer(5.0, false) do
   rescue => e
     File.write(D8::OUTP + '.fatal', e.class.name)
   ensure
-    UI.start_timer(1.0, false) { Sketchup.quit }
+    UI.start_timer(1.0, false) { Sketchup.quit } if ENV['D8_QUIT'] == '1'
   end
 end

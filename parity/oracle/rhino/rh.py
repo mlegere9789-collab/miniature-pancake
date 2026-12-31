@@ -149,3 +149,11 @@ def cancel_dialogs(maxn=6):
         if not hit:
             break
     return n
+
+
+def run_py(path):
+    """run a Python 3 script inside the open Rhino session through its own RunPythonScript command and file dialog"""
+    cmd("RunPythonScript", 2.5)
+    pyautogui.write(path, interval=0.03)
+    time.sleep(0.5)
+    pyautogui.press("enter")

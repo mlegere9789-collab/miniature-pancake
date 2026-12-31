@@ -18,3 +18,7 @@ Rhino lists 11 Enscape commands. `EnscapeStartCommand` was run and works (opens 
 ## Blockers recorded
 * Features gated by a Chaos sign-in: owner only.
 * The standalone-export button opens a modal file dialog that must be cancelled through its own Cancel button (Escape does not close it); the driver `rhino/rh.py` has `cancel_dialogs()` for it, but the toolbar-position map for icons 9 to 26 still needs correcting.
+
+## Added later in session 3
+* Visual Settings window (opened with the eye icon) has 5 tabs; control counts per tab (sliders, combos, checks, edit boxes) are in `enscape_visual_settings_controls.json` (numbers only). Its sliders have text boxes and can be set through UI Automation, so exposure, field of view and sky settings can be entered exactly.
+* Image export: clicking the capture icon from the automated driver did not open a save dialog in the last attempt (a SketchUp window had taken focus); not working yet. 0 of 263 cases run.

@@ -1,0 +1,191 @@
+{"id": "RHN-CMD-0001", "build": "8.36.26296.17001", "tolerance": 0.001, "ok": true, "out": {"returned_true": 1, "objects_added": 0}, "ms": 0}
+{"id": "RHN-CMD-0002", "build": "8.36.26296.17001", "tolerance": 0.001, "ok": true, "out": {"returned_true": 1, "objects_added": 0}, "ms": 0}
+{"id": "RHN-CMD-0003", "build": "8.36.26296.17001", "tolerance": 0.001, "ok": true, "out": {"returned_true": 1, "objects_added": 0}, "ms": 0}
+{"id": "RHN-CMD-0004", "build": "8.36.26296.17001", "tolerance": 0.001, "ok": false, "out": {}, "ms": 0, "error": "SkippedDeny"}
+{"id": "RHN-CMD-0005", "build": "8.36.26296.17001", "tolerance": 0.001, "ok": false, "out": {}, "ms": 0, "error": "SkippedDeny"}
+{"id": "RHN-CMD-0006", "build": "8.36.26296.17001", "tolerance": 0.001, "ok": true, "out": {"returned_true": 1, "objects_added": 0}, "ms": 0}
+{"id": "RHN-CMD-0007", "build": "8.36.26296.17001", "tolerance": 0.001, "ok": true, "out": {"returned_true": 1, "objects_added": 0}, "ms": 0}
+{"id": "RHN-CMD-0008", "build": "8.36.26296.17001", "tolerance": 0.001, "ok": false, "out": {"returned_true": 0, "objects_added": 0}, "ms": 0, "error": "CommandReturnedFalse"}
+{"id": "RHN-CMD-0009", "build": "8.36.26296.17001", "tolerance": 0.001, "ok": true, "out": {"returned_true": 1, "objects_added": 0}, "ms": 0}
+{"id": "RHN-CMD-0010", "build": "8.36.26296.17001", "tolerance": 0.001, "ok": true, "out": {"returned_true": 1, "objects_added": 0}, "ms": 0}
+{"id": "RHN-CMD-0011", "build": "8.36.26296.17001", "tolerance": 0.001, "ok": false, "out": {"returned_true": 0, "objects_added": 0}, "ms": 0, "error": "CommandReturnedFalse"}
+{"id": "RHN-CMD-0012", "build": "8.36.26296.17001", "tolerance": 0.001, "ok": false, "out": {"returned_true": 0, "objects_added": 0}, "ms": 0, "error": "CommandReturnedFalse"}
+{"id": "RHN-CMD-0013", "build": "8.36.26296.17001", "tolerance": 0.001, "ok": true, "out": {"returned_true": 1, "objects_added": 0}, "ms": 0}
+{"id": "RHN-CMD-0014", "build": "8.36.26296.17001", "tolerance": 0.001, "ok": true, "out": {"returned_true": 1, "objects_added": 0}, "ms": 0}
+{"id": "RHN-CMD-0015", "build": "8.36.26296.17001", "tolerance": 0.001, "ok": false, "out": {"returned_true": 0, "objects_added": 0}, "ms": 0, "error": "CommandReturnedFalse"}
+{"id": "RHN-CMD-0016", "build": "8.36.26296.17001", "tolerance": 0.001, "ok": false, "out": {"returned_true": 0, "objects_added": 0}, "ms": 0, "error": "CommandReturnedFalse"}
+{"id": "RHN-CMD-0017", "build": "8.36.26296.17001", "tolerance": 0.001, "ok": false, "out": {"returned_true": 0, "objects_added": 0}, "ms": 0, "error": "CommandReturnedFalse"}
+{"id": "RHN-CMD-0018", "build": "8.36.26296.17001", "tolerance": 0.001, "ok": true, "out": {"returned_true": 1, "objects_added": 0}, "ms": 0}
+{"id": "RHN-CMD-0019", "build": "8.36.26296.17001", "tolerance": 0.001, "ok": false, "out": {"returned_true": 0, "objects_added": 0}, "ms": 0, "error": "CommandReturnedFalse"}
+{"id": "RHN-CMD-0020", "build": "8.36.26296.17001", "tolerance": 0.001, "ok": false, "out": {"returned_true": 0, "objects_added": 0}, "ms": 0, "error": "CommandReturnedFalse"}
+{"id": "RHN-CMD-0021", "build": "8.36.26296.17001", "tolerance": 0.001, "ok": true, "out": {"returned_true": 1, "objects_added": 0}, "ms": 0}
+{"id": "RHN-CMD-0022", "build": "8.36.26296.17001", "tolerance": 0.001, "ok": false, "out": {"returned_true": 0, "objects_added": 0}, "ms": 0, "error": "CommandReturnedFalse"}
+{"id": "RHN-CMD-0023", "build": "8.36.26296.17001", "tolerance": 0.001, "ok": false, "out": {"returned_true": 0, "objects_added": 0}, "ms": 0, "error": "CommandReturnedFalse"}
+{"id": "RHN-CMD-0024", "build": "8.36.26296.17001", "tolerance": 0.001, "ok": false, "out": {"returned_true": 0, "objects_added": 0}, "ms": 0, "error": "CommandReturnedFalse"}
+{"id": "RHN-CMD-0025", "build": "8.36.26296.17001", "tolerance": 0.001, "ok": false, "out": {"returned_true": 0, "objects_added": 0}, "ms": 0, "error": "CommandReturnedFalse"}
+{"id": "RHN-CMD-0026", "build": "8.36.26296.17001", "tolerance": 0.001, "ok": true, "out": {"returned_true": 1, "objects_added": 0}, "ms": 0}
+{"id": "RHN-CMD-0027", "build": "8.36.26296.17001", "tolerance": 0.001, "ok": false, "out": {"returned_true": 0, "objects_added": 0}, "ms": 0, "error": "CommandReturnedFalse"}
+{"id": "RHN-CMD-0028", "build": "8.36.26296.17001", "tolerance": 0.001, "ok": false, "out": {"returned_true": 0, "objects_added": 0}, "ms": 0, "error": "CommandReturnedFalse"}
+{"id": "RHN-CMD-0029", "build": "8.36.26296.17001", "tolerance": 0.001, "ok": false, "out": {"returned_true": 0, "objects_added": 0}, "ms": 0, "error": "CommandReturnedFalse"}
+{"id": "RHN-CMD-0030", "build": "8.36.26296.17001", "tolerance": 0.001, "ok": false, "out": {"returned_true": 0, "objects_added": 0}, "ms": 0, "error": "CommandReturnedFalse"}
+{"id": "RHN-CMD-0031", "build": "8.36.26296.17001", "tolerance": 0.001, "ok": false, "out": {"returned_true": 0, "objects_added": 0}, "ms": 0, "error": "CommandReturnedFalse"}
+{"id": "RHN-CMD-0032", "build": "8.36.26296.17001", "tolerance": 0.001, "ok": false, "out": {"returned_true": 0, "objects_added": 0}, "ms": 0, "error": "CommandReturnedFalse"}
+{"id": "RHN-CMD-0033", "build": "8.36.26296.17001", "tolerance": 0.001, "ok": false, "out": {"returned_true": 0, "objects_added": 0}, "ms": 0, "error": "CommandReturnedFalse"}
+{"id": "RHN-CMD-0034", "build": "8.36.26296.17001", "tolerance": 0.001, "ok": false, "out": {"returned_true": 0, "objects_added": 0}, "ms": 0, "error": "CommandReturnedFalse"}
+{"id": "RHN-CMD-0035", "build": "8.36.26296.17001", "tolerance": 0.001, "ok": false, "out": {"returned_true": 0, "objects_added": 0}, "ms": 0, "error": "CommandReturnedFalse"}
+{"id": "RHN-CMD-0036", "build": "8.36.26296.17001", "tolerance": 0.001, "ok": false, "out": {"returned_true": 0, "objects_added": 0}, "ms": 0, "error": "CommandReturnedFalse"}
+{"id": "RHN-CMD-0037", "build": "8.36.26296.17001", "tolerance": 0.001, "ok": false, "out": {"returned_true": 0, "objects_added": 0}, "ms": 0, "error": "CommandReturnedFalse"}
+{"id": "RHN-CMD-0038", "build": "8.36.26296.17001", "tolerance": 0.001, "ok": false, "out": {"returned_true": 0, "objects_added": 0}, "ms": 0, "error": "CommandReturnedFalse"}
+{"id": "RHN-CMD-0039", "build": "8.36.26296.17001", "tolerance": 0.001, "ok": false, "out": {"returned_true": 0, "objects_added": 0}, "ms": 0, "error": "CommandReturnedFalse"}
+{"id": "RHN-CMD-0040", "build": "8.36.26296.17001", "tolerance": 0.001, "ok": false, "out": {"returned_true": 0, "objects_added": 0}, "ms": 0, "error": "CommandReturnedFalse"}
+{"id": "RHN-CMD-0041", "build": "8.36.26296.17001", "tolerance": 0.001, "ok": false, "out": {"returned_true": 0, "objects_added": 0}, "ms": 0, "error": "CommandReturnedFalse"}
+{"id": "RHN-CMD-0042", "build": "8.36.26296.17001", "tolerance": 0.001, "ok": false, "out": {"returned_true": 0, "objects_added": 0}, "ms": 0, "error": "CommandReturnedFalse"}
+{"id": "RHN-CMD-0043", "build": "8.36.26296.17001", "tolerance": 0.001, "ok": false, "out": {"returned_true": 0, "objects_added": 0}, "ms": 0, "error": "CommandReturnedFalse"}
+{"id": "RHN-CMD-0044", "build": "8.36.26296.17001", "tolerance": 0.001, "ok": false, "out": {"returned_true": 0, "objects_added": 0}, "ms": 0, "error": "CommandReturnedFalse"}
+{"id": "RHN-CMD-0045", "build": "8.36.26296.17001", "tolerance": 0.001, "ok": false, "out": {"returned_true": 0, "objects_added": 0}, "ms": 0, "error": "CommandReturnedFalse"}
+{"id": "RHN-CMD-0046", "build": "8.36.26296.17001", "tolerance": 0.001, "ok": false, "out": {"returned_true": 0, "objects_added": 0}, "ms": 0, "error": "CommandReturnedFalse"}
+{"id": "RHN-CMD-0047", "build": "8.36.26296.17001", "tolerance": 0.001, "ok": true, "out": {"returned_true": 1, "objects_added": 0}, "ms": 0}
+{"id": "RHN-CMD-0048", "build": "8.36.26296.17001", "tolerance": 0.001, "ok": true, "out": {"returned_true": 1, "objects_added": 0}, "ms": 0}
+{"id": "RHN-CMD-0049", "build": "8.36.26296.17001", "tolerance": 0.001, "ok": false, "out": {"returned_true": 0, "objects_added": 0}, "ms": 0, "error": "CommandReturnedFalse"}
+{"id": "RHN-CMD-0050", "build": "8.36.26296.17001", "tolerance": 0.001, "ok": true, "out": {"returned_true": 1, "objects_added": 0}, "ms": 0}
+{"id": "RHN-CMD-0051", "build": "8.36.26296.17001", "tolerance": 0.001, "ok": true, "out": {"returned_true": 1, "objects_added": 0}, "ms": 0}
+{"id": "RHN-CMD-0052", "build": "8.36.26296.17001", "tolerance": 0.001, "ok": true, "out": {"returned_true": 1, "objects_added": 0}, "ms": 0}
+{"id": "RHN-CMD-0053", "build": "8.36.26296.17001", "tolerance": 0.001, "ok": true, "out": {"returned_true": 1, "objects_added": 0}, "ms": 0}
+{"id": "RHN-CMD-0054", "build": "8.36.26296.17001", "tolerance": 0.001, "ok": false, "out": {"returned_true": 0, "objects_added": 0}, "ms": 0, "error": "CommandReturnedFalse"}
+{"id": "RHN-CMD-0055", "build": "8.36.26296.17001", "tolerance": 0.001, "ok": false, "out": {"returned_true": 0, "objects_added": 0}, "ms": 0, "error": "CommandReturnedFalse"}
+{"id": "RHN-CMD-0056", "build": "8.36.26296.17001", "tolerance": 0.001, "ok": false, "out": {"returned_true": 0, "objects_added": 0}, "ms": 0, "error": "CommandReturnedFalse"}
+{"id": "RHN-CMD-0057", "build": "8.36.26296.17001", "tolerance": 0.001, "ok": false, "out": {"returned_true": 0, "objects_added": 0}, "ms": 0, "error": "CommandReturnedFalse"}
+{"id": "RHN-CMD-0058", "build": "8.36.26296.17001", "tolerance": 0.001, "ok": false, "out": {"returned_true": 0, "objects_added": 0}, "ms": 0, "error": "CommandReturnedFalse"}
+{"id": "RHN-CMD-0059", "build": "8.36.26296.17001", "tolerance": 0.001, "ok": false, "out": {"returned_true": 0, "objects_added": 0}, "ms": 0, "error": "CommandReturnedFalse"}
+{"id": "RHN-CMD-0060", "build": "8.36.26296.17001", "tolerance": 0.001, "ok": false, "out": {"returned_true": 0, "objects_added": 0}, "ms": 0, "error": "CommandReturnedFalse"}
+{"id": "RHN-CMD-0061", "build": "8.36.26296.17001", "tolerance": 0.001, "ok": false, "out": {"returned_true": 0, "objects_added": 0}, "ms": 0, "error": "CommandReturnedFalse"}
+{"id": "RHN-CMD-0062", "build": "8.36.26296.17001", "tolerance": 0.001, "ok": true, "out": {"returned_true": 1, "objects_added": 0}, "ms": 0}
+{"id": "RHN-CMD-0063", "build": "8.36.26296.17001", "tolerance": 0.001, "ok": false, "out": {"returned_true": 0, "objects_added": 0}, "ms": 0, "error": "CommandReturnedFalse"}
+{"id": "RHN-CMD-0064", "build": "8.36.26296.17001", "tolerance": 0.001, "ok": true, "out": {"returned_true": 1, "objects_added": 0}, "ms": 0}
+{"id": "RHN-CMD-0065", "build": "8.36.26296.17001", "tolerance": 0.001, "ok": false, "out": {"returned_true": 0, "objects_added": 0}, "ms": 0, "error": "CommandReturnedFalse"}
+{"id": "RHN-CMD-0066", "build": "8.36.26296.17001", "tolerance": 0.001, "ok": false, "out": {"returned_true": 0, "objects_added": 0}, "ms": 0, "error": "CommandReturnedFalse"}
+{"id": "RHN-CMD-0067", "build": "8.36.26296.17001", "tolerance": 0.001, "ok": false, "out": {"returned_true": 0, "objects_added": 0}, "ms": 0, "error": "CommandReturnedFalse"}
+{"id": "RHN-CMD-0068", "build": "8.36.26296.17001", "tolerance": 0.001, "ok": false, "out": {"returned_true": 0, "objects_added": 0}, "ms": 0, "error": "CommandReturnedFalse"}
+{"id": "RHN-CMD-0069", "build": "8.36.26296.17001", "tolerance": 0.001, "ok": false, "out": {"returned_true": 0, "objects_added": 0}, "ms": 0, "error": "CommandReturnedFalse"}
+{"id": "RHN-CMD-0070", "build": "8.36.26296.17001", "tolerance": 0.001, "ok": false, "out": {"returned_true": 0, "objects_added": 0}, "ms": 0, "error": "CommandReturnedFalse"}
+{"id": "RHN-CMD-0071", "build": "8.36.26296.17001", "tolerance": 0.001, "ok": false, "out": {"returned_true": 0, "objects_added": 0}, "ms": 0, "error": "CommandReturnedFalse"}
+{"id": "RHN-CMD-0072", "build": "8.36.26296.17001", "tolerance": 0.001, "ok": false, "out": {"returned_true": 0, "objects_added": 0}, "ms": 0, "error": "CommandReturnedFalse"}
+{"id": "RHN-CMD-0073", "build": "8.36.26296.17001", "tolerance": 0.001, "ok": false, "out": {"returned_true": 0, "objects_added": 0}, "ms": 0, "error": "CommandReturnedFalse"}
+{"id": "RHN-CMD-0074", "build": "8.36.26296.17001", "tolerance": 0.001, "ok": false, "out": {"returned_true": 0, "objects_added": 0}, "ms": 0, "error": "CommandReturnedFalse"}
+{"id": "RHN-CMD-0075", "build": "8.36.26296.17001", "tolerance": 0.001, "ok": false, "out": {"returned_true": 0, "objects_added": 0}, "ms": 0, "error": "CommandReturnedFalse"}
+{"id": "RHN-CMD-0076", "build": "8.36.26296.17001", "tolerance": 0.001, "ok": false, "out": {"returned_true": 0, "objects_added": 0}, "ms": 0, "error": "CommandReturnedFalse"}
+{"id": "RHN-CMD-0077", "build": "8.36.26296.17001", "tolerance": 0.001, "ok": false, "out": {"returned_true": 0, "objects_added": 0}, "ms": 0, "error": "CommandReturnedFalse"}
+{"id": "RHN-CMD-0078", "build": "8.36.26296.17001", "tolerance": 0.001, "ok": false, "out": {"returned_true": 0, "objects_added": 0}, "ms": 0, "error": "CommandReturnedFalse"}
+{"id": "RHN-CMD-0079", "build": "8.36.26296.17001", "tolerance": 0.001, "ok": false, "out": {"returned_true": 0, "objects_added": 0}, "ms": 0, "error": "CommandReturnedFalse"}
+{"id": "RHN-CMD-0080", "build": "8.36.26296.17001", "tolerance": 0.001, "ok": true, "out": {"returned_true": 1, "objects_added": 0}, "ms": 0}
+{"id": "RHN-CMD-0081", "build": "8.36.26296.17001", "tolerance": 0.001, "ok": false, "out": {"returned_true": 0, "objects_added": 0}, "ms": 0, "error": "CommandReturnedFalse"}
+{"id": "RHN-CMD-0082", "build": "8.36.26296.17001", "tolerance": 0.001, "ok": false, "out": {"returned_true": 0, "objects_added": 0}, "ms": 0, "error": "CommandReturnedFalse"}
+{"id": "RHN-CMD-0083", "build": "8.36.26296.17001", "tolerance": 0.001, "ok": false, "out": {"returned_true": 0, "objects_added": 0}, "ms": 0, "error": "CommandReturnedFalse"}
+{"id": "RHN-CMD-0084", "build": "8.36.26296.17001", "tolerance": 0.001, "ok": false, "out": {"returned_true": 0, "objects_added": 0}, "ms": 0, "error": "CommandReturnedFalse"}
+{"id": "RHN-CMD-0085", "build": "8.36.26296.17001", "tolerance": 0.001, "ok": false, "out": {"returned_true": 0, "objects_added": 0}, "ms": 0, "error": "CommandReturnedFalse"}
+{"id": "RHN-CMD-0086", "build": "8.36.26296.17001", "tolerance": 0.001, "ok": false, "out": {"returned_true": 0, "objects_added": 0}, "ms": 0, "error": "CommandReturnedFalse"}
+{"id": "RHN-CMD-0087", "build": "8.36.26296.17001", "tolerance": 0.001, "ok": true, "out": {"returned_true": 1, "objects_added": 0}, "ms": 0}
+{"id": "RHN-CMD-0088", "build": "8.36.26296.17001", "tolerance": 0.001, "ok": false, "out": {"returned_true": 0, "objects_added": 0}, "ms": 0, "error": "CommandReturnedFalse"}
+{"id": "RHN-CMD-0089", "build": "8.36.26296.17001", "tolerance": 0.001, "ok": false, "out": {"returned_true": 0, "objects_added": 0}, "ms": 0, "error": "CommandReturnedFalse"}
+{"id": "RHN-CMD-0090", "build": "8.36.26296.17001", "tolerance": 0.001, "ok": false, "out": {"returned_true": 0, "objects_added": 0}, "ms": 0, "error": "CommandReturnedFalse"}
+{"id": "RHN-CMD-0091", "build": "8.36.26296.17001", "tolerance": 0.001, "ok": false, "out": {"returned_true": 0, "objects_added": 0}, "ms": 0, "error": "CommandReturnedFalse"}
+{"id": "RHN-CMD-0092", "build": "8.36.26296.17001", "tolerance": 0.001, "ok": false, "out": {"returned_true": 0, "objects_added": 0}, "ms": 0, "error": "CommandReturnedFalse"}
+{"id": "RHN-CMD-0093", "build": "8.36.26296.17001", "tolerance": 0.001, "ok": false, "out": {"returned_true": 0, "objects_added": 0}, "ms": 0, "error": "CommandReturnedFalse"}
+{"id": "RHN-CMD-0094", "build": "8.36.26296.17001", "tolerance": 0.001, "ok": false, "out": {"returned_true": 0, "objects_added": 0}, "ms": 0, "error": "CommandReturnedFalse"}
+{"id": "RHN-CMD-0095", "build": "8.36.26296.17001", "tolerance": 0.001, "ok": false, "out": {"returned_true": 0, "objects_added": 0}, "ms": 0, "error": "CommandReturnedFalse"}
+{"id": "RHN-CMD-0096", "build": "8.36.26296.17001", "tolerance": 0.001, "ok": false, "out": {"returned_true": 0, "objects_added": 0}, "ms": 0, "error": "CommandReturnedFalse"}
+{"id": "RHN-CMD-0097", "build": "8.36.26296.17001", "tolerance": 0.001, "ok": false, "out": {"returned_true": 0, "objects_added": 0}, "ms": 0, "error": "CommandReturnedFalse"}
+{"id": "RHN-CMD-0098", "build": "8.36.26296.17001", "tolerance": 0.001, "ok": false, "out": {"returned_true": 0, "objects_added": 0}, "ms": 0, "error": "CommandReturnedFalse"}
+{"id": "RHN-CMD-0099", "build": "8.36.26296.17001", "tolerance": 0.001, "ok": true, "out": {"returned_true": 1, "objects_added": 0}, "ms": 0}
+{"id": "RHN-CMD-0100", "build": "8.36.26296.17001", "tolerance": 0.001, "ok": true, "out": {"returned_true": 1, "objects_added": 0}, "ms": 0}
+{"id": "RHN-CMD-0101", "build": "8.36.26296.17001", "tolerance": 0.001, "ok": true, "out": {"returned_true": 1, "objects_added": 0}, "ms": 0}
+{"id": "RHN-CMD-0102", "build": "8.36.26296.17001", "tolerance": 0.001, "ok": false, "out": {"returned_true": 0, "objects_added": 0}, "ms": 0, "error": "CommandReturnedFalse"}
+{"id": "RHN-CMD-0103", "build": "8.36.26296.17001", "tolerance": 0.001, "ok": false, "out": {"returned_true": 0, "objects_added": 0}, "ms": 0, "error": "CommandReturnedFalse"}
+{"id": "RHN-CMD-0104", "build": "8.36.26296.17001", "tolerance": 0.001, "ok": true, "out": {"returned_true": 1, "objects_added": 0}, "ms": 0}
+{"id": "RHN-CMD-0105", "build": "8.36.26296.17001", "tolerance": 0.001, "ok": false, "out": {"returned_true": 0, "objects_added": 0}, "ms": 0, "error": "CommandReturnedFalse"}
+{"id": "RHN-CMD-0106", "build": "8.36.26296.17001", "tolerance": 0.001, "ok": true, "out": {"returned_true": 1, "objects_added": 0}, "ms": 0}
+{"id": "RHN-CMD-0107", "build": "8.36.26296.17001", "tolerance": 0.001, "ok": false, "out": {"returned_true": 0, "objects_added": 0}, "ms": 0, "error": "CommandReturnedFalse"}
+{"id": "RHN-CMD-0108", "build": "8.36.26296.17001", "tolerance": 0.001, "ok": false, "out": {"returned_true": 0, "objects_added": 0}, "ms": 0, "error": "CommandReturnedFalse"}
+{"id": "RHN-CMD-0109", "build": "8.36.26296.17001", "tolerance": 0.001, "ok": true, "out": {"returned_true": 1, "objects_added": 0}, "ms": 0}
+{"id": "RHN-CMD-0110", "build": "8.36.26296.17001", "tolerance": 0.001, "ok": false, "out": {"returned_true": 0, "objects_added": 0}, "ms": 0, "error": "CommandReturnedFalse"}
+{"id": "RHN-CMD-0111", "build": "8.36.26296.17001", "tolerance": 0.001, "ok": false, "out": {"returned_true": 0, "objects_added": 0}, "ms": 0, "error": "CommandReturnedFalse"}
+{"id": "RHN-CMD-0112", "build": "8.36.26296.17001", "tolerance": 0.001, "ok": false, "out": {"returned_true": 0, "objects_added": 0}, "ms": 0, "error": "CommandReturnedFalse"}
+{"id": "RHN-CMD-0113", "build": "8.36.26296.17001", "tolerance": 0.001, "ok": false, "out": {"returned_true": 0, "objects_added": 0}, "ms": 0, "error": "CommandReturnedFalse"}
+{"id": "RHN-CMD-0114", "build": "8.36.26296.17001", "tolerance": 0.001, "ok": false, "out": {}, "ms": 0, "error": "SkippedDeny"}
+{"id": "RHN-CMD-0115", "build": "8.36.26296.17001", "tolerance": 0.001, "ok": false, "out": {}, "ms": 0, "error": "SkippedDeny"}
+{"id": "RHN-CMD-0116", "build": "8.36.26296.17001", "tolerance": 0.001, "ok": false, "out": {}, "ms": 0, "error": "SkippedDeny"}
+{"id": "RHN-CMD-0117", "build": "8.36.26296.17001", "tolerance": 0.001, "ok": false, "out": {}, "ms": 0, "error": "SkippedDeny"}
+{"id": "RHN-CMD-0118", "build": "8.36.26296.17001", "tolerance": 0.001, "ok": true, "out": {"returned_true": 1, "objects_added": 0}, "ms": 0}
+{"id": "RHN-CMD-0119", "build": "8.36.26296.17001", "tolerance": 0.001, "ok": true, "out": {"returned_true": 1, "objects_added": 0}, "ms": 0}
+{"id": "RHN-CMD-0120", "build": "8.36.26296.17001", "tolerance": 0.001, "ok": false, "out": {"returned_true": 0, "objects_added": 0}, "ms": 0, "error": "CommandReturnedFalse"}
+{"id": "RHN-CMD-0121", "build": "8.36.26296.17001", "tolerance": 0.001, "ok": false, "out": {"returned_true": 0, "objects_added": 0}, "ms": 0, "error": "CommandReturnedFalse"}
+{"id": "RHN-CMD-0122", "build": "8.36.26296.17001", "tolerance": 0.001, "ok": false, "out": {"returned_true": 0, "objects_added": 0}, "ms": 0, "error": "CommandReturnedFalse"}
+{"id": "RHN-CMD-0123", "build": "8.36.26296.17001", "tolerance": 0.001, "ok": true, "out": {"returned_true": 1, "objects_added": 0}, "ms": 0}
+{"id": "RHN-CMD-0124", "build": "8.36.26296.17001", "tolerance": 0.001, "ok": true, "out": {"returned_true": 1, "objects_added": 0}, "ms": 0}
+{"id": "RHN-CMD-0125", "build": "8.36.26296.17001", "tolerance": 0.001, "ok": true, "out": {"returned_true": 1, "objects_added": 0}, "ms": 0}
+{"id": "RHN-CMD-0126", "build": "8.36.26296.17001", "tolerance": 0.001, "ok": true, "out": {"returned_true": 1, "objects_added": 0}, "ms": 0}
+{"id": "RHN-CMD-0127", "build": "8.36.26296.17001", "tolerance": 0.001, "ok": true, "out": {"returned_true": 1, "objects_added": 0}, "ms": 0}
+{"id": "RHN-CMD-0128", "build": "8.36.26296.17001", "tolerance": 0.001, "ok": true, "out": {"returned_true": 1, "objects_added": 0}, "ms": 0}
+{"id": "RHN-CMD-0129", "build": "8.36.26296.17001", "tolerance": 0.001, "ok": false, "out": {"returned_true": 0, "objects_added": 0}, "ms": 0, "error": "CommandReturnedFalse"}
+{"id": "RHN-CMD-0130", "build": "8.36.26296.17001", "tolerance": 0.001, "ok": false, "out": {"returned_true": 0, "objects_added": 0}, "ms": 0, "error": "CommandReturnedFalse"}
+{"id": "RHN-CMD-0131", "build": "8.36.26296.17001", "tolerance": 0.001, "ok": false, "out": {"returned_true": 0, "objects_added": 0}, "ms": 0, "error": "CommandReturnedFalse"}
+{"id": "RHN-CMD-0132", "build": "8.36.26296.17001", "tolerance": 0.001, "ok": false, "out": {"returned_true": 0, "objects_added": 0}, "ms": 0, "error": "CommandReturnedFalse"}
+{"id": "RHN-CMD-0133", "build": "8.36.26296.17001", "tolerance": 0.001, "ok": false, "out": {"returned_true": 0, "objects_added": 0}, "ms": 0, "error": "CommandReturnedFalse"}
+{"id": "RHN-CMD-0134", "build": "8.36.26296.17001", "tolerance": 0.001, "ok": true, "out": {"returned_true": 1, "objects_added": 0}, "ms": 0}
+{"id": "RHN-CMD-0135", "build": "8.36.26296.17001", "tolerance": 0.001, "ok": false, "out": {"returned_true": 0, "objects_added": 0}, "ms": 0, "error": "CommandReturnedFalse"}
+{"id": "RHN-CMD-0136", "build": "8.36.26296.17001", "tolerance": 0.001, "ok": false, "out": {"returned_true": 0, "objects_added": 0}, "ms": 0, "error": "CommandReturnedFalse"}
+{"id": "RHN-CMD-0137", "build": "8.36.26296.17001", "tolerance": 0.001, "ok": false, "out": {"returned_true": 0, "objects_added": 0}, "ms": 0, "error": "CommandReturnedFalse"}
+{"id": "RHN-CMD-0138", "build": "8.36.26296.17001", "tolerance": 0.001, "ok": false, "out": {"returned_true": 0, "objects_added": 0}, "ms": 0, "error": "CommandReturnedFalse"}
+{"id": "RHN-CMD-0139", "build": "8.36.26296.17001", "tolerance": 0.001, "ok": false, "out": {"returned_true": 0, "objects_added": 0}, "ms": 0, "error": "CommandReturnedFalse"}
+{"id": "RHN-CMD-0140", "build": "8.36.26296.17001", "tolerance": 0.001, "ok": false, "out": {"returned_true": 0, "objects_added": 0}, "ms": 0, "error": "CommandReturnedFalse"}
+{"id": "RHN-CMD-0141", "build": "8.36.26296.17001", "tolerance": 0.001, "ok": false, "out": {"returned_true": 0, "objects_added": 0}, "ms": 0, "error": "CommandReturnedFalse"}
+{"id": "RHN-CMD-0142", "build": "8.36.26296.17001", "tolerance": 0.001, "ok": false, "out": {"returned_true": 0, "objects_added": 0}, "ms": 0, "error": "CommandReturnedFalse"}
+{"id": "RHN-CMD-0143", "build": "8.36.26296.17001", "tolerance": 0.001, "ok": false, "out": {"returned_true": 0, "objects_added": 0}, "ms": 0, "error": "CommandReturnedFalse"}
+{"id": "RHN-CMD-0144", "build": "8.36.26296.17001", "tolerance": 0.001, "ok": false, "out": {"returned_true": 0, "objects_added": 0}, "ms": 0, "error": "CommandReturnedFalse"}
+{"id": "RHN-CMD-0145", "build": "8.36.26296.17001", "tolerance": 0.001, "ok": true, "out": {"returned_true": 1, "objects_added": 0}, "ms": 0}
+{"id": "RHN-CMD-0146", "build": "8.36.26296.17001", "tolerance": 0.001, "ok": true, "out": {"returned_true": 1, "objects_added": 0}, "ms": 0}
+{"id": "RHN-CMD-0147", "build": "8.36.26296.17001", "tolerance": 0.001, "ok": false, "out": {"returned_true": 0, "objects_added": 0}, "ms": 0, "error": "CommandReturnedFalse"}
+{"id": "RHN-CMD-0148", "build": "8.36.26296.17001", "tolerance": 0.001, "ok": false, "out": {"returned_true": 0, "objects_added": 0}, "ms": 0, "error": "CommandReturnedFalse"}
+{"id": "RHN-CMD-0149", "build": "8.36.26296.17001", "tolerance": 0.001, "ok": false, "out": {"returned_true": 0, "objects_added": 0}, "ms": 0, "error": "CommandReturnedFalse"}
+{"id": "RHN-CMD-0150", "build": "8.36.26296.17001", "tolerance": 0.001, "ok": false, "out": {"returned_true": 0, "objects_added": 0}, "ms": 0, "error": "CommandReturnedFalse"}
+{"id": "RHN-CMD-0151", "build": "8.36.26296.17001", "tolerance": 0.001, "ok": true, "out": {"returned_true": 1, "objects_added": 0}, "ms": 0}
+{"id": "RHN-CMD-0152", "build": "8.36.26296.17001", "tolerance": 0.001, "ok": true, "out": {"returned_true": 1, "objects_added": 0}, "ms": 0}
+{"id": "RHN-CMD-0153", "build": "8.36.26296.17001", "tolerance": 0.001, "ok": false, "out": {"returned_true": 0, "objects_added": 0}, "ms": 0, "error": "CommandReturnedFalse"}
+{"id": "RHN-CMD-0154", "build": "8.36.26296.17001", "tolerance": 0.001, "ok": false, "out": {"returned_true": 0, "objects_added": 0}, "ms": 0, "error": "CommandReturnedFalse"}
+{"id": "RHN-CMD-0155", "build": "8.36.26296.17001", "tolerance": 0.001, "ok": false, "out": {"returned_true": 0, "objects_added": 0}, "ms": 0, "error": "CommandReturnedFalse"}
+{"id": "RHN-CMD-0156", "build": "8.36.26296.17001", "tolerance": 0.001, "ok": false, "out": {"returned_true": 0, "objects_added": 0}, "ms": 0, "error": "CommandReturnedFalse"}
+{"id": "RHN-CMD-0157", "build": "8.36.26296.17001", "tolerance": 0.001, "ok": false, "out": {"returned_true": 0, "objects_added": 0}, "ms": 0, "error": "CommandReturnedFalse"}
+{"id": "RHN-CMD-0158", "build": "8.36.26296.17001", "tolerance": 0.001, "ok": false, "out": {"returned_true": 0, "objects_added": 0}, "ms": 0, "error": "CommandReturnedFalse"}
+{"id": "RHN-CMD-0159", "build": "8.36.26296.17001", "tolerance": 0.001, "ok": false, "out": {"returned_true": 0, "objects_added": 0}, "ms": 0, "error": "CommandReturnedFalse"}
+{"id": "RHN-CMD-0160", "build": "8.36.26296.17001", "tolerance": 0.001, "ok": false, "out": {"returned_true": 0, "objects_added": 0}, "ms": 0, "error": "CommandReturnedFalse"}
+{"id": "RHN-CMD-0161", "build": "8.36.26296.17001", "tolerance": 0.001, "ok": false, "out": {"returned_true": 0, "objects_added": 0}, "ms": 0, "error": "CommandReturnedFalse"}
+{"id": "RHN-CMD-0162", "build": "8.36.26296.17001", "tolerance": 0.001, "ok": true, "out": {"returned_true": 1, "objects_added": 0}, "ms": 0}
+{"id": "RHN-CMD-0163", "build": "8.36.26296.17001", "tolerance": 0.001, "ok": false, "out": {"returned_true": 0, "objects_added": 0}, "ms": 0, "error": "CommandReturnedFalse"}
+{"id": "RHN-CMD-0164", "build": "8.36.26296.17001", "tolerance": 0.001, "ok": false, "out": {"returned_true": 0, "objects_added": 0}, "ms": 0, "error": "CommandReturnedFalse"}
+{"id": "RHN-CMD-0165", "build": "8.36.26296.17001", "tolerance": 0.001, "ok": false, "out": {"returned_true": 0, "objects_added": 0}, "ms": 0, "error": "CommandReturnedFalse"}
+{"id": "RHN-CMD-0166", "build": "8.36.26296.17001", "tolerance": 0.001, "ok": true, "out": {"returned_true": 1, "objects_added": 0}, "ms": 0}
+{"id": "RHN-CMD-0167", "build": "8.36.26296.17001", "tolerance": 0.001, "ok": true, "out": {"returned_true": 1, "objects_added": 0}, "ms": 0}
+{"id": "RHN-CMD-0168", "build": "8.36.26296.17001", "tolerance": 0.001, "ok": false, "out": {"returned_true": 0, "objects_added": 0}, "ms": 0, "error": "CommandReturnedFalse"}
+{"id": "RHN-CMD-0169", "build": "8.36.26296.17001", "tolerance": 0.001, "ok": false, "out": {"returned_true": 0, "objects_added": 0}, "ms": 0, "error": "CommandReturnedFalse"}
+{"id": "RHN-CMD-0170", "build": "8.36.26296.17001", "tolerance": 0.001, "ok": true, "out": {"returned_true": 1, "objects_added": 0}, "ms": 0}
+{"id": "RHN-CMD-0171", "build": "8.36.26296.17001", "tolerance": 0.001, "ok": false, "out": {"returned_true": 0, "objects_added": 0}, "ms": 0, "error": "CommandReturnedFalse"}
+{"id": "RHN-CMD-0172", "build": "8.36.26296.17001", "tolerance": 0.001, "ok": true, "out": {"returned_true": 1, "objects_added": 0}, "ms": 0}
+{"id": "RHN-CMD-0173", "build": "8.36.26296.17001", "tolerance": 0.001, "ok": false, "out": {"returned_true": 0, "objects_added": 0}, "ms": 0, "error": "CommandReturnedFalse"}
+{"id": "RHN-CMD-0174", "build": "8.36.26296.17001", "tolerance": 0.001, "ok": false, "out": {"returned_true": 0, "objects_added": 0}, "ms": 0, "error": "CommandReturnedFalse"}
+{"id": "RHN-CMD-0175", "build": "8.36.26296.17001", "tolerance": 0.001, "ok": false, "out": {"returned_true": 0, "objects_added": 0}, "ms": 0, "error": "CommandReturnedFalse"}
+{"id": "RHN-CMD-0176", "build": "8.36.26296.17001", "tolerance": 0.001, "ok": false, "out": {"returned_true": 0, "objects_added": 0}, "ms": 0, "error": "CommandReturnedFalse"}
+{"id": "RHN-CMD-0177", "build": "8.36.26296.17001", "tolerance": 0.001, "ok": false, "out": {"returned_true": 0, "objects_added": 0}, "ms": 0, "error": "CommandReturnedFalse"}
+{"id": "RHN-CMD-0178", "build": "8.36.26296.17001", "tolerance": 0.001, "ok": true, "out": {"returned_true": 1, "objects_added": 0}, "ms": 0}
+{"id": "RHN-CMD-0179", "build": "8.36.26296.17001", "tolerance": 0.001, "ok": false, "out": {"returned_true": 0, "objects_added": 0}, "ms": 0, "error": "CommandReturnedFalse"}
+{"id": "RHN-CMD-0180", "build": "8.36.26296.17001", "tolerance": 0.001, "ok": false, "out": {"returned_true": 0, "objects_added": 0}, "ms": 0, "error": "CommandReturnedFalse"}
+{"id": "RHN-CMD-0181", "build": "8.36.26296.17001", "tolerance": 0.001, "ok": true, "out": {"returned_true": 1, "objects_added": 0}, "ms": 0}
+{"id": "RHN-CMD-0182", "build": "8.36.26296.17001", "tolerance": 0.001, "ok": true, "out": {"returned_true": 1, "objects_added": 0}, "ms": 0}
+{"id": "RHN-CMD-0183", "build": "8.36.26296.17001", "tolerance": 0.001, "ok": true, "out": {"returned_true": 1, "objects_added": 0}, "ms": 0}
+{"id": "RHN-CMD-0184", "build": "8.36.26296.17001", "tolerance": 0.001, "ok": true, "out": {"returned_true": 1, "objects_added": 0}, "ms": 0}
+{"id": "RHN-CMD-0185", "build": "8.36.26296.17001", "tolerance": 0.001, "ok": false, "out": {"returned_true": 0, "objects_added": 0}, "ms": 0, "error": "CommandReturnedFalse"}
+{"id": "RHN-CMD-0186", "build": "8.36.26296.17001", "tolerance": 0.001, "ok": false, "out": {"returned_true": 0, "objects_added": 0}, "ms": 0, "error": "CommandReturnedFalse"}
+{"id": "RHN-CMD-0187", "build": "8.36.26296.17001", "tolerance": 0.001, "ok": false, "out": {"returned_true": 0, "objects_added": 0}, "ms": 0, "error": "CommandReturnedFalse"}
+{"id": "RHN-CMD-0188", "build": "8.36.26296.17001", "tolerance": 0.001, "ok": false, "out": {"returned_true": 0, "objects_added": 0}, "ms": 0, "error": "CommandReturnedFalse"}
+{"id": "RHN-CMD-0189", "build": "8.36.26296.17001", "tolerance": 0.001, "ok": false, "out": {"returned_true": 0, "objects_added": 0}, "ms": 0, "error": "CommandReturnedFalse"}
+{"id": "RHN-CMD-0190", "build": "8.36.26296.17001", "tolerance": 0.001, "ok": true, "out": {"returned_true": 1, "objects_added": 0}, "ms": 0}
+{"id": "RHN-CMD-0191", "build": "8.36.26296.17001", "tolerance": 0.001, "ok": false, "out": {"returned_true": 0, "objects_added": 0}, "ms": 0, "error": "CommandReturnedFalse"}

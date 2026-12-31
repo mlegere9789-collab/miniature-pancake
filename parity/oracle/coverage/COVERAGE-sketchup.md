@@ -1,6 +1,6 @@
 # Coverage: sketchup (generated 2026-12-30)
 
-**0 of 98 items observed. Blocker: blocked: SketchUp.exe fails its signature check (HashMismatch), not run.**
+**0 of 98 items observed. Status: the owner's running copy was used; its menus draw no drop-downs in any screen capture, so the Ruby Console could not be reached; the agent did not launch SketchUp.exe itself because its file fails the signature check (HashMismatch).**
 ## draw (10)
 
 | item | status |

@@ -76,3 +76,6 @@ A command-by-command audit (running each of the 1,181 commands and recording wha
 | sweep1 | 12 |
 | unit_box_volume | 5 |
 | unit_scale | 144 |
+
+## All-commands sweep (session 3, partial)
+`rhino/rhino_cmd_sweep.py` runs each command once in a scratch document (`-_Name _Enter _Enter`) with a watchdog that closes stray dialogs. Result so far: **191 of 1,181 commands logged** (6 skipped by the deny list, 60 returned true, 125 returned false because they wait for geometry or input, 0 created objects). It stalled at command 191 (a hardware-digitizer command waiting for a device) and at least one Help-type command opened a browser page. The method gives only a ran / did not run flag for commands that need input; a useful per-command audit needs per-command input scripts, which are not written. Not finished.
