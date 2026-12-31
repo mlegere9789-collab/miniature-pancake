@@ -1,6 +1,6 @@
 {
  "file": "dino8-kernel/include/dino8/kernel/revit_splitb.h",
- "note": "Claimed code: every calculator of revit_splitb.h (lines 22-582, the whole new header: the Refuse and Done helpers and 48 calculators), gated with every mutant the tool generates (--max 3000 and --max-per-line 100, both above the candidate count, so nothing is sampled out) in five line ranges of the same file. The ranges 22-120, 251-390, 391-500 and 501-640 were gated at commit 5e0e4da3c (seed 3187) and 121-250 at the branch tip bd828fcc3 (seed 4021); the only change between those commits is one added table case of the stock-split row (generated data), the header is byte-identical. Earlier tuning runs used seeds 5107, 7213 and 9461. Survivors are labelled in revit_splitb_survivor_labels.json.",
+ "note": "Claimed code: every calculator of revit_splitb.h (lines 22-582, the whole new header: the Refuse and Done helpers and 48 calculators), gated with every mutant the tool generates (--max 3000 and --max-per-line 100, both above the candidate count, so nothing is sampled out) in five line ranges of the same file. All five ranges (22-120, 121-250, 251-390, 391-500, 501-640) were gated at the commit 4f2ebdffd, which holds the header, the data table and the tests as delivered (seed 6619); earlier tuning runs used seeds 3187, 4021, 5107, 7213 and 9461. Survivors are labelled in revit_splitb_survivor_labels.json.",
  "tests_run": "all 59 tests of the family",
  "groups": [
   {

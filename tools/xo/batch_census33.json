@@ -4,7 +4,7 @@
  "scope_note": "These credits cover 59 Revit rows (structural members and rebar arithmetic, support constraints, duct and pipe geometry and Darcy-Weisbach loss, electrical load sums and demand, grid routing, areas and volumes, carbon and lighting formulas), each rewritten into a measurable clause set and pinned by tables from an independent Python oracle; none claims equality with the reference application output.",
  "claim_map": {
   "file": "dino8-kernel/include/dino8/kernel/revit_splitb.h",
-  "note": "Claimed code: every calculator of revit_splitb.h (lines 22-582, the whole new header: the Refuse and Done helpers and 48 calculators), gated with every mutant the tool generates (--max 3000 and --max-per-line 100, both above the candidate count, so nothing is sampled out) in five line ranges of the same file. The ranges 22-120, 251-390, 391-500 and 501-640 were gated at commit 5e0e4da3c (seed 3187) and 121-250 at the branch tip bd828fcc3 (seed 4021); the only change between those commits is one added table case of the stock-split row (generated data), the header is byte-identical. Earlier tuning runs used seeds 5107, 7213 and 9461. Survivors are labelled in revit_splitb_survivor_labels.json.",
+  "note": "Claimed code: every calculator of revit_splitb.h (lines 22-582, the whole new header: the Refuse and Done helpers and 48 calculators), gated with every mutant the tool generates (--max 3000 and --max-per-line 100, both above the candidate count, so nothing is sampled out) in five line ranges of the same file. All five ranges (22-120, 121-250, 251-390, 391-500, 501-640) were gated at the commit 4f2ebdffd, which holds the header, the data table and the tests as delivered (seed 6619); earlier tuning runs used seeds 3187, 4021, 5107, 7213 and 9461. Survivors are labelled in revit_splitb_survivor_labels.json.",
   "tests_run": "all 59 tests of the family",
   "groups": [
    {
@@ -206,6 +206,10 @@
      "text": "a remainder is dropped"
     },
     {
+     "id": "c4",
+     "text": "a ratio up to 1e-9 below a whole number counts as that whole number"
+    },
+    {
      "id": "c3",
      "text": "refusals"
     }
@@ -234,6 +238,10 @@
      "text": "bar length is the length less two covers"
     },
     {
+     "id": "c4",
+     "text": "a ratio up to 1e-9 below a whole number counts as that whole number"
+    },
+    {
      "id": "c3",
      "text": "refusals"
     }
@@ -260,6 +268,10 @@
     {
      "id": "c2",
      "text": "cover that uses the whole width leaves one bar"
+    },
+    {
+     "id": "c4",
+     "text": "a ratio up to 1e-9 below a whole number counts as that whole number"
     },
     {
      "id": "c3",
@@ -1410,6 +1422,10 @@
     {
      "id": "c2",
      "text": "rounded up"
+    },
+    {
+     "id": "c4",
+     "text": "a ratio up to 1e-9 above a whole number is not rounded up"
     },
     {
      "id": "c3",

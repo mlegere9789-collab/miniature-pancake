@@ -11,15 +11,6 @@
  {
   "gate": "plan_and_services_a",
   "file": "dino8-kernel/include/dino8/kernel/revit_splitb.h",
-  "line": 126,
-  "operator": "relational",
-  "mutation": "< -> <=",
-  "label": "outside the claim",
-  "reason": "the test differs only when n*stock-(n-1)*lap equals length-1e-9 exactly in double arithmetic; the claim is the whole-number piece count within the slack, pinned on both sides of the slack by cases, not at the exact bit pattern"
- },
- {
-  "gate": "plan_and_services_a",
-  "file": "dino8-kernel/include/dino8/kernel/revit_splitb.h",
   "line": 144,
   "operator": "arith",
   "mutation": "+= -> -=",
