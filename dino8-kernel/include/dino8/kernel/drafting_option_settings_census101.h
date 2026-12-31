@@ -27,7 +27,7 @@ using ms::MkWhole;
 inline std::vector<ms::Spec> BuildRegistry() {
   return {
       MkChoice("sysvar.legacy_conversion_mode", {"no_convert", "materials", "lights", "both"}, "both"),
-      MkReal("sysvar.annotation_scale_value", 1.0, 0.0, 1000000.0, true),
+      MkReal("sysvar.annotation_scale_value", 1.0, 0.0001, 1000000.0, true),
       MkWhole("sysvar.tolerance_zero_suppression", 0, 0, 3),
       MkText("sysvar.drag_visual_style", "Wireframe", 64, false),
       MkSwitch("sysvar.xref_highlight_on_select", true),
@@ -40,7 +40,7 @@ inline std::vector<ms::Spec> BuildRegistry() {
       MkChoice("sysvar.start_page_mode", {"hidden", "shown", "on_demand"}, "shown"),
       MkChoice("sysvar.log_text_encoding", {"ansi", "utf8", "utf16le", "utf16be"}, "utf8"),
       MkWhole("sysvar.time_zone_minutes", 0, -720, 840),
-      MkReal("sysvar.trace_width", 0.05, 0.0, 1000000.0, true),
+      MkReal("sysvar.trace_width", 0.05, 0.0, 1000000.0, false),
       MkText("sysvar.trusted_domains", "", 1024, true),
       MkText("sysvar.ucs_base_name", "World", 64, false),
       MkWhole("sysvar.undo_control", 5, 0, 31),

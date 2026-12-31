@@ -30,7 +30,7 @@ TOKEN = {}
 # (row suffix, key, kind, default, params): Dino 8's own definitions taken from the meaning of each row text.
 _T = [
     ("0195", "sysvar.legacy_conversion_mode", "c", "both", ["no_convert", "materials", "lights", "both"]),
-    ("0229", "sysvar.annotation_scale_value", "r", 1.0, (0.0, 1000000.0, True)),
+    ("0229", "sysvar.annotation_scale_value", "r", 1.0, (0.0001, 1000000.0, True)),
     ("0323", "sysvar.tolerance_zero_suppression", "i", 0, (0, 3)),
     ("0331", "sysvar.drag_visual_style", "t", "Wireframe", (64, False)),
     ("0342", "sysvar.xref_highlight_on_select", "b", True, None),
@@ -43,7 +43,7 @@ _T = [
     ("0551", "sysvar.start_page_mode", "c", "shown", ["hidden", "shown", "on_demand"]),
     ("0564", "sysvar.log_text_encoding", "c", "utf8", ["ansi", "utf8", "utf16le", "utf16be"]),
     ("0565", "sysvar.time_zone_minutes", "i", 0, (-720, 840)),
-    ("0570", "sysvar.trace_width", "r", 0.05, (0.0, 1000000.0, True)),
+    ("0570", "sysvar.trace_width", "r", 0.05, (0.0, 1000000.0, False)),
     ("0577", "sysvar.trusted_domains", "t", "", (1024, True)),
     ("0583", "sysvar.ucs_base_name", "t", "World", (64, False)),
     ("0590", "sysvar.undo_control", "i", 5, (0, 31)),

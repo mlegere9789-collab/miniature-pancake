@@ -45,8 +45,8 @@
   "split_id": "D8-AUTOCAD-SPLITB-3931",
   "test": "extra::FamCensusOneHundredOneSysvarAnnotationScaleValue",
   "program": "autocad",
-  "op": "the drafting and system option sysvar.annotation_scale_value as a decimal number above 0 up to 1000000, default 1",
-  "statement": "Dino 8 keeps the CANNOSCALEVALUE system variable (value of the current annotation scale) as the drafting and system option sysvar.annotation_scale_value, a decimal number above 0 up to 1000000, default 1: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload (for every accepted text offered), and undoes and redoes each change.",
+  "op": "the drafting and system option sysvar.annotation_scale_value as a decimal number above 0.0001 up to 1000000, default 1",
+  "statement": "Dino 8 keeps the CANNOSCALEVALUE system variable (value of the current annotation scale) as the drafting and system option sysvar.annotation_scale_value, a decimal number above 0.0001 up to 1000000, default 1: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload (for every accepted text offered), and undoes and redoes each change.",
   "corpus": "fam_censusonehundredone_tests.cpp: sysvar.annotation_scale_value offered the oracle's accepted and refused texts, saved and reloaded, loaded from 24 settings texts (including two lines for the key with distinct values, the later one wanted, a refused later line, and four texts with two to five bad lines of mixed kinds: no equals sign, unknown key, refused value), and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
@@ -79,7 +79,7 @@
    }
   ],
   "rest": "what the setting does to the viewport picture or to an edit (value of the current annotation scale), the reference application's own panel, values, ranges, defaults and file format, and equality of any displayed or edited result with it",
-  "notes": "P2 census101 2026-12-31: test extra::FamCensusOneHundredOneSysvarAnnotationScaleValue in dino8-kernel/tests/extra/fam_censusonehundredone_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredone.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the drafting and system option sysvar.annotation_scale_value as a decimal number above 0 up to 1000000, default 1, remainder in open row D8-AUTOCAD-SPLITB-3931"
+  "notes": "P2 census101 2026-12-31: test extra::FamCensusOneHundredOneSysvarAnnotationScaleValue in dino8-kernel/tests/extra/fam_censusonehundredone_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredone.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the drafting and system option sysvar.annotation_scale_value as a decimal number above 0.0001 up to 1000000, default 1, remainder in open row D8-AUTOCAD-SPLITB-3931"
  },
  {
   "id": "D8-AUTOCAD-CENSUS-0323",
@@ -578,8 +578,8 @@
   "split_id": "D8-AUTOCAD-SPLITB-3944",
   "test": "extra::FamCensusOneHundredOneSysvarTraceWidth",
   "program": "autocad",
-  "op": "the drafting and system option sysvar.trace_width as a decimal number above 0 up to 1000000, default 0.05",
-  "statement": "Dino 8 keeps the TRACEWID system variable (default trace width) as the drafting and system option sysvar.trace_width, a decimal number above 0 up to 1000000, default 0.05: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload (for every accepted text offered), and undoes and redoes each change.",
+  "op": "the drafting and system option sysvar.trace_width as a decimal number from 0 up to 1000000, default 0.05",
+  "statement": "Dino 8 keeps the TRACEWID system variable (default trace width) as the drafting and system option sysvar.trace_width, a decimal number from 0 up to 1000000, default 0.05: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload (for every accepted text offered), and undoes and redoes each change.",
   "corpus": "fam_censusonehundredone_tests.cpp: sysvar.trace_width offered the oracle's accepted and refused texts, saved and reloaded, loaded from 24 settings texts (including two lines for the key with distinct values, the later one wanted, a refused later line, and four texts with two to five bad lines of mixed kinds: no equals sign, unknown key, refused value), and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
@@ -612,7 +612,7 @@
    }
   ],
   "rest": "what the setting does to the viewport picture or to an edit (default trace width), the reference application's own panel, values, ranges, defaults and file format, and equality of any displayed or edited result with it",
-  "notes": "P2 census101 2026-12-31: test extra::FamCensusOneHundredOneSysvarTraceWidth in dino8-kernel/tests/extra/fam_censusonehundredone_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredone.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the drafting and system option sysvar.trace_width as a decimal number above 0 up to 1000000, default 0.05, remainder in open row D8-AUTOCAD-SPLITB-3944"
+  "notes": "P2 census101 2026-12-31: test extra::FamCensusOneHundredOneSysvarTraceWidth in dino8-kernel/tests/extra/fam_censusonehundredone_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredone.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the drafting and system option sysvar.trace_width as a decimal number from 0 up to 1000000, default 0.05, remainder in open row D8-AUTOCAD-SPLITB-3944"
  },
  {
   "id": "D8-AUTOCAD-CENSUS-0577",
