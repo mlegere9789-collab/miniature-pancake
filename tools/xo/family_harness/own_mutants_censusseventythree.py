@@ -177,7 +177,7 @@ def main():
         new_lines = list(lines2)
         new_lines[pn[0]] = lines2[pn[0]].replace("%.10g", lit)
         rounds.append((name, new_lines, {rid: (pn[0] + 1, lines2[pn[0]].strip(), new_lines[pn[0]].strip()) for rid in real_rows}, H2))
-    short = [(r["id"], re.search(r"the (\S+) key chord", r["statement"]) or re.search(r"binds the (\S+) key chord", r["statement"])) for r in rows if "key chord" in r["statement"]]
+    short = [(r["id"], re.search(r"the (\S+) key chord", r["statement"]) or re.search(r"binds the (\S+) key chord", r["statement"])) for r in rows if "binds the" in r["statement"]]
     dl = [n for n, l in enumerate(lines) if l.strip().startswith("static const std::vector<std::pair<std::string, std::string>> k = {")]
     assert len(dl) == 1
     for rname, fn in (("default chord changed", lambda ch, cmd, l: l.replace('"%s"' % ch, '"Ctrl+Alt+Shift+F12"', 1)),
