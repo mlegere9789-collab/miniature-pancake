@@ -60,7 +60,7 @@ inline std::vector<base::Spec> BuildRegistry() {
       MkSwitch("physics.particles.hair_dynamics", false),
       MkText("physics.particles.density_group", "Density", 64, false),
       MkChoice("physics.boids.rule", {"goal", "avoid", "avoid_collision", "separate", "flock", "follow_leader", "average_speed", "fight"}, "separate"),
-      MkWhole("physics.boids.state_count", 1, 1, 32),
+      MkText("physics.particles.texture_slot", "", 64, true),
       MkChoice("prefs.system.compute_device", {"none", "cuda", "optix", "hip", "oneapi", "metal"}, "none"),
       MkChoice("prefs.system.audio_backend", {"none", "sdl", "openal", "jack", "pulse", "wasapi", "coreaudio"}, "none"),
       MkChoice("prefs.system.audio_sample_format", {"u8", "s16", "s24", "s32", "float32", "float64"}, "s16"),

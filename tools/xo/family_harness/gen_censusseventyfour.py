@@ -73,7 +73,7 @@ SPEC = [
     ("0377", "physics.particles.hair_dynamics", "b", False, None),
     ("0378", "physics.particles.density_group", "t", "Density", (64, False)),
     ("0380", "physics.boids.rule", "c", "separate", ["goal", "avoid", "avoid_collision", "separate", "flock", "follow_leader", "average_speed", "fight"]),
-    ("0381", "physics.boids.state_count", "i", 1, (1, 32)),
+    ("0379", "physics.particles.texture_slot", "t", "", (64, True)),
     ("1166", "prefs.system.compute_device", "c", "none", ["none", "cuda", "optix", "hip", "oneapi", "metal"]),
     ("1167", "prefs.system.compute_device", "c", "none", ["none", "cuda", "optix", "hip", "oneapi", "metal"]),
     ("1168", "prefs.system.compute_device", "c", "none", ["none", "cuda", "optix", "hip", "oneapi", "metal"]),

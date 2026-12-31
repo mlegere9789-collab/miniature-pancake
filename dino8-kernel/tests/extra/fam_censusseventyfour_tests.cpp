@@ -789,19 +789,19 @@ D8_EXTRA_TEST(FamCensusSeventyFourPhysicsBoidsRule) {
   fam_censusseventyfour::CheckUndoRedo("D8-BLENDER-CENSUS-0380");
 }
 
-D8_EXTRA_TEST(FamCensusSeventyFourPhysicsBoidsStateCount) {
-  // clause: D8-BLENDER-CENSUS-0381 c1
-  fam_censusseventyfour::CheckDeclared("D8-BLENDER-CENSUS-0381");
-  // clause: D8-BLENDER-CENSUS-0381 c2
-  fam_censusseventyfour::CheckAccepts("D8-BLENDER-CENSUS-0381");
-  // clause: D8-BLENDER-CENSUS-0381 c3
-  fam_censusseventyfour::CheckRefuses("D8-BLENDER-CENSUS-0381");
-  // clause: D8-BLENDER-CENSUS-0381 c4
-  fam_censusseventyfour::CheckSaveReload("D8-BLENDER-CENSUS-0381");
-  // clause: D8-BLENDER-CENSUS-0381 c5
-  fam_censusseventyfour::CheckLoad("D8-BLENDER-CENSUS-0381");
-  // clause: D8-BLENDER-CENSUS-0381 c6
-  fam_censusseventyfour::CheckUndoRedo("D8-BLENDER-CENSUS-0381");
+D8_EXTRA_TEST(FamCensusSeventyFourPhysicsParticlesTextureSlot) {
+  // clause: D8-BLENDER-CENSUS-0379 c1
+  fam_censusseventyfour::CheckDeclared("D8-BLENDER-CENSUS-0379");
+  // clause: D8-BLENDER-CENSUS-0379 c2
+  fam_censusseventyfour::CheckAccepts("D8-BLENDER-CENSUS-0379");
+  // clause: D8-BLENDER-CENSUS-0379 c3
+  fam_censusseventyfour::CheckRefuses("D8-BLENDER-CENSUS-0379");
+  // clause: D8-BLENDER-CENSUS-0379 c4
+  fam_censusseventyfour::CheckSaveReload("D8-BLENDER-CENSUS-0379");
+  // clause: D8-BLENDER-CENSUS-0379 c5
+  fam_censusseventyfour::CheckLoad("D8-BLENDER-CENSUS-0379");
+  // clause: D8-BLENDER-CENSUS-0379 c6
+  fam_censusseventyfour::CheckUndoRedo("D8-BLENDER-CENSUS-0379");
 }
 
 D8_EXTRA_TEST(FamCensusSeventyFourPrefsSystemComputeDevice) {

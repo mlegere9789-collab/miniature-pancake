@@ -2109,13 +2109,13 @@
   "notes": "P2 census74 2026-12-30: test extra::FamCensusSeventyFourPhysicsBoidsRule in dino8-kernel/tests/extra/fam_censusseventyfour_tests.cpp, tables from tools/xo/family_harness/gen_censusseventyfour.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting physics.boids.rule as one of the words goal, avoid, avoid_collision, separate, flock, follow_leader, average_speed, fight (any letter case), default separate, remainder in open row D8-BLENDER-SPLITB-0249"
  },
  {
-  "id": "D8-BLENDER-CENSUS-0381",
+  "id": "D8-BLENDER-CENSUS-0379",
   "split_id": "D8-BLENDER-SPLITB-0250",
-  "test": "extra::FamCensusSeventyFourPhysicsBoidsStateCount",
+  "test": "extra::FamCensusSeventyFourPhysicsParticlesTextureSlot",
   "program": "blender",
-  "op": "the model setting physics.boids.state_count as a whole number from 1 to 32, default 1",
-  "statement": "Dino 8 keeps the Boid States setting (states of boid behaviour) as the model setting physics.boids.state_count, a whole number from 1 to 32, default 1: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusseventyfour_tests.cpp: physics.boids.state_count offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "op": "the model setting physics.particles.texture_slot as text of at most 64 bytes with blanks around it removed, no control characters, an empty text is accepted, default \"\"",
+  "statement": "Dino 8 keeps the Particle Textures setting (textures controlling particle attributes) as the model setting physics.particles.texture_slot, text of at most 64 bytes with blanks around it removed, no control characters, an empty text is accepted, default \"\": it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "corpus": "fam_censusseventyfour_tests.cpp: physics.particles.texture_slot offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
    "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
@@ -2146,8 +2146,8 @@
     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
    }
   ],
-  "rest": "what the setting does in the application (states of boid behaviour), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census74 2026-12-30: test extra::FamCensusSeventyFourPhysicsBoidsStateCount in dino8-kernel/tests/extra/fam_censusseventyfour_tests.cpp, tables from tools/xo/family_harness/gen_censusseventyfour.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting physics.boids.state_count as a whole number from 1 to 32, default 1, remainder in open row D8-BLENDER-SPLITB-0250"
+  "rest": "what the setting does in the application (textures controlling particle attributes), the reference application's own panel, values, ranges and defaults, and its own file format",
+  "notes": "P2 census74 2026-12-30: test extra::FamCensusSeventyFourPhysicsParticlesTextureSlot in dino8-kernel/tests/extra/fam_censusseventyfour_tests.cpp, tables from tools/xo/family_harness/gen_censusseventyfour.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting physics.particles.texture_slot as text of at most 64 bytes with blanks around it removed, no control characters, an empty text is accepted, default \"\", remainder in open row D8-BLENDER-SPLITB-0250"
  },
  {
   "id": "D8-BLENDER-CENSUS-1166",
