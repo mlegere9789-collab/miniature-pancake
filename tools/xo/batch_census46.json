@@ -1,0 +1,1762 @@
+{
+ "batch_id": "p2-census46",
+ "branch": "w0-p2-census46",
+ "scope_note": "These credits cover 60 AutoCAD census rows that name a system variable (display and navigation, visual style, mesh conversion, dimension style, interface and name settings), rewritten into measurable clauses (declared values accepted, everything else refused with a message, save and reload, undo and redo) and pinned by tables from an independent Python model of a declared settings table; none claims equality with the reference application",
+ "claim_map": {
+  "file": "dino8-kernel/include/dino8/kernel/cad2d_census46_values.h",
+  "note": "Claimed code: the whole header (the spec builders, ParseWhole, ParseReal, PrintableText, Normalise, EscapeLine, UnescapeLine, the Table class and the six registries, whose lines are one push_back per declared setting so every range, default and kind literal is a mutation site), gated with every mutant the tool generates for it (max per line 1000, all lines 1-334, none left out); survivors are labelled in tools/xo/family_harness/censusfortysix_survivor_labels.json.",
+  "tests_run": "all 60 tests of the family against the gate",
+  "groups": [
+   {
+    "gate": "parity/qc/w0_p2_census46_gate/whole.json",
+    "file": "dino8-kernel/include/dino8/kernel/cad2d_census46_values.h",
+    "lines": "1-334",
+    "what": "all of the header: builders, parsers, Normalise, escape functions, Table, the six registries",
+    "rows": [
+     "D8-AUTOCAD-CENSUS-0449",
+     "D8-AUTOCAD-CENSUS-0455",
+     "D8-AUTOCAD-CENSUS-0457",
+     "D8-AUTOCAD-CENSUS-0451",
+     "D8-AUTOCAD-CENSUS-0452",
+     "D8-AUTOCAD-CENSUS-0625",
+     "D8-AUTOCAD-CENSUS-0627",
+     "D8-AUTOCAD-CENSUS-0626",
+     "D8-AUTOCAD-CENSUS-0641",
+     "D8-AUTOCAD-CENSUS-0373",
+     "D8-AUTOCAD-CENSUS-0633",
+     "D8-AUTOCAD-CENSUS-0595",
+     "D8-AUTOCAD-CENSUS-0598",
+     "D8-AUTOCAD-CENSUS-0599",
+     "D8-AUTOCAD-CENSUS-0602",
+     "D8-AUTOCAD-CENSUS-0606",
+     "D8-AUTOCAD-CENSUS-0622",
+     "D8-AUTOCAD-CENSUS-0605",
+     "D8-AUTOCAD-CENSUS-0611",
+     "D8-AUTOCAD-CENSUS-0620",
+     "D8-AUTOCAD-CENSUS-0621",
+     "D8-AUTOCAD-CENSUS-0526",
+     "D8-AUTOCAD-CENSUS-0527",
+     "D8-AUTOCAD-CENSUS-0348",
+     "D8-AUTOCAD-CENSUS-0349",
+     "D8-AUTOCAD-CENSUS-0350",
+     "D8-AUTOCAD-CENSUS-0351",
+     "D8-AUTOCAD-CENSUS-0352",
+     "D8-AUTOCAD-CENSUS-0354",
+     "D8-AUTOCAD-CENSUS-0355",
+     "D8-AUTOCAD-CENSUS-0353",
+     "D8-AUTOCAD-CENSUS-0534",
+     "D8-AUTOCAD-CENSUS-0535",
+     "D8-AUTOCAD-CENSUS-0424",
+     "D8-AUTOCAD-CENSUS-0425",
+     "D8-AUTOCAD-CENSUS-0276",
+     "D8-AUTOCAD-CENSUS-0281",
+     "D8-AUTOCAD-CENSUS-0287",
+     "D8-AUTOCAD-CENSUS-0288",
+     "D8-AUTOCAD-CENSUS-0293",
+     "D8-AUTOCAD-CENSUS-0299",
+     "D8-AUTOCAD-CENSUS-0304",
+     "D8-AUTOCAD-CENSUS-0305",
+     "D8-AUTOCAD-CENSUS-0307",
+     "D8-AUTOCAD-CENSUS-0325",
+     "D8-AUTOCAD-CENSUS-0529",
+     "D8-AUTOCAD-CENSUS-0572",
+     "D8-AUTOCAD-CENSUS-0573",
+     "D8-AUTOCAD-CENSUS-0574",
+     "D8-AUTOCAD-CENSUS-0566",
+     "D8-AUTOCAD-CENSUS-0561",
+     "D8-AUTOCAD-CENSUS-0359",
+     "D8-AUTOCAD-CENSUS-0360",
+     "D8-AUTOCAD-CENSUS-0334",
+     "D8-AUTOCAD-CENSUS-0337",
+     "D8-AUTOCAD-CENSUS-0338",
+     "D8-AUTOCAD-CENSUS-0405",
+     "D8-AUTOCAD-CENSUS-0240",
+     "D8-AUTOCAD-CENSUS-0254",
+     "D8-AUTOCAD-CENSUS-0500"
+    ]
+   }
+  ]
+ },
+ "rows": [
+  {
+   "id": "D8-AUTOCAD-CENSUS-0449",
+   "tests": [
+    "extra::FamCensusFortySixNavbardisplay"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the display and navigation system variable NAVBARDISPLAY is declared as a switch holding 0 or 1 with default 1: every declared value is accepted and stored in its canonical text (5 accepted texts), 14 other texts are refused with a message that names NAVBARDISPLAY and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other variable"
+    },
+    {
+     "id": "c2",
+     "text": "the variables save to text (one line per variable in declaration order, a backslash doubled) and load back to the same state, an unnamed variable takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+    },
+    {
+     "id": "c3",
+     "text": "changes of NAVBARDISPLAY are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census46_gate/whole.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-9601"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-0455",
+   "tests": [
+    "extra::FamCensusFortySixNavvcubedisplay"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the display and navigation system variable NAVVCUBEDISPLAY is declared as a whole number from 0 to 3 with default 3: every declared value is accepted and stored in its canonical text (7 accepted texts), 14 other texts are refused with a message that names NAVVCUBEDISPLAY and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other variable"
+    },
+    {
+     "id": "c2",
+     "text": "the variables save to text (one line per variable in declaration order, a backslash doubled) and load back to the same state, an unnamed variable takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+    },
+    {
+     "id": "c3",
+     "text": "changes of NAVVCUBEDISPLAY are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census46_gate/whole.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-9602"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-0457",
+   "tests": [
+    "extra::FamCensusFortySixNavvcubeopacity"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the display and navigation system variable NAVVCUBEOPACITY is declared as a whole number from 0 to 100 with default 50: every declared value is accepted and stored in its canonical text (8 accepted texts), 14 other texts are refused with a message that names NAVVCUBEOPACITY and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other variable"
+    },
+    {
+     "id": "c2",
+     "text": "the variables save to text (one line per variable in declaration order, a backslash doubled) and load back to the same state, an unnamed variable takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+    },
+    {
+     "id": "c3",
+     "text": "changes of NAVVCUBEOPACITY are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census46_gate/whole.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-9603"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-0451",
+   "tests": [
+    "extra::FamCensusFortySixNavswheelopacitybig"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the display and navigation system variable NAVSWHEELOPACITYBIG is declared as a whole number from 0 to 100 with default 50: every declared value is accepted and stored in its canonical text (8 accepted texts), 14 other texts are refused with a message that names NAVSWHEELOPACITYBIG and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other variable"
+    },
+    {
+     "id": "c2",
+     "text": "the variables save to text (one line per variable in declaration order, a backslash doubled) and load back to the same state, an unnamed variable takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+    },
+    {
+     "id": "c3",
+     "text": "changes of NAVSWHEELOPACITYBIG are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census46_gate/whole.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-9604"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-0452",
+   "tests": [
+    "extra::FamCensusFortySixNavswheelopacitymini"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the display and navigation system variable NAVSWHEELOPACITYMINI is declared as a whole number from 0 to 100 with default 50: every declared value is accepted and stored in its canonical text (8 accepted texts), 14 other texts are refused with a message that names NAVSWHEELOPACITYMINI and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other variable"
+    },
+    {
+     "id": "c2",
+     "text": "the variables save to text (one line per variable in declaration order, a backslash doubled) and load back to the same state, an unnamed variable takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+    },
+    {
+     "id": "c3",
+     "text": "changes of NAVSWHEELOPACITYMINI are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census46_gate/whole.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-9605"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-0625",
+   "tests": [
+    "extra::FamCensusFortySixVtduration"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the display and navigation system variable VTDURATION is declared as a whole number from 0 to 5000 with default 750: every declared value is accepted and stored in its canonical text (10 accepted texts), 14 other texts are refused with a message that names VTDURATION and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other variable"
+    },
+    {
+     "id": "c2",
+     "text": "the variables save to text (one line per variable in declaration order, a backslash doubled) and load back to the same state, an unnamed variable takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+    },
+    {
+     "id": "c3",
+     "text": "changes of VTDURATION are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census46_gate/whole.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-9606"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-0627",
+   "tests": [
+    "extra::FamCensusFortySixVtfps"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the display and navigation system variable VTFPS is declared as a whole number from 1 to 30 with default 7: every declared value is accepted and stored in its canonical text (8 accepted texts), 14 other texts are refused with a message that names VTFPS and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other variable"
+    },
+    {
+     "id": "c2",
+     "text": "the variables save to text (one line per variable in declaration order, a backslash doubled) and load back to the same state, an unnamed variable takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+    },
+    {
+     "id": "c3",
+     "text": "changes of VTFPS are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census46_gate/whole.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-9607"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-0626",
+   "tests": [
+    "extra::FamCensusFortySixVtenable"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the display and navigation system variable VTENABLE is declared as a whole number from 0 to 7 with default 3: every declared value is accepted and stored in its canonical text (8 accepted texts), 14 other texts are refused with a message that names VTENABLE and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other variable"
+    },
+    {
+     "id": "c2",
+     "text": "the variables save to text (one line per variable in declaration order, a backslash doubled) and load back to the same state, an unnamed variable takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+    },
+    {
+     "id": "c3",
+     "text": "changes of VTENABLE are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census46_gate/whole.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-9608"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-0641",
+   "tests": [
+    "extra::FamCensusFortySixZoomfactor"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the display and navigation system variable ZOOMFACTOR is declared as a whole number from 3 to 100 with default 60: every declared value is accepted and stored in its canonical text (7 accepted texts), 14 other texts are refused with a message that names ZOOMFACTOR and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other variable"
+    },
+    {
+     "id": "c2",
+     "text": "the variables save to text (one line per variable in declaration order, a backslash doubled) and load back to the same state, an unnamed variable takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+    },
+    {
+     "id": "c3",
+     "text": "changes of ZOOMFACTOR are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census46_gate/whole.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-9609"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-0373",
+   "tests": [
+    "extra::FamCensusFortySixGlobalopacity"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the display and navigation system variable GLOBALOPACITY is declared as a number from 0 to 100 with default 100: every declared value is accepted and stored in its canonical text (15 accepted texts), 16 other texts are refused with a message that names GLOBALOPACITY and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other variable"
+    },
+    {
+     "id": "c2",
+     "text": "the variables save to text (one line per variable in declaration order, a backslash doubled) and load back to the same state, an unnamed variable takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+    },
+    {
+     "id": "c3",
+     "text": "changes of GLOBALOPACITY are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census46_gate/whole.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-9610"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-0633",
+   "tests": [
+    "extra::FamCensusFortySixWorldview"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the display and navigation system variable WORLDVIEW is declared as a switch holding 0 or 1 with default 1: every declared value is accepted and stored in its canonical text (5 accepted texts), 14 other texts are refused with a message that names WORLDVIEW and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other variable"
+    },
+    {
+     "id": "c2",
+     "text": "the variables save to text (one line per variable in declaration order, a backslash doubled) and load back to the same state, an unnamed variable takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+    },
+    {
+     "id": "c3",
+     "text": "changes of WORLDVIEW are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census46_gate/whole.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-9611"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-0595",
+   "tests": [
+    "extra::FamCensusFortySixVprotateassoc"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the display and navigation system variable VPROTATEASSOC is declared as a switch holding 0 or 1 with default 1: every declared value is accepted and stored in its canonical text (5 accepted texts), 14 other texts are refused with a message that names VPROTATEASSOC and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other variable"
+    },
+    {
+     "id": "c2",
+     "text": "the variables save to text (one line per variable in declaration order, a backslash doubled) and load back to the same state, an unnamed variable takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+    },
+    {
+     "id": "c3",
+     "text": "changes of VPROTATEASSOC are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census46_gate/whole.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-9612"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-0598",
+   "tests": [
+    "extra::FamCensusFortySixVsedgejitter"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the visual style system variable VSEDGEJITTER is declared as a whole number from 1 to 3 with default 2: every declared value is accepted and stored in its canonical text (4 accepted texts), 14 other texts are refused with a message that names VSEDGEJITTER and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other variable"
+    },
+    {
+     "id": "c2",
+     "text": "the variables save to text (one line per variable in declaration order, a backslash doubled) and load back to the same state, an unnamed variable takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+    },
+    {
+     "id": "c3",
+     "text": "changes of VSEDGEJITTER are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census46_gate/whole.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-9613"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-0599",
+   "tests": [
+    "extra::FamCensusFortySixVsedgelex"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the visual style system variable VSEDGELEX is declared as a whole number from 1 to 100 with default 6: every declared value is accepted and stored in its canonical text (7 accepted texts), 14 other texts are refused with a message that names VSEDGELEX and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other variable"
+    },
+    {
+     "id": "c2",
+     "text": "the variables save to text (one line per variable in declaration order, a backslash doubled) and load back to the same state, an unnamed variable takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+    },
+    {
+     "id": "c3",
+     "text": "changes of VSEDGELEX are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census46_gate/whole.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-9614"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-0602",
+   "tests": [
+    "extra::FamCensusFortySixVsedgesmooth"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the visual style system variable VSEDGESMOOTH is declared as a whole number from 0 to 180 with default 60: every declared value is accepted and stored in its canonical text (10 accepted texts), 14 other texts are refused with a message that names VSEDGESMOOTH and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other variable"
+    },
+    {
+     "id": "c2",
+     "text": "the variables save to text (one line per variable in declaration order, a backslash doubled) and load back to the same state, an unnamed variable takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+    },
+    {
+     "id": "c3",
+     "text": "changes of VSEDGESMOOTH are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census46_gate/whole.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-9615"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-0606",
+   "tests": [
+    "extra::FamCensusFortySixVshalogap"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the visual style system variable VSHALOGAP is declared as a whole number from 0 to 100 with default 0: every declared value is accepted and stored in its canonical text (8 accepted texts), 14 other texts are refused with a message that names VSHALOGAP and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other variable"
+    },
+    {
+     "id": "c2",
+     "text": "the variables save to text (one line per variable in declaration order, a backslash doubled) and load back to the same state, an unnamed variable takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+    },
+    {
+     "id": "c3",
+     "text": "changes of VSHALOGAP are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census46_gate/whole.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-9616"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-0622",
+   "tests": [
+    "extra::FamCensusFortySixVssilhwidth"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the visual style system variable VSSILHWIDTH is declared as a whole number from 0 to 25 with default 5: every declared value is accepted and stored in its canonical text (10 accepted texts), 14 other texts are refused with a message that names VSSILHWIDTH and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other variable"
+    },
+    {
+     "id": "c2",
+     "text": "the variables save to text (one line per variable in declaration order, a backslash doubled) and load back to the same state, an unnamed variable takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+    },
+    {
+     "id": "c3",
+     "text": "changes of VSSILHWIDTH are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census46_gate/whole.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-9617"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-0605",
+   "tests": [
+    "extra::FamCensusFortySixVsfaceopacity"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the visual style system variable VSFACEOPACITY is declared as a number from -100 to 100 with default 0: every declared value is accepted and stored in its canonical text (15 accepted texts), 16 other texts are refused with a message that names VSFACEOPACITY and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other variable"
+    },
+    {
+     "id": "c2",
+     "text": "the variables save to text (one line per variable in declaration order, a backslash doubled) and load back to the same state, an unnamed variable takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+    },
+    {
+     "id": "c3",
+     "text": "changes of VSFACEOPACITY are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census46_gate/whole.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-9618"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-0611",
+   "tests": [
+    "extra::FamCensusFortySixVsisoontop"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the visual style system variable VSISOONTOP is declared as a switch holding 0 or 1 with default 0: every declared value is accepted and stored in its canonical text (5 accepted texts), 14 other texts are refused with a message that names VSISOONTOP and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other variable"
+    },
+    {
+     "id": "c2",
+     "text": "the variables save to text (one line per variable in declaration order, a backslash doubled) and load back to the same state, an unnamed variable takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+    },
+    {
+     "id": "c3",
+     "text": "changes of VSISOONTOP are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census46_gate/whole.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-9619"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-0620",
+   "tests": [
+    "extra::FamCensusFortySixVsshadows"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the visual style system variable VSSHADOWS is declared as one of off, ground, full with default off: every declared value is accepted and stored in its canonical text (3 accepted texts), 7 other texts are refused with a message that names VSSHADOWS and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other variable"
+    },
+    {
+     "id": "c2",
+     "text": "the variables save to text (one line per variable in declaration order, a backslash doubled) and load back to the same state, an unnamed variable takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+    },
+    {
+     "id": "c3",
+     "text": "changes of VSSHADOWS are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census46_gate/whole.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-9620"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-0621",
+   "tests": [
+    "extra::FamCensusFortySixVssilhedges"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the visual style system variable VSSILHEDGES is declared as a switch holding 0 or 1 with default 1: every declared value is accepted and stored in its canonical text (5 accepted texts), 14 other texts are refused with a message that names VSSILHEDGES and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other variable"
+    },
+    {
+     "id": "c2",
+     "text": "the variables save to text (one line per variable in declaration order, a backslash doubled) and load back to the same state, an unnamed variable takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+    },
+    {
+     "id": "c3",
+     "text": "changes of VSSILHEDGES are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census46_gate/whole.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-9621"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-0526",
+   "tests": [
+    "extra::FamCensusFortySixShadedge"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the visual style system variable SHADEDGE is declared as a whole number from 0 to 3 with default 3: every declared value is accepted and stored in its canonical text (7 accepted texts), 14 other texts are refused with a message that names SHADEDGE and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other variable"
+    },
+    {
+     "id": "c2",
+     "text": "the variables save to text (one line per variable in declaration order, a backslash doubled) and load back to the same state, an unnamed variable takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+    },
+    {
+     "id": "c3",
+     "text": "changes of SHADEDGE are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census46_gate/whole.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-9622"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-0527",
+   "tests": [
+    "extra::FamCensusFortySixShadedif"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the visual style system variable SHADEDIF is declared as a whole number from 0 to 100 with default 70: every declared value is accepted and stored in its canonical text (9 accepted texts), 14 other texts are refused with a message that names SHADEDIF and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other variable"
+    },
+    {
+     "id": "c2",
+     "text": "the variables save to text (one line per variable in declaration order, a backslash doubled) and load back to the same state, an unnamed variable takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+    },
+    {
+     "id": "c3",
+     "text": "changes of SHADEDIF are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census46_gate/whole.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-9623"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-0348",
+   "tests": [
+    "extra::FamCensusFortySixFaceterdevnormal"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the mesh conversion and loft system variable FACETERDEVNORMAL is declared as a number from 0 to 180 with default 40: every declared value is accepted and stored in its canonical text (16 accepted texts), 16 other texts are refused with a message that names FACETERDEVNORMAL and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other variable"
+    },
+    {
+     "id": "c2",
+     "text": "the variables save to text (one line per variable in declaration order, a backslash doubled) and load back to the same state, an unnamed variable takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+    },
+    {
+     "id": "c3",
+     "text": "changes of FACETERDEVNORMAL are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census46_gate/whole.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-9624"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-0349",
+   "tests": [
+    "extra::FamCensusFortySixFaceterdevsurface"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the mesh conversion and loft system variable FACETERDEVSURFACE is declared as a number from 0 to 1000 with default 0.001: every declared value is accepted and stored in its canonical text (16 accepted texts), 16 other texts are refused with a message that names FACETERDEVSURFACE and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other variable"
+    },
+    {
+     "id": "c2",
+     "text": "the variables save to text (one line per variable in declaration order, a backslash doubled) and load back to the same state, an unnamed variable takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+    },
+    {
+     "id": "c3",
+     "text": "changes of FACETERDEVSURFACE are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census46_gate/whole.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-9625"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-0350",
+   "tests": [
+    "extra::FamCensusFortySixFacetergridratio"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the mesh conversion and loft system variable FACETERGRIDRATIO is declared as a number from 0 to 100 with default 0: every declared value is accepted and stored in its canonical text (15 accepted texts), 16 other texts are refused with a message that names FACETERGRIDRATIO and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other variable"
+    },
+    {
+     "id": "c2",
+     "text": "the variables save to text (one line per variable in declaration order, a backslash doubled) and load back to the same state, an unnamed variable takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+    },
+    {
+     "id": "c3",
+     "text": "changes of FACETERGRIDRATIO are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census46_gate/whole.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-9626"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-0351",
+   "tests": [
+    "extra::FamCensusFortySixFacetermaxedgelength"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the mesh conversion and loft system variable FACETERMAXEDGELENGTH is declared as a number from 0 to 1000000 with default 0: every declared value is accepted and stored in its canonical text (15 accepted texts), 16 other texts are refused with a message that names FACETERMAXEDGELENGTH and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other variable"
+    },
+    {
+     "id": "c2",
+     "text": "the variables save to text (one line per variable in declaration order, a backslash doubled) and load back to the same state, an unnamed variable takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+    },
+    {
+     "id": "c3",
+     "text": "changes of FACETERMAXEDGELENGTH are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census46_gate/whole.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-9627"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-0352",
+   "tests": [
+    "extra::FamCensusFortySixFacetermaxgrid"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the mesh conversion and loft system variable FACETERMAXGRID is declared as a whole number from 0 to 4096 with default 4096: every declared value is accepted and stored in its canonical text (9 accepted texts), 14 other texts are refused with a message that names FACETERMAXGRID and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other variable"
+    },
+    {
+     "id": "c2",
+     "text": "the variables save to text (one line per variable in declaration order, a backslash doubled) and load back to the same state, an unnamed variable takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+    },
+    {
+     "id": "c3",
+     "text": "changes of FACETERMAXGRID are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census46_gate/whole.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-9628"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-0354",
+   "tests": [
+    "extra::FamCensusFortySixFaceterminugrid"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the mesh conversion and loft system variable FACETERMINUGRID is declared as a whole number from 0 to 1024 with default 0: every declared value is accepted and stored in its canonical text (9 accepted texts), 14 other texts are refused with a message that names FACETERMINUGRID and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other variable"
+    },
+    {
+     "id": "c2",
+     "text": "the variables save to text (one line per variable in declaration order, a backslash doubled) and load back to the same state, an unnamed variable takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+    },
+    {
+     "id": "c3",
+     "text": "changes of FACETERMINUGRID are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census46_gate/whole.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-9629"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-0355",
+   "tests": [
+    "extra::FamCensusFortySixFaceterminvgrid"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the mesh conversion and loft system variable FACETERMINVGRID is declared as a whole number from 0 to 1024 with default 0: every declared value is accepted and stored in its canonical text (9 accepted texts), 14 other texts are refused with a message that names FACETERMINVGRID and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other variable"
+    },
+    {
+     "id": "c2",
+     "text": "the variables save to text (one line per variable in declaration order, a backslash doubled) and load back to the same state, an unnamed variable takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+    },
+    {
+     "id": "c3",
+     "text": "changes of FACETERMINVGRID are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census46_gate/whole.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-9630"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-0353",
+   "tests": [
+    "extra::FamCensusFortySixFacetermeshtype"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the mesh conversion and loft system variable FACETERMESHTYPE is declared as one of mesh, legacy with default mesh: every declared value is accepted and stored in its canonical text (2 accepted texts), 7 other texts are refused with a message that names FACETERMESHTYPE and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other variable"
+    },
+    {
+     "id": "c2",
+     "text": "the variables save to text (one line per variable in declaration order, a backslash doubled) and load back to the same state, an unnamed variable takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+    },
+    {
+     "id": "c3",
+     "text": "changes of FACETERMESHTYPE are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census46_gate/whole.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-9631"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-0534",
+   "tests": [
+    "extra::FamCensusFortySixSmoothmeshgrid"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the mesh conversion and loft system variable SMOOTHMESHGRID is declared as a whole number from 0 to 4 with default 3: every declared value is accepted and stored in its canonical text (8 accepted texts), 14 other texts are refused with a message that names SMOOTHMESHGRID and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other variable"
+    },
+    {
+     "id": "c2",
+     "text": "the variables save to text (one line per variable in declaration order, a backslash doubled) and load back to the same state, an unnamed variable takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+    },
+    {
+     "id": "c3",
+     "text": "changes of SMOOTHMESHGRID are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census46_gate/whole.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-9632"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-0535",
+   "tests": [
+    "extra::FamCensusFortySixSmoothmeshmaxface"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the mesh conversion and loft system variable SMOOTHMESHMAXFACE is declared as a whole number from 1 to 10000000 with default 1000000: every declared value is accepted and stored in its canonical text (7 accepted texts), 14 other texts are refused with a message that names SMOOTHMESHMAXFACE and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other variable"
+    },
+    {
+     "id": "c2",
+     "text": "the variables save to text (one line per variable in declaration order, a backslash doubled) and load back to the same state, an unnamed variable takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+    },
+    {
+     "id": "c3",
+     "text": "changes of SMOOTHMESHMAXFACE are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census46_gate/whole.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-9633"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-0424",
+   "tests": [
+    "extra::FamCensusFortySixLoftang1"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the mesh conversion and loft system variable LOFTANG1 is declared as a number from 0 to 360 with default 90: every declared value is accepted and stored in its canonical text (16 accepted texts), 16 other texts are refused with a message that names LOFTANG1 and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other variable"
+    },
+    {
+     "id": "c2",
+     "text": "the variables save to text (one line per variable in declaration order, a backslash doubled) and load back to the same state, an unnamed variable takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+    },
+    {
+     "id": "c3",
+     "text": "changes of LOFTANG1 are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census46_gate/whole.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-9634"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-0425",
+   "tests": [
+    "extra::FamCensusFortySixLoftang2"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the mesh conversion and loft system variable LOFTANG2 is declared as a number from 0 to 360 with default 90: every declared value is accepted and stored in its canonical text (16 accepted texts), 16 other texts are refused with a message that names LOFTANG2 and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other variable"
+    },
+    {
+     "id": "c2",
+     "text": "the variables save to text (one line per variable in declaration order, a backslash doubled) and load back to the same state, an unnamed variable takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+    },
+    {
+     "id": "c3",
+     "text": "changes of LOFTANG2 are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census46_gate/whole.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-9635"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-0276",
+   "tests": [
+    "extra::FamCensusFortySixDimalttz"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the dimension style system variable DIMALTTZ is declared as a whole number from 0 to 15 with default 0: every declared value is accepted and stored in its canonical text (9 accepted texts), 14 other texts are refused with a message that names DIMALTTZ and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other variable"
+    },
+    {
+     "id": "c2",
+     "text": "the variables save to text (one line per variable in declaration order, a backslash doubled) and load back to the same state, an unnamed variable takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+    },
+    {
+     "id": "c3",
+     "text": "changes of DIMALTTZ are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census46_gate/whole.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-9636"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-0281",
+   "tests": [
+    "extra::FamCensusFortySixDimarcsym"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the dimension style system variable DIMARCSYM is declared as a whole number from 0 to 2 with default 0: every declared value is accepted and stored in its canonical text (6 accepted texts), 14 other texts are refused with a message that names DIMARCSYM and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other variable"
+    },
+    {
+     "id": "c2",
+     "text": "the variables save to text (one line per variable in declaration order, a backslash doubled) and load back to the same state, an unnamed variable takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+    },
+    {
+     "id": "c3",
+     "text": "changes of DIMARCSYM are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census46_gate/whole.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-9637"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-0287",
+   "tests": [
+    "extra::FamCensusFortySixDimblk1"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the dimension style system variable DIMBLK1 is declared as printable ASCII text of 0 to 31 characters with default empty: every declared value is accepted and stored in its canonical text (11 accepted texts), 10 other texts are refused with a message that names DIMBLK1 and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other variable"
+    },
+    {
+     "id": "c2",
+     "text": "the variables save to text (one line per variable in declaration order, a backslash doubled) and load back to the same state, an unnamed variable takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+    },
+    {
+     "id": "c3",
+     "text": "changes of DIMBLK1 are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census46_gate/whole.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-9638"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-0288",
+   "tests": [
+    "extra::FamCensusFortySixDimblk2"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the dimension style system variable DIMBLK2 is declared as printable ASCII text of 0 to 31 characters with default empty: every declared value is accepted and stored in its canonical text (11 accepted texts), 10 other texts are refused with a message that names DIMBLK2 and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other variable"
+    },
+    {
+     "id": "c2",
+     "text": "the variables save to text (one line per variable in declaration order, a backslash doubled) and load back to the same state, an unnamed variable takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+    },
+    {
+     "id": "c3",
+     "text": "changes of DIMBLK2 are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census46_gate/whole.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-9639"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-0293",
+   "tests": [
+    "extra::FamCensusFortySixDimdle"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the dimension style system variable DIMDLE is declared as a number from 0 to 1000 with default 0: every declared value is accepted and stored in its canonical text (15 accepted texts), 16 other texts are refused with a message that names DIMDLE and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other variable"
+    },
+    {
+     "id": "c2",
+     "text": "the variables save to text (one line per variable in declaration order, a backslash doubled) and load back to the same state, an unnamed variable takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+    },
+    {
+     "id": "c3",
+     "text": "changes of DIMDLE are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census46_gate/whole.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-9640"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-0299",
+   "tests": [
+    "extra::FamCensusFortySixDimldrblk"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the dimension style system variable DIMLDRBLK is declared as printable ASCII text of 0 to 31 characters with default empty: every declared value is accepted and stored in its canonical text (11 accepted texts), 10 other texts are refused with a message that names DIMLDRBLK and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other variable"
+    },
+    {
+     "id": "c2",
+     "text": "the variables save to text (one line per variable in declaration order, a backslash doubled) and load back to the same state, an unnamed variable takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+    },
+    {
+     "id": "c3",
+     "text": "changes of DIMLDRBLK are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census46_gate/whole.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-9641"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-0304",
+   "tests": [
+    "extra::FamCensusFortySixDimlwd"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the dimension style system variable DIMLWD is declared as a whole number from -3 to 211 with default -2: every declared value is accepted and stored in its canonical text (9 accepted texts), 14 other texts are refused with a message that names DIMLWD and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other variable"
+    },
+    {
+     "id": "c2",
+     "text": "the variables save to text (one line per variable in declaration order, a backslash doubled) and load back to the same state, an unnamed variable takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+    },
+    {
+     "id": "c3",
+     "text": "changes of DIMLWD are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census46_gate/whole.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-9642"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-0305",
+   "tests": [
+    "extra::FamCensusFortySixDimlwe"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the dimension style system variable DIMLWE is declared as a whole number from -3 to 211 with default -2: every declared value is accepted and stored in its canonical text (9 accepted texts), 14 other texts are refused with a message that names DIMLWE and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other variable"
+    },
+    {
+     "id": "c2",
+     "text": "the variables save to text (one line per variable in declaration order, a backslash doubled) and load back to the same state, an unnamed variable takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+    },
+    {
+     "id": "c3",
+     "text": "changes of DIMLWE are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census46_gate/whole.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-9643"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-0307",
+   "tests": [
+    "extra::FamCensusFortySixDimsah"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the dimension style system variable DIMSAH is declared as a switch holding 0 or 1 with default 0: every declared value is accepted and stored in its canonical text (5 accepted texts), 14 other texts are refused with a message that names DIMSAH and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other variable"
+    },
+    {
+     "id": "c2",
+     "text": "the variables save to text (one line per variable in declaration order, a backslash doubled) and load back to the same state, an unnamed variable takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+    },
+    {
+     "id": "c3",
+     "text": "changes of DIMSAH are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census46_gate/whole.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-9644"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-0325",
+   "tests": [
+    "extra::FamCensusFortySixDimupt"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the dimension style system variable DIMUPT is declared as a switch holding 0 or 1 with default 0: every declared value is accepted and stored in its canonical text (5 accepted texts), 14 other texts are refused with a message that names DIMUPT and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other variable"
+    },
+    {
+     "id": "c2",
+     "text": "the variables save to text (one line per variable in declaration order, a backslash doubled) and load back to the same state, an unnamed variable takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+    },
+    {
+     "id": "c3",
+     "text": "changes of DIMUPT are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census46_gate/whole.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-9645"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-0529",
+   "tests": [
+    "extra::FamCensusFortySixShortcutmenuduration"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the interface system variable SHORTCUTMENUDURATION is declared as a whole number from 0 to 10000 with default 250: every declared value is accepted and stored in its canonical text (9 accepted texts), 14 other texts are refused with a message that names SHORTCUTMENUDURATION and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other variable"
+    },
+    {
+     "id": "c2",
+     "text": "the variables save to text (one line per variable in declaration order, a backslash doubled) and load back to the same state, an unnamed variable takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+    },
+    {
+     "id": "c3",
+     "text": "changes of SHORTCUTMENUDURATION are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census46_gate/whole.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-9646"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-0572",
+   "tests": [
+    "extra::FamCensusFortySixTrayicons"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the interface system variable TRAYICONS is declared as a switch holding 0 or 1 with default 1: every declared value is accepted and stored in its canonical text (5 accepted texts), 14 other texts are refused with a message that names TRAYICONS and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other variable"
+    },
+    {
+     "id": "c2",
+     "text": "the variables save to text (one line per variable in declaration order, a backslash doubled) and load back to the same state, an unnamed variable takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+    },
+    {
+     "id": "c3",
+     "text": "changes of TRAYICONS are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census46_gate/whole.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-9647"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-0573",
+   "tests": [
+    "extra::FamCensusFortySixTraynotify"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the interface system variable TRAYNOTIFY is declared as a switch holding 0 or 1 with default 1: every declared value is accepted and stored in its canonical text (5 accepted texts), 14 other texts are refused with a message that names TRAYNOTIFY and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other variable"
+    },
+    {
+     "id": "c2",
+     "text": "the variables save to text (one line per variable in declaration order, a backslash doubled) and load back to the same state, an unnamed variable takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+    },
+    {
+     "id": "c3",
+     "text": "changes of TRAYNOTIFY are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census46_gate/whole.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-9648"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-0574",
+   "tests": [
+    "extra::FamCensusFortySixTraytimeout"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the interface system variable TRAYTIMEOUT is declared as a whole number from 0 to 10 with default 0: every declared value is accepted and stored in its canonical text (8 accepted texts), 14 other texts are refused with a message that names TRAYTIMEOUT and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other variable"
+    },
+    {
+     "id": "c2",
+     "text": "the variables save to text (one line per variable in declaration order, a backslash doubled) and load back to the same state, an unnamed variable takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+    },
+    {
+     "id": "c3",
+     "text": "changes of TRAYTIMEOUT are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census46_gate/whole.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-9649"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-0566",
+   "tests": [
+    "extra::FamCensusFortySixTooltipmerge"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the interface system variable TOOLTIPMERGE is declared as a switch holding 0 or 1 with default 0: every declared value is accepted and stored in its canonical text (5 accepted texts), 14 other texts are refused with a message that names TOOLTIPMERGE and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other variable"
+    },
+    {
+     "id": "c2",
+     "text": "the variables save to text (one line per variable in declaration order, a backslash doubled) and load back to the same state, an unnamed variable takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+    },
+    {
+     "id": "c3",
+     "text": "changes of TOOLTIPMERGE are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census46_gate/whole.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-9650"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-0561",
+   "tests": [
+    "extra::FamCensusFortySixTempoverrides"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the interface system variable TEMPOVERRIDES is declared as a switch holding 0 or 1 with default 1: every declared value is accepted and stored in its canonical text (5 accepted texts), 14 other texts are refused with a message that names TEMPOVERRIDES and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other variable"
+    },
+    {
+     "id": "c2",
+     "text": "the variables save to text (one line per variable in declaration order, a backslash doubled) and load back to the same state, an unnamed variable takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+    },
+    {
+     "id": "c3",
+     "text": "changes of TEMPOVERRIDES are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census46_gate/whole.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-9651"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-0359",
+   "tests": [
+    "extra::FamCensusFortySixFiletabpreview"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the interface system variable FILETABPREVIEW is declared as a whole number from 0 to 2 with default 1: every declared value is accepted and stored in its canonical text (6 accepted texts), 14 other texts are refused with a message that names FILETABPREVIEW and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other variable"
+    },
+    {
+     "id": "c2",
+     "text": "the variables save to text (one line per variable in declaration order, a backslash doubled) and load back to the same state, an unnamed variable takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+    },
+    {
+     "id": "c3",
+     "text": "changes of FILETABPREVIEW are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census46_gate/whole.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-9652"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-0360",
+   "tests": [
+    "extra::FamCensusFortySixFiletabthumbhover"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the interface system variable FILETABTHUMBHOVER is declared as a switch holding 0 or 1 with default 1: every declared value is accepted and stored in its canonical text (5 accepted texts), 14 other texts are refused with a message that names FILETABTHUMBHOVER and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other variable"
+    },
+    {
+     "id": "c2",
+     "text": "the variables save to text (one line per variable in declaration order, a backslash doubled) and load back to the same state, an unnamed variable takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+    },
+    {
+     "id": "c3",
+     "text": "changes of FILETABTHUMBHOVER are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census46_gate/whole.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-9653"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-0334",
+   "tests": [
+    "extra::FamCensusFortySixDtexted"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the interface system variable DTEXTED is declared as a whole number from 0 to 2 with default 2: every declared value is accepted and stored in its canonical text (6 accepted texts), 14 other texts are refused with a message that names DTEXTED and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other variable"
+    },
+    {
+     "id": "c2",
+     "text": "the variables save to text (one line per variable in declaration order, a backslash doubled) and load back to the same state, an unnamed variable takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+    },
+    {
+     "id": "c3",
+     "text": "changes of DTEXTED are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census46_gate/whole.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-9654"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-0337",
+   "tests": [
+    "extra::FamCensusFortySixDynpiformat"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the interface system variable DYNPIFORMAT is declared as one of polar, cartesian with default polar: every declared value is accepted and stored in its canonical text (2 accepted texts), 7 other texts are refused with a message that names DYNPIFORMAT and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other variable"
+    },
+    {
+     "id": "c2",
+     "text": "the variables save to text (one line per variable in declaration order, a backslash doubled) and load back to the same state, an unnamed variable takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+    },
+    {
+     "id": "c3",
+     "text": "changes of DYNPIFORMAT are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census46_gate/whole.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-9655"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-0338",
+   "tests": [
+    "extra::FamCensusFortySixDynpivis"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the interface system variable DYNPIVIS is declared as one of never, during, always with default during: every declared value is accepted and stored in its canonical text (3 accepted texts), 7 other texts are refused with a message that names DYNPIVIS and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other variable"
+    },
+    {
+     "id": "c2",
+     "text": "the variables save to text (one line per variable in declaration order, a backslash doubled) and load back to the same state, an unnamed variable takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+    },
+    {
+     "id": "c3",
+     "text": "changes of DYNPIVIS are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census46_gate/whole.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-9656"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-0405",
+   "tests": [
+    "extra::FamCensusFortySixInsname"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the name system variable INSNAME is declared as printable ASCII text of 0 to 255 characters with default empty: every declared value is accepted and stored in its canonical text (11 accepted texts), 10 other texts are refused with a message that names INSNAME and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other variable"
+    },
+    {
+     "id": "c2",
+     "text": "the variables save to text (one line per variable in declaration order, a backslash doubled) and load back to the same state, an unnamed variable takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+    },
+    {
+     "id": "c3",
+     "text": "changes of INSNAME are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census46_gate/whole.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-9657"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-0240",
+   "tests": [
+    "extra::FamCensusFortySixCmaterial"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the name system variable CMATERIAL is declared as printable ASCII text of 1 to 255 characters with default 'ByLayer': every declared value is accepted and stored in its canonical text (12 accepted texts), 11 other texts are refused with a message that names CMATERIAL and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other variable"
+    },
+    {
+     "id": "c2",
+     "text": "the variables save to text (one line per variable in declaration order, a backslash doubled) and load back to the same state, an unnamed variable takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+    },
+    {
+     "id": "c3",
+     "text": "changes of CMATERIAL are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census46_gate/whole.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-9658"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-0254",
+   "tests": [
+    "extra::FamCensusFortySixCplotstyle"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the name system variable CPLOTSTYLE is declared as printable ASCII text of 1 to 255 characters with default 'ByColor': every declared value is accepted and stored in its canonical text (12 accepted texts), 11 other texts are refused with a message that names CPLOTSTYLE and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other variable"
+    },
+    {
+     "id": "c2",
+     "text": "the variables save to text (one line per variable in declaration order, a backslash doubled) and load back to the same state, an unnamed variable takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+    },
+    {
+     "id": "c3",
+     "text": "changes of CPLOTSTYLE are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census46_gate/whole.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-9659"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-0500",
+   "tests": [
+    "extra::FamCensusFortySixQnewtemplate"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the name system variable QNEWTEMPLATE is declared as printable ASCII text of 0 to 255 characters with default empty: every declared value is accepted and stored in its canonical text (11 accepted texts), 10 other texts are refused with a message that names QNEWTEMPLATE and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other variable"
+    },
+    {
+     "id": "c2",
+     "text": "the variables save to text (one line per variable in declaration order, a backslash doubled) and load back to the same state, an unnamed variable takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+    },
+    {
+     "id": "c3",
+     "text": "changes of QNEWTEMPLATE are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census46_gate/whole.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-9660"
+   ]
+  }
+ ]
+}
