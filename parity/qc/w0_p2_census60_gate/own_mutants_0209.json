@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_tool_settings_table.h",
+"line": 57,
+"original": "ms::MkColour(\"surface.glow_colour\", \"#000000\"),",
+"mutated": "ms::MkColour(\"surface.glow_colour\", \"#100000\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_tool_settings_table.h",
+"line": 57,
+"original": "ms::MkColour(\"surface.glow_colour\", \"#000000\"),",
+"mutated": "ms::MkColour(\"surface.glow_colourx\", \"#000000\"),",
+"status": "killed",
+"round": "key renamed"
+}
+]

@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_tool_settings_table.h",
+"line": 70,
+"original": "ms::MkText(\"issue.assignee\", \"\", 64, true),",
+"mutated": "ms::MkText(\"issue.assignee\", \"X\", 64, true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_tool_settings_table.h",
+"line": 70,
+"original": "ms::MkText(\"issue.assignee\", \"\", 64, true),",
+"mutated": "ms::MkText(\"issue.assigneex\", \"\", 64, true),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_tool_settings_table.h",
+"line": 70,
+"original": "ms::MkText(\"issue.assignee\", \"\", 64, true),",
+"mutated": "ms::MkText(\"issue.assignee\", \"\", 65, true),",
+"status": "killed",
+"round": "text length limit raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_tool_settings_table.h",
+"line": 70,
+"original": "ms::MkText(\"issue.assignee\", \"\", 64, true),",
+"mutated": "ms::MkText(\"issue.assignee\", \"\", 63, true),",
+"status": "killed",
+"round": "text length limit lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_tool_settings_table.h",
+"line": 70,
+"original": "ms::MkText(\"issue.assignee\", \"\", 64, true),",
+"mutated": "ms::MkText(\"issue.assignee\", \"\", 64, false),",
+"status": "killed",
+"round": "empty text flag flipped"
+}
+]

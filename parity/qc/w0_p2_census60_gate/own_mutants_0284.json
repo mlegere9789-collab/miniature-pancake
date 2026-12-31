@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_tool_settings_table.h",
+"line": 68,
+"original": "ms::MkSwitch(\"ifc.keep_element_id\", true),",
+"mutated": "ms::MkSwitch(\"ifc.keep_element_id\", false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_tool_settings_table.h",
+"line": 68,
+"original": "ms::MkSwitch(\"ifc.keep_element_id\", true),",
+"mutated": "ms::MkSwitch(\"ifc.keep_element_idx\", true),",
+"status": "killed",
+"round": "key renamed"
+}
+]
