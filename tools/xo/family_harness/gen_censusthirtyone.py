@@ -846,7 +846,7 @@ def lit_args(args):
 def lit_cases(name, cases):
     out = ["inline const std::vector<Case> %s = {" % name]
     for label, op, args, indoc, want, msg, rawin in cases:
-        out.append("    {%s, %s, %s,\n     %s,\n     %s,\n     %s%s}," % (esc(label), esc(op), lit_args(args), raw(indoc), raw(want) if not msg else '""', esc(msg), (",\n     " + raw(rawin)) if rawin else ""))
+        out.append("    {%s, %s, %s,\n     %s,\n     %s,\n     %s%s}," % (esc(label), esc(op), lit_args(args), raw(indoc), raw(want) if not msg else '""', esc(msg), ",\n     " + (raw(rawin) if rawin else "nullptr")))
     out.append("};")
     out.append("")
     return out
@@ -892,7 +892,7 @@ def emit(rows):
         ncase = len(r.eff) + len(r.ref) + len(r.undo) + len(r.edits) + 1
         rows_out.append({"id": r.id, "test": "extra::" + r.test, "op": r.op, "kind": r.kind,
                          "statement": "Dino 8 editor operator '%s' (kernel dino8::kernel::editoroperators, collection '%s'): %s; one successful call is exactly one undo step and one redo step; the resulting document saves to Dino 8's editor text format and loads back identically; no claim is made that the result equals the reference application's." % (r.op, r.coll, KIND_TEXT[r.kind](r.p)),
-                         "rest": REST_TEXT[r.kind],
+                         "rest": REST_TEXT[r.kind] + "; and number texts that only the C library parser accepts (hexadecimal and word spellings), which the tables do not exercise",
                          "clauses": [{"id": c[0], "text": c[1]} for c in clauses], "cases": ncase,
                          "corpus": "tables of %d cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into %d clauses" % (ncase, len(clauses)),
                          "tolerance": {"class": "BEHAVIOURAL", "threshold": "documents compared byte for byte (numbers print with 10 significant digits); messages compared exactly"},

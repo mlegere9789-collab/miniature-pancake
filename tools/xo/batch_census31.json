@@ -230,7 +230,7 @@
     },
     {
      "id": "c3",
-     "text": "3 refused calls (empty collection; everything unselected and every flag clear; nothing selected): the exact message, the document unchanged and no undo step recorded"
+     "text": "4 refused calls (absent collection: mixed selection and mixed flags; empty collection; everything unselected and every flag clear; nothing selected): the exact message, the document unchanged and no undo step recorded"
     },
     {
      "id": "c4",
@@ -238,7 +238,7 @@
     },
     {
      "id": "c5",
-     "text": "a saved document loads and saves back identically, and 81 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
+     "text": "a saved document loads and saves back identically, and 92 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
     }
    ],
    "gate_files": [
@@ -268,7 +268,7 @@
     },
     {
      "id": "c3",
-     "text": "3 refused calls (empty collection; everything unselected and every flag clear; nothing selected): the exact message, the document unchanged and no undo step recorded"
+     "text": "4 refused calls (absent collection: mixed selection and mixed flags; empty collection; everything unselected and every flag clear; nothing selected): the exact message, the document unchanged and no undo step recorded"
     },
     {
      "id": "c4",
@@ -276,7 +276,7 @@
     },
     {
      "id": "c5",
-     "text": "a saved document loads and saves back identically, and 81 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
+     "text": "a saved document loads and saves back identically, and 92 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
     }
    ],
    "gate_files": [
@@ -306,7 +306,7 @@
     },
     {
      "id": "c3",
-     "text": "3 refused calls (empty collection; everything unselected and every flag clear; nothing selected): the exact message, the document unchanged and no undo step recorded"
+     "text": "4 refused calls (absent collection: mixed selection and mixed flags; empty collection; everything unselected and every flag clear; nothing selected): the exact message, the document unchanged and no undo step recorded"
     },
     {
      "id": "c4",
@@ -314,7 +314,7 @@
     },
     {
      "id": "c5",
-     "text": "a saved document loads and saves back identically, and 81 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
+     "text": "a saved document loads and saves back identically, and 92 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
     }
    ],
    "gate_files": [
@@ -344,7 +344,7 @@
     },
     {
      "id": "c3",
-     "text": "3 refused calls (empty collection; everything unselected and every flag clear; nothing selected): the exact message, the document unchanged and no undo step recorded"
+     "text": "4 refused calls (absent collection: mixed selection and mixed flags; empty collection; everything unselected and every flag clear; nothing selected): the exact message, the document unchanged and no undo step recorded"
     },
     {
      "id": "c4",
@@ -352,7 +352,7 @@
     },
     {
      "id": "c5",
-     "text": "a saved document loads and saves back identically, and 81 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
+     "text": "a saved document loads and saves back identically, and 92 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
     }
    ],
    "gate_files": [
@@ -382,7 +382,7 @@
     },
     {
      "id": "c3",
-     "text": "1 refused calls (empty collection): the exact message, the document unchanged and no undo step recorded"
+     "text": "2 refused calls (absent collection: mixed selection and mixed flags; empty collection): the exact message, the document unchanged and no undo step recorded"
     },
     {
      "id": "c4",
@@ -390,7 +390,7 @@
     },
     {
      "id": "c5",
-     "text": "a saved document loads and saves back identically, and 81 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
+     "text": "a saved document loads and saves back identically, and 92 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
     }
    ],
    "gate_files": [
@@ -420,7 +420,7 @@
     },
     {
      "id": "c3",
-     "text": "1 refused calls (empty collection): the exact message, the document unchanged and no undo step recorded"
+     "text": "2 refused calls (absent collection: mixed selection and mixed flags; empty collection): the exact message, the document unchanged and no undo step recorded"
     },
     {
      "id": "c4",
@@ -428,7 +428,7 @@
     },
     {
      "id": "c5",
-     "text": "a saved document loads and saves back identically, and 81 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
+     "text": "a saved document loads and saves back identically, and 92 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
     }
    ],
    "gate_files": [
@@ -458,7 +458,7 @@
     },
     {
      "id": "c3",
-     "text": "3 refused calls (empty collection; everything selected; everything selected and every flag already set): the exact message, the document unchanged and no undo step recorded"
+     "text": "4 refused calls (absent collection: mixed selection and mixed flags; empty collection; everything selected; everything selected and every flag already set): the exact message, the document unchanged and no undo step recorded"
     },
     {
      "id": "c4",
@@ -466,7 +466,7 @@
     },
     {
      "id": "c5",
-     "text": "a saved document loads and saves back identically, and 81 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
+     "text": "a saved document loads and saves back identically, and 92 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
     }
    ],
    "gate_files": [
@@ -496,7 +496,7 @@
     },
     {
      "id": "c3",
-     "text": "3 refused calls (empty collection; everything unselected and every flag clear; nothing selected): the exact message, the document unchanged and no undo step recorded"
+     "text": "4 refused calls (absent collection: mixed selection and mixed flags; empty collection; everything unselected and every flag clear; nothing selected): the exact message, the document unchanged and no undo step recorded"
     },
     {
      "id": "c4",
@@ -504,7 +504,7 @@
     },
     {
      "id": "c5",
-     "text": "a saved document loads and saves back identically, and 81 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
+     "text": "a saved document loads and saves back identically, and 92 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
     }
    ],
    "gate_files": [
@@ -534,7 +534,7 @@
     },
     {
      "id": "c3",
-     "text": "1 refused calls (empty collection): the exact message, the document unchanged and no undo step recorded"
+     "text": "2 refused calls (absent collection: mixed selection and mixed flags; empty collection): the exact message, the document unchanged and no undo step recorded"
     },
     {
      "id": "c4",
@@ -542,7 +542,7 @@
     },
     {
      "id": "c5",
-     "text": "a saved document loads and saves back identically, and 81 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
+     "text": "a saved document loads and saves back identically, and 92 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
     }
    ],
    "gate_files": [
@@ -572,7 +572,7 @@
     },
     {
      "id": "c3",
-     "text": "3 refused calls (empty collection; everything selected; everything selected and every flag already set): the exact message, the document unchanged and no undo step recorded"
+     "text": "4 refused calls (absent collection: mixed selection and mixed flags; empty collection; everything selected; everything selected and every flag already set): the exact message, the document unchanged and no undo step recorded"
     },
     {
      "id": "c4",
@@ -580,7 +580,7 @@
     },
     {
      "id": "c5",
-     "text": "a saved document loads and saves back identically, and 81 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
+     "text": "a saved document loads and saves back identically, and 92 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
     }
    ],
    "gate_files": [
@@ -610,7 +610,7 @@
     },
     {
      "id": "c3",
-     "text": "3 refused calls (empty collection; everything unselected and every flag clear; nothing selected): the exact message, the document unchanged and no undo step recorded"
+     "text": "4 refused calls (absent collection: mixed selection and mixed flags; empty collection; everything unselected and every flag clear; nothing selected): the exact message, the document unchanged and no undo step recorded"
     },
     {
      "id": "c4",
@@ -618,7 +618,7 @@
     },
     {
      "id": "c5",
-     "text": "a saved document loads and saves back identically, and 81 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
+     "text": "a saved document loads and saves back identically, and 92 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
     }
    ],
    "gate_files": [
@@ -648,7 +648,7 @@
     },
     {
      "id": "c3",
-     "text": "3 refused calls (empty collection; everything unselected and every flag clear; nothing selected): the exact message, the document unchanged and no undo step recorded"
+     "text": "4 refused calls (absent collection: mixed selection and mixed flags; empty collection; everything unselected and every flag clear; nothing selected): the exact message, the document unchanged and no undo step recorded"
     },
     {
      "id": "c4",
@@ -656,7 +656,7 @@
     },
     {
      "id": "c5",
-     "text": "a saved document loads and saves back identically, and 81 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
+     "text": "a saved document loads and saves back identically, and 92 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
     }
    ],
    "gate_files": [
@@ -686,7 +686,7 @@
     },
     {
      "id": "c3",
-     "text": "1 refused calls (empty collection): the exact message, the document unchanged and no undo step recorded"
+     "text": "2 refused calls (absent collection: mixed selection and mixed flags; empty collection): the exact message, the document unchanged and no undo step recorded"
     },
     {
      "id": "c4",
@@ -694,7 +694,7 @@
     },
     {
      "id": "c5",
-     "text": "a saved document loads and saves back identically, and 81 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
+     "text": "a saved document loads and saves back identically, and 92 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
     }
    ],
    "gate_files": [
@@ -724,7 +724,7 @@
     },
     {
      "id": "c3",
-     "text": "2 refused calls (empty action; lower case action): the exact message, the document unchanged and no undo step recorded"
+     "text": "3 refused calls (absent collection: lower case action; empty action; lower case action): the exact message, the document unchanged and no undo step recorded"
     },
     {
      "id": "c4",
@@ -732,7 +732,7 @@
     },
     {
      "id": "c5",
-     "text": "a saved document loads and saves back identically, and 81 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
+     "text": "a saved document loads and saves back identically, and 92 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
     }
    ],
    "gate_files": [
@@ -762,7 +762,7 @@
     },
     {
      "id": "c3",
-     "text": "2 refused calls (empty action; lower case action): the exact message, the document unchanged and no undo step recorded"
+     "text": "3 refused calls (absent collection: lower case action; empty action; lower case action): the exact message, the document unchanged and no undo step recorded"
     },
     {
      "id": "c4",
@@ -770,7 +770,7 @@
     },
     {
      "id": "c5",
-     "text": "a saved document loads and saves back identically, and 81 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
+     "text": "a saved document loads and saves back identically, and 92 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
     }
    ],
    "gate_files": [
@@ -800,7 +800,7 @@
     },
     {
      "id": "c3",
-     "text": "2 refused calls (empty action; lower case action): the exact message, the document unchanged and no undo step recorded"
+     "text": "3 refused calls (absent collection: lower case action; empty action; lower case action): the exact message, the document unchanged and no undo step recorded"
     },
     {
      "id": "c4",
@@ -808,7 +808,7 @@
     },
     {
      "id": "c5",
-     "text": "a saved document loads and saves back identically, and 81 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
+     "text": "a saved document loads and saves back identically, and 92 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
     }
    ],
    "gate_files": [
@@ -838,7 +838,7 @@
     },
     {
      "id": "c3",
-     "text": "2 refused calls (empty action; lower case action): the exact message, the document unchanged and no undo step recorded"
+     "text": "3 refused calls (absent collection: lower case action; empty action; lower case action): the exact message, the document unchanged and no undo step recorded"
     },
     {
      "id": "c4",
@@ -846,7 +846,7 @@
     },
     {
      "id": "c5",
-     "text": "a saved document loads and saves back identically, and 81 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
+     "text": "a saved document loads and saves back identically, and 92 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
     }
    ],
    "gate_files": [
@@ -880,7 +880,7 @@
     },
     {
      "id": "c4",
-     "text": "a saved document loads and saves back identically, and 81 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
+     "text": "a saved document loads and saves back identically, and 92 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
     }
    ],
    "gate_files": [
@@ -914,7 +914,7 @@
     },
     {
      "id": "c4",
-     "text": "a saved document loads and saves back identically, and 81 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
+     "text": "a saved document loads and saves back identically, and 92 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
     }
    ],
    "gate_files": [
@@ -948,7 +948,7 @@
     },
     {
      "id": "c4",
-     "text": "a saved document loads and saves back identically, and 81 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
+     "text": "a saved document loads and saves back identically, and 92 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
     }
    ],
    "gate_files": [
@@ -982,7 +982,7 @@
     },
     {
      "id": "c4",
-     "text": "a saved document loads and saves back identically, and 81 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
+     "text": "a saved document loads and saves back identically, and 92 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
     }
    ],
    "gate_files": [
@@ -1016,7 +1016,7 @@
     },
     {
      "id": "c4",
-     "text": "a saved document loads and saves back identically, and 81 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
+     "text": "a saved document loads and saves back identically, and 92 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
     }
    ],
    "gate_files": [
@@ -1050,7 +1050,7 @@
     },
     {
      "id": "c4",
-     "text": "a saved document loads and saves back identically, and 81 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
+     "text": "a saved document loads and saves back identically, and 92 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
     }
    ],
    "gate_files": [
@@ -1080,7 +1080,7 @@
     },
     {
      "id": "c3",
-     "text": "2 refused calls (empty collection; nothing selected): the exact message, the document unchanged and no undo step recorded"
+     "text": "3 refused calls (absent collection: one selected; empty collection; nothing selected): the exact message, the document unchanged and no undo step recorded"
     },
     {
      "id": "c4",
@@ -1088,7 +1088,7 @@
     },
     {
      "id": "c5",
-     "text": "a saved document loads and saves back identically, and 81 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
+     "text": "a saved document loads and saves back identically, and 92 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
     }
    ],
    "gate_files": [
@@ -1118,7 +1118,7 @@
     },
     {
      "id": "c3",
-     "text": "1 refused calls (no active item): the exact message, the document unchanged and no undo step recorded"
+     "text": "2 refused calls (absent collection: active item 1; no active item): the exact message, the document unchanged and no undo step recorded"
     },
     {
      "id": "c4",
@@ -1126,7 +1126,7 @@
     },
     {
      "id": "c5",
-     "text": "a saved document loads and saves back identically, and 81 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
+     "text": "a saved document loads and saves back identically, and 92 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
     }
    ],
    "gate_files": [
@@ -1156,7 +1156,7 @@
     },
     {
      "id": "c3",
-     "text": "1 refused calls (no active item): the exact message, the document unchanged and no undo step recorded"
+     "text": "2 refused calls (absent collection: active item 1; no active item): the exact message, the document unchanged and no undo step recorded"
     },
     {
      "id": "c4",
@@ -1164,7 +1164,7 @@
     },
     {
      "id": "c5",
-     "text": "a saved document loads and saves back identically, and 81 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
+     "text": "a saved document loads and saves back identically, and 92 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
     }
    ],
    "gate_files": [
@@ -1190,11 +1190,11 @@
     },
     {
      "id": "c2",
-     "text": "6 table cases: empty collection; kind 0; kind 1; kind 2; kind 5; kind 9"
+     "text": "7 table cases: empty collection; kind +2; kind 0; kind 1; kind 2; kind 5; kind 9"
     },
     {
      "id": "c3",
-     "text": "7 refused calls (bad kind ' 1'; bad kind ''; bad kind '-1'; bad kind '1e1'; bad kind '2.5'; bad kind 'x'; kind missing): the exact message, the document unchanged and no undo step recorded"
+     "text": "10 refused calls (absent collection: bad kind '-1'; bad kind ' 1'; bad kind ''; bad kind '-1'; bad kind '0x1'; bad kind '1_0'; bad kind '1e1'; bad kind '2.5'; bad kind 'x'; kind missing): the exact message, the document unchanged and no undo step recorded"
     },
     {
      "id": "c4",
@@ -1202,7 +1202,7 @@
     },
     {
      "id": "c5",
-     "text": "a saved document loads and saves back identically, and 81 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
+     "text": "a saved document loads and saves back identically, and 92 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
     }
    ],
    "gate_files": [
@@ -1228,11 +1228,11 @@
     },
     {
      "id": "c2",
-     "text": "6 table cases: empty collection; kind 0; kind 1; kind 2; kind 5; kind 9"
+     "text": "7 table cases: empty collection; kind +2; kind 0; kind 1; kind 2; kind 5; kind 9"
     },
     {
      "id": "c3",
-     "text": "7 refused calls (bad kind ' 1'; bad kind ''; bad kind '-1'; bad kind '1e1'; bad kind '2.5'; bad kind 'x'; kind missing): the exact message, the document unchanged and no undo step recorded"
+     "text": "10 refused calls (absent collection: bad kind '-1'; bad kind ' 1'; bad kind ''; bad kind '-1'; bad kind '0x1'; bad kind '1_0'; bad kind '1e1'; bad kind '2.5'; bad kind 'x'; kind missing): the exact message, the document unchanged and no undo step recorded"
     },
     {
      "id": "c4",
@@ -1240,7 +1240,7 @@
     },
     {
      "id": "c5",
-     "text": "a saved document loads and saves back identically, and 81 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
+     "text": "a saved document loads and saves back identically, and 92 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
     }
    ],
    "gate_files": [
@@ -1270,7 +1270,7 @@
     },
     {
      "id": "c3",
-     "text": "2 refused calls (empty collection; nothing selected): the exact message, the document unchanged and no undo step recorded"
+     "text": "3 refused calls (absent collection: one selected; empty collection; nothing selected): the exact message, the document unchanged and no undo step recorded"
     },
     {
      "id": "c4",
@@ -1278,7 +1278,7 @@
     },
     {
      "id": "c5",
-     "text": "a saved document loads and saves back identically, and 81 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
+     "text": "a saved document loads and saves back identically, and 92 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
     }
    ],
    "gate_files": [
@@ -1308,7 +1308,7 @@
     },
     {
      "id": "c3",
-     "text": "1 refused calls (empty collection): the exact message, the document unchanged and no undo step recorded"
+     "text": "2 refused calls (absent collection: pattern 01011; empty collection): the exact message, the document unchanged and no undo step recorded"
     },
     {
      "id": "c4",
@@ -1316,7 +1316,7 @@
     },
     {
      "id": "c5",
-     "text": "a saved document loads and saves back identically, and 81 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
+     "text": "a saved document loads and saves back identically, and 92 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
     }
    ],
    "gate_files": [
@@ -1346,7 +1346,7 @@
     },
     {
      "id": "c3",
-     "text": "2 refused calls (empty collection; nothing selected): the exact message, the document unchanged and no undo step recorded"
+     "text": "3 refused calls (absent collection: pattern 11111; empty collection; nothing selected): the exact message, the document unchanged and no undo step recorded"
     },
     {
      "id": "c4",
@@ -1354,7 +1354,7 @@
     },
     {
      "id": "c5",
-     "text": "a saved document loads and saves back identically, and 81 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
+     "text": "a saved document loads and saves back identically, and 92 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
     }
    ],
    "gate_files": [
@@ -1380,11 +1380,11 @@
     },
     {
      "id": "c2",
-     "text": "11 table cases: corners given in the opposite order; degenerate box on one point; edges inside and outside, mode default; empty collection; mixed corner order; mode EXTEND over a mixed selection; mode SET over a mixed selection; mode SUBTRACT over a mixed selection; negative coordinates; thin box; vertical corners reversed"
+     "text": "12 table cases: a number with a plus sign; corners given in the opposite order; degenerate box on one point; edges inside and outside, mode default; empty collection; mixed corner order; mode EXTEND over a mixed selection; mode SET over a mixed selection; mode SUBTRACT over a mixed selection; negative coordinates; thin box; vertical corners reversed"
     },
     {
      "id": "c3",
-     "text": "10 refused calls (a number with a leading space; a number with a trailing space; infinite corner; missing x0; missing x1; missing y0; missing y1; not a number; not-a-number corner; unknown mode): the exact message, the document unchanged and no undo step recorded"
+     "text": "13 refused calls (a number with a digit separator; a number with a leading space; a number with a trailing space; absent collection: missing x0; absent collection: missing y0; infinite corner; missing x0; missing x1; missing y0; missing y1; not a number; not-a-number corner; unknown mode): the exact message, the document unchanged and no undo step recorded"
     },
     {
      "id": "c4",
@@ -1392,7 +1392,7 @@
     },
     {
      "id": "c5",
-     "text": "a saved document loads and saves back identically, and 81 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
+     "text": "a saved document loads and saves back identically, and 92 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
     }
    ],
    "gate_files": [
@@ -1418,11 +1418,11 @@
     },
     {
      "id": "c2",
-     "text": "11 table cases: corners given in the opposite order; degenerate box on one point; edges inside and outside, mode default; empty collection; mixed corner order; mode EXTEND over a mixed selection; mode SET over a mixed selection; mode SUBTRACT over a mixed selection; negative coordinates; thin box; vertical corners reversed"
+     "text": "12 table cases: a number with a plus sign; corners given in the opposite order; degenerate box on one point; edges inside and outside, mode default; empty collection; mixed corner order; mode EXTEND over a mixed selection; mode SET over a mixed selection; mode SUBTRACT over a mixed selection; negative coordinates; thin box; vertical corners reversed"
     },
     {
      "id": "c3",
-     "text": "10 refused calls (a number with a leading space; a number with a trailing space; infinite corner; missing x0; missing x1; missing y0; missing y1; not a number; not-a-number corner; unknown mode): the exact message, the document unchanged and no undo step recorded"
+     "text": "13 refused calls (a number with a digit separator; a number with a leading space; a number with a trailing space; absent collection: missing x0; absent collection: missing y0; infinite corner; missing x0; missing x1; missing y0; missing y1; not a number; not-a-number corner; unknown mode): the exact message, the document unchanged and no undo step recorded"
     },
     {
      "id": "c4",
@@ -1430,7 +1430,7 @@
     },
     {
      "id": "c5",
-     "text": "a saved document loads and saves back identically, and 81 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
+     "text": "a saved document loads and saves back identically, and 92 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
     }
    ],
    "gate_files": [
@@ -1456,11 +1456,11 @@
     },
     {
      "id": "c2",
-     "text": "11 table cases: corners given in the opposite order; degenerate box on one point; edges inside and outside, mode default; empty collection; mixed corner order; mode EXTEND over a mixed selection; mode SET over a mixed selection; mode SUBTRACT over a mixed selection; negative coordinates; thin box; vertical corners reversed"
+     "text": "12 table cases: a number with a plus sign; corners given in the opposite order; degenerate box on one point; edges inside and outside, mode default; empty collection; mixed corner order; mode EXTEND over a mixed selection; mode SET over a mixed selection; mode SUBTRACT over a mixed selection; negative coordinates; thin box; vertical corners reversed"
     },
     {
      "id": "c3",
-     "text": "10 refused calls (a number with a leading space; a number with a trailing space; infinite corner; missing x0; missing x1; missing y0; missing y1; not a number; not-a-number corner; unknown mode): the exact message, the document unchanged and no undo step recorded"
+     "text": "13 refused calls (a number with a digit separator; a number with a leading space; a number with a trailing space; absent collection: missing x0; absent collection: missing y0; infinite corner; missing x0; missing x1; missing y0; missing y1; not a number; not-a-number corner; unknown mode): the exact message, the document unchanged and no undo step recorded"
     },
     {
      "id": "c4",
@@ -1468,7 +1468,7 @@
     },
     {
      "id": "c5",
-     "text": "a saved document loads and saves back identically, and 81 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
+     "text": "a saved document loads and saves back identically, and 92 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
     }
    ],
    "gate_files": [
@@ -1498,7 +1498,7 @@
     },
     {
      "id": "c3",
-     "text": "10 refused calls (missing cx; missing cy; missing r; radius -0.5; radius -1; radius 0; radius inf; radius nan; radius x; unknown mode): the exact message, the document unchanged and no undo step recorded"
+     "text": "14 refused calls (absent collection: radius 0; absent collection: radius nan; missing cx; missing cy; missing r; radius -0.5; radius -1; radius 0; radius 1_0; radius 5_; radius inf; radius nan; radius x; unknown mode): the exact message, the document unchanged and no undo step recorded"
     },
     {
      "id": "c4",
@@ -1506,7 +1506,7 @@
     },
     {
      "id": "c5",
-     "text": "a saved document loads and saves back identically, and 81 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
+     "text": "a saved document loads and saves back identically, and 92 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
     }
    ],
    "gate_files": [
@@ -1536,7 +1536,7 @@
     },
     {
      "id": "c3",
-     "text": "10 refused calls (missing cx; missing cy; missing r; radius -0.5; radius -1; radius 0; radius inf; radius nan; radius x; unknown mode): the exact message, the document unchanged and no undo step recorded"
+     "text": "14 refused calls (absent collection: radius 0; absent collection: radius nan; missing cx; missing cy; missing r; radius -0.5; radius -1; radius 0; radius 1_0; radius 5_; radius inf; radius nan; radius x; unknown mode): the exact message, the document unchanged and no undo step recorded"
     },
     {
      "id": "c4",
@@ -1544,7 +1544,7 @@
     },
     {
      "id": "c5",
-     "text": "a saved document loads and saves back identically, and 81 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
+     "text": "a saved document loads and saves back identically, and 92 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
     }
    ],
    "gate_files": [
@@ -1574,7 +1574,7 @@
     },
     {
      "id": "c3",
-     "text": "9 refused calls (points missing; refused: a bad number; refused: a point with one number; refused: a point with three numbers; refused: an empty point; refused: an infinite number; refused: empty text; refused: two points; unknown mode): the exact message, the document unchanged and no undo step recorded"
+     "text": "11 refused calls (absent collection: refused: a point with one number; absent collection: refused: two points; points missing; refused: a bad number; refused: a point with one number; refused: a point with three numbers; refused: an empty point; refused: an infinite number; refused: empty text; refused: two points; unknown mode): the exact message, the document unchanged and no undo step recorded"
     },
     {
      "id": "c4",
@@ -1582,7 +1582,7 @@
     },
     {
      "id": "c5",
-     "text": "a saved document loads and saves back identically, and 81 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
+     "text": "a saved document loads and saves back identically, and 92 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
     }
    ],
    "gate_files": [
@@ -1612,7 +1612,7 @@
     },
     {
      "id": "c3",
-     "text": "9 refused calls (points missing; refused: a bad number; refused: a point with one number; refused: a point with three numbers; refused: an empty point; refused: an infinite number; refused: empty text; refused: two points; unknown mode): the exact message, the document unchanged and no undo step recorded"
+     "text": "11 refused calls (absent collection: refused: a point with one number; absent collection: refused: two points; points missing; refused: a bad number; refused: a point with one number; refused: a point with three numbers; refused: an empty point; refused: an infinite number; refused: empty text; refused: two points; unknown mode): the exact message, the document unchanged and no undo step recorded"
     },
     {
      "id": "c4",
@@ -1620,7 +1620,7 @@
     },
     {
      "id": "c5",
-     "text": "a saved document loads and saves back identically, and 81 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
+     "text": "a saved document loads and saves back identically, and 92 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
     }
    ],
    "gate_files": [
@@ -1650,7 +1650,7 @@
     },
     {
      "id": "c3",
-     "text": "1 refused calls (nothing selected): the exact message, the document unchanged and no undo step recorded"
+     "text": "2 refused calls (absent collection: one of five selected, the active item kept; nothing selected): the exact message, the document unchanged and no undo step recorded"
     },
     {
      "id": "c4",
@@ -1658,7 +1658,7 @@
     },
     {
      "id": "c5",
-     "text": "a saved document loads and saves back identically, and 81 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
+     "text": "a saved document loads and saves back identically, and 92 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
     }
    ],
    "gate_files": [
@@ -1688,7 +1688,7 @@
     },
     {
      "id": "c3",
-     "text": "2 refused calls (empty collection; no active item): the exact message, the document unchanged and no undo step recorded"
+     "text": "3 refused calls (absent collection: the active item in the middle; empty collection; no active item): the exact message, the document unchanged and no undo step recorded"
     },
     {
      "id": "c4",
@@ -1696,7 +1696,7 @@
     },
     {
      "id": "c5",
-     "text": "a saved document loads and saves back identically, and 81 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
+     "text": "a saved document loads and saves back identically, and 92 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
     }
    ],
    "gate_files": [
@@ -1726,7 +1726,7 @@
     },
     {
      "id": "c3",
-     "text": "1 refused calls (nothing selected): the exact message, the document unchanged and no undo step recorded"
+     "text": "2 refused calls (absent collection: one of five selected, the active item kept; nothing selected): the exact message, the document unchanged and no undo step recorded"
     },
     {
      "id": "c4",
@@ -1734,7 +1734,7 @@
     },
     {
      "id": "c5",
-     "text": "a saved document loads and saves back identically, and 81 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
+     "text": "a saved document loads and saves back identically, and 92 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
     }
    ],
    "gate_files": [
@@ -1764,7 +1764,7 @@
     },
     {
      "id": "c3",
-     "text": "1 refused calls (nothing selected): the exact message, the document unchanged and no undo step recorded"
+     "text": "2 refused calls (absent collection: one of five selected, the active item kept; nothing selected): the exact message, the document unchanged and no undo step recorded"
     },
     {
      "id": "c4",
@@ -1772,7 +1772,7 @@
     },
     {
      "id": "c5",
-     "text": "a saved document loads and saves back identically, and 81 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
+     "text": "a saved document loads and saves back identically, and 92 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
     }
    ],
    "gate_files": [
@@ -1802,7 +1802,7 @@
     },
     {
      "id": "c3",
-     "text": "1 refused calls (nothing selected): the exact message, the document unchanged and no undo step recorded"
+     "text": "2 refused calls (absent collection: one of five selected, the active item kept; nothing selected): the exact message, the document unchanged and no undo step recorded"
     },
     {
      "id": "c4",
@@ -1810,7 +1810,7 @@
     },
     {
      "id": "c5",
-     "text": "a saved document loads and saves back identically, and 81 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
+     "text": "a saved document loads and saves back identically, and 92 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
     }
    ],
    "gate_files": [
@@ -1840,7 +1840,7 @@
     },
     {
      "id": "c3",
-     "text": "9 refused calls (bad kind ''; bad kind '-1'; bad kind '1.5'; bad kind '16'; bad kind 'x'; bad name ''; bad name 'a b'; bad name 'a=b'; bad name 'tab\\tname'): the exact message, the document unchanged and no undo step recorded"
+     "text": "11 refused calls (absent collection: bad kind '16'; absent collection: bad name ''; bad kind ''; bad kind '-1'; bad kind '1.5'; bad kind '16'; bad kind 'x'; bad name ''; bad name 'a b'; bad name 'a=b'; bad name 'tab\\tname'): the exact message, the document unchanged and no undo step recorded"
     },
     {
      "id": "c4",
@@ -1848,7 +1848,7 @@
     },
     {
      "id": "c5",
-     "text": "a saved document loads and saves back identically, and 81 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
+     "text": "a saved document loads and saves back identically, and 92 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
     }
    ],
    "gate_files": [
@@ -1878,7 +1878,7 @@
     },
     {
      "id": "c3",
-     "text": "9 refused calls (bad kind ''; bad kind '-1'; bad kind '1.5'; bad kind '16'; bad kind 'x'; bad name ''; bad name 'a b'; bad name 'a=b'; bad name 'tab\\tname'): the exact message, the document unchanged and no undo step recorded"
+     "text": "11 refused calls (absent collection: bad kind '16'; absent collection: bad name ''; bad kind ''; bad kind '-1'; bad kind '1.5'; bad kind '16'; bad kind 'x'; bad name ''; bad name 'a b'; bad name 'a=b'; bad name 'tab\\tname'): the exact message, the document unchanged and no undo step recorded"
     },
     {
      "id": "c4",
@@ -1886,7 +1886,7 @@
     },
     {
      "id": "c5",
-     "text": "a saved document loads and saves back identically, and 81 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
+     "text": "a saved document loads and saves back identically, and 92 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
     }
    ],
    "gate_files": [
@@ -1916,7 +1916,7 @@
     },
     {
      "id": "c3",
-     "text": "9 refused calls (bad kind ''; bad kind '-1'; bad kind '1.5'; bad kind '16'; bad kind 'x'; bad name ''; bad name 'a b'; bad name 'a=b'; bad name 'tab\\tname'): the exact message, the document unchanged and no undo step recorded"
+     "text": "11 refused calls (absent collection: bad kind '16'; absent collection: bad name ''; bad kind ''; bad kind '-1'; bad kind '1.5'; bad kind '16'; bad kind 'x'; bad name ''; bad name 'a b'; bad name 'a=b'; bad name 'tab\\tname'): the exact message, the document unchanged and no undo step recorded"
     },
     {
      "id": "c4",
@@ -1924,7 +1924,7 @@
     },
     {
      "id": "c5",
-     "text": "a saved document loads and saves back identically, and 81 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
+     "text": "a saved document loads and saves back identically, and 92 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
     }
    ],
    "gate_files": [
@@ -1954,7 +1954,7 @@
     },
     {
      "id": "c3",
-     "text": "9 refused calls (bad kind ''; bad kind '-1'; bad kind '1.5'; bad kind '16'; bad kind 'x'; bad name ''; bad name 'a b'; bad name 'a=b'; bad name 'tab\\tname'): the exact message, the document unchanged and no undo step recorded"
+     "text": "11 refused calls (absent collection: bad kind '16'; absent collection: bad name ''; bad kind ''; bad kind '-1'; bad kind '1.5'; bad kind '16'; bad kind 'x'; bad name ''; bad name 'a b'; bad name 'a=b'; bad name 'tab\\tname'): the exact message, the document unchanged and no undo step recorded"
     },
     {
      "id": "c4",
@@ -1962,7 +1962,7 @@
     },
     {
      "id": "c5",
-     "text": "a saved document loads and saves back identically, and 81 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
+     "text": "a saved document loads and saves back identically, and 92 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
     }
    ],
    "gate_files": [
@@ -1992,7 +1992,7 @@
     },
     {
      "id": "c3",
-     "text": "9 refused calls (bad kind ''; bad kind '-1'; bad kind '1.5'; bad kind '16'; bad kind 'x'; bad name ''; bad name 'a b'; bad name 'a=b'; bad name 'tab\\tname'): the exact message, the document unchanged and no undo step recorded"
+     "text": "11 refused calls (absent collection: bad kind '16'; absent collection: bad name ''; bad kind ''; bad kind '-1'; bad kind '1.5'; bad kind '16'; bad kind 'x'; bad name ''; bad name 'a b'; bad name 'a=b'; bad name 'tab\\tname'): the exact message, the document unchanged and no undo step recorded"
     },
     {
      "id": "c4",
@@ -2000,7 +2000,7 @@
     },
     {
      "id": "c5",
-     "text": "a saved document loads and saves back identically, and 81 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
+     "text": "a saved document loads and saves back identically, and 92 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
     }
    ],
    "gate_files": [
@@ -2030,7 +2030,7 @@
     },
     {
      "id": "c3",
-     "text": "2 refused calls (empty collection; nothing selected): the exact message, the document unchanged and no undo step recorded"
+     "text": "3 refused calls (absent collection: one selected; empty collection; nothing selected): the exact message, the document unchanged and no undo step recorded"
     },
     {
      "id": "c4",
@@ -2038,7 +2038,7 @@
     },
     {
      "id": "c5",
-     "text": "a saved document loads and saves back identically, and 81 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
+     "text": "a saved document loads and saves back identically, and 92 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
     }
    ],
    "gate_files": [
@@ -2068,7 +2068,7 @@
     },
     {
      "id": "c3",
-     "text": "2 refused calls (empty collection; nothing selected): the exact message, the document unchanged and no undo step recorded"
+     "text": "3 refused calls (absent collection: one selected; empty collection; nothing selected): the exact message, the document unchanged and no undo step recorded"
     },
     {
      "id": "c4",
@@ -2076,7 +2076,7 @@
     },
     {
      "id": "c5",
-     "text": "a saved document loads and saves back identically, and 81 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
+     "text": "a saved document loads and saves back identically, and 92 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
     }
    ],
    "gate_files": [
@@ -2106,7 +2106,7 @@
     },
     {
      "id": "c3",
-     "text": "2 refused calls (empty collection; nothing selected): the exact message, the document unchanged and no undo step recorded"
+     "text": "3 refused calls (absent collection: one selected; empty collection; nothing selected): the exact message, the document unchanged and no undo step recorded"
     },
     {
      "id": "c4",
@@ -2114,7 +2114,7 @@
     },
     {
      "id": "c5",
-     "text": "a saved document loads and saves back identically, and 81 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
+     "text": "a saved document loads and saves back identically, and 92 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
     }
    ],
    "gate_files": [
@@ -2144,7 +2144,7 @@
     },
     {
      "id": "c3",
-     "text": "8 refused calls (active first, UP; active last, DOWN; bad direction ''; bad direction 'LEFT'; bad direction 'up'; empty collection; no active item; one item): the exact message, the document unchanged and no undo step recorded"
+     "text": "10 refused calls (absent collection: active in the middle, direction default; absent collection: bad direction 'up'; active first, UP; active last, DOWN; bad direction ''; bad direction 'LEFT'; bad direction 'up'; empty collection; no active item; one item): the exact message, the document unchanged and no undo step recorded"
     },
     {
      "id": "c4",
@@ -2152,7 +2152,7 @@
     },
     {
      "id": "c5",
-     "text": "a saved document loads and saves back identically, and 81 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
+     "text": "a saved document loads and saves back identically, and 92 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
     }
    ],
    "gate_files": [
@@ -2182,7 +2182,7 @@
     },
     {
      "id": "c3",
-     "text": "8 refused calls (active first, UP; active last, DOWN; bad direction ''; bad direction 'LEFT'; bad direction 'up'; empty collection; no active item; one item): the exact message, the document unchanged and no undo step recorded"
+     "text": "10 refused calls (absent collection: active in the middle, direction default; absent collection: bad direction 'up'; active first, UP; active last, DOWN; bad direction ''; bad direction 'LEFT'; bad direction 'up'; empty collection; no active item; one item): the exact message, the document unchanged and no undo step recorded"
     },
     {
      "id": "c4",
@@ -2190,7 +2190,7 @@
     },
     {
      "id": "c5",
-     "text": "a saved document loads and saves back identically, and 81 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
+     "text": "a saved document loads and saves back identically, and 92 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
     }
    ],
    "gate_files": [
@@ -2220,7 +2220,7 @@
     },
     {
      "id": "c3",
-     "text": "3 refused calls (empty collection; nothing selected; one selected): the exact message, the document unchanged and no undo step recorded"
+     "text": "4 refused calls (absent collection: two adjacent selected; empty collection; nothing selected; one selected): the exact message, the document unchanged and no undo step recorded"
     },
     {
      "id": "c4",
@@ -2228,7 +2228,7 @@
     },
     {
      "id": "c5",
-     "text": "a saved document loads and saves back identically, and 81 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
+     "text": "a saved document loads and saves back identically, and 92 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
     }
    ],
    "gate_files": [
@@ -2254,11 +2254,11 @@
     },
     {
      "id": "c2",
-     "text": "5 table cases: all selected; value '0'; value '05'; value '5'; value '9'"
+     "text": "6 table cases: all selected; value '+5'; value '0'; value '05'; value '5'; value '9'"
     },
     {
      "id": "c3",
-     "text": "9 refused calls (empty collection; nothing selected; value ''; value '-1'; value '10'; value '1e1'; value '2.5'; value 'x'; value missing): the exact message, the document unchanged and no undo step recorded"
+     "text": "12 refused calls (absent collection: value '0'; absent collection: value '10'; empty collection; nothing selected; value ''; value '-1'; value '10'; value '1_0'; value '1e1'; value '2.5'; value 'x'; value missing): the exact message, the document unchanged and no undo step recorded"
     },
     {
      "id": "c4",
@@ -2266,7 +2266,7 @@
     },
     {
      "id": "c5",
-     "text": "a saved document loads and saves back identically, and 81 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
+     "text": "a saved document loads and saves back identically, and 92 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
     }
    ],
    "gate_files": [
@@ -2296,7 +2296,7 @@
     },
     {
      "id": "c3",
-     "text": "8 refused calls (empty collection; nothing selected; value ' POLY'; value ''; value '2'; value 'CATMULL|POLY'; value 'poly'; value missing): the exact message, the document unchanged and no undo step recorded"
+     "text": "10 refused calls (absent collection: value 'CATMULL'; absent collection: value 'poly'; empty collection; nothing selected; value ' POLY'; value ''; value '2'; value 'CATMULL|POLY'; value 'poly'; value missing): the exact message, the document unchanged and no undo step recorded"
     },
     {
      "id": "c4",
@@ -2304,7 +2304,7 @@
     },
     {
      "id": "c5",
-     "text": "a saved document loads and saves back identically, and 81 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
+     "text": "a saved document loads and saves back identically, and 92 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
     }
    ],
    "gate_files": [
@@ -2330,11 +2330,11 @@
     },
     {
      "id": "c2",
-     "text": "5 table cases: all selected; value '0'; value '0.25'; value '0.5'; value '1'"
+     "text": "8 table cases: all selected; long numbers in the saved document, rounded to ten digits when saved; value '0'; value '0.123456789012'; value '0.12345678905678'; value '0.25'; value '0.5'; value '1'"
     },
     {
      "id": "c3",
-     "text": "12 refused calls (empty collection; nothing selected; value ''; value '-0.0000001'; value '-0.25'; value '1.0000001'; value '1.5'; value '2'; value 'inf'; value 'nan'; value 'x'; value missing): the exact message, the document unchanged and no undo step recorded"
+     "text": "16 refused calls (absent collection: value '0'; absent collection: value '1.5'; empty collection; nothing selected; value ''; value '-0.0000001'; value '-0.1234567890123'; value '-0.25'; value '1.0000001'; value '1.5'; value '1_0'; value '2'; value 'inf'; value 'nan'; value 'x'; value missing): the exact message, the document unchanged and no undo step recorded"
     },
     {
      "id": "c4",
@@ -2342,7 +2342,7 @@
     },
     {
      "id": "c5",
-     "text": "a saved document loads and saves back identically, and 81 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
+     "text": "a saved document loads and saves back identically, and 92 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
     }
    ],
    "gate_files": [
@@ -2368,11 +2368,11 @@
     },
     {
      "id": "c2",
-     "text": "7 table cases: a later strip starts earlier and another ends later; equal starts; later strip ends earlier; longer first strip; negative start; one selected, old settings replaced; two selected"
+     "text": "10 table cases: a later strip starts earlier and another ends later; end with more than ten digits; equal starts; later strip ends earlier; longer first strip; negative start; one selected, old settings replaced; start and end with fourteen digits; start with more than ten digits; two selected"
     },
     {
      "id": "c3",
-     "text": "2 refused calls (empty collection; nothing selected): the exact message, the document unchanged and no undo step recorded"
+     "text": "3 refused calls (absent collection: two selected; empty collection; nothing selected): the exact message, the document unchanged and no undo step recorded"
     },
     {
      "id": "c4",
@@ -2380,7 +2380,7 @@
     },
     {
      "id": "c5",
-     "text": "a saved document loads and saves back identically, and 81 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
+     "text": "a saved document loads and saves back identically, and 92 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
     }
    ],
    "gate_files": [
@@ -2406,11 +2406,11 @@
     },
     {
      "id": "c2",
-     "text": "5 table cases: to -3.5; to 0; to 0.125; to 12; to 1e3"
+     "text": "12 table cases: long numbers in the saved document, rounded to ten digits when saved; to +5; to -123456789.0123456, more than ten significant digits, the saved text rounds to ten; to -3.5; to .5; to 0; to 0.12345678905678, more than ten significant digits, the saved text rounds to ten; to 0.125; to 1.23456789012345e-7, more than ten significant digits, the saved text rounds to ten; to 12; to 1e3; to 5."
     },
     {
      "id": "c3",
-     "text": "10 refused calls (bad value ' 5'; bad value ''; bad value '-inf'; bad value '5 '; bad value 'inf'; bad value 'nan'; bad value 'x'; empty collection; nothing selected; to missing): the exact message, the document unchanged and no undo step recorded"
+     "text": "18 refused calls (absent collection: bad value ''; absent collection: to 12; bad value ' 5'; bad value ''; bad value '+-5'; bad value '--5'; bad value '-inf'; bad value '1 2'; bad value '1_0'; bad value '1e'; bad value '5 '; bad value '5_'; bad value 'inf'; bad value 'nan'; bad value 'x'; empty collection; nothing selected; to missing): the exact message, the document unchanged and no undo step recorded"
     },
     {
      "id": "c4",
@@ -2418,7 +2418,7 @@
     },
     {
      "id": "c5",
-     "text": "a saved document loads and saves back identically, and 81 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
+     "text": "a saved document loads and saves back identically, and 92 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
     }
    ],
    "gate_files": [
@@ -2448,7 +2448,7 @@
     },
     {
      "id": "c3",
-     "text": "4 refused calls (empty collection; nothing selected; one selected; three selected): the exact message, the document unchanged and no undo step recorded"
+     "text": "5 refused calls (absent collection: two selected; empty collection; nothing selected; one selected; three selected): the exact message, the document unchanged and no undo step recorded"
     },
     {
      "id": "c4",
@@ -2456,7 +2456,7 @@
     },
     {
      "id": "c5",
-     "text": "a saved document loads and saves back identically, and 81 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
+     "text": "a saved document loads and saves back identically, and 92 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
     }
    ],
    "gate_files": [

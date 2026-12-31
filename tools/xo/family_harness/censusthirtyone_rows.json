@@ -5,7 +5,7 @@
   "op": "strips.lock",
   "kind": "flag",
   "statement": "Dino 8 editor operator 'strips.lock' (kernel dino8::kernel::editoroperators, collection 'strips'): sets the locked flag to on on every selected item of the collection, leaves every other flag and field and every other collection and setting as they were, and refuses with the message 'no item in scope' when there is nothing in scope; one successful call is exactly one undo step and one redo step; the resulting document saves to Dino 8's editor text format and loads back identically; no claim is made that the result equals the reference application's.",
-  "rest": "which items the reference program's operator touches, the effect of the flag in its renderer and interface, and equality of its results",
+  "rest": "which items the reference program's operator touches, the effect of the flag in its renderer and interface, and equality of its results; and number texts that only the C library parser accepts (hexadecimal and word spellings), which the tables do not exercise",
   "clauses": [
    {
     "id": "c1",
@@ -43,7 +43,7 @@
   "op": "strips.unlock",
   "kind": "flag",
   "statement": "Dino 8 editor operator 'strips.unlock' (kernel dino8::kernel::editoroperators, collection 'strips'): sets the locked flag to off on every selected item of the collection, leaves every other flag and field and every other collection and setting as they were, and refuses with the message 'no item in scope' when there is nothing in scope; one successful call is exactly one undo step and one redo step; the resulting document saves to Dino 8's editor text format and loads back identically; no claim is made that the result equals the reference application's.",
-  "rest": "which items the reference program's operator touches, the effect of the flag in its renderer and interface, and equality of its results",
+  "rest": "which items the reference program's operator touches, the effect of the flag in its renderer and interface, and equality of its results; and number texts that only the C library parser accepts (hexadecimal and word spellings), which the tables do not exercise",
   "clauses": [
    {
     "id": "c1",
@@ -81,7 +81,7 @@
   "op": "strips.mute",
   "kind": "flag",
   "statement": "Dino 8 editor operator 'strips.mute' (kernel dino8::kernel::editoroperators, collection 'strips'): sets the muted flag to on on every selected item of the collection, leaves every other flag and field and every other collection and setting as they were, and refuses with the message 'no item in scope' when there is nothing in scope; one successful call is exactly one undo step and one redo step; the resulting document saves to Dino 8's editor text format and loads back identically; no claim is made that the result equals the reference application's.",
-  "rest": "which items the reference program's operator touches, the effect of the flag in its renderer and interface, and equality of its results",
+  "rest": "which items the reference program's operator touches, the effect of the flag in its renderer and interface, and equality of its results; and number texts that only the C library parser accepts (hexadecimal and word spellings), which the tables do not exercise",
   "clauses": [
    {
     "id": "c1",
@@ -119,7 +119,7 @@
   "op": "layers.hide",
   "kind": "flag",
   "statement": "Dino 8 editor operator 'layers.hide' (kernel dino8::kernel::editoroperators, collection 'layers'): sets the hidden flag to on on every selected item of the collection, leaves every other flag and field and every other collection and setting as they were, and refuses with the message 'no item in scope' when there is nothing in scope; one successful call is exactly one undo step and one redo step; the resulting document saves to Dino 8's editor text format and loads back identically; no claim is made that the result equals the reference application's.",
-  "rest": "which items the reference program's operator touches, the effect of the flag in its renderer and interface, and equality of its results",
+  "rest": "which items the reference program's operator touches, the effect of the flag in its renderer and interface, and equality of its results; and number texts that only the C library parser accepts (hexadecimal and word spellings), which the tables do not exercise",
   "clauses": [
    {
     "id": "c1",
@@ -157,7 +157,7 @@
   "op": "layers.reveal",
   "kind": "flag",
   "statement": "Dino 8 editor operator 'layers.reveal' (kernel dino8::kernel::editoroperators, collection 'layers'): sets the hidden flag to off on every item of the collection, leaves every other flag and field and every other collection and setting as they were, and refuses with the message 'no item in scope' when there is nothing in scope; one successful call is exactly one undo step and one redo step; the resulting document saves to Dino 8's editor text format and loads back identically; no claim is made that the result equals the reference application's.",
-  "rest": "which items the reference program's operator touches, the effect of the flag in its renderer and interface, and equality of its results",
+  "rest": "which items the reference program's operator touches, the effect of the flag in its renderer and interface, and equality of its results; and number texts that only the C library parser accepts (hexadecimal and word spellings), which the tables do not exercise",
   "clauses": [
    {
     "id": "c1",
@@ -195,7 +195,7 @@
   "op": "layers.lock_all",
   "kind": "flag",
   "statement": "Dino 8 editor operator 'layers.lock_all' (kernel dino8::kernel::editoroperators, collection 'layers'): sets the locked flag to on on every item of the collection, leaves every other flag and field and every other collection and setting as they were, and refuses with the message 'no item in scope' when there is nothing in scope; one successful call is exactly one undo step and one redo step; the resulting document saves to Dino 8's editor text format and loads back identically; no claim is made that the result equals the reference application's.",
-  "rest": "which items the reference program's operator touches, the effect of the flag in its renderer and interface, and equality of its results",
+  "rest": "which items the reference program's operator touches, the effect of the flag in its renderer and interface, and equality of its results; and number texts that only the C library parser accepts (hexadecimal and word spellings), which the tables do not exercise",
   "clauses": [
    {
     "id": "c1",
@@ -233,7 +233,7 @@
   "op": "layers.isolate",
   "kind": "flag",
   "statement": "Dino 8 editor operator 'layers.isolate' (kernel dino8::kernel::editoroperators, collection 'layers'): sets the hidden flag to on on every item that is not selected of the collection, leaves every other flag and field and every other collection and setting as they were, and refuses with the message 'no item in scope' when there is nothing in scope; one successful call is exactly one undo step and one redo step; the resulting document saves to Dino 8's editor text format and loads back identically; no claim is made that the result equals the reference application's.",
-  "rest": "which items the reference program's operator touches, the effect of the flag in its renderer and interface, and equality of its results",
+  "rest": "which items the reference program's operator touches, the effect of the flag in its renderer and interface, and equality of its results; and number texts that only the C library parser accepts (hexadecimal and word spellings), which the tables do not exercise",
   "clauses": [
    {
     "id": "c1",
@@ -271,7 +271,7 @@
   "op": "materials.hide",
   "kind": "flag",
   "statement": "Dino 8 editor operator 'materials.hide' (kernel dino8::kernel::editoroperators, collection 'materials'): sets the hidden flag to on on every selected item of the collection, leaves every other flag and field and every other collection and setting as they were, and refuses with the message 'no item in scope' when there is nothing in scope; one successful call is exactly one undo step and one redo step; the resulting document saves to Dino 8's editor text format and loads back identically; no claim is made that the result equals the reference application's.",
-  "rest": "which items the reference program's operator touches, the effect of the flag in its renderer and interface, and equality of its results",
+  "rest": "which items the reference program's operator touches, the effect of the flag in its renderer and interface, and equality of its results; and number texts that only the C library parser accepts (hexadecimal and word spellings), which the tables do not exercise",
   "clauses": [
    {
     "id": "c1",
@@ -309,7 +309,7 @@
   "op": "materials.reveal",
   "kind": "flag",
   "statement": "Dino 8 editor operator 'materials.reveal' (kernel dino8::kernel::editoroperators, collection 'materials'): sets the hidden flag to off on every item of the collection, leaves every other flag and field and every other collection and setting as they were, and refuses with the message 'no item in scope' when there is nothing in scope; one successful call is exactly one undo step and one redo step; the resulting document saves to Dino 8's editor text format and loads back identically; no claim is made that the result equals the reference application's.",
-  "rest": "which items the reference program's operator touches, the effect of the flag in its renderer and interface, and equality of its results",
+  "rest": "which items the reference program's operator touches, the effect of the flag in its renderer and interface, and equality of its results; and number texts that only the C library parser accepts (hexadecimal and word spellings), which the tables do not exercise",
   "clauses": [
    {
     "id": "c1",
@@ -347,7 +347,7 @@
   "op": "materials.lock_unselected",
   "kind": "flag",
   "statement": "Dino 8 editor operator 'materials.lock_unselected' (kernel dino8::kernel::editoroperators, collection 'materials'): sets the locked flag to on on every item that is not selected of the collection, leaves every other flag and field and every other collection and setting as they were, and refuses with the message 'no item in scope' when there is nothing in scope; one successful call is exactly one undo step and one redo step; the resulting document saves to Dino 8's editor text format and loads back identically; no claim is made that the result equals the reference application's.",
-  "rest": "which items the reference program's operator touches, the effect of the flag in its renderer and interface, and equality of its results",
+  "rest": "which items the reference program's operator touches, the effect of the flag in its renderer and interface, and equality of its results; and number texts that only the C library parser accepts (hexadecimal and word spellings), which the tables do not exercise",
   "clauses": [
    {
     "id": "c1",
@@ -385,7 +385,7 @@
   "op": "tracks.hide",
   "kind": "flag",
   "statement": "Dino 8 editor operator 'tracks.hide' (kernel dino8::kernel::editoroperators, collection 'tracks'): sets the hidden flag to on on every selected item of the collection, leaves every other flag and field and every other collection and setting as they were, and refuses with the message 'no item in scope' when there is nothing in scope; one successful call is exactly one undo step and one redo step; the resulting document saves to Dino 8's editor text format and loads back identically; no claim is made that the result equals the reference application's.",
-  "rest": "which items the reference program's operator touches, the effect of the flag in its renderer and interface, and equality of its results",
+  "rest": "which items the reference program's operator touches, the effect of the flag in its renderer and interface, and equality of its results; and number texts that only the C library parser accepts (hexadecimal and word spellings), which the tables do not exercise",
   "clauses": [
    {
     "id": "c1",
@@ -423,7 +423,7 @@
   "op": "splines.hide",
   "kind": "flag",
   "statement": "Dino 8 editor operator 'splines.hide' (kernel dino8::kernel::editoroperators, collection 'splines'): sets the hidden flag to on on every selected item of the collection, leaves every other flag and field and every other collection and setting as they were, and refuses with the message 'no item in scope' when there is nothing in scope; one successful call is exactly one undo step and one redo step; the resulting document saves to Dino 8's editor text format and loads back identically; no claim is made that the result equals the reference application's.",
-  "rest": "which items the reference program's operator touches, the effect of the flag in its renderer and interface, and equality of its results",
+  "rest": "which items the reference program's operator touches, the effect of the flag in its renderer and interface, and equality of its results; and number texts that only the C library parser accepts (hexadecimal and word spellings), which the tables do not exercise",
   "clauses": [
    {
     "id": "c1",
@@ -461,7 +461,7 @@
   "op": "splines.reveal",
   "kind": "flag",
   "statement": "Dino 8 editor operator 'splines.reveal' (kernel dino8::kernel::editoroperators, collection 'splines'): sets the hidden flag to off on every item of the collection, leaves every other flag and field and every other collection and setting as they were, and refuses with the message 'no item in scope' when there is nothing in scope; one successful call is exactly one undo step and one redo step; the resulting document saves to Dino 8's editor text format and loads back identically; no claim is made that the result equals the reference application's.",
-  "rest": "which items the reference program's operator touches, the effect of the flag in its renderer and interface, and equality of its results",
+  "rest": "which items the reference program's operator touches, the effect of the flag in its renderer and interface, and equality of its results; and number texts that only the C library parser accepts (hexadecimal and word spellings), which the tables do not exercise",
   "clauses": [
    {
     "id": "c1",
@@ -499,7 +499,7 @@
   "op": "strips.select_all",
   "kind": "selall",
   "statement": "Dino 8 editor operator 'strips.select_all' (kernel dino8::kernel::editoroperators, collection 'strips'): applies the argument action (SELECT, DESELECT, INVERT, TOGGLE; TOGGLE when it is left out, where TOGGLE selects everything when nothing is selected and clears the selection otherwise) to every item and refuses any other action with the message 'unknown action'; one successful call is exactly one undo step and one redo step; the resulting document saves to Dino 8's editor text format and loads back identically; no claim is made that the result equals the reference application's.",
-  "rest": "the reference program's own action names and key bindings, and its selection display",
+  "rest": "the reference program's own action names and key bindings, and its selection display; and number texts that only the C library parser accepts (hexadecimal and word spellings), which the tables do not exercise",
   "clauses": [
    {
     "id": "c1",
@@ -537,7 +537,7 @@
   "op": "strokes.select_all",
   "kind": "selall",
   "statement": "Dino 8 editor operator 'strokes.select_all' (kernel dino8::kernel::editoroperators, collection 'strokes'): applies the argument action (SELECT, DESELECT, INVERT, TOGGLE; TOGGLE when it is left out, where TOGGLE selects everything when nothing is selected and clears the selection otherwise) to every item and refuses any other action with the message 'unknown action'; one successful call is exactly one undo step and one redo step; the resulting document saves to Dino 8's editor text format and loads back identically; no claim is made that the result equals the reference application's.",
-  "rest": "the reference program's own action names and key bindings, and its selection display",
+  "rest": "the reference program's own action names and key bindings, and its selection display; and number texts that only the C library parser accepts (hexadecimal and word spellings), which the tables do not exercise",
   "clauses": [
    {
     "id": "c1",
@@ -575,7 +575,7 @@
   "op": "tracks.select_all",
   "kind": "selall",
   "statement": "Dino 8 editor operator 'tracks.select_all' (kernel dino8::kernel::editoroperators, collection 'tracks'): applies the argument action (SELECT, DESELECT, INVERT, TOGGLE; TOGGLE when it is left out, where TOGGLE selects everything when nothing is selected and clears the selection otherwise) to every item and refuses any other action with the message 'unknown action'; one successful call is exactly one undo step and one redo step; the resulting document saves to Dino 8's editor text format and loads back identically; no claim is made that the result equals the reference application's.",
-  "rest": "the reference program's own action names and key bindings, and its selection display",
+  "rest": "the reference program's own action names and key bindings, and its selection display; and number texts that only the C library parser accepts (hexadecimal and word spellings), which the tables do not exercise",
   "clauses": [
    {
     "id": "c1",
@@ -613,7 +613,7 @@
   "op": "points.select_all",
   "kind": "selall",
   "statement": "Dino 8 editor operator 'points.select_all' (kernel dino8::kernel::editoroperators, collection 'points'): applies the argument action (SELECT, DESELECT, INVERT, TOGGLE; TOGGLE when it is left out, where TOGGLE selects everything when nothing is selected and clears the selection otherwise) to every item and refuses any other action with the message 'unknown action'; one successful call is exactly one undo step and one redo step; the resulting document saves to Dino 8's editor text format and loads back identically; no claim is made that the result equals the reference application's.",
-  "rest": "the reference program's own action names and key bindings, and its selection display",
+  "rest": "the reference program's own action names and key bindings, and its selection display; and number texts that only the C library parser accepts (hexadecimal and word spellings), which the tables do not exercise",
   "clauses": [
    {
     "id": "c1",
@@ -651,7 +651,7 @@
   "op": "strips.select_more",
   "kind": "more",
   "statement": "Dino 8 editor operator 'strips.select_more' (kernel dino8::kernel::editoroperators, collection 'strips'): selects every item that is selected or has a selected neighbour in the list order (the ends have one neighbour), and changes nothing else; one successful call is exactly one undo step and one redo step; the resulting document saves to Dino 8's editor text format and loads back identically; no claim is made that the result equals the reference application's.",
-  "rest": "the reference program's idea of neighbours (by time, by overlap, by position) and equality of its results",
+  "rest": "the reference program's idea of neighbours (by time, by overlap, by position) and equality of its results; and number texts that only the C library parser accepts (hexadecimal and word spellings), which the tables do not exercise",
   "clauses": [
    {
     "id": "c1",
@@ -685,7 +685,7 @@
   "op": "strips.select_less",
   "kind": "less",
   "statement": "Dino 8 editor operator 'strips.select_less' (kernel dino8::kernel::editoroperators, collection 'strips'): keeps an item selected only when both its neighbours in the list order are selected (a missing neighbour counts as not selected), and changes nothing else; one successful call is exactly one undo step and one redo step; the resulting document saves to Dino 8's editor text format and loads back identically; no claim is made that the result equals the reference application's.",
-  "rest": "the reference program's idea of neighbours (by time, by overlap, by position) and equality of its results",
+  "rest": "the reference program's idea of neighbours (by time, by overlap, by position) and equality of its results; and number texts that only the C library parser accepts (hexadecimal and word spellings), which the tables do not exercise",
   "clauses": [
    {
     "id": "c1",
@@ -719,7 +719,7 @@
   "op": "strokes.select_more",
   "kind": "more",
   "statement": "Dino 8 editor operator 'strokes.select_more' (kernel dino8::kernel::editoroperators, collection 'strokes'): selects every item that is selected or has a selected neighbour in the list order (the ends have one neighbour), and changes nothing else; one successful call is exactly one undo step and one redo step; the resulting document saves to Dino 8's editor text format and loads back identically; no claim is made that the result equals the reference application's.",
-  "rest": "the reference program's idea of neighbours (by time, by overlap, by position) and equality of its results",
+  "rest": "the reference program's idea of neighbours (by time, by overlap, by position) and equality of its results; and number texts that only the C library parser accepts (hexadecimal and word spellings), which the tables do not exercise",
   "clauses": [
    {
     "id": "c1",
@@ -753,7 +753,7 @@
   "op": "strokes.select_less",
   "kind": "less",
   "statement": "Dino 8 editor operator 'strokes.select_less' (kernel dino8::kernel::editoroperators, collection 'strokes'): keeps an item selected only when both its neighbours in the list order are selected (a missing neighbour counts as not selected), and changes nothing else; one successful call is exactly one undo step and one redo step; the resulting document saves to Dino 8's editor text format and loads back identically; no claim is made that the result equals the reference application's.",
-  "rest": "the reference program's idea of neighbours (by time, by overlap, by position) and equality of its results",
+  "rest": "the reference program's idea of neighbours (by time, by overlap, by position) and equality of its results; and number texts that only the C library parser accepts (hexadecimal and word spellings), which the tables do not exercise",
   "clauses": [
    {
     "id": "c1",
@@ -787,7 +787,7 @@
   "op": "points.select_more",
   "kind": "more",
   "statement": "Dino 8 editor operator 'points.select_more' (kernel dino8::kernel::editoroperators, collection 'points'): selects every item that is selected or has a selected neighbour in the list order (the ends have one neighbour), and changes nothing else; one successful call is exactly one undo step and one redo step; the resulting document saves to Dino 8's editor text format and loads back identically; no claim is made that the result equals the reference application's.",
-  "rest": "the reference program's idea of neighbours (by time, by overlap, by position) and equality of its results",
+  "rest": "the reference program's idea of neighbours (by time, by overlap, by position) and equality of its results; and number texts that only the C library parser accepts (hexadecimal and word spellings), which the tables do not exercise",
   "clauses": [
    {
     "id": "c1",
@@ -821,7 +821,7 @@
   "op": "points.select_less",
   "kind": "less",
   "statement": "Dino 8 editor operator 'points.select_less' (kernel dino8::kernel::editoroperators, collection 'points'): keeps an item selected only when both its neighbours in the list order are selected (a missing neighbour counts as not selected), and changes nothing else; one successful call is exactly one undo step and one redo step; the resulting document saves to Dino 8's editor text format and loads back identically; no claim is made that the result equals the reference application's.",
-  "rest": "the reference program's idea of neighbours (by time, by overlap, by position) and equality of its results",
+  "rest": "the reference program's idea of neighbours (by time, by overlap, by position) and equality of its results; and number texts that only the C library parser accepts (hexadecimal and word spellings), which the tables do not exercise",
   "clauses": [
    {
     "id": "c1",
@@ -855,7 +855,7 @@
   "op": "strips.select_linked",
   "kind": "share",
   "statement": "Dino 8 editor operator 'strips.select_linked' (kernel dino8::kernel::editoroperators, collection 'strips'): selects, in addition to the current selection, every item whose group equals the group of a selected item and refuses with the message 'nothing selected' when nothing is selected; one successful call is exactly one undo step and one redo step; the resulting document saves to Dino 8's editor text format and loads back identically; no claim is made that the result equals the reference application's.",
-  "rest": "the reference program's own definition of linked, grouped and similar and equality of its results",
+  "rest": "the reference program's own definition of linked, grouped and similar and equality of its results; and number texts that only the C library parser accepts (hexadecimal and word spellings), which the tables do not exercise",
   "clauses": [
    {
     "id": "c1",
@@ -893,7 +893,7 @@
   "op": "strips.select_grouped",
   "kind": "share",
   "statement": "Dino 8 editor operator 'strips.select_grouped' (kernel dino8::kernel::editoroperators, collection 'strips'): selects, in addition to the current selection, every item whose group equals the group of the active item and refuses with the message 'no active item' when there is none; one successful call is exactly one undo step and one redo step; the resulting document saves to Dino 8's editor text format and loads back identically; no claim is made that the result equals the reference application's.",
-  "rest": "the reference program's own definition of linked, grouped and similar and equality of its results",
+  "rest": "the reference program's own definition of linked, grouped and similar and equality of its results; and number texts that only the C library parser accepts (hexadecimal and word spellings), which the tables do not exercise",
   "clauses": [
    {
     "id": "c1",
@@ -931,7 +931,7 @@
   "op": "tracks.select_grouped",
   "kind": "share",
   "statement": "Dino 8 editor operator 'tracks.select_grouped' (kernel dino8::kernel::editoroperators, collection 'tracks'): selects, in addition to the current selection, every item whose group equals the group of the active item and refuses with the message 'no active item' when there is none; one successful call is exactly one undo step and one redo step; the resulting document saves to Dino 8's editor text format and loads back identically; no claim is made that the result equals the reference application's.",
-  "rest": "the reference program's own definition of linked, grouped and similar and equality of its results",
+  "rest": "the reference program's own definition of linked, grouped and similar and equality of its results; and number texts that only the C library parser accepts (hexadecimal and word spellings), which the tables do not exercise",
   "clauses": [
    {
     "id": "c1",
@@ -969,7 +969,7 @@
   "op": "strips.select_by_type",
   "kind": "bykind",
   "statement": "Dino 8 editor operator 'strips.select_by_type' (kernel dino8::kernel::editoroperators, collection 'strips'): selects exactly the items whose kind number equals the argument kind (a whole number, 0 or more) and refuses anything else with the message 'argument kind must be a whole number from 0'; one successful call is exactly one undo step and one redo step; the resulting document saves to Dino 8's editor text format and loads back identically; no claim is made that the result equals the reference application's.",
-  "rest": "the reference program's list of types and equality of its results",
+  "rest": "the reference program's list of types and equality of its results; and number texts that only the C library parser accepts (hexadecimal and word spellings), which the tables do not exercise",
   "clauses": [
    {
     "id": "c1",
@@ -1007,7 +1007,7 @@
   "op": "strokes.select_by_type",
   "kind": "bykind",
   "statement": "Dino 8 editor operator 'strokes.select_by_type' (kernel dino8::kernel::editoroperators, collection 'strokes'): selects exactly the items whose kind number equals the argument kind (a whole number, 0 or more) and refuses anything else with the message 'argument kind must be a whole number from 0'; one successful call is exactly one undo step and one redo step; the resulting document saves to Dino 8's editor text format and loads back identically; no claim is made that the result equals the reference application's.",
-  "rest": "the reference program's list of types and equality of its results",
+  "rest": "the reference program's list of types and equality of its results; and number texts that only the C library parser accepts (hexadecimal and word spellings), which the tables do not exercise",
   "clauses": [
    {
     "id": "c1",
@@ -1045,7 +1045,7 @@
   "op": "strokes.select_similar",
   "kind": "share",
   "statement": "Dino 8 editor operator 'strokes.select_similar' (kernel dino8::kernel::editoroperators, collection 'strokes'): selects, in addition to the current selection, every item whose kind equals the kind of a selected item and refuses with the message 'nothing selected' when nothing is selected; one successful call is exactly one undo step and one redo step; the resulting document saves to Dino 8's editor text format and loads back identically; no claim is made that the result equals the reference application's.",
-  "rest": "the reference program's own definition of linked, grouped and similar and equality of its results",
+  "rest": "the reference program's own definition of linked, grouped and similar and equality of its results; and number texts that only the C library parser accepts (hexadecimal and word spellings), which the tables do not exercise",
   "clauses": [
    {
     "id": "c1",
@@ -1083,7 +1083,7 @@
   "op": "strokes.select_ends",
   "kind": "ends",
   "statement": "Dino 8 editor operator 'strokes.select_ends' (kernel dino8::kernel::editoroperators, collection 'strokes'): leaves exactly the first and the last item of the list selected and refuses an empty list with the message 'no items'; one successful call is exactly one undo step and one redo step; the resulting document saves to Dino 8's editor text format and loads back identically; no claim is made that the result equals the reference application's.",
-  "rest": "the reference program's definition of ends for strokes and points (per stroke, per curve) and equality of its results",
+  "rest": "the reference program's definition of ends for strokes and points (per stroke, per curve) and equality of its results; and number texts that only the C library parser accepts (hexadecimal and word spellings), which the tables do not exercise",
   "clauses": [
    {
     "id": "c1",
@@ -1121,7 +1121,7 @@
   "op": "strokes.select_alternate",
   "kind": "alt",
   "statement": "Dino 8 editor operator 'strokes.select_alternate' (kernel dino8::kernel::editoroperators, collection 'strokes'): keeps the first, third, fifth ... of the selected items selected and deselects the second, fourth ... and refuses with the message 'nothing selected' when nothing is selected; one successful call is exactly one undo step and one redo step; the resulting document saves to Dino 8's editor text format and loads back identically; no claim is made that the result equals the reference application's.",
-  "rest": "the reference program's checker-style rules and equality of its results",
+  "rest": "the reference program's checker-style rules and equality of its results; and number texts that only the C library parser accepts (hexadecimal and word spellings), which the tables do not exercise",
   "clauses": [
    {
     "id": "c1",
@@ -1159,7 +1159,7 @@
   "op": "strips.select_box",
   "kind": "box",
   "statement": "Dino 8 editor operator 'strips.select_box' (kernel dino8::kernel::editoroperators, collection 'strips'): selects the items whose position lies inside the rectangle given by the corners x0 y0 x1 y1 (any order, edges included) under the mode SET (replace), EXTEND (add) or SUBTRACT (remove), refusing a missing or non-finite number and an unknown mode; one successful call is exactly one undo step and one redo step; the resulting document saves to Dino 8's editor text format and loads back identically; no claim is made that the result equals the reference application's.",
-  "rest": "the interactive gesture, the reference program's own hit rules for pictures, curves and handles, and equality of its results",
+  "rest": "the interactive gesture, the reference program's own hit rules for pictures, curves and handles, and equality of its results; and number texts that only the C library parser accepts (hexadecimal and word spellings), which the tables do not exercise",
   "clauses": [
    {
     "id": "c1",
@@ -1197,7 +1197,7 @@
   "op": "tracks.select_box",
   "kind": "box",
   "statement": "Dino 8 editor operator 'tracks.select_box' (kernel dino8::kernel::editoroperators, collection 'tracks'): selects the items whose position lies inside the rectangle given by the corners x0 y0 x1 y1 (any order, edges included) under the mode SET (replace), EXTEND (add) or SUBTRACT (remove), refusing a missing or non-finite number and an unknown mode; one successful call is exactly one undo step and one redo step; the resulting document saves to Dino 8's editor text format and loads back identically; no claim is made that the result equals the reference application's.",
-  "rest": "the interactive gesture, the reference program's own hit rules for pictures, curves and handles, and equality of its results",
+  "rest": "the interactive gesture, the reference program's own hit rules for pictures, curves and handles, and equality of its results; and number texts that only the C library parser accepts (hexadecimal and word spellings), which the tables do not exercise",
   "clauses": [
    {
     "id": "c1",
@@ -1235,7 +1235,7 @@
   "op": "points.select_box",
   "kind": "box",
   "statement": "Dino 8 editor operator 'points.select_box' (kernel dino8::kernel::editoroperators, collection 'points'): selects the items whose position lies inside the rectangle given by the corners x0 y0 x1 y1 (any order, edges included) under the mode SET (replace), EXTEND (add) or SUBTRACT (remove), refusing a missing or non-finite number and an unknown mode; one successful call is exactly one undo step and one redo step; the resulting document saves to Dino 8's editor text format and loads back identically; no claim is made that the result equals the reference application's.",
-  "rest": "the interactive gesture, the reference program's own hit rules for pictures, curves and handles, and equality of its results",
+  "rest": "the interactive gesture, the reference program's own hit rules for pictures, curves and handles, and equality of its results; and number texts that only the C library parser accepts (hexadecimal and word spellings), which the tables do not exercise",
   "clauses": [
    {
     "id": "c1",
@@ -1273,7 +1273,7 @@
   "op": "tracks.select_circle",
   "kind": "circle",
   "statement": "Dino 8 editor operator 'tracks.select_circle' (kernel dino8::kernel::editoroperators, collection 'tracks'): selects the items whose position lies within the radius r of the centre cx cy (the circle line included) under the mode SET, EXTEND or SUBTRACT, refusing a missing or non-finite number, a radius of 0 or less and an unknown mode; one successful call is exactly one undo step and one redo step; the resulting document saves to Dino 8's editor text format and loads back identically; no claim is made that the result equals the reference application's.",
-  "rest": "the interactive gesture, the reference program's own hit rules for pictures, curves and handles, and equality of its results",
+  "rest": "the interactive gesture, the reference program's own hit rules for pictures, curves and handles, and equality of its results; and number texts that only the C library parser accepts (hexadecimal and word spellings), which the tables do not exercise",
   "clauses": [
    {
     "id": "c1",
@@ -1311,7 +1311,7 @@
   "op": "points.select_circle",
   "kind": "circle",
   "statement": "Dino 8 editor operator 'points.select_circle' (kernel dino8::kernel::editoroperators, collection 'points'): selects the items whose position lies within the radius r of the centre cx cy (the circle line included) under the mode SET, EXTEND or SUBTRACT, refusing a missing or non-finite number, a radius of 0 or less and an unknown mode; one successful call is exactly one undo step and one redo step; the resulting document saves to Dino 8's editor text format and loads back identically; no claim is made that the result equals the reference application's.",
-  "rest": "the interactive gesture, the reference program's own hit rules for pictures, curves and handles, and equality of its results",
+  "rest": "the interactive gesture, the reference program's own hit rules for pictures, curves and handles, and equality of its results; and number texts that only the C library parser accepts (hexadecimal and word spellings), which the tables do not exercise",
   "clauses": [
    {
     "id": "c1",
@@ -1349,7 +1349,7 @@
   "op": "tracks.select_lasso",
   "kind": "lasso",
   "statement": "Dino 8 editor operator 'tracks.select_lasso' (kernel dino8::kernel::editoroperators, collection 'tracks'): selects the items inside the outline given by the points text 'x,y;x,y;...' by the published even-odd crossing rule (PNPOLY: points on the lower and left edges count as inside, on the upper and right edges as outside) under the mode SET, EXTEND or SUBTRACT, refusing fewer than three points, a malformed point and an unknown mode; one successful call is exactly one undo step and one redo step; the resulting document saves to Dino 8's editor text format and loads back identically; no claim is made that the result equals the reference application's.",
-  "rest": "the interactive gesture, the reference program's own hit rules for pictures, curves and handles, and equality of its results",
+  "rest": "the interactive gesture, the reference program's own hit rules for pictures, curves and handles, and equality of its results; and number texts that only the C library parser accepts (hexadecimal and word spellings), which the tables do not exercise",
   "clauses": [
    {
     "id": "c1",
@@ -1387,7 +1387,7 @@
   "op": "points.select_lasso",
   "kind": "lasso",
   "statement": "Dino 8 editor operator 'points.select_lasso' (kernel dino8::kernel::editoroperators, collection 'points'): selects the items inside the outline given by the points text 'x,y;x,y;...' by the published even-odd crossing rule (PNPOLY: points on the lower and left edges count as inside, on the upper and right edges as outside) under the mode SET, EXTEND or SUBTRACT, refusing fewer than three points, a malformed point and an unknown mode; one successful call is exactly one undo step and one redo step; the resulting document saves to Dino 8's editor text format and loads back identically; no claim is made that the result equals the reference application's.",
-  "rest": "the interactive gesture, the reference program's own hit rules for pictures, curves and handles, and equality of its results",
+  "rest": "the interactive gesture, the reference program's own hit rules for pictures, curves and handles, and equality of its results; and number texts that only the C library parser accepts (hexadecimal and word spellings), which the tables do not exercise",
   "clauses": [
    {
     "id": "c1",
@@ -1425,7 +1425,7 @@
   "op": "strips.delete",
   "kind": "remove",
   "statement": "Dino 8 editor operator 'strips.delete' (kernel dino8::kernel::editoroperators, collection 'strips'): removes every selected item from the collection, keeps the order and ids of the others, clears the active item when it was removed, and refuses with the message 'no item in scope' when nothing is in scope; one successful call is exactly one undo step and one redo step; the resulting document saves to Dino 8's editor text format and loads back identically; no claim is made that the result equals the reference application's.",
-  "rest": "dependent data (references to the removed item, orphan clean-up) and equality of the reference program's results",
+  "rest": "dependent data (references to the removed item, orphan clean-up) and equality of the reference program's results; and number texts that only the C library parser accepts (hexadecimal and word spellings), which the tables do not exercise",
   "clauses": [
    {
     "id": "c1",
@@ -1463,7 +1463,7 @@
   "op": "layers.remove_active",
   "kind": "remove",
   "statement": "Dino 8 editor operator 'layers.remove_active' (kernel dino8::kernel::editoroperators, collection 'layers'): removes the active item from the collection, keeps the order and ids of the others, clears the active item when it was removed, and refuses with the message 'no item in scope' when nothing is in scope; one successful call is exactly one undo step and one redo step; the resulting document saves to Dino 8's editor text format and loads back identically; no claim is made that the result equals the reference application's.",
-  "rest": "dependent data (references to the removed item, orphan clean-up) and equality of the reference program's results",
+  "rest": "dependent data (references to the removed item, orphan clean-up) and equality of the reference program's results; and number texts that only the C library parser accepts (hexadecimal and word spellings), which the tables do not exercise",
   "clauses": [
    {
     "id": "c1",
@@ -1501,7 +1501,7 @@
   "op": "tracks.delete",
   "kind": "remove",
   "statement": "Dino 8 editor operator 'tracks.delete' (kernel dino8::kernel::editoroperators, collection 'tracks'): removes every selected item from the collection, keeps the order and ids of the others, clears the active item when it was removed, and refuses with the message 'no item in scope' when nothing is in scope; one successful call is exactly one undo step and one redo step; the resulting document saves to Dino 8's editor text format and loads back identically; no claim is made that the result equals the reference application's.",
-  "rest": "dependent data (references to the removed item, orphan clean-up) and equality of the reference program's results",
+  "rest": "dependent data (references to the removed item, orphan clean-up) and equality of the reference program's results; and number texts that only the C library parser accepts (hexadecimal and word spellings), which the tables do not exercise",
   "clauses": [
    {
     "id": "c1",
@@ -1539,7 +1539,7 @@
   "op": "markers.delete",
   "kind": "remove",
   "statement": "Dino 8 editor operator 'markers.delete' (kernel dino8::kernel::editoroperators, collection 'markers'): removes every selected item from the collection, keeps the order and ids of the others, clears the active item when it was removed, and refuses with the message 'no item in scope' when nothing is in scope; one successful call is exactly one undo step and one redo step; the resulting document saves to Dino 8's editor text format and loads back identically; no claim is made that the result equals the reference application's.",
-  "rest": "dependent data (references to the removed item, orphan clean-up) and equality of the reference program's results",
+  "rest": "dependent data (references to the removed item, orphan clean-up) and equality of the reference program's results; and number texts that only the C library parser accepts (hexadecimal and word spellings), which the tables do not exercise",
   "clauses": [
    {
     "id": "c1",
@@ -1577,7 +1577,7 @@
   "op": "points.delete",
   "kind": "remove",
   "statement": "Dino 8 editor operator 'points.delete' (kernel dino8::kernel::editoroperators, collection 'points'): removes every selected item from the collection, keeps the order and ids of the others, clears the active item when it was removed, and refuses with the message 'no item in scope' when nothing is in scope; one successful call is exactly one undo step and one redo step; the resulting document saves to Dino 8's editor text format and loads back identically; no claim is made that the result equals the reference application's.",
-  "rest": "dependent data (references to the removed item, orphan clean-up) and equality of the reference program's results",
+  "rest": "dependent data (references to the removed item, orphan clean-up) and equality of the reference program's results; and number texts that only the C library parser accepts (hexadecimal and word spellings), which the tables do not exercise",
   "clauses": [
    {
     "id": "c1",
@@ -1615,7 +1615,7 @@
   "op": "strips.add_scene",
   "kind": "add",
   "statement": "Dino 8 editor operator 'strips.add_scene' (kernel dino8::kernel::editoroperators, collection 'strips'): appends one item named Scene (Scene.001, Scene.002 ... when the name is taken: the smallest unused suffix) with kind 1, a = 1 and b = 100, an id from the collection's next-id counter, makes it the only selected item and the active item, and takes the optional arguments name (no space or equals sign) and kind (0 to 15); one successful call is exactly one undo step and one redo step; the resulting document saves to Dino 8's editor text format and loads back identically; no claim is made that the result equals the reference application's.",
-  "rest": "the item's real content (media, scene, curve data), the values the reference program gives it and its placement in time",
+  "rest": "the item's real content (media, scene, curve data), the values the reference program gives it and its placement in time; and number texts that only the C library parser accepts (hexadecimal and word spellings), which the tables do not exercise",
   "clauses": [
    {
     "id": "c1",
@@ -1653,7 +1653,7 @@
   "op": "strips.add_movie",
   "kind": "add",
   "statement": "Dino 8 editor operator 'strips.add_movie' (kernel dino8::kernel::editoroperators, collection 'strips'): appends one item named Movie (Movie.001, Movie.002 ... when the name is taken: the smallest unused suffix) with kind 2, a = 1 and b = 250, an id from the collection's next-id counter, makes it the only selected item and the active item, and takes the optional arguments name (no space or equals sign) and kind (0 to 15); one successful call is exactly one undo step and one redo step; the resulting document saves to Dino 8's editor text format and loads back identically; no claim is made that the result equals the reference application's.",
-  "rest": "the item's real content (media, scene, curve data), the values the reference program gives it and its placement in time",
+  "rest": "the item's real content (media, scene, curve data), the values the reference program gives it and its placement in time; and number texts that only the C library parser accepts (hexadecimal and word spellings), which the tables do not exercise",
   "clauses": [
    {
     "id": "c1",
@@ -1691,7 +1691,7 @@
   "op": "layers.add",
   "kind": "add",
   "statement": "Dino 8 editor operator 'layers.add' (kernel dino8::kernel::editoroperators, collection 'layers'): appends one item named Layer (Layer.001, Layer.002 ... when the name is taken: the smallest unused suffix) with kind 0, a = 0 and b = 1, an id from the collection's next-id counter, makes it the only selected item and the active item, and takes the optional arguments name (no space or equals sign) and kind (0 to 15); one successful call is exactly one undo step and one redo step; the resulting document saves to Dino 8's editor text format and loads back identically; no claim is made that the result equals the reference application's.",
-  "rest": "the item's real content (media, scene, curve data), the values the reference program gives it and its placement in time",
+  "rest": "the item's real content (media, scene, curve data), the values the reference program gives it and its placement in time; and number texts that only the C library parser accepts (hexadecimal and word spellings), which the tables do not exercise",
   "clauses": [
    {
     "id": "c1",
@@ -1729,7 +1729,7 @@
   "op": "mask_layers.add",
   "kind": "add",
   "statement": "Dino 8 editor operator 'mask_layers.add' (kernel dino8::kernel::editoroperators, collection 'mask_layers'): appends one item named MaskLayer (MaskLayer.001, MaskLayer.002 ... when the name is taken: the smallest unused suffix) with kind 0, a = 0 and b = 1, an id from the collection's next-id counter, makes it the only selected item and the active item, and takes the optional arguments name (no space or equals sign) and kind (0 to 15); one successful call is exactly one undo step and one redo step; the resulting document saves to Dino 8's editor text format and loads back identically; no claim is made that the result equals the reference application's.",
-  "rest": "the item's real content (media, scene, curve data), the values the reference program gives it and its placement in time",
+  "rest": "the item's real content (media, scene, curve data), the values the reference program gives it and its placement in time; and number texts that only the C library parser accepts (hexadecimal and word spellings), which the tables do not exercise",
   "clauses": [
    {
     "id": "c1",
@@ -1767,7 +1767,7 @@
   "op": "annotations.add",
   "kind": "add",
   "statement": "Dino 8 editor operator 'annotations.add' (kernel dino8::kernel::editoroperators, collection 'annotations'): appends one item named Note (Note.001, Note.002 ... when the name is taken: the smallest unused suffix) with kind 3, a = 0 and b = 0, an id from the collection's next-id counter, makes it the only selected item and the active item, and takes the optional arguments name (no space or equals sign) and kind (0 to 15); one successful call is exactly one undo step and one redo step; the resulting document saves to Dino 8's editor text format and loads back identically; no claim is made that the result equals the reference application's.",
-  "rest": "the item's real content (media, scene, curve data), the values the reference program gives it and its placement in time",
+  "rest": "the item's real content (media, scene, curve data), the values the reference program gives it and its placement in time; and number texts that only the C library parser accepts (hexadecimal and word spellings), which the tables do not exercise",
   "clauses": [
    {
     "id": "c1",
@@ -1805,7 +1805,7 @@
   "op": "strips.duplicate",
   "kind": "dup",
   "statement": "Dino 8 editor operator 'strips.duplicate' (kernel dino8::kernel::editoroperators, collection 'strips'): appends a copy of every selected item (same values, a fresh id each and a name made unique by the numeric suffix rule), deselects the originals, selects the copies and makes the last copy active, and refuses with the message 'nothing selected' when nothing is selected; one successful call is exactly one undo step and one redo step; the resulting document saves to Dino 8's editor text format and loads back identically; no claim is made that the result equals the reference application's.",
-  "rest": "the move that follows in the interactive version, linked copies and equality of the reference program's results",
+  "rest": "the move that follows in the interactive version, linked copies and equality of the reference program's results; and number texts that only the C library parser accepts (hexadecimal and word spellings), which the tables do not exercise",
   "clauses": [
    {
     "id": "c1",
@@ -1843,7 +1843,7 @@
   "op": "splines.duplicate",
   "kind": "dup",
   "statement": "Dino 8 editor operator 'splines.duplicate' (kernel dino8::kernel::editoroperators, collection 'splines'): appends a copy of every selected item (same values, a fresh id each and a name made unique by the numeric suffix rule), deselects the originals, selects the copies and makes the last copy active, and refuses with the message 'nothing selected' when nothing is selected; one successful call is exactly one undo step and one redo step; the resulting document saves to Dino 8's editor text format and loads back identically; no claim is made that the result equals the reference application's.",
-  "rest": "the move that follows in the interactive version, linked copies and equality of the reference program's results",
+  "rest": "the move that follows in the interactive version, linked copies and equality of the reference program's results; and number texts that only the C library parser accepts (hexadecimal and word spellings), which the tables do not exercise",
   "clauses": [
    {
     "id": "c1",
@@ -1881,7 +1881,7 @@
   "op": "layers.duplicate",
   "kind": "dup",
   "statement": "Dino 8 editor operator 'layers.duplicate' (kernel dino8::kernel::editoroperators, collection 'layers'): appends a copy of every selected item (same values, a fresh id each and a name made unique by the numeric suffix rule), deselects the originals, selects the copies and makes the last copy active, and refuses with the message 'nothing selected' when nothing is selected; one successful call is exactly one undo step and one redo step; the resulting document saves to Dino 8's editor text format and loads back identically; no claim is made that the result equals the reference application's.",
-  "rest": "the move that follows in the interactive version, linked copies and equality of the reference program's results",
+  "rest": "the move that follows in the interactive version, linked copies and equality of the reference program's results; and number texts that only the C library parser accepts (hexadecimal and word spellings), which the tables do not exercise",
   "clauses": [
    {
     "id": "c1",
@@ -1919,7 +1919,7 @@
   "op": "layers.move",
   "kind": "move",
   "statement": "Dino 8 editor operator 'layers.move' (kernel dino8::kernel::editoroperators, collection 'layers'): swaps the active item with its neighbour above (direction UP, the default) or below (DOWN) and refuses an unknown direction, no active item and an item already at that end of the list; one successful call is exactly one undo step and one redo step; the resulting document saves to Dino 8's editor text format and loads back identically; no claim is made that the result equals the reference application's.",
-  "rest": "the reference program's list, its stacking rules and equality of its results",
+  "rest": "the reference program's list, its stacking rules and equality of its results; and number texts that only the C library parser accepts (hexadecimal and word spellings), which the tables do not exercise",
   "clauses": [
    {
     "id": "c1",
@@ -1957,7 +1957,7 @@
   "op": "mask_layers.move",
   "kind": "move",
   "statement": "Dino 8 editor operator 'mask_layers.move' (kernel dino8::kernel::editoroperators, collection 'mask_layers'): swaps the active item with its neighbour above (direction UP, the default) or below (DOWN) and refuses an unknown direction, no active item and an item already at that end of the list; one successful call is exactly one undo step and one redo step; the resulting document saves to Dino 8's editor text format and loads back identically; no claim is made that the result equals the reference application's.",
-  "rest": "the reference program's list, its stacking rules and equality of its results",
+  "rest": "the reference program's list, its stacking rules and equality of its results; and number texts that only the C library parser accepts (hexadecimal and word spellings), which the tables do not exercise",
   "clauses": [
    {
     "id": "c1",
@@ -1995,7 +1995,7 @@
   "op": "splines.switch_direction",
   "kind": "reverse",
   "statement": "Dino 8 editor operator 'splines.switch_direction' (kernel dino8::kernel::editoroperators, collection 'splines'): reverses the order of the selected items among the positions they occupy, leaving the unselected items where they are, and refuses with the message 'select at least two items' when fewer than two are selected; one successful call is exactly one undo step and one redo step; the resulting document saves to Dino 8's editor text format and loads back identically; no claim is made that the result equals the reference application's.",
-  "rest": "the reference program's definition of direction for curves and points and equality of its results",
+  "rest": "the reference program's definition of direction for curves and points and equality of its results; and number texts that only the C library parser accepts (hexadecimal and word spellings), which the tables do not exercise",
   "clauses": [
    {
     "id": "c1",
@@ -2033,7 +2033,7 @@
   "op": "strips.set_color_tag",
   "kind": "field",
   "statement": "Dino 8 editor operator 'strips.set_color_tag' (kernel dino8::kernel::editoroperators, collection 'strips'): sets the tag of every selected item to the argument value, a whole number from 0 to 9, and refuses a value outside that range or not of that kind; one successful call is exactly one undo step and one redo step; the resulting document saves to Dino 8's editor text format and loads back identically; no claim is made that the result equals the reference application's.",
-  "rest": "the reference program's own list of values, what the setting does to rendering and equality of its results",
+  "rest": "the reference program's own list of values, what the setting does to rendering and equality of its results; and number texts that only the C library parser accepts (hexadecimal and word spellings), which the tables do not exercise",
   "clauses": [
    {
     "id": "c1",
@@ -2071,7 +2071,7 @@
   "op": "strokes.set_curve_type",
   "kind": "field",
   "statement": "Dino 8 editor operator 'strokes.set_curve_type' (kernel dino8::kernel::editoroperators, collection 'strokes'): sets the kind of every selected item to the index of the argument value in the list CATMULL|POLY|BEZIER|NURBS and refuses any other value; one successful call is exactly one undo step and one redo step; the resulting document saves to Dino 8's editor text format and loads back identically; no claim is made that the result equals the reference application's.",
-  "rest": "the reference program's own list of values, what the setting does to rendering and equality of its results",
+  "rest": "the reference program's own list of values, what the setting does to rendering and equality of its results; and number texts that only the C library parser accepts (hexadecimal and word spellings), which the tables do not exercise",
   "clauses": [
    {
     "id": "c1",
@@ -2109,7 +2109,7 @@
   "op": "strokes.set_opacity",
   "kind": "field",
   "statement": "Dino 8 editor operator 'strokes.set_opacity' (kernel dino8::kernel::editoroperators, collection 'strokes'): sets the a of every selected item to the argument value, a number from 0 to 1, and refuses a value outside that range or not of that kind; one successful call is exactly one undo step and one redo step; the resulting document saves to Dino 8's editor text format and loads back identically; no claim is made that the result equals the reference application's.",
-  "rest": "the reference program's own list of values, what the setting does to rendering and equality of its results",
+  "rest": "the reference program's own list of values, what the setting does to rendering and equality of its results; and number texts that only the C library parser accepts (hexadecimal and word spellings), which the tables do not exercise",
   "clauses": [
    {
     "id": "c1",
@@ -2147,7 +2147,7 @@
   "op": "strips.set_range_to_strips",
   "kind": "range",
   "statement": "Dino 8 editor operator 'strips.set_range_to_strips' (kernel dino8::kernel::editoroperators, collection 'strips'): stores the start (smallest a) and the end (largest a + b) of the selected items in the document settings range_start and range_end and refuses with the message 'nothing selected' when nothing is selected; one successful call is exactly one undo step and one redo step; the resulting document saves to Dino 8's editor text format and loads back identically; no claim is made that the result equals the reference application's.",
-  "rest": "the frame range of the scene proper and equality of the reference program's results",
+  "rest": "the frame range of the scene proper and equality of the reference program's results; and number texts that only the C library parser accepts (hexadecimal and word spellings), which the tables do not exercise",
   "clauses": [
    {
     "id": "c1",
@@ -2185,7 +2185,7 @@
   "op": "strips.snap",
   "kind": "snap",
   "statement": "Dino 8 editor operator 'strips.snap' (kernel dino8::kernel::editoroperators, collection 'strips'): sets the field a of every selected item to the argument to (a finite number) and refuses a missing or non-finite value and an empty selection; one successful call is exactly one undo step and one redo step; the resulting document saves to Dino 8's editor text format and loads back identically; no claim is made that the result equals the reference application's.",
-  "rest": "the reference program's snapping rules for handles and the current frame and equality of its results",
+  "rest": "the reference program's snapping rules for handles and the current frame and equality of its results; and number texts that only the C library parser accepts (hexadecimal and word spellings), which the tables do not exercise",
   "clauses": [
    {
     "id": "c1",
@@ -2223,7 +2223,7 @@
   "op": "strips.swap",
   "kind": "swap",
   "statement": "Dino 8 editor operator 'strips.swap' (kernel dino8::kernel::editoroperators, collection 'strips'): exchanges the field a of the two selected items, leaving all their other fields in place, and refuses any other number of selected items with the message 'select exactly two items'; one successful call is exactly one undo step and one redo step; the resulting document saves to Dino 8's editor text format and loads back identically; no claim is made that the result equals the reference application's.",
-  "rest": "swapping of strip contents, channels and equality of the reference program's results",
+  "rest": "swapping of strip contents, channels and equality of the reference program's results; and number texts that only the C library parser accepts (hexadecimal and word spellings), which the tables do not exercise",
   "clauses": [
    {
     "id": "c1",
