@@ -1,0 +1,26 @@
+[
+ {
+  "file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+  "line": 57,
+  "original": "ms::MkSwitch(\"eevee.volume_shadows\", false),",
+  "mutated": "ms::MkSwitch(\"eevee.volume_shadowsx\", false),",
+  "status": "killed",
+  "round": "key renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+  "line": 57,
+  "original": "ms::MkSwitch(\"eevee.volume_shadows\", false),",
+  "mutated": "ms::MkSwitch(\"evee.volume_shadows\", false),",
+  "status": "killed",
+  "round": "key shortened"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+  "line": 57,
+  "original": "ms::MkSwitch(\"eevee.volume_shadows\", false),",
+  "mutated": "ms::MkSwitch(\"eevee.volume_shadows\", true),",
+  "status": "killed",
+  "round": "default flipped"
+ }
+]

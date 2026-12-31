@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_options_table.h",
+"line": 71,
+"original": "MkSwitch(\"snap.intersections\", true),",
+"mutated": "MkSwitch(\"snap.intersections\", false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_options_table.h",
+"line": 71,
+"original": "MkSwitch(\"snap.intersections\", true),",
+"mutated": "MkSwitch(\"snap.intersectionsx\", true),",
+"status": "killed",
+"round": "key renamed"
+}
+]

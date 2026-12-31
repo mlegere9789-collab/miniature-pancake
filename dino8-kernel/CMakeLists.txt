@@ -119,6 +119,7 @@ add_library(dino8_kernel STATIC
   src/constraints_sq29.cpp
   src/animops_sq29.cpp
   src/renderanim2_sq30.cpp
+  src/uisettings_sq44.cpp
   src/rigmath_sq31.cpp
   src/gh_censustwentyfour.cpp
   src/gh_censusfourteen.cpp
@@ -209,6 +210,7 @@ add_library(dino8_kernel STATIC
   src/units.cpp
   src/ux_select.cpp
   src/ux_settings.cpp
+  src/interop_profile.cpp
   src/ux_snap.cpp
   src/ux_limits.cpp
   src/ux_text.cpp

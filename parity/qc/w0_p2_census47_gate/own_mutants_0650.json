@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_options_table.h",
+"line": 53,
+"original": "ms::MkSwitch(\"ui.tooltips\", true),",
+"mutated": "ms::MkSwitch(\"ui.tooltips\", false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_options_table.h",
+"line": 53,
+"original": "ms::MkSwitch(\"ui.tooltips\", true),",
+"mutated": "ms::MkSwitch(\"ui.tooltipsx\", true),",
+"status": "killed",
+"round": "key renamed"
+}
+]

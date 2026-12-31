@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_more.h",
+"line": 55,
+"original": "ms::MkSwitch(\"tag.visible\", true),",
+"mutated": "ms::MkSwitch(\"tag.visible\", false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_more.h",
+"line": 55,
+"original": "ms::MkSwitch(\"tag.visible\", true),",
+"mutated": "ms::MkSwitch(\"tag.visiblex\", true),",
+"status": "killed",
+"round": "key renamed"
+}
+]

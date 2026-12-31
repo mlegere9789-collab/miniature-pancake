@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/render_collab_settings.h",
+"line": 39,
+"original": "ms::MkText(\"general.interface_language\", \"en\", 16, false),",
+"mutated": "ms::MkText(\"general.interface_language\", \"enX\", 16, false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_collab_settings.h",
+"line": 39,
+"original": "ms::MkText(\"general.interface_language\", \"en\", 16, false),",
+"mutated": "ms::MkText(\"general.interface_languagex\", \"en\", 16, false),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_collab_settings.h",
+"line": 39,
+"original": "ms::MkText(\"general.interface_language\", \"en\", 16, false),",
+"mutated": "ms::MkText(\"general.interface_language\", \"en\", 17, false),",
+"status": "killed",
+"round": "text length limit raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_collab_settings.h",
+"line": 39,
+"original": "ms::MkText(\"general.interface_language\", \"en\", 16, false),",
+"mutated": "ms::MkText(\"general.interface_language\", \"en\", 15, false),",
+"status": "killed",
+"round": "text length limit lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_collab_settings.h",
+"line": 39,
+"original": "ms::MkText(\"general.interface_language\", \"en\", 16, false),",
+"mutated": "ms::MkText(\"general.interface_language\", \"en\", 16, true),",
+"status": "killed",
+"round": "empty text flag flipped"
+}
+]

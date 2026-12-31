@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_options_table.h",
+"line": 66,
+"original": "MkSwitch(\"snap.enabled\", true),",
+"mutated": "MkSwitch(\"snap.enabled\", false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_options_table.h",
+"line": 66,
+"original": "MkSwitch(\"snap.enabled\", true),",
+"mutated": "MkSwitch(\"snap.enabledx\", true),",
+"status": "killed",
+"round": "key renamed"
+}
+]

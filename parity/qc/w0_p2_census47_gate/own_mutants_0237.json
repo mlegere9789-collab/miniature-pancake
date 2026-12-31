@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_options_table.h",
+"line": 40,
+"original": "ms::MkText(\"ids.prefix\", \"\", 8, true),",
+"mutated": "ms::MkText(\"ids.prefix\", \"X\", 8, true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_options_table.h",
+"line": 40,
+"original": "ms::MkText(\"ids.prefix\", \"\", 8, true),",
+"mutated": "ms::MkText(\"ids.prefixx\", \"\", 8, true),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_options_table.h",
+"line": 40,
+"original": "ms::MkText(\"ids.prefix\", \"\", 8, true),",
+"mutated": "ms::MkText(\"ids.prefix\", \"\", 9, true),",
+"status": "killed",
+"round": "text length limit raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_options_table.h",
+"line": 40,
+"original": "ms::MkText(\"ids.prefix\", \"\", 8, true),",
+"mutated": "ms::MkText(\"ids.prefix\", \"\", 7, true),",
+"status": "killed",
+"round": "text length limit lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_options_table.h",
+"line": 40,
+"original": "ms::MkText(\"ids.prefix\", \"\", 8, true),",
+"mutated": "ms::MkText(\"ids.prefix\", \"\", 8, false),",
+"status": "killed",
+"round": "empty text flag flipped"
+}
+]

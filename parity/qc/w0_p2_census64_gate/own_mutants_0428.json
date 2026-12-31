@@ -1,0 +1,34 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_autocad_table.h",
+"line": 57,
+"original": "MkChoice(\"var.loftnormals\", {\"ruled\", \"smooth\", \"first\", \"last\", \"ends\", \"all\"}, \"smooth\"),",
+"mutated": "MkChoice(\"var.loftnormals\", {\"ruled\", \"smooth\", \"first\", \"last\", \"ends\", \"all\"}, \"ruled\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_autocad_table.h",
+"line": 57,
+"original": "MkChoice(\"var.loftnormals\", {\"ruled\", \"smooth\", \"first\", \"last\", \"ends\", \"all\"}, \"smooth\"),",
+"mutated": "MkChoice(\"var.loftnormalsx\", {\"ruled\", \"smooth\", \"first\", \"last\", \"ends\", \"all\"}, \"smooth\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_autocad_table.h",
+"line": 57,
+"original": "MkChoice(\"var.loftnormals\", {\"ruled\", \"smooth\", \"first\", \"last\", \"ends\", \"all\"}, \"smooth\"),",
+"mutated": "MkChoice(\"var.loftnormals\", {\"ruledz\", \"smooth\", \"first\", \"last\", \"ends\", \"all\"}, \"smooth\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_autocad_table.h",
+"line": 57,
+"original": "MkChoice(\"var.loftnormals\", {\"ruled\", \"smooth\", \"first\", \"last\", \"ends\", \"all\"}, \"smooth\"),",
+"mutated": "MkChoice(\"var.loftnormals\", {\"ruled\", \"smooth\", \"first\", \"last\", \"ends\"}, \"smooth\"),",
+"status": "killed",
+"round": "last word dropped"
+}
+]

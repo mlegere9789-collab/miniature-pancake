@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_more.h",
+"line": 54,
+"original": "ms::MkSwitch(\"soften.coplanar_only\", false),",
+"mutated": "ms::MkSwitch(\"soften.coplanar_only\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_more.h",
+"line": 54,
+"original": "ms::MkSwitch(\"soften.coplanar_only\", false),",
+"mutated": "ms::MkSwitch(\"soften.coplanar_onlyx\", false),",
+"status": "killed",
+"round": "key renamed"
+}
+]

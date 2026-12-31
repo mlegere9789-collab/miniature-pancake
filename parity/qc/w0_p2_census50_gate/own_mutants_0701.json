@@ -1,0 +1,26 @@
+[
+ {
+  "file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+  "line": 33,
+  "original": "ms::MkSwitch(\"cycles.fast_gi\", false),",
+  "mutated": "ms::MkSwitch(\"cycles.fast_gix\", false),",
+  "status": "killed",
+  "round": "key renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+  "line": 33,
+  "original": "ms::MkSwitch(\"cycles.fast_gi\", false),",
+  "mutated": "ms::MkSwitch(\"ycles.fast_gi\", false),",
+  "status": "killed",
+  "round": "key shortened"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+  "line": 33,
+  "original": "ms::MkSwitch(\"cycles.fast_gi\", false),",
+  "mutated": "ms::MkSwitch(\"cycles.fast_gi\", true),",
+  "status": "killed",
+  "round": "default flipped"
+ }
+]

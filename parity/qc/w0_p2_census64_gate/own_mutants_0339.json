@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_autocad_table.h",
+"line": 37,
+"original": "MkSwitch(\"var.dyntooltips\", true),",
+"mutated": "MkSwitch(\"var.dyntooltips\", false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_autocad_table.h",
+"line": 37,
+"original": "MkSwitch(\"var.dyntooltips\", true),",
+"mutated": "MkSwitch(\"var.dyntooltipsx\", true),",
+"status": "killed",
+"round": "key renamed"
+}
+]

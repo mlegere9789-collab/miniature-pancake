@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/option_settings_table.h",
+"line": 37,
+"original": "MkSwitch(\"autocad.explmode\", true),",
+"mutated": "MkSwitch(\"autocad.explmode\", false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/option_settings_table.h",
+"line": 37,
+"original": "MkSwitch(\"autocad.explmode\", true),",
+"mutated": "MkSwitch(\"autocad.explmodex\", true),",
+"status": "killed",
+"round": "key renamed"
+}
+]

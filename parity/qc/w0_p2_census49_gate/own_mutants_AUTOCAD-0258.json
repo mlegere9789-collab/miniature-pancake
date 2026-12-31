@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/option_settings_table.h",
+"line": 71,
+"original": "MkText(\"autocad.ctablestyle\", \"Standard\", 64, false),",
+"mutated": "MkText(\"autocad.ctablestyle\", \"StandardX\", 64, false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/option_settings_table.h",
+"line": 71,
+"original": "MkText(\"autocad.ctablestyle\", \"Standard\", 64, false),",
+"mutated": "MkText(\"autocad.ctablestylex\", \"Standard\", 64, false),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/option_settings_table.h",
+"line": 71,
+"original": "MkText(\"autocad.ctablestyle\", \"Standard\", 64, false),",
+"mutated": "MkText(\"autocad.ctablestyle\", \"Standard\", 65, false),",
+"status": "killed",
+"round": "text length limit raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/option_settings_table.h",
+"line": 71,
+"original": "MkText(\"autocad.ctablestyle\", \"Standard\", 64, false),",
+"mutated": "MkText(\"autocad.ctablestyle\", \"Standard\", 63, false),",
+"status": "killed",
+"round": "text length limit lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/option_settings_table.h",
+"line": 71,
+"original": "MkText(\"autocad.ctablestyle\", \"Standard\", 64, false),",
+"mutated": "MkText(\"autocad.ctablestyle\", \"Standard\", 64, true),",
+"status": "killed",
+"round": "empty text flag flipped"
+}
+]

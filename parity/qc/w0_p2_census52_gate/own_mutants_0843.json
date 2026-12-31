@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_settings_table.h",
+"line": 65,
+"original": "ms::MkSwitch(\"select.links\", true),",
+"mutated": "ms::MkSwitch(\"select.links\", false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_settings_table.h",
+"line": 65,
+"original": "ms::MkSwitch(\"select.links\", true),",
+"mutated": "ms::MkSwitch(\"select.linksx\", true),",
+"status": "killed",
+"round": "key renamed"
+}
+]

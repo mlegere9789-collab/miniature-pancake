@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_settings_table.h",
+"line": 33,
+"original": "ms::MkChoice(\"mass.display\", {\"by_view_settings\", \"form_and_floors\"}, \"by_view_settings\"),",
+"mutated": "ms::MkChoice(\"mass.display\", {\"by_view_settings\", \"form_and_floors\"}, \"form_and_floors\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_settings_table.h",
+"line": 33,
+"original": "ms::MkChoice(\"mass.display\", {\"by_view_settings\", \"form_and_floors\"}, \"by_view_settings\"),",
+"mutated": "ms::MkChoice(\"mass.displayx\", {\"by_view_settings\", \"form_and_floors\"}, \"by_view_settings\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_settings_table.h",
+"line": 33,
+"original": "ms::MkChoice(\"mass.display\", {\"by_view_settings\", \"form_and_floors\"}, \"by_view_settings\"),",
+"mutated": "ms::MkChoice(\"mass.display\", {\"by_view_settingsz\", \"form_and_floors\"}, \"by_view_settings\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_settings_table.h",
+"line": 33,
+"original": "ms::MkChoice(\"mass.display\", {\"by_view_settings\", \"form_and_floors\"}, \"by_view_settings\"),",
+"mutated": "ms::MkChoice(\"mass.display\", {\"by_view_settings\"}, \"by_view_settings\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_settings_table.h",
+"line": 33,
+"original": "ms::MkChoice(\"mass.display\", {\"by_view_settings\", \"form_and_floors\"}, \"by_view_settings\"),",
+"mutated": "ms::MkChoice(\"mass.display\", {\"by_view_settings\", \"form_and_floors\", \"zz\"}, \"by_view_settings\"),",
+"status": "killed",
+"round": "word added"
+}
+]

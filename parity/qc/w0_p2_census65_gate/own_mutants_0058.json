@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_options_table.h",
+"line": 38,
+"original": "MkText(\"phase.name\", \"Phase 1\", 40, false),",
+"mutated": "MkText(\"phase.name\", \"Phase 1X\", 40, false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_options_table.h",
+"line": 38,
+"original": "MkText(\"phase.name\", \"Phase 1\", 40, false),",
+"mutated": "MkText(\"phase.namex\", \"Phase 1\", 40, false),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_options_table.h",
+"line": 38,
+"original": "MkText(\"phase.name\", \"Phase 1\", 40, false),",
+"mutated": "MkText(\"phase.name\", \"Phase 1\", 41, false),",
+"status": "killed",
+"round": "text length limit raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_options_table.h",
+"line": 38,
+"original": "MkText(\"phase.name\", \"Phase 1\", 40, false),",
+"mutated": "MkText(\"phase.name\", \"Phase 1\", 39, false),",
+"status": "killed",
+"round": "text length limit lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_options_table.h",
+"line": 38,
+"original": "MkText(\"phase.name\", \"Phase 1\", 40, false),",
+"mutated": "MkText(\"phase.name\", \"Phase 1\", 40, true),",
+"status": "killed",
+"round": "empty text flag flipped"
+}
+]

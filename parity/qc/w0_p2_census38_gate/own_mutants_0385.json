@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+"line": 161,
+"original": "MkColour(\"style.selected_color\", \"#0000FF\"),",
+"mutated": "MkColour(\"style.selected_color\", \"#1000FF\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+"line": 161,
+"original": "MkColour(\"style.selected_color\", \"#0000FF\"),",
+"mutated": "MkColour(\"style.selected_colorx\", \"#0000FF\"),",
+"status": "killed",
+"round": "key renamed"
+}
+]

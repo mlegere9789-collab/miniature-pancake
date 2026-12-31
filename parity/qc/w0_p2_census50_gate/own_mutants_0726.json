@@ -1,0 +1,50 @@
+[
+ {
+  "file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+  "line": 58,
+  "original": "ms::MkReal(\"film.exposure\", 1, 0, 10, false),",
+  "mutated": "ms::MkReal(\"film.exposurex\", 1, 0, 10, false),",
+  "status": "killed",
+  "round": "key renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+  "line": 58,
+  "original": "ms::MkReal(\"film.exposure\", 1, 0, 10, false),",
+  "mutated": "ms::MkReal(\"ilm.exposure\", 1, 0, 10, false),",
+  "status": "killed",
+  "round": "key shortened"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+  "line": 58,
+  "original": "ms::MkReal(\"film.exposure\", 1, 0, 10, false),",
+  "mutated": "ms::MkReal(\"film.exposure\", 2, 0, 10, false),",
+  "status": "killed",
+  "round": "argument 1 changed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+  "line": 58,
+  "original": "ms::MkReal(\"film.exposure\", 1, 0, 10, false),",
+  "mutated": "ms::MkReal(\"film.exposure\", 1, 1, 10, false),",
+  "status": "killed",
+  "round": "argument 2 changed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+  "line": 58,
+  "original": "ms::MkReal(\"film.exposure\", 1, 0, 10, false),",
+  "mutated": "ms::MkReal(\"film.exposure\", 1, 0, 11, false),",
+  "status": "killed",
+  "round": "argument 3 changed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+  "line": 58,
+  "original": "ms::MkReal(\"film.exposure\", 1, 0, 10, false),",
+  "mutated": "ms::MkReal(\"film.exposure\", 1, 0, 10, true),",
+  "status": "killed",
+  "round": "argument 4 changed"
+ }
+]

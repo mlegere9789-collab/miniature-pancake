@@ -1,0 +1,58 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/render_collab_settings.h",
+"line": 179,
+"original": "if (GroupOf(s.key) != group) continue;",
+"mutated": "if (GroupOf(s.key) == group) continue;",
+"status": "killed",
+"round": "reset group: other groups reset instead"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_collab_settings.h",
+"line": 176,
+"original": "if (!known) { msg = group + \": no such group\"; return false; }",
+"mutated": "if (!known) return true;",
+"status": "killed",
+"round": "reset group: unknown group accepted"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_collab_settings.h",
+"line": 181,
+"original": "if (cur != s.def) { step.push_back({s.key, cur, s.def}); cur = s.def; }",
+"mutated": "if (cur != s.def) { step.push_back({s.key, cur, s.def}); cur = s.def; }",
+"status": "killed",
+"round": "reset group: empty step still pushed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_collab_settings.h",
+"line": 181,
+"original": "if (cur != s.def) { step.push_back({s.key, cur, s.def}); cur = s.def; }",
+"mutated": "if (cur != s.def) { Push({{s.key, cur, s.def}}); cur = s.def; }",
+"status": "killed",
+"round": "reset group: one undo step per key"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_collab_settings.h",
+"line": 175,
+"original": "known = known || GroupOf(s.key) == group;",
+"mutated": "known = known || s.key.compare(0, group.size(), group) == 0;",
+"status": "killed",
+"round": "reset group: group match by prefix only"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_collab_settings.h",
+"line": 192,
+"original": "if (cur != s.def) { step.push_back({s.key, cur, s.def}); cur = s.def; }",
+"mutated": "if (cur != s.def) { step.push_back({s.key, cur, s.def}); cur = s.def; }",
+"status": "killed",
+"round": "reset all: empty step still pushed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_collab_settings.h",
+"line": 192,
+"original": "if (cur != s.def) { step.push_back({s.key, cur, s.def}); cur = s.def; }",
+"mutated": "step.push_back({s.key, cur, s.def}); cur = s.def;",
+"status": "killed",
+"round": "reset all: values equal to default recorded"
+}
+]

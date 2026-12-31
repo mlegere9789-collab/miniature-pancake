@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_autocad_table.h",
+"line": 79,
+"original": "MkColour(\"var.griphover\", \"#FF8000\"),",
+"mutated": "MkColour(\"var.griphover\", \"#0F8000\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_autocad_table.h",
+"line": 79,
+"original": "MkColour(\"var.griphover\", \"#FF8000\"),",
+"mutated": "MkColour(\"var.griphoverx\", \"#FF8000\"),",
+"status": "killed",
+"round": "key renamed"
+}
+]

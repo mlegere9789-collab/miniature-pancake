@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_settings_table.h",
+"line": 61,
+"original": "ms::MkSwitch(\"graphics.invert_background\", false),",
+"mutated": "ms::MkSwitch(\"graphics.invert_background\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_settings_table.h",
+"line": 61,
+"original": "ms::MkSwitch(\"graphics.invert_background\", false),",
+"mutated": "ms::MkSwitch(\"graphics.invert_backgroundx\", false),",
+"status": "killed",
+"round": "key renamed"
+}
+]

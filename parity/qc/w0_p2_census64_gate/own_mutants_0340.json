@@ -1,0 +1,34 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_autocad_table.h",
+"line": 53,
+"original": "MkChoice(\"var.edgemode\", {\"no_extend\", \"extend\"}, \"no_extend\"),",
+"mutated": "MkChoice(\"var.edgemode\", {\"no_extend\", \"extend\"}, \"extend\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_autocad_table.h",
+"line": 53,
+"original": "MkChoice(\"var.edgemode\", {\"no_extend\", \"extend\"}, \"no_extend\"),",
+"mutated": "MkChoice(\"var.edgemodex\", {\"no_extend\", \"extend\"}, \"no_extend\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_autocad_table.h",
+"line": 53,
+"original": "MkChoice(\"var.edgemode\", {\"no_extend\", \"extend\"}, \"no_extend\"),",
+"mutated": "MkChoice(\"var.edgemode\", {\"no_extendz\", \"extend\"}, \"no_extend\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_autocad_table.h",
+"line": 53,
+"original": "MkChoice(\"var.edgemode\", {\"no_extend\", \"extend\"}, \"no_extend\"),",
+"mutated": "MkChoice(\"var.edgemode\", {\"no_extend\"}, \"no_extend\"),",
+"status": "killed",
+"round": "last word dropped"
+}
+]

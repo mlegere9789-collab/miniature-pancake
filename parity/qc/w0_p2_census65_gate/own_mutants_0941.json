@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_options_table.h",
+"line": 70,
+"original": "MkSwitch(\"snap.centres\", true),",
+"mutated": "MkSwitch(\"snap.centres\", false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_options_table.h",
+"line": 70,
+"original": "MkSwitch(\"snap.centres\", true),",
+"mutated": "MkSwitch(\"snap.centresx\", true),",
+"status": "killed",
+"round": "key renamed"
+}
+]

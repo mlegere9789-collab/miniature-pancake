@@ -1,0 +1,82 @@
+[
+ {
+  "file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+  "line": 69,
+  "original": "ms::MkText(\"paths.textures\", \"\", 260, true),",
+  "mutated": "ms::MkText(\"paths.texturesx\", \"\", 260, true),",
+  "status": "killed",
+  "round": "key renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+  "line": 69,
+  "original": "ms::MkText(\"paths.textures\", \"\", 260, true),",
+  "mutated": "ms::MkText(\"aths.textures\", \"\", 260, true),",
+  "status": "killed",
+  "round": "key shortened"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+  "line": 69,
+  "original": "ms::MkText(\"paths.textures\", \"\", 260, true),",
+  "mutated": "ms::MkText(\"paths.textures\", \"\", 259, true),",
+  "status": "killed",
+  "round": "max length changed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+  "line": 69,
+  "original": "ms::MkText(\"paths.textures\", \"\", 260, true),",
+  "mutated": "ms::MkText(\"paths.textures\", \"\", 260, false),",
+  "status": "killed",
+  "round": "empty rule flipped"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+  "line": 69,
+  "original": "ms::MkText(\"paths.textures\", \"\", 260, true),",
+  "mutated": "ms::MkText(\"paths.textures\", \"a\", 260, true),",
+  "status": "killed",
+  "round": "default changed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+  "line": 259,
+  "original": "if (static_cast<unsigned char>(c) < 0x20 || c == 0x7f) { msg = sp.key + \": control characters are not allowed\"; return false; }",
+  "mutated": "if (static_cast<unsigned char>(c) < 0x1f || c == 0x7f) { msg = sp.key + \": control characters are not allowed\"; return false; }",
+  "status": "killed",
+  "round": "control limit 0x20 -> 0x1f"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+  "line": 259,
+  "original": "if (static_cast<unsigned char>(c) < 0x20 || c == 0x7f) { msg = sp.key + \": control characters are not allowed\"; return false; }",
+  "mutated": "if (static_cast<unsigned char>(c) < 0x21 || c == 0x7f) { msg = sp.key + \": control characters are not allowed\"; return false; }",
+  "status": "killed",
+  "round": "control limit 0x20 -> 0x21"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+  "line": 259,
+  "original": "if (static_cast<unsigned char>(c) < 0x20 || c == 0x7f) { msg = sp.key + \": control characters are not allowed\"; return false; }",
+  "mutated": "if (static_cast<unsigned char>(c) < 0x20 || c == 0x7f || c == 0x7e) { msg = sp.key + \": control characters are not allowed\"; return false; }",
+  "status": "killed",
+  "round": "extra refused character ~"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+  "line": 259,
+  "original": "if (static_cast<unsigned char>(c) < 0x20 || c == 0x7f) { msg = sp.key + \": control characters are not allowed\"; return false; }",
+  "mutated": "if (static_cast<unsigned char>(c) < 0x20 || c == 0x7e) { msg = sp.key + \": control characters are not allowed\"; return false; }",
+  "status": "killed",
+  "round": "DEL accepted, ~ refused"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+  "line": 157,
+  "original": "const size_t eq = t.find('=');",
+  "mutated": "const size_t eq = t.rfind('=');",
+  "status": "killed",
+  "round": "Load splits at the last equals sign"
+ }
+]

@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_settings_table.h",
+"line": 56,
+"original": "ms::MkSwitch(\"sheet.appears_in_list\", true),",
+"mutated": "ms::MkSwitch(\"sheet.appears_in_list\", false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_settings_table.h",
+"line": 56,
+"original": "ms::MkSwitch(\"sheet.appears_in_list\", true),",
+"mutated": "ms::MkSwitch(\"sheet.appears_in_listx\", true),",
+"status": "killed",
+"round": "key renamed"
+}
+]

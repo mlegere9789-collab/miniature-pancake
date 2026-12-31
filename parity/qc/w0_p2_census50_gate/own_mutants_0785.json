@@ -1,0 +1,50 @@
+[
+ {
+  "file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+  "line": 45,
+  "original": "ms::MkReal(\"eevee.film_filter_size\", 1.5, 0, 100, false),",
+  "mutated": "ms::MkReal(\"eevee.film_filter_sizex\", 1.5, 0, 100, false),",
+  "status": "killed",
+  "round": "key renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+  "line": 45,
+  "original": "ms::MkReal(\"eevee.film_filter_size\", 1.5, 0, 100, false),",
+  "mutated": "ms::MkReal(\"evee.film_filter_size\", 1.5, 0, 100, false),",
+  "status": "killed",
+  "round": "key shortened"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+  "line": 45,
+  "original": "ms::MkReal(\"eevee.film_filter_size\", 1.5, 0, 100, false),",
+  "mutated": "ms::MkReal(\"eevee.film_filter_size\", 2.0, 0, 100, false),",
+  "status": "killed",
+  "round": "argument 1 changed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+  "line": 45,
+  "original": "ms::MkReal(\"eevee.film_filter_size\", 1.5, 0, 100, false),",
+  "mutated": "ms::MkReal(\"eevee.film_filter_size\", 1.5, 1, 100, false),",
+  "status": "killed",
+  "round": "argument 2 changed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+  "line": 45,
+  "original": "ms::MkReal(\"eevee.film_filter_size\", 1.5, 0, 100, false),",
+  "mutated": "ms::MkReal(\"eevee.film_filter_size\", 1.5, 0, 101, false),",
+  "status": "killed",
+  "round": "argument 3 changed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+  "line": 45,
+  "original": "ms::MkReal(\"eevee.film_filter_size\", 1.5, 0, 100, false),",
+  "mutated": "ms::MkReal(\"eevee.film_filter_size\", 1.5, 0, 100, true),",
+  "status": "killed",
+  "round": "argument 4 changed"
+ }
+]

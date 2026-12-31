@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_autocad_table.h",
+"line": 35,
+"original": "MkSwitch(\"var.dimsho\", true),",
+"mutated": "MkSwitch(\"var.dimsho\", false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_autocad_table.h",
+"line": 35,
+"original": "MkSwitch(\"var.dimsho\", true),",
+"mutated": "MkSwitch(\"var.dimshox\", true),",
+"status": "killed",
+"round": "key renamed"
+}
+]

@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_options_table.h",
+"line": 48,
+"original": "ms::MkText(\"view.model_options\", \"Standard\", 40, false),",
+"mutated": "ms::MkText(\"view.model_options\", \"StandardX\", 40, false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_options_table.h",
+"line": 48,
+"original": "ms::MkText(\"view.model_options\", \"Standard\", 40, false),",
+"mutated": "ms::MkText(\"view.model_optionsx\", \"Standard\", 40, false),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_options_table.h",
+"line": 48,
+"original": "ms::MkText(\"view.model_options\", \"Standard\", 40, false),",
+"mutated": "ms::MkText(\"view.model_options\", \"Standard\", 41, false),",
+"status": "killed",
+"round": "text length limit raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_options_table.h",
+"line": 48,
+"original": "ms::MkText(\"view.model_options\", \"Standard\", 40, false),",
+"mutated": "ms::MkText(\"view.model_options\", \"Standard\", 39, false),",
+"status": "killed",
+"round": "text length limit lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_options_table.h",
+"line": 48,
+"original": "ms::MkText(\"view.model_options\", \"Standard\", 40, false),",
+"mutated": "ms::MkText(\"view.model_options\", \"Standard\", 40, true),",
+"status": "killed",
+"round": "empty text flag flipped"
+}
+]

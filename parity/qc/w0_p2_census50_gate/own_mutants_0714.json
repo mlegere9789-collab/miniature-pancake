@@ -1,0 +1,42 @@
+[
+ {
+  "file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+  "line": 74,
+  "original": "ms::MkWhole(\"simplify.render_max_subdivision\", 6, 0, 12),",
+  "mutated": "ms::MkWhole(\"simplify.render_max_subdivisionx\", 6, 0, 12),",
+  "status": "killed",
+  "round": "key renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+  "line": 74,
+  "original": "ms::MkWhole(\"simplify.render_max_subdivision\", 6, 0, 12),",
+  "mutated": "ms::MkWhole(\"implify.render_max_subdivision\", 6, 0, 12),",
+  "status": "killed",
+  "round": "key shortened"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+  "line": 74,
+  "original": "ms::MkWhole(\"simplify.render_max_subdivision\", 6, 0, 12),",
+  "mutated": "ms::MkWhole(\"simplify.render_max_subdivision\", 7, 0, 12),",
+  "status": "killed",
+  "round": "argument 1 changed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+  "line": 74,
+  "original": "ms::MkWhole(\"simplify.render_max_subdivision\", 6, 0, 12),",
+  "mutated": "ms::MkWhole(\"simplify.render_max_subdivision\", 6, 1, 12),",
+  "status": "killed",
+  "round": "argument 2 changed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+  "line": 74,
+  "original": "ms::MkWhole(\"simplify.render_max_subdivision\", 6, 0, 12),",
+  "mutated": "ms::MkWhole(\"simplify.render_max_subdivision\", 6, 0, 13),",
+  "status": "killed",
+  "round": "argument 3 changed"
+ }
+]

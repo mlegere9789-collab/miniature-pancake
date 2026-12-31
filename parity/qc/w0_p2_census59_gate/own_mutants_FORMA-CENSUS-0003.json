@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/render_collab_settings.h",
+"line": 55,
+"original": "ms::MkText(\"site.name\", \"Site 1\", 80, false),",
+"mutated": "ms::MkText(\"site.name\", \"Site 1X\", 80, false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_collab_settings.h",
+"line": 55,
+"original": "ms::MkText(\"site.name\", \"Site 1\", 80, false),",
+"mutated": "ms::MkText(\"site.namex\", \"Site 1\", 80, false),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_collab_settings.h",
+"line": 55,
+"original": "ms::MkText(\"site.name\", \"Site 1\", 80, false),",
+"mutated": "ms::MkText(\"site.name\", \"Site 1\", 81, false),",
+"status": "killed",
+"round": "text length limit raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_collab_settings.h",
+"line": 55,
+"original": "ms::MkText(\"site.name\", \"Site 1\", 80, false),",
+"mutated": "ms::MkText(\"site.name\", \"Site 1\", 79, false),",
+"status": "killed",
+"round": "text length limit lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_collab_settings.h",
+"line": 55,
+"original": "ms::MkText(\"site.name\", \"Site 1\", 80, false),",
+"mutated": "ms::MkText(\"site.name\", \"Site 1\", 80, true),",
+"status": "killed",
+"round": "empty text flag flipped"
+}
+]

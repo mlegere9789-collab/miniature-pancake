@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+"line": 133,
+"original": "MkSwitch(\"model.length_snapping\", false),",
+"mutated": "MkSwitch(\"model.length_snapping\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+"line": 133,
+"original": "MkSwitch(\"model.length_snapping\", false),",
+"mutated": "MkSwitch(\"model.length_snappingx\", false),",
+"status": "killed",
+"round": "key renamed"
+}
+]

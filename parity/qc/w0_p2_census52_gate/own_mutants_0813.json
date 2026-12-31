@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_settings_table.h",
+"line": 40,
+"original": "ms::MkChoice(\"view.discipline\", {\"architectural\", \"structural\", \"mechanical\", \"electrical\", \"coordination\"}, \"architectural\"),",
+"mutated": "ms::MkChoice(\"view.discipline\", {\"architectural\", \"structural\", \"mechanical\", \"electrical\", \"coordination\"}, \"structural\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_settings_table.h",
+"line": 40,
+"original": "ms::MkChoice(\"view.discipline\", {\"architectural\", \"structural\", \"mechanical\", \"electrical\", \"coordination\"}, \"architectural\"),",
+"mutated": "ms::MkChoice(\"view.disciplinex\", {\"architectural\", \"structural\", \"mechanical\", \"electrical\", \"coordination\"}, \"architectural\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_settings_table.h",
+"line": 40,
+"original": "ms::MkChoice(\"view.discipline\", {\"architectural\", \"structural\", \"mechanical\", \"electrical\", \"coordination\"}, \"architectural\"),",
+"mutated": "ms::MkChoice(\"view.discipline\", {\"architecturalz\", \"structural\", \"mechanical\", \"electrical\", \"coordination\"}, \"architectural\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_settings_table.h",
+"line": 40,
+"original": "ms::MkChoice(\"view.discipline\", {\"architectural\", \"structural\", \"mechanical\", \"electrical\", \"coordination\"}, \"architectural\"),",
+"mutated": "ms::MkChoice(\"view.discipline\", {\"architectural\", \"structural\", \"mechanical\", \"electrical\"}, \"architectural\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_settings_table.h",
+"line": 40,
+"original": "ms::MkChoice(\"view.discipline\", {\"architectural\", \"structural\", \"mechanical\", \"electrical\", \"coordination\"}, \"architectural\"),",
+"mutated": "ms::MkChoice(\"view.discipline\", {\"architectural\", \"structural\", \"mechanical\", \"electrical\", \"coordination\", \"zz\"}, \"architectural\"),",
+"status": "killed",
+"round": "word added"
+}
+]

@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+"line": 118,
+"original": "MkSwitch(\"entity.locked\", false),",
+"mutated": "MkSwitch(\"entity.locked\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+"line": 118,
+"original": "MkSwitch(\"entity.locked\", false),",
+"mutated": "MkSwitch(\"entity.lockedx\", false),",
+"status": "killed",
+"round": "key renamed"
+}
+]

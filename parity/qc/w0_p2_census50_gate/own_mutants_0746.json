@@ -1,0 +1,26 @@
+[
+ {
+  "file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+  "line": 26,
+  "original": "ms::MkSwitch(\"bake.use_selected_to_active\", false),",
+  "mutated": "ms::MkSwitch(\"bake.use_selected_to_activex\", false),",
+  "status": "killed",
+  "round": "key renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+  "line": 26,
+  "original": "ms::MkSwitch(\"bake.use_selected_to_active\", false),",
+  "mutated": "ms::MkSwitch(\"ake.use_selected_to_active\", false),",
+  "status": "killed",
+  "round": "key shortened"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+  "line": 26,
+  "original": "ms::MkSwitch(\"bake.use_selected_to_active\", false),",
+  "mutated": "ms::MkSwitch(\"bake.use_selected_to_active\", true),",
+  "status": "killed",
+  "round": "default flipped"
+ }
+]

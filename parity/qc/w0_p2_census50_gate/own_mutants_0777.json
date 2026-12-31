@@ -1,0 +1,42 @@
+[
+ {
+  "file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+  "line": 54,
+  "original": "ms::MkWhole(\"eevee.shadow_ray_count\", 1, 1, 4),",
+  "mutated": "ms::MkWhole(\"eevee.shadow_ray_countx\", 1, 1, 4),",
+  "status": "killed",
+  "round": "key renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+  "line": 54,
+  "original": "ms::MkWhole(\"eevee.shadow_ray_count\", 1, 1, 4),",
+  "mutated": "ms::MkWhole(\"evee.shadow_ray_count\", 1, 1, 4),",
+  "status": "killed",
+  "round": "key shortened"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+  "line": 54,
+  "original": "ms::MkWhole(\"eevee.shadow_ray_count\", 1, 1, 4),",
+  "mutated": "ms::MkWhole(\"eevee.shadow_ray_count\", 2, 1, 4),",
+  "status": "killed",
+  "round": "argument 1 changed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+  "line": 54,
+  "original": "ms::MkWhole(\"eevee.shadow_ray_count\", 1, 1, 4),",
+  "mutated": "ms::MkWhole(\"eevee.shadow_ray_count\", 1, 2, 4),",
+  "status": "killed",
+  "round": "argument 2 changed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+  "line": 54,
+  "original": "ms::MkWhole(\"eevee.shadow_ray_count\", 1, 1, 4),",
+  "mutated": "ms::MkWhole(\"eevee.shadow_ray_count\", 1, 1, 5),",
+  "status": "killed",
+  "round": "argument 3 changed"
+ }
+]

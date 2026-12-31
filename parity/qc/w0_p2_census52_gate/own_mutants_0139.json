@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_settings_table.h",
+"line": 72,
+"original": "ms::MkSwitch(\"curtain.adjust_mullion_size\", true),",
+"mutated": "ms::MkSwitch(\"curtain.adjust_mullion_size\", false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_settings_table.h",
+"line": 72,
+"original": "ms::MkSwitch(\"curtain.adjust_mullion_size\", true),",
+"mutated": "ms::MkSwitch(\"curtain.adjust_mullion_sizex\", true),",
+"status": "killed",
+"round": "key renamed"
+}
+]

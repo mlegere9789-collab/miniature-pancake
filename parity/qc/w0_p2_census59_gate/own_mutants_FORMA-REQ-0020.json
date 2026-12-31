@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/render_collab_settings.h",
+"line": 47,
+"original": "ms::MkSwitch(\"export.png_include_legend\", true),",
+"mutated": "ms::MkSwitch(\"export.png_include_legend\", false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_collab_settings.h",
+"line": 47,
+"original": "ms::MkSwitch(\"export.png_include_legend\", true),",
+"mutated": "ms::MkSwitch(\"export.png_include_legendx\", true),",
+"status": "killed",
+"round": "key renamed"
+}
+]

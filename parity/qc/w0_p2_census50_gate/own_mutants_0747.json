@@ -1,0 +1,26 @@
+[
+ {
+  "file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+  "line": 25,
+  "original": "ms::MkSwitch(\"bake.use_cage\", false),",
+  "mutated": "ms::MkSwitch(\"bake.use_cagex\", false),",
+  "status": "killed",
+  "round": "key renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+  "line": 25,
+  "original": "ms::MkSwitch(\"bake.use_cage\", false),",
+  "mutated": "ms::MkSwitch(\"ake.use_cage\", false),",
+  "status": "killed",
+  "round": "key shortened"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+  "line": 25,
+  "original": "ms::MkSwitch(\"bake.use_cage\", false),",
+  "mutated": "ms::MkSwitch(\"bake.use_cage\", true),",
+  "status": "killed",
+  "round": "default flipped"
+ }
+]

@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_autocad_table.h",
+"line": 33,
+"original": "MkSwitch(\"var.centermt\", false),",
+"mutated": "MkSwitch(\"var.centermt\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_autocad_table.h",
+"line": 33,
+"original": "MkSwitch(\"var.centermt\", false),",
+"mutated": "MkSwitch(\"var.centermtx\", false),",
+"status": "killed",
+"round": "key renamed"
+}
+]

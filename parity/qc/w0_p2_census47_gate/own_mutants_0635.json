@@ -1,0 +1,50 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_options_table.h",
+"line": 65,
+"original": "ms::MkWhole(\"render.iso\", 100, 50, 25600),",
+"mutated": "ms::MkWhole(\"render.iso\", 101, 50, 25600),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_options_table.h",
+"line": 65,
+"original": "ms::MkWhole(\"render.iso\", 100, 50, 25600),",
+"mutated": "ms::MkWhole(\"render.isox\", 100, 50, 25600),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_options_table.h",
+"line": 65,
+"original": "ms::MkWhole(\"render.iso\", 100, 50, 25600),",
+"mutated": "ms::MkWhole(\"render.iso\", 100, 51, 25600),",
+"status": "killed",
+"round": "lower bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_options_table.h",
+"line": 65,
+"original": "ms::MkWhole(\"render.iso\", 100, 50, 25600),",
+"mutated": "ms::MkWhole(\"render.iso\", 100, 49, 25600),",
+"status": "killed",
+"round": "lower bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_options_table.h",
+"line": 65,
+"original": "ms::MkWhole(\"render.iso\", 100, 50, 25600),",
+"mutated": "ms::MkWhole(\"render.iso\", 100, 50, 25601),",
+"status": "killed",
+"round": "upper bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_options_table.h",
+"line": 65,
+"original": "ms::MkWhole(\"render.iso\", 100, 50, 25600),",
+"mutated": "ms::MkWhole(\"render.iso\", 100, 50, 25599),",
+"status": "killed",
+"round": "upper bound lowered"
+}
+]

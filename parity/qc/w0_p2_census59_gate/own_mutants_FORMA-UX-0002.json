@@ -1,0 +1,34 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/render_collab_settings.h",
+"line": 62,
+"original": "ms::MkChoice(\"analysis.run_mode\", {\"rapid\", \"detailed\"}, \"rapid\"),",
+"mutated": "ms::MkChoice(\"analysis.run_mode\", {\"rapid\", \"detailed\"}, \"detailed\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_collab_settings.h",
+"line": 62,
+"original": "ms::MkChoice(\"analysis.run_mode\", {\"rapid\", \"detailed\"}, \"rapid\"),",
+"mutated": "ms::MkChoice(\"analysis.run_modex\", {\"rapid\", \"detailed\"}, \"rapid\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_collab_settings.h",
+"line": 62,
+"original": "ms::MkChoice(\"analysis.run_mode\", {\"rapid\", \"detailed\"}, \"rapid\"),",
+"mutated": "ms::MkChoice(\"analysis.run_mode\", {\"rapidz\", \"detailed\"}, \"rapid\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_collab_settings.h",
+"line": 62,
+"original": "ms::MkChoice(\"analysis.run_mode\", {\"rapid\", \"detailed\"}, \"rapid\"),",
+"mutated": "ms::MkChoice(\"analysis.run_mode\", {\"rapid\"}, \"rapid\"),",
+"status": "killed",
+"round": "last word dropped"
+}
+]

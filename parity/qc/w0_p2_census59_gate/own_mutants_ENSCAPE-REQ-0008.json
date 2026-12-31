@@ -1,0 +1,34 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/render_collab_settings.h",
+"line": 31,
+"original": "ms::MkChoice(\"weather.mode\", {\"auto\", \"clear\", \"rain\", \"snow\", \"fog\"}, \"auto\"),",
+"mutated": "ms::MkChoice(\"weather.mode\", {\"auto\", \"clear\", \"rain\", \"snow\", \"fog\"}, \"clear\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_collab_settings.h",
+"line": 31,
+"original": "ms::MkChoice(\"weather.mode\", {\"auto\", \"clear\", \"rain\", \"snow\", \"fog\"}, \"auto\"),",
+"mutated": "ms::MkChoice(\"weather.modex\", {\"auto\", \"clear\", \"rain\", \"snow\", \"fog\"}, \"auto\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_collab_settings.h",
+"line": 31,
+"original": "ms::MkChoice(\"weather.mode\", {\"auto\", \"clear\", \"rain\", \"snow\", \"fog\"}, \"auto\"),",
+"mutated": "ms::MkChoice(\"weather.mode\", {\"autoz\", \"clear\", \"rain\", \"snow\", \"fog\"}, \"auto\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_collab_settings.h",
+"line": 31,
+"original": "ms::MkChoice(\"weather.mode\", {\"auto\", \"clear\", \"rain\", \"snow\", \"fog\"}, \"auto\"),",
+"mutated": "ms::MkChoice(\"weather.mode\", {\"auto\", \"clear\", \"rain\", \"snow\"}, \"auto\"),",
+"status": "killed",
+"round": "last word dropped"
+}
+]
