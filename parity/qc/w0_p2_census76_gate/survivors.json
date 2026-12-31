@@ -7,7 +7,7 @@
    "survived": 2,
    "compile_failed": 24,
    "kill_rate": 0.9921,
-   "seed": "7761"
+   "seed": "7771"
   },
   "settings": {
    "tried": 257,
@@ -15,7 +15,7 @@
    "survived": 8,
    "compile_failed": 16,
    "kill_rate": 0.9668,
-   "seed": "7762"
+   "seed": "7772"
   }
  },
  "sanitizer_runs": [

@@ -648,6 +648,8 @@ def build_rows(reg):
     for suffix, group, tname, kind in ROWS_A:
         name, does = feature(reg, suffix)
         keys = group_keys(group)
+        if suffix == "0366":
+            does = "visibility switches for hidden geometry, hidden objects, guides, section planes, section cuts, section fill and axes"
         if kind == "o":
             cl = {k: CLA[k] for k in ("c1", "c2", "c3", "c4", "c5", "c6", "c7")}
             opdesc = "the typed options " + ", ".join(keys)
@@ -661,7 +663,7 @@ def build_rows(reg):
             rest = "what the command does in the application (%s) beyond resetting these option values, and the reference application's own confirmation and layout files" % does
         rows.append({"kind": kind, "id": P + suffix, "suffix": suffix, "group": group, "keys": keys, "test": "FamCensusSeventySix" + tname, "op": opdesc, "name": name, "does": does, "clauses": cl,
                      "split": "D8-SKETCHUP-SPLITB-%04d" % (SPLIT0 + idx), "statement": stmt, "rest": rest,
-                     "corpus": "fam_censusseventysix_tests.cpp: group %s offered the oracle's accepted and refused texts, saved and reloaded, loaded from option texts, walked through an undo script and reset as a group" % group})
+                     "corpus": ("fam_censusseventysix_tests.cpp: group %s offered the oracle's accepted and refused texts, saved and reloaded, loaded from option texts, walked through an undo script and reset as a group" % group) if kind == "o" else ("fam_censusseventysix_tests.cpp: group %s checked against the oracle's declared defaults and keys, then reset as a group (one undo step, other groups untouched, whole-name matching only)" % group)})
         idx += 1
     for suffix, view in VIEW_ROWS:
         name, does = feature(reg, suffix)
