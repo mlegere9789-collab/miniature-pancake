@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/render_quality_settings_census90.h",
+"line": 59,
+"original": "MkSwitch(\"render.motion_blur.object\", false),",
+"mutated": "MkSwitch(\"render.motion_blur.object\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_quality_settings_census90.h",
+"line": 59,
+"original": "MkSwitch(\"render.motion_blur.object\", false),",
+"mutated": "MkSwitch(\"render.motion_blur.objectx\", false),",
+"status": "killed",
+"round": "key renamed"
+}
+]

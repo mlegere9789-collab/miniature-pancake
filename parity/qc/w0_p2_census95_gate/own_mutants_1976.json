@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/anim_physics_settings_census95.h",
+"line": 33,
+"original": "MkSwitch(\"anim.autokey.only_available\", false),",
+"mutated": "MkSwitch(\"anim.autokey.only_available\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/anim_physics_settings_census95.h",
+"line": 33,
+"original": "MkSwitch(\"anim.autokey.only_available\", false),",
+"mutated": "MkSwitch(\"anim.autokey.only_availablex\", false),",
+"status": "killed",
+"round": "key renamed"
+}
+]

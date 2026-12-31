@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/render_quality_settings_census90.h",
+"line": 37,
+"original": "MkSwitch(\"render.border.enabled\", false),",
+"mutated": "MkSwitch(\"render.border.enabled\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_quality_settings_census90.h",
+"line": 37,
+"original": "MkSwitch(\"render.border.enabled\", false),",
+"mutated": "MkSwitch(\"render.border.enabledx\", false),",
+"status": "killed",
+"round": "key renamed"
+}
+]

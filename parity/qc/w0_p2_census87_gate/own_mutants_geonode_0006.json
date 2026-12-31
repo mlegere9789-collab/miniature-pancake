@@ -1,0 +1,50 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/node_socket_defaults.h",
+"line": 24,
+"original": "MkWhole(\"geonode.blur_attribute.iterations\", 1, 0, 1000),",
+"mutated": "MkWhole(\"geonode.blur_attribute.iterations\", 2, 0, 1000),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/node_socket_defaults.h",
+"line": 24,
+"original": "MkWhole(\"geonode.blur_attribute.iterations\", 1, 0, 1000),",
+"mutated": "MkWhole(\"geonode.blur_attribute.iterationsx\", 1, 0, 1000),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/node_socket_defaults.h",
+"line": 24,
+"original": "MkWhole(\"geonode.blur_attribute.iterations\", 1, 0, 1000),",
+"mutated": "MkWhole(\"geonode.blur_attribute.iterations\", 1, 1, 1000),",
+"status": "killed",
+"round": "lower bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/node_socket_defaults.h",
+"line": 24,
+"original": "MkWhole(\"geonode.blur_attribute.iterations\", 1, 0, 1000),",
+"mutated": "MkWhole(\"geonode.blur_attribute.iterations\", 1, -1, 1000),",
+"status": "killed",
+"round": "lower bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/node_socket_defaults.h",
+"line": 24,
+"original": "MkWhole(\"geonode.blur_attribute.iterations\", 1, 0, 1000),",
+"mutated": "MkWhole(\"geonode.blur_attribute.iterations\", 1, 0, 1001),",
+"status": "killed",
+"round": "upper bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/node_socket_defaults.h",
+"line": 24,
+"original": "MkWhole(\"geonode.blur_attribute.iterations\", 1, 0, 1000),",
+"mutated": "MkWhole(\"geonode.blur_attribute.iterations\", 1, 0, 999),",
+"status": "killed",
+"round": "upper bound lowered"
+}
+]

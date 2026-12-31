@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/node_socket_defaults.h",
+"line": 78,
+"original": "MkChoice(\"shader.white_noise_texture.dimensions\", {\"1d\", \"2d\", \"3d\", \"4d\"}, \"3d\"),",
+"mutated": "MkChoice(\"shader.white_noise_texture.dimensions\", {\"1d\", \"2d\", \"3d\", \"4d\"}, \"1d\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/node_socket_defaults.h",
+"line": 78,
+"original": "MkChoice(\"shader.white_noise_texture.dimensions\", {\"1d\", \"2d\", \"3d\", \"4d\"}, \"3d\"),",
+"mutated": "MkChoice(\"shader.white_noise_texture.dimensionsx\", {\"1d\", \"2d\", \"3d\", \"4d\"}, \"3d\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/node_socket_defaults.h",
+"line": 78,
+"original": "MkChoice(\"shader.white_noise_texture.dimensions\", {\"1d\", \"2d\", \"3d\", \"4d\"}, \"3d\"),",
+"mutated": "MkChoice(\"shader.white_noise_texture.dimensions\", {\"1dz\", \"2d\", \"3d\", \"4d\"}, \"3d\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/node_socket_defaults.h",
+"line": 78,
+"original": "MkChoice(\"shader.white_noise_texture.dimensions\", {\"1d\", \"2d\", \"3d\", \"4d\"}, \"3d\"),",
+"mutated": "MkChoice(\"shader.white_noise_texture.dimensions\", {\"1d\", \"2d\", \"3d\"}, \"3d\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/node_socket_defaults.h",
+"line": 78,
+"original": "MkChoice(\"shader.white_noise_texture.dimensions\", {\"1d\", \"2d\", \"3d\", \"4d\"}, \"3d\"),",
+"mutated": "MkChoice(\"shader.white_noise_texture.dimensions\", {\"1d\", \"2d\", \"3d\", \"4d\", \"extra2\"}, \"3d\"),",
+"status": "killed",
+"round": "extra word added"
+}
+]

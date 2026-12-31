@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/node_socket_defaults.h",
+"line": 58,
+"original": "MkChoice(\"shader.image_texture.extension\", {\"repeat\", \"extend\", \"clip\", \"mirror\"}, \"repeat\"),",
+"mutated": "MkChoice(\"shader.image_texture.extension\", {\"repeat\", \"extend\", \"clip\", \"mirror\"}, \"extend\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/node_socket_defaults.h",
+"line": 58,
+"original": "MkChoice(\"shader.image_texture.extension\", {\"repeat\", \"extend\", \"clip\", \"mirror\"}, \"repeat\"),",
+"mutated": "MkChoice(\"shader.image_texture.extensionx\", {\"repeat\", \"extend\", \"clip\", \"mirror\"}, \"repeat\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/node_socket_defaults.h",
+"line": 58,
+"original": "MkChoice(\"shader.image_texture.extension\", {\"repeat\", \"extend\", \"clip\", \"mirror\"}, \"repeat\"),",
+"mutated": "MkChoice(\"shader.image_texture.extension\", {\"repeatz\", \"extend\", \"clip\", \"mirror\"}, \"repeat\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/node_socket_defaults.h",
+"line": 58,
+"original": "MkChoice(\"shader.image_texture.extension\", {\"repeat\", \"extend\", \"clip\", \"mirror\"}, \"repeat\"),",
+"mutated": "MkChoice(\"shader.image_texture.extension\", {\"repeat\", \"extend\", \"clip\"}, \"repeat\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/node_socket_defaults.h",
+"line": 58,
+"original": "MkChoice(\"shader.image_texture.extension\", {\"repeat\", \"extend\", \"clip\", \"mirror\"}, \"repeat\"),",
+"mutated": "MkChoice(\"shader.image_texture.extension\", {\"repeat\", \"extend\", \"clip\", \"mirror\", \"extra2\"}, \"repeat\"),",
+"status": "killed",
+"round": "extra word added"
+}
+]

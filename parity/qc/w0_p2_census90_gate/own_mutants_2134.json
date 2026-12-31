@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/render_quality_settings_census90.h",
+"line": 83,
+"original": "MkSwitch(\"render.freestyle_lines\", false),",
+"mutated": "MkSwitch(\"render.freestyle_lines\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_quality_settings_census90.h",
+"line": 83,
+"original": "MkSwitch(\"render.freestyle_lines\", false),",
+"mutated": "MkSwitch(\"render.freestyle_linesx\", false),",
+"status": "killed",
+"round": "key renamed"
+}
+]

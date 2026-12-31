@@ -1,0 +1,176 @@
+{
+ "batch_id": "p2-census88",
+ "branch": "w0-p2-census88",
+ "scope_note": "These credits cover 5 Rhino census rows about command-line prompts (the result words, the point, number and text getters and their shared entry reading) that the kernel now holds in one small command prompt model (command_prompt_census88.h); each row is rewritten into a measurable clause set and pinned by tables from an independent Python oracle; none claims equality with the reference application, which stays in the open remainder rows D8-RHINO-SPLITB-9501 to 9506.",
+ "claim_map": {
+  "file": "dino8-kernel/include/dino8/kernel/command_prompt_census88.h",
+  "note": "Claimed code: the whole header command_prompt_census88.h from the Result enum (line 18) to the end of GetPoint (line 258): result words and their reader, Trim, Lower, the whole and decimal readers, RealText, Classify, the outcome builders, GetNumber, GetString, SplitList, the angle helpers (Turn by exact remainder, CosDeg, SinDeg), Coord, Beyond and GetPoint; no line is excluded. One gate group over all 5 tests of the family, every mutant the tool generates (nothing sampled out). The option word getter and the option set model were withdrawn from this batch (rows 0295, 0297 to 0300, 0320 to 0322 are claimed by another branch) and are no longer in the header.",
+  "tests_run": "all 5 tests of the family",
+  "groups": [
+   {
+    "gate": "parity/qc/w0_p2_census88_gate/prompt.json",
+    "file": "dino8-kernel/include/dino8/kernel/command_prompt_census88.h",
+    "lines": "18-258",
+    "what": "the command prompt getters header",
+    "excluded": "nothing",
+    "rows": [
+     "D8-RHINO-CENSUS-0289",
+     "D8-RHINO-CENSUS-0292",
+     "D8-RHINO-CENSUS-0293",
+     "D8-RHINO-CENSUS-0294",
+     "D8-RHINO-CENSUS-0296"
+    ]
+   }
+  ]
+ },
+ "rows": [
+  {
+   "id": "D8-RHINO-CENSUS-0289",
+   "tests": [
+    "extra::FamCensusEightyEightResultWords"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the four codes 0 to 3 carry the words cancel, success, failure and nothing"
+    },
+    {
+     "id": "c2",
+     "text": "a text is read as a result exactly when it is one of the four lower-case words or one of the digits 0 to 3, and gives that code; every other text is refused"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census88_gate/prompt.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-RHINO-SPLITB-9501"
+   ]
+  },
+  {
+   "id": "D8-RHINO-CENSUS-0292",
+   "tests": [
+    "extra::FamCensusEightyEightGetPoint"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "x,y and x,y,z entries give the typed coordinates (z = 0 when missing) and relative entries add the last point"
+    },
+    {
+     "id": "c2",
+     "text": "polar entries r<a give r times cosine and sine of the angle in degrees, exactly at multiples of 90 degrees, for negative angles and for angles of 360 or more, including angles of 17 and more digits (reduced by an exact remainder, so the direction is right up to the largest typed angle, with both a representable axis angle and an angle that rounds to a neighbour pinned)"
+    },
+    {
+     "id": "c3",
+     "text": "empty line gives nothing and cancel gives cancel in any letter case; blanks around the entry and its parts are ignored"
+    },
+    {
+     "id": "c4",
+     "text": "malformed entries, wrong coordinate counts, numbers beyond 1e9 and results beyond 1e9 fail with a message that starts with point; both sides of the 1e9 limit are pinned"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census88_gate/prompt.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-RHINO-SPLITB-9502"
+   ]
+  },
+  {
+   "id": "D8-RHINO-CENSUS-0293",
+   "tests": [
+    "extra::FamCensusEightyEightGetNumber"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "decimal numbers inside the range are read to their canonical text, at both range edges and with the lower edge excluded where declared"
+    },
+    {
+     "id": "c2",
+     "text": "whole numbers inside the range are read to their canonical decimal text, including signs and leading zeros up to nine digits"
+    },
+    {
+     "id": "c3",
+     "text": "an empty line gives the default or nothing, cancel gives cancel in any letter case"
+    },
+    {
+     "id": "c4",
+     "text": "entries outside the range or not numbers fail with a message that starts with number, just outside both edges"
+    },
+    {
+     "id": "c5",
+     "text": "the decimal and whole number readers accept exactly their grammar: sign, digits, fraction, exponent, the 40 character and 9 digit limits, no hexadecimal, no nan or inf"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census88_gate/prompt.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-RHINO-SPLITB-9503"
+   ]
+  },
+  {
+   "id": "D8-RHINO-CENSUS-0294",
+   "tests": [
+    "extra::FamCensusEightyEightGetString"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "a typed text up to the declared length is returned without the blanks at both ends, both sides of the length limit pinned"
+    },
+    {
+     "id": "c2",
+     "text": "texts with control characters, delete or bytes above 126 fail with a message that starts with string; too long texts fail with the length message"
+    },
+    {
+     "id": "c3",
+     "text": "an empty line gives the default or nothing; cancel gives cancel in any letter case"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census88_gate/prompt.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-RHINO-SPLITB-9504"
+   ]
+  },
+  {
+   "id": "D8-RHINO-CENSUS-0296",
+   "tests": [
+    "extra::FamCensusEightyEightGetBaseClass"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the shared reading splits entries into empty, cancel and value and returns the trimmed text"
+    },
+    {
+     "id": "c2",
+     "text": "every getter (number with and without default, text with and without default, point) gives cancel for the cancel entry and no message"
+    },
+    {
+     "id": "c3",
+     "text": "every getter handles the empty entry the same way: its default when it has one, nothing otherwise"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census88_gate/prompt.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-RHINO-SPLITB-9506"
+   ]
+  }
+ ]
+}

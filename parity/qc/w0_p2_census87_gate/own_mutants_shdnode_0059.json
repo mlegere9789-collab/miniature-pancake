@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/node_socket_defaults.h",
+"line": 60,
+"original": "MkChoice(\"shader.material_output.target\", {\"all\", \"eevee\", \"cycles\"}, \"all\"),",
+"mutated": "MkChoice(\"shader.material_output.target\", {\"all\", \"eevee\", \"cycles\"}, \"eevee\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/node_socket_defaults.h",
+"line": 60,
+"original": "MkChoice(\"shader.material_output.target\", {\"all\", \"eevee\", \"cycles\"}, \"all\"),",
+"mutated": "MkChoice(\"shader.material_output.targetx\", {\"all\", \"eevee\", \"cycles\"}, \"all\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/node_socket_defaults.h",
+"line": 60,
+"original": "MkChoice(\"shader.material_output.target\", {\"all\", \"eevee\", \"cycles\"}, \"all\"),",
+"mutated": "MkChoice(\"shader.material_output.target\", {\"allz\", \"eevee\", \"cycles\"}, \"all\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/node_socket_defaults.h",
+"line": 60,
+"original": "MkChoice(\"shader.material_output.target\", {\"all\", \"eevee\", \"cycles\"}, \"all\"),",
+"mutated": "MkChoice(\"shader.material_output.target\", {\"all\", \"eevee\"}, \"all\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/node_socket_defaults.h",
+"line": 60,
+"original": "MkChoice(\"shader.material_output.target\", {\"all\", \"eevee\", \"cycles\"}, \"all\"),",
+"mutated": "MkChoice(\"shader.material_output.target\", {\"all\", \"eevee\", \"cycles\", \"extra2\"}, \"all\"),",
+"status": "killed",
+"round": "extra word added"
+}
+]

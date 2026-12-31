@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/anim_physics_settings_census95.h",
+"line": 65,
+"original": "MkSwitch(\"overlay.sculpt_curve_cages\", false),",
+"mutated": "MkSwitch(\"overlay.sculpt_curve_cages\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/anim_physics_settings_census95.h",
+"line": 65,
+"original": "MkSwitch(\"overlay.sculpt_curve_cages\", false),",
+"mutated": "MkSwitch(\"overlay.sculpt_curve_cagesx\", false),",
+"status": "killed",
+"round": "key renamed"
+}
+]

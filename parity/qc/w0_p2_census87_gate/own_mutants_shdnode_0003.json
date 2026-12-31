@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/node_socket_defaults.h",
+"line": 45,
+"original": "MkChoice(\"shader.attribute.source_type\", {\"geometry\", \"object\", \"instancer\", \"view_layer\"}, \"geometry\"),",
+"mutated": "MkChoice(\"shader.attribute.source_type\", {\"geometry\", \"object\", \"instancer\", \"view_layer\"}, \"object\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/node_socket_defaults.h",
+"line": 45,
+"original": "MkChoice(\"shader.attribute.source_type\", {\"geometry\", \"object\", \"instancer\", \"view_layer\"}, \"geometry\"),",
+"mutated": "MkChoice(\"shader.attribute.source_typex\", {\"geometry\", \"object\", \"instancer\", \"view_layer\"}, \"geometry\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/node_socket_defaults.h",
+"line": 45,
+"original": "MkChoice(\"shader.attribute.source_type\", {\"geometry\", \"object\", \"instancer\", \"view_layer\"}, \"geometry\"),",
+"mutated": "MkChoice(\"shader.attribute.source_type\", {\"geometryz\", \"object\", \"instancer\", \"view_layer\"}, \"geometry\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/node_socket_defaults.h",
+"line": 45,
+"original": "MkChoice(\"shader.attribute.source_type\", {\"geometry\", \"object\", \"instancer\", \"view_layer\"}, \"geometry\"),",
+"mutated": "MkChoice(\"shader.attribute.source_type\", {\"geometry\", \"object\", \"instancer\"}, \"geometry\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/node_socket_defaults.h",
+"line": 45,
+"original": "MkChoice(\"shader.attribute.source_type\", {\"geometry\", \"object\", \"instancer\", \"view_layer\"}, \"geometry\"),",
+"mutated": "MkChoice(\"shader.attribute.source_type\", {\"geometry\", \"object\", \"instancer\", \"view_layer\", \"extra2\"}, \"geometry\"),",
+"status": "killed",
+"round": "extra word added"
+}
+]

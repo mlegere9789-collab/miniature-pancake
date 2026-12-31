@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/node_socket_defaults.h",
+"line": 50,
+"original": "MkSwitch(\"shader.bump.invert\", false),",
+"mutated": "MkSwitch(\"shader.bump.invert\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/node_socket_defaults.h",
+"line": 50,
+"original": "MkSwitch(\"shader.bump.invert\", false),",
+"mutated": "MkSwitch(\"shader.bump.invertx\", false),",
+"status": "killed",
+"round": "key renamed"
+}
+]

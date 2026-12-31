@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/render_quality_settings_census90.h",
+"line": 62,
+"original": "MkSwitch(\"render.eevee.horizon_scan\", false),",
+"mutated": "MkSwitch(\"render.eevee.horizon_scan\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_quality_settings_census90.h",
+"line": 62,
+"original": "MkSwitch(\"render.eevee.horizon_scan\", false),",
+"mutated": "MkSwitch(\"render.eevee.horizon_scanx\", false),",
+"status": "killed",
+"round": "key renamed"
+}
+]

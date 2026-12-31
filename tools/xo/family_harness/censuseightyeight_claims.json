@@ -1,0 +1,21 @@
+{
+ "file": "dino8-kernel/include/dino8/kernel/command_prompt_census88.h",
+ "note": "Claimed code: the whole header command_prompt_census88.h from the Result enum (line 18) to the end of GetPoint (line 258): result words and their reader, Trim, Lower, the whole and decimal readers, RealText, Classify, the outcome builders, GetNumber, GetString, SplitList, the angle helpers (Turn by exact remainder, CosDeg, SinDeg), Coord, Beyond and GetPoint; no line is excluded. One gate group over all 5 tests of the family, every mutant the tool generates (nothing sampled out). The option word getter and the option set model were withdrawn from this batch (rows 0295, 0297 to 0300, 0320 to 0322 are claimed by another branch) and are no longer in the header.",
+ "tests_run": "all 5 tests of the family",
+ "groups": [
+  {
+   "gate": "parity/qc/w0_p2_census88_gate/prompt.json",
+   "file": "dino8-kernel/include/dino8/kernel/command_prompt_census88.h",
+   "lines": "18-258",
+   "what": "the command prompt getters header",
+   "excluded": "nothing",
+   "rows": [
+    "D8-RHINO-CENSUS-0289",
+    "D8-RHINO-CENSUS-0292",
+    "D8-RHINO-CENSUS-0293",
+    "D8-RHINO-CENSUS-0294",
+    "D8-RHINO-CENSUS-0296"
+   ]
+  }
+ ]
+}

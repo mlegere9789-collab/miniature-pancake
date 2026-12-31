@@ -1,0 +1,50 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/anim_physics_settings_census95.h",
+"line": 46,
+"original": "MkWhole(\"anim.bake.step\", 1, 1, 100),",
+"mutated": "MkWhole(\"anim.bake.step\", 2, 1, 100),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/anim_physics_settings_census95.h",
+"line": 46,
+"original": "MkWhole(\"anim.bake.step\", 1, 1, 100),",
+"mutated": "MkWhole(\"anim.bake.stepx\", 1, 1, 100),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/anim_physics_settings_census95.h",
+"line": 46,
+"original": "MkWhole(\"anim.bake.step\", 1, 1, 100),",
+"mutated": "MkWhole(\"anim.bake.step\", 1, 2, 100),",
+"status": "killed",
+"round": "lower bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/anim_physics_settings_census95.h",
+"line": 46,
+"original": "MkWhole(\"anim.bake.step\", 1, 1, 100),",
+"mutated": "MkWhole(\"anim.bake.step\", 1, 0, 100),",
+"status": "killed",
+"round": "lower bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/anim_physics_settings_census95.h",
+"line": 46,
+"original": "MkWhole(\"anim.bake.step\", 1, 1, 100),",
+"mutated": "MkWhole(\"anim.bake.step\", 1, 1, 101),",
+"status": "killed",
+"round": "upper bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/anim_physics_settings_census95.h",
+"line": 46,
+"original": "MkWhole(\"anim.bake.step\", 1, 1, 100),",
+"mutated": "MkWhole(\"anim.bake.step\", 1, 1, 99),",
+"status": "killed",
+"round": "upper bound lowered"
+}
+]

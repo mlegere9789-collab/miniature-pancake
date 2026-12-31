@@ -1,0 +1,58 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/render_quality_settings_census90.h",
+"line": 66,
+"original": "MkChoice(\"render.eevee.displacement_mode\", {\"bump\", \"displacement\", \"both\"}, \"bump\"),",
+"mutated": "MkChoice(\"render.eevee.displacement_mode\", {\"bump\", \"displacement\", \"both\"}, \"displacement\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_quality_settings_census90.h",
+"line": 66,
+"original": "MkChoice(\"render.eevee.displacement_mode\", {\"bump\", \"displacement\", \"both\"}, \"bump\"),",
+"mutated": "MkChoice(\"render.eevee.displacement_modex\", {\"bump\", \"displacement\", \"both\"}, \"bump\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_quality_settings_census90.h",
+"line": 66,
+"original": "MkChoice(\"render.eevee.displacement_mode\", {\"bump\", \"displacement\", \"both\"}, \"bump\"),",
+"mutated": "MkChoice(\"render.eevee.displacement_mode\", {\"bumpz\", \"displacement\", \"both\"}, \"bump\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_quality_settings_census90.h",
+"line": 66,
+"original": "MkChoice(\"render.eevee.displacement_mode\", {\"bump\", \"displacement\", \"both\"}, \"bump\"),",
+"mutated": "MkChoice(\"render.eevee.displacement_mode\", {\"bump\", \"displacement\"}, \"bump\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_quality_settings_census90.h",
+"line": 66,
+"original": "MkChoice(\"render.eevee.displacement_mode\", {\"bump\", \"displacement\", \"both\"}, \"bump\"),",
+"mutated": "MkChoice(\"render.eevee.displacement_mode\", {\"bump\", \"displacement\", \"both\", \"auto\"}, \"bump\"),",
+"status": "killed",
+"round": "extra word appended"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_quality_settings_census90.h",
+"line": 66,
+"original": "MkChoice(\"render.eevee.displacement_mode\", {\"bump\", \"displacement\", \"both\"}, \"bump\"),",
+"mutated": "MkChoice(\"render.eevee.displacement_mode\", {\"none\", \"bump\", \"displacement\", \"both\"}, \"bump\"),",
+"status": "killed",
+"round": "extra word prepended"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_quality_settings_census90.h",
+"line": 66,
+"original": "MkChoice(\"render.eevee.displacement_mode\", {\"bump\", \"displacement\", \"both\"}, \"bump\"),",
+"mutated": "MkChoice(\"render.eevee.displacement_mode\", {\"both\", \"displacement\", \"bump\"}, \"bump\"),",
+"status": "killed",
+"round": "first and last word swapped"
+}
+]

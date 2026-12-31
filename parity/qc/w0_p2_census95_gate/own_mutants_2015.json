@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/anim_physics_settings_census95.h",
+"line": 48,
+"original": "MkSwitch(\"armature.bone.local_location\", false),",
+"mutated": "MkSwitch(\"armature.bone.local_location\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/anim_physics_settings_census95.h",
+"line": 48,
+"original": "MkSwitch(\"armature.bone.local_location\", false),",
+"mutated": "MkSwitch(\"armature.bone.local_locationx\", false),",
+"status": "killed",
+"round": "key renamed"
+}
+]

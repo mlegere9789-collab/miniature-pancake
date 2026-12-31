@@ -1,0 +1,242 @@
+[
+[
+"D8-REVIT-CENSUS-2249",
+"Dino 8 provides Architecture Tab, i.e. ribbon tab with building element tools."
+],
+[
+"D8-REVIT-CENSUS-2250",
+"Dino 8 provides Structure Tab, i.e. ribbon tab with structural framing and reinforcement tools."
+],
+[
+"D8-REVIT-CENSUS-2251",
+"Dino 8 provides Steel Tab, i.e. ribbon tab with steel connections and fabrication elements."
+],
+[
+"D8-REVIT-CENSUS-2252",
+"Dino 8 provides Precast Tab, i.e. ribbon tab with precast tools from the precast extension."
+],
+[
+"D8-REVIT-CENSUS-2253",
+"Dino 8 provides Systems Tab, i.e. ribbon tab with mechanical, electrical and plumbing tools."
+],
+[
+"D8-REVIT-CENSUS-2254",
+"Dino 8 provides Insert Tab, i.e. ribbon tab for links and imports."
+],
+[
+"D8-REVIT-CENSUS-2255",
+"Dino 8 provides Annotate Tab, i.e. ribbon tab for dimensions, tags and text."
+],
+[
+"D8-REVIT-CENSUS-2256",
+"Dino 8 provides Analyze Tab, i.e. ribbon tab for analysis tools."
+],
+[
+"D8-REVIT-CENSUS-2257",
+"Dino 8 provides Massing & Site Tab, i.e. ribbon tab for mass and site tools."
+],
+[
+"D8-REVIT-CENSUS-2258",
+"Dino 8 provides Collaborate Tab, i.e. ribbon tab for worksharing and coordination."
+],
+[
+"D8-REVIT-CENSUS-2259",
+"Dino 8 provides Manage Tab, i.e. ribbon tab for settings and project management."
+],
+[
+"D8-REVIT-CENSUS-2260",
+"Dino 8 provides Modify Tab, i.e. ribbon tab with editing tools."
+],
+[
+"D8-REVIT-CENSUS-2261",
+"Dino 8 provides Autodesk Docs Tab, i.e. ribbon tab for Autodesk Docs actions."
+],
+[
+"D8-REVIT-CENSUS-2262",
+"Dino 8 provides Concrete Detailing Tab, i.e. ribbon tab for reinforcement detailing."
+],
+[
+"D8-REVIT-CENSUS-2263",
+"Dino 8 provides Properties Panel, i.e. ribbon panel with properties tools."
+],
+[
+"D8-REVIT-CENSUS-2264",
+"Dino 8 provides Clipboard Panel, i.e. ribbon panel with copy and paste tools."
+],
+[
+"D8-REVIT-CENSUS-2265",
+"Dino 8 provides Geometry Panel, i.e. ribbon panel with join and cut tools."
+],
+[
+"D8-REVIT-CENSUS-2266",
+"Dino 8 provides Modify Panel, i.e. ribbon panel with move, copy, rotate and similar tools."
+],
+[
+"D8-REVIT-CENSUS-2267",
+"Dino 8 provides View Panel, i.e. ribbon panel with hide and override tools."
+],
+[
+"D8-REVIT-CENSUS-2268",
+"Dino 8 provides Measure Panel, i.e. ribbon panel with measure tools."
+],
+[
+"D8-REVIT-CENSUS-2269",
+"Dino 8 provides Mode Panel, i.e. ribbon panel with finish and cancel buttons."
+],
+[
+"D8-REVIT-CENSUS-2270",
+"Dino 8 provides Draw Panel, i.e. ribbon panel with sketch drawing tools."
+],
+[
+"D8-REVIT-CENSUS-2271",
+"Dino 8 provides Build Panel, i.e. ribbon panel on the Architecture tab."
+],
+[
+"D8-REVIT-CENSUS-2272",
+"Dino 8 provides Circulation Panel, i.e. ribbon panel with stair, ramp and railing tools."
+],
+[
+"D8-REVIT-CENSUS-2273",
+"Dino 8 provides Model Panel, i.e. ribbon panel with model text, line and group."
+],
+[
+"D8-REVIT-CENSUS-2274",
+"Dino 8 provides Room & Area Panel, i.e. ribbon panel with room and area tools."
+],
+[
+"D8-REVIT-CENSUS-2276",
+"Dino 8 provides Datum Panel, i.e. ribbon panel with level, grid and reference plane."
+],
+[
+"D8-REVIT-CENSUS-2278",
+"Dino 8 provides Foundation Panel, i.e. ribbon panel with foundation tools."
+],
+[
+"D8-REVIT-CENSUS-2285",
+"Dino 8 provides Dimension Panel, i.e. ribbon panel with dimension tools."
+],
+[
+"D8-REVIT-CENSUS-2286",
+"Dino 8 provides Detail Panel, i.e. ribbon panel with detail drafting tools."
+],
+[
+"D8-REVIT-CENSUS-2287",
+"Dino 8 provides Tag Panel, i.e. ribbon panel with tag tools."
+],
+[
+"D8-REVIT-CENSUS-2288",
+"Dino 8 provides Text Panel, i.e. ribbon panel with text tools."
+],
+[
+"D8-SKETCHUP-CENSUS-0069",
+"Dino 8 provides Getting Started toolbar (panel or dialog, SketchUp > Toolbars) that does this: default basic tools bar."
+],
+[
+"D8-SKETCHUP-CENSUS-0070",
+"Dino 8 provides Large Tool Set toolbar (panel or dialog, SketchUp > Toolbars) that does this: all main tools in one large-icon bar."
+],
+[
+"D8-SKETCHUP-CENSUS-0071",
+"Dino 8 provides Standard toolbar (panel or dialog, SketchUp > Toolbars) that does this: file, edit and print shortcuts."
+],
+[
+"D8-SKETCHUP-CENSUS-0072",
+"Dino 8 provides Principal toolbar (panel or dialog, SketchUp > Toolbars) that does this: select, make component, paint, erase."
+],
+[
+"D8-SKETCHUP-CENSUS-0073",
+"Dino 8 provides Drawing toolbar (panel or dialog, SketchUp > Toolbars) that does this: line, shape, arc and freehand tools."
+],
+[
+"D8-SKETCHUP-CENSUS-0074",
+"Dino 8 provides Edit toolbar (panel or dialog, SketchUp > Toolbars) that does this: move, push/pull, rotate, follow me, scale, offset."
+],
+[
+"D8-SKETCHUP-CENSUS-0076",
+"Dino 8 provides Construction toolbar (panel or dialog, SketchUp > Toolbars) that does this: tape, protractor, axes, dimensions, text."
+],
+[
+"D8-SKETCHUP-CENSUS-0077",
+"Dino 8 provides Camera toolbar (panel or dialog, SketchUp > Toolbars) that does this: orbit, pan, zoom and view tools."
+],
+[
+"D8-SKETCHUP-CENSUS-0078",
+"Dino 8 provides Walkthrough toolbar (panel or dialog, SketchUp > Toolbars) that does this: position camera, walk and look around."
+],
+[
+"D8-SKETCHUP-CENSUS-0079",
+"Dino 8 provides Sections toolbar (panel or dialog, SketchUp > Toolbars) that does this: section plane, display and fill toggles."
+],
+[
+"D8-SKETCHUP-CENSUS-0080",
+"Dino 8 provides Styles toolbar (panel or dialog, SketchUp > Toolbars) that does this: face and edge style quick switches."
+],
+[
+"D8-SKETCHUP-CENSUS-0081",
+"Dino 8 provides Views toolbar (panel or dialog, SketchUp > Toolbars) that does this: standard views buttons."
+],
+[
+"D8-SKETCHUP-CENSUS-0082",
+"Dino 8 provides Layers toolbar (panel or dialog, SketchUp > Toolbars) that does this: tag selector (named Layers in older versions)."
+],
+[
+"D8-SKETCHUP-CENSUS-0083",
+"Dino 8 provides Tags toolbar (panel or dialog, SketchUp > Toolbars) that does this: active tag drop-down and tags dialog button."
+],
+[
+"D8-SKETCHUP-CENSUS-0084",
+"Dino 8 provides Sandbox toolbar (panel or dialog, SketchUp > Toolbars) that does this: terrain tool buttons."
+],
+[
+"D8-SKETCHUP-CENSUS-0085",
+"Dino 8 provides Dynamic Components toolbar (panel or dialog, SketchUp > Toolbars) that does this: interact, options and attributes buttons."
+],
+[
+"D8-SKETCHUP-CENSUS-0086",
+"Dino 8 provides Warehouse toolbar (panel or dialog, SketchUp > Toolbars) that does this: get models, share model, share component, extension store."
+],
+[
+"D8-SKETCHUP-CENSUS-0087",
+"Dino 8 provides Location toolbar (panel or dialog, SketchUp > Toolbars) that does this: add location, toggle terrain."
+],
+[
+"D8-ARCHICAD-CENSUS-0042",
+"Dino 8 provides Tool Box under Window > Palettes: palette holding all tool icons."
+],
+[
+"D8-ARCHICAD-CENSUS-0230",
+"Dino 8 provides Standard Toolbar under Window > Toolbars: main row of commonly used commands."
+],
+[
+"D8-ARCHICAD-CENSUS-0666",
+"Dino 8 provides Geometry and Positioning Panel under Tool Settings: settings page for size, position and story link."
+],
+[
+"D8-ARCHICAD-CENSUS-0667",
+"Dino 8 provides Floor Plan and Section Panel under Tool Settings: settings page for 2D display, pens and fills."
+],
+[
+"D8-ARCHICAD-CENSUS-0668",
+"Dino 8 provides Listing and Labeling Panel under Tool Settings: settings page for IDs, layer and structural role."
+],
+[
+"D8-ARCHICAD-CENSUS-0669",
+"Dino 8 provides Parameters Panel under Tool Settings: settings page listing library part parameters."
+],
+[
+"D8-REVIT-CENSUS-0969",
+"Dino 8 provides Ribbon Minimize, which cycles the ribbon among full, tabs, panel titles and panel buttons."
+],
+[
+"D8-REVIT-CENSUS-0970",
+"Dino 8 provides Minimize to Tabs, i.e. ribbon state with tab names only."
+],
+[
+"D8-REVIT-CENSUS-0971",
+"Dino 8 provides Minimize to Panel Titles, i.e. ribbon state with panel titles."
+],
+[
+"D8-REVIT-CENSUS-0972",
+"Dino 8 provides Minimize to Panel Buttons, i.e. ribbon state with panel buttons."
+]
+]
