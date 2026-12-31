@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_sheetsched_options.h",
+"line": 27,
+"original": "MkSwitch(\"dimension.leader\", true),",
+"mutated": "MkSwitch(\"dimension.leader\", false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_sheetsched_options.h",
+"line": 27,
+"original": "MkSwitch(\"dimension.leader\", true),",
+"mutated": "MkSwitch(\"dimension.leaderx\", true),",
+"status": "killed",
+"round": "key renamed"
+}
+]

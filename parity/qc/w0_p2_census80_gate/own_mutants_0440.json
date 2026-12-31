@@ -1,0 +1,34 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_sheetsched_options.h",
+"line": 58,
+"original": "MkChoice(\"revision.show\", {\"none\", \"cloud\", \"cloud_and_tag\"}, \"cloud_and_tag\"),",
+"mutated": "MkChoice(\"revision.show\", {\"none\", \"cloud\", \"cloud_and_tag\"}, \"none\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_sheetsched_options.h",
+"line": 58,
+"original": "MkChoice(\"revision.show\", {\"none\", \"cloud\", \"cloud_and_tag\"}, \"cloud_and_tag\"),",
+"mutated": "MkChoice(\"revision.showx\", {\"none\", \"cloud\", \"cloud_and_tag\"}, \"cloud_and_tag\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_sheetsched_options.h",
+"line": 58,
+"original": "MkChoice(\"revision.show\", {\"none\", \"cloud\", \"cloud_and_tag\"}, \"cloud_and_tag\"),",
+"mutated": "MkChoice(\"revision.show\", {\"nonez\", \"cloud\", \"cloud_and_tag\"}, \"cloud_and_tag\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_sheetsched_options.h",
+"line": 58,
+"original": "MkChoice(\"revision.show\", {\"none\", \"cloud\", \"cloud_and_tag\"}, \"cloud_and_tag\"),",
+"mutated": "MkChoice(\"revision.show\", {\"cloud\", \"cloud_and_tag\"}, \"cloud_and_tag\"),",
+"status": "killed",
+"round": "last word dropped"
+}
+]

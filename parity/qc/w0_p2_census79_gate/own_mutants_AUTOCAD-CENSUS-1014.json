@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
+"line": 79,
+"original": "MkSwitch(\"dimstyle.place_text_manually\", false),",
+"mutated": "MkSwitch(\"dimstyle.place_text_manually\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
+"line": 79,
+"original": "MkSwitch(\"dimstyle.place_text_manually\", false),",
+"mutated": "MkSwitch(\"dimstyle.place_text_manuallyx\", false),",
+"status": "killed",
+"round": "key renamed"
+}
+]

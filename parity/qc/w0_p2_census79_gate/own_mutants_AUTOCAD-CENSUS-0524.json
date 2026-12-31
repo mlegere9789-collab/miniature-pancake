@@ -1,0 +1,50 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
+"line": 46,
+"original": "MkWhole(\"sysvar.selectsimilarmode\", 130, 0, 255),",
+"mutated": "MkWhole(\"sysvar.selectsimilarmode\", 131, 0, 255),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
+"line": 46,
+"original": "MkWhole(\"sysvar.selectsimilarmode\", 130, 0, 255),",
+"mutated": "MkWhole(\"sysvar.selectsimilarmodex\", 130, 0, 255),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
+"line": 46,
+"original": "MkWhole(\"sysvar.selectsimilarmode\", 130, 0, 255),",
+"mutated": "MkWhole(\"sysvar.selectsimilarmode\", 130, 1, 255),",
+"status": "killed",
+"round": "lower bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
+"line": 46,
+"original": "MkWhole(\"sysvar.selectsimilarmode\", 130, 0, 255),",
+"mutated": "MkWhole(\"sysvar.selectsimilarmode\", 130, -1, 255),",
+"status": "killed",
+"round": "lower bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
+"line": 46,
+"original": "MkWhole(\"sysvar.selectsimilarmode\", 130, 0, 255),",
+"mutated": "MkWhole(\"sysvar.selectsimilarmode\", 130, 0, 256),",
+"status": "killed",
+"round": "upper bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
+"line": 46,
+"original": "MkWhole(\"sysvar.selectsimilarmode\", 130, 0, 255),",
+"mutated": "MkWhole(\"sysvar.selectsimilarmode\", 130, 0, 254),",
+"status": "killed",
+"round": "upper bound lowered"
+}
+]

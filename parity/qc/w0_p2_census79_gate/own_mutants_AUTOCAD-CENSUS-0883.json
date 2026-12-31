@@ -1,0 +1,50 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
+"line": 61,
+"original": "MkWhole(\"options.inplace_edit_fade\", 50, 0, 90),",
+"mutated": "MkWhole(\"options.inplace_edit_fade\", 51, 0, 90),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
+"line": 61,
+"original": "MkWhole(\"options.inplace_edit_fade\", 50, 0, 90),",
+"mutated": "MkWhole(\"options.inplace_edit_fadex\", 50, 0, 90),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
+"line": 61,
+"original": "MkWhole(\"options.inplace_edit_fade\", 50, 0, 90),",
+"mutated": "MkWhole(\"options.inplace_edit_fade\", 50, 1, 90),",
+"status": "killed",
+"round": "lower bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
+"line": 61,
+"original": "MkWhole(\"options.inplace_edit_fade\", 50, 0, 90),",
+"mutated": "MkWhole(\"options.inplace_edit_fade\", 50, -1, 90),",
+"status": "killed",
+"round": "lower bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
+"line": 61,
+"original": "MkWhole(\"options.inplace_edit_fade\", 50, 0, 90),",
+"mutated": "MkWhole(\"options.inplace_edit_fade\", 50, 0, 91),",
+"status": "killed",
+"round": "upper bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
+"line": 61,
+"original": "MkWhole(\"options.inplace_edit_fade\", 50, 0, 90),",
+"mutated": "MkWhole(\"options.inplace_edit_fade\", 50, 0, 89),",
+"status": "killed",
+"round": "upper bound lowered"
+}
+]

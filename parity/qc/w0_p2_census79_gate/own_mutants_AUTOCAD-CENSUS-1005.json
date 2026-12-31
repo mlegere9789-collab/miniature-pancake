@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
+"line": 74,
+"original": "MkSwitch(\"dimstyle.suppress_extension_line_1\", false),",
+"mutated": "MkSwitch(\"dimstyle.suppress_extension_line_1\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
+"line": 74,
+"original": "MkSwitch(\"dimstyle.suppress_extension_line_1\", false),",
+"mutated": "MkSwitch(\"dimstyle.suppress_extension_line_1x\", false),",
+"status": "killed",
+"round": "key renamed"
+}
+]

@@ -1,0 +1,34 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_pref_setup_options.h",
+"line": 34,
+"original": "MkChoice(\"edit.align_to\", {\"world\", \"view\", \"cursor\"}, \"world\"),",
+"mutated": "MkChoice(\"edit.align_to\", {\"world\", \"view\", \"cursor\"}, \"view\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_pref_setup_options.h",
+"line": 34,
+"original": "MkChoice(\"edit.align_to\", {\"world\", \"view\", \"cursor\"}, \"world\"),",
+"mutated": "MkChoice(\"edit.align_tox\", {\"world\", \"view\", \"cursor\"}, \"world\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_pref_setup_options.h",
+"line": 34,
+"original": "MkChoice(\"edit.align_to\", {\"world\", \"view\", \"cursor\"}, \"world\"),",
+"mutated": "MkChoice(\"edit.align_to\", {\"worldz\", \"view\", \"cursor\"}, \"world\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_pref_setup_options.h",
+"line": 34,
+"original": "MkChoice(\"edit.align_to\", {\"world\", \"view\", \"cursor\"}, \"world\"),",
+"mutated": "MkChoice(\"edit.align_to\", {\"world\", \"view\"}, \"world\"),",
+"status": "killed",
+"round": "last word dropped"
+}
+]

@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_sheetsched_options.h",
+"line": 42,
+"original": "MkSwitch(\"export.nwc_room_geometry\", false),",
+"mutated": "MkSwitch(\"export.nwc_room_geometry\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_sheetsched_options.h",
+"line": 42,
+"original": "MkSwitch(\"export.nwc_room_geometry\", false),",
+"mutated": "MkSwitch(\"export.nwc_room_geometryx\", false),",
+"status": "killed",
+"round": "key renamed"
+}
+]

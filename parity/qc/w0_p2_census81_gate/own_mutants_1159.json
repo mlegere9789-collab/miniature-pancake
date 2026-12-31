@@ -1,0 +1,34 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_pref_setup_options.h",
+"line": 52,
+"original": "MkChoice(\"keymap.gizmo_action\", {\"tweak\", \"select\"}, \"tweak\"),",
+"mutated": "MkChoice(\"keymap.gizmo_action\", {\"tweak\", \"select\"}, \"select\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_pref_setup_options.h",
+"line": 52,
+"original": "MkChoice(\"keymap.gizmo_action\", {\"tweak\", \"select\"}, \"tweak\"),",
+"mutated": "MkChoice(\"keymap.gizmo_actionx\", {\"tweak\", \"select\"}, \"tweak\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_pref_setup_options.h",
+"line": 52,
+"original": "MkChoice(\"keymap.gizmo_action\", {\"tweak\", \"select\"}, \"tweak\"),",
+"mutated": "MkChoice(\"keymap.gizmo_action\", {\"tweakz\", \"select\"}, \"tweak\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_pref_setup_options.h",
+"line": 52,
+"original": "MkChoice(\"keymap.gizmo_action\", {\"tweak\", \"select\"}, \"tweak\"),",
+"mutated": "MkChoice(\"keymap.gizmo_action\", {\"tweak\"}, \"tweak\"),",
+"status": "killed",
+"round": "last word dropped"
+}
+]

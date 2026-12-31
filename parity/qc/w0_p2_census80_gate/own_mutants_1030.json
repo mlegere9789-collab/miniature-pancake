@@ -1,0 +1,34 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_sheetsched_options.h",
+"line": 44,
+"original": "MkChoice(\"keynote.numbering\", {\"by_keynote\", \"by_sheet\"}, \"by_keynote\"),",
+"mutated": "MkChoice(\"keynote.numbering\", {\"by_keynote\", \"by_sheet\"}, \"by_sheet\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_sheetsched_options.h",
+"line": 44,
+"original": "MkChoice(\"keynote.numbering\", {\"by_keynote\", \"by_sheet\"}, \"by_keynote\"),",
+"mutated": "MkChoice(\"keynote.numberingx\", {\"by_keynote\", \"by_sheet\"}, \"by_keynote\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_sheetsched_options.h",
+"line": 44,
+"original": "MkChoice(\"keynote.numbering\", {\"by_keynote\", \"by_sheet\"}, \"by_keynote\"),",
+"mutated": "MkChoice(\"keynote.numbering\", {\"by_keynotez\", \"by_sheet\"}, \"by_keynote\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_sheetsched_options.h",
+"line": 44,
+"original": "MkChoice(\"keynote.numbering\", {\"by_keynote\", \"by_sheet\"}, \"by_keynote\"),",
+"mutated": "MkChoice(\"keynote.numbering\", {\"by_keynote\"}, \"by_keynote\"),",
+"status": "killed",
+"round": "last word dropped"
+}
+]

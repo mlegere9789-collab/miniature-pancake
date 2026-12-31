@@ -1,0 +1,74 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
+"line": 72,
+"original": "MkText(\"dimstyle.extension_line_1_linetype\", \"ByBlock\", 255, false),",
+"mutated": "MkText(\"dimstyle.extension_line_1_linetype\", \"ByBlockX\", 255, false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
+"line": 72,
+"original": "MkText(\"dimstyle.extension_line_1_linetype\", \"ByBlock\", 255, false),",
+"mutated": "MkText(\"dimstyle.extension_line_1_linetypex\", \"ByBlock\", 255, false),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
+"line": 72,
+"original": "MkText(\"dimstyle.extension_line_1_linetype\", \"ByBlock\", 255, false),",
+"mutated": "MkText(\"dimstyle.extension_line_1_linetype\", \"ByBlock\", 256, false),",
+"status": "killed",
+"round": "text length limit raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
+"line": 72,
+"original": "MkText(\"dimstyle.extension_line_1_linetype\", \"ByBlock\", 255, false),",
+"mutated": "MkText(\"dimstyle.extension_line_1_linetype\", \"ByBlock\", 254, false),",
+"status": "killed",
+"round": "text length limit lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
+"line": 72,
+"original": "MkText(\"dimstyle.extension_line_1_linetype\", \"ByBlock\", 255, false),",
+"mutated": "MkText(\"dimstyle.extension_line_1_linetype\", \"ByBlock\", 255, true),",
+"status": "killed",
+"round": "empty text flag flipped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+"line": 259,
+"original": "if (static_cast<unsigned char>(c) < 0x20 || c == 0x7f) { msg = sp.key + \": control characters are not allowed\"; return false; }",
+"mutated": "if (static_cast<unsigned char>(c) < 0x1f || c == 0x7f) { msg = sp.key + \": control characters are not allowed\"; return false; }",
+"status": "killed",
+"round": "control-character bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+"line": 259,
+"original": "if (static_cast<unsigned char>(c) < 0x20 || c == 0x7f) { msg = sp.key + \": control characters are not allowed\"; return false; }",
+"mutated": "if (static_cast<unsigned char>(c) < 0x21 || c == 0x7f) { msg = sp.key + \": control characters are not allowed\"; return false; }",
+"status": "killed",
+"round": "control-character bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+"line": 259,
+"original": "if (static_cast<unsigned char>(c) < 0x20 || c == 0x7f) { msg = sp.key + \": control characters are not allowed\"; return false; }",
+"mutated": "if (static_cast<unsigned char>(c) < 0x20 || c == 0x7e) { msg = sp.key + \": control characters are not allowed\"; return false; }",
+"status": "killed",
+"round": "delete bound moved"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+"line": 259,
+"original": "if (static_cast<unsigned char>(c) < 0x20 || c == 0x7f) { msg = sp.key + \": control characters are not allowed\"; return false; }",
+"mutated": "if (static_cast<unsigned char>(c) < 0x20 || c == 0x7f + 256) { msg = sp.key + \": control characters are not allowed\"; return false; }",
+"status": "killed",
+"round": "delete bound dropped"
+}
+]

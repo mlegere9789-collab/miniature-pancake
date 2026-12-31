@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_sheetsched_options.h",
+"line": 28,
+"original": "MkSwitch(\"dimension.locked\", false),",
+"mutated": "MkSwitch(\"dimension.locked\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_sheetsched_options.h",
+"line": 28,
+"original": "MkSwitch(\"dimension.locked\", false),",
+"mutated": "MkSwitch(\"dimension.lockedx\", false),",
+"status": "killed",
+"round": "key renamed"
+}
+]

@@ -1,0 +1,213 @@
+#!/usr/bin/env python3
+"""Hand-made mutants of the census81 settings table (the Mk... lines of BuildRegistry, which the generated gate does not mutate: string and
+builder-call initialisers). Each round changes one kind of fact for EVERY setting at once (default, key, bound, word list, length limit, empty-text
+flag, exclusive-bound flag) in an overlay copy of the header, builds the family test against it and runs it; a mutant of a row is killed when its
+row id appears in a FAILED line. Python 3.9, standard library only.
+usage: own_mutants_censuseightyone.py <worktree> <scratch dir> <out dir>"""
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+
+H = "dino8-kernel/include/dino8/kernel/blender_pref_setup_options.h"
+
+
+def run(cmd, **kw):
+    return subprocess.run(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, universal_newlines=True, **kw)
+
+
+def main():
+    wt, scratch, outdir = os.path.abspath(sys.argv[1]), os.path.abspath(sys.argv[2]), os.path.abspath(sys.argv[3])
+    os.makedirs(scratch, exist_ok=True)
+    os.makedirs(outdir, exist_ok=True)
+    rows = json.load(open(os.path.join(wt, "tools", "xo", "family_harness", "censuseightyone_rows.json"), encoding="utf-8"))
+    key_rows = {}
+    for r in rows:
+        m = re.search(r"as the model setting (\S+),", r["statement"])
+        key_rows.setdefault(m.group(1), []).append(r["id"])
+    base = ["c++", "-std=gnu++17", "-O1", "-I" + wt + "/dino8-kernel/tests", "-I" + wt + "/dino8-kernel/tests/extra"]
+    reg, mini = os.path.join(scratch, "reg.o"), os.path.join(scratch, "m.o")
+    if not os.path.exists(reg):
+        assert run(base + ["-I" + wt + "/dino8-kernel/include", "-c", wt + "/dino8-kernel/tests/test_registry.cpp", "-o", reg]).returncode == 0
+    if not os.path.exists(mini):
+        open(os.path.join(scratch, "m.cpp"), "w").write('#include "test_registry.h"\nint main() { d8test::RunExtras(); return d8test::Failures() ? 1 : 0; }\n')
+        assert run(base + ["-I" + wt + "/dino8-kernel/include", "-c", os.path.join(scratch, "m.cpp"), "-o", mini]).returncode == 0
+    src = open(os.path.join(wt, H)).read()
+    lines = src.split("\n")
+    idx = {}
+    for k in key_rows:
+        i = [n for n, l in enumerate(lines) if re.search(r'^\s+Mk\w+\("%s",' % re.escape(k), l)]
+        assert len(i) == 1, (k, i)
+        idx[k] = i[0]
+    rounds = []
+
+    def rnd(name, fn):
+        new, meta = list(lines), {}
+        for k, n in idx.items():
+            m = fn(lines[n], k)
+            if m is None or m == lines[n]:
+                continue
+            new[n] = m
+            for rid in key_rows[k]:
+                meta[rid] = (n + 1, lines[n].strip(), m.strip())
+        rounds.append((name, new, meta, H))
+
+    def default_changed(l, k):
+        m = re.match(r'(\s+)MkSwitch\("([^"]+)", (true|false)\)', l)
+        if m:
+            return l.replace(m.group(3), "false" if m.group(3) == "true" else "true", 1)
+        m = re.match(r'(\s+)MkWhole\("([^"]+)", (-?\d+), (-?\d+), (-?\d+)\)', l)
+        if m:
+            return l.replace('", %s, %s, %s)' % m.group(3, 4, 5), '", %d, %s, %s)' % (int(m.group(3)) + 1, m.group(4), m.group(5)))
+        m = re.match(r'(\s+)MkReal\("([^"]+)", (-?[\d.]+), ', l)
+        if m:
+            return l.replace('", %s, ' % m.group(3), '", %s, ' % repr(float(m.group(3)) + 0.5), 1)
+        m = re.match(r'(\s+)MkColour\("([^"]+)", "#(\w)', l)
+        if m:
+            return l.replace('"#%s' % m.group(3), '"#%s' % ("0" if m.group(3) != "0" else "1"), 1)
+        m = re.match(r'(\s+)MkText\("([^"]+)", "([^"]*)"', l)
+        if m:
+            return l.replace('"%s"' % m.group(3), '"%sX"' % m.group(3), 1) if False else re.sub(r'(MkText\("[^"]+", ")([^"]*)(")', r"\1\2X\3", l)
+        m = re.match(r'(\s+)MkChoice\("([^"]+)", \{(.*)\}, "([^"]+)"\)', l)
+        if m:
+            words = re.findall(r'"([^"]+)"', m.group(3))
+            other = [w for w in words if w != m.group(4)][0]
+            return l.replace(', "%s")' % m.group(4), ', "%s")' % other)
+        return None
+
+    def key_changed(l, k):
+        return l.replace('"%s",' % k, '"%sx",' % k, 1)
+
+    def lower_up(l, k):
+        m = re.search(r'MkWhole\("[^"]+", -?\d+, (-?\d+), (-?\d+)\)', l)
+        if m:
+            return l.replace(", %s, %s)" % m.groups(), ", %d, %s)" % (int(m.group(1)) + 1, m.group(2)))
+        m = re.search(r'MkReal\("[^"]+", [-\d.e]+, (-?[\d.e]+), ', l)
+        if m:
+            return re.sub(r"(MkReal\(\"[^\"]+\", [-\d.e]+, )(-?[\d.e]+)", lambda x: x.group(1) + repr(float(x.group(2)) + (0.001 if abs(float(x.group(2))) < 2 else 0.5)), l, 1)
+        return None
+
+    def lower_down(l, k):
+        m = re.search(r'MkWhole\("[^"]+", -?\d+, (-?\d+), (-?\d+)\)', l)
+        if m:
+            return l.replace(", %s, %s)" % m.groups(), ", %d, %s)" % (int(m.group(1)) - 1, m.group(2)))
+        m = re.search(r'MkReal\("[^"]+", [-\d.e]+, (-?[\d.e]+), ', l)
+        if m:
+            return re.sub(r"(MkReal\(\"[^\"]+\", [-\d.e]+, )(-?[\d.e]+)", lambda x: x.group(1) + repr(float(x.group(2)) - (0.001 if abs(float(x.group(2))) < 2 else 0.5)), l, 1)
+        return None
+
+    def upper_up(l, k):
+        m = re.search(r'MkWhole\("[^"]+", -?\d+, (-?\d+), (-?\d+)\)', l)
+        if m:
+            return l.replace(", %s, %s)" % m.groups(), ", %s, %d)" % (m.group(1), int(m.group(2)) + 1))
+        m = re.search(r'MkReal\("[^"]+", [-\d.e]+, (-?[\d.e]+), (-?[\d.e]+), (true|false)\)', l)
+        if m:
+            hi = float(m.group(2))
+            return l.replace(", %s, %s)" % (m.group(2), m.group(3)), ", %s, %s)" % (repr(hi + (0.001 * max(abs(hi), 1))), m.group(3)))
+        return None
+
+    def upper_down(l, k):
+        m = re.search(r'MkWhole\("[^"]+", -?\d+, (-?\d+), (-?\d+)\)', l)
+        if m:
+            return l.replace(", %s, %s)" % m.groups(), ", %s, %d)" % (m.group(1), int(m.group(2)) - 1))
+        m = re.search(r'MkReal\("[^"]+", [-\d.e]+, (-?[\d.e]+), (-?[\d.e]+), (true|false)\)', l)
+        if m:
+            hi = float(m.group(2))
+            return l.replace(", %s, %s)" % (m.group(2), m.group(3)), ", %s, %s)" % (repr(hi - 0.001 * max(abs(hi), 1)), m.group(3)))
+        return None
+
+    def excl_flipped(l, k):
+        if "MkReal(" in l:
+            return l.replace(", true)", ", FALSE_)").replace(", false)", ", true)").replace(", FALSE_)", ", false)")
+        return None
+
+    def word_changed(l, k):
+        m = re.match(r'(\s+)MkChoice\("([^"]+)", \{"([^"]+)"', l)
+        if m:
+            return l.replace('{"%s"' % m.group(3), '{"%sz"' % m.group(3), 1)
+        return None
+
+    def word_dropped(l, k):
+        m = re.match(r'(\s+)MkChoice\("([^"]+)", \{(.*)\}, "([^"]+)"\)', l)
+        if m:
+            words = re.findall(r'"([^"]+)"', m.group(3))
+            keep = [w for w in words if w != words[-1] or words[-1] == m.group(4)] if words[-1] != m.group(4) else words[1:]
+            return l.replace("{" + m.group(3) + "}", "{" + ", ".join('"%s"' % w for w in keep) + "}")
+        return None
+
+    def maxlen_changed(l, k):
+        m = re.match(r'(\s+)MkText\("([^"]+)", "([^"]*)", (\d+), (true|false)\)', l)
+        if m:
+            return l.replace(", %s, %s)" % (m.group(4), m.group(5)), ", %d, %s)" % (int(m.group(4)) + 1, m.group(5)))
+        return None
+
+    def maxlen_lowered(l, k):
+        m = re.match(r'(\s+)MkText\("([^"]+)", "([^"]*)", (\d+), (true|false)\)', l)
+        if m:
+            return l.replace(", %s, %s)" % (m.group(4), m.group(5)), ", %d, %s)" % (int(m.group(4)) - 1, m.group(5)))
+        return None
+
+    def empty_flipped(l, k):
+        m = re.match(r'(\s+)MkText\("([^"]+)", "([^"]*)", (\d+), (true|false)\)', l)
+        if m:
+            return l.replace(", %s, %s)" % (m.group(4), m.group(5)), ", %s, %s)" % (m.group(4), "false" if m.group(5) == "true" else "true"))
+        return None
+    rnd("default changed", default_changed)
+    rnd("key renamed", key_changed)
+    rnd("lower bound raised", lower_up)
+    rnd("lower bound lowered", lower_down)
+    rnd("upper bound raised", upper_up)
+    rnd("upper bound lowered", upper_down)
+    rnd("exclusive bound flag flipped", excl_flipped)
+    rnd("first word changed", word_changed)
+    rnd("last word dropped", word_dropped)
+    rnd("text length limit raised", maxlen_changed)
+    rnd("text length limit lowered", maxlen_lowered)
+    rnd("empty text flag flipped", empty_flipped)
+    # the %.10g precision of RealText is a string literal that the generated gate does not mutate: claim of every row with a real setting
+    real_rows = [rid for k, ids in key_rows.items() if re.search(r'^\s+MkReal\("%s",' % re.escape(k), lines[idx[k]]) for rid in ids]
+    HM = "dino8-kernel/include/dino8/kernel/model_settings_table.h"
+    mlines = open(os.path.join(wt, HM)).read().split("\n")
+    pn = [n for n, l in enumerate(mlines) if '"%.10g"' in l]
+    assert len(pn) == 1 and real_rows, (pn, real_rows)
+    for name, lit in (("real text precision raised", "%.11g"), ("real text precision lowered", "%.9g"), ("real text precision raised far", "%.17g")):
+        new_lines = list(mlines)
+        new_lines[pn[0]] = mlines[pn[0]].replace("%.10g", lit)
+        rounds.append((name, new_lines, {rid: (pn[0] + 1, mlines[pn[0]].strip(), new_lines[pn[0]].strip()) for rid in real_rows}, HM))
+    # the text rules of Canonical: control-character upper edge (0x1f, a unit separator, must be refused) and blanks removed before the length is counted
+    text_rows = [rid for k, ids in key_rows.items() if re.search(r'^\s+MkText\("%s",' % re.escape(k), lines[idx[k]]) for rid in ids]
+    for name, old, rep in (("control character edge lowered to 0x1f", "< 0x20", "< 0x1f"), ("length counted before blanks are removed", "if (t.size() > sp.max_len)", "if (raw.size() > sp.max_len)")):
+        pn2 = [n for n, l in enumerate(mlines) if old in l]
+        assert len(pn2) == 1 and text_rows, (name, pn2)
+        new_lines = list(mlines)
+        new_lines[pn2[0]] = mlines[pn2[0]].replace(old, rep)
+        rounds.append((name, new_lines, {rid: (pn2[0] + 1, mlines[pn2[0]].strip(), new_lines[pn2[0]].strip()) for rid in text_rows}, HM))
+    per_row = {r["id"]: [] for r in rows}
+    ovl = os.path.join(scratch, "ovl")
+    for name, new, meta, hfile in rounds:
+        shutil.rmtree(ovl, ignore_errors=True)
+        dst = os.path.join(ovl, os.path.relpath(hfile, "dino8-kernel/include"))
+        os.makedirs(os.path.dirname(dst))
+        open(dst, "w").write("\n".join(new))
+        exe = os.path.join(scratch, "mut.bin")
+        c = run(base + ["-I" + ovl, "-I" + wt + "/dino8-kernel/include", wt + "/dino8-kernel/tests/extra/fam_censuseightyone_tests.cpp", reg, mini, "-o", exe, "-lpthread"])
+        if c.returncode != 0:
+            print("COMPILE-FAILED round %s\n%s" % (name, c.stderr[:600]))
+            continue
+        r = run([exe], env=dict(os.environ, DINO8_TEST_FILTER="FamCensusEightyOne"), timeout=900)
+        failed = r.stderr + r.stdout
+        for rid, (ln, orig, mut) in meta.items():
+            dead = ("FAILED: " + rid) in failed
+            per_row[rid].append({"file": hfile, "line": ln, "original": orig, "mutated": mut, "status": "killed" if dead else "survived", "round": name})
+            if not dead:
+                print("SURVIVED %s %s: %s -> %s" % (name, rid, orig, mut))
+        print("round %s: %d mutants, %d killed" % (name, len(meta), sum(1 for rid in meta if ("FAILED: " + rid) in failed)))
+    for rid, recs in per_row.items():
+        json.dump(recs, open(os.path.join(outdir, "own_mutants_%s.json" % rid.split("-")[-1]), "w"), indent=0)
+    print("rows with records: %d, mutants %d, killed %d" % (sum(1 for v in per_row.values() if v), sum(len(v) for v in per_row.values()), sum(1 for v in per_row.values() for x in v if x["status"] == "killed")))
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,58 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_pref_setup_options.h",
+"line": 68,
+"original": "MkText(\"paths.temporary_files\", \"temp\", 120, true),",
+"mutated": "MkText(\"paths.temporary_files\", \"tempX\", 120, true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_pref_setup_options.h",
+"line": 68,
+"original": "MkText(\"paths.temporary_files\", \"temp\", 120, true),",
+"mutated": "MkText(\"paths.temporary_filesx\", \"temp\", 120, true),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_pref_setup_options.h",
+"line": 68,
+"original": "MkText(\"paths.temporary_files\", \"temp\", 120, true),",
+"mutated": "MkText(\"paths.temporary_files\", \"temp\", 121, true),",
+"status": "killed",
+"round": "text length limit raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_pref_setup_options.h",
+"line": 68,
+"original": "MkText(\"paths.temporary_files\", \"temp\", 120, true),",
+"mutated": "MkText(\"paths.temporary_files\", \"temp\", 119, true),",
+"status": "killed",
+"round": "text length limit lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_pref_setup_options.h",
+"line": 68,
+"original": "MkText(\"paths.temporary_files\", \"temp\", 120, true),",
+"mutated": "MkText(\"paths.temporary_files\", \"temp\", 120, false),",
+"status": "killed",
+"round": "empty text flag flipped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+"line": 259,
+"original": "if (static_cast<unsigned char>(c) < 0x20 || c == 0x7f) { msg = sp.key + \": control characters are not allowed\"; return false; }",
+"mutated": "if (static_cast<unsigned char>(c) < 0x1f || c == 0x7f) { msg = sp.key + \": control characters are not allowed\"; return false; }",
+"status": "killed",
+"round": "control character edge lowered to 0x1f"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+"line": 261,
+"original": "if (t.size() > sp.max_len) { msg = sp.key + \": too long\"; return false; }",
+"mutated": "if (raw.size() > sp.max_len) { msg = sp.key + \": too long\"; return false; }",
+"status": "killed",
+"round": "length counted before blanks are removed"
+}
+]

@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_pref_setup_options.h",
+"line": 48,
+"original": "MkSwitch(\"keyframes.only_insert_needed\", false),",
+"mutated": "MkSwitch(\"keyframes.only_insert_needed\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_pref_setup_options.h",
+"line": 48,
+"original": "MkSwitch(\"keyframes.only_insert_needed\", false),",
+"mutated": "MkSwitch(\"keyframes.only_insert_neededx\", false),",
+"status": "killed",
+"round": "key renamed"
+}
+]

@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
+"line": 66,
+"original": "MkSwitch(\"options.press_and_drag_window\", false),",
+"mutated": "MkSwitch(\"options.press_and_drag_window\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
+"line": 66,
+"original": "MkSwitch(\"options.press_and_drag_window\", false),",
+"mutated": "MkSwitch(\"options.press_and_drag_windowx\", false),",
+"status": "killed",
+"round": "key renamed"
+}
+]
