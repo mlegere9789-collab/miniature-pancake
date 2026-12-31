@@ -1,0 +1,34 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/render_visual_settings.h",
+"line": 28,
+"original": "MkChoice(\"cycles.denoise_input_passes\", {\"rgb\", \"rgb_albedo\", \"rgb_albedo_normal\"}, \"rgb_albedo_normal\"),",
+"mutated": "MkChoice(\"cycles.denoise_input_passes\", {\"rgb\", \"rgb_albedo\", \"rgb_albedo_normal\"}, \"rgb\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_visual_settings.h",
+"line": 28,
+"original": "MkChoice(\"cycles.denoise_input_passes\", {\"rgb\", \"rgb_albedo\", \"rgb_albedo_normal\"}, \"rgb_albedo_normal\"),",
+"mutated": "MkChoice(\"cycles.denoise_input_passesx\", {\"rgb\", \"rgb_albedo\", \"rgb_albedo_normal\"}, \"rgb_albedo_normal\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_visual_settings.h",
+"line": 28,
+"original": "MkChoice(\"cycles.denoise_input_passes\", {\"rgb\", \"rgb_albedo\", \"rgb_albedo_normal\"}, \"rgb_albedo_normal\"),",
+"mutated": "MkChoice(\"cycles.denoise_input_passes\", {\"rgbz\", \"rgb_albedo\", \"rgb_albedo_normal\"}, \"rgb_albedo_normal\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_visual_settings.h",
+"line": 28,
+"original": "MkChoice(\"cycles.denoise_input_passes\", {\"rgb\", \"rgb_albedo\", \"rgb_albedo_normal\"}, \"rgb_albedo_normal\"),",
+"mutated": "MkChoice(\"cycles.denoise_input_passes\", {\"rgb_albedo\", \"rgb_albedo_normal\"}, \"rgb_albedo_normal\"),",
+"status": "killed",
+"round": "last word dropped"
+}
+]

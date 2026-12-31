@@ -1,0 +1,50 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_tool_settings_table.h",
+"line": 78,
+"original": "ms::MkWhole(\"flythrough.frame_rate\", 25, 1, 120),",
+"mutated": "ms::MkWhole(\"flythrough.frame_rate\", 26, 1, 120),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_tool_settings_table.h",
+"line": 78,
+"original": "ms::MkWhole(\"flythrough.frame_rate\", 25, 1, 120),",
+"mutated": "ms::MkWhole(\"flythrough.frame_ratex\", 25, 1, 120),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_tool_settings_table.h",
+"line": 78,
+"original": "ms::MkWhole(\"flythrough.frame_rate\", 25, 1, 120),",
+"mutated": "ms::MkWhole(\"flythrough.frame_rate\", 25, 2, 120),",
+"status": "killed",
+"round": "lower bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_tool_settings_table.h",
+"line": 78,
+"original": "ms::MkWhole(\"flythrough.frame_rate\", 25, 1, 120),",
+"mutated": "ms::MkWhole(\"flythrough.frame_rate\", 25, 0, 120),",
+"status": "killed",
+"round": "lower bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_tool_settings_table.h",
+"line": 78,
+"original": "ms::MkWhole(\"flythrough.frame_rate\", 25, 1, 120),",
+"mutated": "ms::MkWhole(\"flythrough.frame_rate\", 25, 1, 121),",
+"status": "killed",
+"round": "upper bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_tool_settings_table.h",
+"line": 78,
+"original": "ms::MkWhole(\"flythrough.frame_rate\", 25, 1, 120),",
+"mutated": "ms::MkWhole(\"flythrough.frame_rate\", 25, 1, 119),",
+"status": "killed",
+"round": "upper bound lowered"
+}
+]

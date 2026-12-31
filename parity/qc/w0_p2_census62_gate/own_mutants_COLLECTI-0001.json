@@ -1,0 +1,2586 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 20,
+"original": "constexpr char kRootName[] = \"Scene Collection\";",
+"mutated": "constexpr char kRootName[] = \"Scene Collection~\";",
+"status": "killed",
+"literal": "\"Scene Collection\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 31,
+"original": "{\"object.armature_add\", \"armature\", \"Armature\"},",
+"mutated": "{\"object.armature_add~\", \"armature\", \"Armature\"},",
+"status": "killed",
+"literal": "\"object.armature_add\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 31,
+"original": "{\"object.armature_add\", \"armature\", \"Armature\"},",
+"mutated": "{\"object.armature_add\", \"armature~\", \"Armature\"},",
+"status": "killed",
+"literal": "\"armature\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 31,
+"original": "{\"object.armature_add\", \"armature\", \"Armature\"},",
+"mutated": "{\"object.armature_add\", \"armature\", \"Armature~\"},",
+"status": "killed",
+"literal": "\"Armature\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 32,
+"original": "{\"object.camera_add\", \"camera\", \"Camera\"},",
+"mutated": "{\"object.camera_add~\", \"camera\", \"Camera\"},",
+"status": "killed",
+"literal": "\"object.camera_add\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 32,
+"original": "{\"object.camera_add\", \"camera\", \"Camera\"},",
+"mutated": "{\"object.camera_add\", \"camera~\", \"Camera\"},",
+"status": "killed",
+"literal": "\"camera\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 32,
+"original": "{\"object.camera_add\", \"camera\", \"Camera\"},",
+"mutated": "{\"object.camera_add\", \"camera\", \"Camera~\"},",
+"status": "killed",
+"literal": "\"Camera\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 33,
+"original": "{\"object.curves_empty_hair_add\", \"curves\", \"Curves\"},",
+"mutated": "{\"object.curves_empty_hair_add~\", \"curves\", \"Curves\"},",
+"status": "killed",
+"literal": "\"object.curves_empty_hair_add\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 33,
+"original": "{\"object.curves_empty_hair_add\", \"curves\", \"Curves\"},",
+"mutated": "{\"object.curves_empty_hair_add\", \"curves~\", \"Curves\"},",
+"status": "killed",
+"literal": "\"curves\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 33,
+"original": "{\"object.curves_empty_hair_add\", \"curves\", \"Curves\"},",
+"mutated": "{\"object.curves_empty_hair_add\", \"curves\", \"Curves~\"},",
+"status": "killed",
+"literal": "\"Curves\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 34,
+"original": "{\"object.curves_random_add\", \"curves\", \"Curves\"},",
+"mutated": "{\"object.curves_random_add~\", \"curves\", \"Curves\"},",
+"status": "killed",
+"literal": "\"object.curves_random_add\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 34,
+"original": "{\"object.curves_random_add\", \"curves\", \"Curves\"},",
+"mutated": "{\"object.curves_random_add\", \"curves~\", \"Curves\"},",
+"status": "killed",
+"literal": "\"curves\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 34,
+"original": "{\"object.curves_random_add\", \"curves\", \"Curves\"},",
+"mutated": "{\"object.curves_random_add\", \"curves\", \"Curves~\"},",
+"status": "killed",
+"literal": "\"Curves\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 35,
+"original": "{\"object.empty_add\", \"empty\", \"Empty\"},",
+"mutated": "{\"object.empty_add~\", \"empty\", \"Empty\"},",
+"status": "killed",
+"literal": "\"object.empty_add\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 35,
+"original": "{\"object.empty_add\", \"empty\", \"Empty\"},",
+"mutated": "{\"object.empty_add\", \"empty~\", \"Empty\"},",
+"status": "killed",
+"literal": "\"empty\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 35,
+"original": "{\"object.empty_add\", \"empty\", \"Empty\"},",
+"mutated": "{\"object.empty_add\", \"empty\", \"Empty~\"},",
+"status": "killed",
+"literal": "\"Empty\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 36,
+"original": "{\"object.grease_pencil_add\", \"grease_pencil\", \"Grease Pencil\"},",
+"mutated": "{\"object.grease_pencil_add~\", \"grease_pencil\", \"Grease Pencil\"},",
+"status": "killed",
+"literal": "\"object.grease_pencil_add\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 36,
+"original": "{\"object.grease_pencil_add\", \"grease_pencil\", \"Grease Pencil\"},",
+"mutated": "{\"object.grease_pencil_add\", \"grease_pencil~\", \"Grease Pencil\"},",
+"status": "killed",
+"literal": "\"grease_pencil\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 36,
+"original": "{\"object.grease_pencil_add\", \"grease_pencil\", \"Grease Pencil\"},",
+"mutated": "{\"object.grease_pencil_add\", \"grease_pencil\", \"Grease Pencil~\"},",
+"status": "killed",
+"literal": "\"Grease Pencil\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 37,
+"original": "{\"object.light_add\", \"light\", \"Light\"},",
+"mutated": "{\"object.light_add~\", \"light\", \"Light\"},",
+"status": "killed",
+"literal": "\"object.light_add\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 37,
+"original": "{\"object.light_add\", \"light\", \"Light\"},",
+"mutated": "{\"object.light_add\", \"light~\", \"Light\"},",
+"status": "killed",
+"literal": "\"light\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 37,
+"original": "{\"object.light_add\", \"light\", \"Light\"},",
+"mutated": "{\"object.light_add\", \"light\", \"Light~\"},",
+"status": "killed",
+"literal": "\"Light\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 38,
+"original": "{\"object.lightprobe_add\", \"light_probe\", \"Light Probe\"},",
+"mutated": "{\"object.lightprobe_add~\", \"light_probe\", \"Light Probe\"},",
+"status": "killed",
+"literal": "\"object.lightprobe_add\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 38,
+"original": "{\"object.lightprobe_add\", \"light_probe\", \"Light Probe\"},",
+"mutated": "{\"object.lightprobe_add\", \"light_probe~\", \"Light Probe\"},",
+"status": "killed",
+"literal": "\"light_probe\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 38,
+"original": "{\"object.lightprobe_add\", \"light_probe\", \"Light Probe\"},",
+"mutated": "{\"object.lightprobe_add\", \"light_probe\", \"Light Probe~\"},",
+"status": "killed",
+"literal": "\"Light Probe\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 39,
+"original": "{\"object.metaball_add\", \"metaball\", \"Metaball\"},",
+"mutated": "{\"object.metaball_add~\", \"metaball\", \"Metaball\"},",
+"status": "killed",
+"literal": "\"object.metaball_add\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 39,
+"original": "{\"object.metaball_add\", \"metaball\", \"Metaball\"},",
+"mutated": "{\"object.metaball_add\", \"metaball~\", \"Metaball\"},",
+"status": "killed",
+"literal": "\"metaball\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 39,
+"original": "{\"object.metaball_add\", \"metaball\", \"Metaball\"},",
+"mutated": "{\"object.metaball_add\", \"metaball\", \"Metaball~\"},",
+"status": "killed",
+"literal": "\"Metaball\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 40,
+"original": "{\"object.pointcloud_random_add\", \"point_cloud\", \"Point Cloud\"},",
+"mutated": "{\"object.pointcloud_random_add~\", \"point_cloud\", \"Point Cloud\"},",
+"status": "killed",
+"literal": "\"object.pointcloud_random_add\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 40,
+"original": "{\"object.pointcloud_random_add\", \"point_cloud\", \"Point Cloud\"},",
+"mutated": "{\"object.pointcloud_random_add\", \"point_cloud~\", \"Point Cloud\"},",
+"status": "killed",
+"literal": "\"point_cloud\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 40,
+"original": "{\"object.pointcloud_random_add\", \"point_cloud\", \"Point Cloud\"},",
+"mutated": "{\"object.pointcloud_random_add\", \"point_cloud\", \"Point Cloud~\"},",
+"status": "killed",
+"literal": "\"Point Cloud\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 41,
+"original": "{\"object.speaker_add\", \"speaker\", \"Speaker\"},",
+"mutated": "{\"object.speaker_add~\", \"speaker\", \"Speaker\"},",
+"status": "killed",
+"literal": "\"object.speaker_add\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 41,
+"original": "{\"object.speaker_add\", \"speaker\", \"Speaker\"},",
+"mutated": "{\"object.speaker_add\", \"speaker~\", \"Speaker\"},",
+"status": "killed",
+"literal": "\"speaker\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 41,
+"original": "{\"object.speaker_add\", \"speaker\", \"Speaker\"},",
+"mutated": "{\"object.speaker_add\", \"speaker\", \"Speaker~\"},",
+"status": "killed",
+"literal": "\"Speaker\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 42,
+"original": "{\"object.text_add\", \"text\", \"Text\"},",
+"mutated": "{\"object.text_add~\", \"text\", \"Text\"},",
+"status": "killed",
+"literal": "\"object.text_add\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 42,
+"original": "{\"object.text_add\", \"text\", \"Text\"},",
+"mutated": "{\"object.text_add\", \"text~\", \"Text\"},",
+"status": "killed",
+"literal": "\"text\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 42,
+"original": "{\"object.text_add\", \"text\", \"Text\"},",
+"mutated": "{\"object.text_add\", \"text\", \"Text~\"},",
+"status": "killed",
+"literal": "\"Text\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 43,
+"original": "{\"object.volume_add\", \"volume\", \"Volume\"},",
+"mutated": "{\"object.volume_add~\", \"volume\", \"Volume\"},",
+"status": "killed",
+"literal": "\"object.volume_add\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 43,
+"original": "{\"object.volume_add\", \"volume\", \"Volume\"},",
+"mutated": "{\"object.volume_add\", \"volume~\", \"Volume\"},",
+"status": "killed",
+"literal": "\"volume\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 43,
+"original": "{\"object.volume_add\", \"volume\", \"Volume\"},",
+"mutated": "{\"object.volume_add\", \"volume\", \"Volume~\"},",
+"status": "killed",
+"literal": "\"Volume\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 44,
+"original": "{\"object.lattice_add\", \"lattice\", \"Lattice\"},",
+"mutated": "{\"object.lattice_add~\", \"lattice\", \"Lattice\"},",
+"status": "killed",
+"literal": "\"object.lattice_add\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 44,
+"original": "{\"object.lattice_add\", \"lattice\", \"Lattice\"},",
+"mutated": "{\"object.lattice_add\", \"lattice~\", \"Lattice\"},",
+"status": "killed",
+"literal": "\"lattice\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 44,
+"original": "{\"object.lattice_add\", \"lattice\", \"Lattice\"},",
+"mutated": "{\"object.lattice_add\", \"lattice\", \"Lattice~\"},",
+"status": "killed",
+"literal": "\"Lattice\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 45,
+"original": "{\"mesh.primitive_cube_add\", \"mesh\", \"Mesh\"},",
+"mutated": "{\"mesh.primitive_cube_add~\", \"mesh\", \"Mesh\"},",
+"status": "killed",
+"literal": "\"mesh.primitive_cube_add\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 45,
+"original": "{\"mesh.primitive_cube_add\", \"mesh\", \"Mesh\"},",
+"mutated": "{\"mesh.primitive_cube_add\", \"mesh~\", \"Mesh\"},",
+"status": "killed",
+"literal": "\"mesh\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 45,
+"original": "{\"mesh.primitive_cube_add\", \"mesh\", \"Mesh\"},",
+"mutated": "{\"mesh.primitive_cube_add\", \"mesh\", \"Mesh~\"},",
+"status": "killed",
+"literal": "\"Mesh\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 46,
+"original": "{\"curve.primitive_bezier_curve_add\", \"curve\", \"Curve\"},",
+"mutated": "{\"curve.primitive_bezier_curve_add~\", \"curve\", \"Curve\"},",
+"status": "killed",
+"literal": "\"curve.primitive_bezier_curve_add\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 46,
+"original": "{\"curve.primitive_bezier_curve_add\", \"curve\", \"Curve\"},",
+"mutated": "{\"curve.primitive_bezier_curve_add\", \"curve~\", \"Curve\"},",
+"status": "killed",
+"literal": "\"curve\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 46,
+"original": "{\"curve.primitive_bezier_curve_add\", \"curve\", \"Curve\"},",
+"mutated": "{\"curve.primitive_bezier_curve_add\", \"curve\", \"Curve~\"},",
+"status": "killed",
+"literal": "\"Curve\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 47,
+"original": "{\"surface.primitive_nurbs_surface_add\", \"surface\", \"Surface\"},",
+"mutated": "{\"surface.primitive_nurbs_surface_add~\", \"surface\", \"Surface\"},",
+"status": "killed",
+"literal": "\"surface.primitive_nurbs_surface_add\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 47,
+"original": "{\"surface.primitive_nurbs_surface_add\", \"surface\", \"Surface\"},",
+"mutated": "{\"surface.primitive_nurbs_surface_add\", \"surface~\", \"Surface\"},",
+"status": "killed",
+"literal": "\"surface\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 47,
+"original": "{\"surface.primitive_nurbs_surface_add\", \"surface\", \"Surface\"},",
+"mutated": "{\"surface.primitive_nurbs_surface_add\", \"surface\", \"Surface~\"},",
+"status": "killed",
+"literal": "\"Surface\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 60,
+"original": "{\"bevel\", \"Bevel\", \"mesh,curve,surface,text\"},",
+"mutated": "{\"bevel~\", \"Bevel\", \"mesh,curve,surface,text\"},",
+"status": "killed",
+"literal": "\"bevel\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 60,
+"original": "{\"bevel\", \"Bevel\", \"mesh,curve,surface,text\"},",
+"mutated": "{\"bevel\", \"Bevel~\", \"mesh,curve,surface,text\"},",
+"status": "killed",
+"literal": "\"Bevel\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 60,
+"original": "{\"bevel\", \"Bevel\", \"mesh,curve,surface,text\"},",
+"mutated": "{\"bevel\", \"Bevel\", \"mesh,curve,surface,text~\"},",
+"status": "killed",
+"literal": "\"mesh,curve,surface,text\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 61,
+"original": "{\"collision\", \"Collision\", \"mesh\"},",
+"mutated": "{\"collision~\", \"Collision\", \"mesh\"},",
+"status": "killed",
+"literal": "\"collision\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 61,
+"original": "{\"collision\", \"Collision\", \"mesh\"},",
+"mutated": "{\"collision\", \"Collision~\", \"mesh\"},",
+"status": "killed",
+"literal": "\"Collision\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 61,
+"original": "{\"collision\", \"Collision\", \"mesh\"},",
+"mutated": "{\"collision\", \"Collision\", \"mesh~\"},",
+"status": "killed",
+"literal": "\"mesh\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 62,
+"original": "{\"corrective_smooth\", \"Corrective Smooth\", \"mesh\"},",
+"mutated": "{\"corrective_smooth~\", \"Corrective Smooth\", \"mesh\"},",
+"status": "killed",
+"literal": "\"corrective_smooth\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 62,
+"original": "{\"corrective_smooth\", \"Corrective Smooth\", \"mesh\"},",
+"mutated": "{\"corrective_smooth\", \"Corrective Smooth~\", \"mesh\"},",
+"status": "killed",
+"literal": "\"Corrective Smooth\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 62,
+"original": "{\"corrective_smooth\", \"Corrective Smooth\", \"mesh\"},",
+"mutated": "{\"corrective_smooth\", \"Corrective Smooth\", \"mesh~\"},",
+"status": "killed",
+"literal": "\"mesh\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 63,
+"original": "{\"data_transfer\", \"Data Transfer\", \"mesh\"},",
+"mutated": "{\"data_transfer~\", \"Data Transfer\", \"mesh\"},",
+"status": "killed",
+"literal": "\"data_transfer\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 63,
+"original": "{\"data_transfer\", \"Data Transfer\", \"mesh\"},",
+"mutated": "{\"data_transfer\", \"Data Transfer~\", \"mesh\"},",
+"status": "killed",
+"literal": "\"Data Transfer\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 63,
+"original": "{\"data_transfer\", \"Data Transfer\", \"mesh\"},",
+"mutated": "{\"data_transfer\", \"Data Transfer\", \"mesh~\"},",
+"status": "killed",
+"literal": "\"mesh\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 64,
+"original": "{\"dynamic_paint\", \"Dynamic Paint\", \"mesh\"},",
+"mutated": "{\"dynamic_paint~\", \"Dynamic Paint\", \"mesh\"},",
+"status": "killed",
+"literal": "\"dynamic_paint\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 64,
+"original": "{\"dynamic_paint\", \"Dynamic Paint\", \"mesh\"},",
+"mutated": "{\"dynamic_paint\", \"Dynamic Paint~\", \"mesh\"},",
+"status": "killed",
+"literal": "\"Dynamic Paint\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 64,
+"original": "{\"dynamic_paint\", \"Dynamic Paint\", \"mesh\"},",
+"mutated": "{\"dynamic_paint\", \"Dynamic Paint\", \"mesh~\"},",
+"status": "killed",
+"literal": "\"mesh\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 65,
+"original": "{\"explode\", \"Explode\", \"mesh\"},",
+"mutated": "{\"explode~\", \"Explode\", \"mesh\"},",
+"status": "killed",
+"literal": "\"explode\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 65,
+"original": "{\"explode\", \"Explode\", \"mesh\"},",
+"mutated": "{\"explode\", \"Explode~\", \"mesh\"},",
+"status": "killed",
+"literal": "\"Explode\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 65,
+"original": "{\"explode\", \"Explode\", \"mesh\"},",
+"mutated": "{\"explode\", \"Explode\", \"mesh~\"},",
+"status": "killed",
+"literal": "\"mesh\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 66,
+"original": "{\"fluid\", \"Fluid\", \"mesh\"},",
+"mutated": "{\"fluid~\", \"Fluid\", \"mesh\"},",
+"status": "killed",
+"literal": "\"fluid\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 66,
+"original": "{\"fluid\", \"Fluid\", \"mesh\"},",
+"mutated": "{\"fluid\", \"Fluid~\", \"mesh\"},",
+"status": "killed",
+"literal": "\"Fluid\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 66,
+"original": "{\"fluid\", \"Fluid\", \"mesh\"},",
+"mutated": "{\"fluid\", \"Fluid\", \"mesh~\"},",
+"status": "killed",
+"literal": "\"mesh\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 67,
+"original": "{\"instance\", \"Instance\", \"grease_pencil\"},",
+"mutated": "{\"instance~\", \"Instance\", \"grease_pencil\"},",
+"status": "killed",
+"literal": "\"instance\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 67,
+"original": "{\"instance\", \"Instance\", \"grease_pencil\"},",
+"mutated": "{\"instance\", \"Instance~\", \"grease_pencil\"},",
+"status": "killed",
+"literal": "\"Instance\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 67,
+"original": "{\"instance\", \"Instance\", \"grease_pencil\"},",
+"mutated": "{\"instance\", \"Instance\", \"grease_pencil~\"},",
+"status": "killed",
+"literal": "\"grease_pencil\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 68,
+"original": "{\"gp_color\", \"Grease Pencil Color\", \"grease_pencil\"},",
+"mutated": "{\"gp_color~\", \"Grease Pencil Color\", \"grease_pencil\"},",
+"status": "killed",
+"literal": "\"gp_color\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 68,
+"original": "{\"gp_color\", \"Grease Pencil Color\", \"grease_pencil\"},",
+"mutated": "{\"gp_color\", \"Grease Pencil Color~\", \"grease_pencil\"},",
+"status": "killed",
+"literal": "\"Grease Pencil Color\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 68,
+"original": "{\"gp_color\", \"Grease Pencil Color\", \"grease_pencil\"},",
+"mutated": "{\"gp_color\", \"Grease Pencil Color\", \"grease_pencil~\"},",
+"status": "killed",
+"literal": "\"grease_pencil\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 69,
+"original": "{\"gp_dash\", \"Grease Pencil Dash\", \"grease_pencil\"},",
+"mutated": "{\"gp_dash~\", \"Grease Pencil Dash\", \"grease_pencil\"},",
+"status": "killed",
+"literal": "\"gp_dash\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 69,
+"original": "{\"gp_dash\", \"Grease Pencil Dash\", \"grease_pencil\"},",
+"mutated": "{\"gp_dash\", \"Grease Pencil Dash~\", \"grease_pencil\"},",
+"status": "killed",
+"literal": "\"Grease Pencil Dash\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 69,
+"original": "{\"gp_dash\", \"Grease Pencil Dash\", \"grease_pencil\"},",
+"mutated": "{\"gp_dash\", \"Grease Pencil Dash\", \"grease_pencil~\"},",
+"status": "killed",
+"literal": "\"grease_pencil\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 70,
+"original": "{\"gp_envelope\", \"Grease Pencil Envelope\", \"grease_pencil\"},",
+"mutated": "{\"gp_envelope~\", \"Grease Pencil Envelope\", \"grease_pencil\"},",
+"status": "killed",
+"literal": "\"gp_envelope\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 70,
+"original": "{\"gp_envelope\", \"Grease Pencil Envelope\", \"grease_pencil\"},",
+"mutated": "{\"gp_envelope\", \"Grease Pencil Envelope~\", \"grease_pencil\"},",
+"status": "killed",
+"literal": "\"Grease Pencil Envelope\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 70,
+"original": "{\"gp_envelope\", \"Grease Pencil Envelope\", \"grease_pencil\"},",
+"mutated": "{\"gp_envelope\", \"Grease Pencil Envelope\", \"grease_pencil~\"},",
+"status": "killed",
+"literal": "\"grease_pencil\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 71,
+"original": "{\"gp_lattice\", \"Grease Pencil Lattice\", \"grease_pencil\"},",
+"mutated": "{\"gp_lattice~\", \"Grease Pencil Lattice\", \"grease_pencil\"},",
+"status": "killed",
+"literal": "\"gp_lattice\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 71,
+"original": "{\"gp_lattice\", \"Grease Pencil Lattice\", \"grease_pencil\"},",
+"mutated": "{\"gp_lattice\", \"Grease Pencil Lattice~\", \"grease_pencil\"},",
+"status": "killed",
+"literal": "\"Grease Pencil Lattice\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 71,
+"original": "{\"gp_lattice\", \"Grease Pencil Lattice\", \"grease_pencil\"},",
+"mutated": "{\"gp_lattice\", \"Grease Pencil Lattice\", \"grease_pencil~\"},",
+"status": "killed",
+"literal": "\"grease_pencil\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 72,
+"original": "{\"length\", \"Length\", \"grease_pencil\"},",
+"mutated": "{\"length~\", \"Length\", \"grease_pencil\"},",
+"status": "killed",
+"literal": "\"length\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 72,
+"original": "{\"length\", \"Length\", \"grease_pencil\"},",
+"mutated": "{\"length\", \"Length~\", \"grease_pencil\"},",
+"status": "killed",
+"literal": "\"Length\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 72,
+"original": "{\"length\", \"Length\", \"grease_pencil\"},",
+"mutated": "{\"length\", \"Length\", \"grease_pencil~\"},",
+"status": "killed",
+"literal": "\"grease_pencil\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 73,
+"original": "{\"line_art\", \"Line Art\", \"grease_pencil\"},",
+"mutated": "{\"line_art~\", \"Line Art\", \"grease_pencil\"},",
+"status": "killed",
+"literal": "\"line_art\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 73,
+"original": "{\"line_art\", \"Line Art\", \"grease_pencil\"},",
+"mutated": "{\"line_art\", \"Line Art~\", \"grease_pencil\"},",
+"status": "killed",
+"literal": "\"Line Art\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 73,
+"original": "{\"line_art\", \"Line Art\", \"grease_pencil\"},",
+"mutated": "{\"line_art\", \"Line Art\", \"grease_pencil~\"},",
+"status": "killed",
+"literal": "\"grease_pencil\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 74,
+"original": "{\"gp_mirror\", \"Grease Pencil Mirror\", \"grease_pencil\"},",
+"mutated": "{\"gp_mirror~\", \"Grease Pencil Mirror\", \"grease_pencil\"},",
+"status": "killed",
+"literal": "\"gp_mirror\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 74,
+"original": "{\"gp_mirror\", \"Grease Pencil Mirror\", \"grease_pencil\"},",
+"mutated": "{\"gp_mirror\", \"Grease Pencil Mirror~\", \"grease_pencil\"},",
+"status": "killed",
+"literal": "\"Grease Pencil Mirror\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 74,
+"original": "{\"gp_mirror\", \"Grease Pencil Mirror\", \"grease_pencil\"},",
+"mutated": "{\"gp_mirror\", \"Grease Pencil Mirror\", \"grease_pencil~\"},",
+"status": "killed",
+"literal": "\"grease_pencil\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 75,
+"original": "{\"multiply\", \"Multiply\", \"grease_pencil\"},",
+"mutated": "{\"multiply~\", \"Multiply\", \"grease_pencil\"},",
+"status": "killed",
+"literal": "\"multiply\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 75,
+"original": "{\"multiply\", \"Multiply\", \"grease_pencil\"},",
+"mutated": "{\"multiply\", \"Multiply~\", \"grease_pencil\"},",
+"status": "killed",
+"literal": "\"Multiply\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 75,
+"original": "{\"multiply\", \"Multiply\", \"grease_pencil\"},",
+"mutated": "{\"multiply\", \"Multiply\", \"grease_pencil~\"},",
+"status": "killed",
+"literal": "\"grease_pencil\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 76,
+"original": "{\"gp_noise\", \"Grease Pencil Noise\", \"grease_pencil\"},",
+"mutated": "{\"gp_noise~\", \"Grease Pencil Noise\", \"grease_pencil\"},",
+"status": "killed",
+"literal": "\"gp_noise\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 76,
+"original": "{\"gp_noise\", \"Grease Pencil Noise\", \"grease_pencil\"},",
+"mutated": "{\"gp_noise\", \"Grease Pencil Noise~\", \"grease_pencil\"},",
+"status": "killed",
+"literal": "\"Grease Pencil Noise\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 76,
+"original": "{\"gp_noise\", \"Grease Pencil Noise\", \"grease_pencil\"},",
+"mutated": "{\"gp_noise\", \"Grease Pencil Noise\", \"grease_pencil~\"},",
+"status": "killed",
+"literal": "\"grease_pencil\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 77,
+"original": "{\"gp_offset\", \"Grease Pencil Offset\", \"grease_pencil\"},",
+"mutated": "{\"gp_offset~\", \"Grease Pencil Offset\", \"grease_pencil\"},",
+"status": "killed",
+"literal": "\"gp_offset\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 77,
+"original": "{\"gp_offset\", \"Grease Pencil Offset\", \"grease_pencil\"},",
+"mutated": "{\"gp_offset\", \"Grease Pencil Offset~\", \"grease_pencil\"},",
+"status": "killed",
+"literal": "\"Grease Pencil Offset\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 77,
+"original": "{\"gp_offset\", \"Grease Pencil Offset\", \"grease_pencil\"},",
+"mutated": "{\"gp_offset\", \"Grease Pencil Offset\", \"grease_pencil~\"},",
+"status": "killed",
+"literal": "\"grease_pencil\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 78,
+"original": "{\"gp_opacity\", \"Grease Pencil Opacity\", \"grease_pencil\"},",
+"mutated": "{\"gp_opacity~\", \"Grease Pencil Opacity\", \"grease_pencil\"},",
+"status": "killed",
+"literal": "\"gp_opacity\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 78,
+"original": "{\"gp_opacity\", \"Grease Pencil Opacity\", \"grease_pencil\"},",
+"mutated": "{\"gp_opacity\", \"Grease Pencil Opacity~\", \"grease_pencil\"},",
+"status": "killed",
+"literal": "\"Grease Pencil Opacity\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 78,
+"original": "{\"gp_opacity\", \"Grease Pencil Opacity\", \"grease_pencil\"},",
+"mutated": "{\"gp_opacity\", \"Grease Pencil Opacity\", \"grease_pencil~\"},",
+"status": "killed",
+"literal": "\"grease_pencil\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 79,
+"original": "{\"outline\", \"Outline\", \"grease_pencil\"},",
+"mutated": "{\"outline~\", \"Outline\", \"grease_pencil\"},",
+"status": "killed",
+"literal": "\"outline\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 79,
+"original": "{\"outline\", \"Outline\", \"grease_pencil\"},",
+"mutated": "{\"outline\", \"Outline~\", \"grease_pencil\"},",
+"status": "killed",
+"literal": "\"Outline\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 79,
+"original": "{\"outline\", \"Outline\", \"grease_pencil\"},",
+"mutated": "{\"outline\", \"Outline\", \"grease_pencil~\"},",
+"status": "killed",
+"literal": "\"grease_pencil\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 80,
+"original": "{\"simplify\", \"Simplify\", \"mesh,grease_pencil\"},",
+"mutated": "{\"simplify~\", \"Simplify\", \"mesh,grease_pencil\"},",
+"status": "killed",
+"literal": "\"simplify\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 80,
+"original": "{\"simplify\", \"Simplify\", \"mesh,grease_pencil\"},",
+"mutated": "{\"simplify\", \"Simplify~\", \"mesh,grease_pencil\"},",
+"status": "killed",
+"literal": "\"Simplify\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 80,
+"original": "{\"simplify\", \"Simplify\", \"mesh,grease_pencil\"},",
+"mutated": "{\"simplify\", \"Simplify\", \"mesh,grease_pencil~\"},",
+"status": "killed",
+"literal": "\"mesh,grease_pencil\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 81,
+"original": "{\"gp_texture\", \"Grease Pencil Texture\", \"grease_pencil\"},",
+"mutated": "{\"gp_texture~\", \"Grease Pencil Texture\", \"grease_pencil\"},",
+"status": "killed",
+"literal": "\"gp_texture\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 81,
+"original": "{\"gp_texture\", \"Grease Pencil Texture\", \"grease_pencil\"},",
+"mutated": "{\"gp_texture\", \"Grease Pencil Texture~\", \"grease_pencil\"},",
+"status": "killed",
+"literal": "\"Grease Pencil Texture\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 81,
+"original": "{\"gp_texture\", \"Grease Pencil Texture\", \"grease_pencil\"},",
+"mutated": "{\"gp_texture\", \"Grease Pencil Texture\", \"grease_pencil~\"},",
+"status": "killed",
+"literal": "\"grease_pencil\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 82,
+"original": "{\"gp_thickness\", \"Grease Pencil Thickness\", \"grease_pencil\"},",
+"mutated": "{\"gp_thickness~\", \"Grease Pencil Thickness\", \"grease_pencil\"},",
+"status": "killed",
+"literal": "\"gp_thickness\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 82,
+"original": "{\"gp_thickness\", \"Grease Pencil Thickness\", \"grease_pencil\"},",
+"mutated": "{\"gp_thickness\", \"Grease Pencil Thickness~\", \"grease_pencil\"},",
+"status": "killed",
+"literal": "\"Grease Pencil Thickness\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 82,
+"original": "{\"gp_thickness\", \"Grease Pencil Thickness\", \"grease_pencil\"},",
+"mutated": "{\"gp_thickness\", \"Grease Pencil Thickness\", \"grease_pencil~\"},",
+"status": "killed",
+"literal": "\"grease_pencil\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 83,
+"original": "{\"gp_time\", \"Grease Pencil Time\", \"grease_pencil\"},",
+"mutated": "{\"gp_time~\", \"Grease Pencil Time\", \"grease_pencil\"},",
+"status": "killed",
+"literal": "\"gp_time\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 83,
+"original": "{\"gp_time\", \"Grease Pencil Time\", \"grease_pencil\"},",
+"mutated": "{\"gp_time\", \"Grease Pencil Time~\", \"grease_pencil\"},",
+"status": "killed",
+"literal": "\"Grease Pencil Time\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 83,
+"original": "{\"gp_time\", \"Grease Pencil Time\", \"grease_pencil\"},",
+"mutated": "{\"gp_time\", \"Grease Pencil Time\", \"grease_pencil~\"},",
+"status": "killed",
+"literal": "\"grease_pencil\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 84,
+"original": "{\"gp_tint\", \"Grease Pencil Tint\", \"grease_pencil\"},",
+"mutated": "{\"gp_tint~\", \"Grease Pencil Tint\", \"grease_pencil\"},",
+"status": "killed",
+"literal": "\"gp_tint\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 84,
+"original": "{\"gp_tint\", \"Grease Pencil Tint\", \"grease_pencil\"},",
+"mutated": "{\"gp_tint\", \"Grease Pencil Tint~\", \"grease_pencil\"},",
+"status": "killed",
+"literal": "\"Grease Pencil Tint\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 84,
+"original": "{\"gp_tint\", \"Grease Pencil Tint\", \"grease_pencil\"},",
+"mutated": "{\"gp_tint\", \"Grease Pencil Tint\", \"grease_pencil~\"},",
+"status": "killed",
+"literal": "\"grease_pencil\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 85,
+"original": "{\"weight_angle\", \"Weight Modifier Angle\", \"grease_pencil\"},",
+"mutated": "{\"weight_angle~\", \"Weight Modifier Angle\", \"grease_pencil\"},",
+"status": "killed",
+"literal": "\"weight_angle\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 85,
+"original": "{\"weight_angle\", \"Weight Modifier Angle\", \"grease_pencil\"},",
+"mutated": "{\"weight_angle\", \"Weight Modifier Angle~\", \"grease_pencil\"},",
+"status": "killed",
+"literal": "\"Weight Modifier Angle\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 85,
+"original": "{\"weight_angle\", \"Weight Modifier Angle\", \"grease_pencil\"},",
+"mutated": "{\"weight_angle\", \"Weight Modifier Angle\", \"grease_pencil~\"},",
+"status": "killed",
+"literal": "\"grease_pencil\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 86,
+"original": "{\"weight_proximity\", \"Weight Modifier Proximity\", \"grease_pencil\"},",
+"mutated": "{\"weight_proximity~\", \"Weight Modifier Proximity\", \"grease_pencil\"},",
+"status": "killed",
+"literal": "\"weight_proximity\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 86,
+"original": "{\"weight_proximity\", \"Weight Modifier Proximity\", \"grease_pencil\"},",
+"mutated": "{\"weight_proximity\", \"Weight Modifier Proximity~\", \"grease_pencil\"},",
+"status": "killed",
+"literal": "\"Weight Modifier Proximity\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 86,
+"original": "{\"weight_proximity\", \"Weight Modifier Proximity\", \"grease_pencil\"},",
+"mutated": "{\"weight_proximity\", \"Weight Modifier Proximity\", \"grease_pencil~\"},",
+"status": "killed",
+"literal": "\"grease_pencil\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 87,
+"original": "{\"laplacian_deform\", \"Laplacian Deform\", \"mesh\"},",
+"mutated": "{\"laplacian_deform~\", \"Laplacian Deform\", \"mesh\"},",
+"status": "killed",
+"literal": "\"laplacian_deform\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 87,
+"original": "{\"laplacian_deform\", \"Laplacian Deform\", \"mesh\"},",
+"mutated": "{\"laplacian_deform\", \"Laplacian Deform~\", \"mesh\"},",
+"status": "killed",
+"literal": "\"Laplacian Deform\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 87,
+"original": "{\"laplacian_deform\", \"Laplacian Deform\", \"mesh\"},",
+"mutated": "{\"laplacian_deform\", \"Laplacian Deform\", \"mesh~\"},",
+"status": "killed",
+"literal": "\"mesh\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 88,
+"original": "{\"cache\", \"Cache\", \"mesh,curves\"},",
+"mutated": "{\"cache~\", \"Cache\", \"mesh,curves\"},",
+"status": "killed",
+"literal": "\"cache\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 88,
+"original": "{\"cache\", \"Cache\", \"mesh,curves\"},",
+"mutated": "{\"cache\", \"Cache~\", \"mesh,curves\"},",
+"status": "killed",
+"literal": "\"Cache\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 88,
+"original": "{\"cache\", \"Cache\", \"mesh,curves\"},",
+"mutated": "{\"cache\", \"Cache\", \"mesh,curves~\"},",
+"status": "killed",
+"literal": "\"mesh,curves\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 89,
+"original": "{\"mesh_deform\", \"MeshDeform\", \"mesh\"},",
+"mutated": "{\"mesh_deform~\", \"MeshDeform\", \"mesh\"},",
+"status": "killed",
+"literal": "\"mesh_deform\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 89,
+"original": "{\"mesh_deform\", \"MeshDeform\", \"mesh\"},",
+"mutated": "{\"mesh_deform\", \"MeshDeform~\", \"mesh\"},",
+"status": "killed",
+"literal": "\"MeshDeform\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 89,
+"original": "{\"mesh_deform\", \"MeshDeform\", \"mesh\"},",
+"mutated": "{\"mesh_deform\", \"MeshDeform\", \"mesh~\"},",
+"status": "killed",
+"literal": "\"mesh\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 90,
+"original": "{\"mesh_to_volume\", \"Mesh to Volume\", \"mesh\"},",
+"mutated": "{\"mesh_to_volume~\", \"Mesh to Volume\", \"mesh\"},",
+"status": "killed",
+"literal": "\"mesh_to_volume\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 90,
+"original": "{\"mesh_to_volume\", \"Mesh to Volume\", \"mesh\"},",
+"mutated": "{\"mesh_to_volume\", \"Mesh to Volume~\", \"mesh\"},",
+"status": "killed",
+"literal": "\"Mesh to Volume\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 90,
+"original": "{\"mesh_to_volume\", \"Mesh to Volume\", \"mesh\"},",
+"mutated": "{\"mesh_to_volume\", \"Mesh to Volume\", \"mesh~\"},",
+"status": "killed",
+"literal": "\"mesh\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 91,
+"original": "{\"nodes\", \"Nodes\", \"mesh,curve,curves,point_cloud,volume,grease_pencil\"},",
+"mutated": "{\"nodes~\", \"Nodes\", \"mesh,curve,curves,point_cloud,volume,grease_pencil\"},",
+"status": "killed",
+"literal": "\"nodes\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 91,
+"original": "{\"nodes\", \"Nodes\", \"mesh,curve,curves,point_cloud,volume,grease_pencil\"},",
+"mutated": "{\"nodes\", \"Nodes~\", \"mesh,curve,curves,point_cloud,volume,grease_pencil\"},",
+"status": "killed",
+"literal": "\"Nodes\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 91,
+"original": "{\"nodes\", \"Nodes\", \"mesh,curve,curves,point_cloud,volume,grease_pencil\"},",
+"mutated": "{\"nodes\", \"Nodes\", \"mesh,curve,curves,point_cloud,volume,grease_pencil~\"},",
+"status": "killed",
+"literal": "\"mesh,curve,curves,point_cloud,volume,grease_pencil\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 92,
+"original": "{\"ocean\", \"Ocean\", \"mesh\"},",
+"mutated": "{\"ocean~\", \"Ocean\", \"mesh\"},",
+"status": "killed",
+"literal": "\"ocean\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 92,
+"original": "{\"ocean\", \"Ocean\", \"mesh\"},",
+"mutated": "{\"ocean\", \"Ocean~\", \"mesh\"},",
+"status": "killed",
+"literal": "\"Ocean\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 92,
+"original": "{\"ocean\", \"Ocean\", \"mesh\"},",
+"mutated": "{\"ocean\", \"Ocean\", \"mesh~\"},",
+"status": "killed",
+"literal": "\"mesh\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 93,
+"original": "{\"particle_instance\", \"ParticleInstance\", \"mesh\"},",
+"mutated": "{\"particle_instance~\", \"ParticleInstance\", \"mesh\"},",
+"status": "killed",
+"literal": "\"particle_instance\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 93,
+"original": "{\"particle_instance\", \"ParticleInstance\", \"mesh\"},",
+"mutated": "{\"particle_instance\", \"ParticleInstance~\", \"mesh\"},",
+"status": "killed",
+"literal": "\"ParticleInstance\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 93,
+"original": "{\"particle_instance\", \"ParticleInstance\", \"mesh\"},",
+"mutated": "{\"particle_instance\", \"ParticleInstance\", \"mesh~\"},",
+"status": "killed",
+"literal": "\"mesh\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 94,
+"original": "{\"particle_system\", \"ParticleSystem\", \"mesh\"},",
+"mutated": "{\"particle_system~\", \"ParticleSystem\", \"mesh\"},",
+"status": "killed",
+"literal": "\"particle_system\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 94,
+"original": "{\"particle_system\", \"ParticleSystem\", \"mesh\"},",
+"mutated": "{\"particle_system\", \"ParticleSystem~\", \"mesh\"},",
+"status": "killed",
+"literal": "\"ParticleSystem\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 94,
+"original": "{\"particle_system\", \"ParticleSystem\", \"mesh\"},",
+"mutated": "{\"particle_system\", \"ParticleSystem\", \"mesh~\"},",
+"status": "killed",
+"literal": "\"mesh\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 95,
+"original": "{\"soft_body\", \"Soft Body\", \"mesh,curve,lattice\"},",
+"mutated": "{\"soft_body~\", \"Soft Body\", \"mesh,curve,lattice\"},",
+"status": "killed",
+"literal": "\"soft_body\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 95,
+"original": "{\"soft_body\", \"Soft Body\", \"mesh,curve,lattice\"},",
+"mutated": "{\"soft_body\", \"Soft Body~\", \"mesh,curve,lattice\"},",
+"status": "killed",
+"literal": "\"Soft Body\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 95,
+"original": "{\"soft_body\", \"Soft Body\", \"mesh,curve,lattice\"},",
+"mutated": "{\"soft_body\", \"Soft Body\", \"mesh,curve,lattice~\"},",
+"status": "killed",
+"literal": "\"mesh,curve,lattice\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 96,
+"original": "{\"surface_deform\", \"SurfaceDeform\", \"mesh\"},",
+"mutated": "{\"surface_deform~\", \"SurfaceDeform\", \"mesh\"},",
+"status": "killed",
+"literal": "\"surface_deform\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 96,
+"original": "{\"surface_deform\", \"SurfaceDeform\", \"mesh\"},",
+"mutated": "{\"surface_deform\", \"SurfaceDeform~\", \"mesh\"},",
+"status": "killed",
+"literal": "\"SurfaceDeform\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 96,
+"original": "{\"surface_deform\", \"SurfaceDeform\", \"mesh\"},",
+"mutated": "{\"surface_deform\", \"SurfaceDeform\", \"mesh~\"},",
+"status": "killed",
+"literal": "\"mesh\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 97,
+"original": "{\"surface\", \"Surface\", \"mesh\"},",
+"mutated": "{\"surface~\", \"Surface\", \"mesh\"},",
+"status": "killed",
+"literal": "\"surface\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 97,
+"original": "{\"surface\", \"Surface\", \"mesh\"},",
+"mutated": "{\"surface\", \"Surface~\", \"mesh\"},",
+"status": "killed",
+"literal": "\"Surface\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 97,
+"original": "{\"surface\", \"Surface\", \"mesh\"},",
+"mutated": "{\"surface\", \"Surface\", \"mesh~\"},",
+"status": "killed",
+"literal": "\"mesh\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 98,
+"original": "{\"volume_displace\", \"Volume Displace\", \"volume\"},",
+"mutated": "{\"volume_displace~\", \"Volume Displace\", \"volume\"},",
+"status": "killed",
+"literal": "\"volume_displace\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 98,
+"original": "{\"volume_displace\", \"Volume Displace\", \"volume\"},",
+"mutated": "{\"volume_displace\", \"Volume Displace~\", \"volume\"},",
+"status": "killed",
+"literal": "\"Volume Displace\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 98,
+"original": "{\"volume_displace\", \"Volume Displace\", \"volume\"},",
+"mutated": "{\"volume_displace\", \"Volume Displace\", \"volume~\"},",
+"status": "killed",
+"literal": "\"volume\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 99,
+"original": "{\"volume_to_mesh\", \"Volume to Mesh\", \"volume\"},",
+"mutated": "{\"volume_to_mesh~\", \"Volume to Mesh\", \"volume\"},",
+"status": "killed",
+"literal": "\"volume_to_mesh\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 99,
+"original": "{\"volume_to_mesh\", \"Volume to Mesh\", \"volume\"},",
+"mutated": "{\"volume_to_mesh\", \"Volume to Mesh~\", \"volume\"},",
+"status": "killed",
+"literal": "\"Volume to Mesh\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 99,
+"original": "{\"volume_to_mesh\", \"Volume to Mesh\", \"volume\"},",
+"mutated": "{\"volume_to_mesh\", \"Volume to Mesh\", \"volume~\"},",
+"status": "killed",
+"literal": "\"volume\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 104,
+"original": "inline const char* EditKinds() { return \"mesh,curve,surface,lattice,metaball,text,armature,curves,grease_pencil\"; }",
+"mutated": "inline const char* EditKinds() { return \"mesh,curve,surface,lattice,metaball,text,armature,curves,grease_pencil~\"; }",
+"status": "killed",
+"literal": "\"mesh,curve,surface,lattice,metaball,text,armature,curves,grease_pencil\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 118,
+"original": "return Split(s, ';');",
+"mutated": "return Split(s, 'Z');",
+"status": "killed",
+"literal": "';'"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 122,
+"original": "for (const std::string& w : Split(csv, ','))",
+"mutated": "for (const std::string& w : Split(csv, 'Z'))",
+"status": "killed",
+"literal": "','"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 133,
+"original": "std::string cand = base + \".\";",
+"mutated": "std::string cand = base + \".~\";",
+"status": "killed",
+"literal": "\".\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 134,
+"original": "if (n < 100) cand += '0';",
+"mutated": "if (n < 100) cand += 'Z';",
+"status": "killed",
+"literal": "'0'"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 135,
+"original": "if (n < 10) cand += '0';",
+"mutated": "if (n < 10) cand += 'Z';",
+"status": "killed",
+"literal": "'0'"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 142,
+"original": "if (n.empty() || n.front() == ' ' || n.back() == ' ') return false;",
+"mutated": "if (n.empty() || n.front() == 'Z' || n.back() == ' ') return false;",
+"status": "killed",
+"literal": "' '"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 142,
+"original": "if (n.empty() || n.front() == ' ' || n.back() == ' ') return false;",
+"mutated": "if (n.empty() || n.front() == ' ' || n.back() == 'Z') return false;",
+"status": "killed",
+"literal": "' '"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 144,
+"original": "if (static_cast<unsigned char>(c) < 0x20 || c == '|' || c == ';' || c == ':') return false;",
+"mutated": "if (static_cast<unsigned char>(c) < 0x20 || c == 'Z' || c == ';' || c == ':') return false;",
+"status": "killed",
+"literal": "'|'"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 144,
+"original": "if (static_cast<unsigned char>(c) < 0x20 || c == '|' || c == ';' || c == ':') return false;",
+"mutated": "if (static_cast<unsigned char>(c) < 0x20 || c == '|' || c == 'Z' || c == ':') return false;",
+"status": "killed",
+"literal": "';'"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 144,
+"original": "if (static_cast<unsigned char>(c) < 0x20 || c == '|' || c == ';' || c == ':') return false;",
+"mutated": "if (static_cast<unsigned char>(c) < 0x20 || c == '|' || c == ';' || c == 'Z') return false;",
+"status": "killed",
+"literal": "':'"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 152,
+"original": "if (c < '0' || c > '9') return false;",
+"mutated": "if (c < 'Z' || c > '9') return false;",
+"status": "killed",
+"literal": "'0'"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 152,
+"original": "if (c < '0' || c > '9') return false;",
+"mutated": "if (c < '0' || c > 'Z') return false;",
+"status": "killed",
+"literal": "'9'"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 153,
+"original": "v = v * 10 + static_cast<size_t>(c - '0');",
+"mutated": "v = v * 10 + static_cast<size_t>(c - 'Z');",
+"status": "killed",
+"literal": "'0'"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 181,
+"original": "std::string mode = \"object\";",
+"mutated": "std::string mode = \"object~\";",
+"status": "killed",
+"literal": "\"object\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 195,
+"original": "msg = op + \": \" + what;",
+"mutated": "msg = op + \": ~\" + what;",
+"status": "killed",
+"literal": "\": \""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 204,
+"original": "if (!a.empty()) return Fail(msg, op, \"expected 0 arguments\");",
+"mutated": "if (!a.empty()) return Fail(msg, op, \"expected 0 arguments~\");",
+"status": "killed",
+"literal": "\"expected 0 arguments\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 205,
+"original": "if (s.mode != \"object\") return Fail(msg, op, \"needs object mode\");",
+"mutated": "if (s.mode != \"object~\") return Fail(msg, op, \"needs object mode\");",
+"status": "killed",
+"literal": "\"object\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 205,
+"original": "if (s.mode != \"object\") return Fail(msg, op, \"needs object mode\");",
+"mutated": "if (s.mode != \"object\") return Fail(msg, op, \"needs object mode~\");",
+"status": "killed",
+"literal": "\"needs object mode\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 218,
+"original": "if (op == \"object.delete\") {",
+"mutated": "if (op == \"object.delete~\") {",
+"status": "killed",
+"literal": "\"object.delete\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 219,
+"original": "if (!a.empty()) return Fail(msg, op, \"expected 0 arguments\");",
+"mutated": "if (!a.empty()) return Fail(msg, op, \"expected 0 arguments~\");",
+"status": "killed",
+"literal": "\"expected 0 arguments\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 220,
+"original": "if (s.mode != \"object\") return Fail(msg, op, \"needs object mode\");",
+"mutated": "if (s.mode != \"object~\") return Fail(msg, op, \"needs object mode\");",
+"status": "killed",
+"literal": "\"object\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 220,
+"original": "if (s.mode != \"object\") return Fail(msg, op, \"needs object mode\");",
+"mutated": "if (s.mode != \"object\") return Fail(msg, op, \"needs object mode~\");",
+"status": "killed",
+"literal": "\"needs object mode\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 223,
+"original": "if (!any) return Fail(msg, op, \"nothing is selected\");",
+"mutated": "if (!any) return Fail(msg, op, \"nothing is selected~\");",
+"status": "killed",
+"literal": "\"nothing is selected\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 231,
+"original": "if (op == \"object.select_all\") {",
+"mutated": "if (op == \"object.select_all~\") {",
+"status": "killed",
+"literal": "\"object.select_all\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 232,
+"original": "if (a.size() != 1) return Fail(msg, op, \"expected 1 argument\");",
+"mutated": "if (a.size() != 1) return Fail(msg, op, \"expected 1 argument~\");",
+"status": "killed",
+"literal": "\"expected 1 argument\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 233,
+"original": "if (s.mode != \"object\") return Fail(msg, op, \"needs object mode\");",
+"mutated": "if (s.mode != \"object~\") return Fail(msg, op, \"needs object mode\");",
+"status": "killed",
+"literal": "\"object\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 233,
+"original": "if (s.mode != \"object\") return Fail(msg, op, \"needs object mode\");",
+"mutated": "if (s.mode != \"object\") return Fail(msg, op, \"needs object mode~\");",
+"status": "killed",
+"literal": "\"needs object mode\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 235,
+"original": "if (act != \"select\" && act != \"deselect\" && act != \"invert\" && act != \"toggle\")",
+"mutated": "if (act != \"select~\" && act != \"deselect\" && act != \"invert\" && act != \"toggle\")",
+"status": "killed",
+"literal": "\"select\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 235,
+"original": "if (act != \"select\" && act != \"deselect\" && act != \"invert\" && act != \"toggle\")",
+"mutated": "if (act != \"select\" && act != \"deselect~\" && act != \"invert\" && act != \"toggle\")",
+"status": "killed",
+"literal": "\"deselect\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 235,
+"original": "if (act != \"select\" && act != \"deselect\" && act != \"invert\" && act != \"toggle\")",
+"mutated": "if (act != \"select\" && act != \"deselect\" && act != \"invert~\" && act != \"toggle\")",
+"status": "killed",
+"literal": "\"invert\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 235,
+"original": "if (act != \"select\" && act != \"deselect\" && act != \"invert\" && act != \"toggle\")",
+"mutated": "if (act != \"select\" && act != \"deselect\" && act != \"invert\" && act != \"toggle~\")",
+"status": "killed",
+"literal": "\"toggle\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 236,
+"original": "return Fail(msg, op, \"the action must be select, deselect, invert or toggle\");",
+"mutated": "return Fail(msg, op, \"the action must be select, deselect, invert or toggle~\");",
+"status": "killed",
+"literal": "\"the action must be select, deselect, invert or toggle\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 240,
+"original": "if (act == \"select\") o.selected = true;",
+"mutated": "if (act == \"select~\") o.selected = true;",
+"status": "killed",
+"literal": "\"select\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 241,
+"original": "else if (act == \"deselect\") o.selected = false;",
+"mutated": "else if (act == \"deselect~\") o.selected = false;",
+"status": "killed",
+"literal": "\"deselect\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 242,
+"original": "else if (act == \"invert\") o.selected = !o.selected;",
+"mutated": "else if (act == \"invert~\") o.selected = !o.selected;",
+"status": "killed",
+"literal": "\"invert\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 247,
+"original": "if (op == \"object.select_set\") {",
+"mutated": "if (op == \"object.select_set~\") {",
+"status": "killed",
+"literal": "\"object.select_set\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 248,
+"original": "if (a.size() != 2) return Fail(msg, op, \"expected 2 arguments\");",
+"mutated": "if (a.size() != 2) return Fail(msg, op, \"expected 2 arguments~\");",
+"status": "killed",
+"literal": "\"expected 2 arguments\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 249,
+"original": "if (s.mode != \"object\") return Fail(msg, op, \"needs object mode\");",
+"mutated": "if (s.mode != \"object~\") return Fail(msg, op, \"needs object mode\");",
+"status": "killed",
+"literal": "\"object\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 249,
+"original": "if (s.mode != \"object\") return Fail(msg, op, \"needs object mode\");",
+"mutated": "if (s.mode != \"object\") return Fail(msg, op, \"needs object mode~\");",
+"status": "killed",
+"literal": "\"needs object mode\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 251,
+"original": "if (!o) return Fail(msg, op, \"no object named \" + a[0]);",
+"mutated": "if (!o) return Fail(msg, op, \"no object named ~\" + a[0]);",
+"status": "killed",
+"literal": "\"no object named \""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 252,
+"original": "if (a[1] != \"0\" && a[1] != \"1\") return Fail(msg, op, \"the state must be 0 or 1\");",
+"mutated": "if (a[1] != \"0~\" && a[1] != \"1\") return Fail(msg, op, \"the state must be 0 or 1\");",
+"status": "killed",
+"literal": "\"0\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 252,
+"original": "if (a[1] != \"0\" && a[1] != \"1\") return Fail(msg, op, \"the state must be 0 or 1\");",
+"mutated": "if (a[1] != \"0\" && a[1] != \"1~\") return Fail(msg, op, \"the state must be 0 or 1\");",
+"status": "killed",
+"literal": "\"1\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 252,
+"original": "if (a[1] != \"0\" && a[1] != \"1\") return Fail(msg, op, \"the state must be 0 or 1\");",
+"mutated": "if (a[1] != \"0\" && a[1] != \"1\") return Fail(msg, op, \"the state must be 0 or 1~\");",
+"status": "killed",
+"literal": "\"the state must be 0 or 1\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 253,
+"original": "o->selected = a[1] == \"1\";",
+"mutated": "o->selected = a[1] == \"1~\";",
+"status": "killed",
+"literal": "\"1\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 256,
+"original": "if (op == \"object.active_set\") {",
+"mutated": "if (op == \"object.active_set~\") {",
+"status": "killed",
+"literal": "\"object.active_set\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 257,
+"original": "if (a.size() != 1) return Fail(msg, op, \"expected 1 argument\");",
+"mutated": "if (a.size() != 1) return Fail(msg, op, \"expected 1 argument~\");",
+"status": "killed",
+"literal": "\"expected 1 argument\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 258,
+"original": "if (s.mode != \"object\") return Fail(msg, op, \"needs object mode\");",
+"mutated": "if (s.mode != \"object~\") return Fail(msg, op, \"needs object mode\");",
+"status": "killed",
+"literal": "\"object\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 258,
+"original": "if (s.mode != \"object\") return Fail(msg, op, \"needs object mode\");",
+"mutated": "if (s.mode != \"object\") return Fail(msg, op, \"needs object mode~\");",
+"status": "killed",
+"literal": "\"needs object mode\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 259,
+"original": "if (!Find(s, a[0])) return Fail(msg, op, \"no object named \" + a[0]);",
+"mutated": "if (!Find(s, a[0])) return Fail(msg, op, \"no object named ~\" + a[0]);",
+"status": "killed",
+"literal": "\"no object named \""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 263,
+"original": "if (op == \"object.mode_set\") {",
+"mutated": "if (op == \"object.mode_set~\") {",
+"status": "killed",
+"literal": "\"object.mode_set\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 264,
+"original": "if (a.size() != 1) return Fail(msg, op, \"expected 1 argument\");",
+"mutated": "if (a.size() != 1) return Fail(msg, op, \"expected 1 argument~\");",
+"status": "killed",
+"literal": "\"expected 1 argument\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 265,
+"original": "if (a[0] != \"object\" && a[0] != \"edit\") return Fail(msg, op, \"the mode must be object or edit\");",
+"mutated": "if (a[0] != \"object~\" && a[0] != \"edit\") return Fail(msg, op, \"the mode must be object or edit\");",
+"status": "killed",
+"literal": "\"object\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 265,
+"original": "if (a[0] != \"object\" && a[0] != \"edit\") return Fail(msg, op, \"the mode must be object or edit\");",
+"mutated": "if (a[0] != \"object\" && a[0] != \"edit~\") return Fail(msg, op, \"the mode must be object or edit\");",
+"status": "killed",
+"literal": "\"edit\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 265,
+"original": "if (a[0] != \"object\" && a[0] != \"edit\") return Fail(msg, op, \"the mode must be object or edit\");",
+"mutated": "if (a[0] != \"object\" && a[0] != \"edit\") return Fail(msg, op, \"the mode must be object or edit~\");",
+"status": "killed",
+"literal": "\"the mode must be object or edit\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 266,
+"original": "if (a[0] == \"edit\") {",
+"mutated": "if (a[0] == \"edit~\") {",
+"status": "killed",
+"literal": "\"edit\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 268,
+"original": "if (!o) return Fail(msg, op, \"no active object\");",
+"mutated": "if (!o) return Fail(msg, op, \"no active object~\");",
+"status": "killed",
+"literal": "\"no active object\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 269,
+"original": "if (!InCsv(EditKinds(), o->kind)) return Fail(msg, op, \"the active object has no edit mode\");",
+"mutated": "if (!InCsv(EditKinds(), o->kind)) return Fail(msg, op, \"the active object has no edit mode~\");",
+"status": "killed",
+"literal": "\"the active object has no edit mode\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 274,
+"original": "if (op == \"collection.create\") {",
+"mutated": "if (op == \"collection.create~\") {",
+"status": "killed",
+"literal": "\"collection.create\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 275,
+"original": "if (!a.empty()) return Fail(msg, op, \"expected 0 arguments\");",
+"mutated": "if (!a.empty()) return Fail(msg, op, \"expected 0 arguments~\");",
+"status": "killed",
+"literal": "\"expected 0 arguments\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 276,
+"original": "const std::string n = UniqueName(\"Collection\", s.collections);",
+"mutated": "const std::string n = UniqueName(\"Collection~\", s.collections);",
+"status": "killed",
+"literal": "\"Collection\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 281,
+"original": "if (op == \"collection.set_active\") {",
+"mutated": "if (op == \"collection.set_active~\") {",
+"status": "killed",
+"literal": "\"collection.set_active\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 282,
+"original": "if (a.size() != 1) return Fail(msg, op, \"expected 1 argument\");",
+"mutated": "if (a.size() != 1) return Fail(msg, op, \"expected 1 argument~\");",
+"status": "killed",
+"literal": "\"expected 1 argument\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 283,
+"original": "if (!KnownCollection(s, a[0])) return Fail(msg, op, \"no collection named \" + a[0]);",
+"mutated": "if (!KnownCollection(s, a[0])) return Fail(msg, op, \"no collection named ~\" + a[0]);",
+"status": "killed",
+"literal": "\"no collection named \""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 287,
+"original": "if (op == \"collection.objects_add_active\") {",
+"mutated": "if (op == \"collection.objects_add_active~\") {",
+"status": "killed",
+"literal": "\"collection.objects_add_active\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 288,
+"original": "if (!a.empty()) return Fail(msg, op, \"expected 0 arguments\");",
+"mutated": "if (!a.empty()) return Fail(msg, op, \"expected 0 arguments~\");",
+"status": "killed",
+"literal": "\"expected 0 arguments\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 290,
+"original": "if (!act) return Fail(msg, op, \"no active object\");",
+"mutated": "if (!act) return Fail(msg, op, \"no active object~\");",
+"status": "killed",
+"literal": "\"no active object\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 293,
+"original": "if (!any) return Fail(msg, op, \"nothing is selected\");",
+"mutated": "if (!any) return Fail(msg, op, \"nothing is selected~\");",
+"status": "killed",
+"literal": "\"nothing is selected\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 302,
+"original": "if (op == \"collection.objects_remove\") {",
+"mutated": "if (op == \"collection.objects_remove~\") {",
+"status": "killed",
+"literal": "\"collection.objects_remove\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 303,
+"original": "if (a.size() != 1) return Fail(msg, op, \"expected 1 argument\");",
+"mutated": "if (a.size() != 1) return Fail(msg, op, \"expected 1 argument~\");",
+"status": "killed",
+"literal": "\"expected 1 argument\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 305,
+"original": "if (!act) return Fail(msg, op, \"no active object\");",
+"mutated": "if (!act) return Fail(msg, op, \"no active object~\");",
+"status": "killed",
+"literal": "\"no active object\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 306,
+"original": "if (!KnownCollection(s, a[0])) return Fail(msg, op, \"no collection named \" + a[0]);",
+"mutated": "if (!KnownCollection(s, a[0])) return Fail(msg, op, \"no collection named ~\" + a[0]);",
+"status": "killed",
+"literal": "\"no collection named \""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 307,
+"original": "if (!Has(act->collections, a[0])) return Fail(msg, op, \"the active object is not in \" + a[0]);",
+"mutated": "if (!Has(act->collections, a[0])) return Fail(msg, op, \"the active object is not in ~\" + a[0]);",
+"status": "killed",
+"literal": "\"the active object is not in \""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 311,
+"original": "if (op == \"collection.objects_remove_active\") {",
+"mutated": "if (op == \"collection.objects_remove_active~\") {",
+"status": "killed",
+"literal": "\"collection.objects_remove_active\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 312,
+"original": "if (!a.empty()) return Fail(msg, op, \"expected 0 arguments\");",
+"mutated": "if (!a.empty()) return Fail(msg, op, \"expected 0 arguments~\");",
+"status": "killed",
+"literal": "\"expected 0 arguments\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 315,
+"original": "if (!any) return Fail(msg, op, \"nothing is selected\");",
+"mutated": "if (!any) return Fail(msg, op, \"nothing is selected~\");",
+"status": "killed",
+"literal": "\"nothing is selected\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 323,
+"original": "if (op == \"collection.objects_remove_all\") {",
+"mutated": "if (op == \"collection.objects_remove_all~\") {",
+"status": "killed",
+"literal": "\"collection.objects_remove_all\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 324,
+"original": "if (!a.empty()) return Fail(msg, op, \"expected 0 arguments\");",
+"mutated": "if (!a.empty()) return Fail(msg, op, \"expected 0 arguments~\");",
+"status": "killed",
+"literal": "\"expected 0 arguments\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 327,
+"original": "if (!any) return Fail(msg, op, \"nothing is selected\");",
+"mutated": "if (!any) return Fail(msg, op, \"nothing is selected~\");",
+"status": "killed",
+"literal": "\"nothing is selected\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 332,
+"original": "if (op == \"object.modifier_add\" || op == \"object.modifier_move\" || op == \"object.modifier_set_enabled\" || op == \"object.modifier_remove\") {",
+"mutated": "if (op == \"object.modifier_add~\" || op == \"object.modifier_move\" || op == \"object.modifier_set_enabled\" || op == \"object.modifier_remove\") {",
+"status": "killed",
+"literal": "\"object.modifier_add\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 332,
+"original": "if (op == \"object.modifier_add\" || op == \"object.modifier_move\" || op == \"object.modifier_set_enabled\" || op == \"object.modifier_remove\") {",
+"mutated": "if (op == \"object.modifier_add\" || op == \"object.modifier_move~\" || op == \"object.modifier_set_enabled\" || op == \"object.modifier_remove\") {",
+"status": "killed",
+"literal": "\"object.modifier_move\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 332,
+"original": "if (op == \"object.modifier_add\" || op == \"object.modifier_move\" || op == \"object.modifier_set_enabled\" || op == \"object.modifier_remove\") {",
+"mutated": "if (op == \"object.modifier_add\" || op == \"object.modifier_move\" || op == \"object.modifier_set_enabled~\" || op == \"object.modifier_remove\") {",
+"status": "killed",
+"literal": "\"object.modifier_set_enabled\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 332,
+"original": "if (op == \"object.modifier_add\" || op == \"object.modifier_move\" || op == \"object.modifier_set_enabled\" || op == \"object.modifier_remove\") {",
+"mutated": "if (op == \"object.modifier_add\" || op == \"object.modifier_move\" || op == \"object.modifier_set_enabled\" || op == \"object.modifier_remove~\") {",
+"status": "killed",
+"literal": "\"object.modifier_remove\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 333,
+"original": "const size_t want = op == \"object.modifier_add\" || op == \"object.modifier_remove\" ? 1 : 2;",
+"mutated": "const size_t want = op == \"object.modifier_add~\" || op == \"object.modifier_remove\" ? 1 : 2;",
+"status": "killed",
+"literal": "\"object.modifier_add\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 333,
+"original": "const size_t want = op == \"object.modifier_add\" || op == \"object.modifier_remove\" ? 1 : 2;",
+"mutated": "const size_t want = op == \"object.modifier_add\" || op == \"object.modifier_remove~\" ? 1 : 2;",
+"status": "killed",
+"literal": "\"object.modifier_remove\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 334,
+"original": "if (a.size() != want) return Fail(msg, op, \"expected \" + std::to_string(want) + \" argument(s)\");",
+"mutated": "if (a.size() != want) return Fail(msg, op, \"expected ~\" + std::to_string(want) + \" argument(s)\");",
+"status": "killed",
+"literal": "\"expected \""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 334,
+"original": "if (a.size() != want) return Fail(msg, op, \"expected \" + std::to_string(want) + \" argument(s)\");",
+"mutated": "if (a.size() != want) return Fail(msg, op, \"expected \" + std::to_string(want) + \" argument(s)~\");",
+"status": "killed",
+"literal": "\" argument(s)\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 335,
+"original": "if (s.mode != \"object\") return Fail(msg, op, \"needs object mode\");",
+"mutated": "if (s.mode != \"object~\") return Fail(msg, op, \"needs object mode\");",
+"status": "killed",
+"literal": "\"object\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 335,
+"original": "if (s.mode != \"object\") return Fail(msg, op, \"needs object mode\");",
+"mutated": "if (s.mode != \"object\") return Fail(msg, op, \"needs object mode~\");",
+"status": "killed",
+"literal": "\"needs object mode\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 337,
+"original": "if (!o) return Fail(msg, op, \"no active object\");",
+"mutated": "if (!o) return Fail(msg, op, \"no active object~\");",
+"status": "killed",
+"literal": "\"no active object\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 338,
+"original": "if (op == \"object.modifier_add\") {",
+"mutated": "if (op == \"object.modifier_add~\") {",
+"status": "killed",
+"literal": "\"object.modifier_add\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 341,
+"original": "if (!InCsv(t.kinds, o->kind)) return Fail(msg, op, std::string(t.label) + \" cannot be added to a \" + o->kind + \" object\");",
+"mutated": "if (!InCsv(t.kinds, o->kind)) return Fail(msg, op, std::string(t.label) + \" cannot be added to a ~\" + o->kind + \" object\");",
+"status": "killed",
+"literal": "\" cannot be added to a \""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 341,
+"original": "if (!InCsv(t.kinds, o->kind)) return Fail(msg, op, std::string(t.label) + \" cannot be added to a \" + o->kind + \" object\");",
+"mutated": "if (!InCsv(t.kinds, o->kind)) return Fail(msg, op, std::string(t.label) + \" cannot be added to a \" + o->kind + \" object~\");",
+"status": "killed",
+"literal": "\" object\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 350,
+"original": "return Fail(msg, op, \"no modifier type \" + a[0]);",
+"mutated": "return Fail(msg, op, \"no modifier type ~\" + a[0]);",
+"status": "killed",
+"literal": "\"no modifier type \""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 354,
+"original": "if (found == o->mods.end()) return Fail(msg, op, \"no modifier named \" + a[0]);",
+"mutated": "if (found == o->mods.end()) return Fail(msg, op, \"no modifier named ~\" + a[0]);",
+"status": "killed",
+"literal": "\"no modifier named \""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 356,
+"original": "if (op == \"object.modifier_remove\") {",
+"mutated": "if (op == \"object.modifier_remove~\") {",
+"status": "killed",
+"literal": "\"object.modifier_remove\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 358,
+"original": "} else if (op == \"object.modifier_set_enabled\") {",
+"mutated": "} else if (op == \"object.modifier_set_enabled~\") {",
+"status": "killed",
+"literal": "\"object.modifier_set_enabled\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 359,
+"original": "if (a[1] != \"0\" && a[1] != \"1\") return Fail(msg, op, \"the state must be 0 or 1\");",
+"mutated": "if (a[1] != \"0~\" && a[1] != \"1\") return Fail(msg, op, \"the state must be 0 or 1\");",
+"status": "killed",
+"literal": "\"0\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 359,
+"original": "if (a[1] != \"0\" && a[1] != \"1\") return Fail(msg, op, \"the state must be 0 or 1\");",
+"mutated": "if (a[1] != \"0\" && a[1] != \"1~\") return Fail(msg, op, \"the state must be 0 or 1\");",
+"status": "killed",
+"literal": "\"1\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 359,
+"original": "if (a[1] != \"0\" && a[1] != \"1\") return Fail(msg, op, \"the state must be 0 or 1\");",
+"mutated": "if (a[1] != \"0\" && a[1] != \"1\") return Fail(msg, op, \"the state must be 0 or 1~\");",
+"status": "killed",
+"literal": "\"the state must be 0 or 1\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 360,
+"original": "o->mods[at].enabled = a[1] == \"1\";",
+"mutated": "o->mods[at].enabled = a[1] == \"1~\";",
+"status": "killed",
+"literal": "\"1\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 363,
+"original": "if (!ParseIndex(a[1], to)) return Fail(msg, op, \"the index must be a whole number\");",
+"mutated": "if (!ParseIndex(a[1], to)) return Fail(msg, op, \"the index must be a whole number~\");",
+"status": "killed",
+"literal": "\"the index must be a whole number\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 364,
+"original": "if (to >= o->mods.size()) return Fail(msg, op, \"the index is outside the stack\");",
+"mutated": "if (to >= o->mods.size()) return Fail(msg, op, \"the index is outside the stack~\");",
+"status": "killed",
+"literal": "\"the index is outside the stack\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 371,
+"original": "return Fail(msg, op, \"no such operator\");",
+"mutated": "return Fail(msg, op, \"no such operator~\");",
+"status": "killed",
+"literal": "\"no such operator\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 375,
+"original": "std::string t = o.name + \"|\" + o.kind + \"|\" + (o.selected ? \"1\" : \"0\") + \"|\";",
+"mutated": "std::string t = o.name + \"|~\" + o.kind + \"|\" + (o.selected ? \"1\" : \"0\") + \"|\";",
+"status": "killed",
+"literal": "\"|\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 375,
+"original": "std::string t = o.name + \"|\" + o.kind + \"|\" + (o.selected ? \"1\" : \"0\") + \"|\";",
+"mutated": "std::string t = o.name + \"|\" + o.kind + \"|~\" + (o.selected ? \"1\" : \"0\") + \"|\";",
+"status": "killed",
+"literal": "\"|\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 375,
+"original": "std::string t = o.name + \"|\" + o.kind + \"|\" + (o.selected ? \"1\" : \"0\") + \"|\";",
+"mutated": "std::string t = o.name + \"|\" + o.kind + \"|\" + (o.selected ? \"1~\" : \"0\") + \"|\";",
+"status": "killed",
+"literal": "\"1\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 375,
+"original": "std::string t = o.name + \"|\" + o.kind + \"|\" + (o.selected ? \"1\" : \"0\") + \"|\";",
+"mutated": "std::string t = o.name + \"|\" + o.kind + \"|\" + (o.selected ? \"1\" : \"0~\") + \"|\";",
+"status": "killed",
+"literal": "\"0\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 375,
+"original": "std::string t = o.name + \"|\" + o.kind + \"|\" + (o.selected ? \"1\" : \"0\") + \"|\";",
+"mutated": "std::string t = o.name + \"|\" + o.kind + \"|\" + (o.selected ? \"1\" : \"0\") + \"|~\";",
+"status": "killed",
+"literal": "\"|\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 376,
+"original": "for (size_t i = 0; i < o.collections.size(); ++i) t += (i ? \";\" : \"\") + o.collections[i];",
+"mutated": "for (size_t i = 0; i < o.collections.size(); ++i) t += (i ? \";~\" : \"\") + o.collections[i];",
+"status": "killed",
+"literal": "\";\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 376,
+"original": "for (size_t i = 0; i < o.collections.size(); ++i) t += (i ? \";\" : \"\") + o.collections[i];",
+"mutated": "for (size_t i = 0; i < o.collections.size(); ++i) t += (i ? \";\" : \"~\") + o.collections[i];",
+"status": "killed",
+"literal": "\"\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 377,
+"original": "t += \"|\";",
+"mutated": "t += \"|~\";",
+"status": "killed",
+"literal": "\"|\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 378,
+"original": "for (size_t i = 0; i < o.mods.size(); ++i) t += (i ? \";\" : \"\") + o.mods[i].type + \":\" + o.mods[i].name + \":\" + (o.mods[i].enabled ? \"1\" : \"0\");",
+"mutated": "for (size_t i = 0; i < o.mods.size(); ++i) t += (i ? \";~\" : \"\") + o.mods[i].type + \":\" + o.mods[i].name + \":\" + (o.mods[i].enabled ? \"1\" : \"0\");",
+"status": "killed",
+"literal": "\";\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 378,
+"original": "for (size_t i = 0; i < o.mods.size(); ++i) t += (i ? \";\" : \"\") + o.mods[i].type + \":\" + o.mods[i].name + \":\" + (o.mods[i].enabled ? \"1\" : \"0\");",
+"mutated": "for (size_t i = 0; i < o.mods.size(); ++i) t += (i ? \";\" : \"~\") + o.mods[i].type + \":\" + o.mods[i].name + \":\" + (o.mods[i].enabled ? \"1\" : \"0\");",
+"status": "killed",
+"literal": "\"\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 378,
+"original": "for (size_t i = 0; i < o.mods.size(); ++i) t += (i ? \";\" : \"\") + o.mods[i].type + \":\" + o.mods[i].name + \":\" + (o.mods[i].enabled ? \"1\" : \"0\");",
+"mutated": "for (size_t i = 0; i < o.mods.size(); ++i) t += (i ? \";\" : \"\") + o.mods[i].type + \":~\" + o.mods[i].name + \":\" + (o.mods[i].enabled ? \"1\" : \"0\");",
+"status": "killed",
+"literal": "\":\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 378,
+"original": "for (size_t i = 0; i < o.mods.size(); ++i) t += (i ? \";\" : \"\") + o.mods[i].type + \":\" + o.mods[i].name + \":\" + (o.mods[i].enabled ? \"1\" : \"0\");",
+"mutated": "for (size_t i = 0; i < o.mods.size(); ++i) t += (i ? \";\" : \"\") + o.mods[i].type + \":\" + o.mods[i].name + \":~\" + (o.mods[i].enabled ? \"1\" : \"0\");",
+"status": "killed",
+"literal": "\":\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 378,
+"original": "for (size_t i = 0; i < o.mods.size(); ++i) t += (i ? \";\" : \"\") + o.mods[i].type + \":\" + o.mods[i].name + \":\" + (o.mods[i].enabled ? \"1\" : \"0\");",
+"mutated": "for (size_t i = 0; i < o.mods.size(); ++i) t += (i ? \";\" : \"\") + o.mods[i].type + \":\" + o.mods[i].name + \":\" + (o.mods[i].enabled ? \"1~\" : \"0\");",
+"status": "killed",
+"literal": "\"1\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 378,
+"original": "for (size_t i = 0; i < o.mods.size(); ++i) t += (i ? \";\" : \"\") + o.mods[i].type + \":\" + o.mods[i].name + \":\" + (o.mods[i].enabled ? \"1\" : \"0\");",
+"mutated": "for (size_t i = 0; i < o.mods.size(); ++i) t += (i ? \";\" : \"\") + o.mods[i].type + \":\" + o.mods[i].name + \":\" + (o.mods[i].enabled ? \"1\" : \"0~\");",
+"status": "killed",
+"literal": "\"0\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 430,
+"original": "std::string t = \"scene 1\\nmode \" + cur_.mode + \"\\nactive_object \" + (cur_.active_object.empty() ? \"-\" : cur_.active_object) +",
+"mutated": "std::string t = \"scene 1\\nmode ~\" + cur_.mode + \"\\nactive_object \" + (cur_.active_object.empty() ? \"-\" : cur_.active_object) +",
+"status": "killed",
+"literal": "\"scene 1\\nmode \""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 430,
+"original": "std::string t = \"scene 1\\nmode \" + cur_.mode + \"\\nactive_object \" + (cur_.active_object.empty() ? \"-\" : cur_.active_object) +",
+"mutated": "std::string t = \"scene 1\\nmode \" + cur_.mode + \"\\nactive_object ~\" + (cur_.active_object.empty() ? \"-\" : cur_.active_object) +",
+"status": "killed",
+"literal": "\"\\nactive_object \""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 430,
+"original": "std::string t = \"scene 1\\nmode \" + cur_.mode + \"\\nactive_object \" + (cur_.active_object.empty() ? \"-\" : cur_.active_object) +",
+"mutated": "std::string t = \"scene 1\\nmode \" + cur_.mode + \"\\nactive_object \" + (cur_.active_object.empty() ? \"-~\" : cur_.active_object) +",
+"status": "killed",
+"literal": "\"-\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 431,
+"original": "\"\\nactive_collection \" + cur_.active_collection + \"\\n\";",
+"mutated": "\"\\nactive_collection ~\" + cur_.active_collection + \"\\n\";",
+"status": "killed",
+"literal": "\"\\nactive_collection \""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 431,
+"original": "\"\\nactive_collection \" + cur_.active_collection + \"\\n\";",
+"mutated": "\"\\nactive_collection \" + cur_.active_collection + \"\\n~\";",
+"status": "killed",
+"literal": "\"\\n\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 432,
+"original": "for (const std::string& c : cur_.collections) t += \"collection \" + c + \"\\n\";",
+"mutated": "for (const std::string& c : cur_.collections) t += \"collection ~\" + c + \"\\n\";",
+"status": "killed",
+"literal": "\"collection \""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 432,
+"original": "for (const std::string& c : cur_.collections) t += \"collection \" + c + \"\\n\";",
+"mutated": "for (const std::string& c : cur_.collections) t += \"collection \" + c + \"\\n~\";",
+"status": "killed",
+"literal": "\"\\n\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 433,
+"original": "for (const Object& o : cur_.objects) t += \"object \" + Describe(o) + \"\\n\";",
+"mutated": "for (const Object& o : cur_.objects) t += \"object ~\" + Describe(o) + \"\\n\";",
+"status": "killed",
+"literal": "\"object \""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 433,
+"original": "for (const Object& o : cur_.objects) t += \"object \" + Describe(o) + \"\\n\";",
+"mutated": "for (const Object& o : cur_.objects) t += \"object \" + Describe(o) + \"\\n~\";",
+"status": "killed",
+"literal": "\"\\n\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 441,
+"original": "std::string active_obj = \"-\", active_col = kRootName;",
+"mutated": "std::string active_obj = \"-~\", active_col = kRootName;",
+"status": "killed",
+"literal": "\"-\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 443,
+"original": "for (std::string line : Split(text, '\\n')) {",
+"mutated": "for (std::string line : Split(text, 'Z')) {",
+"status": "killed",
+"literal": "'\\n'"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 444,
+"original": "if (!line.empty() && line.back() == '\\r') line.pop_back();",
+"mutated": "if (!line.empty() && line.back() == 'Z') line.pop_back();",
+"status": "killed",
+"literal": "'\\r'"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 445,
+"original": "if (line.empty() || line[0] == '#') continue;",
+"mutated": "if (line.empty() || line[0] == 'Z') continue;",
+"status": "killed",
+"literal": "'#'"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 446,
+"original": "const size_t sp = line.find(' ');",
+"mutated": "const size_t sp = line.find('Z');",
+"status": "killed",
+"literal": "' '"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 449,
+"original": "if (tag == \"scene\") {",
+"mutated": "if (tag == \"scene~\") {",
+"status": "killed",
+"literal": "\"scene\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 450,
+"original": "if (rest != \"1\") ++bad;",
+"mutated": "if (rest != \"1~\") ++bad;",
+"status": "killed",
+"literal": "\"1\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 451,
+"original": "} else if (tag == \"mode\") {",
+"mutated": "} else if (tag == \"mode~\") {",
+"status": "killed",
+"literal": "\"mode\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 452,
+"original": "if ((rest == \"object\" || rest == \"edit\") && !have_mode) { s.mode = rest; have_mode = true; }",
+"mutated": "if ((rest == \"object~\" || rest == \"edit\") && !have_mode) { s.mode = rest; have_mode = true; }",
+"status": "killed",
+"literal": "\"object\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 452,
+"original": "if ((rest == \"object\" || rest == \"edit\") && !have_mode) { s.mode = rest; have_mode = true; }",
+"mutated": "if ((rest == \"object\" || rest == \"edit~\") && !have_mode) { s.mode = rest; have_mode = true; }",
+"status": "killed",
+"literal": "\"edit\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 454,
+"original": "} else if (tag == \"active_object\") {",
+"mutated": "} else if (tag == \"active_object~\") {",
+"status": "killed",
+"literal": "\"active_object\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 456,
+"original": "} else if (tag == \"active_collection\") {",
+"mutated": "} else if (tag == \"active_collection~\") {",
+"status": "killed",
+"literal": "\"active_collection\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 458,
+"original": "} else if (tag == \"collection\") {",
+"mutated": "} else if (tag == \"collection~\") {",
+"status": "killed",
+"literal": "\"collection\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 461,
+"original": "} else if (tag == \"object\") {",
+"mutated": "} else if (tag == \"object~\") {",
+"status": "killed",
+"literal": "\"object\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 462,
+"original": "const std::vector<std::string> f = Split(rest, '|');",
+"mutated": "const std::vector<std::string> f = Split(rest, 'Z');",
+"status": "killed",
+"literal": "'|'"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 463,
+"original": "bool ok = f.size() == 5 && GoodName(f[0]) && !Find(s, f[0]) && (f[2] == \"0\" || f[2] == \"1\");",
+"mutated": "bool ok = f.size() == 5 && GoodName(f[0]) && !Find(s, f[0]) && (f[2] == \"0~\" || f[2] == \"1\");",
+"status": "killed",
+"literal": "\"0\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 463,
+"original": "bool ok = f.size() == 5 && GoodName(f[0]) && !Find(s, f[0]) && (f[2] == \"0\" || f[2] == \"1\");",
+"mutated": "bool ok = f.size() == 5 && GoodName(f[0]) && !Find(s, f[0]) && (f[2] == \"0\" || f[2] == \"1~\");",
+"status": "killed",
+"literal": "\"1\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 468,
+"original": "o.selected = f[2] == \"1\";",
+"mutated": "o.selected = f[2] == \"1~\";",
+"status": "killed",
+"literal": "\"1\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 479,
+"original": "const std::vector<std::string> p = Split(ms, ':');",
+"mutated": "const std::vector<std::string> p = Split(ms, 'Z');",
+"status": "killed",
+"literal": "':'"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 482,
+"original": "if (!known || !GoodName(p[1]) || (p[2] != \"0\" && p[2] != \"1\")) { ok = false; break; }",
+"mutated": "if (!known || !GoodName(p[1]) || (p[2] != \"0~\" && p[2] != \"1\")) { ok = false; break; }",
+"status": "killed",
+"literal": "\"0\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 482,
+"original": "if (!known || !GoodName(p[1]) || (p[2] != \"0\" && p[2] != \"1\")) { ok = false; break; }",
+"mutated": "if (!known || !GoodName(p[1]) || (p[2] != \"0\" && p[2] != \"1~\")) { ok = false; break; }",
+"status": "killed",
+"literal": "\"1\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 486,
+"original": "m.enabled = p[2] == \"1\";",
+"mutated": "m.enabled = p[2] == \"1~\";",
+"status": "killed",
+"literal": "\"1\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 496,
+"original": "if (active_obj != \"-\" && Find(s, active_obj)) s.active_object = active_obj;",
+"mutated": "if (active_obj != \"-~\" && Find(s, active_obj)) s.active_object = active_obj;",
+"status": "killed",
+"literal": "\"-\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 497,
+"original": "else if (active_obj != \"-\") ++bad;",
+"mutated": "else if (active_obj != \"-~\") ++bad;",
+"status": "killed",
+"literal": "\"-\""
+}
+]

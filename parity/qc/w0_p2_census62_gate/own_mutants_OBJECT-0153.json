@@ -1,0 +1,26 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 40,
+"original": "{\"object.pointcloud_random_add\", \"point_cloud\", \"Point Cloud\"},",
+"mutated": "{\"object.pointcloud_random_add~\", \"point_cloud\", \"Point Cloud\"},",
+"status": "killed",
+"literal": "\"object.pointcloud_random_add\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 40,
+"original": "{\"object.pointcloud_random_add\", \"point_cloud\", \"Point Cloud\"},",
+"mutated": "{\"object.pointcloud_random_add\", \"point_cloud~\", \"Point Cloud\"},",
+"status": "killed",
+"literal": "\"point_cloud\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 40,
+"original": "{\"object.pointcloud_random_add\", \"point_cloud\", \"Point Cloud\"},",
+"mutated": "{\"object.pointcloud_random_add\", \"point_cloud\", \"Point Cloud~\"},",
+"status": "killed",
+"literal": "\"Point Cloud\""
+}
+]

@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_tool_settings_table.h",
+"line": 67,
+"original": "ms::MkSwitch(\"ifc.export_hotlink_content\", false),",
+"mutated": "ms::MkSwitch(\"ifc.export_hotlink_content\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_tool_settings_table.h",
+"line": 67,
+"original": "ms::MkSwitch(\"ifc.export_hotlink_content\", false),",
+"mutated": "ms::MkSwitch(\"ifc.export_hotlink_contentx\", false),",
+"status": "killed",
+"round": "key renamed"
+}
+]

@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/render_visual_settings.h",
+"line": 41,
+"original": "MkSwitch(\"object.show_in_renders\", true),",
+"mutated": "MkSwitch(\"object.show_in_renders\", false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_visual_settings.h",
+"line": 41,
+"original": "MkSwitch(\"object.show_in_renders\", true),",
+"mutated": "MkSwitch(\"object.show_in_rendersx\", true),",
+"status": "killed",
+"round": "key renamed"
+}
+]

@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/view_options_table.h",
+"line": 62,
+"original": "MkSwitch(\"modeling.show_axes\", true),",
+"mutated": "MkSwitch(\"modeling.show_axes\", false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/view_options_table.h",
+"line": 62,
+"original": "MkSwitch(\"modeling.show_axes\", true),",
+"mutated": "MkSwitch(\"modeling.show_axesx\", true),",
+"status": "killed",
+"round": "key renamed"
+}
+]

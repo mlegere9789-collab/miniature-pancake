@@ -1,0 +1,34 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_tool_settings_table.h",
+"line": 72,
+"original": "ms::MkChoice(\"bimx.navigation_mode\", {\"walk\", \"fly\"}, \"walk\"),",
+"mutated": "ms::MkChoice(\"bimx.navigation_mode\", {\"walk\", \"fly\"}, \"fly\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_tool_settings_table.h",
+"line": 72,
+"original": "ms::MkChoice(\"bimx.navigation_mode\", {\"walk\", \"fly\"}, \"walk\"),",
+"mutated": "ms::MkChoice(\"bimx.navigation_modex\", {\"walk\", \"fly\"}, \"walk\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_tool_settings_table.h",
+"line": 72,
+"original": "ms::MkChoice(\"bimx.navigation_mode\", {\"walk\", \"fly\"}, \"walk\"),",
+"mutated": "ms::MkChoice(\"bimx.navigation_mode\", {\"walkz\", \"fly\"}, \"walk\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_tool_settings_table.h",
+"line": 72,
+"original": "ms::MkChoice(\"bimx.navigation_mode\", {\"walk\", \"fly\"}, \"walk\"),",
+"mutated": "ms::MkChoice(\"bimx.navigation_mode\", {\"walk\"}, \"walk\"),",
+"status": "killed",
+"round": "last word dropped"
+}
+]

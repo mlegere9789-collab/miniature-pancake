@@ -1,0 +1,34 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_tool_settings_table.h",
+"line": 73,
+"original": "ms::MkChoice(\"mep.flow_direction\", {\"forward\", \"reverse\"}, \"forward\"),",
+"mutated": "ms::MkChoice(\"mep.flow_direction\", {\"forward\", \"reverse\"}, \"reverse\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_tool_settings_table.h",
+"line": 73,
+"original": "ms::MkChoice(\"mep.flow_direction\", {\"forward\", \"reverse\"}, \"forward\"),",
+"mutated": "ms::MkChoice(\"mep.flow_directionx\", {\"forward\", \"reverse\"}, \"forward\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_tool_settings_table.h",
+"line": 73,
+"original": "ms::MkChoice(\"mep.flow_direction\", {\"forward\", \"reverse\"}, \"forward\"),",
+"mutated": "ms::MkChoice(\"mep.flow_direction\", {\"forwardz\", \"reverse\"}, \"forward\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_tool_settings_table.h",
+"line": 73,
+"original": "ms::MkChoice(\"mep.flow_direction\", {\"forward\", \"reverse\"}, \"forward\"),",
+"mutated": "ms::MkChoice(\"mep.flow_direction\", {\"forward\"}, \"forward\"),",
+"status": "killed",
+"round": "last word dropped"
+}
+]

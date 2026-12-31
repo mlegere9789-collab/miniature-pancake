@@ -1,0 +1,35 @@
+{
+ "note": "Survivors of the mutgate2 runs at the branch tip (seed 7741). Every survivor is either provably equivalent (proof given), outside what the rows claim (reason given), or an out-of-range loop bound that is undefined behaviour and was killed in a sanitizer run (AddressSanitizer, abort = kill). Nothing is excluded from the gated ranges; counts per label are taken from the gate files.",
+ "gate_groups": {
+  "scene": {
+   "tried": 612,
+   "killed": 564,
+   "survived": 3,
+   "compile_failed": 45,
+   "kill_rate": 0.9947,
+   "seed": "7741"
+  }
+ },
+ "sanitizer_runs": [],
+ "equivalent": [
+  {
+   "file": "blenderscene_ops.h",
+   "line": 191,
+   "mutants": 1,
+   "reason": "Find returns a pointer: 'return nullptr;' and 'return {};' both value-initialise the pointer to null, so the mutant is the same function"
+  },
+  {
+   "file": "blenderscene_ops.h",
+   "line": 362,
+   "mutants": 1,
+   "reason": "the initial value of 'to' is dead: ParseIndex writes it on every path that reaches the next use (a failed parse returns from Apply first), so 0 or 1 makes no difference"
+  },
+  {
+   "file": "blenderscene_ops.h",
+   "line": 482,
+   "mutants": 1,
+   "reason": "'break' to 'continue' in the modifier-entry loop of Load: the entry is already marked bad (ok = false) and ok is never set true again, so the later entries only fill the discarded object; the loop result and the bad-line count are the same"
+  }
+ ],
+ "outside_claim": []
+}

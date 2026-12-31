@@ -1,0 +1,82 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_tool_settings_table.h",
+"line": 62,
+"original": "ms::MkReal(\"pen.weight\", 0.25, 0, 10, true),",
+"mutated": "ms::MkReal(\"pen.weight\", 0.75, 0, 10, true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_tool_settings_table.h",
+"line": 62,
+"original": "ms::MkReal(\"pen.weight\", 0.25, 0, 10, true),",
+"mutated": "ms::MkReal(\"pen.weightx\", 0.25, 0, 10, true),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_tool_settings_table.h",
+"line": 62,
+"original": "ms::MkReal(\"pen.weight\", 0.25, 0, 10, true),",
+"mutated": "ms::MkReal(\"pen.weight\", 0.25, 0.001, 10, true),",
+"status": "killed",
+"round": "lower bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_tool_settings_table.h",
+"line": 62,
+"original": "ms::MkReal(\"pen.weight\", 0.25, 0, 10, true),",
+"mutated": "ms::MkReal(\"pen.weight\", 0.25, -0.001, 10, true),",
+"status": "killed",
+"round": "lower bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_tool_settings_table.h",
+"line": 62,
+"original": "ms::MkReal(\"pen.weight\", 0.25, 0, 10, true),",
+"mutated": "ms::MkReal(\"pen.weight\", 0.25, 0, 10.01, true),",
+"status": "killed",
+"round": "upper bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_tool_settings_table.h",
+"line": 62,
+"original": "ms::MkReal(\"pen.weight\", 0.25, 0, 10, true),",
+"mutated": "ms::MkReal(\"pen.weight\", 0.25, 0, 9.99, true),",
+"status": "killed",
+"round": "upper bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_tool_settings_table.h",
+"line": 62,
+"original": "ms::MkReal(\"pen.weight\", 0.25, 0, 10, true),",
+"mutated": "ms::MkReal(\"pen.weight\", 0.25, 0, 10, false),",
+"status": "killed",
+"round": "exclusive bound flag flipped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+"line": 77,
+"original": "std::snprintf(b, sizeof b, \"%.10g\", v);",
+"mutated": "std::snprintf(b, sizeof b, \"%.11g\", v);",
+"status": "killed",
+"round": "real text precision raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+"line": 77,
+"original": "std::snprintf(b, sizeof b, \"%.10g\", v);",
+"mutated": "std::snprintf(b, sizeof b, \"%.9g\", v);",
+"status": "killed",
+"round": "real text precision lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+"line": 77,
+"original": "std::snprintf(b, sizeof b, \"%.10g\", v);",
+"mutated": "std::snprintf(b, sizeof b, \"%.17g\", v);",
+"status": "killed",
+"round": "real text precision raised far"
+}
+]

@@ -1,0 +1,50 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 47,
+"original": "{\"surface.primitive_nurbs_surface_add\", \"surface\", \"Surface\"},",
+"mutated": "{\"surface.primitive_nurbs_surface_add~\", \"surface\", \"Surface\"},",
+"status": "killed",
+"literal": "\"surface.primitive_nurbs_surface_add\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 47,
+"original": "{\"surface.primitive_nurbs_surface_add\", \"surface\", \"Surface\"},",
+"mutated": "{\"surface.primitive_nurbs_surface_add\", \"surface~\", \"Surface\"},",
+"status": "killed",
+"literal": "\"surface\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 47,
+"original": "{\"surface.primitive_nurbs_surface_add\", \"surface\", \"Surface\"},",
+"mutated": "{\"surface.primitive_nurbs_surface_add\", \"surface\", \"Surface~\"},",
+"status": "killed",
+"literal": "\"Surface\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 97,
+"original": "{\"surface\", \"Surface\", \"mesh\"},",
+"mutated": "{\"surface~\", \"Surface\", \"mesh\"},",
+"status": "killed",
+"literal": "\"surface\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 97,
+"original": "{\"surface\", \"Surface\", \"mesh\"},",
+"mutated": "{\"surface\", \"Surface~\", \"mesh\"},",
+"status": "killed",
+"literal": "\"Surface\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 97,
+"original": "{\"surface\", \"Surface\", \"mesh\"},",
+"mutated": "{\"surface\", \"Surface\", \"mesh~\"},",
+"status": "killed",
+"literal": "\"mesh\""
+}
+]

@@ -1,0 +1,34 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_tool_settings_table.h",
+"line": 30,
+"original": "ms::MkChoice(\"slab.structure_type\", {\"basic\", \"composite\"}, \"basic\"),",
+"mutated": "ms::MkChoice(\"slab.structure_type\", {\"basic\", \"composite\"}, \"composite\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_tool_settings_table.h",
+"line": 30,
+"original": "ms::MkChoice(\"slab.structure_type\", {\"basic\", \"composite\"}, \"basic\"),",
+"mutated": "ms::MkChoice(\"slab.structure_typex\", {\"basic\", \"composite\"}, \"basic\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_tool_settings_table.h",
+"line": 30,
+"original": "ms::MkChoice(\"slab.structure_type\", {\"basic\", \"composite\"}, \"basic\"),",
+"mutated": "ms::MkChoice(\"slab.structure_type\", {\"basicz\", \"composite\"}, \"basic\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_tool_settings_table.h",
+"line": 30,
+"original": "ms::MkChoice(\"slab.structure_type\", {\"basic\", \"composite\"}, \"basic\"),",
+"mutated": "ms::MkChoice(\"slab.structure_type\", {\"basic\"}, \"basic\"),",
+"status": "killed",
+"round": "last word dropped"
+}
+]

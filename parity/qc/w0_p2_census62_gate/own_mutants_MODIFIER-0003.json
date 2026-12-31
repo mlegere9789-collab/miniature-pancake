@@ -1,0 +1,26 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 60,
+"original": "{\"bevel\", \"Bevel\", \"mesh,curve,surface,text\"},",
+"mutated": "{\"bevel~\", \"Bevel\", \"mesh,curve,surface,text\"},",
+"status": "killed",
+"literal": "\"bevel\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 60,
+"original": "{\"bevel\", \"Bevel\", \"mesh,curve,surface,text\"},",
+"mutated": "{\"bevel\", \"Bevel~\", \"mesh,curve,surface,text\"},",
+"status": "killed",
+"literal": "\"Bevel\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 60,
+"original": "{\"bevel\", \"Bevel\", \"mesh,curve,surface,text\"},",
+"mutated": "{\"bevel\", \"Bevel\", \"mesh,curve,surface,text~\"},",
+"status": "killed",
+"literal": "\"mesh,curve,surface,text\""
+}
+]

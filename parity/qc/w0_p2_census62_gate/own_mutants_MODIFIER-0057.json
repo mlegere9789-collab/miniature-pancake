@@ -1,0 +1,26 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 92,
+"original": "{\"ocean\", \"Ocean\", \"mesh\"},",
+"mutated": "{\"ocean~\", \"Ocean\", \"mesh\"},",
+"status": "killed",
+"literal": "\"ocean\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 92,
+"original": "{\"ocean\", \"Ocean\", \"mesh\"},",
+"mutated": "{\"ocean\", \"Ocean~\", \"mesh\"},",
+"status": "killed",
+"literal": "\"Ocean\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 92,
+"original": "{\"ocean\", \"Ocean\", \"mesh\"},",
+"mutated": "{\"ocean\", \"Ocean\", \"mesh~\"},",
+"status": "killed",
+"literal": "\"mesh\""
+}
+]

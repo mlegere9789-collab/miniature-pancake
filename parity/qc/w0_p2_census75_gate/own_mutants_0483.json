@@ -1,0 +1,50 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_library_options.h",
+"line": 31,
+"original": "MkWhole(\"gdl.param_default_line_type\", 1, 1, 1024),",
+"mutated": "MkWhole(\"gdl.param_default_line_type\", 2, 1, 1024),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_library_options.h",
+"line": 31,
+"original": "MkWhole(\"gdl.param_default_line_type\", 1, 1, 1024),",
+"mutated": "MkWhole(\"gdl.param_default_line_typex\", 1, 1, 1024),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_library_options.h",
+"line": 31,
+"original": "MkWhole(\"gdl.param_default_line_type\", 1, 1, 1024),",
+"mutated": "MkWhole(\"gdl.param_default_line_type\", 1, 2, 1024),",
+"status": "killed",
+"round": "lower bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_library_options.h",
+"line": 31,
+"original": "MkWhole(\"gdl.param_default_line_type\", 1, 1, 1024),",
+"mutated": "MkWhole(\"gdl.param_default_line_type\", 1, 0, 1024),",
+"status": "killed",
+"round": "lower bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_library_options.h",
+"line": 31,
+"original": "MkWhole(\"gdl.param_default_line_type\", 1, 1, 1024),",
+"mutated": "MkWhole(\"gdl.param_default_line_type\", 1, 1, 1025),",
+"status": "killed",
+"round": "upper bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_library_options.h",
+"line": 31,
+"original": "MkWhole(\"gdl.param_default_line_type\", 1, 1, 1024),",
+"mutated": "MkWhole(\"gdl.param_default_line_type\", 1, 1, 1023),",
+"status": "killed",
+"round": "upper bound lowered"
+}
+]

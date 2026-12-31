@@ -1,0 +1,26 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 65,
+"original": "{\"explode\", \"Explode\", \"mesh\"},",
+"mutated": "{\"explode~\", \"Explode\", \"mesh\"},",
+"status": "killed",
+"literal": "\"explode\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 65,
+"original": "{\"explode\", \"Explode\", \"mesh\"},",
+"mutated": "{\"explode\", \"Explode~\", \"mesh\"},",
+"status": "killed",
+"literal": "\"Explode\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 65,
+"original": "{\"explode\", \"Explode\", \"mesh\"},",
+"mutated": "{\"explode\", \"Explode\", \"mesh~\"},",
+"status": "killed",
+"literal": "\"mesh\""
+}
+]

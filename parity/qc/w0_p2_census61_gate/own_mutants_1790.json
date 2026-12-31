@@ -1,0 +1,30 @@
+[
+ {
+  "round": "kind_renamed",
+  "line": 49,
+  "original": "{\"level_named\", \"R:elevation T:name\", 0},",
+  "mutated": "{\"level_namedx\", \"R:elevation T:name\", 0},",
+  "status": "killed"
+ },
+ {
+  "round": "real_to_length",
+  "line": 49,
+  "original": "{\"level_named\", \"R:elevation T:name\", 0},",
+  "mutated": "{\"level_named\", \"L:elevation T:name\", 0},",
+  "status": "killed"
+ },
+ {
+  "round": "arg_names_changed",
+  "line": 49,
+  "original": "{\"level_named\", \"R:elevation T:name\", 0},",
+  "mutated": "{\"level_named\", \"R:elevationx T:namex\", 0},",
+  "status": "killed"
+ },
+ {
+  "round": "first_arg_dropped",
+  "line": 49,
+  "original": "{\"level_named\", \"R:elevation T:name\", 0},",
+  "mutated": "{\"level_named\", \"T:name\", 0},",
+  "status": "killed"
+ }
+]

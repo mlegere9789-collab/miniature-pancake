@@ -1,0 +1,50 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/view_options_table.h",
+"line": 74,
+"original": "MkWhole(\"drawing.circle_segments\", 24, 3, 360),",
+"mutated": "MkWhole(\"drawing.circle_segments\", 25, 3, 360),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/view_options_table.h",
+"line": 74,
+"original": "MkWhole(\"drawing.circle_segments\", 24, 3, 360),",
+"mutated": "MkWhole(\"drawing.circle_segmentsx\", 24, 3, 360),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/view_options_table.h",
+"line": 74,
+"original": "MkWhole(\"drawing.circle_segments\", 24, 3, 360),",
+"mutated": "MkWhole(\"drawing.circle_segments\", 24, 4, 360),",
+"status": "killed",
+"round": "lower bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/view_options_table.h",
+"line": 74,
+"original": "MkWhole(\"drawing.circle_segments\", 24, 3, 360),",
+"mutated": "MkWhole(\"drawing.circle_segments\", 24, 2, 360),",
+"status": "killed",
+"round": "lower bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/view_options_table.h",
+"line": 74,
+"original": "MkWhole(\"drawing.circle_segments\", 24, 3, 360),",
+"mutated": "MkWhole(\"drawing.circle_segments\", 24, 3, 361),",
+"status": "killed",
+"round": "upper bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/view_options_table.h",
+"line": 74,
+"original": "MkWhole(\"drawing.circle_segments\", 24, 3, 360),",
+"mutated": "MkWhole(\"drawing.circle_segments\", 24, 3, 359),",
+"status": "killed",
+"round": "upper bound lowered"
+}
+]

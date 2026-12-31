@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/view_options_table.h",
+"line": 91,
+"original": "MkWhole(\"workspace.tray_width\", 300, 200, 800),",
+"mutated": "MkWhole(\"workspace.tray_width\", 301, 200, 800),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/view_options_table.h",
+"line": 91,
+"original": "MkWhole(\"workspace.tray_width\", 300, 200, 800),",
+"mutated": "MkWhole(\"workspace.tray_widthx\", 300, 200, 800),",
+"status": "killed",
+"round": "key renamed"
+}
+]

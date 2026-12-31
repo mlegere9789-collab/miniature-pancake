@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_tool_settings_table.h",
+"line": 65,
+"original": "ms::MkSwitch(\"layout.auto_number\", true),",
+"mutated": "ms::MkSwitch(\"layout.auto_number\", false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_tool_settings_table.h",
+"line": 65,
+"original": "ms::MkSwitch(\"layout.auto_number\", true),",
+"mutated": "ms::MkSwitch(\"layout.auto_numberx\", true),",
+"status": "killed",
+"round": "key renamed"
+}
+]
