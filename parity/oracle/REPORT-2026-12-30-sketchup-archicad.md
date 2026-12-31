@@ -114,3 +114,6 @@ Nothing here reaches the "at least 600 / 500 cases" target in golden form. The g
 | Enscape | 263 cases | 0 | needs the owner's four answers (licence, GPU, automation, export command) |
 
 Environment notes added: Rhino 8 can be driven fully automatically by typing `RunPythonScript` and the job path into its command line (`rhino/launch_rhino_job.py`); `RunScript` is wrong (it is the RhinoScript runner).
+
+* **Revit: skipped by the owner.** Revit 2026 was started automatically, stopped at Autodesk's sign-in screen, and the owner chose to skip it. The kit (230 cases, compiled add-in, launcher) is pushed; to run later: sign in once, run `revit/run_revit.py`, click "Always Load" on the add-in prompt.
+* **Enscape.** GPUs read without asking: NVIDIA GeForce RTX 5090 Laptop GPU (driver 32.0.15.7705), AMD Radeon 890M. Rhino lists 11 Enscape commands and none exports an image; export and the per-scene settings go through Enscape's own window, so the family cannot run unattended.

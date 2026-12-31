@@ -1,124 +1,124 @@
 # Coverage: revit (generated 2026-12-30)
 
-**0 of 61 items observed. Blocker: blocked: Revit stops at Autodesk's sign-in screen (credentials are the owner's); add-in prompt also needs the owner's click.**
+**0 of 61 items observed. Blocker: SKIPPED by the owner (2026-12-30); Revit stops at Autodesk's sign-in screen, which only the owner can pass.**
 ## walls (10)
 
 | item | status |
 |---|---|
-| straight | blocked: Revit stops at Autodesk's sign-in screen (credentials are the owner's); add-in prompt also needs the owner's click |
-| arc | blocked: Revit stops at Autodesk's sign-in screen (credentials are the owner's); add-in prompt also needs the owner's click |
-| joins corner | blocked: Revit stops at Autodesk's sign-in screen (credentials are the owner's); add-in prompt also needs the owner's click |
-| joins T | blocked: Revit stops at Autodesk's sign-in screen (credentials are the owner's); add-in prompt also needs the owner's click |
-| joins cross | blocked: Revit stops at Autodesk's sign-in screen (credentials are the owner's); add-in prompt also needs the owner's click |
-| layers | blocked: Revit stops at Autodesk's sign-in screen (credentials are the owner's); add-in prompt also needs the owner's click |
-| openings | blocked: Revit stops at Autodesk's sign-in screen (credentials are the owner's); add-in prompt also needs the owner's click |
-| profile edit | blocked: Revit stops at Autodesk's sign-in screen (credentials are the owner's); add-in prompt also needs the owner's click |
-| attach top/base | blocked: Revit stops at Autodesk's sign-in screen (credentials are the owner's); add-in prompt also needs the owner's click |
-| stacked | blocked: Revit stops at Autodesk's sign-in screen (credentials are the owner's); add-in prompt also needs the owner's click |
+| straight | SKIPPED by the owner (2026-12-30); Revit stops at Autodesk's sign-in screen, which only the owner can pass |
+| arc | SKIPPED by the owner (2026-12-30); Revit stops at Autodesk's sign-in screen, which only the owner can pass |
+| joins corner | SKIPPED by the owner (2026-12-30); Revit stops at Autodesk's sign-in screen, which only the owner can pass |
+| joins T | SKIPPED by the owner (2026-12-30); Revit stops at Autodesk's sign-in screen, which only the owner can pass |
+| joins cross | SKIPPED by the owner (2026-12-30); Revit stops at Autodesk's sign-in screen, which only the owner can pass |
+| layers | SKIPPED by the owner (2026-12-30); Revit stops at Autodesk's sign-in screen, which only the owner can pass |
+| openings | SKIPPED by the owner (2026-12-30); Revit stops at Autodesk's sign-in screen, which only the owner can pass |
+| profile edit | SKIPPED by the owner (2026-12-30); Revit stops at Autodesk's sign-in screen, which only the owner can pass |
+| attach top/base | SKIPPED by the owner (2026-12-30); Revit stops at Autodesk's sign-in screen, which only the owner can pass |
+| stacked | SKIPPED by the owner (2026-12-30); Revit stops at Autodesk's sign-in screen, which only the owner can pass |
 
 ## floors_roofs_ceilings (7)
 
 | item | status |
 |---|---|
-| floor by sketch | blocked: Revit stops at Autodesk's sign-in screen (credentials are the owner's); add-in prompt also needs the owner's click |
-| slab edge | blocked: Revit stops at Autodesk's sign-in screen (credentials are the owner's); add-in prompt also needs the owner's click |
-| roof by footprint | blocked: Revit stops at Autodesk's sign-in screen (credentials are the owner's); add-in prompt also needs the owner's click |
-| roof by extrusion | blocked: Revit stops at Autodesk's sign-in screen (credentials are the owner's); add-in prompt also needs the owner's click |
-| ceiling | blocked: Revit stops at Autodesk's sign-in screen (credentials are the owner's); add-in prompt also needs the owner's click |
-| shape editing | blocked: Revit stops at Autodesk's sign-in screen (credentials are the owner's); add-in prompt also needs the owner's click |
-| openings | blocked: Revit stops at Autodesk's sign-in screen (credentials are the owner's); add-in prompt also needs the owner's click |
+| floor by sketch | SKIPPED by the owner (2026-12-30); Revit stops at Autodesk's sign-in screen, which only the owner can pass |
+| slab edge | SKIPPED by the owner (2026-12-30); Revit stops at Autodesk's sign-in screen, which only the owner can pass |
+| roof by footprint | SKIPPED by the owner (2026-12-30); Revit stops at Autodesk's sign-in screen, which only the owner can pass |
+| roof by extrusion | SKIPPED by the owner (2026-12-30); Revit stops at Autodesk's sign-in screen, which only the owner can pass |
+| ceiling | SKIPPED by the owner (2026-12-30); Revit stops at Autodesk's sign-in screen, which only the owner can pass |
+| shape editing | SKIPPED by the owner (2026-12-30); Revit stops at Autodesk's sign-in screen, which only the owner can pass |
+| openings | SKIPPED by the owner (2026-12-30); Revit stops at Autodesk's sign-in screen, which only the owner can pass |
 
 ## stairs_ramps_railings (4)
 
 | item | status |
 |---|---|
-| stairs by component | blocked: Revit stops at Autodesk's sign-in screen (credentials are the owner's); add-in prompt also needs the owner's click |
-| stairs by sketch | blocked: Revit stops at Autodesk's sign-in screen (credentials are the owner's); add-in prompt also needs the owner's click |
-| ramp | blocked: Revit stops at Autodesk's sign-in screen (credentials are the owner's); add-in prompt also needs the owner's click |
-| railing | blocked: Revit stops at Autodesk's sign-in screen (credentials are the owner's); add-in prompt also needs the owner's click |
+| stairs by component | SKIPPED by the owner (2026-12-30); Revit stops at Autodesk's sign-in screen, which only the owner can pass |
+| stairs by sketch | SKIPPED by the owner (2026-12-30); Revit stops at Autodesk's sign-in screen, which only the owner can pass |
+| ramp | SKIPPED by the owner (2026-12-30); Revit stops at Autodesk's sign-in screen, which only the owner can pass |
+| railing | SKIPPED by the owner (2026-12-30); Revit stops at Autodesk's sign-in screen, which only the owner can pass |
 
 ## rooms_areas (5)
 
 | item | status |
 |---|---|
-| room | blocked: Revit stops at Autodesk's sign-in screen (credentials are the owner's); add-in prompt also needs the owner's click |
-| area | blocked: Revit stops at Autodesk's sign-in screen (credentials are the owner's); add-in prompt also needs the owner's click |
-| room separation | blocked: Revit stops at Autodesk's sign-in screen (credentials are the owner's); add-in prompt also needs the owner's click |
-| boundary | blocked: Revit stops at Autodesk's sign-in screen (credentials are the owner's); add-in prompt also needs the owner's click |
-| computation height | blocked: Revit stops at Autodesk's sign-in screen (credentials are the owner's); add-in prompt also needs the owner's click |
+| room | SKIPPED by the owner (2026-12-30); Revit stops at Autodesk's sign-in screen, which only the owner can pass |
+| area | SKIPPED by the owner (2026-12-30); Revit stops at Autodesk's sign-in screen, which only the owner can pass |
+| room separation | SKIPPED by the owner (2026-12-30); Revit stops at Autodesk's sign-in screen, which only the owner can pass |
+| boundary | SKIPPED by the owner (2026-12-30); Revit stops at Autodesk's sign-in screen, which only the owner can pass |
+| computation height | SKIPPED by the owner (2026-12-30); Revit stops at Autodesk's sign-in screen, which only the owner can pass |
 
 ## hosted (5)
 
 | item | status |
 |---|---|
-| door | blocked: Revit stops at Autodesk's sign-in screen (credentials are the owner's); add-in prompt also needs the owner's click |
-| window | blocked: Revit stops at Autodesk's sign-in screen (credentials are the owner's); add-in prompt also needs the owner's click |
-| curtain wall grid | blocked: Revit stops at Autodesk's sign-in screen (credentials are the owner's); add-in prompt also needs the owner's click |
-| curtain wall panel | blocked: Revit stops at Autodesk's sign-in screen (credentials are the owner's); add-in prompt also needs the owner's click |
-| mullion | blocked: Revit stops at Autodesk's sign-in screen (credentials are the owner's); add-in prompt also needs the owner's click |
+| door | SKIPPED by the owner (2026-12-30); Revit stops at Autodesk's sign-in screen, which only the owner can pass |
+| window | SKIPPED by the owner (2026-12-30); Revit stops at Autodesk's sign-in screen, which only the owner can pass |
+| curtain wall grid | SKIPPED by the owner (2026-12-30); Revit stops at Autodesk's sign-in screen, which only the owner can pass |
+| curtain wall panel | SKIPPED by the owner (2026-12-30); Revit stops at Autodesk's sign-in screen, which only the owner can pass |
+| mullion | SKIPPED by the owner (2026-12-30); Revit stops at Autodesk's sign-in screen, which only the owner can pass |
 
 ## family_geometry (6)
 
 | item | status |
 |---|---|
-| extrusion | blocked: Revit stops at Autodesk's sign-in screen (credentials are the owner's); add-in prompt also needs the owner's click |
-| blend | blocked: Revit stops at Autodesk's sign-in screen (credentials are the owner's); add-in prompt also needs the owner's click |
-| revolve | blocked: Revit stops at Autodesk's sign-in screen (credentials are the owner's); add-in prompt also needs the owner's click |
-| sweep | blocked: Revit stops at Autodesk's sign-in screen (credentials are the owner's); add-in prompt also needs the owner's click |
-| swept blend | blocked: Revit stops at Autodesk's sign-in screen (credentials are the owner's); add-in prompt also needs the owner's click |
-| void cut | blocked: Revit stops at Autodesk's sign-in screen (credentials are the owner's); add-in prompt also needs the owner's click |
+| extrusion | SKIPPED by the owner (2026-12-30); Revit stops at Autodesk's sign-in screen, which only the owner can pass |
+| blend | SKIPPED by the owner (2026-12-30); Revit stops at Autodesk's sign-in screen, which only the owner can pass |
+| revolve | SKIPPED by the owner (2026-12-30); Revit stops at Autodesk's sign-in screen, which only the owner can pass |
+| sweep | SKIPPED by the owner (2026-12-30); Revit stops at Autodesk's sign-in screen, which only the owner can pass |
+| swept blend | SKIPPED by the owner (2026-12-30); Revit stops at Autodesk's sign-in screen, which only the owner can pass |
+| void cut | SKIPPED by the owner (2026-12-30); Revit stops at Autodesk's sign-in screen, which only the owner can pass |
 
 ## parameters (4)
 
 | item | status |
 |---|---|
-| formula | blocked: Revit stops at Autodesk's sign-in screen (credentials are the owner's); add-in prompt also needs the owner's click |
-| units conversion | blocked: Revit stops at Autodesk's sign-in screen (credentials are the owner's); add-in prompt also needs the owner's click |
-| shared parameters | blocked: Revit stops at Autodesk's sign-in screen (credentials are the owner's); add-in prompt also needs the owner's click |
-| type parameters | blocked: Revit stops at Autodesk's sign-in screen (credentials are the owner's); add-in prompt also needs the owner's click |
+| formula | SKIPPED by the owner (2026-12-30); Revit stops at Autodesk's sign-in screen, which only the owner can pass |
+| units conversion | SKIPPED by the owner (2026-12-30); Revit stops at Autodesk's sign-in screen, which only the owner can pass |
+| shared parameters | SKIPPED by the owner (2026-12-30); Revit stops at Autodesk's sign-in screen, which only the owner can pass |
+| type parameters | SKIPPED by the owner (2026-12-30); Revit stops at Autodesk's sign-in screen, which only the owner can pass |
 
 ## geometry_queries (5)
 
 | item | status |
 |---|---|
-| solids | blocked: Revit stops at Autodesk's sign-in screen (credentials are the owner's); add-in prompt also needs the owner's click |
-| faces | blocked: Revit stops at Autodesk's sign-in screen (credentials are the owner's); add-in prompt also needs the owner's click |
-| edges | blocked: Revit stops at Autodesk's sign-in screen (credentials are the owner's); add-in prompt also needs the owner's click |
-| join geometry | blocked: Revit stops at Autodesk's sign-in screen (credentials are the owner's); add-in prompt also needs the owner's click |
-| cut geometry | blocked: Revit stops at Autodesk's sign-in screen (credentials are the owner's); add-in prompt also needs the owner's click |
+| solids | SKIPPED by the owner (2026-12-30); Revit stops at Autodesk's sign-in screen, which only the owner can pass |
+| faces | SKIPPED by the owner (2026-12-30); Revit stops at Autodesk's sign-in screen, which only the owner can pass |
+| edges | SKIPPED by the owner (2026-12-30); Revit stops at Autodesk's sign-in screen, which only the owner can pass |
+| join geometry | SKIPPED by the owner (2026-12-30); Revit stops at Autodesk's sign-in screen, which only the owner can pass |
+| cut geometry | SKIPPED by the owner (2026-12-30); Revit stops at Autodesk's sign-in screen, which only the owner can pass |
 
 ## schedules (3)
 
 | item | status |
 |---|---|
-| quantities | blocked: Revit stops at Autodesk's sign-in screen (credentials are the owner's); add-in prompt also needs the owner's click |
-| rounding | blocked: Revit stops at Autodesk's sign-in screen (credentials are the owner's); add-in prompt also needs the owner's click |
-| calculated values | blocked: Revit stops at Autodesk's sign-in screen (credentials are the owner's); add-in prompt also needs the owner's click |
+| quantities | SKIPPED by the owner (2026-12-30); Revit stops at Autodesk's sign-in screen, which only the owner can pass |
+| rounding | SKIPPED by the owner (2026-12-30); Revit stops at Autodesk's sign-in screen, which only the owner can pass |
+| calculated values | SKIPPED by the owner (2026-12-30); Revit stops at Autodesk's sign-in screen, which only the owner can pass |
 
 ## phases_options (2)
 
 | item | status |
 |---|---|
-| phase | blocked: Revit stops at Autodesk's sign-in screen (credentials are the owner's); add-in prompt also needs the owner's click |
-| design option | blocked: Revit stops at Autodesk's sign-in screen (credentials are the owner's); add-in prompt also needs the owner's click |
+| phase | SKIPPED by the owner (2026-12-30); Revit stops at Autodesk's sign-in screen, which only the owner can pass |
+| design option | SKIPPED by the owner (2026-12-30); Revit stops at Autodesk's sign-in screen, which only the owner can pass |
 
 ## interop (3)
 
 | item | status |
 |---|---|
-| IFC export | blocked: Revit stops at Autodesk's sign-in screen (credentials are the owner's); add-in prompt also needs the owner's click |
-| DWG export | blocked: Revit stops at Autodesk's sign-in screen (credentials are the owner's); add-in prompt also needs the owner's click |
-| DXF export | blocked: Revit stops at Autodesk's sign-in screen (credentials are the owner's); add-in prompt also needs the owner's click |
+| IFC export | SKIPPED by the owner (2026-12-30); Revit stops at Autodesk's sign-in screen, which only the owner can pass |
+| DWG export | SKIPPED by the owner (2026-12-30); Revit stops at Autodesk's sign-in screen, which only the owner can pass |
+| DXF export | SKIPPED by the owner (2026-12-30); Revit stops at Autodesk's sign-in screen, which only the owner can pass |
 
 ## structure_mep (7)
 
 | item | status |
 |---|---|
-| structural column | blocked: Revit stops at Autodesk's sign-in screen (credentials are the owner's); add-in prompt also needs the owner's click |
-| beam | blocked: Revit stops at Autodesk's sign-in screen (credentials are the owner's); add-in prompt also needs the owner's click |
-| foundation | blocked: Revit stops at Autodesk's sign-in screen (credentials are the owner's); add-in prompt also needs the owner's click |
-| analytical | blocked: Revit stops at Autodesk's sign-in screen (credentials are the owner's); add-in prompt also needs the owner's click |
-| duct | blocked: Revit stops at Autodesk's sign-in screen (credentials are the owner's); add-in prompt also needs the owner's click |
-| pipe | blocked: Revit stops at Autodesk's sign-in screen (credentials are the owner's); add-in prompt also needs the owner's click |
-| cable tray | blocked: Revit stops at Autodesk's sign-in screen (credentials are the owner's); add-in prompt also needs the owner's click |
+| structural column | SKIPPED by the owner (2026-12-30); Revit stops at Autodesk's sign-in screen, which only the owner can pass |
+| beam | SKIPPED by the owner (2026-12-30); Revit stops at Autodesk's sign-in screen, which only the owner can pass |
+| foundation | SKIPPED by the owner (2026-12-30); Revit stops at Autodesk's sign-in screen, which only the owner can pass |
+| analytical | SKIPPED by the owner (2026-12-30); Revit stops at Autodesk's sign-in screen, which only the owner can pass |
+| duct | SKIPPED by the owner (2026-12-30); Revit stops at Autodesk's sign-in screen, which only the owner can pass |
+| pipe | SKIPPED by the owner (2026-12-30); Revit stops at Autodesk's sign-in screen, which only the owner can pass |
+| cable tray | SKIPPED by the owner (2026-12-30); Revit stops at Autodesk's sign-in screen, which only the owner can pass |
 
