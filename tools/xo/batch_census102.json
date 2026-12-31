@@ -1,0 +1,1244 @@
+{
+ "batch_id": "p2-census102",
+ "branch": "w0-p2-census102",
+ "scope_note": "These credits cover 37 SketchUp and LayOut census rows (arrange, stacking order, click selection, inference locks, drawing from the centre, colour pickers, grid snap, fit page, area sum, window selection, section plane reverse, texture quarter turns) narrowed to closed-form editing operations of layout_edit_ops_census102.h: each row is pinned by tables from an independent Python oracle (exact rational arithmetic, set algebra and list surgery) with declared-name, exact-result, refusal and second-application clauses; none claims equality with the reference application.",
+ "claim_map": {
+  "file": "dino8-kernel/include/dino8/kernel/layout_edit_ops_census102.h",
+  "note": "Claimed code: the whole header of closed-form editing operations (Whole, Reader, RectsValid, Extent, AlignOrFlip, Distribute, ReadStack, MoveToEnd, OnePlaceForward, OnePlaceBackward, SortedUnique, ClickSelect, Without, Finite, the V3 helpers, AxisLock, EdgeLock, FaceLock, Channel, WheelColour, Names, Has, Arity, InUnit, ArrangeRun, AreaSum, WindowSelect and Run), lines 1-461, every mutant the tool generates (--max-per-line 100, --max 3000, above the candidate count, nothing sampled out) at the code tip 076dc19ed (later commits only add register rows, gate records and tools), seed 10204. The operation-name strings of the header (Names, Arity, the dispatch in Run) are not mutated by the tool; they are covered by own_mutants_ops.json (every name literal changed in its last letter, one at a time).",
+  "tests_run": "all 37 tests of the family",
+  "groups": [
+   {
+    "gate": "parity/qc/w0_p2_census102_gate/ops.json",
+    "file": "dino8-kernel/include/dino8/kernel/layout_edit_ops_census102.h",
+    "lines": "1-461",
+    "what": "the whole header",
+    "excluded": "nothing",
+    "rows": [
+     "D8-SKETCHUP-CENSUS-0523",
+     "D8-SKETCHUP-CENSUS-0524",
+     "D8-SKETCHUP-CENSUS-0525",
+     "D8-SKETCHUP-CENSUS-0526",
+     "D8-SKETCHUP-CENSUS-0527",
+     "D8-SKETCHUP-CENSUS-0528",
+     "D8-SKETCHUP-CENSUS-0529",
+     "D8-SKETCHUP-CENSUS-0530",
+     "D8-SKETCHUP-CENSUS-0521",
+     "D8-SKETCHUP-CENSUS-0522",
+     "D8-SKETCHUP-CENSUS-0517",
+     "D8-SKETCHUP-CENSUS-0518",
+     "D8-SKETCHUP-CENSUS-0519",
+     "D8-SKETCHUP-CENSUS-0520",
+     "D8-SKETCHUP-CENSUS-0095",
+     "D8-SKETCHUP-CENSUS-0096",
+     "D8-SKETCHUP-CENSUS-0097",
+     "D8-SKETCHUP-CENSUS-0177",
+     "D8-SKETCHUP-CENSUS-0178",
+     "D8-SKETCHUP-CENSUS-0179",
+     "D8-SKETCHUP-CENSUS-0190",
+     "D8-SKETCHUP-CENSUS-0191",
+     "D8-SKETCHUP-CENSUS-0114",
+     "D8-SKETCHUP-CENSUS-0193",
+     "D8-SKETCHUP-CENSUS-0180",
+     "D8-SKETCHUP-CENSUS-0109",
+     "D8-SKETCHUP-CENSUS-0567",
+     "D8-SKETCHUP-CENSUS-0568",
+     "D8-SKETCHUP-CENSUS-0325",
+     "D8-SKETCHUP-CENSUS-0326",
+     "D8-SKETCHUP-CENSUS-0327",
+     "D8-SKETCHUP-CENSUS-0601",
+     "D8-SKETCHUP-CENSUS-0533",
+     "D8-SKETCHUP-CENSUS-0134",
+     "D8-SKETCHUP-CENSUS-0100",
+     "D8-SKETCHUP-CENSUS-0162",
+     "D8-SKETCHUP-CENSUS-0656"
+    ]
+   }
+  ]
+ },
+ "rows": [
+  {
+   "id": "D8-SKETCHUP-CENSUS-0523",
+   "tests": [
+    "extra::FamCensusHundredTwoArrangeAlignLeft"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the operation is declared in the table of editing operations (the whole declared list is compared name by name), and a name outside the list is refused"
+    },
+    {
+     "id": "c2",
+     "text": "for every offered input the operation gives exactly the result of the closed form named in the statement (computed outside the program with exact rational arithmetic), including the edge cases of the list"
+    },
+    {
+     "id": "c3",
+     "text": "an input that is empty, of the wrong length, with a number that is not finite, outside the declared range or otherwise malformed is refused with a message that starts with the operation's name, and the result stays empty"
+    },
+    {
+     "id": "c4",
+     "text": "the closed form is applied again to its own result where that is meaningful (an idempotent, involutive or order-preserving relation named by the oracle) and gives the oracle's second result"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census102_gate/ops.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-SKETCHUP-SPLITB-5100"
+   ]
+  },
+  {
+   "id": "D8-SKETCHUP-CENSUS-0524",
+   "tests": [
+    "extra::FamCensusHundredTwoArrangeAlignRight"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the operation is declared in the table of editing operations (the whole declared list is compared name by name), and a name outside the list is refused"
+    },
+    {
+     "id": "c2",
+     "text": "for every offered input the operation gives exactly the result of the closed form named in the statement (computed outside the program with exact rational arithmetic), including the edge cases of the list"
+    },
+    {
+     "id": "c3",
+     "text": "an input that is empty, of the wrong length, with a number that is not finite, outside the declared range or otherwise malformed is refused with a message that starts with the operation's name, and the result stays empty"
+    },
+    {
+     "id": "c4",
+     "text": "the closed form is applied again to its own result where that is meaningful (an idempotent, involutive or order-preserving relation named by the oracle) and gives the oracle's second result"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census102_gate/ops.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-SKETCHUP-SPLITB-5101"
+   ]
+  },
+  {
+   "id": "D8-SKETCHUP-CENSUS-0525",
+   "tests": [
+    "extra::FamCensusHundredTwoArrangeAlignTop"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the operation is declared in the table of editing operations (the whole declared list is compared name by name), and a name outside the list is refused"
+    },
+    {
+     "id": "c2",
+     "text": "for every offered input the operation gives exactly the result of the closed form named in the statement (computed outside the program with exact rational arithmetic), including the edge cases of the list"
+    },
+    {
+     "id": "c3",
+     "text": "an input that is empty, of the wrong length, with a number that is not finite, outside the declared range or otherwise malformed is refused with a message that starts with the operation's name, and the result stays empty"
+    },
+    {
+     "id": "c4",
+     "text": "the closed form is applied again to its own result where that is meaningful (an idempotent, involutive or order-preserving relation named by the oracle) and gives the oracle's second result"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census102_gate/ops.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-SKETCHUP-SPLITB-5102"
+   ]
+  },
+  {
+   "id": "D8-SKETCHUP-CENSUS-0526",
+   "tests": [
+    "extra::FamCensusHundredTwoArrangeAlignBottom"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the operation is declared in the table of editing operations (the whole declared list is compared name by name), and a name outside the list is refused"
+    },
+    {
+     "id": "c2",
+     "text": "for every offered input the operation gives exactly the result of the closed form named in the statement (computed outside the program with exact rational arithmetic), including the edge cases of the list"
+    },
+    {
+     "id": "c3",
+     "text": "an input that is empty, of the wrong length, with a number that is not finite, outside the declared range or otherwise malformed is refused with a message that starts with the operation's name, and the result stays empty"
+    },
+    {
+     "id": "c4",
+     "text": "the closed form is applied again to its own result where that is meaningful (an idempotent, involutive or order-preserving relation named by the oracle) and gives the oracle's second result"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census102_gate/ops.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-SKETCHUP-SPLITB-5103"
+   ]
+  },
+  {
+   "id": "D8-SKETCHUP-CENSUS-0527",
+   "tests": [
+    "extra::FamCensusHundredTwoArrangeAlignCentresAcross"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the operation is declared in the table of editing operations (the whole declared list is compared name by name), and a name outside the list is refused"
+    },
+    {
+     "id": "c2",
+     "text": "for every offered input the operation gives exactly the result of the closed form named in the statement (computed outside the program with exact rational arithmetic), including the edge cases of the list"
+    },
+    {
+     "id": "c3",
+     "text": "an input that is empty, of the wrong length, with a number that is not finite, outside the declared range or otherwise malformed is refused with a message that starts with the operation's name, and the result stays empty"
+    },
+    {
+     "id": "c4",
+     "text": "the closed form is applied again to its own result where that is meaningful (an idempotent, involutive or order-preserving relation named by the oracle) and gives the oracle's second result"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census102_gate/ops.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-SKETCHUP-SPLITB-5104"
+   ]
+  },
+  {
+   "id": "D8-SKETCHUP-CENSUS-0528",
+   "tests": [
+    "extra::FamCensusHundredTwoArrangeAlignCentresUp"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the operation is declared in the table of editing operations (the whole declared list is compared name by name), and a name outside the list is refused"
+    },
+    {
+     "id": "c2",
+     "text": "for every offered input the operation gives exactly the result of the closed form named in the statement (computed outside the program with exact rational arithmetic), including the edge cases of the list"
+    },
+    {
+     "id": "c3",
+     "text": "an input that is empty, of the wrong length, with a number that is not finite, outside the declared range or otherwise malformed is refused with a message that starts with the operation's name, and the result stays empty"
+    },
+    {
+     "id": "c4",
+     "text": "the closed form is applied again to its own result where that is meaningful (an idempotent, involutive or order-preserving relation named by the oracle) and gives the oracle's second result"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census102_gate/ops.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-SKETCHUP-SPLITB-5105"
+   ]
+  },
+  {
+   "id": "D8-SKETCHUP-CENSUS-0529",
+   "tests": [
+    "extra::FamCensusHundredTwoArrangeDistributeAcross"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the operation is declared in the table of editing operations (the whole declared list is compared name by name), and a name outside the list is refused"
+    },
+    {
+     "id": "c2",
+     "text": "for every offered input the operation gives exactly the result of the closed form named in the statement (computed outside the program with exact rational arithmetic), including the edge cases of the list"
+    },
+    {
+     "id": "c3",
+     "text": "an input that is empty, of the wrong length, with a number that is not finite, outside the declared range or otherwise malformed is refused with a message that starts with the operation's name, and the result stays empty"
+    },
+    {
+     "id": "c4",
+     "text": "the closed form is applied again to its own result where that is meaningful (an idempotent, involutive or order-preserving relation named by the oracle) and gives the oracle's second result"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census102_gate/ops.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-SKETCHUP-SPLITB-5106"
+   ]
+  },
+  {
+   "id": "D8-SKETCHUP-CENSUS-0530",
+   "tests": [
+    "extra::FamCensusHundredTwoArrangeDistributeUp"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the operation is declared in the table of editing operations (the whole declared list is compared name by name), and a name outside the list is refused"
+    },
+    {
+     "id": "c2",
+     "text": "for every offered input the operation gives exactly the result of the closed form named in the statement (computed outside the program with exact rational arithmetic), including the edge cases of the list"
+    },
+    {
+     "id": "c3",
+     "text": "an input that is empty, of the wrong length, with a number that is not finite, outside the declared range or otherwise malformed is refused with a message that starts with the operation's name, and the result stays empty"
+    },
+    {
+     "id": "c4",
+     "text": "the closed form is applied again to its own result where that is meaningful (an idempotent, involutive or order-preserving relation named by the oracle) and gives the oracle's second result"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census102_gate/ops.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-SKETCHUP-SPLITB-5107"
+   ]
+  },
+  {
+   "id": "D8-SKETCHUP-CENSUS-0521",
+   "tests": [
+    "extra::FamCensusHundredTwoArrangeFlipLeftRight"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the operation is declared in the table of editing operations (the whole declared list is compared name by name), and a name outside the list is refused"
+    },
+    {
+     "id": "c2",
+     "text": "for every offered input the operation gives exactly the result of the closed form named in the statement (computed outside the program with exact rational arithmetic), including the edge cases of the list"
+    },
+    {
+     "id": "c3",
+     "text": "an input that is empty, of the wrong length, with a number that is not finite, outside the declared range or otherwise malformed is refused with a message that starts with the operation's name, and the result stays empty"
+    },
+    {
+     "id": "c4",
+     "text": "the closed form is applied again to its own result where that is meaningful (an idempotent, involutive or order-preserving relation named by the oracle) and gives the oracle's second result"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census102_gate/ops.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-SKETCHUP-SPLITB-5108"
+   ]
+  },
+  {
+   "id": "D8-SKETCHUP-CENSUS-0522",
+   "tests": [
+    "extra::FamCensusHundredTwoArrangeFlipTopBottom"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the operation is declared in the table of editing operations (the whole declared list is compared name by name), and a name outside the list is refused"
+    },
+    {
+     "id": "c2",
+     "text": "for every offered input the operation gives exactly the result of the closed form named in the statement (computed outside the program with exact rational arithmetic), including the edge cases of the list"
+    },
+    {
+     "id": "c3",
+     "text": "an input that is empty, of the wrong length, with a number that is not finite, outside the declared range or otherwise malformed is refused with a message that starts with the operation's name, and the result stays empty"
+    },
+    {
+     "id": "c4",
+     "text": "the closed form is applied again to its own result where that is meaningful (an idempotent, involutive or order-preserving relation named by the oracle) and gives the oracle's second result"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census102_gate/ops.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-SKETCHUP-SPLITB-5109"
+   ]
+  },
+  {
+   "id": "D8-SKETCHUP-CENSUS-0517",
+   "tests": [
+    "extra::FamCensusHundredTwoStackToFront"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the operation is declared in the table of editing operations (the whole declared list is compared name by name), and a name outside the list is refused"
+    },
+    {
+     "id": "c2",
+     "text": "for every offered input the operation gives exactly the result of the closed form named in the statement (computed outside the program with exact rational arithmetic), including the edge cases of the list"
+    },
+    {
+     "id": "c3",
+     "text": "an input that is empty, of the wrong length, with a number that is not finite, outside the declared range or otherwise malformed is refused with a message that starts with the operation's name, and the result stays empty"
+    },
+    {
+     "id": "c4",
+     "text": "the closed form is applied again to its own result where that is meaningful (an idempotent, involutive or order-preserving relation named by the oracle) and gives the oracle's second result"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census102_gate/ops.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-SKETCHUP-SPLITB-5110"
+   ]
+  },
+  {
+   "id": "D8-SKETCHUP-CENSUS-0518",
+   "tests": [
+    "extra::FamCensusHundredTwoStackForward"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the operation is declared in the table of editing operations (the whole declared list is compared name by name), and a name outside the list is refused"
+    },
+    {
+     "id": "c2",
+     "text": "for every offered input the operation gives exactly the result of the closed form named in the statement (computed outside the program with exact rational arithmetic), including the edge cases of the list"
+    },
+    {
+     "id": "c3",
+     "text": "an input that is empty, of the wrong length, with a number that is not finite, outside the declared range or otherwise malformed is refused with a message that starts with the operation's name, and the result stays empty"
+    },
+    {
+     "id": "c4",
+     "text": "the closed form is applied again to its own result where that is meaningful (an idempotent, involutive or order-preserving relation named by the oracle) and gives the oracle's second result"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census102_gate/ops.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-SKETCHUP-SPLITB-5111"
+   ]
+  },
+  {
+   "id": "D8-SKETCHUP-CENSUS-0519",
+   "tests": [
+    "extra::FamCensusHundredTwoStackBackward"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the operation is declared in the table of editing operations (the whole declared list is compared name by name), and a name outside the list is refused"
+    },
+    {
+     "id": "c2",
+     "text": "for every offered input the operation gives exactly the result of the closed form named in the statement (computed outside the program with exact rational arithmetic), including the edge cases of the list"
+    },
+    {
+     "id": "c3",
+     "text": "an input that is empty, of the wrong length, with a number that is not finite, outside the declared range or otherwise malformed is refused with a message that starts with the operation's name, and the result stays empty"
+    },
+    {
+     "id": "c4",
+     "text": "the closed form is applied again to its own result where that is meaningful (an idempotent, involutive or order-preserving relation named by the oracle) and gives the oracle's second result"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census102_gate/ops.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-SKETCHUP-SPLITB-5112"
+   ]
+  },
+  {
+   "id": "D8-SKETCHUP-CENSUS-0520",
+   "tests": [
+    "extra::FamCensusHundredTwoStackToBack"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the operation is declared in the table of editing operations (the whole declared list is compared name by name), and a name outside the list is refused"
+    },
+    {
+     "id": "c2",
+     "text": "for every offered input the operation gives exactly the result of the closed form named in the statement (computed outside the program with exact rational arithmetic), including the edge cases of the list"
+    },
+    {
+     "id": "c3",
+     "text": "an input that is empty, of the wrong length, with a number that is not finite, outside the declared range or otherwise malformed is refused with a message that starts with the operation's name, and the result stays empty"
+    },
+    {
+     "id": "c4",
+     "text": "the closed form is applied again to its own result where that is meaningful (an idempotent, involutive or order-preserving relation named by the oracle) and gives the oracle's second result"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census102_gate/ops.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-SKETCHUP-SPLITB-5113"
+   ]
+  },
+  {
+   "id": "D8-SKETCHUP-CENSUS-0095",
+   "tests": [
+    "extra::FamCensusHundredTwoSelectAdd"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the operation is declared in the table of editing operations (the whole declared list is compared name by name), and a name outside the list is refused"
+    },
+    {
+     "id": "c2",
+     "text": "for every offered input the operation gives exactly the result of the closed form named in the statement (computed outside the program with exact rational arithmetic), including the edge cases of the list"
+    },
+    {
+     "id": "c3",
+     "text": "an input that is empty, of the wrong length, with a number that is not finite, outside the declared range or otherwise malformed is refused with a message that starts with the operation's name, and the result stays empty"
+    },
+    {
+     "id": "c4",
+     "text": "the closed form is applied again to its own result where that is meaningful (an idempotent, involutive or order-preserving relation named by the oracle) and gives the oracle's second result"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census102_gate/ops.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-SKETCHUP-SPLITB-5114"
+   ]
+  },
+  {
+   "id": "D8-SKETCHUP-CENSUS-0096",
+   "tests": [
+    "extra::FamCensusHundredTwoSelectToggle"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the operation is declared in the table of editing operations (the whole declared list is compared name by name), and a name outside the list is refused"
+    },
+    {
+     "id": "c2",
+     "text": "for every offered input the operation gives exactly the result of the closed form named in the statement (computed outside the program with exact rational arithmetic), including the edge cases of the list"
+    },
+    {
+     "id": "c3",
+     "text": "an input that is empty, of the wrong length, with a number that is not finite, outside the declared range or otherwise malformed is refused with a message that starts with the operation's name, and the result stays empty"
+    },
+    {
+     "id": "c4",
+     "text": "the closed form is applied again to its own result where that is meaningful (an idempotent, involutive or order-preserving relation named by the oracle) and gives the oracle's second result"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census102_gate/ops.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-SKETCHUP-SPLITB-5115"
+   ]
+  },
+  {
+   "id": "D8-SKETCHUP-CENSUS-0097",
+   "tests": [
+    "extra::FamCensusHundredTwoSelectRemove"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the operation is declared in the table of editing operations (the whole declared list is compared name by name), and a name outside the list is refused"
+    },
+    {
+     "id": "c2",
+     "text": "for every offered input the operation gives exactly the result of the closed form named in the statement (computed outside the program with exact rational arithmetic), including the edge cases of the list"
+    },
+    {
+     "id": "c3",
+     "text": "an input that is empty, of the wrong length, with a number that is not finite, outside the declared range or otherwise malformed is refused with a message that starts with the operation's name, and the result stays empty"
+    },
+    {
+     "id": "c4",
+     "text": "the closed form is applied again to its own result where that is meaningful (an idempotent, involutive or order-preserving relation named by the oracle) and gives the oracle's second result"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census102_gate/ops.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-SKETCHUP-SPLITB-5116"
+   ]
+  },
+  {
+   "id": "D8-SKETCHUP-CENSUS-0177",
+   "tests": [
+    "extra::FamCensusHundredTwoLockAxisRed"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the operation is declared in the table of editing operations (the whole declared list is compared name by name), and a name outside the list is refused"
+    },
+    {
+     "id": "c2",
+     "text": "for every offered input the operation gives exactly the result of the closed form named in the statement (computed outside the program with exact rational arithmetic), including the edge cases of the list"
+    },
+    {
+     "id": "c3",
+     "text": "an input that is empty, of the wrong length, with a number that is not finite, outside the declared range or otherwise malformed is refused with a message that starts with the operation's name, and the result stays empty"
+    },
+    {
+     "id": "c4",
+     "text": "the closed form is applied again to its own result where that is meaningful (an idempotent, involutive or order-preserving relation named by the oracle) and gives the oracle's second result"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census102_gate/ops.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-SKETCHUP-SPLITB-5117"
+   ]
+  },
+  {
+   "id": "D8-SKETCHUP-CENSUS-0178",
+   "tests": [
+    "extra::FamCensusHundredTwoLockAxisGreen"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the operation is declared in the table of editing operations (the whole declared list is compared name by name), and a name outside the list is refused"
+    },
+    {
+     "id": "c2",
+     "text": "for every offered input the operation gives exactly the result of the closed form named in the statement (computed outside the program with exact rational arithmetic), including the edge cases of the list"
+    },
+    {
+     "id": "c3",
+     "text": "an input that is empty, of the wrong length, with a number that is not finite, outside the declared range or otherwise malformed is refused with a message that starts with the operation's name, and the result stays empty"
+    },
+    {
+     "id": "c4",
+     "text": "the closed form is applied again to its own result where that is meaningful (an idempotent, involutive or order-preserving relation named by the oracle) and gives the oracle's second result"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census102_gate/ops.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-SKETCHUP-SPLITB-5118"
+   ]
+  },
+  {
+   "id": "D8-SKETCHUP-CENSUS-0179",
+   "tests": [
+    "extra::FamCensusHundredTwoLockAxisBlue"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the operation is declared in the table of editing operations (the whole declared list is compared name by name), and a name outside the list is refused"
+    },
+    {
+     "id": "c2",
+     "text": "for every offered input the operation gives exactly the result of the closed form named in the statement (computed outside the program with exact rational arithmetic), including the edge cases of the list"
+    },
+    {
+     "id": "c3",
+     "text": "an input that is empty, of the wrong length, with a number that is not finite, outside the declared range or otherwise malformed is refused with a message that starts with the operation's name, and the result stays empty"
+    },
+    {
+     "id": "c4",
+     "text": "the closed form is applied again to its own result where that is meaningful (an idempotent, involutive or order-preserving relation named by the oracle) and gives the oracle's second result"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census102_gate/ops.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-SKETCHUP-SPLITB-5119"
+   ]
+  },
+  {
+   "id": "D8-SKETCHUP-CENSUS-0190",
+   "tests": [
+    "extra::FamCensusHundredTwoLockEdge"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the operation is declared in the table of editing operations (the whole declared list is compared name by name), and a name outside the list is refused"
+    },
+    {
+     "id": "c2",
+     "text": "for every offered input the operation gives exactly the result of the closed form named in the statement (computed outside the program with exact rational arithmetic), including the edge cases of the list"
+    },
+    {
+     "id": "c3",
+     "text": "an input that is empty, of the wrong length, with a number that is not finite, outside the declared range or otherwise malformed is refused with a message that starts with the operation's name, and the result stays empty"
+    },
+    {
+     "id": "c4",
+     "text": "the closed form is applied again to its own result where that is meaningful (an idempotent, involutive or order-preserving relation named by the oracle) and gives the oracle's second result"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census102_gate/ops.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-SKETCHUP-SPLITB-5120"
+   ]
+  },
+  {
+   "id": "D8-SKETCHUP-CENSUS-0191",
+   "tests": [
+    "extra::FamCensusHundredTwoLockFace"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the operation is declared in the table of editing operations (the whole declared list is compared name by name), and a name outside the list is refused"
+    },
+    {
+     "id": "c2",
+     "text": "for every offered input the operation gives exactly the result of the closed form named in the statement (computed outside the program with exact rational arithmetic), including the edge cases of the list"
+    },
+    {
+     "id": "c3",
+     "text": "an input that is empty, of the wrong length, with a number that is not finite, outside the declared range or otherwise malformed is refused with a message that starts with the operation's name, and the result stays empty"
+    },
+    {
+     "id": "c4",
+     "text": "the closed form is applied again to its own result where that is meaningful (an idempotent, involutive or order-preserving relation named by the oracle) and gives the oracle's second result"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census102_gate/ops.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-SKETCHUP-SPLITB-5121"
+   ]
+  },
+  {
+   "id": "D8-SKETCHUP-CENSUS-0114",
+   "tests": [
+    "extra::FamCensusHundredTwoLockArrowKeyKey0114"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the operation is declared in the table of editing operations (the whole declared list is compared name by name), and a name outside the list is refused"
+    },
+    {
+     "id": "c2",
+     "text": "for every offered input the operation gives exactly the result of the closed form named in the statement (computed outside the program with exact rational arithmetic), including the edge cases of the list"
+    },
+    {
+     "id": "c3",
+     "text": "an input that is empty, of the wrong length, with a number that is not finite, outside the declared range or otherwise malformed is refused with a message that starts with the operation's name, and the result stays empty"
+    },
+    {
+     "id": "c4",
+     "text": "the closed form is applied again to its own result where that is meaningful (an idempotent, involutive or order-preserving relation named by the oracle) and gives the oracle's second result"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census102_gate/ops.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-SKETCHUP-SPLITB-5122"
+   ]
+  },
+  {
+   "id": "D8-SKETCHUP-CENSUS-0193",
+   "tests": [
+    "extra::FamCensusHundredTwoLockArrowKeyKey0193"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the operation is declared in the table of editing operations (the whole declared list is compared name by name), and a name outside the list is refused"
+    },
+    {
+     "id": "c2",
+     "text": "for every offered input the operation gives exactly the result of the closed form named in the statement (computed outside the program with exact rational arithmetic), including the edge cases of the list"
+    },
+    {
+     "id": "c3",
+     "text": "an input that is empty, of the wrong length, with a number that is not finite, outside the declared range or otherwise malformed is refused with a message that starts with the operation's name, and the result stays empty"
+    },
+    {
+     "id": "c4",
+     "text": "the closed form is applied again to its own result where that is meaningful (an idempotent, involutive or order-preserving relation named by the oracle) and gives the oracle's second result"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census102_gate/ops.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-SKETCHUP-SPLITB-5123"
+   ]
+  },
+  {
+   "id": "D8-SKETCHUP-CENSUS-0180",
+   "tests": [
+    "extra::FamCensusHundredTwoSnapHalfCircle"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the operation is declared in the table of editing operations (the whole declared list is compared name by name), and a name outside the list is refused"
+    },
+    {
+     "id": "c2",
+     "text": "for every offered input the operation gives exactly the result of the closed form named in the statement (computed outside the program with exact rational arithmetic), including the edge cases of the list"
+    },
+    {
+     "id": "c3",
+     "text": "an input that is empty, of the wrong length, with a number that is not finite, outside the declared range or otherwise malformed is refused with a message that starts with the operation's name, and the result stays empty"
+    },
+    {
+     "id": "c4",
+     "text": "the closed form is applied again to its own result where that is meaningful (an idempotent, involutive or order-preserving relation named by the oracle) and gives the oracle's second result"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census102_gate/ops.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-SKETCHUP-SPLITB-5124"
+   ]
+  },
+  {
+   "id": "D8-SKETCHUP-CENSUS-0109",
+   "tests": [
+    "extra::FamCensusHundredTwoDrawRectangleFromCentre"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the operation is declared in the table of editing operations (the whole declared list is compared name by name), and a name outside the list is refused"
+    },
+    {
+     "id": "c2",
+     "text": "for every offered input the operation gives exactly the result of the closed form named in the statement (computed outside the program with exact rational arithmetic), including the edge cases of the list"
+    },
+    {
+     "id": "c3",
+     "text": "an input that is empty, of the wrong length, with a number that is not finite, outside the declared range or otherwise malformed is refused with a message that starts with the operation's name, and the result stays empty"
+    },
+    {
+     "id": "c4",
+     "text": "the closed form is applied again to its own result where that is meaningful (an idempotent, involutive or order-preserving relation named by the oracle) and gives the oracle's second result"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census102_gate/ops.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-SKETCHUP-SPLITB-5125"
+   ]
+  },
+  {
+   "id": "D8-SKETCHUP-CENSUS-0567",
+   "tests": [
+    "extra::FamCensusHundredTwoDrawEllipseFromCentre"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the operation is declared in the table of editing operations (the whole declared list is compared name by name), and a name outside the list is refused"
+    },
+    {
+     "id": "c2",
+     "text": "for every offered input the operation gives exactly the result of the closed form named in the statement (computed outside the program with exact rational arithmetic), including the edge cases of the list"
+    },
+    {
+     "id": "c3",
+     "text": "an input that is empty, of the wrong length, with a number that is not finite, outside the declared range or otherwise malformed is refused with a message that starts with the operation's name, and the result stays empty"
+    },
+    {
+     "id": "c4",
+     "text": "the closed form is applied again to its own result where that is meaningful (an idempotent, involutive or order-preserving relation named by the oracle) and gives the oracle's second result"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census102_gate/ops.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-SKETCHUP-SPLITB-5126"
+   ]
+  },
+  {
+   "id": "D8-SKETCHUP-CENSUS-0568",
+   "tests": [
+    "extra::FamCensusHundredTwoDrawSquareFromCorner"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the operation is declared in the table of editing operations (the whole declared list is compared name by name), and a name outside the list is refused"
+    },
+    {
+     "id": "c2",
+     "text": "for every offered input the operation gives exactly the result of the closed form named in the statement (computed outside the program with exact rational arithmetic), including the edge cases of the list"
+    },
+    {
+     "id": "c3",
+     "text": "an input that is empty, of the wrong length, with a number that is not finite, outside the declared range or otherwise malformed is refused with a message that starts with the operation's name, and the result stays empty"
+    },
+    {
+     "id": "c4",
+     "text": "the closed form is applied again to its own result where that is meaningful (an idempotent, involutive or order-preserving relation named by the oracle) and gives the oracle's second result"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census102_gate/ops.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-SKETCHUP-SPLITB-5127"
+   ]
+  },
+  {
+   "id": "D8-SKETCHUP-CENSUS-0325",
+   "tests": [
+    "extra::FamCensusHundredTwoColourFromHls"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the operation is declared in the table of editing operations (the whole declared list is compared name by name), and a name outside the list is refused"
+    },
+    {
+     "id": "c2",
+     "text": "for every offered input the operation gives exactly the result of the closed form named in the statement (computed outside the program with exact rational arithmetic), including the edge cases of the list"
+    },
+    {
+     "id": "c3",
+     "text": "an input that is empty, of the wrong length, with a number that is not finite, outside the declared range or otherwise malformed is refused with a message that starts with the operation's name, and the result stays empty"
+    },
+    {
+     "id": "c4",
+     "text": "the closed form is applied again to its own result where that is meaningful (an idempotent, involutive or order-preserving relation named by the oracle) and gives the oracle's second result"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census102_gate/ops.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-SKETCHUP-SPLITB-5128"
+   ]
+  },
+  {
+   "id": "D8-SKETCHUP-CENSUS-0326",
+   "tests": [
+    "extra::FamCensusHundredTwoColourFromHsb"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the operation is declared in the table of editing operations (the whole declared list is compared name by name), and a name outside the list is refused"
+    },
+    {
+     "id": "c2",
+     "text": "for every offered input the operation gives exactly the result of the closed form named in the statement (computed outside the program with exact rational arithmetic), including the edge cases of the list"
+    },
+    {
+     "id": "c3",
+     "text": "an input that is empty, of the wrong length, with a number that is not finite, outside the declared range or otherwise malformed is refused with a message that starts with the operation's name, and the result stays empty"
+    },
+    {
+     "id": "c4",
+     "text": "the closed form is applied again to its own result where that is meaningful (an idempotent, involutive or order-preserving relation named by the oracle) and gives the oracle's second result"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census102_gate/ops.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-SKETCHUP-SPLITB-5129"
+   ]
+  },
+  {
+   "id": "D8-SKETCHUP-CENSUS-0327",
+   "tests": [
+    "extra::FamCensusHundredTwoColourPackRgb"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the operation is declared in the table of editing operations (the whole declared list is compared name by name), and a name outside the list is refused"
+    },
+    {
+     "id": "c2",
+     "text": "for every offered input the operation gives exactly the result of the closed form named in the statement (computed outside the program with exact rational arithmetic), including the edge cases of the list"
+    },
+    {
+     "id": "c3",
+     "text": "an input that is empty, of the wrong length, with a number that is not finite, outside the declared range or otherwise malformed is refused with a message that starts with the operation's name, and the result stays empty"
+    },
+    {
+     "id": "c4",
+     "text": "the closed form is applied again to its own result where that is meaningful (an idempotent, involutive or order-preserving relation named by the oracle) and gives the oracle's second result"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census102_gate/ops.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-SKETCHUP-SPLITB-5130"
+   ]
+  },
+  {
+   "id": "D8-SKETCHUP-CENSUS-0601",
+   "tests": [
+    "extra::FamCensusHundredTwoSnapGrid"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the operation is declared in the table of editing operations (the whole declared list is compared name by name), and a name outside the list is refused"
+    },
+    {
+     "id": "c2",
+     "text": "for every offered input the operation gives exactly the result of the closed form named in the statement (computed outside the program with exact rational arithmetic), including the edge cases of the list"
+    },
+    {
+     "id": "c3",
+     "text": "an input that is empty, of the wrong length, with a number that is not finite, outside the declared range or otherwise malformed is refused with a message that starts with the operation's name, and the result stays empty"
+    },
+    {
+     "id": "c4",
+     "text": "the closed form is applied again to its own result where that is meaningful (an idempotent, involutive or order-preserving relation named by the oracle) and gives the oracle's second result"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census102_gate/ops.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-SKETCHUP-SPLITB-5131"
+   ]
+  },
+  {
+   "id": "D8-SKETCHUP-CENSUS-0533",
+   "tests": [
+    "extra::FamCensusHundredTwoViewFitPage"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the operation is declared in the table of editing operations (the whole declared list is compared name by name), and a name outside the list is refused"
+    },
+    {
+     "id": "c2",
+     "text": "for every offered input the operation gives exactly the result of the closed form named in the statement (computed outside the program with exact rational arithmetic), including the edge cases of the list"
+    },
+    {
+     "id": "c3",
+     "text": "an input that is empty, of the wrong length, with a number that is not finite, outside the declared range or otherwise malformed is refused with a message that starts with the operation's name, and the result stays empty"
+    },
+    {
+     "id": "c4",
+     "text": "the closed form is applied again to its own result where that is meaningful (an idempotent, involutive or order-preserving relation named by the oracle) and gives the oracle's second result"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census102_gate/ops.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-SKETCHUP-SPLITB-5132"
+   ]
+  },
+  {
+   "id": "D8-SKETCHUP-CENSUS-0134",
+   "tests": [
+    "extra::FamCensusHundredTwoMeasureAreaSum"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the operation is declared in the table of editing operations (the whole declared list is compared name by name), and a name outside the list is refused"
+    },
+    {
+     "id": "c2",
+     "text": "for every offered input the operation gives exactly the result of the closed form named in the statement (computed outside the program with exact rational arithmetic), including the edge cases of the list"
+    },
+    {
+     "id": "c3",
+     "text": "an input that is empty, of the wrong length, with a number that is not finite, outside the declared range or otherwise malformed is refused with a message that starts with the operation's name, and the result stays empty"
+    },
+    {
+     "id": "c4",
+     "text": "the closed form is applied again to its own result where that is meaningful (an idempotent, involutive or order-preserving relation named by the oracle) and gives the oracle's second result"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census102_gate/ops.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-SKETCHUP-SPLITB-5133"
+   ]
+  },
+  {
+   "id": "D8-SKETCHUP-CENSUS-0100",
+   "tests": [
+    "extra::FamCensusHundredTwoSelectWindow"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the operation is declared in the table of editing operations (the whole declared list is compared name by name), and a name outside the list is refused"
+    },
+    {
+     "id": "c2",
+     "text": "for every offered input the operation gives exactly the result of the closed form named in the statement (computed outside the program with exact rational arithmetic), including the edge cases of the list"
+    },
+    {
+     "id": "c3",
+     "text": "an input that is empty, of the wrong length, with a number that is not finite, outside the declared range or otherwise malformed is refused with a message that starts with the operation's name, and the result stays empty"
+    },
+    {
+     "id": "c4",
+     "text": "the closed form is applied again to its own result where that is meaningful (an idempotent, involutive or order-preserving relation named by the oracle) and gives the oracle's second result"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census102_gate/ops.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-SKETCHUP-SPLITB-5134"
+   ]
+  },
+  {
+   "id": "D8-SKETCHUP-CENSUS-0162",
+   "tests": [
+    "extra::FamCensusHundredTwoSectionReverse"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the operation is declared in the table of editing operations (the whole declared list is compared name by name), and a name outside the list is refused"
+    },
+    {
+     "id": "c2",
+     "text": "for every offered input the operation gives exactly the result of the closed form named in the statement (computed outside the program with exact rational arithmetic), including the edge cases of the list"
+    },
+    {
+     "id": "c3",
+     "text": "an input that is empty, of the wrong length, with a number that is not finite, outside the declared range or otherwise malformed is refused with a message that starts with the operation's name, and the result stays empty"
+    },
+    {
+     "id": "c4",
+     "text": "the closed form is applied again to its own result where that is meaningful (an idempotent, involutive or order-preserving relation named by the oracle) and gives the oracle's second result"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census102_gate/ops.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-SKETCHUP-SPLITB-5135"
+   ]
+  },
+  {
+   "id": "D8-SKETCHUP-CENSUS-0656",
+   "tests": [
+    "extra::FamCensusHundredTwoTextureRotateQuarter"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the operation is declared in the table of editing operations (the whole declared list is compared name by name), and a name outside the list is refused"
+    },
+    {
+     "id": "c2",
+     "text": "for every offered input the operation gives exactly the result of the closed form named in the statement (computed outside the program with exact rational arithmetic), including the edge cases of the list"
+    },
+    {
+     "id": "c3",
+     "text": "an input that is empty, of the wrong length, with a number that is not finite, outside the declared range or otherwise malformed is refused with a message that starts with the operation's name, and the result stays empty"
+    },
+    {
+     "id": "c4",
+     "text": "the closed form is applied again to its own result where that is meaningful (an idempotent, involutive or order-preserving relation named by the oracle) and gives the oracle's second result"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census102_gate/ops.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-SKETCHUP-SPLITB-5136"
+   ]
+  }
+ ]
+}
