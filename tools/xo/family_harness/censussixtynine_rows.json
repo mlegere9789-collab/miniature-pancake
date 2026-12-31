@@ -1,0 +1,1920 @@
+[
+ {
+  "id": "D8-REVIT-CENSUS-0534",
+  "split_id": "D8-REVIT-SPLITB-0850",
+  "test": "extra::FamCensusSixtyNineCollaborationStart",
+  "program": "revit",
+  "statement": "Dino 8 starts collaboration on a model from a mode word (cloud or network) and a central path: only those two modes and a non-empty path of at most 200 bytes without control bytes are accepted, a second start is refused, nothing else works before it, and a started model has one workset, revision 1 and no history.",
+  "rest": "the dialog that offers the choice, the transfer of the file to a server or cloud, the permissions of the people who join, and everything a start does beyond the state the kernel keeps",
+  "factory": "collab-cloud",
+  "model": "w",
+  "op": "the kernel's own worksharing model (collab_session_model.h)",
+  "corpus": "fam_censussixtynine_tests.cpp: 18 scripts of commands on the kernel model (data/fam_censussixtynine_data.h), 4 of them specific to this row and 14 random ones shared by the family; every command's result or refusal text is compared with the oracle's",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "every result and refusal text equal to the oracle's; numbers are written with six decimals from closed forms the oracle computes with its own math library"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "starting with either mode reports on and the central line, trims the path and begins at revision 1 with one workset and empty history"
+   },
+   {
+    "id": "c2",
+    "text": "a model that is not started refuses every worksharing operation with the message that collaboration is off"
+   },
+   {
+    "id": "c3",
+    "text": "an unknown mode, an empty, blank, over-long or control-byte path and a second start are refused with a message and change nothing"
+   },
+   {
+    "id": "c4",
+    "text": "the cloud mode started after a failed start works in the same fresh state"
+   },
+   {
+    "id": "c5",
+    "text": "the whole worksharing model agrees with the oracle on 14 shared random scripts of 70 commands each, valid and refused alike"
+   }
+  ],
+  "notes": "P2 census69 2026-12-31: test extra::FamCensusSixtyNineCollaborationStart in dino8-kernel/tests/extra/fam_censussixtynine_tests.cpp, scripts from tools/xo/family_harness/gen_censussixtynine.py (oracle: oracle_censussixtynine.py, a separately written model); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the kernel's own worksharing model, remainder in open row D8-REVIT-SPLITB-0850"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-0535",
+  "split_id": "D8-REVIT-SPLITB-0851",
+  "test": "extra::FamCensusSixtyNineCollaborationCloud",
+  "program": "revit",
+  "statement": "Dino 8 enables collaboration in the cloud mode only for a central path that starts with the text cloud: and refuses any other path in that mode, naming the rule.",
+  "rest": "the sign-in to the cloud service, the hub and project the path stands for, and the upload itself",
+  "factory": "collab-cloud",
+  "model": "w",
+  "op": "the kernel's own worksharing model (collab_session_model.h)",
+  "corpus": "fam_censussixtynine_tests.cpp: 17 scripts of commands on the kernel model (data/fam_censussixtynine_data.h), 3 of them specific to this row and 14 random ones shared by the family; every command's result or refusal text is compared with the oracle's",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "every result and refusal text equal to the oracle's; numbers are written with six decimals from closed forms the oracle computes with its own math library"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "a path starting with cloud: is accepted in cloud mode, including the bare prefix and a path of exactly 200 bytes"
+   },
+   {
+    "id": "c2",
+    "text": "a path that does not start with cloud: is refused in cloud mode, also one that only contains it, one with a different case and one missing the colon"
+   },
+   {
+    "id": "c3",
+    "text": "a cloud model keeps working after a refused start: the refused start left it off, then a valid one enables it"
+   },
+   {
+    "id": "c4",
+    "text": "the whole worksharing model agrees with the oracle on 14 shared random scripts of 70 commands each, valid and refused alike"
+   }
+  ],
+  "notes": "P2 census69 2026-12-31: test extra::FamCensusSixtyNineCollaborationCloud in dino8-kernel/tests/extra/fam_censussixtynine_tests.cpp, scripts from tools/xo/family_harness/gen_censussixtynine.py (oracle: oracle_censussixtynine.py, a separately written model); clauses c1, c2, c3, c4 all asserted; narrowed to the kernel's own worksharing model, remainder in open row D8-REVIT-SPLITB-0851"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-0536",
+  "split_id": "D8-REVIT-SPLITB-0852",
+  "test": "extra::FamCensusSixtyNineCollaborationNetwork",
+  "program": "revit",
+  "statement": "Dino 8 enables collaboration on a network or local server in the network mode only for a central path that does not start with cloud: and refuses a cloud path in that mode, naming the rule.",
+  "rest": "the server and its address, the file access of other computers, and the transfer of the file",
+  "factory": "collab-cloud",
+  "model": "w",
+  "op": "the kernel's own worksharing model (collab_session_model.h)",
+  "corpus": "fam_censussixtynine_tests.cpp: 18 scripts of commands on the kernel model (data/fam_censussixtynine_data.h), 4 of them specific to this row and 14 random ones shared by the family; every command's result or refusal text is compared with the oracle's",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "every result and refusal text equal to the oracle's; numbers are written with six decimals from closed forms the oracle computes with its own math library"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "a plain path and a path that only contains cloud: later are accepted in network mode"
+   },
+   {
+    "id": "c2",
+    "text": "a path that starts with cloud: is refused in network mode, and the model stays off"
+   },
+   {
+    "id": "c3",
+    "text": "network mode accepts paths that merely look like the cloud prefix"
+   },
+   {
+    "id": "c4",
+    "text": "network mode accepts a path that contains the prefix later and refuses one with a leading blank before it only when trimmed it starts with the prefix"
+   },
+   {
+    "id": "c5",
+    "text": "the whole worksharing model agrees with the oracle on 14 shared random scripts of 70 commands each, valid and refused alike"
+   }
+  ],
+  "notes": "P2 census69 2026-12-31: test extra::FamCensusSixtyNineCollaborationNetwork in dino8-kernel/tests/extra/fam_censussixtynine_tests.cpp, scripts from tools/xo/family_harness/gen_censussixtynine.py (oracle: oracle_censussixtynine.py, a separately written model); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the kernel's own worksharing model, remainder in open row D8-REVIT-SPLITB-0852"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-0580",
+  "split_id": "D8-REVIT-SPLITB-0853",
+  "test": "extra::FamCensusSixtyNineCloudWorksharing",
+  "program": "revit",
+  "statement": "Dino 8 runs the whole worksharing cycle (local copy, make editable, edit, synchronise with a comment, history, restore a backup) on a model started in the cloud mode with the same results as on a network model.",
+  "rest": "storing the model in a cloud service, the latency and conflicts of real sharing, and the viewers who see the shared model",
+  "factory": "collab-cloud",
+  "model": "w",
+  "op": "the kernel's own worksharing model (collab_session_model.h)",
+  "corpus": "fam_censussixtynine_tests.cpp: 17 scripts of commands on the kernel model (data/fam_censussixtynine_data.h), 3 of them specific to this row and 14 random ones shared by the family; every command's result or refusal text is compared with the oracle's",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "every result and refusal text equal to the oracle's; numbers are written with six decimals from closed forms the oracle computes with its own math library"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "a cloud model takes a local copy, ownership, an edit and a synchronise which makes revision 2 with one change and a history line"
+   },
+   {
+    "id": "c2",
+    "text": "a restore of the first backup on a cloud model returns the value and makes a new revision"
+   },
+   {
+    "id": "c3",
+    "text": "the cycle gives the same texts on a network model"
+   },
+   {
+    "id": "c4",
+    "text": "the whole worksharing model agrees with the oracle on 14 shared random scripts of 70 commands each, valid and refused alike"
+   }
+  ],
+  "notes": "P2 census69 2026-12-31: test extra::FamCensusSixtyNineCloudWorksharing in dino8-kernel/tests/extra/fam_censussixtynine_tests.cpp, scripts from tools/xo/family_harness/gen_censussixtynine.py (oracle: oracle_censussixtynine.py, a separately written model); clauses c1, c2, c3, c4 all asserted; narrowed to the kernel's own worksharing model, remainder in open row D8-REVIT-SPLITB-0853"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-0537",
+  "split_id": "D8-REVIT-SPLITB-0854",
+  "test": "extra::FamCensusSixtyNineWorksets",
+  "program": "revit",
+  "statement": "Dino 8 keeps a list of worksets in the order they were made, starting with one default workset: a new name is trimmed and must be 1 to 64 bytes without control bytes or the separators | ; , : =, must differ from every workset ignoring upper and lower case, and one workset is active; a new element joins the active workset unless one is named; element numbers are whole numbers of 1 to 9 digits in this model.",
+  "rest": "the dialog that lists them, the open and editable columns, per-workset visibility and the user-created and system workset kinds",
+  "factory": "collab-cloud",
+  "model": "w",
+  "op": "the kernel's own worksharing model (collab_session_model.h)",
+  "corpus": "fam_censussixtynine_tests.cpp: 17 scripts of commands on the kernel model (data/fam_censussixtynine_data.h), 3 of them specific to this row and 14 random ones shared by the family; every command's result or refusal text is compared with the oracle's",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "every result and refusal text equal to the oracle's; numbers are written with six decimals from closed forms the oracle computes with its own math library"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the default workset exists, new worksets are listed in creation order with trimmed names and the first becomes active until another is chosen"
+   },
+   {
+    "id": "c2",
+    "text": "names that are empty, blank, over 64 bytes, hold a control byte or a separator, or repeat an existing name in another case are refused"
+   },
+   {
+    "id": "c3",
+    "text": "a new element joins the active workset by default or the named one, and refuses an unknown workset, a repeated number and a number of zero"
+   },
+   {
+    "id": "c4",
+    "text": "the whole worksharing model agrees with the oracle on 14 shared random scripts of 70 commands each, valid and refused alike"
+   }
+  ],
+  "notes": "P2 census69 2026-12-31: test extra::FamCensusSixtyNineWorksets in dino8-kernel/tests/extra/fam_censussixtynine_tests.cpp, scripts from tools/xo/family_harness/gen_censussixtynine.py (oracle: oracle_censussixtynine.py, a separately written model); clauses c1, c2, c3, c4 all asserted; narrowed to the kernel's own worksharing model, remainder in open row D8-REVIT-SPLITB-0854"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-0539",
+  "split_id": "D8-REVIT-SPLITB-0855",
+  "test": "extra::FamCensusSixtyNineGrayInactiveWorksets",
+  "program": "revit",
+  "statement": "Dino 8 reports an element as greyed exactly when the grey option is on and the element is not in the active workset; the report follows the active workset, switching the option off clears it, and an unknown element is never greyed.",
+  "rest": "how the grey drawing looks, the effect on selection and the display in views",
+  "factory": "collab-cloud",
+  "model": "w",
+  "op": "the kernel's own worksharing model (collab_session_model.h)",
+  "corpus": "fam_censussixtynine_tests.cpp: 16 scripts of commands on the kernel model (data/fam_censussixtynine_data.h), 2 of them specific to this row and 14 random ones shared by the family; every command's result or refusal text is compared with the oracle's",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "every result and refusal text equal to the oracle's; numbers are written with six decimals from closed forms the oracle computes with its own math library"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "with the option off no element is greyed; switching it on greys the elements outside the active workset"
+   },
+   {
+    "id": "c2",
+    "text": "the greyed set follows the active workset and an unknown element is never greyed"
+   },
+   {
+    "id": "c3",
+    "text": "the whole worksharing model agrees with the oracle on 14 shared random scripts of 70 commands each, valid and refused alike"
+   }
+  ],
+  "notes": "P2 census69 2026-12-31: test extra::FamCensusSixtyNineGrayInactiveWorksets in dino8-kernel/tests/extra/fam_censussixtynine_tests.cpp, scripts from tools/xo/family_harness/gen_censussixtynine.py (oracle: oracle_censussixtynine.py, a separately written model); clauses c1, c2, c3 all asserted; narrowed to the kernel's own worksharing model, remainder in open row D8-REVIT-SPLITB-0855"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-0540",
+  "split_id": "D8-REVIT-SPLITB-0856",
+  "test": "extra::FamCensusSixtyNineSynchronizeWithSettings",
+  "program": "revit",
+  "statement": "Dino 8 synchronises a user's local changes into the central model with a comment of at most 200 bytes (without control bytes or | ; :) and a choice to relinquish ownership, makes those two choices the stored settings for later plain synchronises, and refuses a bad comment or a user without a local copy, changing nothing and keeping the earlier settings.",
+  "rest": "the dialog with its options, the compact central model option, the save of the local file and conflicts between users",
+  "factory": "collab-cloud",
+  "model": "w",
+  "op": "the kernel's own worksharing model (collab_session_model.h)",
+  "corpus": "fam_censussixtynine_tests.cpp: 18 scripts of commands on the kernel model (data/fam_censussixtynine_data.h), 4 of them specific to this row and 14 random ones shared by the family; every command's result or refusal text is compared with the oracle's",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "every result and refusal text equal to the oracle's; numbers are written with six decimals from closed forms the oracle computes with its own math library"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "a synchronise with a comment records it in the history and, when relinquishing, releases every element the user owns"
+   },
+   {
+    "id": "c2",
+    "text": "a synchronise without relinquish keeps the ownership"
+   },
+   {
+    "id": "c3",
+    "text": "a comment that is over 200 bytes, holds a control byte, | ; or : is refused and the earlier settings stay for the next plain synchronise"
+   },
+   {
+    "id": "c4",
+    "text": "the settings given by a synchronise are used by the next plain synchronise"
+   },
+   {
+    "id": "c5",
+    "text": "the whole worksharing model agrees with the oracle on 14 shared random scripts of 70 commands each, valid and refused alike"
+   }
+  ],
+  "notes": "P2 census69 2026-12-31: test extra::FamCensusSixtyNineSynchronizeWithSettings in dino8-kernel/tests/extra/fam_censussixtynine_tests.cpp, scripts from tools/xo/family_harness/gen_censussixtynine.py (oracle: oracle_censussixtynine.py, a separately written model); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the kernel's own worksharing model, remainder in open row D8-REVIT-SPLITB-0856"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-0541",
+  "split_id": "D8-REVIT-SPLITB-0857",
+  "test": "extra::FamCensusSixtyNineSynchronizeNow",
+  "program": "revit",
+  "statement": "Dino 8 synchronises with the stored settings: a user's pending edits become one new central revision whose history line carries the user, the change count and the stored comment; with no pending edit the revision and history stay as they are; the result names the revision and the count.",
+  "rest": "the network transfer, the merge of other users' changes and the progress and result display",
+  "factory": "collab-cloud",
+  "model": "w",
+  "op": "the kernel's own worksharing model (collab_session_model.h)",
+  "corpus": "fam_censussixtynine_tests.cpp: 18 scripts of commands on the kernel model (data/fam_censussixtynine_data.h), 4 of them specific to this row and 14 random ones shared by the family; every command's result or refusal text is compared with the oracle's",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "every result and refusal text equal to the oracle's; numbers are written with six decimals from closed forms the oracle computes with its own math library"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "pending edits make a new revision with a history line, the stored comment and the stored relinquish choice"
+   },
+   {
+    "id": "c2",
+    "text": "a synchronise with nothing pending keeps revision and history, and still lets go of ownership when the stored choice says so"
+   },
+   {
+    "id": "c3",
+    "text": "the stored settings refuse a bad comment and keep the old ones; a user without a local copy is refused"
+   },
+   {
+    "id": "c4",
+    "text": "two users' synchronises make two revisions in order"
+   },
+   {
+    "id": "c5",
+    "text": "the whole worksharing model agrees with the oracle on 14 shared random scripts of 70 commands each, valid and refused alike"
+   }
+  ],
+  "notes": "P2 census69 2026-12-31: test extra::FamCensusSixtyNineSynchronizeNow in dino8-kernel/tests/extra/fam_censussixtynine_tests.cpp, scripts from tools/xo/family_harness/gen_censussixtynine.py (oracle: oracle_censussixtynine.py, a separately written model); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the kernel's own worksharing model, remainder in open row D8-REVIT-SPLITB-0857"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-0542",
+  "split_id": "D8-REVIT-SPLITB-0858",
+  "test": "extra::FamCensusSixtyNineRelinquishAllMine",
+  "program": "revit",
+  "statement": "Dino 8 releases every element a user owns that has no unsynchronised change, returns how many were released, leaves elements with pending changes and elements of other users owned, and refuses a user without a local copy.",
+  "rest": "the extra release options of a synchronise, the effect on other users' views and borrowed worksets",
+  "factory": "collab-cloud",
+  "model": "w",
+  "op": "the kernel's own worksharing model (collab_session_model.h)",
+  "corpus": "fam_censussixtynine_tests.cpp: 17 scripts of commands on the kernel model (data/fam_censussixtynine_data.h), 3 of them specific to this row and 14 random ones shared by the family; every command's result or refusal text is compared with the oracle's",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "every result and refusal text equal to the oracle's; numbers are written with six decimals from closed forms the oracle computes with its own math library"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "all owned elements without pending changes are released and counted, elements of the other user stay"
+   },
+   {
+    "id": "c2",
+    "text": "an element with a pending change stays owned and is not counted"
+   },
+   {
+    "id": "c3",
+    "text": "a user without a local copy is refused and nothing changes; a user who owns nothing gets zero"
+   },
+   {
+    "id": "c4",
+    "text": "the whole worksharing model agrees with the oracle on 14 shared random scripts of 70 commands each, valid and refused alike"
+   }
+  ],
+  "notes": "P2 census69 2026-12-31: test extra::FamCensusSixtyNineRelinquishAllMine in dino8-kernel/tests/extra/fam_censussixtynine_tests.cpp, scripts from tools/xo/family_harness/gen_censussixtynine.py (oracle: oracle_censussixtynine.py, a separately written model); clauses c1, c2, c3, c4 all asserted; narrowed to the kernel's own worksharing model, remainder in open row D8-REVIT-SPLITB-0858"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-0543",
+  "split_id": "D8-REVIT-SPLITB-0859",
+  "test": "extra::FamCensusSixtyNineShowHistory",
+  "program": "revit",
+  "statement": "Dino 8 lists the central model's synchronisation history as lines revision:user:changes:comment in the order they happened, starting empty, with a line for a saved central file and one for each restore (user empty, zero changes).",
+  "rest": "the history window, its filters, the export of the list and times and dates",
+  "factory": "collab-cloud",
+  "model": "w",
+  "op": "the kernel's own worksharing model (collab_session_model.h)",
+  "corpus": "fam_censussixtynine_tests.cpp: 17 scripts of commands on the kernel model (data/fam_censussixtynine_data.h), 3 of them specific to this row and 14 random ones shared by the family; every command's result or refusal text is compared with the oracle's",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "every result and refusal text equal to the oracle's; numbers are written with six decimals from closed forms the oracle computes with its own math library"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "a new central model has an empty history and each synchronise with changes adds one line in order"
+   },
+   {
+    "id": "c2",
+    "text": "a synchronise with nothing pending adds no line; a restore adds a line with an empty user and zero changes"
+   },
+   {
+    "id": "c3",
+    "text": "saving as a central file starts a new history of one line"
+   },
+   {
+    "id": "c4",
+    "text": "the whole worksharing model agrees with the oracle on 14 shared random scripts of 70 commands each, valid and refused alike"
+   }
+  ],
+  "notes": "P2 census69 2026-12-31: test extra::FamCensusSixtyNineShowHistory in dino8-kernel/tests/extra/fam_censussixtynine_tests.cpp, scripts from tools/xo/family_harness/gen_censussixtynine.py (oracle: oracle_censussixtynine.py, a separately written model); clauses c1, c2, c3, c4 all asserted; narrowed to the kernel's own worksharing model, remainder in open row D8-REVIT-SPLITB-0859"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-0544",
+  "split_id": "D8-REVIT-SPLITB-0860",
+  "test": "extra::FamCensusSixtyNineRestoreBackup",
+  "program": "revit",
+  "statement": "Dino 8 keeps the element values of every revision and restores one of them: the values return, the revision number goes up by one (history line 'restored n'), a revision that is the current one, a later one or never existed is refused, and nothing changes on refusal.",
+  "rest": "the backup folders on disk, choosing a backup by date and the effect on other users' local copies",
+  "factory": "collab-cloud",
+  "model": "w",
+  "op": "the kernel's own worksharing model (collab_session_model.h)",
+  "corpus": "fam_censussixtynine_tests.cpp: 18 scripts of commands on the kernel model (data/fam_censussixtynine_data.h), 4 of them specific to this row and 14 random ones shared by the family; every command's result or refusal text is compared with the oracle's",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "every result and refusal text equal to the oracle's; numbers are written with six decimals from closed forms the oracle computes with its own math library"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "restoring revision 1 or 2 returns the values of that revision as a new latest revision"
+   },
+   {
+    "id": "c2",
+    "text": "the current revision, a later one and revision 0 are refused"
+   },
+   {
+    "id": "c3",
+    "text": "an element added after the restored revision returns to value zero"
+   },
+   {
+    "id": "c4",
+    "text": "a restored element counts as changed centrally for an older copy, and a restore itself can be restored"
+   },
+   {
+    "id": "c5",
+    "text": "the whole worksharing model agrees with the oracle on 14 shared random scripts of 70 commands each, valid and refused alike"
+   }
+  ],
+  "notes": "P2 census69 2026-12-31: test extra::FamCensusSixtyNineRestoreBackup in dino8-kernel/tests/extra/fam_censussixtynine_tests.cpp, scripts from tools/xo/family_harness/gen_censussixtynine.py (oracle: oracle_censussixtynine.py, a separately written model); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the kernel's own worksharing model, remainder in open row D8-REVIT-SPLITB-0860"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-0545",
+  "split_id": "D8-REVIT-SPLITB-0861",
+  "test": "extra::FamCensusSixtyNineEditingRequests",
+  "program": "revit",
+  "statement": "Dino 8 lists the pending requests for the elements a user owns as element:requester pairs in the order they were placed, only for elements that user currently owns, and the list follows grants, denials and releases.",
+  "rest": "the window with its columns, the notification to the owner and live updating",
+  "factory": "collab-cloud",
+  "model": "w",
+  "op": "the kernel's own worksharing model (collab_session_model.h)",
+  "corpus": "fam_censussixtynine_tests.cpp: 17 scripts of commands on the kernel model (data/fam_censussixtynine_data.h), 3 of them specific to this row and 14 random ones shared by the family; every command's result or refusal text is compared with the oracle's",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "every result and refusal text equal to the oracle's; numbers are written with six decimals from closed forms the oracle computes with its own math library"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the list holds the requests for the owner's elements in placement order and nothing for other owners"
+   },
+   {
+    "id": "c2",
+    "text": "several requesters on one element are kept in placement order and an empty list is empty text"
+   },
+   {
+    "id": "c3",
+    "text": "a release, a grant and a denial remove the entries they settle"
+   },
+   {
+    "id": "c4",
+    "text": "the whole worksharing model agrees with the oracle on 14 shared random scripts of 70 commands each, valid and refused alike"
+   }
+  ],
+  "notes": "P2 census69 2026-12-31: test extra::FamCensusSixtyNineEditingRequests in dino8-kernel/tests/extra/fam_censussixtynine_tests.cpp, scripts from tools/xo/family_harness/gen_censussixtynine.py (oracle: oracle_censussixtynine.py, a separately written model); clauses c1, c2, c3, c4 all asserted; narrowed to the kernel's own worksharing model, remainder in open row D8-REVIT-SPLITB-0861"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-0546",
+  "split_id": "D8-REVIT-SPLITB-0862",
+  "test": "extra::FamCensusSixtyNinePlaceRequest",
+  "program": "revit",
+  "statement": "Dino 8 lets a user place a request for an element owned by someone else, returning the owner; it refuses an unowned element, one's own element, a repeated request, an unknown element and a user without a local copy, each with a message.",
+  "rest": "sending the request to the person, waiting for the answer and the edit that follows",
+  "factory": "collab-cloud",
+  "model": "w",
+  "op": "the kernel's own worksharing model (collab_session_model.h)",
+  "corpus": "fam_censussixtynine_tests.cpp: 16 scripts of commands on the kernel model (data/fam_censussixtynine_data.h), 2 of them specific to this row and 14 random ones shared by the family; every command's result or refusal text is compared with the oracle's",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "every result and refusal text equal to the oracle's; numbers are written with six decimals from closed forms the oracle computes with its own math library"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "a request on another user's element succeeds and names the owner"
+   },
+   {
+    "id": "c2",
+    "text": "unowned, own, repeated and unknown element requests and a user without a local copy are refused"
+   },
+   {
+    "id": "c3",
+    "text": "the whole worksharing model agrees with the oracle on 14 shared random scripts of 70 commands each, valid and refused alike"
+   }
+  ],
+  "notes": "P2 census69 2026-12-31: test extra::FamCensusSixtyNinePlaceRequest in dino8-kernel/tests/extra/fam_censussixtynine_tests.cpp, scripts from tools/xo/family_harness/gen_censussixtynine.py (oracle: oracle_censussixtynine.py, a separately written model); clauses c1, c2, c3 all asserted; narrowed to the kernel's own worksharing model, remainder in open row D8-REVIT-SPLITB-0862"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-0547",
+  "split_id": "D8-REVIT-SPLITB-0863",
+  "test": "extra::FamCensusSixtyNineGrantRequest",
+  "program": "revit",
+  "statement": "Dino 8 lets the owner grant a request: ownership passes to the requester and the request goes; other requests on the element stay and now address the new owner; it refuses a wrong owner, a missing request, an unknown element and an owner whose change on the element is not yet synchronised.",
+  "rest": "the messages other people see, the work done by the new owner and the handling of simultaneous requests",
+  "factory": "collab-cloud",
+  "model": "w",
+  "op": "the kernel's own worksharing model (collab_session_model.h)",
+  "corpus": "fam_censussixtynine_tests.cpp: 18 scripts of commands on the kernel model (data/fam_censussixtynine_data.h), 4 of them specific to this row and 14 random ones shared by the family; every command's result or refusal text is compared with the oracle's",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "every result and refusal text equal to the oracle's; numbers are written with six decimals from closed forms the oracle computes with its own math library"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "granting passes ownership, removes the request and leaves other requests addressed to the new owner"
+   },
+   {
+    "id": "c2",
+    "text": "a wrong owner, a missing request and an unknown element are refused"
+   },
+   {
+    "id": "c3",
+    "text": "an owner with an unsynchronised change must synchronise before granting"
+   },
+   {
+    "id": "c4",
+    "text": "a second user owning an element with an unsynchronised change must also synchronise before granting"
+   },
+   {
+    "id": "c5",
+    "text": "the whole worksharing model agrees with the oracle on 14 shared random scripts of 70 commands each, valid and refused alike"
+   }
+  ],
+  "notes": "P2 census69 2026-12-31: test extra::FamCensusSixtyNineGrantRequest in dino8-kernel/tests/extra/fam_censussixtynine_tests.cpp, scripts from tools/xo/family_harness/gen_censussixtynine.py (oracle: oracle_censussixtynine.py, a separately written model); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the kernel's own worksharing model, remainder in open row D8-REVIT-SPLITB-0863"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-0548",
+  "split_id": "D8-REVIT-SPLITB-0864",
+  "test": "extra::FamCensusSixtyNineDenyRequest",
+  "program": "revit",
+  "statement": "Dino 8 lets the owner deny a request: the request is removed and ownership stays; it refuses a wrong owner, a missing request, an unknown element and a repeated denial.",
+  "rest": "the notice sent to the requester and any reason text",
+  "factory": "collab-cloud",
+  "model": "w",
+  "op": "the kernel's own worksharing model (collab_session_model.h)",
+  "corpus": "fam_censussixtynine_tests.cpp: 17 scripts of commands on the kernel model (data/fam_censussixtynine_data.h), 3 of them specific to this row and 14 random ones shared by the family; every command's result or refusal text is compared with the oracle's",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "every result and refusal text equal to the oracle's; numbers are written with six decimals from closed forms the oracle computes with its own math library"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "denying removes only the named request and keeps the owner"
+   },
+   {
+    "id": "c2",
+    "text": "a repeated denial, a wrong owner and an unknown element are refused"
+   },
+   {
+    "id": "c3",
+    "text": "after a denial the same user may place the request again"
+   },
+   {
+    "id": "c4",
+    "text": "the whole worksharing model agrees with the oracle on 14 shared random scripts of 70 commands each, valid and refused alike"
+   }
+  ],
+  "notes": "P2 census69 2026-12-31: test extra::FamCensusSixtyNineDenyRequest in dino8-kernel/tests/extra/fam_censussixtynine_tests.cpp, scripts from tools/xo/family_harness/gen_censussixtynine.py (oracle: oracle_censussixtynine.py, a separately written model); clauses c1, c2, c3, c4 all asserted; narrowed to the kernel's own worksharing model, remainder in open row D8-REVIT-SPLITB-0864"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-0549",
+  "split_id": "D8-REVIT-SPLITB-0865",
+  "test": "extra::FamCensusSixtyNineWorksharingDisplayOptions",
+  "program": "revit",
+  "statement": "Dino 8 colours an element by one of four display modes: off gives none, owners gives the colour of the owner's place in the order users made local copies (six colours repeating) or the free colour when unowned, checkout gives the colour for free, mine or others relative to a viewer, and worksets gives the colour of the workset's place in the list; an unknown mode, element or viewer is refused.",
+  "rest": "the colours of the reference application, the model updates mode, the legend and the drawing of the colours",
+  "factory": "collab-cloud",
+  "model": "w",
+  "op": "the kernel's own worksharing model (collab_session_model.h)",
+  "corpus": "fam_censussixtynine_tests.cpp: 18 scripts of commands on the kernel model (data/fam_censussixtynine_data.h), 4 of them specific to this row and 14 random ones shared by the family; every command's result or refusal text is compared with the oracle's",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "every result and refusal text equal to the oracle's; numbers are written with six decimals from closed forms the oracle computes with its own math library"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "display off gives none; an unknown mode is refused and keeps the mode"
+   },
+   {
+    "id": "c2",
+    "text": "owners mode colours by the owner's place among the local copies and unowned elements get the free colour"
+   },
+   {
+    "id": "c3",
+    "text": "checkout mode colours free, mine and others relative to the viewer and refuses a viewer without a local copy"
+   },
+   {
+    "id": "c4",
+    "text": "worksets mode colours by the place of the workset in the list"
+   },
+   {
+    "id": "c5",
+    "text": "the whole worksharing model agrees with the oracle on 14 shared random scripts of 70 commands each, valid and refused alike"
+   }
+  ],
+  "notes": "P2 census69 2026-12-31: test extra::FamCensusSixtyNineWorksharingDisplayOptions in dino8-kernel/tests/extra/fam_censussixtynine_tests.cpp, scripts from tools/xo/family_harness/gen_censussixtynine.py (oracle: oracle_censussixtynine.py, a separately written model); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the kernel's own worksharing model, remainder in open row D8-REVIT-SPLITB-0865"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-0554",
+  "split_id": "D8-REVIT-SPLITB-0866",
+  "test": "extra::FamCensusSixtyNineWorksharingDisplaySettings",
+  "program": "revit",
+  "statement": "Dino 8 keeps three settable colours (free, mine, others) for the checkout display, accepting only a # and six hex digits, storing them in lower case, refusing another slot or form with a message, and using them at once in the checkout display.",
+  "rest": "the dialog, the colours of the other display modes and how the colours are drawn",
+  "factory": "collab-cloud",
+  "model": "w",
+  "op": "the kernel's own worksharing model (collab_session_model.h)",
+  "corpus": "fam_censussixtynine_tests.cpp: 17 scripts of commands on the kernel model (data/fam_censussixtynine_data.h), 3 of them specific to this row and 14 random ones shared by the family; every command's result or refusal text is compared with the oracle's",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "every result and refusal text equal to the oracle's; numbers are written with six decimals from closed forms the oracle computes with its own math library"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "a valid colour is stored in lower case for each slot and shows in the checkout display"
+   },
+   {
+    "id": "c2",
+    "text": "another slot, a missing hash, wrong length, non-hex digit and short text are refused and the old colour stays"
+   },
+   {
+    "id": "c3",
+    "text": "every hex digit class is accepted: digits, lower and upper case letters at both ends"
+   },
+   {
+    "id": "c4",
+    "text": "the whole worksharing model agrees with the oracle on 14 shared random scripts of 70 commands each, valid and refused alike"
+   }
+  ],
+  "notes": "P2 census69 2026-12-31: test extra::FamCensusSixtyNineWorksharingDisplaySettings in dino8-kernel/tests/extra/fam_censussixtynine_tests.cpp, scripts from tools/xo/family_harness/gen_censussixtynine.py (oracle: oracle_censussixtynine.py, a separately written model); clauses c1, c2, c3, c4 all asserted; narrowed to the kernel's own worksharing model, remainder in open row D8-REVIT-SPLITB-0866"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-0563",
+  "split_id": "D8-REVIT-SPLITB-0867",
+  "test": "extra::FamCensusSixtyNineSaveAsCentral",
+  "program": "revit",
+  "statement": "Dino 8 saves the current model as a central file at a path: the path must be valid and different from the current central path, the model becomes a started model (network when it was not) with revision 1, a single history line, no owners and no requests or local copies, and its worksets and elements stay.",
+  "rest": "writing the file, the folder permissions and the first local copies made from it",
+  "factory": "collab-cloud",
+  "model": "w",
+  "op": "the kernel's own worksharing model (collab_session_model.h)",
+  "corpus": "fam_censussixtynine_tests.cpp: 18 scripts of commands on the kernel model (data/fam_censussixtynine_data.h), 4 of them specific to this row and 14 random ones shared by the family; every command's result or refusal text is compared with the oracle's",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "every result and refusal text equal to the oracle's; numbers are written with six decimals from closed forms the oracle computes with its own math library"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "saving from a started model keeps worksets and elements, clears ownership and local copies and resets the revision"
+   },
+   {
+    "id": "c2",
+    "text": "the same path, an empty path and a control byte are refused and the model is unchanged"
+   },
+   {
+    "id": "c3",
+    "text": "saving as central from a stand-alone model starts a network central file"
+   },
+   {
+    "id": "c4",
+    "text": "requests, the open set, the last-viewed record and the active workset are cleared or kept as stated, and the first backup holds the saved values"
+   },
+   {
+    "id": "c5",
+    "text": "the whole worksharing model agrees with the oracle on 14 shared random scripts of 70 commands each, valid and refused alike"
+   }
+  ],
+  "notes": "P2 census69 2026-12-31: test extra::FamCensusSixtyNineSaveAsCentral in dino8-kernel/tests/extra/fam_censussixtynine_tests.cpp, scripts from tools/xo/family_harness/gen_censussixtynine.py (oracle: oracle_censussixtynine.py, a separately written model); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the kernel's own worksharing model, remainder in open row D8-REVIT-SPLITB-0867"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-0564",
+  "split_id": "D8-REVIT-SPLITB-0868",
+  "test": "extra::FamCensusSixtyNineCreateNewLocal",
+  "program": "revit",
+  "statement": "Dino 8 makes a named local copy of the central model that remembers the central revision at the time; a user name is 1 to 64 bytes without control bytes or separators and has only one local copy; a not started model refuses.",
+  "rest": "copying the file to the user's disk, naming the file and the opening that follows",
+  "factory": "collab-cloud",
+  "model": "w",
+  "op": "the kernel's own worksharing model (collab_session_model.h)",
+  "corpus": "fam_censussixtynine_tests.cpp: 16 scripts of commands on the kernel model (data/fam_censussixtynine_data.h), 2 of them specific to this row and 14 random ones shared by the family; every command's result or refusal text is compared with the oracle's",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "every result and refusal text equal to the oracle's; numbers are written with six decimals from closed forms the oracle computes with its own math library"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "a local copy remembers the revision it was made at and the list names the users in order"
+   },
+   {
+    "id": "c2",
+    "text": "a repeated, empty, over-long or separator user name is refused"
+   },
+   {
+    "id": "c3",
+    "text": "the whole worksharing model agrees with the oracle on 14 shared random scripts of 70 commands each, valid and refused alike"
+   }
+  ],
+  "notes": "P2 census69 2026-12-31: test extra::FamCensusSixtyNineCreateNewLocal in dino8-kernel/tests/extra/fam_censussixtynine_tests.cpp, scripts from tools/xo/family_harness/gen_censussixtynine.py (oracle: oracle_censussixtynine.py, a separately written model); clauses c1, c2, c3 all asserted; narrowed to the kernel's own worksharing model, remainder in open row D8-REVIT-SPLITB-0868"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-0565",
+  "split_id": "D8-REVIT-SPLITB-0869",
+  "test": "extra::FamCensusSixtyNineDetachFromCentral",
+  "program": "revit",
+  "statement": "Dino 8 detaches a model from its central file into a stand-alone model that is off, has no owners, history or local copies, restarts at revision 1, carries the detaching user's local values and keeps its elements; an unknown user or option is refused.",
+  "rest": "the file written, the prompt text, the effect on the original central file and other users",
+  "factory": "collab-cloud",
+  "model": "w",
+  "op": "the kernel's own worksharing model (collab_session_model.h)",
+  "corpus": "fam_censussixtynine_tests.cpp: 17 scripts of commands on the kernel model (data/fam_censussixtynine_data.h), 3 of them specific to this row and 14 random ones shared by the family; every command's result or refusal text is compared with the oracle's",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "every result and refusal text equal to the oracle's; numbers are written with six decimals from closed forms the oracle computes with its own math library"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the detached model is off, carries the user's pending value and has no history or locals"
+   },
+   {
+    "id": "c2",
+    "text": "an unknown user or option is refused and the model stays started"
+   },
+   {
+    "id": "c3",
+    "text": "a stand-alone model refuses collaboration operations until it is started or saved as central"
+   },
+   {
+    "id": "c4",
+    "text": "the whole worksharing model agrees with the oracle on 14 shared random scripts of 70 commands each, valid and refused alike"
+   }
+  ],
+  "notes": "P2 census69 2026-12-31: test extra::FamCensusSixtyNineDetachFromCentral in dino8-kernel/tests/extra/fam_censussixtynine_tests.cpp, scripts from tools/xo/family_harness/gen_censussixtynine.py (oracle: oracle_censussixtynine.py, a separately written model); clauses c1, c2, c3, c4 all asserted; narrowed to the kernel's own worksharing model, remainder in open row D8-REVIT-SPLITB-0869"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-0566",
+  "split_id": "D8-REVIT-SPLITB-0870",
+  "test": "extra::FamCensusSixtyNineDetachPreserveWorksets",
+  "program": "revit",
+  "statement": "Dino 8 detaches with the preserve option so that the stand-alone model keeps its worksets and each element's workset, and the active workset is kept.",
+  "rest": "the file written, the prompt text, the effect on the original central file and other users",
+  "factory": "collab-cloud",
+  "model": "w",
+  "op": "the kernel's own worksharing model (collab_session_model.h)",
+  "corpus": "fam_censussixtynine_tests.cpp: 17 scripts of commands on the kernel model (data/fam_censussixtynine_data.h), 3 of them specific to this row and 14 random ones shared by the family; every command's result or refusal text is compared with the oracle's",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "every result and refusal text equal to the oracle's; numbers are written with six decimals from closed forms the oracle computes with its own math library"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the worksets, each element's workset and the active workset are kept"
+   },
+   {
+    "id": "c2",
+    "text": "the elements and values of the detaching user show in the preserved model"
+   },
+   {
+    "id": "c3",
+    "text": "the active workset is kept for new elements"
+   },
+   {
+    "id": "c4",
+    "text": "the whole worksharing model agrees with the oracle on 14 shared random scripts of 70 commands each, valid and refused alike"
+   }
+  ],
+  "notes": "P2 census69 2026-12-31: test extra::FamCensusSixtyNineDetachPreserveWorksets in dino8-kernel/tests/extra/fam_censussixtynine_tests.cpp, scripts from tools/xo/family_harness/gen_censussixtynine.py (oracle: oracle_censussixtynine.py, a separately written model); clauses c1, c2, c3, c4 all asserted; narrowed to the kernel's own worksharing model, remainder in open row D8-REVIT-SPLITB-0870"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-0567",
+  "split_id": "D8-REVIT-SPLITB-0871",
+  "test": "extra::FamCensusSixtyNineDetachDiscardWorksets",
+  "program": "revit",
+  "statement": "Dino 8 detaches with the discard option so that the stand-alone model has the single default workset and every element belongs to it.",
+  "rest": "the file written, the prompt text, the effect on the original central file and other users",
+  "factory": "collab-cloud",
+  "model": "w",
+  "op": "the kernel's own worksharing model (collab_session_model.h)",
+  "corpus": "fam_censussixtynine_tests.cpp: 17 scripts of commands on the kernel model (data/fam_censussixtynine_data.h), 3 of them specific to this row and 14 random ones shared by the family; every command's result or refusal text is compared with the oracle's",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "every result and refusal text equal to the oracle's; numbers are written with six decimals from closed forms the oracle computes with its own math library"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "one default workset remains and all elements belong to it"
+   },
+   {
+    "id": "c2",
+    "text": "the values of the detaching user are kept"
+   },
+   {
+    "id": "c3",
+    "text": "new elements join the one remaining workset"
+   },
+   {
+    "id": "c4",
+    "text": "the whole worksharing model agrees with the oracle on 14 shared random scripts of 70 commands each, valid and refused alike"
+   }
+  ],
+  "notes": "P2 census69 2026-12-31: test extra::FamCensusSixtyNineDetachDiscardWorksets in dino8-kernel/tests/extra/fam_censussixtynine_tests.cpp, scripts from tools/xo/family_harness/gen_censussixtynine.py (oracle: oracle_censussixtynine.py, a separately written model); clauses c1, c2, c3, c4 all asserted; narrowed to the kernel's own worksharing model, remainder in open row D8-REVIT-SPLITB-0871"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-0570",
+  "split_id": "D8-REVIT-SPLITB-0872",
+  "test": "extra::FamCensusSixtyNineOpenNewLocal",
+  "program": "revit",
+  "statement": "Dino 8 opens with the new-local option by making a local copy for the named user and opening every workset; a repeated or invalid user name is refused and opens nothing.",
+  "rest": "the file copy, the naming of the local file and the user interface",
+  "factory": "collab-cloud",
+  "model": "w",
+  "op": "the kernel's own worksharing model (collab_session_model.h)",
+  "corpus": "fam_censussixtynine_tests.cpp: 16 scripts of commands on the kernel model (data/fam_censussixtynine_data.h), 2 of them specific to this row and 14 random ones shared by the family; every command's result or refusal text is compared with the oracle's",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "every result and refusal text equal to the oracle's; numbers are written with six decimals from closed forms the oracle computes with its own math library"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the option makes the copy and opens all worksets in workset order"
+   },
+   {
+    "id": "c2",
+    "text": "an existing user, an empty name and a not started model are refused"
+   },
+   {
+    "id": "c3",
+    "text": "the whole worksharing model agrees with the oracle on 14 shared random scripts of 70 commands each, valid and refused alike"
+   }
+  ],
+  "notes": "P2 census69 2026-12-31: test extra::FamCensusSixtyNineOpenNewLocal in dino8-kernel/tests/extra/fam_censussixtynine_tests.cpp, scripts from tools/xo/family_harness/gen_censussixtynine.py (oracle: oracle_censussixtynine.py, a separately written model); clauses c1, c2, c3 all asserted; narrowed to the kernel's own worksharing model, remainder in open row D8-REVIT-SPLITB-0872"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-0574",
+  "split_id": "D8-REVIT-SPLITB-0873",
+  "test": "extra::FamCensusSixtyNineSaveReminderInterval",
+  "program": "revit",
+  "statement": "Dino 8 keeps a save reminder interval that accepts only 0 (off), 15, 30, 60 or 120 minutes, starts at 30, and reports a save as due when the interval is above zero and the minutes since the last save reach it.",
+  "rest": "the dialog drawn at the due moment and the clock",
+  "factory": "collab-cloud",
+  "model": "w",
+  "op": "the kernel's own worksharing model (collab_session_model.h)",
+  "corpus": "fam_censussixtynine_tests.cpp: 16 scripts of commands on the kernel model (data/fam_censussixtynine_data.h), 2 of them specific to this row and 14 random ones shared by the family; every command's result or refusal text is compared with the oracle's",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "every result and refusal text equal to the oracle's; numbers are written with six decimals from closed forms the oracle computes with its own math library"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the five declared values are accepted and a refused value keeps the interval"
+   },
+   {
+    "id": "c2",
+    "text": "a save is due exactly from the interval on, never when off, and the start value is 30"
+   },
+   {
+    "id": "c3",
+    "text": "the whole worksharing model agrees with the oracle on 14 shared random scripts of 70 commands each, valid and refused alike"
+   }
+  ],
+  "notes": "P2 census69 2026-12-31: test extra::FamCensusSixtyNineSaveReminderInterval in dino8-kernel/tests/extra/fam_censussixtynine_tests.cpp, scripts from tools/xo/family_harness/gen_censussixtynine.py (oracle: oracle_censussixtynine.py, a separately written model); clauses c1, c2, c3 all asserted; narrowed to the kernel's own worksharing model, remainder in open row D8-REVIT-SPLITB-0873"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-0575",
+  "split_id": "D8-REVIT-SPLITB-0874",
+  "test": "extra::FamCensusSixtyNineSynchronizeReminderInterval",
+  "program": "revit",
+  "statement": "Dino 8 keeps a synchronise reminder interval that accepts only 0 (off), 30, 60, 120 or 240 minutes, starts at 60, and reports a synchronise as due when the interval is above zero and the minutes since the last synchronise reach it.",
+  "rest": "the dialog drawn at the due moment and the clock",
+  "factory": "collab-cloud",
+  "model": "w",
+  "op": "the kernel's own worksharing model (collab_session_model.h)",
+  "corpus": "fam_censussixtynine_tests.cpp: 16 scripts of commands on the kernel model (data/fam_censussixtynine_data.h), 2 of them specific to this row and 14 random ones shared by the family; every command's result or refusal text is compared with the oracle's",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "every result and refusal text equal to the oracle's; numbers are written with six decimals from closed forms the oracle computes with its own math library"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the five declared values are accepted and a refused value keeps the interval"
+   },
+   {
+    "id": "c2",
+    "text": "a synchronise is due exactly from the interval on, never when off, and the start value is 60"
+   },
+   {
+    "id": "c3",
+    "text": "the whole worksharing model agrees with the oracle on 14 shared random scripts of 70 commands each, valid and refused alike"
+   }
+  ],
+  "notes": "P2 census69 2026-12-31: test extra::FamCensusSixtyNineSynchronizeReminderInterval in dino8-kernel/tests/extra/fam_censussixtynine_tests.cpp, scripts from tools/xo/family_harness/gen_censussixtynine.py (oracle: oracle_censussixtynine.py, a separately written model); clauses c1, c2, c3 all asserted; narrowed to the kernel's own worksharing model, remainder in open row D8-REVIT-SPLITB-0874"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-0576",
+  "split_id": "D8-REVIT-SPLITB-0875",
+  "test": "extra::FamCensusSixtyNineMakeElementsEditable",
+  "program": "revit",
+  "statement": "Dino 8 gives a user ownership of an element when it is free and the user's local copy is as new as the element's last change; it is idempotent for the owner and refuses another user's element, an element changed in the central model since the copy, an unknown element and a user without a local copy.",
+  "rest": "the dialog that asks, the borrowing of whole worksets and the effect on the drawing",
+  "factory": "collab-cloud",
+  "model": "w",
+  "op": "the kernel's own worksharing model (collab_session_model.h)",
+  "corpus": "fam_censussixtynine_tests.cpp: 19 scripts of commands on the kernel model (data/fam_censussixtynine_data.h), 5 of them specific to this row and 14 random ones shared by the family; every command's result or refusal text is compared with the oracle's",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "every result and refusal text equal to the oracle's; numbers are written with six decimals from closed forms the oracle computes with its own math library"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "a free element becomes owned, repeating is accepted and the owner list shows it"
+   },
+   {
+    "id": "c2",
+    "text": "another user's element, an unknown element and a user without a copy are refused"
+   },
+   {
+    "id": "c3",
+    "text": "an element changed centrally after the local copy was made needs a synchronise first, and then works"
+   },
+   {
+    "id": "c4",
+    "text": "an element added after the copy was made is as new as the copy only when added before it"
+   },
+   {
+    "id": "c5",
+    "text": "an element added at a later revision is newer than an older local copy"
+   },
+   {
+    "id": "c6",
+    "text": "the whole worksharing model agrees with the oracle on 14 shared random scripts of 70 commands each, valid and refused alike"
+   }
+  ],
+  "notes": "P2 census69 2026-12-31: test extra::FamCensusSixtyNineMakeElementsEditable in dino8-kernel/tests/extra/fam_censussixtynine_tests.cpp, scripts from tools/xo/family_harness/gen_censussixtynine.py (oracle: oracle_censussixtynine.py, a separately written model); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the kernel's own worksharing model, remainder in open row D8-REVIT-SPLITB-0875"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-0577",
+  "split_id": "D8-REVIT-SPLITB-0876",
+  "test": "extra::FamCensusSixtyNineElementOwnership",
+  "program": "revit",
+  "statement": "Dino 8 reports which user owns an element, or none, through its life: free at first, the user after make-editable, the requester after a grant, none after a release, a restore or a synchronise with relinquish; an unknown element reports none.",
+  "rest": "colouring by owner and the properties display",
+  "factory": "collab-cloud",
+  "model": "w",
+  "op": "the kernel's own worksharing model (collab_session_model.h)",
+  "corpus": "fam_censussixtynine_tests.cpp: 16 scripts of commands on the kernel model (data/fam_censussixtynine_data.h), 2 of them specific to this row and 14 random ones shared by the family; every command's result or refusal text is compared with the oracle's",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "every result and refusal text equal to the oracle's; numbers are written with six decimals from closed forms the oracle computes with its own math library"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the owner follows make-editable, grant and release"
+   },
+   {
+    "id": "c2",
+    "text": "a synchronise with relinquish releases and a plain one keeps"
+   },
+   {
+    "id": "c3",
+    "text": "the whole worksharing model agrees with the oracle on 14 shared random scripts of 70 commands each, valid and refused alike"
+   }
+  ],
+  "notes": "P2 census69 2026-12-31: test extra::FamCensusSixtyNineElementOwnership in dino8-kernel/tests/extra/fam_censussixtynine_tests.cpp, scripts from tools/xo/family_harness/gen_censussixtynine.py (oracle: oracle_censussixtynine.py, a separately written model); clauses c1, c2, c3 all asserted; narrowed to the kernel's own worksharing model, remainder in open row D8-REVIT-SPLITB-0876"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-0593",
+  "split_id": "D8-REVIT-SPLITB-0877",
+  "test": "extra::FamCensusSixtyNineCentralFilePath",
+  "program": "revit",
+  "statement": "Dino 8 reports the central file path as the mode word and the trimmed path, off when not started, and a new path after save-as-central.",
+  "rest": "the file dialog, relative and network path forms and path length limits of operating systems",
+  "factory": "collab-cloud",
+  "model": "w",
+  "op": "the kernel's own worksharing model (collab_session_model.h)",
+  "corpus": "fam_censussixtynine_tests.cpp: 17 scripts of commands on the kernel model (data/fam_censussixtynine_data.h), 3 of them specific to this row and 14 random ones shared by the family; every command's result or refusal text is compared with the oracle's",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "every result and refusal text equal to the oracle's; numbers are written with six decimals from closed forms the oracle computes with its own math library"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the path is the trimmed text given at the start in either mode and off before it"
+   },
+   {
+    "id": "c2",
+    "text": "a new central path replaces it and keeps the mode"
+   },
+   {
+    "id": "c3",
+    "text": "the cloud mode path is reported with the cloud word"
+   },
+   {
+    "id": "c4",
+    "text": "the whole worksharing model agrees with the oracle on 14 shared random scripts of 70 commands each, valid and refused alike"
+   }
+  ],
+  "notes": "P2 census69 2026-12-31: test extra::FamCensusSixtyNineCentralFilePath in dino8-kernel/tests/extra/fam_censussixtynine_tests.cpp, scripts from tools/xo/family_harness/gen_censussixtynine.py (oracle: oracle_censussixtynine.py, a separately written model); clauses c1, c2, c3, c4 all asserted; narrowed to the kernel's own worksharing model, remainder in open row D8-REVIT-SPLITB-0877"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-0594",
+  "split_id": "D8-REVIT-SPLITB-0878",
+  "test": "extra::FamCensusSixtyNineRelinquishOwnership",
+  "program": "revit",
+  "statement": "Dino 8 lets an owner release one element, which becomes free for others; it refuses a user who is not the owner, an element with an unsynchronised change, an unknown element and a user without a local copy.",
+  "rest": "releasing borrowed worksets and notices to the others",
+  "factory": "collab-cloud",
+  "model": "w",
+  "op": "the kernel's own worksharing model (collab_session_model.h)",
+  "corpus": "fam_censussixtynine_tests.cpp: 17 scripts of commands on the kernel model (data/fam_censussixtynine_data.h), 3 of them specific to this row and 14 random ones shared by the family; every command's result or refusal text is compared with the oracle's",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "every result and refusal text equal to the oracle's; numbers are written with six decimals from closed forms the oracle computes with its own math library"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the owner releases and another user can then take it"
+   },
+   {
+    "id": "c2",
+    "text": "a non-owner, an unknown element, a free element and an unknown user are refused"
+   },
+   {
+    "id": "c3",
+    "text": "an element with a pending change must be synchronised first"
+   },
+   {
+    "id": "c4",
+    "text": "the whole worksharing model agrees with the oracle on 14 shared random scripts of 70 commands each, valid and refused alike"
+   }
+  ],
+  "notes": "P2 census69 2026-12-31: test extra::FamCensusSixtyNineRelinquishOwnership in dino8-kernel/tests/extra/fam_censussixtynine_tests.cpp, scripts from tools/xo/family_harness/gen_censussixtynine.py (oracle: oracle_censussixtynine.py, a separately written model); clauses c1, c2, c3, c4 all asserted; narrowed to the kernel's own worksharing model, remainder in open row D8-REVIT-SPLITB-0878"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-0595",
+  "split_id": "D8-REVIT-SPLITB-0879",
+  "test": "extra::FamCensusSixtyNineCentralModel",
+  "program": "revit",
+  "statement": "Dino 8 treats the central model as the shared master: element values change in it only by a synchronise or a restore; a user's pending edit shows in that user's own view but not in the central value; an edit needs ownership.",
+  "rest": "the file on disk, the loss of the central file and the rules of who may open it",
+  "factory": "collab-cloud",
+  "model": "w",
+  "op": "the kernel's own worksharing model (collab_session_model.h)",
+  "corpus": "fam_censussixtynine_tests.cpp: 17 scripts of commands on the kernel model (data/fam_censussixtynine_data.h), 3 of them specific to this row and 14 random ones shared by the family; every command's result or refusal text is compared with the oracle's",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "every result and refusal text equal to the oracle's; numbers are written with six decimals from closed forms the oracle computes with its own math library"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "a pending edit shows locally and reaches the central value only at a synchronise"
+   },
+   {
+    "id": "c2",
+    "text": "an edit without ownership, of an unknown element or by an unknown user is refused"
+   },
+   {
+    "id": "c3",
+    "text": "a second edit of the same element before a synchronise replaces the first"
+   },
+   {
+    "id": "c4",
+    "text": "the whole worksharing model agrees with the oracle on 14 shared random scripts of 70 commands each, valid and refused alike"
+   }
+  ],
+  "notes": "P2 census69 2026-12-31: test extra::FamCensusSixtyNineCentralModel in dino8-kernel/tests/extra/fam_censussixtynine_tests.cpp, scripts from tools/xo/family_harness/gen_censussixtynine.py (oracle: oracle_censussixtynine.py, a separately written model); clauses c1, c2, c3, c4 all asserted; narrowed to the kernel's own worksharing model, remainder in open row D8-REVIT-SPLITB-0879"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-0587",
+  "split_id": "D8-REVIT-SPLITB-0880",
+  "test": "extra::FamCensusSixtyNineCreateIssue",
+  "program": "revit",
+  "statement": "Dino 8 creates an issue with a title (1 to 64 bytes, no control bytes or separators) on an element number, a named view, a point of a sheet or a point of a model, numbering issues i1, i2 in order; a bad title, an unknown kind, a sheet that was not published and bad numbers are refused with a message.",
+  "rest": "the dialog, the assignee, status workflow, the snapshot of the view and the sync with a cloud service",
+  "factory": "collab-cloud",
+  "model": "p",
+  "op": "the kernel's own project-store model (collab_session_model.h)",
+  "corpus": "fam_censussixtynine_tests.cpp: 17 scripts of commands on the kernel model (data/fam_censussixtynine_data.h), 3 of them specific to this row and 14 random ones shared by the family; every command's result or refusal text is compared with the oracle's",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "every result and refusal text equal to the oracle's; numbers are written with six decimals from closed forms the oracle computes with its own math library"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "an issue on each kind of place is made, numbered in order and the log starts with created"
+   },
+   {
+    "id": "c2",
+    "text": "a bad title, unknown kind, unknown sheet, element number of zero and bad coordinates are refused and the numbering is not used up"
+   },
+   {
+    "id": "c3",
+    "text": "an unknown issue reference is refused"
+   },
+   {
+    "id": "c4",
+    "text": "the whole project-store model agrees with the oracle on 14 shared random scripts of 70 commands each, valid and refused alike"
+   }
+  ],
+  "notes": "P2 census69 2026-12-31: test extra::FamCensusSixtyNineCreateIssue in dino8-kernel/tests/extra/fam_censussixtynine_tests.cpp, scripts from tools/xo/family_harness/gen_censussixtynine.py (oracle: oracle_censussixtynine.py, a separately written model); clauses c1, c2, c3, c4 all asserted; narrowed to the kernel's own project-store model, remainder in open row D8-REVIT-SPLITB-0880"
+ },
+ {
+  "id": "D8-FORMA-CENSUS-0031",
+  "split_id": "D8-FORMA-SPLITB-0881",
+  "test": "extra::FamCensusSixtyNineIssuePushpins",
+  "program": "forma",
+  "statement": "Dino 8 places an issue pushpin at a point on a published sheet (sheet number and x, y) or at a point in a model (x, y, z) and gives back that place as text when the issue is reopened, with the numbers written with at most six decimals; an unpublished sheet or a bad number (including one longer than 20 bytes) is refused.",
+  "rest": "opening the view on a click, the camera of the stored view and the pin drawing",
+  "factory": "collab-cloud",
+  "model": "p",
+  "op": "the kernel's own project-store model (collab_session_model.h)",
+  "corpus": "fam_censussixtynine_tests.cpp: 16 scripts of commands on the kernel model (data/fam_censussixtynine_data.h), 2 of them specific to this row and 14 random ones shared by the family; every command's result or refusal text is compared with the oracle's",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "every result and refusal text equal to the oracle's; numbers are written with six decimals from closed forms the oracle computes with its own math library"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "a sheet pin and a model pin give back their place with trimmed decimals"
+   },
+   {
+    "id": "c2",
+    "text": "an unpublished sheet and bad numbers are refused"
+   },
+   {
+    "id": "c3",
+    "text": "the whole project-store model agrees with the oracle on 14 shared random scripts of 70 commands each, valid and refused alike"
+   }
+  ],
+  "notes": "P2 census69 2026-12-31: test extra::FamCensusSixtyNineIssuePushpins in dino8-kernel/tests/extra/fam_censussixtynine_tests.cpp, scripts from tools/xo/family_harness/gen_censussixtynine.py (oracle: oracle_censussixtynine.py, a separately written model); clauses c1, c2, c3 all asserted; narrowed to the kernel's own project-store model, remainder in open row D8-FORMA-SPLITB-0881"
+ },
+ {
+  "id": "D8-FORMA-CENSUS-0033",
+  "split_id": "D8-FORMA-SPLITB-0882",
+  "test": "extra::FamCensusSixtyNineIssueAttachments",
+  "program": "forma",
+  "statement": "Dino 8 keeps attachments on an issue, each a name and a size of 1 to 52428800 bytes, listed in the order added and recorded in the issue's log next to its creation; a bad name, size or issue is refused.",
+  "rest": "the files themselves, photos, thumbnails and the transfer",
+  "factory": "collab-cloud",
+  "model": "p",
+  "op": "the kernel's own project-store model (collab_session_model.h)",
+  "corpus": "fam_censussixtynine_tests.cpp: 16 scripts of commands on the kernel model (data/fam_censussixtynine_data.h), 2 of them specific to this row and 14 random ones shared by the family; every command's result or refusal text is compared with the oracle's",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "every result and refusal text equal to the oracle's; numbers are written with six decimals from closed forms the oracle computes with its own math library"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "attachments are listed in order with their sizes and the log shows each addition"
+   },
+   {
+    "id": "c2",
+    "text": "a size of zero or over the limit, a bad name, a bad size text and an unknown issue are refused and nothing is added"
+   },
+   {
+    "id": "c3",
+    "text": "the whole project-store model agrees with the oracle on 14 shared random scripts of 70 commands each, valid and refused alike"
+   }
+  ],
+  "notes": "P2 census69 2026-12-31: test extra::FamCensusSixtyNineIssueAttachments in dino8-kernel/tests/extra/fam_censussixtynine_tests.cpp, scripts from tools/xo/family_harness/gen_censussixtynine.py (oracle: oracle_censussixtynine.py, a separately written model); clauses c1, c2, c3 all asserted; narrowed to the kernel's own project-store model, remainder in open row D8-FORMA-SPLITB-0882"
+ },
+ {
+  "id": "D8-FORMA-CENSUS-0010",
+  "split_id": "D8-FORMA-SPLITB-0883",
+  "test": "extra::FamCensusSixtyNineSelectTool",
+  "program": "forma",
+  "statement": "Dino 8 selects one element of the current proposal by number, replacing the earlier selection and reporting the selected numbers; an element that is not in the proposal (also a base-scene item or one of another proposal) is refused and the selection stays.",
+  "rest": "picking by a click in the view, the highlighting and the status text",
+  "factory": "direct-modeling",
+  "model": "e",
+  "op": "the kernel's own edit-session model (collab_session_model.h)",
+  "corpus": "fam_censussixtynine_tests.cpp: 17 scripts of commands on the kernel model (data/fam_censussixtynine_data.h), 3 of them specific to this row and 14 random ones shared by the family; every command's result or refusal text is compared with the oracle's",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "every result and refusal text equal to the oracle's; numbers are written with six decimals from closed forms the oracle computes with its own math library"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "selecting replaces the selection and reports it"
+   },
+   {
+    "id": "c2",
+    "text": "an element that is not in the proposal, a base item and a number of zero are refused and the selection stays"
+   },
+   {
+    "id": "c3",
+    "text": "elements of another proposal are not selectable until it is used"
+   },
+   {
+    "id": "c4",
+    "text": "the whole edit-session model agrees with the oracle on 14 shared random scripts of 70 commands each, valid and refused alike"
+   }
+  ],
+  "notes": "P2 census69 2026-12-31: test extra::FamCensusSixtyNineSelectTool in dino8-kernel/tests/extra/fam_censussixtynine_tests.cpp, scripts from tools/xo/family_harness/gen_censussixtynine.py (oracle: oracle_censussixtynine.py, a separately written model); clauses c1, c2, c3, c4 all asserted; narrowed to the kernel's own edit-session model, remainder in open row D8-FORMA-SPLITB-0883"
+ },
+ {
+  "id": "D8-FORMA-CENSUS-0011",
+  "split_id": "D8-FORMA-SPLITB-0884",
+  "test": "extra::FamCensusSixtyNineMultiSelect",
+  "program": "forma",
+  "statement": "Dino 8 adds an element to the selection or removes it when it is chosen again with the toggle, keeping the order of choosing, and applies the following attribute edits and moves to all selected elements; an element not in the proposal is refused.",
+  "rest": "the modifier key and the rectangle selection",
+  "factory": "direct-modeling",
+  "model": "e",
+  "op": "the kernel's own edit-session model (collab_session_model.h)",
+  "corpus": "fam_censussixtynine_tests.cpp: 17 scripts of commands on the kernel model (data/fam_censussixtynine_data.h), 3 of them specific to this row and 14 random ones shared by the family; every command's result or refusal text is compared with the oracle's",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "every result and refusal text equal to the oracle's; numbers are written with six decimals from closed forms the oracle computes with its own math library"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "toggling adds in order and removes a chosen element, keeping the order of the others"
+   },
+   {
+    "id": "c2",
+    "text": "an attribute edit and a move apply to every selected element"
+   },
+   {
+    "id": "c3",
+    "text": "an unknown element is refused and the selection stays; clearing empties it"
+   },
+   {
+    "id": "c4",
+    "text": "the whole edit-session model agrees with the oracle on 14 shared random scripts of 70 commands each, valid and refused alike"
+   }
+  ],
+  "notes": "P2 census69 2026-12-31: test extra::FamCensusSixtyNineMultiSelect in dino8-kernel/tests/extra/fam_censussixtynine_tests.cpp, scripts from tools/xo/family_harness/gen_censussixtynine.py (oracle: oracle_censussixtynine.py, a separately written model); clauses c1, c2, c3, c4 all asserted; narrowed to the kernel's own edit-session model, remainder in open row D8-FORMA-SPLITB-0884"
+ },
+ {
+  "id": "D8-FORMA-CENSUS-0012",
+  "split_id": "D8-FORMA-SPLITB-0885",
+  "test": "extra::FamCensusSixtyNinePropertiesPanel",
+  "program": "forma",
+  "statement": "Dino 8 shows the name, function, floors, footprint area and gross floor area of an element and edits name (a valid name), function (one of housing, office, retail, civic, industry) and floors (a whole number 1 to 200) of the selected elements together, refusing anything else with nothing changed; the area is the polygon area and the gross area is that times floors.",
+  "rest": "the panel layout, other attributes, units and the order of fields",
+  "factory": "direct-modeling",
+  "model": "e",
+  "op": "the kernel's own edit-session model (collab_session_model.h)",
+  "corpus": "fam_censussixtynine_tests.cpp: 17 scripts of commands on the kernel model (data/fam_censussixtynine_data.h), 3 of them specific to this row and 14 random ones shared by the family; every command's result or refusal text is compared with the oracle's",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "every result and refusal text equal to the oracle's; numbers are written with six decimals from closed forms the oracle computes with its own math library"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "area and gross area follow the footprint and floors, and edits change name, function and floors"
+   },
+   {
+    "id": "c2",
+    "text": "a bad name, function, floors (0, 201, text, empty), unknown attribute and an empty selection are refused and change nothing"
+   },
+   {
+    "id": "c3",
+    "text": "the floors limits 1 and 200 are accepted and the whole edit is one undo step"
+   },
+   {
+    "id": "c4",
+    "text": "the whole edit-session model agrees with the oracle on 14 shared random scripts of 70 commands each, valid and refused alike"
+   }
+  ],
+  "notes": "P2 census69 2026-12-31: test extra::FamCensusSixtyNinePropertiesPanel in dino8-kernel/tests/extra/fam_censussixtynine_tests.cpp, scripts from tools/xo/family_harness/gen_censussixtynine.py (oracle: oracle_censussixtynine.py, a separately written model); clauses c1, c2, c3, c4 all asserted; narrowed to the kernel's own edit-session model, remainder in open row D8-FORMA-SPLITB-0885"
+ },
+ {
+  "id": "D8-FORMA-CENSUS-0014",
+  "split_id": "D8-FORMA-SPLITB-0886",
+  "test": "extra::FamCensusSixtyNineMoveTool",
+  "program": "forma",
+  "statement": "Dino 8 moves the selected elements by a typed distance, adding it to every footprint vertex, and with snapping rounds each distance to the nearest multiple of a positive grid (halves rounding up, so -0.5 gives 0 and -1.5 gives -1) first; it refuses an empty selection, a bad number and a grid that is not above zero.",
+  "rest": "dragging a handle, snapping to other geometry and the drawing of the move",
+  "factory": "direct-modeling",
+  "model": "e",
+  "op": "the kernel's own edit-session model (collab_session_model.h)",
+  "corpus": "fam_censussixtynine_tests.cpp: 19 scripts of commands on the kernel model (data/fam_censussixtynine_data.h), 5 of them specific to this row and 14 random ones shared by the family; every command's result or refusal text is compared with the oracle's",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "every result and refusal text equal to the oracle's; numbers are written with six decimals from closed forms the oracle computes with its own math library"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "a typed move adds the distance to every vertex of the selected elements only"
+   },
+   {
+    "id": "c2",
+    "text": "snapping rounds each distance to the grid, halves up, also for negative values"
+   },
+   {
+    "id": "c3",
+    "text": "a negative half of the grid in x rounds up too, alone and mixed with a half in y"
+   },
+   {
+    "id": "c4",
+    "text": "an empty selection, bad numbers, a zero or negative grid are refused"
+   },
+   {
+    "id": "c5",
+    "text": "a decimal number is at most 20 bytes, digits with an optional minus and one point with digits after it; other forms are refused"
+   },
+   {
+    "id": "c6",
+    "text": "the whole edit-session model agrees with the oracle on 14 shared random scripts of 70 commands each, valid and refused alike"
+   }
+  ],
+  "notes": "P2 census69 2026-12-31: test extra::FamCensusSixtyNineMoveTool in dino8-kernel/tests/extra/fam_censussixtynine_tests.cpp, scripts from tools/xo/family_harness/gen_censussixtynine.py (oracle: oracle_censussixtynine.py, a separately written model); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the kernel's own edit-session model, remainder in open row D8-FORMA-SPLITB-0886"
+ },
+ {
+  "id": "D8-FORMA-CENSUS-0015",
+  "split_id": "D8-FORMA-SPLITB-0887",
+  "test": "extra::FamCensusSixtyNineRotateTool",
+  "program": "forma",
+  "statement": "Dino 8 rotates the selected elements about a vertical axis through the mean of their footprint vertices by a typed angle in degrees (positive counter-clockwise), by the closed form of a plane rotation; a bad angle or an empty selection is refused.",
+  "rest": "dragging the rotation, the snapping of angles and rotation about a chosen pivot",
+  "factory": "direct-modeling",
+  "model": "e",
+  "op": "the kernel's own edit-session model (collab_session_model.h)",
+  "corpus": "fam_censussixtynine_tests.cpp: 17 scripts of commands on the kernel model (data/fam_censussixtynine_data.h), 3 of them specific to this row and 14 random ones shared by the family; every command's result or refusal text is compared with the oracle's",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "every result and refusal text equal to the oracle's; numbers are written with six decimals from closed forms the oracle computes with its own math library"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "quarter and half turns give the exact corners about the vertex mean"
+   },
+   {
+    "id": "c2",
+    "text": "an oblique angle follows the rotation formula and keeps the footprint area"
+   },
+   {
+    "id": "c3",
+    "text": "two selected elements turn about their common vertex mean; bad angle and empty selection are refused"
+   },
+   {
+    "id": "c4",
+    "text": "the whole edit-session model agrees with the oracle on 14 shared random scripts of 70 commands each, valid and refused alike"
+   }
+  ],
+  "notes": "P2 census69 2026-12-31: test extra::FamCensusSixtyNineRotateTool in dino8-kernel/tests/extra/fam_censussixtynine_tests.cpp, scripts from tools/xo/family_harness/gen_censussixtynine.py (oracle: oracle_censussixtynine.py, a separately written model); clauses c1, c2, c3, c4 all asserted; narrowed to the kernel's own edit-session model, remainder in open row D8-FORMA-SPLITB-0887"
+ },
+ {
+  "id": "D8-FORMA-CENSUS-0016",
+  "split_id": "D8-FORMA-SPLITB-0888",
+  "test": "extra::FamCensusSixtyNineCopyPaste",
+  "program": "forma",
+  "statement": "Dino 8 copies the selected elements and pastes them into a chosen proposal with new numbers, keeping name, function, floors and footprint; pasting into the current proposal selects the new elements; an empty selection or clipboard and an unknown proposal are refused.",
+  "rest": "copying between documents, the offset of pasted items and the system clipboard",
+  "factory": "direct-modeling",
+  "model": "e",
+  "op": "the kernel's own edit-session model (collab_session_model.h)",
+  "corpus": "fam_censussixtynine_tests.cpp: 18 scripts of commands on the kernel model (data/fam_censussixtynine_data.h), 4 of them specific to this row and 14 random ones shared by the family; every command's result or refusal text is compared with the oracle's",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "every result and refusal text equal to the oracle's; numbers are written with six decimals from closed forms the oracle computes with its own math library"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "pasted copies keep their attributes and get new numbers in the same proposal, which become the selection"
+   },
+   {
+    "id": "c2",
+    "text": "pasting into another proposal leaves the selection and the first proposal as they are"
+   },
+   {
+    "id": "c3",
+    "text": "an empty selection, an empty clipboard and an unknown proposal are refused"
+   },
+   {
+    "id": "c4",
+    "text": "a paste is one undo step and the copied elements are unchanged by later edits to the originals"
+   },
+   {
+    "id": "c5",
+    "text": "the whole edit-session model agrees with the oracle on 14 shared random scripts of 70 commands each, valid and refused alike"
+   }
+  ],
+  "notes": "P2 census69 2026-12-31: test extra::FamCensusSixtyNineCopyPaste in dino8-kernel/tests/extra/fam_censussixtynine_tests.cpp, scripts from tools/xo/family_harness/gen_censussixtynine.py (oracle: oracle_censussixtynine.py, a separately written model); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the kernel's own edit-session model, remainder in open row D8-FORMA-SPLITB-0888"
+ },
+ {
+  "id": "D8-FORMA-CENSUS-0017",
+  "split_id": "D8-FORMA-SPLITB-0889",
+  "test": "extra::FamCensusSixtyNineUndoCommand",
+  "program": "forma",
+  "statement": "Dino 8 undoes the last edit, one step at a time, across drawing, attribute change, move, rotate, vertex edit, paste, delete, proposal creation and removing a base item, restoring the earlier scene, and refuses when there is nothing to undo; selection is not an edit.",
+  "rest": "undo of file operations, the history list and grouped steps",
+  "factory": "direct-modeling",
+  "model": "e",
+  "op": "the kernel's own edit-session model (collab_session_model.h)",
+  "corpus": "fam_censussixtynine_tests.cpp: 17 scripts of commands on the kernel model (data/fam_censussixtynine_data.h), 3 of them specific to this row and 14 random ones shared by the family; every command's result or refusal text is compared with the oracle's",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "every result and refusal text equal to the oracle's; numbers are written with six decimals from closed forms the oracle computes with its own math library"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "each kind of edit is undone in reverse order and the depth counts them"
+   },
+   {
+    "id": "c2",
+    "text": "a draw, paste, delete and proposal are undone too and selection changes do not count"
+   },
+   {
+    "id": "c3",
+    "text": "with nothing to undo the command is refused and nothing changes; undoing a base-item removal restores it"
+   },
+   {
+    "id": "c4",
+    "text": "the whole edit-session model agrees with the oracle on 14 shared random scripts of 70 commands each, valid and refused alike"
+   }
+  ],
+  "notes": "P2 census69 2026-12-31: test extra::FamCensusSixtyNineUndoCommand in dino8-kernel/tests/extra/fam_censussixtynine_tests.cpp, scripts from tools/xo/family_harness/gen_censussixtynine.py (oracle: oracle_censussixtynine.py, a separately written model); clauses c1, c2, c3, c4 all asserted; narrowed to the kernel's own edit-session model, remainder in open row D8-FORMA-SPLITB-0889"
+ },
+ {
+  "id": "D8-FORMA-CENSUS-0018",
+  "split_id": "D8-FORMA-SPLITB-0890",
+  "test": "extra::FamCensusSixtyNineRedoCommand",
+  "program": "forma",
+  "statement": "Dino 8 reapplies the last undone edit, one step at a time, refuses when nothing was undone, and loses the undone steps as soon as a new edit is made; undoing and redoing give back the same scene.",
+  "rest": "redo shortcuts, the history list and grouped steps",
+  "factory": "direct-modeling",
+  "model": "e",
+  "op": "the kernel's own edit-session model (collab_session_model.h)",
+  "corpus": "fam_censussixtynine_tests.cpp: 18 scripts of commands on the kernel model (data/fam_censussixtynine_data.h), 4 of them specific to this row and 14 random ones shared by the family; every command's result or refusal text is compared with the oracle's",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "every result and refusal text equal to the oracle's; numbers are written with six decimals from closed forms the oracle computes with its own math library"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "redo reapplies undone edits in order and refuses at the end"
+   },
+   {
+    "id": "c2",
+    "text": "a new edit clears what could be redone"
+   },
+   {
+    "id": "c3",
+    "text": "redo with nothing undone is refused; a selection change does not clear redo"
+   },
+   {
+    "id": "c4",
+    "text": "redoing a deletion drops the deleted element from the selection, and undoing a drawing does too"
+   },
+   {
+    "id": "c5",
+    "text": "the whole edit-session model agrees with the oracle on 14 shared random scripts of 70 commands each, valid and refused alike"
+   }
+  ],
+  "notes": "P2 census69 2026-12-31: test extra::FamCensusSixtyNineRedoCommand in dino8-kernel/tests/extra/fam_censussixtynine_tests.cpp, scripts from tools/xo/family_harness/gen_censussixtynine.py (oracle: oracle_censussixtynine.py, a separately written model); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the kernel's own edit-session model, remainder in open row D8-FORMA-SPLITB-0890"
+ },
+ {
+  "id": "D8-FORMA-CENSUS-0019",
+  "split_id": "D8-FORMA-SPLITB-0891",
+  "test": "extra::FamCensusSixtyNineDeleteCommand",
+  "program": "forma",
+  "statement": "Dino 8 deletes the selected elements from the current proposal, empties the selection, returns how many were removed, and the totals (count and gross floor area) follow; it refuses an empty selection; one undo restores them.",
+  "rest": "confirmation prompts, deleting from other tables and analysis recomputation",
+  "factory": "direct-modeling",
+  "model": "e",
+  "op": "the kernel's own edit-session model (collab_session_model.h)",
+  "corpus": "fam_censussixtynine_tests.cpp: 17 scripts of commands on the kernel model (data/fam_censussixtynine_data.h), 3 of them specific to this row and 14 random ones shared by the family; every command's result or refusal text is compared with the oracle's",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "every result and refusal text equal to the oracle's; numbers are written with six decimals from closed forms the oracle computes with its own math library"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "selected elements are removed and the totals update"
+   },
+   {
+    "id": "c2",
+    "text": "an empty selection is refused and nothing changes"
+   },
+   {
+    "id": "c3",
+    "text": "one undo restores all deleted elements with their data, in place"
+   },
+   {
+    "id": "c4",
+    "text": "the whole edit-session model agrees with the oracle on 14 shared random scripts of 70 commands each, valid and refused alike"
+   }
+  ],
+  "notes": "P2 census69 2026-12-31: test extra::FamCensusSixtyNineDeleteCommand in dino8-kernel/tests/extra/fam_censussixtynine_tests.cpp, scripts from tools/xo/family_harness/gen_censussixtynine.py (oracle: oracle_censussixtynine.py, a separately written model); clauses c1, c2, c3, c4 all asserted; narrowed to the kernel's own edit-session model, remainder in open row D8-FORMA-SPLITB-0891"
+ },
+ {
+  "id": "D8-FORMA-CENSUS-0020",
+  "split_id": "D8-FORMA-SPLITB-0892",
+  "test": "extra::FamCensusSixtyNineVertexEditing",
+  "program": "forma",
+  "statement": "Dino 8 moves one footprint vertex of an element to typed coordinates so that the footprint area, the gross floor area and the totals follow; a vertex number out of range, an unknown element and bad coordinates are refused and change nothing.",
+  "rest": "dragging corners, snapping, keeping the polygon simple and the display of dimensions",
+  "factory": "direct-modeling",
+  "model": "e",
+  "op": "the kernel's own edit-session model (collab_session_model.h)",
+  "corpus": "fam_censussixtynine_tests.cpp: 17 scripts of commands on the kernel model (data/fam_censussixtynine_data.h), 3 of them specific to this row and 14 random ones shared by the family; every command's result or refusal text is compared with the oracle's",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "every result and refusal text equal to the oracle's; numbers are written with six decimals from closed forms the oracle computes with its own math library"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "moving a corner changes the polygon, its area and the totals by the shoelace formula"
+   },
+   {
+    "id": "c2",
+    "text": "vertex 4, a negative vertex, an unknown element and bad coordinates are refused"
+   },
+   {
+    "id": "c3",
+    "text": "the edit is one undo step and an element of the base scene cannot be edited"
+   },
+   {
+    "id": "c4",
+    "text": "the whole edit-session model agrees with the oracle on 14 shared random scripts of 70 commands each, valid and refused alike"
+   }
+  ],
+  "notes": "P2 census69 2026-12-31: test extra::FamCensusSixtyNineVertexEditing in dino8-kernel/tests/extra/fam_censussixtynine_tests.cpp, scripts from tools/xo/family_harness/gen_censussixtynine.py (oracle: oracle_censussixtynine.py, a separately written model); clauses c1, c2, c3, c4 all asserted; narrowed to the kernel's own edit-session model, remainder in open row D8-FORMA-SPLITB-0892"
+ },
+ {
+  "id": "D8-FORMA-CENSUS-0021",
+  "split_id": "D8-FORMA-SPLITB-0893",
+  "test": "extra::FamCensusSixtyNineTypedDimensionEntry",
+  "program": "forma",
+  "statement": "Dino 8 reads a typed length as a decimal number with an optional unit m, cm or mm (metres when none) that must be above zero, gives it in metres, and finds the end point of a typed length and direction angle from a start point by the polar formula; bad text, zero, a negative length and a bad angle are refused.",
+  "rest": "typing during every drawing tool, the on-screen entry field and other units or expressions",
+  "factory": "direct-modeling",
+  "model": "e",
+  "op": "the kernel's own edit-session model (collab_session_model.h)",
+  "corpus": "fam_censussixtynine_tests.cpp: 17 scripts of commands on the kernel model (data/fam_censussixtynine_data.h), 3 of them specific to this row and 14 random ones shared by the family; every command's result or refusal text is compared with the oracle's",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "every result and refusal text equal to the oracle's; numbers are written with six decimals from closed forms the oracle computes with its own math library"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "lengths with and without a unit are given in metres"
+   },
+   {
+    "id": "c2",
+    "text": "zero, negative, empty, unit-only, double unit, space and exponent forms are refused"
+   },
+   {
+    "id": "c3",
+    "text": "the end point follows the polar formula in all quadrants and refuses a negative length or text"
+   },
+   {
+    "id": "c4",
+    "text": "the whole edit-session model agrees with the oracle on 14 shared random scripts of 70 commands each, valid and refused alike"
+   }
+  ],
+  "notes": "P2 census69 2026-12-31: test extra::FamCensusSixtyNineTypedDimensionEntry in dino8-kernel/tests/extra/fam_censussixtynine_tests.cpp, scripts from tools/xo/family_harness/gen_censussixtynine.py (oracle: oracle_censussixtynine.py, a separately written model); clauses c1, c2, c3, c4 all asserted; narrowed to the kernel's own edit-session model, remainder in open row D8-FORMA-SPLITB-0893"
+ },
+ {
+  "id": "D8-FORMA-CENSUS-0024",
+  "split_id": "D8-FORMA-SPLITB-0894",
+  "test": "extra::FamCensusSixtyNineBaseScene",
+  "program": "forma",
+  "statement": "Dino 8 keeps a base scene of existing items shared beneath every proposal: all proposals list the base items first, adding a base item or editing a proposal never changes another proposal, and the totals add the base items' gross floor area to the proposal's own.",
+  "rest": "terrain, trees and the import of existing context, and drawing the base scene differently from a proposal",
+  "factory": "direct-modeling",
+  "model": "e",
+  "op": "the kernel's own edit-session model (collab_session_model.h)",
+  "corpus": "fam_censussixtynine_tests.cpp: 17 scripts of commands on the kernel model (data/fam_censussixtynine_data.h), 3 of them specific to this row and 14 random ones shared by the family; every command's result or refusal text is compared with the oracle's",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "every result and refusal text equal to the oracle's; numbers are written with six decimals from closed forms the oracle computes with its own math library"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "every proposal lists the base items first and then its own elements"
+   },
+   {
+    "id": "c2",
+    "text": "the totals count the base items and the proposal's own elements by gross floor area"
+   },
+   {
+    "id": "c3",
+    "text": "a base item cannot be selected as proposal content and shows its data through get"
+   },
+   {
+    "id": "c4",
+    "text": "the whole edit-session model agrees with the oracle on 14 shared random scripts of 70 commands each, valid and refused alike"
+   }
+  ],
+  "notes": "P2 census69 2026-12-31: test extra::FamCensusSixtyNineBaseScene in dino8-kernel/tests/extra/fam_censussixtynine_tests.cpp, scripts from tools/xo/family_harness/gen_censussixtynine.py (oracle: oracle_censussixtynine.py, a separately written model); clauses c1, c2, c3, c4 all asserted; narrowed to the kernel's own edit-session model, remainder in open row D8-FORMA-SPLITB-0894"
+ },
+ {
+  "id": "D8-FORMA-CENSUS-0052",
+  "split_id": "D8-FORMA-SPLITB-0895",
+  "test": "extra::FamCensusSixtyNineRemoveContextBuilding",
+  "program": "forma",
+  "statement": "Dino 8 removes a base-scene item from the current proposal only, so that it is missing from that proposal's list and totals but present in the others; removing a non-base item or the same item twice is refused; an undo brings it back.",
+  "rest": "the drawing of a demolition, phasing and analyses that react to it",
+  "factory": "direct-modeling",
+  "model": "e",
+  "op": "the kernel's own edit-session model (collab_session_model.h)",
+  "corpus": "fam_censussixtynine_tests.cpp: 17 scripts of commands on the kernel model (data/fam_censussixtynine_data.h), 3 of them specific to this row and 14 random ones shared by the family; every command's result or refusal text is compared with the oracle's",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "every result and refusal text equal to the oracle's; numbers are written with six decimals from closed forms the oracle computes with its own math library"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the item is missing from the proposal's list and totals only"
+   },
+   {
+    "id": "c2",
+    "text": "a proposal element, an unknown number and a repeated removal are refused"
+   },
+   {
+    "id": "c3",
+    "text": "undo and redo restore and remove it again"
+   },
+   {
+    "id": "c4",
+    "text": "the whole edit-session model agrees with the oracle on 14 shared random scripts of 70 commands each, valid and refused alike"
+   }
+  ],
+  "notes": "P2 census69 2026-12-31: test extra::FamCensusSixtyNineRemoveContextBuilding in dino8-kernel/tests/extra/fam_censussixtynine_tests.cpp, scripts from tools/xo/family_harness/gen_censussixtynine.py (oracle: oracle_censussixtynine.py, a separately written model); clauses c1, c2, c3, c4 all asserted; narrowed to the kernel's own edit-session model, remainder in open row D8-FORMA-SPLITB-0895"
+ },
+ {
+  "id": "D8-FORMA-CENSUS-0039",
+  "split_id": "D8-FORMA-SPLITB-0896",
+  "test": "extra::FamCensusSixtyNineMeasureTool",
+  "program": "forma",
+  "statement": "Dino 8 measures with a calibration scale (a known real length over the length measured on the drawing, both above zero, starting at 1): distance between two points, the area of a polygon of at least three points (times the scale squared) and the angle at the middle of three points in degrees from 0 to 180; bad numbers, too few points and an arm without length are refused.",
+  "rest": "picking points in the viewer, 3D models, units, snapping and the on-screen readout",
+  "factory": "direct-modeling",
+  "model": "e",
+  "op": "the kernel's own edit-session model (collab_session_model.h)",
+  "corpus": "fam_censussixtynine_tests.cpp: 17 scripts of commands on the kernel model (data/fam_censussixtynine_data.h), 3 of them specific to this row and 14 random ones shared by the family; every command's result or refusal text is compared with the oracle's",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "every result and refusal text equal to the oracle's; numbers are written with six decimals from closed forms the oracle computes with its own math library"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the calibration sets the scale used by distances and areas, with the starting scale 1"
+   },
+   {
+    "id": "c2",
+    "text": "the polygon area follows the shoelace formula for either orientation and refuses fewer than three points or bad numbers"
+   },
+   {
+    "id": "c3",
+    "text": "the angle covers acute, right, obtuse, straight and reflex arms and refuses wrong counts and zero-length arms"
+   },
+   {
+    "id": "c4",
+    "text": "the whole edit-session model agrees with the oracle on 14 shared random scripts of 70 commands each, valid and refused alike"
+   }
+  ],
+  "notes": "P2 census69 2026-12-31: test extra::FamCensusSixtyNineMeasureTool in dino8-kernel/tests/extra/fam_censussixtynine_tests.cpp, scripts from tools/xo/family_harness/gen_censussixtynine.py (oracle: oracle_censussixtynine.py, a separately written model); clauses c1, c2, c3, c4 all asserted; narrowed to the kernel's own edit-session model, remainder in open row D8-FORMA-SPLITB-0896"
+ },
+ {
+  "id": "D8-FORMA-CENSUS-0001",
+  "split_id": "D8-FORMA-SPLITB-0897",
+  "test": "extra::FamCensusSixtyNineCreateProject",
+  "program": "forma",
+  "statement": "Dino 8 creates a project in a chosen hub with a name (1 to 64 bytes, no separators, different from every project name of that hub ignoring case) and an optional template (blank, residential, mixed_use or campus), numbers projects p1, p2 in order and opens the new project with no sites; an unknown hub, template or bad or repeated name is refused.",
+  "rest": "the window, the hub list from a service, the contents of a template and the first site's creation",
+  "factory": "interop-migration",
+  "model": "p",
+  "op": "the kernel's own project-store model (collab_session_model.h)",
+  "corpus": "fam_censussixtynine_tests.cpp: 17 scripts of commands on the kernel model (data/fam_censussixtynine_data.h), 3 of them specific to this row and 14 random ones shared by the family; every command's result or refusal text is compared with the oracle's",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "every result and refusal text equal to the oracle's; numbers are written with six decimals from closed forms the oracle computes with its own math library"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "a project is created with and without a template and becomes the current project with no sites"
+   },
+   {
+    "id": "c2",
+    "text": "an unknown hub, unknown or wrongly cased template, empty name, separator name and a repeated name in the same hub are refused, the same name in another hub is not"
+   },
+   {
+    "id": "c3",
+    "text": "hubs are unique ignoring case and need valid names"
+   },
+   {
+    "id": "c4",
+    "text": "the whole project-store model agrees with the oracle on 14 shared random scripts of 70 commands each, valid and refused alike"
+   }
+  ],
+  "notes": "P2 census69 2026-12-31: test extra::FamCensusSixtyNineCreateProject in dino8-kernel/tests/extra/fam_censussixtynine_tests.cpp, scripts from tools/xo/family_harness/gen_censussixtynine.py (oracle: oracle_censussixtynine.py, a separately written model); clauses c1, c2, c3, c4 all asserted; narrowed to the kernel's own project-store model, remainder in open row D8-FORMA-SPLITB-0897"
+ },
+ {
+  "id": "D8-FORMA-CENSUS-0002",
+  "split_id": "D8-FORMA-SPLITB-0898",
+  "test": "extra::FamCensusSixtyNineSitesList",
+  "program": "forma",
+  "statement": "Dino 8 lists the sites of a project as number, name, location and last edit time, newest edit first and then by name, leaves deleted sites out, and opens a site by its number making it the current site; site names are unique inside a project ignoring case; unknown, bad or deleted sites are refused.",
+  "rest": "thumbnails, the date display, one-click opening in the interface and sorting by other columns",
+  "factory": "interop-migration",
+  "model": "p",
+  "op": "the kernel's own project-store model (collab_session_model.h)",
+  "corpus": "fam_censussixtynine_tests.cpp: 18 scripts of commands on the kernel model (data/fam_censussixtynine_data.h), 4 of them specific to this row and 14 random ones shared by the family; every command's result or refusal text is compared with the oracle's",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "every result and refusal text equal to the oracle's; numbers are written with six decimals from closed forms the oracle computes with its own math library"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "sites are listed newest edit first, equal times by name, with their location"
+   },
+   {
+    "id": "c2",
+    "text": "opening a site makes it current and refuses unknown or malformed references"
+   },
+   {
+    "id": "c3",
+    "text": "repeated names (any case), bad names, bad locations, bad times and unknown projects are refused"
+   },
+   {
+    "id": "c4",
+    "text": "sites with equal names compare by bytes so upper case sorts before lower case"
+   },
+   {
+    "id": "c5",
+    "text": "the whole project-store model agrees with the oracle on 14 shared random scripts of 70 commands each, valid and refused alike"
+   }
+  ],
+  "notes": "P2 census69 2026-12-31: test extra::FamCensusSixtyNineSitesList in dino8-kernel/tests/extra/fam_censussixtynine_tests.cpp, scripts from tools/xo/family_harness/gen_censussixtynine.py (oracle: oracle_censussixtynine.py, a separately written model); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the kernel's own project-store model, remainder in open row D8-FORMA-SPLITB-0898"
+ },
+ {
+  "id": "D8-FORMA-CENSUS-0004",
+  "split_id": "D8-FORMA-SPLITB-0899",
+  "test": "extra::FamCensusSixtyNineDeleteSite",
+  "program": "forma",
+  "statement": "Dino 8 deletes a site only when confirmed (the word yes), takes it and its proposals out of the lists, keeps it in a bin and recovers it while at most 30 days (2592000 seconds) have passed since the deletion, refusing later recovery, an unconfirmed deletion, an unknown site and a name that has been taken again.",
+  "rest": "the confirmation window, the purge after the limited time and notification of other people",
+  "factory": "interop-migration",
+  "model": "p",
+  "op": "the kernel's own project-store model (collab_session_model.h)",
+  "corpus": "fam_censussixtynine_tests.cpp: 18 scripts of commands on the kernel model (data/fam_censussixtynine_data.h), 4 of them specific to this row and 14 random ones shared by the family; every command's result or refusal text is compared with the oracle's",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "every result and refusal text equal to the oracle's; numbers are written with six decimals from closed forms the oracle computes with its own math library"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "an unconfirmed deletion is refused and a confirmed one removes the site from the list and the current site"
+   },
+   {
+    "id": "c2",
+    "text": "recovery works at exactly 30 days and not a second later, and not before the deletion"
+   },
+   {
+    "id": "c3",
+    "text": "a site's proposals go with it and return on recovery; a name taken again blocks recovery"
+   },
+   {
+    "id": "c4",
+    "text": "the bin lists deleted sites in order of deletion and a time that is not a number gives an empty list"
+   },
+   {
+    "id": "c5",
+    "text": "the whole project-store model agrees with the oracle on 14 shared random scripts of 70 commands each, valid and refused alike"
+   }
+  ],
+  "notes": "P2 census69 2026-12-31: test extra::FamCensusSixtyNineDeleteSite in dino8-kernel/tests/extra/fam_censussixtynine_tests.cpp, scripts from tools/xo/family_harness/gen_censussixtynine.py (oracle: oracle_censussixtynine.py, a separately written model); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the kernel's own project-store model, remainder in open row D8-FORMA-SPLITB-0899"
+ },
+ {
+  "id": "D8-FORMA-CENSUS-0053",
+  "split_id": "D8-FORMA-SPLITB-0900",
+  "test": "extra::FamCensusSixtyNineHomePage",
+  "program": "forma",
+  "statement": "Dino 8 keeps the home page lists: the five most recently opened projects, newest first without repeats, where creating or opening a project or a site of it counts as opening, and a quick site creation that adds a site to the most recent project; it refuses a quick site when no project has been opened; times are whole numbers of at most twelve digits in this model and a longer one is refused.",
+  "rest": "thumbnails, the layout of the page and the lists from a cloud service",
+  "factory": "interop-migration",
+  "model": "p",
+  "op": "the kernel's own project-store model (collab_session_model.h)",
+  "corpus": "fam_censussixtynine_tests.cpp: 18 scripts of commands on the kernel model (data/fam_censussixtynine_data.h), 4 of them specific to this row and 14 random ones shared by the family; every command's result or refusal text is compared with the oracle's",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "every result and refusal text equal to the oracle's; numbers are written with six decimals from closed forms the oracle computes with its own math library"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "opening moves a project to the front without repeats and the list stops at five"
+   },
+   {
+    "id": "c2",
+    "text": "opening a site brings its project to the front"
+   },
+   {
+    "id": "c3",
+    "text": "a quick site goes into the most recent project and is refused when none was opened"
+   },
+   {
+    "id": "c4",
+    "text": "references and times of several digits work: twelve projects, a twelve digit time, and a thirteen digit time refused"
+   },
+   {
+    "id": "c5",
+    "text": "the whole project-store model agrees with the oracle on 14 shared random scripts of 70 commands each, valid and refused alike"
+   }
+  ],
+  "notes": "P2 census69 2026-12-31: test extra::FamCensusSixtyNineHomePage in dino8-kernel/tests/extra/fam_censussixtynine_tests.cpp, scripts from tools/xo/family_harness/gen_censussixtynine.py (oracle: oracle_censussixtynine.py, a separately written model); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the kernel's own project-store model, remainder in open row D8-FORMA-SPLITB-0900"
+ },
+ {
+  "id": "D8-FORMA-CENSUS-0036",
+  "split_id": "D8-FORMA-SPLITB-0901",
+  "test": "extra::FamCensusSixtyNineSheetsTool",
+  "program": "forma",
+  "statement": "Dino 8 holds sheets by number and title: publishing a number makes version 1, publishing it again makes the next version with the new title, the list is in byte order of the numbers with the latest title and version, and any earlier version's title can be read; bad names and unknown versions are refused.",
+  "rest": "the drawings themselves, publishing from models and the viewing of sheets",
+  "factory": "interop-migration",
+  "model": "p",
+  "op": "the kernel's own project-store model (collab_session_model.h)",
+  "corpus": "fam_censussixtynine_tests.cpp: 17 scripts of commands on the kernel model (data/fam_censussixtynine_data.h), 3 of them specific to this row and 14 random ones shared by the family; every command's result or refusal text is compared with the oracle's",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "every result and refusal text equal to the oracle's; numbers are written with six decimals from closed forms the oracle computes with its own math library"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "a published sheet lists its latest title and version, sorted by number"
+   },
+   {
+    "id": "c2",
+    "text": "earlier versions stay reachable by number and version; wrong versions and sheets are refused"
+   },
+   {
+    "id": "c3",
+    "text": "an empty or separator number or title is refused and nothing is published"
+   },
+   {
+    "id": "c4",
+    "text": "the whole project-store model agrees with the oracle on 14 shared random scripts of 70 commands each, valid and refused alike"
+   }
+  ],
+  "notes": "P2 census69 2026-12-31: test extra::FamCensusSixtyNineSheetsTool in dino8-kernel/tests/extra/fam_censussixtynine_tests.cpp, scripts from tools/xo/family_harness/gen_censussixtynine.py (oracle: oracle_censussixtynine.py, a separately written model); clauses c1, c2, c3, c4 all asserted; narrowed to the kernel's own project-store model, remainder in open row D8-FORMA-SPLITB-0901"
+ },
+ {
+  "id": "D8-FORMA-CENSUS-0037",
+  "split_id": "D8-FORMA-SPLITB-0902",
+  "test": "extra::FamCensusSixtyNineSheetVersionSets",
+  "program": "forma",
+  "statement": "Dino 8 issues the latest version of every sheet as a named set that stays unchanged when sheets are published again; set names are unique and valid, and an issue with no sheets, a repeated or a bad set name and an unknown set are refused.",
+  "rest": "revision clouds, transmittal records and who receives a set",
+  "factory": "interop-migration",
+  "model": "p",
+  "op": "the kernel's own project-store model (collab_session_model.h)",
+  "corpus": "fam_censussixtynine_tests.cpp: 16 scripts of commands on the kernel model (data/fam_censussixtynine_data.h), 2 of them specific to this row and 14 random ones shared by the family; every command's result or refusal text is compared with the oracle's",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "every result and refusal text equal to the oracle's; numbers are written with six decimals from closed forms the oracle computes with its own math library"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "a set freezes the latest versions at the time and later publishing does not change it"
+   },
+   {
+    "id": "c2",
+    "text": "no sheets, a repeated name, a bad name and an unknown set are refused"
+   },
+   {
+    "id": "c3",
+    "text": "the whole project-store model agrees with the oracle on 14 shared random scripts of 70 commands each, valid and refused alike"
+   }
+  ],
+  "notes": "P2 census69 2026-12-31: test extra::FamCensusSixtyNineSheetVersionSets in dino8-kernel/tests/extra/fam_censussixtynine_tests.cpp, scripts from tools/xo/family_harness/gen_censussixtynine.py (oracle: oracle_censussixtynine.py, a separately written model); clauses c1, c2, c3 all asserted; narrowed to the kernel's own project-store model, remainder in open row D8-FORMA-SPLITB-0902"
+ },
+ {
+  "id": "D8-FORMA-CENSUS-0040",
+  "split_id": "D8-FORMA-SPLITB-0903",
+  "test": "extra::FamCensusSixtyNineModelBrowser",
+  "program": "forma",
+  "statement": "Dino 8 keeps the element tree of a model as nodes with a number, a parent (0 for a root) and a name, lists it depth first with depth numbers, children in number order, and isolates one node so that only it and its descendants are shown, until the isolation is removed; bad numbers, repeated numbers, unknown parents and bad names are refused.",
+  "rest": "the panel, expanding and collapsing, search, visibility in the 3D view and hidden states",
+  "factory": "interop-migration",
+  "model": "p",
+  "op": "the kernel's own project-store model (collab_session_model.h)",
+  "corpus": "fam_censussixtynine_tests.cpp: 17 scripts of commands on the kernel model (data/fam_censussixtynine_data.h), 3 of them specific to this row and 14 random ones shared by the family; every command's result or refusal text is compared with the oracle's",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "every result and refusal text equal to the oracle's; numbers are written with six decimals from closed forms the oracle computes with its own math library"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the tree is listed depth first with depths and children ordered by number"
+   },
+   {
+    "id": "c2",
+    "text": "isolating a node shows it and its descendants and unisolating shows all"
+   },
+   {
+    "id": "c3",
+    "text": "zero or repeated numbers, unknown parents, bad names and bad numbers are refused and the tree stays"
+   },
+   {
+    "id": "c4",
+    "text": "the whole project-store model agrees with the oracle on 14 shared random scripts of 70 commands each, valid and refused alike"
+   }
+  ],
+  "notes": "P2 census69 2026-12-31: test extra::FamCensusSixtyNineModelBrowser in dino8-kernel/tests/extra/fam_censussixtynine_tests.cpp, scripts from tools/xo/family_harness/gen_censussixtynine.py (oracle: oracle_censussixtynine.py, a separately written model); clauses c1, c2, c3, c4 all asserted; narrowed to the kernel's own project-store model, remainder in open row D8-FORMA-SPLITB-0903"
+ }
+]
