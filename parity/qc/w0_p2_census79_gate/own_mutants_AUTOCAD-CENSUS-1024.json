@@ -1,0 +1,34 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
+"line": 82,
+"original": "MkChoice(\"dimstyle.tolerance_vertical_position\", {\"top\", \"middle\", \"bottom\"}, \"middle\"),",
+"mutated": "MkChoice(\"dimstyle.tolerance_vertical_position\", {\"top\", \"middle\", \"bottom\"}, \"top\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
+"line": 82,
+"original": "MkChoice(\"dimstyle.tolerance_vertical_position\", {\"top\", \"middle\", \"bottom\"}, \"middle\"),",
+"mutated": "MkChoice(\"dimstyle.tolerance_vertical_positionx\", {\"top\", \"middle\", \"bottom\"}, \"middle\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
+"line": 82,
+"original": "MkChoice(\"dimstyle.tolerance_vertical_position\", {\"top\", \"middle\", \"bottom\"}, \"middle\"),",
+"mutated": "MkChoice(\"dimstyle.tolerance_vertical_position\", {\"topz\", \"middle\", \"bottom\"}, \"middle\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
+"line": 82,
+"original": "MkChoice(\"dimstyle.tolerance_vertical_position\", {\"top\", \"middle\", \"bottom\"}, \"middle\"),",
+"mutated": "MkChoice(\"dimstyle.tolerance_vertical_position\", {\"top\", \"middle\"}, \"middle\"),",
+"status": "killed",
+"round": "last word dropped"
+}
+]

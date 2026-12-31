@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
+"line": 71,
+"original": "MkColour(\"dimstyle.extension_line_color\", \"#000000\"),",
+"mutated": "MkColour(\"dimstyle.extension_line_color\", \"#100000\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
+"line": 71,
+"original": "MkColour(\"dimstyle.extension_line_color\", \"#000000\"),",
+"mutated": "MkColour(\"dimstyle.extension_line_colorx\", \"#000000\"),",
+"status": "killed",
+"round": "key renamed"
+}
+]

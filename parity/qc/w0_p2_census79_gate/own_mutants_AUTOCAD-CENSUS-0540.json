@@ -1,0 +1,50 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
+"line": 48,
+"original": "MkWhole(\"sysvar.sortents\", 127, 0, 127),",
+"mutated": "MkWhole(\"sysvar.sortents\", 128, 0, 127),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
+"line": 48,
+"original": "MkWhole(\"sysvar.sortents\", 127, 0, 127),",
+"mutated": "MkWhole(\"sysvar.sortentsx\", 127, 0, 127),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
+"line": 48,
+"original": "MkWhole(\"sysvar.sortents\", 127, 0, 127),",
+"mutated": "MkWhole(\"sysvar.sortents\", 127, 1, 127),",
+"status": "killed",
+"round": "lower bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
+"line": 48,
+"original": "MkWhole(\"sysvar.sortents\", 127, 0, 127),",
+"mutated": "MkWhole(\"sysvar.sortents\", 127, -1, 127),",
+"status": "killed",
+"round": "lower bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
+"line": 48,
+"original": "MkWhole(\"sysvar.sortents\", 127, 0, 127),",
+"mutated": "MkWhole(\"sysvar.sortents\", 127, 0, 128),",
+"status": "killed",
+"round": "upper bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
+"line": 48,
+"original": "MkWhole(\"sysvar.sortents\", 127, 0, 127),",
+"mutated": "MkWhole(\"sysvar.sortents\", 127, 0, 126),",
+"status": "killed",
+"round": "upper bound lowered"
+}
+]

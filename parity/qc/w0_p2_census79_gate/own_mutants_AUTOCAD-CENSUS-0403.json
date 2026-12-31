@@ -1,0 +1,50 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
+"line": 35,
+"original": "MkWhole(\"sysvar.inputhistorymode\", 15, 0, 15),",
+"mutated": "MkWhole(\"sysvar.inputhistorymode\", 16, 0, 15),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
+"line": 35,
+"original": "MkWhole(\"sysvar.inputhistorymode\", 15, 0, 15),",
+"mutated": "MkWhole(\"sysvar.inputhistorymodex\", 15, 0, 15),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
+"line": 35,
+"original": "MkWhole(\"sysvar.inputhistorymode\", 15, 0, 15),",
+"mutated": "MkWhole(\"sysvar.inputhistorymode\", 15, 1, 15),",
+"status": "killed",
+"round": "lower bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
+"line": 35,
+"original": "MkWhole(\"sysvar.inputhistorymode\", 15, 0, 15),",
+"mutated": "MkWhole(\"sysvar.inputhistorymode\", 15, -1, 15),",
+"status": "killed",
+"round": "lower bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
+"line": 35,
+"original": "MkWhole(\"sysvar.inputhistorymode\", 15, 0, 15),",
+"mutated": "MkWhole(\"sysvar.inputhistorymode\", 15, 0, 16),",
+"status": "killed",
+"round": "upper bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
+"line": 35,
+"original": "MkWhole(\"sysvar.inputhistorymode\", 15, 0, 15),",
+"mutated": "MkWhole(\"sysvar.inputhistorymode\", 15, 0, 14),",
+"status": "killed",
+"round": "upper bound lowered"
+}
+]

@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
+"line": 33,
+"original": "MkSwitch(\"sysvar.gtauto\", true),",
+"mutated": "MkSwitch(\"sysvar.gtauto\", false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
+"line": 33,
+"original": "MkSwitch(\"sysvar.gtauto\", true),",
+"mutated": "MkSwitch(\"sysvar.gtautox\", true),",
+"status": "killed",
+"round": "key renamed"
+}
+]

@@ -1,0 +1,2628 @@
+{
+ "batch_id": "p2-census79",
+ "branch": "w0-p2-census79",
+ "scope_note": "These credits cover 60 AutoCAD census rows (system variables, Options dialog switches, dimension style settings and layer-filter switches) whose feature the kernel has as a typed settings table; each row is rewritten into a measurable clause set (declared kind and default, accepted and refused texts, save and reload, load counting, undo and redo, and for four rows a closed-form effect) and pinned by tables from an independent Python model; none claims equality with the reference application.",
+ "claim_map": {
+  "file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
+  "note": "Claimed code: all of drafting_settings_census79.h from the declared settings table (line 22) to the end of the file (line 210): the table, FindSpec, the Store (Set, Undo, Redo, Save, Load) and the three closed-form effects (LayerShown, ExtensionLineDrawn, ExtensionLineEnd); and the part of model_settings_table.h that the table and the store use: TrimBlanks and Lower (lines 36-46), the builders MkSwitch, MkChoice, MkWhole, MkReal, MkColour and MkText with RealText (lines 48-108), AllDigits and Canonical for every kind (lines 184-267). Not claimed and not run by these tests: the sketch registry of that header (lines 111-182) and its Model class. Every mutant the tool generates (--max-per-line 100, --max 3000 above the candidate count, nothing sampled out), at the branch code tip, run with a clean worktree. Only lines executed by the tests get a mutant. The initialiser lines of the table and the precision literal of RealText are also covered by 259 own mutants (tools/xo/family_harness/own_mutants_censusseventynine.py: default, key, bounds, word list, length limit, empty-text flag, exclusive-bound flag and real text precision, for every setting at once). Survivors are labelled in censusseventynine_survivor_labels.json; undefined-behaviour survivors (line 39 of model_settings_table.h) are killed by a library assertion abort (-D_GLIBCXX_ASSERTIONS together with -fsanitize=address,undefined).",
+  "tests_run": "all 60 tests of the family",
+  "groups": [
+   {
+    "gate": "parity/qc/w0_p2_census79_gate/draft79.json",
+    "file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
+    "lines": "22-210",
+    "what": "declared settings table, registry lookup, Store (Set, Undo, Redo, Save, Load) and the three closed-form effects",
+    "excluded": "nothing",
+    "rows": [
+     "D8-AUTOCAD-CENSUS-0211",
+     "D8-AUTOCAD-CENSUS-0251",
+     "D8-AUTOCAD-CENSUS-0262",
+     "D8-AUTOCAD-CENSUS-0265",
+     "D8-AUTOCAD-CENSUS-0332",
+     "D8-AUTOCAD-CENSUS-0346",
+     "D8-AUTOCAD-CENSUS-0365",
+     "D8-AUTOCAD-CENSUS-0382",
+     "D8-AUTOCAD-CENSUS-0385",
+     "D8-AUTOCAD-CENSUS-0386",
+     "D8-AUTOCAD-CENSUS-0403",
+     "D8-AUTOCAD-CENSUS-0406",
+     "D8-AUTOCAD-CENSUS-0412",
+     "D8-AUTOCAD-CENSUS-0415",
+     "D8-AUTOCAD-CENSUS-0416",
+     "D8-AUTOCAD-CENSUS-0429",
+     "D8-AUTOCAD-CENSUS-0440",
+     "D8-AUTOCAD-CENSUS-0441",
+     "D8-AUTOCAD-CENSUS-0450",
+     "D8-AUTOCAD-CENSUS-0506",
+     "D8-AUTOCAD-CENSUS-0519",
+     "D8-AUTOCAD-CENSUS-0524",
+     "D8-AUTOCAD-CENSUS-0525",
+     "D8-AUTOCAD-CENSUS-0540",
+     "D8-AUTOCAD-CENSUS-0541",
+     "D8-AUTOCAD-CENSUS-0546",
+     "D8-AUTOCAD-CENSUS-0548",
+     "D8-AUTOCAD-CENSUS-0556",
+     "D8-AUTOCAD-CENSUS-0562",
+     "D8-AUTOCAD-CENSUS-0563",
+     "D8-AUTOCAD-CENSUS-0571",
+     "D8-AUTOCAD-CENSUS-0575",
+     "D8-AUTOCAD-CENSUS-0576",
+     "D8-AUTOCAD-CENSUS-0607",
+     "D8-AUTOCAD-CENSUS-0638",
+     "D8-AUTOCAD-CENSUS-0639",
+     "D8-AUTOCAD-CENSUS-0883",
+     "D8-AUTOCAD-CENSUS-0903",
+     "D8-AUTOCAD-CENSUS-0904",
+     "D8-AUTOCAD-CENSUS-0918",
+     "D8-AUTOCAD-CENSUS-0946",
+     "D8-AUTOCAD-CENSUS-0962",
+     "D8-AUTOCAD-CENSUS-0965",
+     "D8-AUTOCAD-CENSUS-0998",
+     "D8-AUTOCAD-CENSUS-0999",
+     "D8-AUTOCAD-CENSUS-1001",
+     "D8-AUTOCAD-CENSUS-1002",
+     "D8-AUTOCAD-CENSUS-1003",
+     "D8-AUTOCAD-CENSUS-1004",
+     "D8-AUTOCAD-CENSUS-1005",
+     "D8-AUTOCAD-CENSUS-1006",
+     "D8-AUTOCAD-CENSUS-1007",
+     "D8-AUTOCAD-CENSUS-1008",
+     "D8-AUTOCAD-CENSUS-1009",
+     "D8-AUTOCAD-CENSUS-1014",
+     "D8-AUTOCAD-CENSUS-1015",
+     "D8-AUTOCAD-CENSUS-1020",
+     "D8-AUTOCAD-CENSUS-1024",
+     "D8-AUTOCAD-CENSUS-1185",
+     "D8-AUTOCAD-CENSUS-1183"
+    ]
+   },
+   {
+    "gate": "parity/qc/w0_p2_census79_gate/settings38.json",
+    "file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+    "lines": "36-108,184-267",
+    "what": "shared helpers, builders and the Canonical checker (all six kinds) the table relies on",
+    "excluded": "nothing in the listed ranges; the sketch registry (lines 111-182) and the Model class of that header are not used by these rows",
+    "rows": [
+     "D8-AUTOCAD-CENSUS-0211",
+     "D8-AUTOCAD-CENSUS-0251",
+     "D8-AUTOCAD-CENSUS-0262",
+     "D8-AUTOCAD-CENSUS-0265",
+     "D8-AUTOCAD-CENSUS-0332",
+     "D8-AUTOCAD-CENSUS-0346",
+     "D8-AUTOCAD-CENSUS-0365",
+     "D8-AUTOCAD-CENSUS-0382",
+     "D8-AUTOCAD-CENSUS-0385",
+     "D8-AUTOCAD-CENSUS-0386",
+     "D8-AUTOCAD-CENSUS-0403",
+     "D8-AUTOCAD-CENSUS-0406",
+     "D8-AUTOCAD-CENSUS-0412",
+     "D8-AUTOCAD-CENSUS-0415",
+     "D8-AUTOCAD-CENSUS-0416",
+     "D8-AUTOCAD-CENSUS-0429",
+     "D8-AUTOCAD-CENSUS-0440",
+     "D8-AUTOCAD-CENSUS-0441",
+     "D8-AUTOCAD-CENSUS-0450",
+     "D8-AUTOCAD-CENSUS-0506",
+     "D8-AUTOCAD-CENSUS-0519",
+     "D8-AUTOCAD-CENSUS-0524",
+     "D8-AUTOCAD-CENSUS-0525",
+     "D8-AUTOCAD-CENSUS-0540",
+     "D8-AUTOCAD-CENSUS-0541",
+     "D8-AUTOCAD-CENSUS-0546",
+     "D8-AUTOCAD-CENSUS-0548",
+     "D8-AUTOCAD-CENSUS-0556",
+     "D8-AUTOCAD-CENSUS-0562",
+     "D8-AUTOCAD-CENSUS-0563",
+     "D8-AUTOCAD-CENSUS-0571",
+     "D8-AUTOCAD-CENSUS-0575",
+     "D8-AUTOCAD-CENSUS-0576",
+     "D8-AUTOCAD-CENSUS-0607",
+     "D8-AUTOCAD-CENSUS-0638",
+     "D8-AUTOCAD-CENSUS-0639",
+     "D8-AUTOCAD-CENSUS-0883",
+     "D8-AUTOCAD-CENSUS-0903",
+     "D8-AUTOCAD-CENSUS-0904",
+     "D8-AUTOCAD-CENSUS-0918",
+     "D8-AUTOCAD-CENSUS-0946",
+     "D8-AUTOCAD-CENSUS-0962",
+     "D8-AUTOCAD-CENSUS-0965",
+     "D8-AUTOCAD-CENSUS-0998",
+     "D8-AUTOCAD-CENSUS-0999",
+     "D8-AUTOCAD-CENSUS-1001",
+     "D8-AUTOCAD-CENSUS-1002",
+     "D8-AUTOCAD-CENSUS-1003",
+     "D8-AUTOCAD-CENSUS-1004",
+     "D8-AUTOCAD-CENSUS-1005",
+     "D8-AUTOCAD-CENSUS-1006",
+     "D8-AUTOCAD-CENSUS-1007",
+     "D8-AUTOCAD-CENSUS-1008",
+     "D8-AUTOCAD-CENSUS-1009",
+     "D8-AUTOCAD-CENSUS-1014",
+     "D8-AUTOCAD-CENSUS-1015",
+     "D8-AUTOCAD-CENSUS-1020",
+     "D8-AUTOCAD-CENSUS-1024",
+     "D8-AUTOCAD-CENSUS-1185",
+     "D8-AUTOCAD-CENSUS-1183"
+    ]
+   }
+  ]
+ },
+ "rows": [
+  {
+   "id": "D8-AUTOCAD-CENSUS-0211",
+   "tests": [
+    "extra::FamCensusSeventyNineSysvarAutocompletemode"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every whole number inside the range, with an optional sign and leading zeros, is accepted and stored without sign or zeros, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (one outside either end, empty, a point or exponent, a second sign, a letter, a character next to a digit, far too many digits) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census79_gate/draft79.json",
+    "parity/qc/w0_p2_census79_gate/settings38.json"
+   ],
+   "own_mutants": 6,
+   "own_killed": 6,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-1930"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-0251",
+   "tests": [
+    "extra::FamCensusSeventyNineSysvarConstraintnameformat"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every declared word in any letter case and with blanks around it is accepted and stored in its lower-case spelling"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (a near miss of a declared word, another word, a number, empty, blanks only) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census79_gate/draft79.json",
+    "parity/qc/w0_p2_census79_gate/settings38.json"
+   ],
+   "own_mutants": 4,
+   "own_killed": 4,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-1931"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-0262",
+   "tests": [
+    "extra::FamCensusSeventyNineSysvarDefaultgizmo"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every declared word in any letter case and with blanks around it is accepted and stored in its lower-case spelling"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (a near miss of a declared word, another word, a number, empty, blanks only) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census79_gate/draft79.json",
+    "parity/qc/w0_p2_census79_gate/settings38.json"
+   ],
+   "own_mutants": 4,
+   "own_killed": 4,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-1932"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-0265",
+   "tests": [
+    "extra::FamCensusSeventyNineSysvarDefaultlayerzeroplotstyle"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every text within the length limit without control characters is accepted with the blanks and tabs around it removed, an empty text only where declared"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (too long in bytes, a control character inside, empty where that is refused) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census79_gate/draft79.json",
+    "parity/qc/w0_p2_census79_gate/settings38.json"
+   ],
+   "own_mutants": 5,
+   "own_killed": 5,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-1933"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-0332",
+   "tests": [
+    "extra::FamCensusSeventyNineSysvarDraworderctl"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every whole number inside the range, with an optional sign and leading zeros, is accepted and stored without sign or zeros, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (one outside either end, empty, a point or exponent, a second sign, a letter, a character next to a digit, far too many digits) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census79_gate/draft79.json",
+    "parity/qc/w0_p2_census79_gate/settings38.json"
+   ],
+   "own_mutants": 6,
+   "own_killed": 6,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-1934"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-0346",
+   "tests": [
+    "extra::FamCensusSeventyNineSysvarExportpagesetup"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every declared word in any letter case and with blanks around it is accepted and stored in its lower-case spelling"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (a near miss of a declared word, another word, a number, empty, blanks only) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census79_gate/draft79.json",
+    "parity/qc/w0_p2_census79_gate/settings38.json"
+   ],
+   "own_mutants": 4,
+   "own_killed": 4,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-1935"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-0365",
+   "tests": [
+    "extra::FamCensusSeventyNineSysvarGeolatlongformat"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every declared word in any letter case and with blanks around it is accepted and stored in its lower-case spelling"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (a near miss of a declared word, another word, a number, empty, blanks only) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census79_gate/draft79.json",
+    "parity/qc/w0_p2_census79_gate/settings38.json"
+   ],
+   "own_mutants": 4,
+   "own_killed": 4,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-1936"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-0382",
+   "tests": [
+    "extra::FamCensusSeventyNineSysvarGripmultifunctional"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every whole number inside the range, with an optional sign and leading zeros, is accepted and stored without sign or zeros, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (one outside either end, empty, a point or exponent, a second sign, a letter, a character next to a digit, far too many digits) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census79_gate/draft79.json",
+    "parity/qc/w0_p2_census79_gate/settings38.json"
+   ],
+   "own_mutants": 6,
+   "own_killed": 6,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-1937"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-0385",
+   "tests": [
+    "extra::FamCensusSeventyNineSysvarGtauto"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every accepted word (true, false, 1, 0, on, off) in any letter case and with blanks around it is accepted and stored as true or false"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (a near miss of a word, another number, empty, blanks only, two words) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census79_gate/draft79.json",
+    "parity/qc/w0_p2_census79_gate/settings38.json"
+   ],
+   "own_mutants": 2,
+   "own_killed": 2,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-1938"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-0386",
+   "tests": [
+    "extra::FamCensusSeventyNineSysvarGtdefault"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every accepted word (true, false, 1, 0, on, off) in any letter case and with blanks around it is accepted and stored as true or false"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (a near miss of a word, another number, empty, blanks only, two words) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census79_gate/draft79.json",
+    "parity/qc/w0_p2_census79_gate/settings38.json"
+   ],
+   "own_mutants": 2,
+   "own_killed": 2,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-1939"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-0403",
+   "tests": [
+    "extra::FamCensusSeventyNineSysvarInputhistorymode"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every whole number inside the range, with an optional sign and leading zeros, is accepted and stored without sign or zeros, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (one outside either end, empty, a point or exponent, a second sign, a letter, a character next to a digit, far too many digits) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census79_gate/draft79.json",
+    "parity/qc/w0_p2_census79_gate/settings38.json"
+   ],
+   "own_mutants": 6,
+   "own_killed": 6,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-1940"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-0406",
+   "tests": [
+    "extra::FamCensusSeventyNineSysvarInsunitsdeftarget"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every whole number inside the range, with an optional sign and leading zeros, is accepted and stored without sign or zeros, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (one outside either end, empty, a point or exponent, a second sign, a letter, a character next to a digit, far too many digits) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census79_gate/draft79.json",
+    "parity/qc/w0_p2_census79_gate/settings38.json"
+   ],
+   "own_mutants": 6,
+   "own_killed": 6,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-1941"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-0412",
+   "tests": [
+    "extra::FamCensusSeventyNineSysvarIntersectiondisplay"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every accepted word (true, false, 1, 0, on, off) in any letter case and with blanks around it is accepted and stored as true or false"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (a near miss of a word, another number, empty, blanks only, two words) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census79_gate/draft79.json",
+    "parity/qc/w0_p2_census79_gate/settings38.json"
+   ],
+   "own_mutants": 2,
+   "own_killed": 2,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-1942"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-0415",
+   "tests": [
+    "extra::FamCensusSeventyNineSysvarLayerevalctl"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every whole number inside the range, with an optional sign and leading zeros, is accepted and stored without sign or zeros, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (one outside either end, empty, a point or exponent, a second sign, a letter, a character next to a digit, far too many digits) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census79_gate/draft79.json",
+    "parity/qc/w0_p2_census79_gate/settings38.json"
+   ],
+   "own_mutants": 6,
+   "own_killed": 6,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-1943"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-0416",
+   "tests": [
+    "extra::FamCensusSeventyNineSysvarLayerfilteralert"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every whole number inside the range, with an optional sign and leading zeros, is accepted and stored without sign or zeros, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (one outside either end, empty, a point or exponent, a second sign, a letter, a character next to a digit, far too many digits) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census79_gate/draft79.json",
+    "parity/qc/w0_p2_census79_gate/settings38.json"
+   ],
+   "own_mutants": 6,
+   "own_killed": 6,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-1944"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-0429",
+   "tests": [
+    "extra::FamCensusSeventyNineSysvarLoftparam"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every whole number inside the range, with an optional sign and leading zeros, is accepted and stored without sign or zeros, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (one outside either end, empty, a point or exponent, a second sign, a letter, a character next to a digit, far too many digits) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census79_gate/draft79.json",
+    "parity/qc/w0_p2_census79_gate/settings38.json"
+   ],
+   "own_mutants": 6,
+   "own_killed": 6,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-1945"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-0440",
+   "tests": [
+    "extra::FamCensusSeventyNineSysvarMenuctl"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every accepted word (true, false, 1, 0, on, off) in any letter case and with blanks around it is accepted and stored as true or false"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (a near miss of a word, another number, empty, blanks only, two words) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census79_gate/draft79.json",
+    "parity/qc/w0_p2_census79_gate/settings38.json"
+   ],
+   "own_mutants": 2,
+   "own_killed": 2,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-1946"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-0441",
+   "tests": [
+    "extra::FamCensusSeventyNineSysvarMenuecho"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every whole number inside the range, with an optional sign and leading zeros, is accepted and stored without sign or zeros, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (one outside either end, empty, a point or exponent, a second sign, a letter, a character next to a digit, far too many digits) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census79_gate/draft79.json",
+    "parity/qc/w0_p2_census79_gate/settings38.json"
+   ],
+   "own_mutants": 6,
+   "own_killed": 6,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-1947"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-0450",
+   "tests": [
+    "extra::FamCensusSeventyNineSysvarNavswheelmode"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every declared word in any letter case and with blanks around it is accepted and stored in its lower-case spelling"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (a near miss of a declared word, another word, a number, empty, blanks only) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census79_gate/draft79.json",
+    "parity/qc/w0_p2_census79_gate/settings38.json"
+   ],
+   "own_mutants": 4,
+   "own_killed": 4,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-1948"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-0506",
+   "tests": [
+    "extra::FamCensusSeventyNineSysvarRecoverymode"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every whole number inside the range, with an optional sign and leading zeros, is accepted and stored without sign or zeros, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (one outside either end, empty, a point or exponent, a second sign, a letter, a character next to a digit, far too many digits) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census79_gate/draft79.json",
+    "parity/qc/w0_p2_census79_gate/settings38.json"
+   ],
+   "own_mutants": 6,
+   "own_killed": 6,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-1949"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-0519",
+   "tests": [
+    "extra::FamCensusSeventyNineSysvarSelectionarea"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every accepted word (true, false, 1, 0, on, off) in any letter case and with blanks around it is accepted and stored as true or false"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (a near miss of a word, another number, empty, blanks only, two words) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census79_gate/draft79.json",
+    "parity/qc/w0_p2_census79_gate/settings38.json"
+   ],
+   "own_mutants": 2,
+   "own_killed": 2,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-1950"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-0524",
+   "tests": [
+    "extra::FamCensusSeventyNineSysvarSelectsimilarmode"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every whole number inside the range, with an optional sign and leading zeros, is accepted and stored without sign or zeros, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (one outside either end, empty, a point or exponent, a second sign, a letter, a character next to a digit, far too many digits) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census79_gate/draft79.json",
+    "parity/qc/w0_p2_census79_gate/settings38.json"
+   ],
+   "own_mutants": 6,
+   "own_killed": 6,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-1951"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-0525",
+   "tests": [
+    "extra::FamCensusSeventyNineSysvarSetbylayermode"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every whole number inside the range, with an optional sign and leading zeros, is accepted and stored without sign or zeros, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (one outside either end, empty, a point or exponent, a second sign, a letter, a character next to a digit, far too many digits) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census79_gate/draft79.json",
+    "parity/qc/w0_p2_census79_gate/settings38.json"
+   ],
+   "own_mutants": 6,
+   "own_killed": 6,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-1952"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-0540",
+   "tests": [
+    "extra::FamCensusSeventyNineSysvarSortents"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every whole number inside the range, with an optional sign and leading zeros, is accepted and stored without sign or zeros, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (one outside either end, empty, a point or exponent, a second sign, a letter, a character next to a digit, far too many digits) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census79_gate/draft79.json",
+    "parity/qc/w0_p2_census79_gate/settings38.json"
+   ],
+   "own_mutants": 6,
+   "own_killed": 6,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-1953"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-0541",
+   "tests": [
+    "extra::FamCensusSeventyNineSysvarSplframe"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every accepted word (true, false, 1, 0, on, off) in any letter case and with blanks around it is accepted and stored as true or false"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (a near miss of a word, another number, empty, blanks only, two words) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census79_gate/draft79.json",
+    "parity/qc/w0_p2_census79_gate/settings38.json"
+   ],
+   "own_mutants": 2,
+   "own_killed": 2,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-1954"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-0546",
+   "tests": [
+    "extra::FamCensusSeventyNineSysvarSsmautoopen"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every accepted word (true, false, 1, 0, on, off) in any letter case and with blanks around it is accepted and stored as true or false"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (a near miss of a word, another number, empty, blanks only, two words) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census79_gate/draft79.json",
+    "parity/qc/w0_p2_census79_gate/settings38.json"
+   ],
+   "own_mutants": 2,
+   "own_killed": 2,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-1955"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-0548",
+   "tests": [
+    "extra::FamCensusSeventyNineSysvarSsmsheetstatus"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every whole number inside the range, with an optional sign and leading zeros, is accepted and stored without sign or zeros, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (one outside either end, empty, a point or exponent, a second sign, a letter, a character next to a digit, far too many digits) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census79_gate/draft79.json",
+    "parity/qc/w0_p2_census79_gate/settings38.json"
+   ],
+   "own_mutants": 6,
+   "own_killed": 6,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-1956"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-0556",
+   "tests": [
+    "extra::FamCensusSeventyNineSysvarTableindicator"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every accepted word (true, false, 1, 0, on, off) in any letter case and with blanks around it is accepted and stored as true or false"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (a near miss of a word, another number, empty, blanks only, two words) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census79_gate/draft79.json",
+    "parity/qc/w0_p2_census79_gate/settings38.json"
+   ],
+   "own_mutants": 2,
+   "own_killed": 2,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-1957"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-0562",
+   "tests": [
+    "extra::FamCensusSeventyNineSysvarTempprefix"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every text within the length limit without control characters is accepted with the blanks and tabs around it removed, an empty text only where declared"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (too long in bytes, a control character inside, empty where that is refused) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census79_gate/draft79.json",
+    "parity/qc/w0_p2_census79_gate/settings38.json"
+   ],
+   "own_mutants": 5,
+   "own_killed": 5,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-1958"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-0563",
+   "tests": [
+    "extra::FamCensusSeventyNineSysvarTexted"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every declared word in any letter case and with blanks around it is accepted and stored in its lower-case spelling"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (a near miss of a declared word, another word, a number, empty, blanks only) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census79_gate/draft79.json",
+    "parity/qc/w0_p2_census79_gate/settings38.json"
+   ],
+   "own_mutants": 4,
+   "own_killed": 4,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-1959"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-0571",
+   "tests": [
+    "extra::FamCensusSeventyNineSysvarTrackpath"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every whole number inside the range, with an optional sign and leading zeros, is accepted and stored without sign or zeros, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (one outside either end, empty, a point or exponent, a second sign, a letter, a character next to a digit, far too many digits) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census79_gate/draft79.json",
+    "parity/qc/w0_p2_census79_gate/settings38.json"
+   ],
+   "own_mutants": 6,
+   "own_killed": 6,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-1960"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-0575",
+   "tests": [
+    "extra::FamCensusSeventyNineSysvarTreedepth"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every whole number inside the range, with an optional sign and leading zeros, is accepted and stored without sign or zeros, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (one outside either end, empty, a point or exponent, a second sign, a letter, a character next to a digit, far too many digits) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census79_gate/draft79.json",
+    "parity/qc/w0_p2_census79_gate/settings38.json"
+   ],
+   "own_mutants": 6,
+   "own_killed": 6,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-1961"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-0576",
+   "tests": [
+    "extra::FamCensusSeventyNineSysvarTreemax"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every whole number inside the range, with an optional sign and leading zeros, is accepted and stored without sign or zeros, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (one outside either end, empty, a point or exponent, a second sign, a letter, a character next to a digit, far too many digits) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census79_gate/draft79.json",
+    "parity/qc/w0_p2_census79_gate/settings38.json"
+   ],
+   "own_mutants": 6,
+   "own_killed": 6,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-1962"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-0607",
+   "tests": [
+    "extra::FamCensusSeventyNineSysvarVshideprecision"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every declared word in any letter case and with blanks around it is accepted and stored in its lower-case spelling"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (a near miss of a declared word, another word, a number, empty, blanks only) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census79_gate/draft79.json",
+    "parity/qc/w0_p2_census79_gate/settings38.json"
+   ],
+   "own_mutants": 4,
+   "own_killed": 4,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-1963"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-0638",
+   "tests": [
+    "extra::FamCensusSeventyNineSysvarXfadectl"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every whole number inside the range, with an optional sign and leading zeros, is accepted and stored without sign or zeros, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (one outside either end, empty, a point or exponent, a second sign, a letter, a character next to a digit, far too many digits) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census79_gate/draft79.json",
+    "parity/qc/w0_p2_census79_gate/settings38.json"
+   ],
+   "own_mutants": 6,
+   "own_killed": 6,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-1964"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-0639",
+   "tests": [
+    "extra::FamCensusSeventyNineSysvarXloadpath"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every text within the length limit without control characters is accepted with the blanks and tabs around it removed, an empty text only where declared"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (too long in bytes, a control character inside, empty where that is refused) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census79_gate/draft79.json",
+    "parity/qc/w0_p2_census79_gate/settings38.json"
+   ],
+   "own_mutants": 5,
+   "own_killed": 5,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-1965"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-0883",
+   "tests": [
+    "extra::FamCensusSeventyNineOptionsInplaceEditFade"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every whole number inside the range, with an optional sign and leading zeros, is accepted and stored without sign or zeros, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (one outside either end, empty, a point or exponent, a second sign, a letter, a character next to a digit, far too many digits) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census79_gate/draft79.json",
+    "parity/qc/w0_p2_census79_gate/settings38.json"
+   ],
+   "own_mutants": 6,
+   "own_killed": 6,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-1966"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-0903",
+   "tests": [
+    "extra::FamCensusSeventyNineOptionsKeepLayoutPaperSize"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every accepted word (true, false, 1, 0, on, off) in any letter case and with blanks around it is accepted and stored as true or false"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (a near miss of a word, another number, empty, blanks only, two words) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census79_gate/draft79.json",
+    "parity/qc/w0_p2_census79_gate/settings38.json"
+   ],
+   "own_mutants": 2,
+   "own_killed": 2,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-1967"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-0904",
+   "tests": [
+    "extra::FamCensusSeventyNineOptionsUsePlotDevicePaperSize"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every accepted word (true, false, 1, 0, on, off) in any letter case and with blanks around it is accepted and stored as true or false"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (a near miss of a word, another number, empty, blanks only, two words) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census79_gate/draft79.json",
+    "parity/qc/w0_p2_census79_gate/settings38.json"
+   ],
+   "own_mutants": 2,
+   "own_killed": 2,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-1968"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-0918",
+   "tests": [
+    "extra::FamCensusSeventyNineOptionsRegenOnLayoutSwitch"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every accepted word (true, false, 1, 0, on, off) in any letter case and with blanks around it is accepted and stored as true or false"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (a near miss of a word, another number, empty, blanks only, two words) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census79_gate/draft79.json",
+    "parity/qc/w0_p2_census79_gate/settings38.json"
+   ],
+   "own_mutants": 2,
+   "own_killed": 2,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-1969"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-0946",
+   "tests": [
+    "extra::FamCensusSeventyNineOptionsAutotrackFullScreenVector"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every accepted word (true, false, 1, 0, on, off) in any letter case and with blanks around it is accepted and stored as true or false"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (a near miss of a word, another number, empty, blanks only, two words) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census79_gate/draft79.json",
+    "parity/qc/w0_p2_census79_gate/settings38.json"
+   ],
+   "own_mutants": 2,
+   "own_killed": 2,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-1970"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-0962",
+   "tests": [
+    "extra::FamCensusSeventyNineOptionsPressAndDragWindow"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every accepted word (true, false, 1, 0, on, off) in any letter case and with blanks around it is accepted and stored as true or false"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (a near miss of a word, another number, empty, blanks only, two words) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census79_gate/draft79.json",
+    "parity/qc/w0_p2_census79_gate/settings38.json"
+   ],
+   "own_mutants": 2,
+   "own_killed": 2,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-1971"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-0965",
+   "tests": [
+    "extra::FamCensusSeventyNineOptionsWindowSelectionColor"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "six hexadecimal digits, with or without a leading # and in either letter case, are accepted and stored as # followed by six capital digits"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (five or seven digits, a character that is not a hexadecimal digit, a doubled #, empty, another notation) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census79_gate/draft79.json",
+    "parity/qc/w0_p2_census79_gate/settings38.json"
+   ],
+   "own_mutants": 2,
+   "own_killed": 2,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-1972"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-0998",
+   "tests": [
+    "extra::FamCensusSeventyNineDimstyleDimensionLineColor"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "six hexadecimal digits, with or without a leading # and in either letter case, are accepted and stored as # followed by six capital digits"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (five or seven digits, a character that is not a hexadecimal digit, a doubled #, empty, another notation) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census79_gate/draft79.json",
+    "parity/qc/w0_p2_census79_gate/settings38.json"
+   ],
+   "own_mutants": 2,
+   "own_killed": 2,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-1973"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-0999",
+   "tests": [
+    "extra::FamCensusSeventyNineDimstyleTickExtension"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every decimal number inside the range (digits, optional sign, point and exponent) is accepted and stored as the value written with ten significant digits, including the ends of the range that the range includes"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (just outside either end, an end that the range excludes, empty, malformed, not finite) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census79_gate/draft79.json",
+    "parity/qc/w0_p2_census79_gate/settings38.json"
+   ],
+   "own_mutants": 10,
+   "own_killed": 10,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-1974"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-1001",
+   "tests": [
+    "extra::FamCensusSeventyNineDimstyleSuppressDimensionLine2"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every accepted word (true, false, 1, 0, on, off) in any letter case and with blanks around it is accepted and stored as true or false"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (a near miss of a word, another number, empty, blanks only, two words) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census79_gate/draft79.json",
+    "parity/qc/w0_p2_census79_gate/settings38.json"
+   ],
+   "own_mutants": 2,
+   "own_killed": 2,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-1975"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-1002",
+   "tests": [
+    "extra::FamCensusSeventyNineDimstyleExtensionLineColor"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "six hexadecimal digits, with or without a leading # and in either letter case, are accepted and stored as # followed by six capital digits"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (five or seven digits, a character that is not a hexadecimal digit, a doubled #, empty, another notation) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census79_gate/draft79.json",
+    "parity/qc/w0_p2_census79_gate/settings38.json"
+   ],
+   "own_mutants": 2,
+   "own_killed": 2,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-1976"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-1003",
+   "tests": [
+    "extra::FamCensusSeventyNineDimstyleExtensionLine1Linetype"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every text within the length limit without control characters is accepted with the blanks and tabs around it removed, an empty text only where declared"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (too long in bytes, a control character inside, empty where that is refused) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census79_gate/draft79.json",
+    "parity/qc/w0_p2_census79_gate/settings38.json"
+   ],
+   "own_mutants": 5,
+   "own_killed": 5,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-1977"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-1004",
+   "tests": [
+    "extra::FamCensusSeventyNineDimstyleExtensionLine2Linetype"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every text within the length limit without control characters is accepted with the blanks and tabs around it removed, an empty text only where declared"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (too long in bytes, a control character inside, empty where that is refused) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census79_gate/draft79.json",
+    "parity/qc/w0_p2_census79_gate/settings38.json"
+   ],
+   "own_mutants": 5,
+   "own_killed": 5,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-1978"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-1005",
+   "tests": [
+    "extra::FamCensusSeventyNineDimstyleSuppressExtensionLine1"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every accepted word (true, false, 1, 0, on, off) in any letter case and with blanks around it is accepted and stored as true or false"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (a near miss of a word, another number, empty, blanks only, two words) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    },
+    {
+     "id": "c7",
+     "text": "the extension line is drawn exactly when its suppress switch is off, for every accepted spelling of the switch"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census79_gate/draft79.json",
+    "parity/qc/w0_p2_census79_gate/settings38.json"
+   ],
+   "own_mutants": 2,
+   "own_killed": 2,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-1979"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-1006",
+   "tests": [
+    "extra::FamCensusSeventyNineDimstyleSuppressExtensionLine2"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every accepted word (true, false, 1, 0, on, off) in any letter case and with blanks around it is accepted and stored as true or false"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (a near miss of a word, another number, empty, blanks only, two words) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    },
+    {
+     "id": "c7",
+     "text": "the extension line is drawn exactly when its suppress switch is off, for every accepted spelling of the switch"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census79_gate/draft79.json",
+    "parity/qc/w0_p2_census79_gate/settings38.json"
+   ],
+   "own_mutants": 2,
+   "own_killed": 2,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-1980"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-1007",
+   "tests": [
+    "extra::FamCensusSeventyNineDimstyleExtensionBeyondDimensionLine"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every decimal number inside the range (digits, optional sign, point and exponent) is accepted and stored as the value written with ten significant digits, including the ends of the range that the range includes"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (just outside either end, an end that the range excludes, empty, malformed, not finite) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    },
+    {
+     "id": "c7",
+     "text": "the end of the extension line lies on the ray from its origin through the dimension line point, beyond that point by the stored extension length (the dimension line point itself when the origin coincides with it), checked for several lengths and point pairs including the vertical, diagonal and zero-length cases"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census79_gate/draft79.json",
+    "parity/qc/w0_p2_census79_gate/settings38.json"
+   ],
+   "own_mutants": 10,
+   "own_killed": 10,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-1981"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-1008",
+   "tests": [
+    "extra::FamCensusSeventyNineDimstyleRadiusJogAngle"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every decimal number inside the range (digits, optional sign, point and exponent) is accepted and stored as the value written with ten significant digits, including the ends of the range that the range includes"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (just outside either end, an end that the range excludes, empty, malformed, not finite) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census79_gate/draft79.json",
+    "parity/qc/w0_p2_census79_gate/settings38.json"
+   ],
+   "own_mutants": 10,
+   "own_killed": 10,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-1982"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-1009",
+   "tests": [
+    "extra::FamCensusSeventyNineDimstyleLinearJogHeightFactor"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every decimal number inside the range (digits, optional sign, point and exponent) is accepted and stored as the value written with ten significant digits, including the ends of the range that the range includes"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (just outside either end, an end that the range excludes, empty, malformed, not finite) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census79_gate/draft79.json",
+    "parity/qc/w0_p2_census79_gate/settings38.json"
+   ],
+   "own_mutants": 10,
+   "own_killed": 10,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-1983"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-1014",
+   "tests": [
+    "extra::FamCensusSeventyNineDimstylePlaceTextManually"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every accepted word (true, false, 1, 0, on, off) in any letter case and with blanks around it is accepted and stored as true or false"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (a near miss of a word, another number, empty, blanks only, two words) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census79_gate/draft79.json",
+    "parity/qc/w0_p2_census79_gate/settings38.json"
+   ],
+   "own_mutants": 2,
+   "own_killed": 2,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-1984"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-1015",
+   "tests": [
+    "extra::FamCensusSeventyNineDimstyleForceDimensionLineInside"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every accepted word (true, false, 1, 0, on, off) in any letter case and with blanks around it is accepted and stored as true or false"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (a near miss of a word, another number, empty, blanks only, two words) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census79_gate/draft79.json",
+    "parity/qc/w0_p2_census79_gate/settings38.json"
+   ],
+   "own_mutants": 2,
+   "own_killed": 2,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-1985"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-1020",
+   "tests": [
+    "extra::FamCensusSeventyNineDimstyleScaleLayoutDimensionsOnly"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every accepted word (true, false, 1, 0, on, off) in any letter case and with blanks around it is accepted and stored as true or false"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (a near miss of a word, another number, empty, blanks only, two words) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census79_gate/draft79.json",
+    "parity/qc/w0_p2_census79_gate/settings38.json"
+   ],
+   "own_mutants": 2,
+   "own_killed": 2,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-1986"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-1024",
+   "tests": [
+    "extra::FamCensusSeventyNineDimstyleToleranceVerticalPosition"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every declared word in any letter case and with blanks around it is accepted and stored in its lower-case spelling"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (a near miss of a declared word, another word, a number, empty, blanks only) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census79_gate/draft79.json",
+    "parity/qc/w0_p2_census79_gate/settings38.json"
+   ],
+   "own_mutants": 4,
+   "own_killed": 4,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-1987"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-1185",
+   "tests": [
+    "extra::FamCensusSeventyNineLayersInvertFilter"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every accepted word (true, false, 1, 0, on, off) in any letter case and with blanks around it is accepted and stored as true or false"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (a near miss of a word, another number, empty, blanks only, two words) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    },
+    {
+     "id": "c7",
+     "text": "a layer is shown by the filter exactly when it matches the filter text and the invert switch is off, or it does not match and the switch is on; all four combinations are pinned for every accepted spelling of the switch"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census79_gate/draft79.json",
+    "parity/qc/w0_p2_census79_gate/settings38.json"
+   ],
+   "own_mutants": 2,
+   "own_killed": 2,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-1988"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-1183",
+   "tests": [
+    "extra::FamCensusSeventyNineLayersNewViewportFrozen"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every accepted word (true, false, 1, 0, on, off) in any letter case and with blanks around it is accepted and stored as true or false"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (a near miss of a word, another number, empty, blanks only, two words) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census79_gate/draft79.json",
+    "parity/qc/w0_p2_census79_gate/settings38.json"
+   ],
+   "own_mutants": 2,
+   "own_killed": 2,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-1989"
+   ]
+  }
+ ]
+}

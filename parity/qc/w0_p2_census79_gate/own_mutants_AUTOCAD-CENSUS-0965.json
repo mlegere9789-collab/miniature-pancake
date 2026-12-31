@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
+"line": 67,
+"original": "MkColour(\"options.window_selection_color\", \"#3366FF\"),",
+"mutated": "MkColour(\"options.window_selection_color\", \"#0366FF\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
+"line": 67,
+"original": "MkColour(\"options.window_selection_color\", \"#3366FF\"),",
+"mutated": "MkColour(\"options.window_selection_colorx\", \"#3366FF\"),",
+"status": "killed",
+"round": "key renamed"
+}
+]

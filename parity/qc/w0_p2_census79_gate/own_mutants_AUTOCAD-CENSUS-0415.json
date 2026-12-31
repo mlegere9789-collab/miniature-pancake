@@ -1,0 +1,50 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
+"line": 38,
+"original": "MkWhole(\"sysvar.layerevalctl\", 1, 0, 2),",
+"mutated": "MkWhole(\"sysvar.layerevalctl\", 2, 0, 2),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
+"line": 38,
+"original": "MkWhole(\"sysvar.layerevalctl\", 1, 0, 2),",
+"mutated": "MkWhole(\"sysvar.layerevalctlx\", 1, 0, 2),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
+"line": 38,
+"original": "MkWhole(\"sysvar.layerevalctl\", 1, 0, 2),",
+"mutated": "MkWhole(\"sysvar.layerevalctl\", 1, 1, 2),",
+"status": "killed",
+"round": "lower bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
+"line": 38,
+"original": "MkWhole(\"sysvar.layerevalctl\", 1, 0, 2),",
+"mutated": "MkWhole(\"sysvar.layerevalctl\", 1, -1, 2),",
+"status": "killed",
+"round": "lower bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
+"line": 38,
+"original": "MkWhole(\"sysvar.layerevalctl\", 1, 0, 2),",
+"mutated": "MkWhole(\"sysvar.layerevalctl\", 1, 0, 3),",
+"status": "killed",
+"round": "upper bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
+"line": 38,
+"original": "MkWhole(\"sysvar.layerevalctl\", 1, 0, 2),",
+"mutated": "MkWhole(\"sysvar.layerevalctl\", 1, 0, 1),",
+"status": "killed",
+"round": "upper bound lowered"
+}
+]

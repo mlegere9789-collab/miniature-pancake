@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
+"line": 72,
+"original": "MkText(\"dimstyle.extension_line_1_linetype\", \"ByBlock\", 255, false),",
+"mutated": "MkText(\"dimstyle.extension_line_1_linetype\", \"ByBlockX\", 255, false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
+"line": 72,
+"original": "MkText(\"dimstyle.extension_line_1_linetype\", \"ByBlock\", 255, false),",
+"mutated": "MkText(\"dimstyle.extension_line_1_linetypex\", \"ByBlock\", 255, false),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
+"line": 72,
+"original": "MkText(\"dimstyle.extension_line_1_linetype\", \"ByBlock\", 255, false),",
+"mutated": "MkText(\"dimstyle.extension_line_1_linetype\", \"ByBlock\", 256, false),",
+"status": "killed",
+"round": "text length limit raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
+"line": 72,
+"original": "MkText(\"dimstyle.extension_line_1_linetype\", \"ByBlock\", 255, false),",
+"mutated": "MkText(\"dimstyle.extension_line_1_linetype\", \"ByBlock\", 254, false),",
+"status": "killed",
+"round": "text length limit lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
+"line": 72,
+"original": "MkText(\"dimstyle.extension_line_1_linetype\", \"ByBlock\", 255, false),",
+"mutated": "MkText(\"dimstyle.extension_line_1_linetype\", \"ByBlock\", 255, true),",
+"status": "killed",
+"round": "empty text flag flipped"
+}
+]

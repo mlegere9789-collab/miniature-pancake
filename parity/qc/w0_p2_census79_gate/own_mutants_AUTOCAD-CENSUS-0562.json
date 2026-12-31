@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
+"line": 53,
+"original": "MkText(\"sysvar.tempprefix\", \"\", 260, true),",
+"mutated": "MkText(\"sysvar.tempprefix\", \"X\", 260, true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
+"line": 53,
+"original": "MkText(\"sysvar.tempprefix\", \"\", 260, true),",
+"mutated": "MkText(\"sysvar.tempprefixx\", \"\", 260, true),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
+"line": 53,
+"original": "MkText(\"sysvar.tempprefix\", \"\", 260, true),",
+"mutated": "MkText(\"sysvar.tempprefix\", \"\", 261, true),",
+"status": "killed",
+"round": "text length limit raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
+"line": 53,
+"original": "MkText(\"sysvar.tempprefix\", \"\", 260, true),",
+"mutated": "MkText(\"sysvar.tempprefix\", \"\", 259, true),",
+"status": "killed",
+"round": "text length limit lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
+"line": 53,
+"original": "MkText(\"sysvar.tempprefix\", \"\", 260, true),",
+"mutated": "MkText(\"sysvar.tempprefix\", \"\", 260, false),",
+"status": "killed",
+"round": "empty text flag flipped"
+}
+]

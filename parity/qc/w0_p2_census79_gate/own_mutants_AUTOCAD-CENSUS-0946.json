@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
+"line": 65,
+"original": "MkSwitch(\"options.autotrack_full_screen_vector\", true),",
+"mutated": "MkSwitch(\"options.autotrack_full_screen_vector\", false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
+"line": 65,
+"original": "MkSwitch(\"options.autotrack_full_screen_vector\", true),",
+"mutated": "MkSwitch(\"options.autotrack_full_screen_vectorx\", true),",
+"status": "killed",
+"round": "key renamed"
+}
+]
