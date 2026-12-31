@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+"line": 140,
+"original": "MkSwitch(\"prefs.continue_line\", false),",
+"mutated": "MkSwitch(\"prefs.continue_line\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+"line": 140,
+"original": "MkSwitch(\"prefs.continue_line\", false),",
+"mutated": "MkSwitch(\"prefs.continue_linex\", false),",
+"status": "killed",
+"round": "key renamed"
+}
+]
