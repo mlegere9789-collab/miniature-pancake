@@ -1,0 +1,1043 @@
+[
+ {
+  "id": "D8-GH-CENSUS-0070",
+  "split_id": "D8-GH-SPLITB-9850",
+  "test": "extra::FamCensusFiftyEightViewCanvasToolbar",
+  "program": "grasshopper",
+  "op": "the node-canvas setting view.canvas_toolbar as a switch (true, false, 1, 0, on or off in any letter case), default true",
+  "statement": "Dino 8 keeps the Canvas Toolbar setting (toggle the floating canvas toolbar) as the node-canvas setting view.canvas_toolbar, a switch (true, false, 1, 0, on or off in any letter case), default true: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "corpus": "fam_censusfiftyeight_tests.cpp: view.canvas_toolbar offered the oracle's accepted and refused texts, saved and reloaded, loaded from 19 settings texts, and walked through an undo and redo script",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offered text compared exactly; the six accepted words are offered in several letter cases and with blanks, and near misses of each word (one character added, removed or doubled, other digits, empty) are offered and refused"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+   },
+   {
+    "id": "c2",
+    "text": "every accepted word (true, false, 1, 0, on, off) in any letter case and with blanks around it is accepted and stored as true or false"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (a near miss of a word, another number, empty, blanks only, two words) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   }
+  ],
+  "rest": "what the setting does in the application (toggle the floating canvas toolbar), the reference application's own panel, values, ranges and defaults, and its own file format",
+  "notes": "P2 census58 2026-12-31: test extra::FamCensusFiftyEightViewCanvasToolbar in dino8-kernel/tests/extra/fam_censusfiftyeight_tests.cpp, tables from tools/xo/family_harness/gen_censusfiftyeight.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the node-canvas setting view.canvas_toolbar as a switch (true, false, 1, 0, on or off in any letter case), default true, remainder in open row D8-GH-SPLITB-9850"
+ },
+ {
+  "id": "D8-GH-CENSUS-0082",
+  "split_id": "D8-GH-SPLITB-9851",
+  "test": "extra::FamCensusFiftyEightInteractionRadialMenu",
+  "program": "grasshopper",
+  "op": "the node-canvas setting interaction.radial_menu as a switch (true, false, 1, 0, on or off in any letter case), default true",
+  "statement": "Dino 8 keeps the Radial Menu setting (pie-style quick menu on the canvas) as the node-canvas setting interaction.radial_menu, a switch (true, false, 1, 0, on or off in any letter case), default true: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "corpus": "fam_censusfiftyeight_tests.cpp: interaction.radial_menu offered the oracle's accepted and refused texts, saved and reloaded, loaded from 19 settings texts, and walked through an undo and redo script",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offered text compared exactly; the six accepted words are offered in several letter cases and with blanks, and near misses of each word (one character added, removed or doubled, other digits, empty) are offered and refused"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+   },
+   {
+    "id": "c2",
+    "text": "every accepted word (true, false, 1, 0, on, off) in any letter case and with blanks around it is accepted and stored as true or false"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (a near miss of a word, another number, empty, blanks only, two words) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   }
+  ],
+  "rest": "what the setting does in the application (pie-style quick menu on the canvas), the reference application's own panel, values, ranges and defaults, and its own file format",
+  "notes": "P2 census58 2026-12-31: test extra::FamCensusFiftyEightInteractionRadialMenu in dino8-kernel/tests/extra/fam_censusfiftyeight_tests.cpp, tables from tools/xo/family_harness/gen_censusfiftyeight.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the node-canvas setting interaction.radial_menu as a switch (true, false, 1, 0, on or off in any letter case), default true, remainder in open row D8-GH-SPLITB-9851"
+ },
+ {
+  "id": "D8-GH-CENSUS-0083",
+  "split_id": "D8-GH-SPLITB-9852",
+  "test": "extra::FamCensusFiftyEightInteractionRubberBand",
+  "program": "grasshopper",
+  "op": "the node-canvas setting interaction.rubber_band as a switch (true, false, 1, 0, on or off in any letter case), default true",
+  "statement": "Dino 8 keeps the Rubber Band Selection setting (drag to select objects in a window) as the node-canvas setting interaction.rubber_band, a switch (true, false, 1, 0, on or off in any letter case), default true: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "corpus": "fam_censusfiftyeight_tests.cpp: interaction.rubber_band offered the oracle's accepted and refused texts, saved and reloaded, loaded from 19 settings texts, and walked through an undo and redo script",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offered text compared exactly; the six accepted words are offered in several letter cases and with blanks, and near misses of each word (one character added, removed or doubled, other digits, empty) are offered and refused"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+   },
+   {
+    "id": "c2",
+    "text": "every accepted word (true, false, 1, 0, on, off) in any letter case and with blanks around it is accepted and stored as true or false"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (a near miss of a word, another number, empty, blanks only, two words) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   }
+  ],
+  "rest": "what the setting does in the application (drag to select objects in a window), the reference application's own panel, values, ranges and defaults, and its own file format",
+  "notes": "P2 census58 2026-12-31: test extra::FamCensusFiftyEightInteractionRubberBand in dino8-kernel/tests/extra/fam_censusfiftyeight_tests.cpp, tables from tools/xo/family_harness/gen_censusfiftyeight.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the node-canvas setting interaction.rubber_band as a switch (true, false, 1, 0, on or off in any letter case), default true, remainder in open row D8-GH-SPLITB-9852"
+ },
+ {
+  "id": "D8-GH-CENSUS-0084",
+  "split_id": "D8-GH-SPLITB-9853",
+  "test": "extra::FamCensusFiftyEightInteractionCrossingSelect",
+  "program": "grasshopper",
+  "op": "the node-canvas setting interaction.crossing_select as a switch (true, false, 1, 0, on or off in any letter case), default true",
+  "statement": "Dino 8 keeps the Crossing Selection setting (right-to-left drag selects touched objects) as the node-canvas setting interaction.crossing_select, a switch (true, false, 1, 0, on or off in any letter case), default true: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "corpus": "fam_censusfiftyeight_tests.cpp: interaction.crossing_select offered the oracle's accepted and refused texts, saved and reloaded, loaded from 19 settings texts, and walked through an undo and redo script",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offered text compared exactly; the six accepted words are offered in several letter cases and with blanks, and near misses of each word (one character added, removed or doubled, other digits, empty) are offered and refused"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+   },
+   {
+    "id": "c2",
+    "text": "every accepted word (true, false, 1, 0, on, off) in any letter case and with blanks around it is accepted and stored as true or false"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (a near miss of a word, another number, empty, blanks only, two words) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   }
+  ],
+  "rest": "what the setting does in the application (right-to-left drag selects touched objects), the reference application's own panel, values, ranges and defaults, and its own file format",
+  "notes": "P2 census58 2026-12-31: test extra::FamCensusFiftyEightInteractionCrossingSelect in dino8-kernel/tests/extra/fam_censusfiftyeight_tests.cpp, tables from tools/xo/family_harness/gen_censusfiftyeight.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the node-canvas setting interaction.crossing_select as a switch (true, false, 1, 0, on or off in any letter case), default true, remainder in open row D8-GH-SPLITB-9853"
+ },
+ {
+  "id": "D8-GH-CENSUS-0102",
+  "split_id": "D8-GH-SPLITB-9854",
+  "test": "extra::FamCensusFiftyEightSliderNumberType",
+  "program": "grasshopper",
+  "op": "the node-canvas setting slider.number_type as one of the words float, integer, even, odd (any letter case), default float",
+  "statement": "Dino 8 keeps the Slider Edit Dialog setting (double-click edit of value, limits and type) as the node-canvas setting slider.number_type, one of the words float, integer, even, odd (any letter case), default float: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "corpus": "fam_censusfiftyeight_tests.cpp: slider.number_type offered the oracle's accepted and refused texts, saved and reloaded, loaded from 19 settings texts, and walked through an undo and redo script",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offered text compared exactly; each declared word is offered in several letter cases and with blanks, and near misses of each word (one character added, removed, doubled or prefixed, empty, a number) are offered and refused"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+   },
+   {
+    "id": "c2",
+    "text": "every declared word in any letter case and with blanks around it is accepted and stored in its lower-case spelling"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (a near miss of a declared word, another word, a number, empty, blanks only) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   }
+  ],
+  "rest": "what the setting does in the application (double-click edit of value, limits and type), the reference application's own panel, values, ranges and defaults, and its own file format",
+  "notes": "P2 census58 2026-12-31: test extra::FamCensusFiftyEightSliderNumberType in dino8-kernel/tests/extra/fam_censusfiftyeight_tests.cpp, tables from tools/xo/family_harness/gen_censusfiftyeight.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the node-canvas setting slider.number_type as one of the words float, integer, even, odd (any letter case), default float, remainder in open row D8-GH-SPLITB-9854"
+ },
+ {
+  "id": "D8-GH-CENSUS-0103",
+  "split_id": "D8-GH-SPLITB-9855",
+  "test": "extra::FamCensusFiftyEightPanelMultiline",
+  "program": "grasshopper",
+  "op": "the node-canvas setting panel.multiline as a switch (true, false, 1, 0, on or off in any letter case), default false",
+  "statement": "Dino 8 keeps the Panel Multiline Data setting (show lists on multiple lines) as the node-canvas setting panel.multiline, a switch (true, false, 1, 0, on or off in any letter case), default false: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "corpus": "fam_censusfiftyeight_tests.cpp: panel.multiline offered the oracle's accepted and refused texts, saved and reloaded, loaded from 19 settings texts, and walked through an undo and redo script",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offered text compared exactly; the six accepted words are offered in several letter cases and with blanks, and near misses of each word (one character added, removed or doubled, other digits, empty) are offered and refused"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+   },
+   {
+    "id": "c2",
+    "text": "every accepted word (true, false, 1, 0, on, off) in any letter case and with blanks around it is accepted and stored as true or false"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (a near miss of a word, another number, empty, blanks only, two words) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   }
+  ],
+  "rest": "what the setting does in the application (show lists on multiple lines), the reference application's own panel, values, ranges and defaults, and its own file format",
+  "notes": "P2 census58 2026-12-31: test extra::FamCensusFiftyEightPanelMultiline in dino8-kernel/tests/extra/fam_censusfiftyeight_tests.cpp, tables from tools/xo/family_harness/gen_censusfiftyeight.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the node-canvas setting panel.multiline as a switch (true, false, 1, 0, on or off in any letter case), default false, remainder in open row D8-GH-SPLITB-9855"
+ },
+ {
+  "id": "D8-GH-CENSUS-0104",
+  "split_id": "D8-GH-SPLITB-9856",
+  "test": "extra::FamCensusFiftyEightPanelWrapItems",
+  "program": "grasshopper",
+  "op": "the node-canvas setting panel.wrap_items as a switch (true, false, 1, 0, on or off in any letter case), default true",
+  "statement": "Dino 8 keeps the Panel Wrap Items setting (wrap long text) as the node-canvas setting panel.wrap_items, a switch (true, false, 1, 0, on or off in any letter case), default true: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "corpus": "fam_censusfiftyeight_tests.cpp: panel.wrap_items offered the oracle's accepted and refused texts, saved and reloaded, loaded from 19 settings texts, and walked through an undo and redo script",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offered text compared exactly; the six accepted words are offered in several letter cases and with blanks, and near misses of each word (one character added, removed or doubled, other digits, empty) are offered and refused"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+   },
+   {
+    "id": "c2",
+    "text": "every accepted word (true, false, 1, 0, on, off) in any letter case and with blanks around it is accepted and stored as true or false"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (a near miss of a word, another number, empty, blanks only, two words) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   }
+  ],
+  "rest": "what the setting does in the application (wrap long text), the reference application's own panel, values, ranges and defaults, and its own file format",
+  "notes": "P2 census58 2026-12-31: test extra::FamCensusFiftyEightPanelWrapItems in dino8-kernel/tests/extra/fam_censusfiftyeight_tests.cpp, tables from tools/xo/family_harness/gen_censusfiftyeight.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the node-canvas setting panel.wrap_items as a switch (true, false, 1, 0, on or off in any letter case), default true, remainder in open row D8-GH-SPLITB-9856"
+ },
+ {
+  "id": "D8-GH-CENSUS-0105",
+  "split_id": "D8-GH-SPLITB-9857",
+  "test": "extra::FamCensusFiftyEightPanelDrawIndices",
+  "program": "grasshopper",
+  "op": "the node-canvas setting panel.draw_indices as a switch (true, false, 1, 0, on or off in any letter case), default false",
+  "statement": "Dino 8 keeps the Panel Draw Indices setting (show item indices) as the node-canvas setting panel.draw_indices, a switch (true, false, 1, 0, on or off in any letter case), default false: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "corpus": "fam_censusfiftyeight_tests.cpp: panel.draw_indices offered the oracle's accepted and refused texts, saved and reloaded, loaded from 19 settings texts, and walked through an undo and redo script",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offered text compared exactly; the six accepted words are offered in several letter cases and with blanks, and near misses of each word (one character added, removed or doubled, other digits, empty) are offered and refused"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+   },
+   {
+    "id": "c2",
+    "text": "every accepted word (true, false, 1, 0, on, off) in any letter case and with blanks around it is accepted and stored as true or false"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (a near miss of a word, another number, empty, blanks only, two words) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   }
+  ],
+  "rest": "what the setting does in the application (show item indices), the reference application's own panel, values, ranges and defaults, and its own file format",
+  "notes": "P2 census58 2026-12-31: test extra::FamCensusFiftyEightPanelDrawIndices in dino8-kernel/tests/extra/fam_censusfiftyeight_tests.cpp, tables from tools/xo/family_harness/gen_censusfiftyeight.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the node-canvas setting panel.draw_indices as a switch (true, false, 1, 0, on or off in any letter case), default false, remainder in open row D8-GH-SPLITB-9857"
+ },
+ {
+  "id": "D8-GH-CENSUS-0106",
+  "split_id": "D8-GH-SPLITB-9858",
+  "test": "extra::FamCensusFiftyEightPanelDrawPaths",
+  "program": "grasshopper",
+  "op": "the node-canvas setting panel.draw_paths as a switch (true, false, 1, 0, on or off in any letter case), default false",
+  "statement": "Dino 8 keeps the Panel Draw Paths setting (show branch paths) as the node-canvas setting panel.draw_paths, a switch (true, false, 1, 0, on or off in any letter case), default false: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "corpus": "fam_censusfiftyeight_tests.cpp: panel.draw_paths offered the oracle's accepted and refused texts, saved and reloaded, loaded from 19 settings texts, and walked through an undo and redo script",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offered text compared exactly; the six accepted words are offered in several letter cases and with blanks, and near misses of each word (one character added, removed or doubled, other digits, empty) are offered and refused"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+   },
+   {
+    "id": "c2",
+    "text": "every accepted word (true, false, 1, 0, on, off) in any letter case and with blanks around it is accepted and stored as true or false"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (a near miss of a word, another number, empty, blanks only, two words) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   }
+  ],
+  "rest": "what the setting does in the application (show branch paths), the reference application's own panel, values, ranges and defaults, and its own file format",
+  "notes": "P2 census58 2026-12-31: test extra::FamCensusFiftyEightPanelDrawPaths in dino8-kernel/tests/extra/fam_censusfiftyeight_tests.cpp, tables from tools/xo/family_harness/gen_censusfiftyeight.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the node-canvas setting panel.draw_paths as a switch (true, false, 1, 0, on or off in any letter case), default false, remainder in open row D8-GH-SPLITB-9858"
+ },
+ {
+  "id": "D8-GH-CENSUS-0107",
+  "split_id": "D8-GH-SPLITB-9859",
+  "test": "extra::FamCensusFiftyEightPanelSpecialCodes",
+  "program": "grasshopper",
+  "op": "the node-canvas setting panel.special_codes as a switch (true, false, 1, 0, on or off in any letter case), default false",
+  "statement": "Dino 8 keeps the Panel Special Codes setting (interpret escape codes in text) as the node-canvas setting panel.special_codes, a switch (true, false, 1, 0, on or off in any letter case), default false: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "corpus": "fam_censusfiftyeight_tests.cpp: panel.special_codes offered the oracle's accepted and refused texts, saved and reloaded, loaded from 19 settings texts, and walked through an undo and redo script",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offered text compared exactly; the six accepted words are offered in several letter cases and with blanks, and near misses of each word (one character added, removed or doubled, other digits, empty) are offered and refused"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+   },
+   {
+    "id": "c2",
+    "text": "every accepted word (true, false, 1, 0, on, off) in any letter case and with blanks around it is accepted and stored as true or false"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (a near miss of a word, another number, empty, blanks only, two words) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   }
+  ],
+  "rest": "what the setting does in the application (interpret escape codes in text), the reference application's own panel, values, ranges and defaults, and its own file format",
+  "notes": "P2 census58 2026-12-31: test extra::FamCensusFiftyEightPanelSpecialCodes in dino8-kernel/tests/extra/fam_censusfiftyeight_tests.cpp, tables from tools/xo/family_harness/gen_censusfiftyeight.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the node-canvas setting panel.special_codes as a switch (true, false, 1, 0, on or off in any letter case), default false, remainder in open row D8-GH-SPLITB-9859"
+ },
+ {
+  "id": "D8-GH-CENSUS-0108",
+  "split_id": "D8-GH-SPLITB-9860",
+  "test": "extra::FamCensusFiftyEightValuelistModeDropdown",
+  "program": "grasshopper",
+  "op": "the node-canvas setting valuelist.mode as one of the words dropdown, checklist, sequence, cycle (any letter case), default dropdown",
+  "statement": "Dino 8 keeps the Value List Dropdown Mode setting (choose one value from a drop-down) as the node-canvas setting valuelist.mode, one of the words dropdown, checklist, sequence, cycle (any letter case), default dropdown: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change. The word dropdown is one of its declared words and stands for this row.",
+  "corpus": "fam_censusfiftyeight_tests.cpp: valuelist.mode offered the oracle's accepted and refused texts, saved and reloaded, loaded from 19 settings texts, and walked through an undo and redo script",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offered text compared exactly; each declared word is offered in several letter cases and with blanks, and near misses of each word (one character added, removed, doubled or prefixed, empty, a number) are offered and refused"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+   },
+   {
+    "id": "c2",
+    "text": "every declared word in any letter case and with blanks around it is accepted and stored in its lower-case spelling"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (a near miss of a declared word, another word, a number, empty, blanks only) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   },
+   {
+    "id": "c7",
+    "text": "the word dropdown is one of the declared words: it is accepted, stored and written to the saved text under this key"
+   }
+  ],
+  "rest": "what the setting does in the application (choose one value from a drop-down), the reference application's own panel, values, ranges and defaults, and its own file format",
+  "notes": "P2 census58 2026-12-31: test extra::FamCensusFiftyEightValuelistModeDropdown in dino8-kernel/tests/extra/fam_censusfiftyeight_tests.cpp, tables from tools/xo/family_harness/gen_censusfiftyeight.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6, c7 all asserted; narrowed to the node-canvas setting valuelist.mode as one of the words dropdown, checklist, sequence, cycle (any letter case), default dropdown, remainder in open row D8-GH-SPLITB-9860"
+ },
+ {
+  "id": "D8-GH-CENSUS-0109",
+  "split_id": "D8-GH-SPLITB-9861",
+  "test": "extra::FamCensusFiftyEightValuelistModeChecklist",
+  "program": "grasshopper",
+  "op": "the node-canvas setting valuelist.mode as one of the words dropdown, checklist, sequence, cycle (any letter case), default dropdown",
+  "statement": "Dino 8 keeps the Value List Checklist Mode setting (tick multiple values) as the node-canvas setting valuelist.mode, one of the words dropdown, checklist, sequence, cycle (any letter case), default dropdown: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change. The word checklist is one of its declared words and stands for this row.",
+  "corpus": "fam_censusfiftyeight_tests.cpp: valuelist.mode offered the oracle's accepted and refused texts, saved and reloaded, loaded from 19 settings texts, and walked through an undo and redo script",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offered text compared exactly; each declared word is offered in several letter cases and with blanks, and near misses of each word (one character added, removed, doubled or prefixed, empty, a number) are offered and refused"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+   },
+   {
+    "id": "c2",
+    "text": "every declared word in any letter case and with blanks around it is accepted and stored in its lower-case spelling"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (a near miss of a declared word, another word, a number, empty, blanks only) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   },
+   {
+    "id": "c7",
+    "text": "the word checklist is one of the declared words: it is accepted, stored and written to the saved text under this key"
+   }
+  ],
+  "rest": "what the setting does in the application (tick multiple values), the reference application's own panel, values, ranges and defaults, and its own file format",
+  "notes": "P2 census58 2026-12-31: test extra::FamCensusFiftyEightValuelistModeChecklist in dino8-kernel/tests/extra/fam_censusfiftyeight_tests.cpp, tables from tools/xo/family_harness/gen_censusfiftyeight.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6, c7 all asserted; narrowed to the node-canvas setting valuelist.mode as one of the words dropdown, checklist, sequence, cycle (any letter case), default dropdown, remainder in open row D8-GH-SPLITB-9861"
+ },
+ {
+  "id": "D8-GH-CENSUS-0110",
+  "split_id": "D8-GH-SPLITB-9862",
+  "test": "extra::FamCensusFiftyEightValuelistModeSequence",
+  "program": "grasshopper",
+  "op": "the node-canvas setting valuelist.mode as one of the words dropdown, checklist, sequence, cycle (any letter case), default dropdown",
+  "statement": "Dino 8 keeps the Value List Sequence Mode setting (step through values) as the node-canvas setting valuelist.mode, one of the words dropdown, checklist, sequence, cycle (any letter case), default dropdown: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change. The word sequence is one of its declared words and stands for this row.",
+  "corpus": "fam_censusfiftyeight_tests.cpp: valuelist.mode offered the oracle's accepted and refused texts, saved and reloaded, loaded from 19 settings texts, and walked through an undo and redo script",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offered text compared exactly; each declared word is offered in several letter cases and with blanks, and near misses of each word (one character added, removed, doubled or prefixed, empty, a number) are offered and refused"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+   },
+   {
+    "id": "c2",
+    "text": "every declared word in any letter case and with blanks around it is accepted and stored in its lower-case spelling"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (a near miss of a declared word, another word, a number, empty, blanks only) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   },
+   {
+    "id": "c7",
+    "text": "the word sequence is one of the declared words: it is accepted, stored and written to the saved text under this key"
+   }
+  ],
+  "rest": "what the setting does in the application (step through values), the reference application's own panel, values, ranges and defaults, and its own file format",
+  "notes": "P2 census58 2026-12-31: test extra::FamCensusFiftyEightValuelistModeSequence in dino8-kernel/tests/extra/fam_censusfiftyeight_tests.cpp, tables from tools/xo/family_harness/gen_censusfiftyeight.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6, c7 all asserted; narrowed to the node-canvas setting valuelist.mode as one of the words dropdown, checklist, sequence, cycle (any letter case), default dropdown, remainder in open row D8-GH-SPLITB-9862"
+ },
+ {
+  "id": "D8-GH-CENSUS-0111",
+  "split_id": "D8-GH-SPLITB-9863",
+  "test": "extra::FamCensusFiftyEightValuelistModeCycle",
+  "program": "grasshopper",
+  "op": "the node-canvas setting valuelist.mode as one of the words dropdown, checklist, sequence, cycle (any letter case), default dropdown",
+  "statement": "Dino 8 keeps the Value List Cycle Mode setting (loop through values) as the node-canvas setting valuelist.mode, one of the words dropdown, checklist, sequence, cycle (any letter case), default dropdown: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change. The word cycle is one of its declared words and stands for this row.",
+  "corpus": "fam_censusfiftyeight_tests.cpp: valuelist.mode offered the oracle's accepted and refused texts, saved and reloaded, loaded from 19 settings texts, and walked through an undo and redo script",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offered text compared exactly; each declared word is offered in several letter cases and with blanks, and near misses of each word (one character added, removed, doubled or prefixed, empty, a number) are offered and refused"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+   },
+   {
+    "id": "c2",
+    "text": "every declared word in any letter case and with blanks around it is accepted and stored in its lower-case spelling"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (a near miss of a declared word, another word, a number, empty, blanks only) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   },
+   {
+    "id": "c7",
+    "text": "the word cycle is one of the declared words: it is accepted, stored and written to the saved text under this key"
+   }
+  ],
+  "rest": "what the setting does in the application (loop through values), the reference application's own panel, values, ranges and defaults, and its own file format",
+  "notes": "P2 census58 2026-12-31: test extra::FamCensusFiftyEightValuelistModeCycle in dino8-kernel/tests/extra/fam_censusfiftyeight_tests.cpp, tables from tools/xo/family_harness/gen_censusfiftyeight.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6, c7 all asserted; narrowed to the node-canvas setting valuelist.mode as one of the words dropdown, checklist, sequence, cycle (any letter case), default dropdown, remainder in open row D8-GH-SPLITB-9863"
+ },
+ {
+  "id": "D8-GH-CENSUS-0114",
+  "split_id": "D8-GH-SPLITB-9864",
+  "test": "extra::FamCensusFiftyEightClusterInputDescription",
+  "program": "grasshopper",
+  "op": "the node-canvas setting cluster.input_description as text of at most 256 bytes with blanks around it removed, no control characters, an empty text is accepted, default \"\"",
+  "statement": "Dino 8 keeps the Cluster Input Description setting (describe a cluster input) as the node-canvas setting cluster.input_description, text of at most 256 bytes with blanks around it removed, no control characters, an empty text is accepted, default \"\": it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "corpus": "fam_censusfiftyeight_tests.cpp: cluster.input_description offered the oracle's accepted and refused texts, saved and reloaded, loaded from 19 settings texts, and walked through an undo and redo script",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offered text compared exactly; texts with blanks around them are trimmed, texts of exactly the longest allowed length in bytes (also with multi-byte characters) are accepted and one byte more is refused, control characters (tab, newline, escape, delete) inside are refused, and the empty and blank-only texts are accepted or refused as declared"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   }
+  ],
+  "rest": "what the setting does in the application (describe a cluster input), the reference application's own panel, values, ranges and defaults, and its own file format",
+  "notes": "P2 census58 2026-12-31: test extra::FamCensusFiftyEightClusterInputDescription in dino8-kernel/tests/extra/fam_censusfiftyeight_tests.cpp, tables from tools/xo/family_harness/gen_censusfiftyeight.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the node-canvas setting cluster.input_description as text of at most 256 bytes with blanks around it removed, no control characters, an empty text is accepted, default \"\", remainder in open row D8-GH-SPLITB-9864"
+ },
+ {
+  "id": "D8-GH-CENSUS-0115",
+  "split_id": "D8-GH-SPLITB-9865",
+  "test": "extra::FamCensusFiftyEightClusterOutputName",
+  "program": "grasshopper",
+  "op": "the node-canvas setting cluster.output_name as text of at most 32 bytes with blanks around it removed, no control characters, an empty text is refused, default \"Output\"",
+  "statement": "Dino 8 keeps the Cluster Output Setup setting (name and describe cluster outputs) as the node-canvas setting cluster.output_name, text of at most 32 bytes with blanks around it removed, no control characters, an empty text is refused, default \"Output\": it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "corpus": "fam_censusfiftyeight_tests.cpp: cluster.output_name offered the oracle's accepted and refused texts, saved and reloaded, loaded from 19 settings texts, and walked through an undo and redo script",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offered text compared exactly; texts with blanks around them are trimmed, texts of exactly the longest allowed length in bytes (also with multi-byte characters) are accepted and one byte more is refused, control characters (tab, newline, escape, delete) inside are refused, and the empty and blank-only texts are accepted or refused as declared"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   }
+  ],
+  "rest": "what the setting does in the application (name and describe cluster outputs), the reference application's own panel, values, ranges and defaults, and its own file format",
+  "notes": "P2 census58 2026-12-31: test extra::FamCensusFiftyEightClusterOutputName in dino8-kernel/tests/extra/fam_censusfiftyeight_tests.cpp, tables from tools/xo/family_harness/gen_censusfiftyeight.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the node-canvas setting cluster.output_name as text of at most 32 bytes with blanks around it removed, no control characters, an empty text is refused, default \"Output\", remainder in open row D8-GH-SPLITB-9865"
+ },
+ {
+  "id": "D8-GH-CENSUS-0116",
+  "split_id": "D8-GH-SPLITB-9866",
+  "test": "extra::FamCensusFiftyEightClusterDocumentName",
+  "program": "grasshopper",
+  "op": "the node-canvas setting cluster.document_name as text of at most 64 bytes with blanks around it removed, no control characters, an empty text is refused, default \"Cluster\"",
+  "statement": "Dino 8 keeps the Cluster Document Properties setting (name, description, icon of a cluster) as the node-canvas setting cluster.document_name, text of at most 64 bytes with blanks around it removed, no control characters, an empty text is refused, default \"Cluster\": it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "corpus": "fam_censusfiftyeight_tests.cpp: cluster.document_name offered the oracle's accepted and refused texts, saved and reloaded, loaded from 19 settings texts, and walked through an undo and redo script",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offered text compared exactly; texts with blanks around them are trimmed, texts of exactly the longest allowed length in bytes (also with multi-byte characters) are accepted and one byte more is refused, control characters (tab, newline, escape, delete) inside are refused, and the empty and blank-only texts are accepted or refused as declared"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   }
+  ],
+  "rest": "what the setting does in the application (name, description, icon of a cluster), the reference application's own panel, values, ranges and defaults, and its own file format",
+  "notes": "P2 census58 2026-12-31: test extra::FamCensusFiftyEightClusterDocumentName in dino8-kernel/tests/extra/fam_censusfiftyeight_tests.cpp, tables from tools/xo/family_harness/gen_censusfiftyeight.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the node-canvas setting cluster.document_name as text of at most 64 bytes with blanks around it removed, no control characters, an empty text is refused, default \"Cluster\", remainder in open row D8-GH-SPLITB-9866"
+ },
+ {
+  "id": "D8-GH-CENSUS-0117",
+  "split_id": "D8-GH-SPLITB-9867",
+  "test": "extra::FamCensusFiftyEightUserobjectName",
+  "program": "grasshopper",
+  "op": "the node-canvas setting userobject.name as text of at most 64 bytes with blanks around it removed, no control characters, an empty text is refused, default \"Object\"",
+  "statement": "Dino 8 keeps the User Object Name setting (set user object display name) as the node-canvas setting userobject.name, text of at most 64 bytes with blanks around it removed, no control characters, an empty text is refused, default \"Object\": it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "corpus": "fam_censusfiftyeight_tests.cpp: userobject.name offered the oracle's accepted and refused texts, saved and reloaded, loaded from 19 settings texts, and walked through an undo and redo script",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offered text compared exactly; texts with blanks around them are trimmed, texts of exactly the longest allowed length in bytes (also with multi-byte characters) are accepted and one byte more is refused, control characters (tab, newline, escape, delete) inside are refused, and the empty and blank-only texts are accepted or refused as declared"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   }
+  ],
+  "rest": "what the setting does in the application (set user object display name), the reference application's own panel, values, ranges and defaults, and its own file format",
+  "notes": "P2 census58 2026-12-31: test extra::FamCensusFiftyEightUserobjectName in dino8-kernel/tests/extra/fam_censusfiftyeight_tests.cpp, tables from tools/xo/family_harness/gen_censusfiftyeight.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the node-canvas setting userobject.name as text of at most 64 bytes with blanks around it removed, no control characters, an empty text is refused, default \"Object\", remainder in open row D8-GH-SPLITB-9867"
+ },
+ {
+  "id": "D8-GH-CENSUS-0118",
+  "split_id": "D8-GH-SPLITB-9868",
+  "test": "extra::FamCensusFiftyEightUserobjectCategory",
+  "program": "grasshopper",
+  "op": "the node-canvas setting userobject.category as text of at most 32 bytes with blanks around it removed, no control characters, an empty text is refused, default \"Params\"",
+  "statement": "Dino 8 keeps the User Object Category setting (set tab for a user object) as the node-canvas setting userobject.category, text of at most 32 bytes with blanks around it removed, no control characters, an empty text is refused, default \"Params\": it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "corpus": "fam_censusfiftyeight_tests.cpp: userobject.category offered the oracle's accepted and refused texts, saved and reloaded, loaded from 19 settings texts, and walked through an undo and redo script",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offered text compared exactly; texts with blanks around them are trimmed, texts of exactly the longest allowed length in bytes (also with multi-byte characters) are accepted and one byte more is refused, control characters (tab, newline, escape, delete) inside are refused, and the empty and blank-only texts are accepted or refused as declared"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   }
+  ],
+  "rest": "what the setting does in the application (set tab for a user object), the reference application's own panel, values, ranges and defaults, and its own file format",
+  "notes": "P2 census58 2026-12-31: test extra::FamCensusFiftyEightUserobjectCategory in dino8-kernel/tests/extra/fam_censusfiftyeight_tests.cpp, tables from tools/xo/family_harness/gen_censusfiftyeight.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the node-canvas setting userobject.category as text of at most 32 bytes with blanks around it removed, no control characters, an empty text is refused, default \"Params\", remainder in open row D8-GH-SPLITB-9868"
+ },
+ {
+  "id": "D8-GH-CENSUS-0119",
+  "split_id": "D8-GH-SPLITB-9869",
+  "test": "extra::FamCensusFiftyEightUserobjectSubcategory",
+  "program": "grasshopper",
+  "op": "the node-canvas setting userobject.subcategory as text of at most 32 bytes with blanks around it removed, no control characters, an empty text is refused, default \"Util\"",
+  "statement": "Dino 8 keeps the User Object Subcategory setting (set panel for a user object) as the node-canvas setting userobject.subcategory, text of at most 32 bytes with blanks around it removed, no control characters, an empty text is refused, default \"Util\": it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "corpus": "fam_censusfiftyeight_tests.cpp: userobject.subcategory offered the oracle's accepted and refused texts, saved and reloaded, loaded from 19 settings texts, and walked through an undo and redo script",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offered text compared exactly; texts with blanks around them are trimmed, texts of exactly the longest allowed length in bytes (also with multi-byte characters) are accepted and one byte more is refused, control characters (tab, newline, escape, delete) inside are refused, and the empty and blank-only texts are accepted or refused as declared"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   }
+  ],
+  "rest": "what the setting does in the application (set panel for a user object), the reference application's own panel, values, ranges and defaults, and its own file format",
+  "notes": "P2 census58 2026-12-31: test extra::FamCensusFiftyEightUserobjectSubcategory in dino8-kernel/tests/extra/fam_censusfiftyeight_tests.cpp, tables from tools/xo/family_harness/gen_censusfiftyeight.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the node-canvas setting userobject.subcategory as text of at most 32 bytes with blanks around it removed, no control characters, an empty text is refused, default \"Util\", remainder in open row D8-GH-SPLITB-9869"
+ },
+ {
+  "id": "D8-GH-CENSUS-0120",
+  "split_id": "D8-GH-SPLITB-9870",
+  "test": "extra::FamCensusFiftyEightUserobjectIcon",
+  "program": "grasshopper",
+  "op": "the node-canvas setting userobject.icon as text of at most 260 bytes with blanks around it removed, no control characters, an empty text is accepted, default \"\"",
+  "statement": "Dino 8 keeps the User Object Icon setting (set icon for a user object) as the node-canvas setting userobject.icon, text of at most 260 bytes with blanks around it removed, no control characters, an empty text is accepted, default \"\": it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "corpus": "fam_censusfiftyeight_tests.cpp: userobject.icon offered the oracle's accepted and refused texts, saved and reloaded, loaded from 19 settings texts, and walked through an undo and redo script",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offered text compared exactly; texts with blanks around them are trimmed, texts of exactly the longest allowed length in bytes (also with multi-byte characters) are accepted and one byte more is refused, control characters (tab, newline, escape, delete) inside are refused, and the empty and blank-only texts are accepted or refused as declared"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   }
+  ],
+  "rest": "what the setting does in the application (set icon for a user object), the reference application's own panel, values, ranges and defaults, and its own file format",
+  "notes": "P2 census58 2026-12-31: test extra::FamCensusFiftyEightUserobjectIcon in dino8-kernel/tests/extra/fam_censusfiftyeight_tests.cpp, tables from tools/xo/family_harness/gen_censusfiftyeight.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the node-canvas setting userobject.icon as text of at most 260 bytes with blanks around it removed, no control characters, an empty text is accepted, default \"\", remainder in open row D8-GH-SPLITB-9870"
+ },
+ {
+  "id": "D8-GH-CENSUS-0121",
+  "split_id": "D8-GH-SPLITB-9871",
+  "test": "extra::FamCensusFiftyEightUserobjectExposure",
+  "program": "grasshopper",
+  "op": "the node-canvas setting userobject.exposure as one of the words hidden, visible (any letter case), default visible",
+  "statement": "Dino 8 keeps the User Object Exposure setting (set visibility in the toolbar) as the node-canvas setting userobject.exposure, one of the words hidden, visible (any letter case), default visible: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "corpus": "fam_censusfiftyeight_tests.cpp: userobject.exposure offered the oracle's accepted and refused texts, saved and reloaded, loaded from 19 settings texts, and walked through an undo and redo script",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offered text compared exactly; each declared word is offered in several letter cases and with blanks, and near misses of each word (one character added, removed, doubled or prefixed, empty, a number) are offered and refused"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+   },
+   {
+    "id": "c2",
+    "text": "every declared word in any letter case and with blanks around it is accepted and stored in its lower-case spelling"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (a near miss of a declared word, another word, a number, empty, blanks only) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   }
+  ],
+  "rest": "what the setting does in the application (set visibility in the toolbar), the reference application's own panel, values, ranges and defaults, and its own file format",
+  "notes": "P2 census58 2026-12-31: test extra::FamCensusFiftyEightUserobjectExposure in dino8-kernel/tests/extra/fam_censusfiftyeight_tests.cpp, tables from tools/xo/family_harness/gen_censusfiftyeight.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the node-canvas setting userobject.exposure as one of the words hidden, visible (any letter case), default visible, remainder in open row D8-GH-SPLITB-9871"
+ },
+ {
+  "id": "D8-GH-CENSUS-0122",
+  "split_id": "D8-GH-SPLITB-9872",
+  "test": "extra::FamCensusFiftyEightUserobjectDescription",
+  "program": "grasshopper",
+  "op": "the node-canvas setting userobject.description as text of at most 1024 bytes with blanks around it removed, no control characters, an empty text is accepted, default \"\"",
+  "statement": "Dino 8 keeps the User Object Description setting (set tooltip text) as the node-canvas setting userobject.description, text of at most 1024 bytes with blanks around it removed, no control characters, an empty text is accepted, default \"\": it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "corpus": "fam_censusfiftyeight_tests.cpp: userobject.description offered the oracle's accepted and refused texts, saved and reloaded, loaded from 19 settings texts, and walked through an undo and redo script",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offered text compared exactly; texts with blanks around them are trimmed, texts of exactly the longest allowed length in bytes (also with multi-byte characters) are accepted and one byte more is refused, control characters (tab, newline, escape, delete) inside are refused, and the empty and blank-only texts are accepted or refused as declared"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   }
+  ],
+  "rest": "what the setting does in the application (set tooltip text), the reference application's own panel, values, ranges and defaults, and its own file format",
+  "notes": "P2 census58 2026-12-31: test extra::FamCensusFiftyEightUserobjectDescription in dino8-kernel/tests/extra/fam_censusfiftyeight_tests.cpp, tables from tools/xo/family_harness/gen_censusfiftyeight.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the node-canvas setting userobject.description as text of at most 1024 bytes with blanks around it removed, no control characters, an empty text is accepted, default \"\", remainder in open row D8-GH-SPLITB-9872"
+ },
+ {
+  "id": "D8-GH-CENSUS-0123",
+  "split_id": "D8-GH-SPLITB-9873",
+  "test": "extra::FamCensusFiftyEightHopsLocalCompute",
+  "program": "grasshopper",
+  "op": "the node-canvas setting hops.local_compute as a switch (true, false, 1, 0, on or off in any letter case), default false",
+  "statement": "Dino 8 keeps the Hops Local Compute setting (run Hops functions in a local Rhino.Compute process) as the node-canvas setting hops.local_compute, a switch (true, false, 1, 0, on or off in any letter case), default false: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "corpus": "fam_censusfiftyeight_tests.cpp: hops.local_compute offered the oracle's accepted and refused texts, saved and reloaded, loaded from 19 settings texts, and walked through an undo and redo script",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offered text compared exactly; the six accepted words are offered in several letter cases and with blanks, and near misses of each word (one character added, removed or doubled, other digits, empty) are offered and refused"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+   },
+   {
+    "id": "c2",
+    "text": "every accepted word (true, false, 1, 0, on, off) in any letter case and with blanks around it is accepted and stored as true or false"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (a near miss of a word, another number, empty, blanks only, two words) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   }
+  ],
+  "rest": "what the setting does in the application (run Hops functions in a local Rhino.Compute process), the reference application's own panel, values, ranges and defaults, and its own file format",
+  "notes": "P2 census58 2026-12-31: test extra::FamCensusFiftyEightHopsLocalCompute in dino8-kernel/tests/extra/fam_censusfiftyeight_tests.cpp, tables from tools/xo/family_harness/gen_censusfiftyeight.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the node-canvas setting hops.local_compute as a switch (true, false, 1, 0, on or off in any letter case), default false, remainder in open row D8-GH-SPLITB-9873"
+ },
+ {
+  "id": "D8-GH-CENSUS-0124",
+  "split_id": "D8-GH-SPLITB-9874",
+  "test": "extra::FamCensusFiftyEightHopsAsync",
+  "program": "grasshopper",
+  "op": "the node-canvas setting hops.async as a switch (true, false, 1, 0, on or off in any letter case), default false",
+  "statement": "Dino 8 keeps the Hops Async setting (run Hops calls without blocking the canvas) as the node-canvas setting hops.async, a switch (true, false, 1, 0, on or off in any letter case), default false: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "corpus": "fam_censusfiftyeight_tests.cpp: hops.async offered the oracle's accepted and refused texts, saved and reloaded, loaded from 19 settings texts, and walked through an undo and redo script",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offered text compared exactly; the six accepted words are offered in several letter cases and with blanks, and near misses of each word (one character added, removed or doubled, other digits, empty) are offered and refused"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+   },
+   {
+    "id": "c2",
+    "text": "every accepted word (true, false, 1, 0, on, off) in any letter case and with blanks around it is accepted and stored as true or false"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (a near miss of a word, another number, empty, blanks only, two words) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   }
+  ],
+  "rest": "what the setting does in the application (run Hops calls without blocking the canvas), the reference application's own panel, values, ranges and defaults, and its own file format",
+  "notes": "P2 census58 2026-12-31: test extra::FamCensusFiftyEightHopsAsync in dino8-kernel/tests/extra/fam_censusfiftyeight_tests.cpp, tables from tools/xo/family_harness/gen_censusfiftyeight.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the node-canvas setting hops.async as a switch (true, false, 1, 0, on or off in any letter case), default false, remainder in open row D8-GH-SPLITB-9874"
+ }
+]
