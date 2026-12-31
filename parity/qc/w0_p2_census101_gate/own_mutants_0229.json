@@ -35,6 +35,22 @@
 "file": "dino8-kernel/include/dino8/kernel/drafting_option_settings_census101.h",
 "line": 30,
 "original": "MkReal(\"sysvar.annotation_scale_value\", 1.0, 0.0001, 1000000.0, true),",
+"mutated": "MkReal(\"sysvar.annotation_scale_value\", 1.0, 0.0005, 1000000.0, true),",
+"status": "killed",
+"round": "lower bound of a real nudged inwards"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/drafting_option_settings_census101.h",
+"line": 30,
+"original": "MkReal(\"sysvar.annotation_scale_value\", 1.0, 0.0001, 1000000.0, true),",
+"mutated": "MkReal(\"sysvar.annotation_scale_value\", 1.0, -0.0003, 1000000.0, true),",
+"status": "killed",
+"round": "lower bound of a real nudged outwards"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/drafting_option_settings_census101.h",
+"line": 30,
+"original": "MkReal(\"sysvar.annotation_scale_value\", 1.0, 0.0001, 1000000.0, true),",
 "mutated": "MkReal(\"sysvar.annotation_scale_value\", 1.0, 0.0001, 1001000.0, true),",
 "status": "killed",
 "round": "upper bound raised"
