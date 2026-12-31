@@ -317,6 +317,7 @@ def valid_probes(spec):
                 ("1.23456789123", "1.23456789"), ("0.987654321987", "0.987654322")]
         if spec["lo"] <= 0 <= spec["hi"]:
             out += [("-0", "0"), ("0.0", "0")]
+        out += [("%.9g" % (spec["hi"] - 1e-6), "%.9g" % (spec["hi"] - 1e-6)), ("%.9g" % (spec["lo"] + 1e-6), "%.9g" % (spec["lo"] + 1e-6))]
     return out
 
 
@@ -331,7 +332,7 @@ def invalid_probes(spec):
     if k == "count":
         mid = str((spec["lo"] + spec["hi"]) // 2)
         return [str(lo - 1), str(hi + 1), "1.5", "", "abc", "+" + mid, "1e2", " " + mid, mid + " ", "0x10", "0" * (10 - len(mid)) + mid, "-", "--1", "-" + "0" * 10]
-    return ["%.9g" % (lo - 0.001), "%.9g" % (hi + 0.001), "", "abc", "nan", "inf", "-inf", "0x1", "1,5", " 1", "1 ", ".", "1e", "--1"]
+    return ["%.9g" % (lo - 0.001), "%.9g" % (hi + 0.001), "%.9g" % (lo - 1e-6), "%.9g" % (hi + 1e-6), "", "abc", "nan", "inf", "-inf", "0x1", "1,5", " 1", "1 ", ".", "1e", "--1"]
 
 
 def mk_declared(spec, group):
@@ -508,7 +509,7 @@ def mk_save_template(spec, group):
     cases.append(r)
     r = Rec("values loaded", group)
     vt = Rec("y", group)
-    vt.do("t.set", spec["name"], tmpl_value(spec))
+    vt.do("t.set", spec["name"], view_value(spec))
     r.do("t.load", vt.m["t"].save())
     r.do("t.get", spec["name"])
     r.do("t.load", "")
@@ -523,12 +524,45 @@ def mk_save_template(spec, group):
         r.do("i.get", spec["name"])
         r.do("i.save")
         cases.append(r)
+    other = GROUPS[group][(GROUPS[group].index(spec) + 1) % len(GROUPS[group])]
     r = Rec("an unnamed flag takes the default", group)
     r.do("i.set", spec["name"], "on")
-    r.do("i.load", "%s=off" % spec["name"])
+    r.do("i.set", other["name"], "on")
+    r.do("i.load", "%s=on" % other["name"])
     r.do("i.get", spec["name"])
+    r.do("i.get", other["name"])
     r.do("i.undo")
     r.do("i.get", spec["name"])
+    r.do("i.get", other["name"])
+    cases.append(r)
+    r = Rec("an unnamed value takes the default", group)
+    r.do("t.set", spec["name"], view_value(spec))
+    r.do("t.set", other["name"], view_value(other))
+    r.do("t.load", "%s=%s" % (other["name"], view_value(other)))
+    r.do("t.get", spec["name"])
+    r.do("t.get", other["name"])
+    r.do("t.undo")
+    r.do("t.get", spec["name"])
+    r.do("t.get", other["name"])
+    cases.append(r)
+    r = Rec("a load is undone and redone", group)
+    r.do("i.set", spec["name"], "on")
+    r.do("t.set", spec["name"], view_value(spec))
+    r.do("i.load", "%s=on\n%s=on\n" % (other["name"], spec["name"]))
+    r.do("t.load", "%s=%s\n" % (other["name"], view_value(other)))
+    r.do("i.undo")
+    r.do("t.undo")
+    r.do("i.get", other["name"])
+    r.do("t.get", other["name"])
+    r.do("t.get", spec["name"])
+    r.do("i.redo")
+    r.do("t.redo")
+    r.do("i.get", other["name"])
+    r.do("t.get", other["name"])
+    r.do("t.get", spec["name"])
+    r.do("i.save")
+    r.do("t.save")
+    r.do("i.redo")
     cases.append(r)
     r = Rec("apply is one step and undo/redo of a flag", group)
     setup_apply(r, spec, group, False)
@@ -725,7 +759,7 @@ def build():
             add("c2", "the include flag %s exists with default off, accepts only on and off, refuses other texts with a message naming it, and changes no other flag" % pname, "Run", mk_include_flag(spec, group))
             add("c3", "applying a template whose flag %s is on copies the template's value of %s into the view (a value that differs from the view's) and leaves every other parameter of the view unchanged, also when the next flag is on too, as one undo step that redo repeats" % (pname, pname), "Run", mk_apply_included(spec, group))
             add("c4", "applying a template whose flag %s is off leaves the view's %s as it was while another included flag is applied, also after the flag was switched on and off again; with nothing included no undo step is recorded; with every other flag on only %s is left out" % (pname, pname, pname), "Run", mk_apply_excluded(spec, group))
-            add("c5", "the template saves to text (one line per flag or value) and loads back to the same state, a load that has a line without an equals sign, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was, a flag the text does not name takes its default, and a flag change and its load are undone and redone", "Run", mk_save_template(spec, group))
+            add("c5", "the template saves to text (one line per flag or value) and loads back to the same state, a load that has a line without an equals sign, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was, a flag or value the text does not name takes its default, and a flag change and a successful load are undone and redone", "Run", mk_save_template(spec, group))
             statement = ("Dino 8 view template include flag for %s (kernel setting_tables): the template has an include flag %s (default off, accepting only on and off) and a value for the view parameter %s (%s); "
                          "applying the template to a view copies that value into the view only when the flag is on and leaves every other parameter of the view as it is, as one undo step; the template saves to text and loads back "
                          "to the same state, a refused text or line giving a message that names the setting." % (label, pname, pname, kind_text(spec)))
@@ -735,10 +769,10 @@ def build():
             add("c2", "the settings save to text (one line per setting in declaration order) and load back to the same state, an unnamed setting takes its default, and a line without an equals sign, a blank line, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was", "Run", mk_save_flat(spec, group))
             add("c3", "changes of %s are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step" % pname, "Run", mk_undo_flat(spec, group))
             if group == "schedule":
-                add("c4", "the setting %s changes the plain-text layout of a two-column schedule (lines for title, header, blank row, data rows, grand total and outline) exactly as the closed-form layout says, with the other options at their defaults, all on and all off, for an empty schedule and for one type" % pname, "Run", mk_schedule_effect(spec, group))
+                add("c4", "the setting %s changes the plain-text layout of a two-column schedule (lines for title, header, blank row, data rows, grand total and outline; layout rules as given in the row statement) exactly as the layout rules in the statement say, with the other options at their defaults, all on and all off, for an empty schedule and for one type" % pname, "Run", mk_schedule_effect(spec, group))
             statement = ("Dino 8 %s setting %s (kernel setting_tables): declared as %s; it accepts only declared values and stores them in one canonical text, refuses any other text with a message that names the setting and what is expected and leaves the value as it was; "
                          "the settings save to text and load back to the same state, and every change is one undo step that can be redone%s." % (gt, pname, kind_text(spec),
-                          "; and the option changes the plain-text layout of a two-column schedule (title, header, blank row, data rows, grand total, outline) exactly as the closed-form layout in the generator says" if group == "schedule" else ""))
+                          "; and the option changes the plain-text layout of a two-column schedule (columns Type and Count) exactly as follows: lines in order are the title (when show_title is on), the header 'Type | Count' (when show_headers is on), a blank row consisting of the separator alone (when blank_row_before_data is on and totals_only is off), the data rows 'type | count' (omitted when totals_only is on; with itemize_every_instance on one row per item in input order, with it off one row per type in order of first appearance with the counts summed), and 'Total | n' with n the sum of all counts (when grand_totals is on); the separator is ' | ' when grid_lines is on and two spaces when it is off; when outline is on a line of '-' as wide as the longest line is added before the first and after the last line (width 0 when there are no lines)" if group == "schedule" else ""))
             op = "%s, Table%s" % ({"viewcube": "ViewCubeSettings", "scripting": "ScriptEditorSettings", "print": "PrintSetupSettings", "schedule": "ScheduleDisplaySettings"}[group], " and ScheduleLines" if group == "schedule" else "")
         short = "revit" + num
         body = []

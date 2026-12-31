@@ -24,11 +24,11 @@
    },
    {
     "id": "c5",
-    "text": "the template saves to text (one line per flag or value) and loads back to the same state, a load that has a line without an equals sign, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was, a flag the text does not name takes its default, and a flag change and its load are undone and redone"
+    "text": "the template saves to text (one line per flag or value) and loads back to the same state, a load that has a line without an equals sign, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was, a flag or value the text does not name takes its default, and a flag change and a successful load are undone and redone"
    }
   ],
-  "cases": 55,
-  "corpus": "tables of 55 cases in tools/xo/family_harness/gen_censusthirtyfour.py (independent Python model of the declared settings table and closed-form schedule layout), grouped into 5 clauses",
+  "cases": 57,
+  "corpus": "tables of 57 cases in tools/xo/family_harness/gen_censusthirtyfour.py (independent Python model of the declared settings table and closed-form schedule layout), grouped into 5 clauses",
   "tolerance": {
    "class": "EXACT",
    "threshold": "exact text, flag and count equality; no numeric tolerance"
@@ -62,11 +62,11 @@
    },
    {
     "id": "c5",
-    "text": "the template saves to text (one line per flag or value) and loads back to the same state, a load that has a line without an equals sign, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was, a flag the text does not name takes its default, and a flag change and its load are undone and redone"
+    "text": "the template saves to text (one line per flag or value) and loads back to the same state, a load that has a line without an equals sign, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was, a flag or value the text does not name takes its default, and a flag change and a successful load are undone and redone"
    }
   ],
-  "cases": 55,
-  "corpus": "tables of 55 cases in tools/xo/family_harness/gen_censusthirtyfour.py (independent Python model of the declared settings table and closed-form schedule layout), grouped into 5 clauses",
+  "cases": 57,
+  "corpus": "tables of 57 cases in tools/xo/family_harness/gen_censusthirtyfour.py (independent Python model of the declared settings table and closed-form schedule layout), grouped into 5 clauses",
   "tolerance": {
    "class": "EXACT",
    "threshold": "exact text, flag and count equality; no numeric tolerance"
@@ -100,11 +100,11 @@
    },
    {
     "id": "c5",
-    "text": "the template saves to text (one line per flag or value) and loads back to the same state, a load that has a line without an equals sign, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was, a flag the text does not name takes its default, and a flag change and its load are undone and redone"
+    "text": "the template saves to text (one line per flag or value) and loads back to the same state, a load that has a line without an equals sign, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was, a flag or value the text does not name takes its default, and a flag change and a successful load are undone and redone"
    }
   ],
-  "cases": 55,
-  "corpus": "tables of 55 cases in tools/xo/family_harness/gen_censusthirtyfour.py (independent Python model of the declared settings table and closed-form schedule layout), grouped into 5 clauses",
+  "cases": 57,
+  "corpus": "tables of 57 cases in tools/xo/family_harness/gen_censusthirtyfour.py (independent Python model of the declared settings table and closed-form schedule layout), grouped into 5 clauses",
   "tolerance": {
    "class": "EXACT",
    "threshold": "exact text, flag and count equality; no numeric tolerance"
@@ -138,11 +138,11 @@
    },
    {
     "id": "c5",
-    "text": "the template saves to text (one line per flag or value) and loads back to the same state, a load that has a line without an equals sign, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was, a flag the text does not name takes its default, and a flag change and its load are undone and redone"
+    "text": "the template saves to text (one line per flag or value) and loads back to the same state, a load that has a line without an equals sign, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was, a flag or value the text does not name takes its default, and a flag change and a successful load are undone and redone"
    }
   ],
-  "cases": 55,
-  "corpus": "tables of 55 cases in tools/xo/family_harness/gen_censusthirtyfour.py (independent Python model of the declared settings table and closed-form schedule layout), grouped into 5 clauses",
+  "cases": 57,
+  "corpus": "tables of 57 cases in tools/xo/family_harness/gen_censusthirtyfour.py (independent Python model of the declared settings table and closed-form schedule layout), grouped into 5 clauses",
   "tolerance": {
    "class": "EXACT",
    "threshold": "exact text, flag and count equality; no numeric tolerance"
@@ -176,11 +176,11 @@
    },
    {
     "id": "c5",
-    "text": "the template saves to text (one line per flag or value) and loads back to the same state, a load that has a line without an equals sign, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was, a flag the text does not name takes its default, and a flag change and its load are undone and redone"
+    "text": "the template saves to text (one line per flag or value) and loads back to the same state, a load that has a line without an equals sign, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was, a flag or value the text does not name takes its default, and a flag change and a successful load are undone and redone"
    }
   ],
-  "cases": 55,
-  "corpus": "tables of 55 cases in tools/xo/family_harness/gen_censusthirtyfour.py (independent Python model of the declared settings table and closed-form schedule layout), grouped into 5 clauses",
+  "cases": 57,
+  "corpus": "tables of 57 cases in tools/xo/family_harness/gen_censusthirtyfour.py (independent Python model of the declared settings table and closed-form schedule layout), grouped into 5 clauses",
   "tolerance": {
    "class": "EXACT",
    "threshold": "exact text, flag and count equality; no numeric tolerance"
@@ -214,11 +214,11 @@
    },
    {
     "id": "c5",
-    "text": "the template saves to text (one line per flag or value) and loads back to the same state, a load that has a line without an equals sign, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was, a flag the text does not name takes its default, and a flag change and its load are undone and redone"
+    "text": "the template saves to text (one line per flag or value) and loads back to the same state, a load that has a line without an equals sign, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was, a flag or value the text does not name takes its default, and a flag change and a successful load are undone and redone"
    }
   ],
-  "cases": 55,
-  "corpus": "tables of 55 cases in tools/xo/family_harness/gen_censusthirtyfour.py (independent Python model of the declared settings table and closed-form schedule layout), grouped into 5 clauses",
+  "cases": 57,
+  "corpus": "tables of 57 cases in tools/xo/family_harness/gen_censusthirtyfour.py (independent Python model of the declared settings table and closed-form schedule layout), grouped into 5 clauses",
   "tolerance": {
    "class": "EXACT",
    "threshold": "exact text, flag and count equality; no numeric tolerance"
@@ -252,11 +252,11 @@
    },
    {
     "id": "c5",
-    "text": "the template saves to text (one line per flag or value) and loads back to the same state, a load that has a line without an equals sign, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was, a flag the text does not name takes its default, and a flag change and its load are undone and redone"
+    "text": "the template saves to text (one line per flag or value) and loads back to the same state, a load that has a line without an equals sign, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was, a flag or value the text does not name takes its default, and a flag change and a successful load are undone and redone"
    }
   ],
-  "cases": 55,
-  "corpus": "tables of 55 cases in tools/xo/family_harness/gen_censusthirtyfour.py (independent Python model of the declared settings table and closed-form schedule layout), grouped into 5 clauses",
+  "cases": 57,
+  "corpus": "tables of 57 cases in tools/xo/family_harness/gen_censusthirtyfour.py (independent Python model of the declared settings table and closed-form schedule layout), grouped into 5 clauses",
   "tolerance": {
    "class": "EXACT",
    "threshold": "exact text, flag and count equality; no numeric tolerance"
@@ -290,11 +290,11 @@
    },
    {
     "id": "c5",
-    "text": "the template saves to text (one line per flag or value) and loads back to the same state, a load that has a line without an equals sign, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was, a flag the text does not name takes its default, and a flag change and its load are undone and redone"
+    "text": "the template saves to text (one line per flag or value) and loads back to the same state, a load that has a line without an equals sign, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was, a flag or value the text does not name takes its default, and a flag change and a successful load are undone and redone"
    }
   ],
-  "cases": 45,
-  "corpus": "tables of 45 cases in tools/xo/family_harness/gen_censusthirtyfour.py (independent Python model of the declared settings table and closed-form schedule layout), grouped into 5 clauses",
+  "cases": 47,
+  "corpus": "tables of 47 cases in tools/xo/family_harness/gen_censusthirtyfour.py (independent Python model of the declared settings table and closed-form schedule layout), grouped into 5 clauses",
   "tolerance": {
    "class": "EXACT",
    "threshold": "exact text, flag and count equality; no numeric tolerance"
@@ -328,11 +328,11 @@
    },
    {
     "id": "c5",
-    "text": "the template saves to text (one line per flag or value) and loads back to the same state, a load that has a line without an equals sign, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was, a flag the text does not name takes its default, and a flag change and its load are undone and redone"
+    "text": "the template saves to text (one line per flag or value) and loads back to the same state, a load that has a line without an equals sign, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was, a flag or value the text does not name takes its default, and a flag change and a successful load are undone and redone"
    }
   ],
-  "cases": 43,
-  "corpus": "tables of 43 cases in tools/xo/family_harness/gen_censusthirtyfour.py (independent Python model of the declared settings table and closed-form schedule layout), grouped into 5 clauses",
+  "cases": 45,
+  "corpus": "tables of 45 cases in tools/xo/family_harness/gen_censusthirtyfour.py (independent Python model of the declared settings table and closed-form schedule layout), grouped into 5 clauses",
   "tolerance": {
    "class": "EXACT",
    "threshold": "exact text, flag and count equality; no numeric tolerance"
@@ -366,11 +366,11 @@
    },
    {
     "id": "c5",
-    "text": "the template saves to text (one line per flag or value) and loads back to the same state, a load that has a line without an equals sign, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was, a flag the text does not name takes its default, and a flag change and its load are undone and redone"
+    "text": "the template saves to text (one line per flag or value) and loads back to the same state, a load that has a line without an equals sign, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was, a flag or value the text does not name takes its default, and a flag change and a successful load are undone and redone"
    }
   ],
-  "cases": 43,
-  "corpus": "tables of 43 cases in tools/xo/family_harness/gen_censusthirtyfour.py (independent Python model of the declared settings table and closed-form schedule layout), grouped into 5 clauses",
+  "cases": 45,
+  "corpus": "tables of 45 cases in tools/xo/family_harness/gen_censusthirtyfour.py (independent Python model of the declared settings table and closed-form schedule layout), grouped into 5 clauses",
   "tolerance": {
    "class": "EXACT",
    "threshold": "exact text, flag and count equality; no numeric tolerance"
@@ -404,11 +404,11 @@
    },
    {
     "id": "c5",
-    "text": "the template saves to text (one line per flag or value) and loads back to the same state, a load that has a line without an equals sign, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was, a flag the text does not name takes its default, and a flag change and its load are undone and redone"
+    "text": "the template saves to text (one line per flag or value) and loads back to the same state, a load that has a line without an equals sign, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was, a flag or value the text does not name takes its default, and a flag change and a successful load are undone and redone"
    }
   ],
-  "cases": 44,
-  "corpus": "tables of 44 cases in tools/xo/family_harness/gen_censusthirtyfour.py (independent Python model of the declared settings table and closed-form schedule layout), grouped into 5 clauses",
+  "cases": 46,
+  "corpus": "tables of 46 cases in tools/xo/family_harness/gen_censusthirtyfour.py (independent Python model of the declared settings table and closed-form schedule layout), grouped into 5 clauses",
   "tolerance": {
    "class": "EXACT",
    "threshold": "exact text, flag and count equality; no numeric tolerance"
@@ -426,7 +426,7 @@
   "clauses": [
    {
     "id": "c1",
-    "text": "the view parameter exposure is declared in the template model as a number from -5 to 5 with default 0: every declared value is accepted and stored in its canonical text (13 accepted texts), 14 other texts are refused with a message that names exposure and what is expected, the refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other parameter"
+    "text": "the view parameter exposure is declared in the template model as a number from -5 to 5 with default 0: every declared value is accepted and stored in its canonical text (15 accepted texts), 16 other texts are refused with a message that names exposure and what is expected, the refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other parameter"
    },
    {
     "id": "c2",
@@ -442,11 +442,11 @@
    },
    {
     "id": "c5",
-    "text": "the template saves to text (one line per flag or value) and loads back to the same state, a load that has a line without an equals sign, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was, a flag the text does not name takes its default, and a flag change and its load are undone and redone"
+    "text": "the template saves to text (one line per flag or value) and loads back to the same state, a load that has a line without an equals sign, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was, a flag or value the text does not name takes its default, and a flag change and a successful load are undone and redone"
    }
   ],
-  "cases": 60,
-  "corpus": "tables of 60 cases in tools/xo/family_harness/gen_censusthirtyfour.py (independent Python model of the declared settings table and closed-form schedule layout), grouped into 5 clauses",
+  "cases": 66,
+  "corpus": "tables of 66 cases in tools/xo/family_harness/gen_censusthirtyfour.py (independent Python model of the declared settings table and closed-form schedule layout), grouped into 5 clauses",
   "tolerance": {
    "class": "EXACT",
    "threshold": "exact text, flag and count equality; no numeric tolerance"
@@ -480,11 +480,11 @@
    },
    {
     "id": "c5",
-    "text": "the template saves to text (one line per flag or value) and loads back to the same state, a load that has a line without an equals sign, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was, a flag the text does not name takes its default, and a flag change and its load are undone and redone"
+    "text": "the template saves to text (one line per flag or value) and loads back to the same state, a load that has a line without an equals sign, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was, a flag or value the text does not name takes its default, and a flag change and a successful load are undone and redone"
    }
   ],
-  "cases": 43,
-  "corpus": "tables of 43 cases in tools/xo/family_harness/gen_censusthirtyfour.py (independent Python model of the declared settings table and closed-form schedule layout), grouped into 5 clauses",
+  "cases": 45,
+  "corpus": "tables of 45 cases in tools/xo/family_harness/gen_censusthirtyfour.py (independent Python model of the declared settings table and closed-form schedule layout), grouped into 5 clauses",
   "tolerance": {
    "class": "EXACT",
    "threshold": "exact text, flag and count equality; no numeric tolerance"
@@ -518,11 +518,11 @@
    },
    {
     "id": "c5",
-    "text": "the template saves to text (one line per flag or value) and loads back to the same state, a load that has a line without an equals sign, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was, a flag the text does not name takes its default, and a flag change and its load are undone and redone"
+    "text": "the template saves to text (one line per flag or value) and loads back to the same state, a load that has a line without an equals sign, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was, a flag or value the text does not name takes its default, and a flag change and a successful load are undone and redone"
    }
   ],
-  "cases": 43,
-  "corpus": "tables of 43 cases in tools/xo/family_harness/gen_censusthirtyfour.py (independent Python model of the declared settings table and closed-form schedule layout), grouped into 5 clauses",
+  "cases": 45,
+  "corpus": "tables of 45 cases in tools/xo/family_harness/gen_censusthirtyfour.py (independent Python model of the declared settings table and closed-form schedule layout), grouped into 5 clauses",
   "tolerance": {
    "class": "EXACT",
    "threshold": "exact text, flag and count equality; no numeric tolerance"
@@ -556,11 +556,11 @@
    },
    {
     "id": "c5",
-    "text": "the template saves to text (one line per flag or value) and loads back to the same state, a load that has a line without an equals sign, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was, a flag the text does not name takes its default, and a flag change and its load are undone and redone"
+    "text": "the template saves to text (one line per flag or value) and loads back to the same state, a load that has a line without an equals sign, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was, a flag or value the text does not name takes its default, and a flag change and a successful load are undone and redone"
    }
   ],
-  "cases": 55,
-  "corpus": "tables of 55 cases in tools/xo/family_harness/gen_censusthirtyfour.py (independent Python model of the declared settings table and closed-form schedule layout), grouped into 5 clauses",
+  "cases": 57,
+  "corpus": "tables of 57 cases in tools/xo/family_harness/gen_censusthirtyfour.py (independent Python model of the declared settings table and closed-form schedule layout), grouped into 5 clauses",
   "tolerance": {
    "class": "EXACT",
    "threshold": "exact text, flag and count equality; no numeric tolerance"
@@ -578,7 +578,7 @@
   "clauses": [
    {
     "id": "c1",
-    "text": "the view parameter view_range_cut_height is declared in the template model as a number from 0 to 10 with default 1.2: every declared value is accepted and stored in its canonical text (14 accepted texts), 14 other texts are refused with a message that names view_range_cut_height and what is expected, the refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other parameter"
+    "text": "the view parameter view_range_cut_height is declared in the template model as a number from 0 to 10 with default 1.2: every declared value is accepted and stored in its canonical text (16 accepted texts), 16 other texts are refused with a message that names view_range_cut_height and what is expected, the refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other parameter"
    },
    {
     "id": "c2",
@@ -594,11 +594,11 @@
    },
    {
     "id": "c5",
-    "text": "the template saves to text (one line per flag or value) and loads back to the same state, a load that has a line without an equals sign, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was, a flag the text does not name takes its default, and a flag change and its load are undone and redone"
+    "text": "the template saves to text (one line per flag or value) and loads back to the same state, a load that has a line without an equals sign, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was, a flag or value the text does not name takes its default, and a flag change and a successful load are undone and redone"
    }
   ],
-  "cases": 61,
-  "corpus": "tables of 61 cases in tools/xo/family_harness/gen_censusthirtyfour.py (independent Python model of the declared settings table and closed-form schedule layout), grouped into 5 clauses",
+  "cases": 67,
+  "corpus": "tables of 67 cases in tools/xo/family_harness/gen_censusthirtyfour.py (independent Python model of the declared settings table and closed-form schedule layout), grouped into 5 clauses",
   "tolerance": {
    "class": "EXACT",
    "threshold": "exact text, flag and count equality; no numeric tolerance"
@@ -632,11 +632,11 @@
    },
    {
     "id": "c5",
-    "text": "the template saves to text (one line per flag or value) and loads back to the same state, a load that has a line without an equals sign, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was, a flag the text does not name takes its default, and a flag change and its load are undone and redone"
+    "text": "the template saves to text (one line per flag or value) and loads back to the same state, a load that has a line without an equals sign, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was, a flag or value the text does not name takes its default, and a flag change and a successful load are undone and redone"
    }
   ],
-  "cases": 44,
-  "corpus": "tables of 44 cases in tools/xo/family_harness/gen_censusthirtyfour.py (independent Python model of the declared settings table and closed-form schedule layout), grouped into 5 clauses",
+  "cases": 46,
+  "corpus": "tables of 46 cases in tools/xo/family_harness/gen_censusthirtyfour.py (independent Python model of the declared settings table and closed-form schedule layout), grouped into 5 clauses",
   "tolerance": {
    "class": "EXACT",
    "threshold": "exact text, flag and count equality; no numeric tolerance"
@@ -670,11 +670,11 @@
    },
    {
     "id": "c5",
-    "text": "the template saves to text (one line per flag or value) and loads back to the same state, a load that has a line without an equals sign, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was, a flag the text does not name takes its default, and a flag change and its load are undone and redone"
+    "text": "the template saves to text (one line per flag or value) and loads back to the same state, a load that has a line without an equals sign, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was, a flag or value the text does not name takes its default, and a flag change and a successful load are undone and redone"
    }
   ],
-  "cases": 46,
-  "corpus": "tables of 46 cases in tools/xo/family_harness/gen_censusthirtyfour.py (independent Python model of the declared settings table and closed-form schedule layout), grouped into 5 clauses",
+  "cases": 48,
+  "corpus": "tables of 48 cases in tools/xo/family_harness/gen_censusthirtyfour.py (independent Python model of the declared settings table and closed-form schedule layout), grouped into 5 clauses",
   "tolerance": {
    "class": "EXACT",
    "threshold": "exact text, flag and count equality; no numeric tolerance"
@@ -708,11 +708,11 @@
    },
    {
     "id": "c5",
-    "text": "the template saves to text (one line per flag or value) and loads back to the same state, a load that has a line without an equals sign, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was, a flag the text does not name takes its default, and a flag change and its load are undone and redone"
+    "text": "the template saves to text (one line per flag or value) and loads back to the same state, a load that has a line without an equals sign, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was, a flag or value the text does not name takes its default, and a flag change and a successful load are undone and redone"
    }
   ],
-  "cases": 42,
-  "corpus": "tables of 42 cases in tools/xo/family_harness/gen_censusthirtyfour.py (independent Python model of the declared settings table and closed-form schedule layout), grouped into 5 clauses",
+  "cases": 44,
+  "corpus": "tables of 44 cases in tools/xo/family_harness/gen_censusthirtyfour.py (independent Python model of the declared settings table and closed-form schedule layout), grouped into 5 clauses",
   "tolerance": {
    "class": "EXACT",
    "threshold": "exact text, flag and count equality; no numeric tolerance"
@@ -746,11 +746,11 @@
    },
    {
     "id": "c5",
-    "text": "the template saves to text (one line per flag or value) and loads back to the same state, a load that has a line without an equals sign, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was, a flag the text does not name takes its default, and a flag change and its load are undone and redone"
+    "text": "the template saves to text (one line per flag or value) and loads back to the same state, a load that has a line without an equals sign, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was, a flag or value the text does not name takes its default, and a flag change and a successful load are undone and redone"
    }
   ],
-  "cases": 43,
-  "corpus": "tables of 43 cases in tools/xo/family_harness/gen_censusthirtyfour.py (independent Python model of the declared settings table and closed-form schedule layout), grouped into 5 clauses",
+  "cases": 45,
+  "corpus": "tables of 45 cases in tools/xo/family_harness/gen_censusthirtyfour.py (independent Python model of the declared settings table and closed-form schedule layout), grouped into 5 clauses",
   "tolerance": {
    "class": "EXACT",
    "threshold": "exact text, flag and count equality; no numeric tolerance"
@@ -784,11 +784,11 @@
    },
    {
     "id": "c5",
-    "text": "the template saves to text (one line per flag or value) and loads back to the same state, a load that has a line without an equals sign, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was, a flag the text does not name takes its default, and a flag change and its load are undone and redone"
+    "text": "the template saves to text (one line per flag or value) and loads back to the same state, a load that has a line without an equals sign, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was, a flag or value the text does not name takes its default, and a flag change and a successful load are undone and redone"
    }
   ],
-  "cases": 43,
-  "corpus": "tables of 43 cases in tools/xo/family_harness/gen_censusthirtyfour.py (independent Python model of the declared settings table and closed-form schedule layout), grouped into 5 clauses",
+  "cases": 45,
+  "corpus": "tables of 45 cases in tools/xo/family_harness/gen_censusthirtyfour.py (independent Python model of the declared settings table and closed-form schedule layout), grouped into 5 clauses",
   "tolerance": {
    "class": "EXACT",
    "threshold": "exact text, flag and count equality; no numeric tolerance"
@@ -822,11 +822,11 @@
    },
    {
     "id": "c5",
-    "text": "the template saves to text (one line per flag or value) and loads back to the same state, a load that has a line without an equals sign, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was, a flag the text does not name takes its default, and a flag change and its load are undone and redone"
+    "text": "the template saves to text (one line per flag or value) and loads back to the same state, a load that has a line without an equals sign, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was, a flag or value the text does not name takes its default, and a flag change and a successful load are undone and redone"
    }
   ],
-  "cases": 43,
-  "corpus": "tables of 43 cases in tools/xo/family_harness/gen_censusthirtyfour.py (independent Python model of the declared settings table and closed-form schedule layout), grouped into 5 clauses",
+  "cases": 45,
+  "corpus": "tables of 45 cases in tools/xo/family_harness/gen_censusthirtyfour.py (independent Python model of the declared settings table and closed-form schedule layout), grouped into 5 clauses",
   "tolerance": {
    "class": "EXACT",
    "threshold": "exact text, flag and count equality; no numeric tolerance"
@@ -860,11 +860,11 @@
    },
    {
     "id": "c5",
-    "text": "the template saves to text (one line per flag or value) and loads back to the same state, a load that has a line without an equals sign, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was, a flag the text does not name takes its default, and a flag change and its load are undone and redone"
+    "text": "the template saves to text (one line per flag or value) and loads back to the same state, a load that has a line without an equals sign, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was, a flag or value the text does not name takes its default, and a flag change and a successful load are undone and redone"
    }
   ],
-  "cases": 42,
-  "corpus": "tables of 42 cases in tools/xo/family_harness/gen_censusthirtyfour.py (independent Python model of the declared settings table and closed-form schedule layout), grouped into 5 clauses",
+  "cases": 44,
+  "corpus": "tables of 44 cases in tools/xo/family_harness/gen_censusthirtyfour.py (independent Python model of the declared settings table and closed-form schedule layout), grouped into 5 clauses",
   "tolerance": {
    "class": "EXACT",
    "threshold": "exact text, flag and count equality; no numeric tolerance"
@@ -898,11 +898,11 @@
    },
    {
     "id": "c5",
-    "text": "the template saves to text (one line per flag or value) and loads back to the same state, a load that has a line without an equals sign, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was, a flag the text does not name takes its default, and a flag change and its load are undone and redone"
+    "text": "the template saves to text (one line per flag or value) and loads back to the same state, a load that has a line without an equals sign, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was, a flag or value the text does not name takes its default, and a flag change and a successful load are undone and redone"
    }
   ],
-  "cases": 44,
-  "corpus": "tables of 44 cases in tools/xo/family_harness/gen_censusthirtyfour.py (independent Python model of the declared settings table and closed-form schedule layout), grouped into 5 clauses",
+  "cases": 46,
+  "corpus": "tables of 46 cases in tools/xo/family_harness/gen_censusthirtyfour.py (independent Python model of the declared settings table and closed-form schedule layout), grouped into 5 clauses",
   "tolerance": {
    "class": "EXACT",
    "threshold": "exact text, flag and count equality; no numeric tolerance"
@@ -936,11 +936,11 @@
    },
    {
     "id": "c5",
-    "text": "the template saves to text (one line per flag or value) and loads back to the same state, a load that has a line without an equals sign, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was, a flag the text does not name takes its default, and a flag change and its load are undone and redone"
+    "text": "the template saves to text (one line per flag or value) and loads back to the same state, a load that has a line without an equals sign, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was, a flag or value the text does not name takes its default, and a flag change and a successful load are undone and redone"
    }
   ],
-  "cases": 43,
-  "corpus": "tables of 43 cases in tools/xo/family_harness/gen_censusthirtyfour.py (independent Python model of the declared settings table and closed-form schedule layout), grouped into 5 clauses",
+  "cases": 45,
+  "corpus": "tables of 45 cases in tools/xo/family_harness/gen_censusthirtyfour.py (independent Python model of the declared settings table and closed-form schedule layout), grouped into 5 clauses",
   "tolerance": {
    "class": "EXACT",
    "threshold": "exact text, flag and count equality; no numeric tolerance"
@@ -974,11 +974,11 @@
    },
    {
     "id": "c5",
-    "text": "the template saves to text (one line per flag or value) and loads back to the same state, a load that has a line without an equals sign, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was, a flag the text does not name takes its default, and a flag change and its load are undone and redone"
+    "text": "the template saves to text (one line per flag or value) and loads back to the same state, a load that has a line without an equals sign, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was, a flag or value the text does not name takes its default, and a flag change and a successful load are undone and redone"
    }
   ],
-  "cases": 44,
-  "corpus": "tables of 44 cases in tools/xo/family_harness/gen_censusthirtyfour.py (independent Python model of the declared settings table and closed-form schedule layout), grouped into 5 clauses",
+  "cases": 46,
+  "corpus": "tables of 46 cases in tools/xo/family_harness/gen_censusthirtyfour.py (independent Python model of the declared settings table and closed-form schedule layout), grouped into 5 clauses",
   "tolerance": {
    "class": "EXACT",
    "threshold": "exact text, flag and count equality; no numeric tolerance"
@@ -1012,11 +1012,11 @@
    },
    {
     "id": "c5",
-    "text": "the template saves to text (one line per flag or value) and loads back to the same state, a load that has a line without an equals sign, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was, a flag the text does not name takes its default, and a flag change and its load are undone and redone"
+    "text": "the template saves to text (one line per flag or value) and loads back to the same state, a load that has a line without an equals sign, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was, a flag or value the text does not name takes its default, and a flag change and a successful load are undone and redone"
    }
   ],
-  "cases": 43,
-  "corpus": "tables of 43 cases in tools/xo/family_harness/gen_censusthirtyfour.py (independent Python model of the declared settings table and closed-form schedule layout), grouped into 5 clauses",
+  "cases": 45,
+  "corpus": "tables of 45 cases in tools/xo/family_harness/gen_censusthirtyfour.py (independent Python model of the declared settings table and closed-form schedule layout), grouped into 5 clauses",
   "tolerance": {
    "class": "EXACT",
    "threshold": "exact text, flag and count equality; no numeric tolerance"
@@ -1050,11 +1050,11 @@
    },
    {
     "id": "c5",
-    "text": "the template saves to text (one line per flag or value) and loads back to the same state, a load that has a line without an equals sign, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was, a flag the text does not name takes its default, and a flag change and its load are undone and redone"
+    "text": "the template saves to text (one line per flag or value) and loads back to the same state, a load that has a line without an equals sign, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was, a flag or value the text does not name takes its default, and a flag change and a successful load are undone and redone"
    }
   ],
-  "cases": 42,
-  "corpus": "tables of 42 cases in tools/xo/family_harness/gen_censusthirtyfour.py (independent Python model of the declared settings table and closed-form schedule layout), grouped into 5 clauses",
+  "cases": 44,
+  "corpus": "tables of 44 cases in tools/xo/family_harness/gen_censusthirtyfour.py (independent Python model of the declared settings table and closed-form schedule layout), grouped into 5 clauses",
   "tolerance": {
    "class": "EXACT",
    "threshold": "exact text, flag and count equality; no numeric tolerance"
@@ -1088,11 +1088,11 @@
    },
    {
     "id": "c5",
-    "text": "the template saves to text (one line per flag or value) and loads back to the same state, a load that has a line without an equals sign, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was, a flag the text does not name takes its default, and a flag change and its load are undone and redone"
+    "text": "the template saves to text (one line per flag or value) and loads back to the same state, a load that has a line without an equals sign, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was, a flag or value the text does not name takes its default, and a flag change and a successful load are undone and redone"
    }
   ],
-  "cases": 42,
-  "corpus": "tables of 42 cases in tools/xo/family_harness/gen_censusthirtyfour.py (independent Python model of the declared settings table and closed-form schedule layout), grouped into 5 clauses",
+  "cases": 44,
+  "corpus": "tables of 44 cases in tools/xo/family_harness/gen_censusthirtyfour.py (independent Python model of the declared settings table and closed-form schedule layout), grouped into 5 clauses",
   "tolerance": {
    "class": "EXACT",
    "threshold": "exact text, flag and count equality; no numeric tolerance"
@@ -1795,7 +1795,7 @@
   "id": "D8-REVIT-CENSUS-1326",
   "test": "extra::FamCensusThirtyFourScheduleDisplayItemizeEveryInstance",
   "op": "ScheduleDisplaySettings, Table and ScheduleLines",
-  "statement": "Dino 8 schedule display setting itemize_every_instance (kernel setting_tables): declared as an on/off flag with default on; it accepts only declared values and stores them in one canonical text, refuses any other text with a message that names the setting and what is expected and leaves the value as it was; the settings save to text and load back to the same state, and every change is one undo step that can be redone; and the option changes the plain-text layout of a two-column schedule (title, header, blank row, data rows, grand total, outline) exactly as the closed-form layout in the generator says.",
+  "statement": "Dino 8 schedule display setting itemize_every_instance (kernel setting_tables): declared as an on/off flag with default on; it accepts only declared values and stores them in one canonical text, refuses any other text with a message that names the setting and what is expected and leaves the value as it was; the settings save to text and load back to the same state, and every change is one undo step that can be redone; and the option changes the plain-text layout of a two-column schedule (columns Type and Count) exactly as follows: lines in order are the title (when show_title is on), the header 'Type | Count' (when show_headers is on), a blank row consisting of the separator alone (when blank_row_before_data is on and totals_only is off), the data rows 'type | count' (omitted when totals_only is on; with itemize_every_instance on one row per item in input order, with it off one row per type in order of first appearance with the counts summed), and 'Total | n' with n the sum of all counts (when grand_totals is on); the separator is ' | ' when grid_lines is on and two spaces when it is off; when outline is on a line of '-' as wide as the longest line is added before the first and after the last line (width 0 when there are no lines).",
   "rest": "the schedule dialog, the full schedule layout beyond two columns (fields, sorting, formatting, headers and footers, images), drawn grid lines and frames, and equality of results with the reference application",
   "clauses": [
    {
@@ -1812,7 +1812,7 @@
    },
    {
     "id": "c4",
-    "text": "the setting itemize_every_instance changes the plain-text layout of a two-column schedule (lines for title, header, blank row, data rows, grand total and outline) exactly as the closed-form layout says, with the other options at their defaults, all on and all off, for an empty schedule and for one type"
+    "text": "the setting itemize_every_instance changes the plain-text layout of a two-column schedule (lines for title, header, blank row, data rows, grand total and outline; layout rules as given in the row statement) exactly as the layout rules in the statement say, with the other options at their defaults, all on and all off, for an empty schedule and for one type"
    }
   ],
   "cases": 33,
@@ -1829,7 +1829,7 @@
   "id": "D8-REVIT-CENSUS-1327",
   "test": "extra::FamCensusThirtyFourScheduleDisplayGrandTotals",
   "op": "ScheduleDisplaySettings, Table and ScheduleLines",
-  "statement": "Dino 8 schedule display setting grand_totals (kernel setting_tables): declared as an on/off flag with default off; it accepts only declared values and stores them in one canonical text, refuses any other text with a message that names the setting and what is expected and leaves the value as it was; the settings save to text and load back to the same state, and every change is one undo step that can be redone; and the option changes the plain-text layout of a two-column schedule (title, header, blank row, data rows, grand total, outline) exactly as the closed-form layout in the generator says.",
+  "statement": "Dino 8 schedule display setting grand_totals (kernel setting_tables): declared as an on/off flag with default off; it accepts only declared values and stores them in one canonical text, refuses any other text with a message that names the setting and what is expected and leaves the value as it was; the settings save to text and load back to the same state, and every change is one undo step that can be redone; and the option changes the plain-text layout of a two-column schedule (columns Type and Count) exactly as follows: lines in order are the title (when show_title is on), the header 'Type | Count' (when show_headers is on), a blank row consisting of the separator alone (when blank_row_before_data is on and totals_only is off), the data rows 'type | count' (omitted when totals_only is on; with itemize_every_instance on one row per item in input order, with it off one row per type in order of first appearance with the counts summed), and 'Total | n' with n the sum of all counts (when grand_totals is on); the separator is ' | ' when grid_lines is on and two spaces when it is off; when outline is on a line of '-' as wide as the longest line is added before the first and after the last line (width 0 when there are no lines).",
   "rest": "the schedule dialog, the full schedule layout beyond two columns (fields, sorting, formatting, headers and footers, images), drawn grid lines and frames, and equality of results with the reference application",
   "clauses": [
    {
@@ -1846,7 +1846,7 @@
    },
    {
     "id": "c4",
-    "text": "the setting grand_totals changes the plain-text layout of a two-column schedule (lines for title, header, blank row, data rows, grand total and outline) exactly as the closed-form layout says, with the other options at their defaults, all on and all off, for an empty schedule and for one type"
+    "text": "the setting grand_totals changes the plain-text layout of a two-column schedule (lines for title, header, blank row, data rows, grand total and outline; layout rules as given in the row statement) exactly as the layout rules in the statement say, with the other options at their defaults, all on and all off, for an empty schedule and for one type"
    }
   ],
   "cases": 33,
@@ -1863,7 +1863,7 @@
   "id": "D8-REVIT-CENSUS-1329",
   "test": "extra::FamCensusThirtyFourScheduleDisplayGridLines",
   "op": "ScheduleDisplaySettings, Table and ScheduleLines",
-  "statement": "Dino 8 schedule display setting grid_lines (kernel setting_tables): declared as an on/off flag with default on; it accepts only declared values and stores them in one canonical text, refuses any other text with a message that names the setting and what is expected and leaves the value as it was; the settings save to text and load back to the same state, and every change is one undo step that can be redone; and the option changes the plain-text layout of a two-column schedule (title, header, blank row, data rows, grand total, outline) exactly as the closed-form layout in the generator says.",
+  "statement": "Dino 8 schedule display setting grid_lines (kernel setting_tables): declared as an on/off flag with default on; it accepts only declared values and stores them in one canonical text, refuses any other text with a message that names the setting and what is expected and leaves the value as it was; the settings save to text and load back to the same state, and every change is one undo step that can be redone; and the option changes the plain-text layout of a two-column schedule (columns Type and Count) exactly as follows: lines in order are the title (when show_title is on), the header 'Type | Count' (when show_headers is on), a blank row consisting of the separator alone (when blank_row_before_data is on and totals_only is off), the data rows 'type | count' (omitted when totals_only is on; with itemize_every_instance on one row per item in input order, with it off one row per type in order of first appearance with the counts summed), and 'Total | n' with n the sum of all counts (when grand_totals is on); the separator is ' | ' when grid_lines is on and two spaces when it is off; when outline is on a line of '-' as wide as the longest line is added before the first and after the last line (width 0 when there are no lines).",
   "rest": "the schedule dialog, the full schedule layout beyond two columns (fields, sorting, formatting, headers and footers, images), drawn grid lines and frames, and equality of results with the reference application",
   "clauses": [
    {
@@ -1880,7 +1880,7 @@
    },
    {
     "id": "c4",
-    "text": "the setting grid_lines changes the plain-text layout of a two-column schedule (lines for title, header, blank row, data rows, grand total and outline) exactly as the closed-form layout says, with the other options at their defaults, all on and all off, for an empty schedule and for one type"
+    "text": "the setting grid_lines changes the plain-text layout of a two-column schedule (lines for title, header, blank row, data rows, grand total and outline; layout rules as given in the row statement) exactly as the layout rules in the statement say, with the other options at their defaults, all on and all off, for an empty schedule and for one type"
    }
   ],
   "cases": 33,
@@ -1897,7 +1897,7 @@
   "id": "D8-REVIT-CENSUS-1330",
   "test": "extra::FamCensusThirtyFourScheduleDisplayOutline",
   "op": "ScheduleDisplaySettings, Table and ScheduleLines",
-  "statement": "Dino 8 schedule display setting outline (kernel setting_tables): declared as an on/off flag with default off; it accepts only declared values and stores them in one canonical text, refuses any other text with a message that names the setting and what is expected and leaves the value as it was; the settings save to text and load back to the same state, and every change is one undo step that can be redone; and the option changes the plain-text layout of a two-column schedule (title, header, blank row, data rows, grand total, outline) exactly as the closed-form layout in the generator says.",
+  "statement": "Dino 8 schedule display setting outline (kernel setting_tables): declared as an on/off flag with default off; it accepts only declared values and stores them in one canonical text, refuses any other text with a message that names the setting and what is expected and leaves the value as it was; the settings save to text and load back to the same state, and every change is one undo step that can be redone; and the option changes the plain-text layout of a two-column schedule (columns Type and Count) exactly as follows: lines in order are the title (when show_title is on), the header 'Type | Count' (when show_headers is on), a blank row consisting of the separator alone (when blank_row_before_data is on and totals_only is off), the data rows 'type | count' (omitted when totals_only is on; with itemize_every_instance on one row per item in input order, with it off one row per type in order of first appearance with the counts summed), and 'Total | n' with n the sum of all counts (when grand_totals is on); the separator is ' | ' when grid_lines is on and two spaces when it is off; when outline is on a line of '-' as wide as the longest line is added before the first and after the last line (width 0 when there are no lines).",
   "rest": "the schedule dialog, the full schedule layout beyond two columns (fields, sorting, formatting, headers and footers, images), drawn grid lines and frames, and equality of results with the reference application",
   "clauses": [
    {
@@ -1914,7 +1914,7 @@
    },
    {
     "id": "c4",
-    "text": "the setting outline changes the plain-text layout of a two-column schedule (lines for title, header, blank row, data rows, grand total and outline) exactly as the closed-form layout says, with the other options at their defaults, all on and all off, for an empty schedule and for one type"
+    "text": "the setting outline changes the plain-text layout of a two-column schedule (lines for title, header, blank row, data rows, grand total and outline; layout rules as given in the row statement) exactly as the layout rules in the statement say, with the other options at their defaults, all on and all off, for an empty schedule and for one type"
    }
   ],
   "cases": 33,
@@ -1931,7 +1931,7 @@
   "id": "D8-REVIT-CENSUS-1332",
   "test": "extra::FamCensusThirtyFourScheduleDisplayShowTitle",
   "op": "ScheduleDisplaySettings, Table and ScheduleLines",
-  "statement": "Dino 8 schedule display setting show_title (kernel setting_tables): declared as an on/off flag with default on; it accepts only declared values and stores them in one canonical text, refuses any other text with a message that names the setting and what is expected and leaves the value as it was; the settings save to text and load back to the same state, and every change is one undo step that can be redone; and the option changes the plain-text layout of a two-column schedule (title, header, blank row, data rows, grand total, outline) exactly as the closed-form layout in the generator says.",
+  "statement": "Dino 8 schedule display setting show_title (kernel setting_tables): declared as an on/off flag with default on; it accepts only declared values and stores them in one canonical text, refuses any other text with a message that names the setting and what is expected and leaves the value as it was; the settings save to text and load back to the same state, and every change is one undo step that can be redone; and the option changes the plain-text layout of a two-column schedule (columns Type and Count) exactly as follows: lines in order are the title (when show_title is on), the header 'Type | Count' (when show_headers is on), a blank row consisting of the separator alone (when blank_row_before_data is on and totals_only is off), the data rows 'type | count' (omitted when totals_only is on; with itemize_every_instance on one row per item in input order, with it off one row per type in order of first appearance with the counts summed), and 'Total | n' with n the sum of all counts (when grand_totals is on); the separator is ' | ' when grid_lines is on and two spaces when it is off; when outline is on a line of '-' as wide as the longest line is added before the first and after the last line (width 0 when there are no lines).",
   "rest": "the schedule dialog, the full schedule layout beyond two columns (fields, sorting, formatting, headers and footers, images), drawn grid lines and frames, and equality of results with the reference application",
   "clauses": [
    {
@@ -1948,7 +1948,7 @@
    },
    {
     "id": "c4",
-    "text": "the setting show_title changes the plain-text layout of a two-column schedule (lines for title, header, blank row, data rows, grand total and outline) exactly as the closed-form layout says, with the other options at their defaults, all on and all off, for an empty schedule and for one type"
+    "text": "the setting show_title changes the plain-text layout of a two-column schedule (lines for title, header, blank row, data rows, grand total and outline; layout rules as given in the row statement) exactly as the layout rules in the statement say, with the other options at their defaults, all on and all off, for an empty schedule and for one type"
    }
   ],
   "cases": 33,
@@ -1965,7 +1965,7 @@
   "id": "D8-REVIT-CENSUS-1333",
   "test": "extra::FamCensusThirtyFourScheduleDisplayShowHeaders",
   "op": "ScheduleDisplaySettings, Table and ScheduleLines",
-  "statement": "Dino 8 schedule display setting show_headers (kernel setting_tables): declared as an on/off flag with default on; it accepts only declared values and stores them in one canonical text, refuses any other text with a message that names the setting and what is expected and leaves the value as it was; the settings save to text and load back to the same state, and every change is one undo step that can be redone; and the option changes the plain-text layout of a two-column schedule (title, header, blank row, data rows, grand total, outline) exactly as the closed-form layout in the generator says.",
+  "statement": "Dino 8 schedule display setting show_headers (kernel setting_tables): declared as an on/off flag with default on; it accepts only declared values and stores them in one canonical text, refuses any other text with a message that names the setting and what is expected and leaves the value as it was; the settings save to text and load back to the same state, and every change is one undo step that can be redone; and the option changes the plain-text layout of a two-column schedule (columns Type and Count) exactly as follows: lines in order are the title (when show_title is on), the header 'Type | Count' (when show_headers is on), a blank row consisting of the separator alone (when blank_row_before_data is on and totals_only is off), the data rows 'type | count' (omitted when totals_only is on; with itemize_every_instance on one row per item in input order, with it off one row per type in order of first appearance with the counts summed), and 'Total | n' with n the sum of all counts (when grand_totals is on); the separator is ' | ' when grid_lines is on and two spaces when it is off; when outline is on a line of '-' as wide as the longest line is added before the first and after the last line (width 0 when there are no lines).",
   "rest": "the schedule dialog, the full schedule layout beyond two columns (fields, sorting, formatting, headers and footers, images), drawn grid lines and frames, and equality of results with the reference application",
   "clauses": [
    {
@@ -1982,7 +1982,7 @@
    },
    {
     "id": "c4",
-    "text": "the setting show_headers changes the plain-text layout of a two-column schedule (lines for title, header, blank row, data rows, grand total and outline) exactly as the closed-form layout says, with the other options at their defaults, all on and all off, for an empty schedule and for one type"
+    "text": "the setting show_headers changes the plain-text layout of a two-column schedule (lines for title, header, blank row, data rows, grand total and outline; layout rules as given in the row statement) exactly as the layout rules in the statement say, with the other options at their defaults, all on and all off, for an empty schedule and for one type"
    }
   ],
   "cases": 33,
@@ -1999,7 +1999,7 @@
   "id": "D8-REVIT-CENSUS-1334",
   "test": "extra::FamCensusThirtyFourScheduleDisplayBlankRowBeforeData",
   "op": "ScheduleDisplaySettings, Table and ScheduleLines",
-  "statement": "Dino 8 schedule display setting blank_row_before_data (kernel setting_tables): declared as an on/off flag with default off; it accepts only declared values and stores them in one canonical text, refuses any other text with a message that names the setting and what is expected and leaves the value as it was; the settings save to text and load back to the same state, and every change is one undo step that can be redone; and the option changes the plain-text layout of a two-column schedule (title, header, blank row, data rows, grand total, outline) exactly as the closed-form layout in the generator says.",
+  "statement": "Dino 8 schedule display setting blank_row_before_data (kernel setting_tables): declared as an on/off flag with default off; it accepts only declared values and stores them in one canonical text, refuses any other text with a message that names the setting and what is expected and leaves the value as it was; the settings save to text and load back to the same state, and every change is one undo step that can be redone; and the option changes the plain-text layout of a two-column schedule (columns Type and Count) exactly as follows: lines in order are the title (when show_title is on), the header 'Type | Count' (when show_headers is on), a blank row consisting of the separator alone (when blank_row_before_data is on and totals_only is off), the data rows 'type | count' (omitted when totals_only is on; with itemize_every_instance on one row per item in input order, with it off one row per type in order of first appearance with the counts summed), and 'Total | n' with n the sum of all counts (when grand_totals is on); the separator is ' | ' when grid_lines is on and two spaces when it is off; when outline is on a line of '-' as wide as the longest line is added before the first and after the last line (width 0 when there are no lines).",
   "rest": "the schedule dialog, the full schedule layout beyond two columns (fields, sorting, formatting, headers and footers, images), drawn grid lines and frames, and equality of results with the reference application",
   "clauses": [
    {
@@ -2016,7 +2016,7 @@
    },
    {
     "id": "c4",
-    "text": "the setting blank_row_before_data changes the plain-text layout of a two-column schedule (lines for title, header, blank row, data rows, grand total and outline) exactly as the closed-form layout says, with the other options at their defaults, all on and all off, for an empty schedule and for one type"
+    "text": "the setting blank_row_before_data changes the plain-text layout of a two-column schedule (lines for title, header, blank row, data rows, grand total and outline; layout rules as given in the row statement) exactly as the layout rules in the statement say, with the other options at their defaults, all on and all off, for an empty schedule and for one type"
    }
   ],
   "cases": 33,
@@ -2033,7 +2033,7 @@
   "id": "D8-REVIT-CENSUS-1349",
   "test": "extra::FamCensusThirtyFourScheduleDisplayTotalsOnly",
   "op": "ScheduleDisplaySettings, Table and ScheduleLines",
-  "statement": "Dino 8 schedule display setting totals_only (kernel setting_tables): declared as an on/off flag with default off; it accepts only declared values and stores them in one canonical text, refuses any other text with a message that names the setting and what is expected and leaves the value as it was; the settings save to text and load back to the same state, and every change is one undo step that can be redone; and the option changes the plain-text layout of a two-column schedule (title, header, blank row, data rows, grand total, outline) exactly as the closed-form layout in the generator says.",
+  "statement": "Dino 8 schedule display setting totals_only (kernel setting_tables): declared as an on/off flag with default off; it accepts only declared values and stores them in one canonical text, refuses any other text with a message that names the setting and what is expected and leaves the value as it was; the settings save to text and load back to the same state, and every change is one undo step that can be redone; and the option changes the plain-text layout of a two-column schedule (columns Type and Count) exactly as follows: lines in order are the title (when show_title is on), the header 'Type | Count' (when show_headers is on), a blank row consisting of the separator alone (when blank_row_before_data is on and totals_only is off), the data rows 'type | count' (omitted when totals_only is on; with itemize_every_instance on one row per item in input order, with it off one row per type in order of first appearance with the counts summed), and 'Total | n' with n the sum of all counts (when grand_totals is on); the separator is ' | ' when grid_lines is on and two spaces when it is off; when outline is on a line of '-' as wide as the longest line is added before the first and after the last line (width 0 when there are no lines).",
   "rest": "the schedule dialog, the full schedule layout beyond two columns (fields, sorting, formatting, headers and footers, images), drawn grid lines and frames, and equality of results with the reference application",
   "clauses": [
    {
@@ -2050,7 +2050,7 @@
    },
    {
     "id": "c4",
-    "text": "the setting totals_only changes the plain-text layout of a two-column schedule (lines for title, header, blank row, data rows, grand total and outline) exactly as the closed-form layout says, with the other options at their defaults, all on and all off, for an empty schedule and for one type"
+    "text": "the setting totals_only changes the plain-text layout of a two-column schedule (lines for title, header, blank row, data rows, grand total and outline; layout rules as given in the row statement) exactly as the layout rules in the statement say, with the other options at their defaults, all on and all off, for an empty schedule and for one type"
    }
   ],
   "cases": 33,
