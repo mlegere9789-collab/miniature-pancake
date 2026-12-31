@@ -20,8 +20,8 @@ claims = {
              "AttributeStore with the nine kind definitions, creation, field changes, undo, text form, PropertyStore), the new schedule header censusseventytwo_schedule.h (id order, the six schedule builders, "
              "polygon measures, CSV, XML and HTML writers, CSV reader) and the relied-on helpers of the typed settings table model_settings_table.h (TrimBlanks, Lower, the Mk builders, RealText, AllDigits, Canonical; "
              "its BuildRegistry, Registry, FindSpec and Model are not used by these rows and are gated by the rows that use them). Every mutant the tool generates for these ranges, nothing sampled out "
-             "(--max 3000, --max-per-line 100, above the candidate counts), run at the branch tip %s with seed %s on all 42 tests of the family." % (tip, seed)),
-    "tests_run": "all 42 tests of the family",
+             "(--max 3000, --max-per-line 100, above the candidate counts), run at the branch tip %s with seed %s on all 40 tests of the family." % (tip, seed)),
+    "tests_run": "all 40 tests of the family",
     "groups": [
         {"gate": G + "bimdoc.json", "file": H + "censusseventytwo_bimdoc.h", "lines": ranges["bimdoc"], "what": "the whole BIM document-model header", "excluded": "nothing",
          "rows": [i for i in ids if i not in exchange]},

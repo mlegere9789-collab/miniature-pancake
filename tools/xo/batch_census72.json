@@ -1,11 +1,11 @@
 {
  "batch_id": "p2-census72",
  "branch": "w0-p2-census72",
- "scope_note": "These credits cover 42 BIM and drafting census rows (ArchiCAD and Revit: stories, level constraints, attribute records, property options, schedule quantities and their exchange text) whose feature the kernel has as document-model tables; each row is rewritten into a measurable clause set and pinned by tables from independent Python models; none claims equality with the reference application.",
+ "scope_note": "These credits cover 40 BIM and drafting census rows (ArchiCAD and Revit: stories, level constraints, attribute records, property options, schedule quantities and their exchange text) whose feature the kernel has as document-model tables; each row is rewritten into a measurable clause set and pinned by tables from independent Python models; none claims equality with the reference application.",
  "claim_map": {
   "file": "dino8-kernel/include/dino8/kernel/censusseventytwo_bimdoc.h",
-  "note": "Claimed code: the new document-model header censusseventytwo_bimdoc.h (CleanName and name helpers, StoryTable with its checks, undo journal, text form and level constraints, AttributeStore with the nine kind definitions, creation, field changes, undo, text form, PropertyStore), the new schedule header censusseventytwo_schedule.h (id order, the six schedule builders, polygon measures, CSV, XML and HTML writers, CSV reader) and the relied-on helpers of the typed settings table model_settings_table.h (TrimBlanks, Lower, the Mk builders, RealText, AllDigits, Canonical; its BuildRegistry, Registry, FindSpec and Model are not used by these rows and are gated by the rows that use them). Every mutant the tool generates for these ranges, nothing sampled out (--max 3000, --max-per-line 100, above the candidate counts), run at the branch tip f20485924 with seed 505 on all 42 tests of the family.",
-  "tests_run": "all 42 tests of the family",
+  "note": "Claimed code: the new document-model header censusseventytwo_bimdoc.h (CleanName and name helpers, StoryTable with its checks, undo journal, text form and level constraints, AttributeStore with the nine kind definitions, creation, field changes, undo, text form, PropertyStore), the new schedule header censusseventytwo_schedule.h (id order, the six schedule builders, polygon measures, CSV, XML and HTML writers, CSV reader) and the relied-on helpers of the typed settings table model_settings_table.h (TrimBlanks, Lower, the Mk builders, RealText, AllDigits, Canonical; its BuildRegistry, Registry, FindSpec and Model are not used by these rows and are gated by the rows that use them). Every mutant the tool generates for these ranges, nothing sampled out (--max 3000, --max-per-line 100, above the candidate counts), run at the branch tip d5bffb4367f2ca4d125e68af6efd8e0cb6e4a965 with seed 7101 on all 40 tests of the family.",
+  "tests_run": "all 40 tests of the family",
   "groups": [
    {
     "gate": "parity/qc/w0_p2_census72_gate/bimdoc.json",
@@ -42,8 +42,6 @@
      "D8-ARCHICAD-CENSUS-0533",
      "D8-ARCHICAD-CENSUS-0579",
      "D8-ARCHICAD-CENSUS-0580",
-     "D8-ARCHICAD-CENSUS-0232",
-     "D8-ARCHICAD-CENSUS-0233",
      "D8-ARCHICAD-CENSUS-0581",
      "D8-ARCHICAD-CENSUS-0582",
      "D8-ARCHICAD-CENSUS-0692",
@@ -108,8 +106,6 @@
      "D8-ARCHICAD-CENSUS-0533",
      "D8-ARCHICAD-CENSUS-0579",
      "D8-ARCHICAD-CENSUS-0580",
-     "D8-ARCHICAD-CENSUS-0232",
-     "D8-ARCHICAD-CENSUS-0233",
      "D8-ARCHICAD-CENSUS-0581",
      "D8-ARCHICAD-CENSUS-0582",
      "D8-ARCHICAD-CENSUS-0692",
@@ -1104,64 +1100,6 @@
    ]
   },
   {
-   "id": "D8-ARCHICAD-CENSUS-0232",
-   "tests": [
-    "extra::FamCensusSeventyTwoSingleChoiceProperty"
-   ],
-   "clauses": [
-    {
-     "id": "c1",
-     "text": "a pick is accepted in any letter case with blanks around it and stored with the option's own spelling, and each element keeps its own value"
-    },
-    {
-     "id": "c2",
-     "text": "an empty pick, an option that is not in the list (a prefix, a longer word, two options joined by a comma), an element name that is not clean or an unknown property is refused with a message and the stored value stays"
-    },
-    {
-     "id": "c3",
-     "text": "several single properties on one element are independent, and a value of another property is not accepted"
-    }
-   ],
-   "gate_files": [
-    "parity/qc/w0_p2_census72_gate/bimdoc.json",
-    "parity/qc/w0_p2_census72_gate/mstable.json"
-   ],
-   "own_mutants": 0,
-   "own_killed": 0,
-   "split_rows": [
-    "D8-ARCHICAD-SPLITB-3279"
-   ]
-  },
-  {
-   "id": "D8-ARCHICAD-CENSUS-0233",
-   "tests": [
-    "extra::FamCensusSeventyTwoMultipleChoiceProperty"
-   ],
-   "clauses": [
-    {
-     "id": "c1",
-     "text": "picks separated by commas (blanks and letter case ignored) are stored in the order of the option list, an empty pick clears the value"
-    },
-    {
-     "id": "c2",
-     "text": "an option twice (in any letter case), an unknown option, an empty item between or after commas or text that is not an option list is refused with a message and the value stays"
-    },
-    {
-     "id": "c3",
-     "text": "a single-choice and a multiple-choice property on one element keep separate values and the single one refuses a list"
-    }
-   ],
-   "gate_files": [
-    "parity/qc/w0_p2_census72_gate/bimdoc.json",
-    "parity/qc/w0_p2_census72_gate/mstable.json"
-   ],
-   "own_mutants": 0,
-   "own_killed": 0,
-   "split_rows": [
-    "D8-ARCHICAD-SPLITB-3280"
-   ]
-  },
-  {
    "id": "D8-ARCHICAD-CENSUS-0581",
    "tests": [
     "extra::FamCensusSeventyTwoGetPropertyDefinition"
@@ -1203,6 +1141,10 @@
     {
      "id": "c2",
      "text": "an empty, blank or unclean element name, one of 64 bytes, and an unknown property are refused with a message, while 63 bytes are accepted"
+    },
+    {
+     "id": "c3",
+     "text": "a pick of a single-choice property is accepted in any letter case with blanks around it and stored in the option's spelling, a pick of a multiple-choice property is a comma separated list stored in the option order, and an empty pick, an unknown option, a repeated option or an empty list item is refused with a message and the stored value stays"
     }
    ],
    "gate_files": [

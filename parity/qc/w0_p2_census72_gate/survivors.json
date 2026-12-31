@@ -1,13 +1,13 @@
 {
- "note": "Survivors of the mutgate2 runs at the branch tip (seed 505). Every survivor is either provably equivalent (proof given), outside what the rows claim (reason given), or an out-of-range loop bound that is undefined behaviour and was killed in a sanitizer run (AddressSanitizer, abort = kill). Nothing is excluded from the gated ranges; counts per label are taken from the gate files.",
+ "note": "Survivors of the mutgate2 runs at the branch tip (seed 7101). Every survivor is either provably equivalent (proof given), outside what the rows claim (reason given), or an out-of-range loop bound that is undefined behaviour and was killed in a sanitizer run (AddressSanitizer, abort = kill). Nothing is excluded from the gated ranges; counts per label are taken from the gate files.",
  "gate_groups": {
   "bimdoc": {
    "tried": 784,
-   "killed": 641,
-   "survived": 23,
+   "killed": 640,
+   "survived": 24,
    "compile_failed": 120,
-   "kill_rate": 0.9654,
-   "seed": "505"
+   "kill_rate": 0.9639,
+   "seed": "7101"
   },
   "schedule": {
    "tried": 548,
@@ -15,7 +15,7 @@
    "survived": 12,
    "compile_failed": 91,
    "kill_rate": 0.9737,
-   "seed": "505"
+   "seed": "7101"
   },
   "mstable": {
    "tried": 257,
@@ -23,10 +23,21 @@
    "survived": 8,
    "compile_failed": 16,
    "kill_rate": 0.9668,
-   "seed": "505"
+   "seed": "7101"
   }
  },
  "sanitizer_runs": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/censusseventytwo_bimdoc.h",
+   "line": 107,
+   "original": "    for (size_t i = 0; i < stories_.size(); ++i)",
+   "mutated": "    for (size_t i = 0; i <= stories_.size(); ++i)",
+   "operator": "relational",
+   "status": "killed (sanitizer or library assertion abort)",
+   "abort": "ok: D8-ARCHICAD-CENSUS-0024 [undo and redo restore the active story of/usr/include/c++/13/bits/stl_vector.h:1128: std::vector<_Tp, _Alloc>::reference std::vector<_Tp, _Alloc>::operator[](size_type) [with _Tp = dino8::kernel::censusseventytwo::Story; _Alloc = std::allocator<dino8::kernel::censusseven",
+   "group": "bimdoc",
+   "method": "the mutated file compiled with -fsanitize=address and linked with the family tests; the out-of-range read is inside an uninstrumented library call, so the run adds -D_GLIBCXX_ASSERTIONS and the vector index check aborts"
+  },
   {
    "file": "dino8-kernel/include/dino8/kernel/censusseventytwo_bimdoc.h",
    "line": 208,
