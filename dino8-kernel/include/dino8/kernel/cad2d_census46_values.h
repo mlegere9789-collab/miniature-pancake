@@ -47,7 +47,12 @@ inline Spec CountSpec(const std::string& name, long lo, long hi, long def) {
 }
 inline Spec RealSpec(const std::string& name, double lo, double hi, double def) { return {name, Kind::Real, lo, hi, {}, FormatReal(def)}; }
 inline Spec ChoiceSpec(const std::string& name, const std::vector<std::string>& choices, const std::string& def) {
-  return {name, Kind::Choice, 0, 0, choices, def};
+  Spec s;
+  s.name = name;
+  s.kind = Kind::Choice;
+  s.choices = choices;
+  s.def = def;
+  return s;
 }
 inline Spec TextSpec(const std::string& name, long shortest, long longest, const std::string& def) {
   return {name, Kind::Text, static_cast<double>(shortest), static_cast<double>(longest), {}, def};
@@ -237,93 +242,93 @@ class Table {
 // ---------------------------------------------------------------------------------------------------------------------------
 // Dino 8's own declarations (names, kinds, ranges, choices and defaults are written for Dino 8).
 inline std::vector<Spec> ViewSettings() {
-  return {
-      FlagSpec("NAVBARDISPLAY", 1),
-      CountSpec("NAVVCUBEDISPLAY", 0, 3, 3),
-      CountSpec("NAVVCUBEOPACITY", 0, 100, 50),
-      CountSpec("NAVSWHEELOPACITYBIG", 0, 100, 50),
-      CountSpec("NAVSWHEELOPACITYMINI", 0, 100, 50),
-      CountSpec("VTDURATION", 0, 5000, 750),
-      CountSpec("VTFPS", 1, 30, 7),
-      CountSpec("VTENABLE", 0, 7, 3),
-      CountSpec("ZOOMFACTOR", 3, 100, 60),
-      RealSpec("GLOBALOPACITY", 0, 100, 100),
-      FlagSpec("WORLDVIEW", 1),
-      FlagSpec("VPROTATEASSOC", 1),
-  };
+  std::vector<Spec> v;
+  v.push_back(FlagSpec("NAVBARDISPLAY", 1));
+  v.push_back(CountSpec("NAVVCUBEDISPLAY", 0, 3, 3));
+  v.push_back(CountSpec("NAVVCUBEOPACITY", 0, 100, 50));
+  v.push_back(CountSpec("NAVSWHEELOPACITYBIG", 0, 100, 50));
+  v.push_back(CountSpec("NAVSWHEELOPACITYMINI", 0, 100, 50));
+  v.push_back(CountSpec("VTDURATION", 0, 5000, 750));
+  v.push_back(CountSpec("VTFPS", 1, 30, 7));
+  v.push_back(CountSpec("VTENABLE", 0, 7, 3));
+  v.push_back(CountSpec("ZOOMFACTOR", 3, 100, 60));
+  v.push_back(RealSpec("GLOBALOPACITY", 0, 100, 100));
+  v.push_back(FlagSpec("WORLDVIEW", 1));
+  v.push_back(FlagSpec("VPROTATEASSOC", 1));
+  return v;
 }
 
 inline std::vector<Spec> VisualStyleSettings() {
-  return {
-      CountSpec("VSEDGEJITTER", 1, 3, 2),
-      CountSpec("VSEDGELEX", 1, 100, 6),
-      CountSpec("VSEDGESMOOTH", 0, 180, 60),
-      CountSpec("VSHALOGAP", 0, 100, 0),
-      CountSpec("VSSILHWIDTH", 0, 25, 5),
-      RealSpec("VSFACEOPACITY", -100, 100, 0),
-      FlagSpec("VSISOONTOP", 0),
-      ChoiceSpec("VSSHADOWS", {"off", "ground", "full"}, "off"),
-      FlagSpec("VSSILHEDGES", 1),
-      CountSpec("SHADEDGE", 0, 3, 3),
-      CountSpec("SHADEDIF", 0, 100, 70),
-  };
+  std::vector<Spec> v;
+  v.push_back(CountSpec("VSEDGEJITTER", 1, 3, 2));
+  v.push_back(CountSpec("VSEDGELEX", 1, 100, 6));
+  v.push_back(CountSpec("VSEDGESMOOTH", 0, 180, 60));
+  v.push_back(CountSpec("VSHALOGAP", 0, 100, 0));
+  v.push_back(CountSpec("VSSILHWIDTH", 0, 25, 5));
+  v.push_back(RealSpec("VSFACEOPACITY", -100, 100, 0));
+  v.push_back(FlagSpec("VSISOONTOP", 0));
+  v.push_back(ChoiceSpec("VSSHADOWS", {"off", "ground", "full"}, "off"));
+  v.push_back(FlagSpec("VSSILHEDGES", 1));
+  v.push_back(CountSpec("SHADEDGE", 0, 3, 3));
+  v.push_back(CountSpec("SHADEDIF", 0, 100, 70));
+  return v;
 }
 
 inline std::vector<Spec> MeshSettings() {
-  return {
-      RealSpec("FACETERDEVNORMAL", 0, 180, 40),
-      RealSpec("FACETERDEVSURFACE", 0, 1000, 0.001),
-      RealSpec("FACETERGRIDRATIO", 0, 100, 0),
-      RealSpec("FACETERMAXEDGELENGTH", 0, 1000000, 0),
-      CountSpec("FACETERMAXGRID", 0, 4096, 4096),
-      CountSpec("FACETERMINUGRID", 0, 1024, 0),
-      CountSpec("FACETERMINVGRID", 0, 1024, 0),
-      ChoiceSpec("FACETERMESHTYPE", {"mesh", "legacy"}, "mesh"),
-      CountSpec("SMOOTHMESHGRID", 0, 4, 3),
-      CountSpec("SMOOTHMESHMAXFACE", 1, 10000000, 1000000),
-      RealSpec("LOFTANG1", 0, 360, 90),
-      RealSpec("LOFTANG2", 0, 360, 90),
-  };
+  std::vector<Spec> v;
+  v.push_back(RealSpec("FACETERDEVNORMAL", 0, 180, 40));
+  v.push_back(RealSpec("FACETERDEVSURFACE", 0, 1000, 0.001));
+  v.push_back(RealSpec("FACETERGRIDRATIO", 0, 100, 0));
+  v.push_back(RealSpec("FACETERMAXEDGELENGTH", 0, 1000000, 0));
+  v.push_back(CountSpec("FACETERMAXGRID", 0, 4096, 4096));
+  v.push_back(CountSpec("FACETERMINUGRID", 0, 1024, 0));
+  v.push_back(CountSpec("FACETERMINVGRID", 0, 1024, 0));
+  v.push_back(ChoiceSpec("FACETERMESHTYPE", {"mesh", "legacy"}, "mesh"));
+  v.push_back(CountSpec("SMOOTHMESHGRID", 0, 4, 3));
+  v.push_back(CountSpec("SMOOTHMESHMAXFACE", 1, 10000000, 1000000));
+  v.push_back(RealSpec("LOFTANG1", 0, 360, 90));
+  v.push_back(RealSpec("LOFTANG2", 0, 360, 90));
+  return v;
 }
 
 inline std::vector<Spec> DimensionSettings() {
-  return {
-      CountSpec("DIMALTTZ", 0, 15, 0),
-      CountSpec("DIMARCSYM", 0, 2, 0),
-      TextSpec("DIMBLK1", 0, 31, ""),
-      TextSpec("DIMBLK2", 0, 31, ""),
-      RealSpec("DIMDLE", 0, 1000, 0),
-      TextSpec("DIMLDRBLK", 0, 31, ""),
-      CountSpec("DIMLWD", -3, 211, -2),
-      CountSpec("DIMLWE", -3, 211, -2),
-      FlagSpec("DIMSAH", 0),
-      FlagSpec("DIMUPT", 0),
-  };
+  std::vector<Spec> v;
+  v.push_back(CountSpec("DIMALTTZ", 0, 15, 0));
+  v.push_back(CountSpec("DIMARCSYM", 0, 2, 0));
+  v.push_back(TextSpec("DIMBLK1", 0, 31, ""));
+  v.push_back(TextSpec("DIMBLK2", 0, 31, ""));
+  v.push_back(RealSpec("DIMDLE", 0, 1000, 0));
+  v.push_back(TextSpec("DIMLDRBLK", 0, 31, ""));
+  v.push_back(CountSpec("DIMLWD", -3, 211, -2));
+  v.push_back(CountSpec("DIMLWE", -3, 211, -2));
+  v.push_back(FlagSpec("DIMSAH", 0));
+  v.push_back(FlagSpec("DIMUPT", 0));
+  return v;
 }
 
 inline std::vector<Spec> InterfaceSettings() {
-  return {
-      CountSpec("SHORTCUTMENUDURATION", 0, 10000, 250),
-      FlagSpec("TRAYICONS", 1),
-      FlagSpec("TRAYNOTIFY", 1),
-      CountSpec("TRAYTIMEOUT", 0, 10, 0),
-      FlagSpec("TOOLTIPMERGE", 0),
-      FlagSpec("TEMPOVERRIDES", 1),
-      CountSpec("FILETABPREVIEW", 0, 2, 1),
-      FlagSpec("FILETABTHUMBHOVER", 1),
-      CountSpec("DTEXTED", 0, 2, 2),
-      ChoiceSpec("DYNPIFORMAT", {"polar", "cartesian"}, "polar"),
-      ChoiceSpec("DYNPIVIS", {"never", "during", "always"}, "during"),
-  };
+  std::vector<Spec> v;
+  v.push_back(CountSpec("SHORTCUTMENUDURATION", 0, 10000, 250));
+  v.push_back(FlagSpec("TRAYICONS", 1));
+  v.push_back(FlagSpec("TRAYNOTIFY", 1));
+  v.push_back(CountSpec("TRAYTIMEOUT", 0, 10, 0));
+  v.push_back(FlagSpec("TOOLTIPMERGE", 0));
+  v.push_back(FlagSpec("TEMPOVERRIDES", 1));
+  v.push_back(CountSpec("FILETABPREVIEW", 0, 2, 1));
+  v.push_back(FlagSpec("FILETABTHUMBHOVER", 1));
+  v.push_back(CountSpec("DTEXTED", 0, 2, 2));
+  v.push_back(ChoiceSpec("DYNPIFORMAT", {"polar", "cartesian"}, "polar"));
+  v.push_back(ChoiceSpec("DYNPIVIS", {"never", "during", "always"}, "during"));
+  return v;
 }
 
 inline std::vector<Spec> NameSettings() {
-  return {
-      TextSpec("INSNAME", 0, 255, ""),
-      TextSpec("CMATERIAL", 1, 255, "ByLayer"),
-      TextSpec("CPLOTSTYLE", 1, 255, "ByColor"),
-      TextSpec("QNEWTEMPLATE", 0, 255, ""),
-  };
+  std::vector<Spec> v;
+  v.push_back(TextSpec("INSNAME", 0, 255, ""));
+  v.push_back(TextSpec("CMATERIAL", 1, 255, "ByLayer"));
+  v.push_back(TextSpec("CPLOTSTYLE", 1, 255, "ByColor"));
+  v.push_back(TextSpec("QNEWTEMPLATE", 0, 255, ""));
+  return v;
 }
 
 }  // namespace dino8::kernel::cad2d_census46

@@ -27,7 +27,7 @@ inline const std::vector<Case> k_autocad0449_c1 = {
     {"refuses '-'", "view", {{"set", "NAVBARDISPLAY", "0", "ok"}, {"set", "NAVBARDISPLAY", "-", "no:NAVBARDISPLAY: expected a whole number from 0 to 1"}, {"get", "NAVBARDISPLAY", "", "0"}, {"undo", "", "", "yes"}, {"get", "NAVBARDISPLAY", "", "1"}, {"undo", "", "", "no"}}},
     {"refuses '--1'", "view", {{"set", "NAVBARDISPLAY", "0", "ok"}, {"set", "NAVBARDISPLAY", "--1", "no:NAVBARDISPLAY: expected a whole number from 0 to 1"}, {"get", "NAVBARDISPLAY", "", "0"}, {"undo", "", "", "yes"}, {"get", "NAVBARDISPLAY", "", "1"}, {"undo", "", "", "no"}}},
     {"refuses '-0000000000'", "view", {{"set", "NAVBARDISPLAY", "0", "ok"}, {"set", "NAVBARDISPLAY", "-0000000000", "no:NAVBARDISPLAY: expected a whole number from 0 to 1"}, {"get", "NAVBARDISPLAY", "", "0"}, {"undo", "", "", "yes"}, {"get", "NAVBARDISPLAY", "", "1"}, {"undo", "", "", "no"}}},
-    {"unknown name", "view", {{"set", "no_such_value", "0", "no:unknown setting: no_such_value"}, {"set", "NAVBARDISPLAY", "0", "ok"}, {"set", "", "0", "no:unknown setting: "}, {"get", "NAVBARDISPLAY", "", "0"}, {"undo", "", "", "yes"}}},
+    {"unknown name", "view", {{"set", "no_such_value", "0", "no:unknown setting: no_such_value"}, {"set", "navbardisplay", "0", "no:unknown setting: navbardisplay"}, {"set", "", "0", "no:unknown setting: "}, {"get", "NAVBARDISPLAY", "", "1"}, {"undo", "", "", "no"}}},
 };
 
 inline const std::vector<Case> k_autocad0449_c2 = {
@@ -73,7 +73,7 @@ inline const std::vector<Case> k_autocad0455_c1 = {
     {"refuses '-'", "view", {{"set", "NAVVCUBEDISPLAY", "0", "ok"}, {"set", "NAVVCUBEDISPLAY", "-", "no:NAVVCUBEDISPLAY: expected a whole number from 0 to 3"}, {"get", "NAVVCUBEDISPLAY", "", "0"}, {"undo", "", "", "yes"}, {"get", "NAVVCUBEDISPLAY", "", "3"}, {"undo", "", "", "no"}}},
     {"refuses '--1'", "view", {{"set", "NAVVCUBEDISPLAY", "0", "ok"}, {"set", "NAVVCUBEDISPLAY", "--1", "no:NAVVCUBEDISPLAY: expected a whole number from 0 to 3"}, {"get", "NAVVCUBEDISPLAY", "", "0"}, {"undo", "", "", "yes"}, {"get", "NAVVCUBEDISPLAY", "", "3"}, {"undo", "", "", "no"}}},
     {"refuses '-0000000000'", "view", {{"set", "NAVVCUBEDISPLAY", "0", "ok"}, {"set", "NAVVCUBEDISPLAY", "-0000000000", "no:NAVVCUBEDISPLAY: expected a whole number from 0 to 3"}, {"get", "NAVVCUBEDISPLAY", "", "0"}, {"undo", "", "", "yes"}, {"get", "NAVVCUBEDISPLAY", "", "3"}, {"undo", "", "", "no"}}},
-    {"unknown name", "view", {{"set", "no_such_value", "0", "no:unknown setting: no_such_value"}, {"set", "NAVVCUBEDISPLAY", "0", "ok"}, {"set", "", "0", "no:unknown setting: "}, {"get", "NAVVCUBEDISPLAY", "", "0"}, {"undo", "", "", "yes"}}},
+    {"unknown name", "view", {{"set", "no_such_value", "0", "no:unknown setting: no_such_value"}, {"set", "navvcubedisplay", "0", "no:unknown setting: navvcubedisplay"}, {"set", "", "0", "no:unknown setting: "}, {"get", "NAVVCUBEDISPLAY", "", "3"}, {"undo", "", "", "no"}}},
 };
 
 inline const std::vector<Case> k_autocad0455_c2 = {
@@ -120,7 +120,7 @@ inline const std::vector<Case> k_autocad0457_c1 = {
     {"refuses '-'", "view", {{"set", "NAVVCUBEOPACITY", "0", "ok"}, {"set", "NAVVCUBEOPACITY", "-", "no:NAVVCUBEOPACITY: expected a whole number from 0 to 100"}, {"get", "NAVVCUBEOPACITY", "", "0"}, {"undo", "", "", "yes"}, {"get", "NAVVCUBEOPACITY", "", "50"}, {"undo", "", "", "no"}}},
     {"refuses '--1'", "view", {{"set", "NAVVCUBEOPACITY", "0", "ok"}, {"set", "NAVVCUBEOPACITY", "--1", "no:NAVVCUBEOPACITY: expected a whole number from 0 to 100"}, {"get", "NAVVCUBEOPACITY", "", "0"}, {"undo", "", "", "yes"}, {"get", "NAVVCUBEOPACITY", "", "50"}, {"undo", "", "", "no"}}},
     {"refuses '-0000000000'", "view", {{"set", "NAVVCUBEOPACITY", "0", "ok"}, {"set", "NAVVCUBEOPACITY", "-0000000000", "no:NAVVCUBEOPACITY: expected a whole number from 0 to 100"}, {"get", "NAVVCUBEOPACITY", "", "0"}, {"undo", "", "", "yes"}, {"get", "NAVVCUBEOPACITY", "", "50"}, {"undo", "", "", "no"}}},
-    {"unknown name", "view", {{"set", "no_such_value", "0", "no:unknown setting: no_such_value"}, {"set", "NAVVCUBEOPACITY", "0", "ok"}, {"set", "", "0", "no:unknown setting: "}, {"get", "NAVVCUBEOPACITY", "", "0"}, {"undo", "", "", "yes"}}},
+    {"unknown name", "view", {{"set", "no_such_value", "0", "no:unknown setting: no_such_value"}, {"set", "navvcubeopacity", "0", "no:unknown setting: navvcubeopacity"}, {"set", "", "0", "no:unknown setting: "}, {"get", "NAVVCUBEOPACITY", "", "50"}, {"undo", "", "", "no"}}},
 };
 
 inline const std::vector<Case> k_autocad0457_c2 = {
@@ -167,7 +167,7 @@ inline const std::vector<Case> k_autocad0451_c1 = {
     {"refuses '-'", "view", {{"set", "NAVSWHEELOPACITYBIG", "0", "ok"}, {"set", "NAVSWHEELOPACITYBIG", "-", "no:NAVSWHEELOPACITYBIG: expected a whole number from 0 to 100"}, {"get", "NAVSWHEELOPACITYBIG", "", "0"}, {"undo", "", "", "yes"}, {"get", "NAVSWHEELOPACITYBIG", "", "50"}, {"undo", "", "", "no"}}},
     {"refuses '--1'", "view", {{"set", "NAVSWHEELOPACITYBIG", "0", "ok"}, {"set", "NAVSWHEELOPACITYBIG", "--1", "no:NAVSWHEELOPACITYBIG: expected a whole number from 0 to 100"}, {"get", "NAVSWHEELOPACITYBIG", "", "0"}, {"undo", "", "", "yes"}, {"get", "NAVSWHEELOPACITYBIG", "", "50"}, {"undo", "", "", "no"}}},
     {"refuses '-0000000000'", "view", {{"set", "NAVSWHEELOPACITYBIG", "0", "ok"}, {"set", "NAVSWHEELOPACITYBIG", "-0000000000", "no:NAVSWHEELOPACITYBIG: expected a whole number from 0 to 100"}, {"get", "NAVSWHEELOPACITYBIG", "", "0"}, {"undo", "", "", "yes"}, {"get", "NAVSWHEELOPACITYBIG", "", "50"}, {"undo", "", "", "no"}}},
-    {"unknown name", "view", {{"set", "no_such_value", "0", "no:unknown setting: no_such_value"}, {"set", "NAVSWHEELOPACITYBIG", "0", "ok"}, {"set", "", "0", "no:unknown setting: "}, {"get", "NAVSWHEELOPACITYBIG", "", "0"}, {"undo", "", "", "yes"}}},
+    {"unknown name", "view", {{"set", "no_such_value", "0", "no:unknown setting: no_such_value"}, {"set", "navswheelopacitybig", "0", "no:unknown setting: navswheelopacitybig"}, {"set", "", "0", "no:unknown setting: "}, {"get", "NAVSWHEELOPACITYBIG", "", "50"}, {"undo", "", "", "no"}}},
 };
 
 inline const std::vector<Case> k_autocad0451_c2 = {
@@ -214,7 +214,7 @@ inline const std::vector<Case> k_autocad0452_c1 = {
     {"refuses '-'", "view", {{"set", "NAVSWHEELOPACITYMINI", "0", "ok"}, {"set", "NAVSWHEELOPACITYMINI", "-", "no:NAVSWHEELOPACITYMINI: expected a whole number from 0 to 100"}, {"get", "NAVSWHEELOPACITYMINI", "", "0"}, {"undo", "", "", "yes"}, {"get", "NAVSWHEELOPACITYMINI", "", "50"}, {"undo", "", "", "no"}}},
     {"refuses '--1'", "view", {{"set", "NAVSWHEELOPACITYMINI", "0", "ok"}, {"set", "NAVSWHEELOPACITYMINI", "--1", "no:NAVSWHEELOPACITYMINI: expected a whole number from 0 to 100"}, {"get", "NAVSWHEELOPACITYMINI", "", "0"}, {"undo", "", "", "yes"}, {"get", "NAVSWHEELOPACITYMINI", "", "50"}, {"undo", "", "", "no"}}},
     {"refuses '-0000000000'", "view", {{"set", "NAVSWHEELOPACITYMINI", "0", "ok"}, {"set", "NAVSWHEELOPACITYMINI", "-0000000000", "no:NAVSWHEELOPACITYMINI: expected a whole number from 0 to 100"}, {"get", "NAVSWHEELOPACITYMINI", "", "0"}, {"undo", "", "", "yes"}, {"get", "NAVSWHEELOPACITYMINI", "", "50"}, {"undo", "", "", "no"}}},
-    {"unknown name", "view", {{"set", "no_such_value", "0", "no:unknown setting: no_such_value"}, {"set", "NAVSWHEELOPACITYMINI", "0", "ok"}, {"set", "", "0", "no:unknown setting: "}, {"get", "NAVSWHEELOPACITYMINI", "", "0"}, {"undo", "", "", "yes"}}},
+    {"unknown name", "view", {{"set", "no_such_value", "0", "no:unknown setting: no_such_value"}, {"set", "navswheelopacitymini", "0", "no:unknown setting: navswheelopacitymini"}, {"set", "", "0", "no:unknown setting: "}, {"get", "NAVSWHEELOPACITYMINI", "", "50"}, {"undo", "", "", "no"}}},
 };
 
 inline const std::vector<Case> k_autocad0452_c2 = {
@@ -263,7 +263,7 @@ inline const std::vector<Case> k_autocad0625_c1 = {
     {"refuses '-'", "view", {{"set", "VTDURATION", "0", "ok"}, {"set", "VTDURATION", "-", "no:VTDURATION: expected a whole number from 0 to 5000"}, {"get", "VTDURATION", "", "0"}, {"undo", "", "", "yes"}, {"get", "VTDURATION", "", "750"}, {"undo", "", "", "no"}}},
     {"refuses '--1'", "view", {{"set", "VTDURATION", "0", "ok"}, {"set", "VTDURATION", "--1", "no:VTDURATION: expected a whole number from 0 to 5000"}, {"get", "VTDURATION", "", "0"}, {"undo", "", "", "yes"}, {"get", "VTDURATION", "", "750"}, {"undo", "", "", "no"}}},
     {"refuses '-0000000000'", "view", {{"set", "VTDURATION", "0", "ok"}, {"set", "VTDURATION", "-0000000000", "no:VTDURATION: expected a whole number from 0 to 5000"}, {"get", "VTDURATION", "", "0"}, {"undo", "", "", "yes"}, {"get", "VTDURATION", "", "750"}, {"undo", "", "", "no"}}},
-    {"unknown name", "view", {{"set", "no_such_value", "0", "no:unknown setting: no_such_value"}, {"set", "VTDURATION", "0", "ok"}, {"set", "", "0", "no:unknown setting: "}, {"get", "VTDURATION", "", "0"}, {"undo", "", "", "yes"}}},
+    {"unknown name", "view", {{"set", "no_such_value", "0", "no:unknown setting: no_such_value"}, {"set", "vtduration", "0", "no:unknown setting: vtduration"}, {"set", "", "0", "no:unknown setting: "}, {"get", "VTDURATION", "", "750"}, {"undo", "", "", "no"}}},
 };
 
 inline const std::vector<Case> k_autocad0625_c2 = {
@@ -310,7 +310,7 @@ inline const std::vector<Case> k_autocad0627_c1 = {
     {"refuses '-'", "view", {{"set", "VTFPS", "1", "ok"}, {"set", "VTFPS", "-", "no:VTFPS: expected a whole number from 1 to 30"}, {"get", "VTFPS", "", "1"}, {"undo", "", "", "yes"}, {"get", "VTFPS", "", "7"}, {"undo", "", "", "no"}}},
     {"refuses '--1'", "view", {{"set", "VTFPS", "1", "ok"}, {"set", "VTFPS", "--1", "no:VTFPS: expected a whole number from 1 to 30"}, {"get", "VTFPS", "", "1"}, {"undo", "", "", "yes"}, {"get", "VTFPS", "", "7"}, {"undo", "", "", "no"}}},
     {"refuses '-0000000000'", "view", {{"set", "VTFPS", "1", "ok"}, {"set", "VTFPS", "-0000000000", "no:VTFPS: expected a whole number from 1 to 30"}, {"get", "VTFPS", "", "1"}, {"undo", "", "", "yes"}, {"get", "VTFPS", "", "7"}, {"undo", "", "", "no"}}},
-    {"unknown name", "view", {{"set", "no_such_value", "1", "no:unknown setting: no_such_value"}, {"set", "VTFPS", "1", "ok"}, {"set", "", "1", "no:unknown setting: "}, {"get", "VTFPS", "", "1"}, {"undo", "", "", "yes"}}},
+    {"unknown name", "view", {{"set", "no_such_value", "1", "no:unknown setting: no_such_value"}, {"set", "vtfps", "1", "no:unknown setting: vtfps"}, {"set", "", "1", "no:unknown setting: "}, {"get", "VTFPS", "", "7"}, {"undo", "", "", "no"}}},
 };
 
 inline const std::vector<Case> k_autocad0627_c2 = {
@@ -357,7 +357,7 @@ inline const std::vector<Case> k_autocad0626_c1 = {
     {"refuses '-'", "view", {{"set", "VTENABLE", "0", "ok"}, {"set", "VTENABLE", "-", "no:VTENABLE: expected a whole number from 0 to 7"}, {"get", "VTENABLE", "", "0"}, {"undo", "", "", "yes"}, {"get", "VTENABLE", "", "3"}, {"undo", "", "", "no"}}},
     {"refuses '--1'", "view", {{"set", "VTENABLE", "0", "ok"}, {"set", "VTENABLE", "--1", "no:VTENABLE: expected a whole number from 0 to 7"}, {"get", "VTENABLE", "", "0"}, {"undo", "", "", "yes"}, {"get", "VTENABLE", "", "3"}, {"undo", "", "", "no"}}},
     {"refuses '-0000000000'", "view", {{"set", "VTENABLE", "0", "ok"}, {"set", "VTENABLE", "-0000000000", "no:VTENABLE: expected a whole number from 0 to 7"}, {"get", "VTENABLE", "", "0"}, {"undo", "", "", "yes"}, {"get", "VTENABLE", "", "3"}, {"undo", "", "", "no"}}},
-    {"unknown name", "view", {{"set", "no_such_value", "0", "no:unknown setting: no_such_value"}, {"set", "VTENABLE", "0", "ok"}, {"set", "", "0", "no:unknown setting: "}, {"get", "VTENABLE", "", "0"}, {"undo", "", "", "yes"}}},
+    {"unknown name", "view", {{"set", "no_such_value", "0", "no:unknown setting: no_such_value"}, {"set", "vtenable", "0", "no:unknown setting: vtenable"}, {"set", "", "0", "no:unknown setting: "}, {"get", "VTENABLE", "", "3"}, {"undo", "", "", "no"}}},
 };
 
 inline const std::vector<Case> k_autocad0626_c2 = {
@@ -403,7 +403,7 @@ inline const std::vector<Case> k_autocad0641_c1 = {
     {"refuses '-'", "view", {{"set", "ZOOMFACTOR", "3", "ok"}, {"set", "ZOOMFACTOR", "-", "no:ZOOMFACTOR: expected a whole number from 3 to 100"}, {"get", "ZOOMFACTOR", "", "3"}, {"undo", "", "", "yes"}, {"get", "ZOOMFACTOR", "", "60"}, {"undo", "", "", "no"}}},
     {"refuses '--1'", "view", {{"set", "ZOOMFACTOR", "3", "ok"}, {"set", "ZOOMFACTOR", "--1", "no:ZOOMFACTOR: expected a whole number from 3 to 100"}, {"get", "ZOOMFACTOR", "", "3"}, {"undo", "", "", "yes"}, {"get", "ZOOMFACTOR", "", "60"}, {"undo", "", "", "no"}}},
     {"refuses '-0000000000'", "view", {{"set", "ZOOMFACTOR", "3", "ok"}, {"set", "ZOOMFACTOR", "-0000000000", "no:ZOOMFACTOR: expected a whole number from 3 to 100"}, {"get", "ZOOMFACTOR", "", "3"}, {"undo", "", "", "yes"}, {"get", "ZOOMFACTOR", "", "60"}, {"undo", "", "", "no"}}},
-    {"unknown name", "view", {{"set", "no_such_value", "3", "no:unknown setting: no_such_value"}, {"set", "ZOOMFACTOR", "3", "ok"}, {"set", "", "3", "no:unknown setting: "}, {"get", "ZOOMFACTOR", "", "3"}, {"undo", "", "", "yes"}}},
+    {"unknown name", "view", {{"set", "no_such_value", "3", "no:unknown setting: no_such_value"}, {"set", "zoomfactor", "3", "no:unknown setting: zoomfactor"}, {"set", "", "3", "no:unknown setting: "}, {"get", "ZOOMFACTOR", "", "60"}, {"undo", "", "", "no"}}},
 };
 
 inline const std::vector<Case> k_autocad0641_c2 = {
@@ -459,7 +459,7 @@ inline const std::vector<Case> k_autocad0373_c1 = {
     {"refuses '1e'", "view", {{"set", "GLOBALOPACITY", "0", "ok"}, {"set", "GLOBALOPACITY", "1e", "no:GLOBALOPACITY: expected a number from 0 to 100"}, {"get", "GLOBALOPACITY", "", "0"}, {"undo", "", "", "yes"}, {"get", "GLOBALOPACITY", "", "100"}, {"undo", "", "", "no"}}},
     {"refuses '--1'", "view", {{"set", "GLOBALOPACITY", "0", "ok"}, {"set", "GLOBALOPACITY", "--1", "no:GLOBALOPACITY: expected a number from 0 to 100"}, {"get", "GLOBALOPACITY", "", "0"}, {"undo", "", "", "yes"}, {"get", "GLOBALOPACITY", "", "100"}, {"undo", "", "", "no"}}},
     {"refuses '1e999'", "view", {{"set", "GLOBALOPACITY", "0", "ok"}, {"set", "GLOBALOPACITY", "1e999", "no:GLOBALOPACITY: expected a number from 0 to 100"}, {"get", "GLOBALOPACITY", "", "0"}, {"undo", "", "", "yes"}, {"get", "GLOBALOPACITY", "", "100"}, {"undo", "", "", "no"}}},
-    {"unknown name", "view", {{"set", "no_such_value", "0", "no:unknown setting: no_such_value"}, {"set", "GLOBALOPACITY", "0", "ok"}, {"set", "", "0", "no:unknown setting: "}, {"get", "GLOBALOPACITY", "", "0"}, {"undo", "", "", "yes"}}},
+    {"unknown name", "view", {{"set", "no_such_value", "0", "no:unknown setting: no_such_value"}, {"set", "globalopacity", "0", "no:unknown setting: globalopacity"}, {"set", "", "0", "no:unknown setting: "}, {"get", "GLOBALOPACITY", "", "100"}, {"undo", "", "", "no"}}},
 };
 
 inline const std::vector<Case> k_autocad0373_c2 = {
@@ -503,7 +503,7 @@ inline const std::vector<Case> k_autocad0633_c1 = {
     {"refuses '-'", "view", {{"set", "WORLDVIEW", "0", "ok"}, {"set", "WORLDVIEW", "-", "no:WORLDVIEW: expected a whole number from 0 to 1"}, {"get", "WORLDVIEW", "", "0"}, {"undo", "", "", "yes"}, {"get", "WORLDVIEW", "", "1"}, {"undo", "", "", "no"}}},
     {"refuses '--1'", "view", {{"set", "WORLDVIEW", "0", "ok"}, {"set", "WORLDVIEW", "--1", "no:WORLDVIEW: expected a whole number from 0 to 1"}, {"get", "WORLDVIEW", "", "0"}, {"undo", "", "", "yes"}, {"get", "WORLDVIEW", "", "1"}, {"undo", "", "", "no"}}},
     {"refuses '-0000000000'", "view", {{"set", "WORLDVIEW", "0", "ok"}, {"set", "WORLDVIEW", "-0000000000", "no:WORLDVIEW: expected a whole number from 0 to 1"}, {"get", "WORLDVIEW", "", "0"}, {"undo", "", "", "yes"}, {"get", "WORLDVIEW", "", "1"}, {"undo", "", "", "no"}}},
-    {"unknown name", "view", {{"set", "no_such_value", "0", "no:unknown setting: no_such_value"}, {"set", "WORLDVIEW", "0", "ok"}, {"set", "", "0", "no:unknown setting: "}, {"get", "WORLDVIEW", "", "0"}, {"undo", "", "", "yes"}}},
+    {"unknown name", "view", {{"set", "no_such_value", "0", "no:unknown setting: no_such_value"}, {"set", "worldview", "0", "no:unknown setting: worldview"}, {"set", "", "0", "no:unknown setting: "}, {"get", "WORLDVIEW", "", "1"}, {"undo", "", "", "no"}}},
 };
 
 inline const std::vector<Case> k_autocad0633_c2 = {
@@ -547,7 +547,7 @@ inline const std::vector<Case> k_autocad0595_c1 = {
     {"refuses '-'", "view", {{"set", "VPROTATEASSOC", "0", "ok"}, {"set", "VPROTATEASSOC", "-", "no:VPROTATEASSOC: expected a whole number from 0 to 1"}, {"get", "VPROTATEASSOC", "", "0"}, {"undo", "", "", "yes"}, {"get", "VPROTATEASSOC", "", "1"}, {"undo", "", "", "no"}}},
     {"refuses '--1'", "view", {{"set", "VPROTATEASSOC", "0", "ok"}, {"set", "VPROTATEASSOC", "--1", "no:VPROTATEASSOC: expected a whole number from 0 to 1"}, {"get", "VPROTATEASSOC", "", "0"}, {"undo", "", "", "yes"}, {"get", "VPROTATEASSOC", "", "1"}, {"undo", "", "", "no"}}},
     {"refuses '-0000000000'", "view", {{"set", "VPROTATEASSOC", "0", "ok"}, {"set", "VPROTATEASSOC", "-0000000000", "no:VPROTATEASSOC: expected a whole number from 0 to 1"}, {"get", "VPROTATEASSOC", "", "0"}, {"undo", "", "", "yes"}, {"get", "VPROTATEASSOC", "", "1"}, {"undo", "", "", "no"}}},
-    {"unknown name", "view", {{"set", "no_such_value", "0", "no:unknown setting: no_such_value"}, {"set", "VPROTATEASSOC", "0", "ok"}, {"set", "", "0", "no:unknown setting: "}, {"get", "VPROTATEASSOC", "", "0"}, {"undo", "", "", "yes"}}},
+    {"unknown name", "view", {{"set", "no_such_value", "0", "no:unknown setting: no_such_value"}, {"set", "vprotateassoc", "0", "no:unknown setting: vprotateassoc"}, {"set", "", "0", "no:unknown setting: "}, {"get", "VPROTATEASSOC", "", "1"}, {"undo", "", "", "no"}}},
 };
 
 inline const std::vector<Case> k_autocad0595_c2 = {
@@ -590,7 +590,7 @@ inline const std::vector<Case> k_autocad0598_c1 = {
     {"refuses '-'", "visualstyle", {{"set", "VSEDGEJITTER", "1", "ok"}, {"set", "VSEDGEJITTER", "-", "no:VSEDGEJITTER: expected a whole number from 1 to 3"}, {"get", "VSEDGEJITTER", "", "1"}, {"undo", "", "", "yes"}, {"get", "VSEDGEJITTER", "", "2"}, {"undo", "", "", "no"}}},
     {"refuses '--1'", "visualstyle", {{"set", "VSEDGEJITTER", "1", "ok"}, {"set", "VSEDGEJITTER", "--1", "no:VSEDGEJITTER: expected a whole number from 1 to 3"}, {"get", "VSEDGEJITTER", "", "1"}, {"undo", "", "", "yes"}, {"get", "VSEDGEJITTER", "", "2"}, {"undo", "", "", "no"}}},
     {"refuses '-0000000000'", "visualstyle", {{"set", "VSEDGEJITTER", "1", "ok"}, {"set", "VSEDGEJITTER", "-0000000000", "no:VSEDGEJITTER: expected a whole number from 1 to 3"}, {"get", "VSEDGEJITTER", "", "1"}, {"undo", "", "", "yes"}, {"get", "VSEDGEJITTER", "", "2"}, {"undo", "", "", "no"}}},
-    {"unknown name", "visualstyle", {{"set", "no_such_value", "1", "no:unknown setting: no_such_value"}, {"set", "VSEDGEJITTER", "1", "ok"}, {"set", "", "1", "no:unknown setting: "}, {"get", "VSEDGEJITTER", "", "1"}, {"undo", "", "", "yes"}}},
+    {"unknown name", "visualstyle", {{"set", "no_such_value", "1", "no:unknown setting: no_such_value"}, {"set", "vsedgejitter", "1", "no:unknown setting: vsedgejitter"}, {"set", "", "1", "no:unknown setting: "}, {"get", "VSEDGEJITTER", "", "2"}, {"undo", "", "", "no"}}},
 };
 
 inline const std::vector<Case> k_autocad0598_c2 = {
@@ -636,7 +636,7 @@ inline const std::vector<Case> k_autocad0599_c1 = {
     {"refuses '-'", "visualstyle", {{"set", "VSEDGELEX", "1", "ok"}, {"set", "VSEDGELEX", "-", "no:VSEDGELEX: expected a whole number from 1 to 100"}, {"get", "VSEDGELEX", "", "1"}, {"undo", "", "", "yes"}, {"get", "VSEDGELEX", "", "6"}, {"undo", "", "", "no"}}},
     {"refuses '--1'", "visualstyle", {{"set", "VSEDGELEX", "1", "ok"}, {"set", "VSEDGELEX", "--1", "no:VSEDGELEX: expected a whole number from 1 to 100"}, {"get", "VSEDGELEX", "", "1"}, {"undo", "", "", "yes"}, {"get", "VSEDGELEX", "", "6"}, {"undo", "", "", "no"}}},
     {"refuses '-0000000000'", "visualstyle", {{"set", "VSEDGELEX", "1", "ok"}, {"set", "VSEDGELEX", "-0000000000", "no:VSEDGELEX: expected a whole number from 1 to 100"}, {"get", "VSEDGELEX", "", "1"}, {"undo", "", "", "yes"}, {"get", "VSEDGELEX", "", "6"}, {"undo", "", "", "no"}}},
-    {"unknown name", "visualstyle", {{"set", "no_such_value", "1", "no:unknown setting: no_such_value"}, {"set", "VSEDGELEX", "1", "ok"}, {"set", "", "1", "no:unknown setting: "}, {"get", "VSEDGELEX", "", "1"}, {"undo", "", "", "yes"}}},
+    {"unknown name", "visualstyle", {{"set", "no_such_value", "1", "no:unknown setting: no_such_value"}, {"set", "vsedgelex", "1", "no:unknown setting: vsedgelex"}, {"set", "", "1", "no:unknown setting: "}, {"get", "VSEDGELEX", "", "6"}, {"undo", "", "", "no"}}},
 };
 
 inline const std::vector<Case> k_autocad0599_c2 = {
@@ -685,7 +685,7 @@ inline const std::vector<Case> k_autocad0602_c1 = {
     {"refuses '-'", "visualstyle", {{"set", "VSEDGESMOOTH", "0", "ok"}, {"set", "VSEDGESMOOTH", "-", "no:VSEDGESMOOTH: expected a whole number from 0 to 180"}, {"get", "VSEDGESMOOTH", "", "0"}, {"undo", "", "", "yes"}, {"get", "VSEDGESMOOTH", "", "60"}, {"undo", "", "", "no"}}},
     {"refuses '--1'", "visualstyle", {{"set", "VSEDGESMOOTH", "0", "ok"}, {"set", "VSEDGESMOOTH", "--1", "no:VSEDGESMOOTH: expected a whole number from 0 to 180"}, {"get", "VSEDGESMOOTH", "", "0"}, {"undo", "", "", "yes"}, {"get", "VSEDGESMOOTH", "", "60"}, {"undo", "", "", "no"}}},
     {"refuses '-0000000000'", "visualstyle", {{"set", "VSEDGESMOOTH", "0", "ok"}, {"set", "VSEDGESMOOTH", "-0000000000", "no:VSEDGESMOOTH: expected a whole number from 0 to 180"}, {"get", "VSEDGESMOOTH", "", "0"}, {"undo", "", "", "yes"}, {"get", "VSEDGESMOOTH", "", "60"}, {"undo", "", "", "no"}}},
-    {"unknown name", "visualstyle", {{"set", "no_such_value", "0", "no:unknown setting: no_such_value"}, {"set", "VSEDGESMOOTH", "0", "ok"}, {"set", "", "0", "no:unknown setting: "}, {"get", "VSEDGESMOOTH", "", "0"}, {"undo", "", "", "yes"}}},
+    {"unknown name", "visualstyle", {{"set", "no_such_value", "0", "no:unknown setting: no_such_value"}, {"set", "vsedgesmooth", "0", "no:unknown setting: vsedgesmooth"}, {"set", "", "0", "no:unknown setting: "}, {"get", "VSEDGESMOOTH", "", "60"}, {"undo", "", "", "no"}}},
 };
 
 inline const std::vector<Case> k_autocad0602_c2 = {
@@ -732,7 +732,7 @@ inline const std::vector<Case> k_autocad0606_c1 = {
     {"refuses '-'", "visualstyle", {{"set", "VSHALOGAP", "100", "ok"}, {"set", "VSHALOGAP", "-", "no:VSHALOGAP: expected a whole number from 0 to 100"}, {"get", "VSHALOGAP", "", "100"}, {"undo", "", "", "yes"}, {"get", "VSHALOGAP", "", "0"}, {"undo", "", "", "no"}}},
     {"refuses '--1'", "visualstyle", {{"set", "VSHALOGAP", "100", "ok"}, {"set", "VSHALOGAP", "--1", "no:VSHALOGAP: expected a whole number from 0 to 100"}, {"get", "VSHALOGAP", "", "100"}, {"undo", "", "", "yes"}, {"get", "VSHALOGAP", "", "0"}, {"undo", "", "", "no"}}},
     {"refuses '-0000000000'", "visualstyle", {{"set", "VSHALOGAP", "100", "ok"}, {"set", "VSHALOGAP", "-0000000000", "no:VSHALOGAP: expected a whole number from 0 to 100"}, {"get", "VSHALOGAP", "", "100"}, {"undo", "", "", "yes"}, {"get", "VSHALOGAP", "", "0"}, {"undo", "", "", "no"}}},
-    {"unknown name", "visualstyle", {{"set", "no_such_value", "100", "no:unknown setting: no_such_value"}, {"set", "VSHALOGAP", "100", "ok"}, {"set", "", "100", "no:unknown setting: "}, {"get", "VSHALOGAP", "", "100"}, {"undo", "", "", "yes"}}},
+    {"unknown name", "visualstyle", {{"set", "no_such_value", "100", "no:unknown setting: no_such_value"}, {"set", "vshalogap", "100", "no:unknown setting: vshalogap"}, {"set", "", "100", "no:unknown setting: "}, {"get", "VSHALOGAP", "", "0"}, {"undo", "", "", "no"}}},
 };
 
 inline const std::vector<Case> k_autocad0606_c2 = {
@@ -781,7 +781,7 @@ inline const std::vector<Case> k_autocad0622_c1 = {
     {"refuses '-'", "visualstyle", {{"set", "VSSILHWIDTH", "0", "ok"}, {"set", "VSSILHWIDTH", "-", "no:VSSILHWIDTH: expected a whole number from 0 to 25"}, {"get", "VSSILHWIDTH", "", "0"}, {"undo", "", "", "yes"}, {"get", "VSSILHWIDTH", "", "5"}, {"undo", "", "", "no"}}},
     {"refuses '--1'", "visualstyle", {{"set", "VSSILHWIDTH", "0", "ok"}, {"set", "VSSILHWIDTH", "--1", "no:VSSILHWIDTH: expected a whole number from 0 to 25"}, {"get", "VSSILHWIDTH", "", "0"}, {"undo", "", "", "yes"}, {"get", "VSSILHWIDTH", "", "5"}, {"undo", "", "", "no"}}},
     {"refuses '-0000000000'", "visualstyle", {{"set", "VSSILHWIDTH", "0", "ok"}, {"set", "VSSILHWIDTH", "-0000000000", "no:VSSILHWIDTH: expected a whole number from 0 to 25"}, {"get", "VSSILHWIDTH", "", "0"}, {"undo", "", "", "yes"}, {"get", "VSSILHWIDTH", "", "5"}, {"undo", "", "", "no"}}},
-    {"unknown name", "visualstyle", {{"set", "no_such_value", "0", "no:unknown setting: no_such_value"}, {"set", "VSSILHWIDTH", "0", "ok"}, {"set", "", "0", "no:unknown setting: "}, {"get", "VSSILHWIDTH", "", "0"}, {"undo", "", "", "yes"}}},
+    {"unknown name", "visualstyle", {{"set", "no_such_value", "0", "no:unknown setting: no_such_value"}, {"set", "vssilhwidth", "0", "no:unknown setting: vssilhwidth"}, {"set", "", "0", "no:unknown setting: "}, {"get", "VSSILHWIDTH", "", "5"}, {"undo", "", "", "no"}}},
 };
 
 inline const std::vector<Case> k_autocad0622_c2 = {
@@ -837,7 +837,7 @@ inline const std::vector<Case> k_autocad0605_c1 = {
     {"refuses '1e'", "visualstyle", {{"set", "VSFACEOPACITY", "-100", "ok"}, {"set", "VSFACEOPACITY", "1e", "no:VSFACEOPACITY: expected a number from -100 to 100"}, {"get", "VSFACEOPACITY", "", "-100"}, {"undo", "", "", "yes"}, {"get", "VSFACEOPACITY", "", "0"}, {"undo", "", "", "no"}}},
     {"refuses '--1'", "visualstyle", {{"set", "VSFACEOPACITY", "-100", "ok"}, {"set", "VSFACEOPACITY", "--1", "no:VSFACEOPACITY: expected a number from -100 to 100"}, {"get", "VSFACEOPACITY", "", "-100"}, {"undo", "", "", "yes"}, {"get", "VSFACEOPACITY", "", "0"}, {"undo", "", "", "no"}}},
     {"refuses '1e999'", "visualstyle", {{"set", "VSFACEOPACITY", "-100", "ok"}, {"set", "VSFACEOPACITY", "1e999", "no:VSFACEOPACITY: expected a number from -100 to 100"}, {"get", "VSFACEOPACITY", "", "-100"}, {"undo", "", "", "yes"}, {"get", "VSFACEOPACITY", "", "0"}, {"undo", "", "", "no"}}},
-    {"unknown name", "visualstyle", {{"set", "no_such_value", "-100", "no:unknown setting: no_such_value"}, {"set", "VSFACEOPACITY", "-100", "ok"}, {"set", "", "-100", "no:unknown setting: "}, {"get", "VSFACEOPACITY", "", "-100"}, {"undo", "", "", "yes"}}},
+    {"unknown name", "visualstyle", {{"set", "no_such_value", "-100", "no:unknown setting: no_such_value"}, {"set", "vsfaceopacity", "-100", "no:unknown setting: vsfaceopacity"}, {"set", "", "-100", "no:unknown setting: "}, {"get", "VSFACEOPACITY", "", "0"}, {"undo", "", "", "no"}}},
 };
 
 inline const std::vector<Case> k_autocad0605_c2 = {
@@ -881,7 +881,7 @@ inline const std::vector<Case> k_autocad0611_c1 = {
     {"refuses '-'", "visualstyle", {{"set", "VSISOONTOP", "1", "ok"}, {"set", "VSISOONTOP", "-", "no:VSISOONTOP: expected a whole number from 0 to 1"}, {"get", "VSISOONTOP", "", "1"}, {"undo", "", "", "yes"}, {"get", "VSISOONTOP", "", "0"}, {"undo", "", "", "no"}}},
     {"refuses '--1'", "visualstyle", {{"set", "VSISOONTOP", "1", "ok"}, {"set", "VSISOONTOP", "--1", "no:VSISOONTOP: expected a whole number from 0 to 1"}, {"get", "VSISOONTOP", "", "1"}, {"undo", "", "", "yes"}, {"get", "VSISOONTOP", "", "0"}, {"undo", "", "", "no"}}},
     {"refuses '-0000000000'", "visualstyle", {{"set", "VSISOONTOP", "1", "ok"}, {"set", "VSISOONTOP", "-0000000000", "no:VSISOONTOP: expected a whole number from 0 to 1"}, {"get", "VSISOONTOP", "", "1"}, {"undo", "", "", "yes"}, {"get", "VSISOONTOP", "", "0"}, {"undo", "", "", "no"}}},
-    {"unknown name", "visualstyle", {{"set", "no_such_value", "1", "no:unknown setting: no_such_value"}, {"set", "VSISOONTOP", "1", "ok"}, {"set", "", "1", "no:unknown setting: "}, {"get", "VSISOONTOP", "", "1"}, {"undo", "", "", "yes"}}},
+    {"unknown name", "visualstyle", {{"set", "no_such_value", "1", "no:unknown setting: no_such_value"}, {"set", "vsisoontop", "1", "no:unknown setting: vsisoontop"}, {"set", "", "1", "no:unknown setting: "}, {"get", "VSISOONTOP", "", "0"}, {"undo", "", "", "no"}}},
 };
 
 inline const std::vector<Case> k_autocad0611_c2 = {
@@ -916,7 +916,7 @@ inline const std::vector<Case> k_autocad0620_c1 = {
     {"refuses 'other'", "visualstyle", {{"set", "VSSHADOWS", "ground", "ok"}, {"set", "VSSHADOWS", "other", "no:VSSHADOWS: expected one of off, ground, full"}, {"get", "VSSHADOWS", "", "ground"}, {"undo", "", "", "yes"}, {"get", "VSSHADOWS", "", "off"}, {"undo", "", "", "no"}}},
     {"refuses 'of'", "visualstyle", {{"set", "VSSHADOWS", "ground", "ok"}, {"set", "VSSHADOWS", "of", "no:VSSHADOWS: expected one of off, ground, full"}, {"get", "VSSHADOWS", "", "ground"}, {"undo", "", "", "yes"}, {"get", "VSSHADOWS", "", "off"}, {"undo", "", "", "no"}}},
     {"refuses 'offx'", "visualstyle", {{"set", "VSSHADOWS", "ground", "ok"}, {"set", "VSSHADOWS", "offx", "no:VSSHADOWS: expected one of off, ground, full"}, {"get", "VSSHADOWS", "", "ground"}, {"undo", "", "", "yes"}, {"get", "VSSHADOWS", "", "off"}, {"undo", "", "", "no"}}},
-    {"unknown name", "visualstyle", {{"set", "no_such_value", "ground", "no:unknown setting: no_such_value"}, {"set", "VSSHADOWS", "ground", "ok"}, {"set", "", "ground", "no:unknown setting: "}, {"get", "VSSHADOWS", "", "ground"}, {"undo", "", "", "yes"}}},
+    {"unknown name", "visualstyle", {{"set", "no_such_value", "ground", "no:unknown setting: no_such_value"}, {"set", "vsshadows", "ground", "no:unknown setting: vsshadows"}, {"set", "", "ground", "no:unknown setting: "}, {"get", "VSSHADOWS", "", "off"}, {"undo", "", "", "no"}}},
 };
 
 inline const std::vector<Case> k_autocad0620_c2 = {
@@ -960,7 +960,7 @@ inline const std::vector<Case> k_autocad0621_c1 = {
     {"refuses '-'", "visualstyle", {{"set", "VSSILHEDGES", "0", "ok"}, {"set", "VSSILHEDGES", "-", "no:VSSILHEDGES: expected a whole number from 0 to 1"}, {"get", "VSSILHEDGES", "", "0"}, {"undo", "", "", "yes"}, {"get", "VSSILHEDGES", "", "1"}, {"undo", "", "", "no"}}},
     {"refuses '--1'", "visualstyle", {{"set", "VSSILHEDGES", "0", "ok"}, {"set", "VSSILHEDGES", "--1", "no:VSSILHEDGES: expected a whole number from 0 to 1"}, {"get", "VSSILHEDGES", "", "0"}, {"undo", "", "", "yes"}, {"get", "VSSILHEDGES", "", "1"}, {"undo", "", "", "no"}}},
     {"refuses '-0000000000'", "visualstyle", {{"set", "VSSILHEDGES", "0", "ok"}, {"set", "VSSILHEDGES", "-0000000000", "no:VSSILHEDGES: expected a whole number from 0 to 1"}, {"get", "VSSILHEDGES", "", "0"}, {"undo", "", "", "yes"}, {"get", "VSSILHEDGES", "", "1"}, {"undo", "", "", "no"}}},
-    {"unknown name", "visualstyle", {{"set", "no_such_value", "0", "no:unknown setting: no_such_value"}, {"set", "VSSILHEDGES", "0", "ok"}, {"set", "", "0", "no:unknown setting: "}, {"get", "VSSILHEDGES", "", "0"}, {"undo", "", "", "yes"}}},
+    {"unknown name", "visualstyle", {{"set", "no_such_value", "0", "no:unknown setting: no_such_value"}, {"set", "vssilhedges", "0", "no:unknown setting: vssilhedges"}, {"set", "", "0", "no:unknown setting: "}, {"get", "VSSILHEDGES", "", "1"}, {"undo", "", "", "no"}}},
 };
 
 inline const std::vector<Case> k_autocad0621_c2 = {
@@ -1006,7 +1006,7 @@ inline const std::vector<Case> k_autocad0526_c1 = {
     {"refuses '-'", "visualstyle", {{"set", "SHADEDGE", "0", "ok"}, {"set", "SHADEDGE", "-", "no:SHADEDGE: expected a whole number from 0 to 3"}, {"get", "SHADEDGE", "", "0"}, {"undo", "", "", "yes"}, {"get", "SHADEDGE", "", "3"}, {"undo", "", "", "no"}}},
     {"refuses '--1'", "visualstyle", {{"set", "SHADEDGE", "0", "ok"}, {"set", "SHADEDGE", "--1", "no:SHADEDGE: expected a whole number from 0 to 3"}, {"get", "SHADEDGE", "", "0"}, {"undo", "", "", "yes"}, {"get", "SHADEDGE", "", "3"}, {"undo", "", "", "no"}}},
     {"refuses '-0000000000'", "visualstyle", {{"set", "SHADEDGE", "0", "ok"}, {"set", "SHADEDGE", "-0000000000", "no:SHADEDGE: expected a whole number from 0 to 3"}, {"get", "SHADEDGE", "", "0"}, {"undo", "", "", "yes"}, {"get", "SHADEDGE", "", "3"}, {"undo", "", "", "no"}}},
-    {"unknown name", "visualstyle", {{"set", "no_such_value", "0", "no:unknown setting: no_such_value"}, {"set", "SHADEDGE", "0", "ok"}, {"set", "", "0", "no:unknown setting: "}, {"get", "SHADEDGE", "", "0"}, {"undo", "", "", "yes"}}},
+    {"unknown name", "visualstyle", {{"set", "no_such_value", "0", "no:unknown setting: no_such_value"}, {"set", "shadedge", "0", "no:unknown setting: shadedge"}, {"set", "", "0", "no:unknown setting: "}, {"get", "SHADEDGE", "", "3"}, {"undo", "", "", "no"}}},
 };
 
 inline const std::vector<Case> k_autocad0526_c2 = {
@@ -1054,7 +1054,7 @@ inline const std::vector<Case> k_autocad0527_c1 = {
     {"refuses '-'", "visualstyle", {{"set", "SHADEDIF", "0", "ok"}, {"set", "SHADEDIF", "-", "no:SHADEDIF: expected a whole number from 0 to 100"}, {"get", "SHADEDIF", "", "0"}, {"undo", "", "", "yes"}, {"get", "SHADEDIF", "", "70"}, {"undo", "", "", "no"}}},
     {"refuses '--1'", "visualstyle", {{"set", "SHADEDIF", "0", "ok"}, {"set", "SHADEDIF", "--1", "no:SHADEDIF: expected a whole number from 0 to 100"}, {"get", "SHADEDIF", "", "0"}, {"undo", "", "", "yes"}, {"get", "SHADEDIF", "", "70"}, {"undo", "", "", "no"}}},
     {"refuses '-0000000000'", "visualstyle", {{"set", "SHADEDIF", "0", "ok"}, {"set", "SHADEDIF", "-0000000000", "no:SHADEDIF: expected a whole number from 0 to 100"}, {"get", "SHADEDIF", "", "0"}, {"undo", "", "", "yes"}, {"get", "SHADEDIF", "", "70"}, {"undo", "", "", "no"}}},
-    {"unknown name", "visualstyle", {{"set", "no_such_value", "0", "no:unknown setting: no_such_value"}, {"set", "SHADEDIF", "0", "ok"}, {"set", "", "0", "no:unknown setting: "}, {"get", "SHADEDIF", "", "0"}, {"undo", "", "", "yes"}}},
+    {"unknown name", "visualstyle", {{"set", "no_such_value", "0", "no:unknown setting: no_such_value"}, {"set", "shadedif", "0", "no:unknown setting: shadedif"}, {"set", "", "0", "no:unknown setting: "}, {"get", "SHADEDIF", "", "70"}, {"undo", "", "", "no"}}},
 };
 
 inline const std::vector<Case> k_autocad0527_c2 = {
@@ -1111,7 +1111,7 @@ inline const std::vector<Case> k_autocad0348_c1 = {
     {"refuses '1e'", "mesh", {{"set", "FACETERDEVNORMAL", "0", "ok"}, {"set", "FACETERDEVNORMAL", "1e", "no:FACETERDEVNORMAL: expected a number from 0 to 180"}, {"get", "FACETERDEVNORMAL", "", "0"}, {"undo", "", "", "yes"}, {"get", "FACETERDEVNORMAL", "", "40"}, {"undo", "", "", "no"}}},
     {"refuses '--1'", "mesh", {{"set", "FACETERDEVNORMAL", "0", "ok"}, {"set", "FACETERDEVNORMAL", "--1", "no:FACETERDEVNORMAL: expected a number from 0 to 180"}, {"get", "FACETERDEVNORMAL", "", "0"}, {"undo", "", "", "yes"}, {"get", "FACETERDEVNORMAL", "", "40"}, {"undo", "", "", "no"}}},
     {"refuses '1e999'", "mesh", {{"set", "FACETERDEVNORMAL", "0", "ok"}, {"set", "FACETERDEVNORMAL", "1e999", "no:FACETERDEVNORMAL: expected a number from 0 to 180"}, {"get", "FACETERDEVNORMAL", "", "0"}, {"undo", "", "", "yes"}, {"get", "FACETERDEVNORMAL", "", "40"}, {"undo", "", "", "no"}}},
-    {"unknown name", "mesh", {{"set", "no_such_value", "0", "no:unknown setting: no_such_value"}, {"set", "FACETERDEVNORMAL", "0", "ok"}, {"set", "", "0", "no:unknown setting: "}, {"get", "FACETERDEVNORMAL", "", "0"}, {"undo", "", "", "yes"}}},
+    {"unknown name", "mesh", {{"set", "no_such_value", "0", "no:unknown setting: no_such_value"}, {"set", "faceterdevnormal", "0", "no:unknown setting: faceterdevnormal"}, {"set", "", "0", "no:unknown setting: "}, {"get", "FACETERDEVNORMAL", "", "40"}, {"undo", "", "", "no"}}},
 };
 
 inline const std::vector<Case> k_autocad0348_c2 = {
@@ -1168,7 +1168,7 @@ inline const std::vector<Case> k_autocad0349_c1 = {
     {"refuses '1e'", "mesh", {{"set", "FACETERDEVSURFACE", "0", "ok"}, {"set", "FACETERDEVSURFACE", "1e", "no:FACETERDEVSURFACE: expected a number from 0 to 1000"}, {"get", "FACETERDEVSURFACE", "", "0"}, {"undo", "", "", "yes"}, {"get", "FACETERDEVSURFACE", "", "0.001"}, {"undo", "", "", "no"}}},
     {"refuses '--1'", "mesh", {{"set", "FACETERDEVSURFACE", "0", "ok"}, {"set", "FACETERDEVSURFACE", "--1", "no:FACETERDEVSURFACE: expected a number from 0 to 1000"}, {"get", "FACETERDEVSURFACE", "", "0"}, {"undo", "", "", "yes"}, {"get", "FACETERDEVSURFACE", "", "0.001"}, {"undo", "", "", "no"}}},
     {"refuses '1e999'", "mesh", {{"set", "FACETERDEVSURFACE", "0", "ok"}, {"set", "FACETERDEVSURFACE", "1e999", "no:FACETERDEVSURFACE: expected a number from 0 to 1000"}, {"get", "FACETERDEVSURFACE", "", "0"}, {"undo", "", "", "yes"}, {"get", "FACETERDEVSURFACE", "", "0.001"}, {"undo", "", "", "no"}}},
-    {"unknown name", "mesh", {{"set", "no_such_value", "0", "no:unknown setting: no_such_value"}, {"set", "FACETERDEVSURFACE", "0", "ok"}, {"set", "", "0", "no:unknown setting: "}, {"get", "FACETERDEVSURFACE", "", "0"}, {"undo", "", "", "yes"}}},
+    {"unknown name", "mesh", {{"set", "no_such_value", "0", "no:unknown setting: no_such_value"}, {"set", "faceterdevsurface", "0", "no:unknown setting: faceterdevsurface"}, {"set", "", "0", "no:unknown setting: "}, {"get", "FACETERDEVSURFACE", "", "0.001"}, {"undo", "", "", "no"}}},
 };
 
 inline const std::vector<Case> k_autocad0349_c2 = {
@@ -1224,7 +1224,7 @@ inline const std::vector<Case> k_autocad0350_c1 = {
     {"refuses '1e'", "mesh", {{"set", "FACETERGRIDRATIO", "100", "ok"}, {"set", "FACETERGRIDRATIO", "1e", "no:FACETERGRIDRATIO: expected a number from 0 to 100"}, {"get", "FACETERGRIDRATIO", "", "100"}, {"undo", "", "", "yes"}, {"get", "FACETERGRIDRATIO", "", "0"}, {"undo", "", "", "no"}}},
     {"refuses '--1'", "mesh", {{"set", "FACETERGRIDRATIO", "100", "ok"}, {"set", "FACETERGRIDRATIO", "--1", "no:FACETERGRIDRATIO: expected a number from 0 to 100"}, {"get", "FACETERGRIDRATIO", "", "100"}, {"undo", "", "", "yes"}, {"get", "FACETERGRIDRATIO", "", "0"}, {"undo", "", "", "no"}}},
     {"refuses '1e999'", "mesh", {{"set", "FACETERGRIDRATIO", "100", "ok"}, {"set", "FACETERGRIDRATIO", "1e999", "no:FACETERGRIDRATIO: expected a number from 0 to 100"}, {"get", "FACETERGRIDRATIO", "", "100"}, {"undo", "", "", "yes"}, {"get", "FACETERGRIDRATIO", "", "0"}, {"undo", "", "", "no"}}},
-    {"unknown name", "mesh", {{"set", "no_such_value", "100", "no:unknown setting: no_such_value"}, {"set", "FACETERGRIDRATIO", "100", "ok"}, {"set", "", "100", "no:unknown setting: "}, {"get", "FACETERGRIDRATIO", "", "100"}, {"undo", "", "", "yes"}}},
+    {"unknown name", "mesh", {{"set", "no_such_value", "100", "no:unknown setting: no_such_value"}, {"set", "facetergridratio", "100", "no:unknown setting: facetergridratio"}, {"set", "", "100", "no:unknown setting: "}, {"get", "FACETERGRIDRATIO", "", "0"}, {"undo", "", "", "no"}}},
 };
 
 inline const std::vector<Case> k_autocad0350_c2 = {
@@ -1280,7 +1280,7 @@ inline const std::vector<Case> k_autocad0351_c1 = {
     {"refuses '1e'", "mesh", {{"set", "FACETERMAXEDGELENGTH", "1000000", "ok"}, {"set", "FACETERMAXEDGELENGTH", "1e", "no:FACETERMAXEDGELENGTH: expected a number from 0 to 1000000"}, {"get", "FACETERMAXEDGELENGTH", "", "1000000"}, {"undo", "", "", "yes"}, {"get", "FACETERMAXEDGELENGTH", "", "0"}, {"undo", "", "", "no"}}},
     {"refuses '--1'", "mesh", {{"set", "FACETERMAXEDGELENGTH", "1000000", "ok"}, {"set", "FACETERMAXEDGELENGTH", "--1", "no:FACETERMAXEDGELENGTH: expected a number from 0 to 1000000"}, {"get", "FACETERMAXEDGELENGTH", "", "1000000"}, {"undo", "", "", "yes"}, {"get", "FACETERMAXEDGELENGTH", "", "0"}, {"undo", "", "", "no"}}},
     {"refuses '1e999'", "mesh", {{"set", "FACETERMAXEDGELENGTH", "1000000", "ok"}, {"set", "FACETERMAXEDGELENGTH", "1e999", "no:FACETERMAXEDGELENGTH: expected a number from 0 to 1000000"}, {"get", "FACETERMAXEDGELENGTH", "", "1000000"}, {"undo", "", "", "yes"}, {"get", "FACETERMAXEDGELENGTH", "", "0"}, {"undo", "", "", "no"}}},
-    {"unknown name", "mesh", {{"set", "no_such_value", "1000000", "no:unknown setting: no_such_value"}, {"set", "FACETERMAXEDGELENGTH", "1000000", "ok"}, {"set", "", "1000000", "no:unknown setting: "}, {"get", "FACETERMAXEDGELENGTH", "", "1000000"}, {"undo", "", "", "yes"}}},
+    {"unknown name", "mesh", {{"set", "no_such_value", "1000000", "no:unknown setting: no_such_value"}, {"set", "facetermaxedgelength", "1000000", "no:unknown setting: facetermaxedgelength"}, {"set", "", "1000000", "no:unknown setting: "}, {"get", "FACETERMAXEDGELENGTH", "", "0"}, {"undo", "", "", "no"}}},
 };
 
 inline const std::vector<Case> k_autocad0351_c2 = {
@@ -1328,7 +1328,7 @@ inline const std::vector<Case> k_autocad0352_c1 = {
     {"refuses '-'", "mesh", {{"set", "FACETERMAXGRID", "0", "ok"}, {"set", "FACETERMAXGRID", "-", "no:FACETERMAXGRID: expected a whole number from 0 to 4096"}, {"get", "FACETERMAXGRID", "", "0"}, {"undo", "", "", "yes"}, {"get", "FACETERMAXGRID", "", "4096"}, {"undo", "", "", "no"}}},
     {"refuses '--1'", "mesh", {{"set", "FACETERMAXGRID", "0", "ok"}, {"set", "FACETERMAXGRID", "--1", "no:FACETERMAXGRID: expected a whole number from 0 to 4096"}, {"get", "FACETERMAXGRID", "", "0"}, {"undo", "", "", "yes"}, {"get", "FACETERMAXGRID", "", "4096"}, {"undo", "", "", "no"}}},
     {"refuses '-0000000000'", "mesh", {{"set", "FACETERMAXGRID", "0", "ok"}, {"set", "FACETERMAXGRID", "-0000000000", "no:FACETERMAXGRID: expected a whole number from 0 to 4096"}, {"get", "FACETERMAXGRID", "", "0"}, {"undo", "", "", "yes"}, {"get", "FACETERMAXGRID", "", "4096"}, {"undo", "", "", "no"}}},
-    {"unknown name", "mesh", {{"set", "no_such_value", "0", "no:unknown setting: no_such_value"}, {"set", "FACETERMAXGRID", "0", "ok"}, {"set", "", "0", "no:unknown setting: "}, {"get", "FACETERMAXGRID", "", "0"}, {"undo", "", "", "yes"}}},
+    {"unknown name", "mesh", {{"set", "no_such_value", "0", "no:unknown setting: no_such_value"}, {"set", "facetermaxgrid", "0", "no:unknown setting: facetermaxgrid"}, {"set", "", "0", "no:unknown setting: "}, {"get", "FACETERMAXGRID", "", "4096"}, {"undo", "", "", "no"}}},
 };
 
 inline const std::vector<Case> k_autocad0352_c2 = {
@@ -1376,7 +1376,7 @@ inline const std::vector<Case> k_autocad0354_c1 = {
     {"refuses '-'", "mesh", {{"set", "FACETERMINUGRID", "1024", "ok"}, {"set", "FACETERMINUGRID", "-", "no:FACETERMINUGRID: expected a whole number from 0 to 1024"}, {"get", "FACETERMINUGRID", "", "1024"}, {"undo", "", "", "yes"}, {"get", "FACETERMINUGRID", "", "0"}, {"undo", "", "", "no"}}},
     {"refuses '--1'", "mesh", {{"set", "FACETERMINUGRID", "1024", "ok"}, {"set", "FACETERMINUGRID", "--1", "no:FACETERMINUGRID: expected a whole number from 0 to 1024"}, {"get", "FACETERMINUGRID", "", "1024"}, {"undo", "", "", "yes"}, {"get", "FACETERMINUGRID", "", "0"}, {"undo", "", "", "no"}}},
     {"refuses '-0000000000'", "mesh", {{"set", "FACETERMINUGRID", "1024", "ok"}, {"set", "FACETERMINUGRID", "-0000000000", "no:FACETERMINUGRID: expected a whole number from 0 to 1024"}, {"get", "FACETERMINUGRID", "", "1024"}, {"undo", "", "", "yes"}, {"get", "FACETERMINUGRID", "", "0"}, {"undo", "", "", "no"}}},
-    {"unknown name", "mesh", {{"set", "no_such_value", "1024", "no:unknown setting: no_such_value"}, {"set", "FACETERMINUGRID", "1024", "ok"}, {"set", "", "1024", "no:unknown setting: "}, {"get", "FACETERMINUGRID", "", "1024"}, {"undo", "", "", "yes"}}},
+    {"unknown name", "mesh", {{"set", "no_such_value", "1024", "no:unknown setting: no_such_value"}, {"set", "faceterminugrid", "1024", "no:unknown setting: faceterminugrid"}, {"set", "", "1024", "no:unknown setting: "}, {"get", "FACETERMINUGRID", "", "0"}, {"undo", "", "", "no"}}},
 };
 
 inline const std::vector<Case> k_autocad0354_c2 = {
@@ -1424,7 +1424,7 @@ inline const std::vector<Case> k_autocad0355_c1 = {
     {"refuses '-'", "mesh", {{"set", "FACETERMINVGRID", "1024", "ok"}, {"set", "FACETERMINVGRID", "-", "no:FACETERMINVGRID: expected a whole number from 0 to 1024"}, {"get", "FACETERMINVGRID", "", "1024"}, {"undo", "", "", "yes"}, {"get", "FACETERMINVGRID", "", "0"}, {"undo", "", "", "no"}}},
     {"refuses '--1'", "mesh", {{"set", "FACETERMINVGRID", "1024", "ok"}, {"set", "FACETERMINVGRID", "--1", "no:FACETERMINVGRID: expected a whole number from 0 to 1024"}, {"get", "FACETERMINVGRID", "", "1024"}, {"undo", "", "", "yes"}, {"get", "FACETERMINVGRID", "", "0"}, {"undo", "", "", "no"}}},
     {"refuses '-0000000000'", "mesh", {{"set", "FACETERMINVGRID", "1024", "ok"}, {"set", "FACETERMINVGRID", "-0000000000", "no:FACETERMINVGRID: expected a whole number from 0 to 1024"}, {"get", "FACETERMINVGRID", "", "1024"}, {"undo", "", "", "yes"}, {"get", "FACETERMINVGRID", "", "0"}, {"undo", "", "", "no"}}},
-    {"unknown name", "mesh", {{"set", "no_such_value", "1024", "no:unknown setting: no_such_value"}, {"set", "FACETERMINVGRID", "1024", "ok"}, {"set", "", "1024", "no:unknown setting: "}, {"get", "FACETERMINVGRID", "", "1024"}, {"undo", "", "", "yes"}}},
+    {"unknown name", "mesh", {{"set", "no_such_value", "1024", "no:unknown setting: no_such_value"}, {"set", "faceterminvgrid", "1024", "no:unknown setting: faceterminvgrid"}, {"set", "", "1024", "no:unknown setting: "}, {"get", "FACETERMINVGRID", "", "0"}, {"undo", "", "", "no"}}},
 };
 
 inline const std::vector<Case> k_autocad0355_c2 = {
@@ -1458,7 +1458,7 @@ inline const std::vector<Case> k_autocad0353_c1 = {
     {"refuses 'other'", "mesh", {{"set", "FACETERMESHTYPE", "legacy", "ok"}, {"set", "FACETERMESHTYPE", "other", "no:FACETERMESHTYPE: expected one of mesh, legacy"}, {"get", "FACETERMESHTYPE", "", "legacy"}, {"undo", "", "", "yes"}, {"get", "FACETERMESHTYPE", "", "mesh"}, {"undo", "", "", "no"}}},
     {"refuses 'mes'", "mesh", {{"set", "FACETERMESHTYPE", "legacy", "ok"}, {"set", "FACETERMESHTYPE", "mes", "no:FACETERMESHTYPE: expected one of mesh, legacy"}, {"get", "FACETERMESHTYPE", "", "legacy"}, {"undo", "", "", "yes"}, {"get", "FACETERMESHTYPE", "", "mesh"}, {"undo", "", "", "no"}}},
     {"refuses 'meshx'", "mesh", {{"set", "FACETERMESHTYPE", "legacy", "ok"}, {"set", "FACETERMESHTYPE", "meshx", "no:FACETERMESHTYPE: expected one of mesh, legacy"}, {"get", "FACETERMESHTYPE", "", "legacy"}, {"undo", "", "", "yes"}, {"get", "FACETERMESHTYPE", "", "mesh"}, {"undo", "", "", "no"}}},
-    {"unknown name", "mesh", {{"set", "no_such_value", "legacy", "no:unknown setting: no_such_value"}, {"set", "FACETERMESHTYPE", "legacy", "ok"}, {"set", "", "legacy", "no:unknown setting: "}, {"get", "FACETERMESHTYPE", "", "legacy"}, {"undo", "", "", "yes"}}},
+    {"unknown name", "mesh", {{"set", "no_such_value", "legacy", "no:unknown setting: no_such_value"}, {"set", "facetermeshtype", "legacy", "no:unknown setting: facetermeshtype"}, {"set", "", "legacy", "no:unknown setting: "}, {"get", "FACETERMESHTYPE", "", "mesh"}, {"undo", "", "", "no"}}},
 };
 
 inline const std::vector<Case> k_autocad0353_c2 = {
@@ -1505,7 +1505,7 @@ inline const std::vector<Case> k_autocad0534_c1 = {
     {"refuses '-'", "mesh", {{"set", "SMOOTHMESHGRID", "0", "ok"}, {"set", "SMOOTHMESHGRID", "-", "no:SMOOTHMESHGRID: expected a whole number from 0 to 4"}, {"get", "SMOOTHMESHGRID", "", "0"}, {"undo", "", "", "yes"}, {"get", "SMOOTHMESHGRID", "", "3"}, {"undo", "", "", "no"}}},
     {"refuses '--1'", "mesh", {{"set", "SMOOTHMESHGRID", "0", "ok"}, {"set", "SMOOTHMESHGRID", "--1", "no:SMOOTHMESHGRID: expected a whole number from 0 to 4"}, {"get", "SMOOTHMESHGRID", "", "0"}, {"undo", "", "", "yes"}, {"get", "SMOOTHMESHGRID", "", "3"}, {"undo", "", "", "no"}}},
     {"refuses '-0000000000'", "mesh", {{"set", "SMOOTHMESHGRID", "0", "ok"}, {"set", "SMOOTHMESHGRID", "-0000000000", "no:SMOOTHMESHGRID: expected a whole number from 0 to 4"}, {"get", "SMOOTHMESHGRID", "", "0"}, {"undo", "", "", "yes"}, {"get", "SMOOTHMESHGRID", "", "3"}, {"undo", "", "", "no"}}},
-    {"unknown name", "mesh", {{"set", "no_such_value", "0", "no:unknown setting: no_such_value"}, {"set", "SMOOTHMESHGRID", "0", "ok"}, {"set", "", "0", "no:unknown setting: "}, {"get", "SMOOTHMESHGRID", "", "0"}, {"undo", "", "", "yes"}}},
+    {"unknown name", "mesh", {{"set", "no_such_value", "0", "no:unknown setting: no_such_value"}, {"set", "smoothmeshgrid", "0", "no:unknown setting: smoothmeshgrid"}, {"set", "", "0", "no:unknown setting: "}, {"get", "SMOOTHMESHGRID", "", "3"}, {"undo", "", "", "no"}}},
 };
 
 inline const std::vector<Case> k_autocad0534_c2 = {
@@ -1551,7 +1551,7 @@ inline const std::vector<Case> k_autocad0535_c1 = {
     {"refuses '-'", "mesh", {{"set", "SMOOTHMESHMAXFACE", "1", "ok"}, {"set", "SMOOTHMESHMAXFACE", "-", "no:SMOOTHMESHMAXFACE: expected a whole number from 1 to 10000000"}, {"get", "SMOOTHMESHMAXFACE", "", "1"}, {"undo", "", "", "yes"}, {"get", "SMOOTHMESHMAXFACE", "", "1000000"}, {"undo", "", "", "no"}}},
     {"refuses '--1'", "mesh", {{"set", "SMOOTHMESHMAXFACE", "1", "ok"}, {"set", "SMOOTHMESHMAXFACE", "--1", "no:SMOOTHMESHMAXFACE: expected a whole number from 1 to 10000000"}, {"get", "SMOOTHMESHMAXFACE", "", "1"}, {"undo", "", "", "yes"}, {"get", "SMOOTHMESHMAXFACE", "", "1000000"}, {"undo", "", "", "no"}}},
     {"refuses '-0000000000'", "mesh", {{"set", "SMOOTHMESHMAXFACE", "1", "ok"}, {"set", "SMOOTHMESHMAXFACE", "-0000000000", "no:SMOOTHMESHMAXFACE: expected a whole number from 1 to 10000000"}, {"get", "SMOOTHMESHMAXFACE", "", "1"}, {"undo", "", "", "yes"}, {"get", "SMOOTHMESHMAXFACE", "", "1000000"}, {"undo", "", "", "no"}}},
-    {"unknown name", "mesh", {{"set", "no_such_value", "1", "no:unknown setting: no_such_value"}, {"set", "SMOOTHMESHMAXFACE", "1", "ok"}, {"set", "", "1", "no:unknown setting: "}, {"get", "SMOOTHMESHMAXFACE", "", "1"}, {"undo", "", "", "yes"}}},
+    {"unknown name", "mesh", {{"set", "no_such_value", "1", "no:unknown setting: no_such_value"}, {"set", "smoothmeshmaxface", "1", "no:unknown setting: smoothmeshmaxface"}, {"set", "", "1", "no:unknown setting: "}, {"get", "SMOOTHMESHMAXFACE", "", "1000000"}, {"undo", "", "", "no"}}},
 };
 
 inline const std::vector<Case> k_autocad0535_c2 = {
@@ -1608,7 +1608,7 @@ inline const std::vector<Case> k_autocad0424_c1 = {
     {"refuses '1e'", "mesh", {{"set", "LOFTANG1", "0", "ok"}, {"set", "LOFTANG1", "1e", "no:LOFTANG1: expected a number from 0 to 360"}, {"get", "LOFTANG1", "", "0"}, {"undo", "", "", "yes"}, {"get", "LOFTANG1", "", "90"}, {"undo", "", "", "no"}}},
     {"refuses '--1'", "mesh", {{"set", "LOFTANG1", "0", "ok"}, {"set", "LOFTANG1", "--1", "no:LOFTANG1: expected a number from 0 to 360"}, {"get", "LOFTANG1", "", "0"}, {"undo", "", "", "yes"}, {"get", "LOFTANG1", "", "90"}, {"undo", "", "", "no"}}},
     {"refuses '1e999'", "mesh", {{"set", "LOFTANG1", "0", "ok"}, {"set", "LOFTANG1", "1e999", "no:LOFTANG1: expected a number from 0 to 360"}, {"get", "LOFTANG1", "", "0"}, {"undo", "", "", "yes"}, {"get", "LOFTANG1", "", "90"}, {"undo", "", "", "no"}}},
-    {"unknown name", "mesh", {{"set", "no_such_value", "0", "no:unknown setting: no_such_value"}, {"set", "LOFTANG1", "0", "ok"}, {"set", "", "0", "no:unknown setting: "}, {"get", "LOFTANG1", "", "0"}, {"undo", "", "", "yes"}}},
+    {"unknown name", "mesh", {{"set", "no_such_value", "0", "no:unknown setting: no_such_value"}, {"set", "loftang1", "0", "no:unknown setting: loftang1"}, {"set", "", "0", "no:unknown setting: "}, {"get", "LOFTANG1", "", "90"}, {"undo", "", "", "no"}}},
 };
 
 inline const std::vector<Case> k_autocad0424_c2 = {
@@ -1665,7 +1665,7 @@ inline const std::vector<Case> k_autocad0425_c1 = {
     {"refuses '1e'", "mesh", {{"set", "LOFTANG2", "0", "ok"}, {"set", "LOFTANG2", "1e", "no:LOFTANG2: expected a number from 0 to 360"}, {"get", "LOFTANG2", "", "0"}, {"undo", "", "", "yes"}, {"get", "LOFTANG2", "", "90"}, {"undo", "", "", "no"}}},
     {"refuses '--1'", "mesh", {{"set", "LOFTANG2", "0", "ok"}, {"set", "LOFTANG2", "--1", "no:LOFTANG2: expected a number from 0 to 360"}, {"get", "LOFTANG2", "", "0"}, {"undo", "", "", "yes"}, {"get", "LOFTANG2", "", "90"}, {"undo", "", "", "no"}}},
     {"refuses '1e999'", "mesh", {{"set", "LOFTANG2", "0", "ok"}, {"set", "LOFTANG2", "1e999", "no:LOFTANG2: expected a number from 0 to 360"}, {"get", "LOFTANG2", "", "0"}, {"undo", "", "", "yes"}, {"get", "LOFTANG2", "", "90"}, {"undo", "", "", "no"}}},
-    {"unknown name", "mesh", {{"set", "no_such_value", "0", "no:unknown setting: no_such_value"}, {"set", "LOFTANG2", "0", "ok"}, {"set", "", "0", "no:unknown setting: "}, {"get", "LOFTANG2", "", "0"}, {"undo", "", "", "yes"}}},
+    {"unknown name", "mesh", {{"set", "no_such_value", "0", "no:unknown setting: no_such_value"}, {"set", "loftang2", "0", "no:unknown setting: loftang2"}, {"set", "", "0", "no:unknown setting: "}, {"get", "LOFTANG2", "", "90"}, {"undo", "", "", "no"}}},
 };
 
 inline const std::vector<Case> k_autocad0425_c2 = {
@@ -1713,7 +1713,7 @@ inline const std::vector<Case> k_autocad0276_c1 = {
     {"refuses '-'", "dimension", {{"set", "DIMALTTZ", "15", "ok"}, {"set", "DIMALTTZ", "-", "no:DIMALTTZ: expected a whole number from 0 to 15"}, {"get", "DIMALTTZ", "", "15"}, {"undo", "", "", "yes"}, {"get", "DIMALTTZ", "", "0"}, {"undo", "", "", "no"}}},
     {"refuses '--1'", "dimension", {{"set", "DIMALTTZ", "15", "ok"}, {"set", "DIMALTTZ", "--1", "no:DIMALTTZ: expected a whole number from 0 to 15"}, {"get", "DIMALTTZ", "", "15"}, {"undo", "", "", "yes"}, {"get", "DIMALTTZ", "", "0"}, {"undo", "", "", "no"}}},
     {"refuses '-0000000000'", "dimension", {{"set", "DIMALTTZ", "15", "ok"}, {"set", "DIMALTTZ", "-0000000000", "no:DIMALTTZ: expected a whole number from 0 to 15"}, {"get", "DIMALTTZ", "", "15"}, {"undo", "", "", "yes"}, {"get", "DIMALTTZ", "", "0"}, {"undo", "", "", "no"}}},
-    {"unknown name", "dimension", {{"set", "no_such_value", "15", "no:unknown setting: no_such_value"}, {"set", "DIMALTTZ", "15", "ok"}, {"set", "", "15", "no:unknown setting: "}, {"get", "DIMALTTZ", "", "15"}, {"undo", "", "", "yes"}}},
+    {"unknown name", "dimension", {{"set", "no_such_value", "15", "no:unknown setting: no_such_value"}, {"set", "dimalttz", "15", "no:unknown setting: dimalttz"}, {"set", "", "15", "no:unknown setting: "}, {"get", "DIMALTTZ", "", "0"}, {"undo", "", "", "no"}}},
 };
 
 inline const std::vector<Case> k_autocad0276_c2 = {
@@ -1758,7 +1758,7 @@ inline const std::vector<Case> k_autocad0281_c1 = {
     {"refuses '-'", "dimension", {{"set", "DIMARCSYM", "2", "ok"}, {"set", "DIMARCSYM", "-", "no:DIMARCSYM: expected a whole number from 0 to 2"}, {"get", "DIMARCSYM", "", "2"}, {"undo", "", "", "yes"}, {"get", "DIMARCSYM", "", "0"}, {"undo", "", "", "no"}}},
     {"refuses '--1'", "dimension", {{"set", "DIMARCSYM", "2", "ok"}, {"set", "DIMARCSYM", "--1", "no:DIMARCSYM: expected a whole number from 0 to 2"}, {"get", "DIMARCSYM", "", "2"}, {"undo", "", "", "yes"}, {"get", "DIMARCSYM", "", "0"}, {"undo", "", "", "no"}}},
     {"refuses '-0000000000'", "dimension", {{"set", "DIMARCSYM", "2", "ok"}, {"set", "DIMARCSYM", "-0000000000", "no:DIMARCSYM: expected a whole number from 0 to 2"}, {"get", "DIMARCSYM", "", "2"}, {"undo", "", "", "yes"}, {"get", "DIMARCSYM", "", "0"}, {"undo", "", "", "no"}}},
-    {"unknown name", "dimension", {{"set", "no_such_value", "2", "no:unknown setting: no_such_value"}, {"set", "DIMARCSYM", "2", "ok"}, {"set", "", "2", "no:unknown setting: "}, {"get", "DIMARCSYM", "", "2"}, {"undo", "", "", "yes"}}},
+    {"unknown name", "dimension", {{"set", "no_such_value", "2", "no:unknown setting: no_such_value"}, {"set", "dimarcsym", "2", "no:unknown setting: dimarcsym"}, {"set", "", "2", "no:unknown setting: "}, {"get", "DIMARCSYM", "", "0"}, {"undo", "", "", "no"}}},
 };
 
 inline const std::vector<Case> k_autocad0281_c2 = {
@@ -1804,7 +1804,7 @@ inline const std::vector<Case> k_autocad0287_c1 = {
     {"refuses '\\n'", "dimension", {{"set", "DIMBLK1", "Alpha 1", "ok"}, {"set", "DIMBLK1", "\012", "no:DIMBLK1: expected printable text of 0 to 31 characters"}, {"get", "DIMBLK1", "", "Alpha 1"}, {"undo", "", "", "yes"}, {"get", "DIMBLK1", "", ""}, {"undo", "", "", "no"}}},
     {"refuses 'cr\\rhere'", "dimension", {{"set", "DIMBLK1", "Alpha 1", "ok"}, {"set", "DIMBLK1", "cr\015here", "no:DIMBLK1: expected printable text of 0 to 31 characters"}, {"get", "DIMBLK1", "", "Alpha 1"}, {"undo", "", "", "yes"}, {"get", "DIMBLK1", "", ""}, {"undo", "", "", "no"}}},
     {"refuses 'aaaaaaaaaaaaaaaaaaaaaaaa'", "dimension", {{"set", "DIMBLK1", "Alpha 1", "ok"}, {"set", "DIMBLK1", "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\012", "no:DIMBLK1: expected printable text of 0 to 31 characters"}, {"get", "DIMBLK1", "", "Alpha 1"}, {"undo", "", "", "yes"}, {"get", "DIMBLK1", "", ""}, {"undo", "", "", "no"}}},
-    {"unknown name", "dimension", {{"set", "no_such_value", "Alpha 1", "no:unknown setting: no_such_value"}, {"set", "DIMBLK1", "Alpha 1", "ok"}, {"set", "", "Alpha 1", "no:unknown setting: "}, {"get", "DIMBLK1", "", "Alpha 1"}, {"undo", "", "", "yes"}}},
+    {"unknown name", "dimension", {{"set", "no_such_value", "Alpha 1", "no:unknown setting: no_such_value"}, {"set", "dimblk1", "Alpha 1", "no:unknown setting: dimblk1"}, {"set", "", "Alpha 1", "no:unknown setting: "}, {"get", "DIMBLK1", "", ""}, {"undo", "", "", "no"}}},
 };
 
 inline const std::vector<Case> k_autocad0287_c2 = {
@@ -1855,7 +1855,7 @@ inline const std::vector<Case> k_autocad0288_c1 = {
     {"refuses '\\n'", "dimension", {{"set", "DIMBLK2", "Alpha 1", "ok"}, {"set", "DIMBLK2", "\012", "no:DIMBLK2: expected printable text of 0 to 31 characters"}, {"get", "DIMBLK2", "", "Alpha 1"}, {"undo", "", "", "yes"}, {"get", "DIMBLK2", "", ""}, {"undo", "", "", "no"}}},
     {"refuses 'cr\\rhere'", "dimension", {{"set", "DIMBLK2", "Alpha 1", "ok"}, {"set", "DIMBLK2", "cr\015here", "no:DIMBLK2: expected printable text of 0 to 31 characters"}, {"get", "DIMBLK2", "", "Alpha 1"}, {"undo", "", "", "yes"}, {"get", "DIMBLK2", "", ""}, {"undo", "", "", "no"}}},
     {"refuses 'aaaaaaaaaaaaaaaaaaaaaaaa'", "dimension", {{"set", "DIMBLK2", "Alpha 1", "ok"}, {"set", "DIMBLK2", "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\012", "no:DIMBLK2: expected printable text of 0 to 31 characters"}, {"get", "DIMBLK2", "", "Alpha 1"}, {"undo", "", "", "yes"}, {"get", "DIMBLK2", "", ""}, {"undo", "", "", "no"}}},
-    {"unknown name", "dimension", {{"set", "no_such_value", "Alpha 1", "no:unknown setting: no_such_value"}, {"set", "DIMBLK2", "Alpha 1", "ok"}, {"set", "", "Alpha 1", "no:unknown setting: "}, {"get", "DIMBLK2", "", "Alpha 1"}, {"undo", "", "", "yes"}}},
+    {"unknown name", "dimension", {{"set", "no_such_value", "Alpha 1", "no:unknown setting: no_such_value"}, {"set", "dimblk2", "Alpha 1", "no:unknown setting: dimblk2"}, {"set", "", "Alpha 1", "no:unknown setting: "}, {"get", "DIMBLK2", "", ""}, {"undo", "", "", "no"}}},
 };
 
 inline const std::vector<Case> k_autocad0288_c2 = {
@@ -1916,7 +1916,7 @@ inline const std::vector<Case> k_autocad0293_c1 = {
     {"refuses '1e'", "dimension", {{"set", "DIMDLE", "1000", "ok"}, {"set", "DIMDLE", "1e", "no:DIMDLE: expected a number from 0 to 1000"}, {"get", "DIMDLE", "", "1000"}, {"undo", "", "", "yes"}, {"get", "DIMDLE", "", "0"}, {"undo", "", "", "no"}}},
     {"refuses '--1'", "dimension", {{"set", "DIMDLE", "1000", "ok"}, {"set", "DIMDLE", "--1", "no:DIMDLE: expected a number from 0 to 1000"}, {"get", "DIMDLE", "", "1000"}, {"undo", "", "", "yes"}, {"get", "DIMDLE", "", "0"}, {"undo", "", "", "no"}}},
     {"refuses '1e999'", "dimension", {{"set", "DIMDLE", "1000", "ok"}, {"set", "DIMDLE", "1e999", "no:DIMDLE: expected a number from 0 to 1000"}, {"get", "DIMDLE", "", "1000"}, {"undo", "", "", "yes"}, {"get", "DIMDLE", "", "0"}, {"undo", "", "", "no"}}},
-    {"unknown name", "dimension", {{"set", "no_such_value", "1000", "no:unknown setting: no_such_value"}, {"set", "DIMDLE", "1000", "ok"}, {"set", "", "1000", "no:unknown setting: "}, {"get", "DIMDLE", "", "1000"}, {"undo", "", "", "yes"}}},
+    {"unknown name", "dimension", {{"set", "no_such_value", "1000", "no:unknown setting: no_such_value"}, {"set", "dimdle", "1000", "no:unknown setting: dimdle"}, {"set", "", "1000", "no:unknown setting: "}, {"get", "DIMDLE", "", "0"}, {"undo", "", "", "no"}}},
 };
 
 inline const std::vector<Case> k_autocad0293_c2 = {
@@ -1962,7 +1962,7 @@ inline const std::vector<Case> k_autocad0299_c1 = {
     {"refuses '\\n'", "dimension", {{"set", "DIMLDRBLK", "Alpha 1", "ok"}, {"set", "DIMLDRBLK", "\012", "no:DIMLDRBLK: expected printable text of 0 to 31 characters"}, {"get", "DIMLDRBLK", "", "Alpha 1"}, {"undo", "", "", "yes"}, {"get", "DIMLDRBLK", "", ""}, {"undo", "", "", "no"}}},
     {"refuses 'cr\\rhere'", "dimension", {{"set", "DIMLDRBLK", "Alpha 1", "ok"}, {"set", "DIMLDRBLK", "cr\015here", "no:DIMLDRBLK: expected printable text of 0 to 31 characters"}, {"get", "DIMLDRBLK", "", "Alpha 1"}, {"undo", "", "", "yes"}, {"get", "DIMLDRBLK", "", ""}, {"undo", "", "", "no"}}},
     {"refuses 'aaaaaaaaaaaaaaaaaaaaaaaa'", "dimension", {{"set", "DIMLDRBLK", "Alpha 1", "ok"}, {"set", "DIMLDRBLK", "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\012", "no:DIMLDRBLK: expected printable text of 0 to 31 characters"}, {"get", "DIMLDRBLK", "", "Alpha 1"}, {"undo", "", "", "yes"}, {"get", "DIMLDRBLK", "", ""}, {"undo", "", "", "no"}}},
-    {"unknown name", "dimension", {{"set", "no_such_value", "Alpha 1", "no:unknown setting: no_such_value"}, {"set", "DIMLDRBLK", "Alpha 1", "ok"}, {"set", "", "Alpha 1", "no:unknown setting: "}, {"get", "DIMLDRBLK", "", "Alpha 1"}, {"undo", "", "", "yes"}}},
+    {"unknown name", "dimension", {{"set", "no_such_value", "Alpha 1", "no:unknown setting: no_such_value"}, {"set", "dimldrblk", "Alpha 1", "no:unknown setting: dimldrblk"}, {"set", "", "Alpha 1", "no:unknown setting: "}, {"get", "DIMLDRBLK", "", ""}, {"undo", "", "", "no"}}},
 };
 
 inline const std::vector<Case> k_autocad0299_c2 = {
@@ -2015,7 +2015,7 @@ inline const std::vector<Case> k_autocad0304_c1 = {
     {"refuses '-'", "dimension", {{"set", "DIMLWD", "-3", "ok"}, {"set", "DIMLWD", "-", "no:DIMLWD: expected a whole number from -3 to 211"}, {"get", "DIMLWD", "", "-3"}, {"undo", "", "", "yes"}, {"get", "DIMLWD", "", "-2"}, {"undo", "", "", "no"}}},
     {"refuses '--1'", "dimension", {{"set", "DIMLWD", "-3", "ok"}, {"set", "DIMLWD", "--1", "no:DIMLWD: expected a whole number from -3 to 211"}, {"get", "DIMLWD", "", "-3"}, {"undo", "", "", "yes"}, {"get", "DIMLWD", "", "-2"}, {"undo", "", "", "no"}}},
     {"refuses '-0000000000'", "dimension", {{"set", "DIMLWD", "-3", "ok"}, {"set", "DIMLWD", "-0000000000", "no:DIMLWD: expected a whole number from -3 to 211"}, {"get", "DIMLWD", "", "-3"}, {"undo", "", "", "yes"}, {"get", "DIMLWD", "", "-2"}, {"undo", "", "", "no"}}},
-    {"unknown name", "dimension", {{"set", "no_such_value", "-3", "no:unknown setting: no_such_value"}, {"set", "DIMLWD", "-3", "ok"}, {"set", "", "-3", "no:unknown setting: "}, {"get", "DIMLWD", "", "-3"}, {"undo", "", "", "yes"}}},
+    {"unknown name", "dimension", {{"set", "no_such_value", "-3", "no:unknown setting: no_such_value"}, {"set", "dimlwd", "-3", "no:unknown setting: dimlwd"}, {"set", "", "-3", "no:unknown setting: "}, {"get", "DIMLWD", "", "-2"}, {"undo", "", "", "no"}}},
 };
 
 inline const std::vector<Case> k_autocad0304_c2 = {
@@ -2063,7 +2063,7 @@ inline const std::vector<Case> k_autocad0305_c1 = {
     {"refuses '-'", "dimension", {{"set", "DIMLWE", "-3", "ok"}, {"set", "DIMLWE", "-", "no:DIMLWE: expected a whole number from -3 to 211"}, {"get", "DIMLWE", "", "-3"}, {"undo", "", "", "yes"}, {"get", "DIMLWE", "", "-2"}, {"undo", "", "", "no"}}},
     {"refuses '--1'", "dimension", {{"set", "DIMLWE", "-3", "ok"}, {"set", "DIMLWE", "--1", "no:DIMLWE: expected a whole number from -3 to 211"}, {"get", "DIMLWE", "", "-3"}, {"undo", "", "", "yes"}, {"get", "DIMLWE", "", "-2"}, {"undo", "", "", "no"}}},
     {"refuses '-0000000000'", "dimension", {{"set", "DIMLWE", "-3", "ok"}, {"set", "DIMLWE", "-0000000000", "no:DIMLWE: expected a whole number from -3 to 211"}, {"get", "DIMLWE", "", "-3"}, {"undo", "", "", "yes"}, {"get", "DIMLWE", "", "-2"}, {"undo", "", "", "no"}}},
-    {"unknown name", "dimension", {{"set", "no_such_value", "-3", "no:unknown setting: no_such_value"}, {"set", "DIMLWE", "-3", "ok"}, {"set", "", "-3", "no:unknown setting: "}, {"get", "DIMLWE", "", "-3"}, {"undo", "", "", "yes"}}},
+    {"unknown name", "dimension", {{"set", "no_such_value", "-3", "no:unknown setting: no_such_value"}, {"set", "dimlwe", "-3", "no:unknown setting: dimlwe"}, {"set", "", "-3", "no:unknown setting: "}, {"get", "DIMLWE", "", "-2"}, {"undo", "", "", "no"}}},
 };
 
 inline const std::vector<Case> k_autocad0305_c2 = {
@@ -2107,7 +2107,7 @@ inline const std::vector<Case> k_autocad0307_c1 = {
     {"refuses '-'", "dimension", {{"set", "DIMSAH", "1", "ok"}, {"set", "DIMSAH", "-", "no:DIMSAH: expected a whole number from 0 to 1"}, {"get", "DIMSAH", "", "1"}, {"undo", "", "", "yes"}, {"get", "DIMSAH", "", "0"}, {"undo", "", "", "no"}}},
     {"refuses '--1'", "dimension", {{"set", "DIMSAH", "1", "ok"}, {"set", "DIMSAH", "--1", "no:DIMSAH: expected a whole number from 0 to 1"}, {"get", "DIMSAH", "", "1"}, {"undo", "", "", "yes"}, {"get", "DIMSAH", "", "0"}, {"undo", "", "", "no"}}},
     {"refuses '-0000000000'", "dimension", {{"set", "DIMSAH", "1", "ok"}, {"set", "DIMSAH", "-0000000000", "no:DIMSAH: expected a whole number from 0 to 1"}, {"get", "DIMSAH", "", "1"}, {"undo", "", "", "yes"}, {"get", "DIMSAH", "", "0"}, {"undo", "", "", "no"}}},
-    {"unknown name", "dimension", {{"set", "no_such_value", "1", "no:unknown setting: no_such_value"}, {"set", "DIMSAH", "1", "ok"}, {"set", "", "1", "no:unknown setting: "}, {"get", "DIMSAH", "", "1"}, {"undo", "", "", "yes"}}},
+    {"unknown name", "dimension", {{"set", "no_such_value", "1", "no:unknown setting: no_such_value"}, {"set", "dimsah", "1", "no:unknown setting: dimsah"}, {"set", "", "1", "no:unknown setting: "}, {"get", "DIMSAH", "", "0"}, {"undo", "", "", "no"}}},
 };
 
 inline const std::vector<Case> k_autocad0307_c2 = {
@@ -2151,7 +2151,7 @@ inline const std::vector<Case> k_autocad0325_c1 = {
     {"refuses '-'", "dimension", {{"set", "DIMUPT", "1", "ok"}, {"set", "DIMUPT", "-", "no:DIMUPT: expected a whole number from 0 to 1"}, {"get", "DIMUPT", "", "1"}, {"undo", "", "", "yes"}, {"get", "DIMUPT", "", "0"}, {"undo", "", "", "no"}}},
     {"refuses '--1'", "dimension", {{"set", "DIMUPT", "1", "ok"}, {"set", "DIMUPT", "--1", "no:DIMUPT: expected a whole number from 0 to 1"}, {"get", "DIMUPT", "", "1"}, {"undo", "", "", "yes"}, {"get", "DIMUPT", "", "0"}, {"undo", "", "", "no"}}},
     {"refuses '-0000000000'", "dimension", {{"set", "DIMUPT", "1", "ok"}, {"set", "DIMUPT", "-0000000000", "no:DIMUPT: expected a whole number from 0 to 1"}, {"get", "DIMUPT", "", "1"}, {"undo", "", "", "yes"}, {"get", "DIMUPT", "", "0"}, {"undo", "", "", "no"}}},
-    {"unknown name", "dimension", {{"set", "no_such_value", "1", "no:unknown setting: no_such_value"}, {"set", "DIMUPT", "1", "ok"}, {"set", "", "1", "no:unknown setting: "}, {"get", "DIMUPT", "", "1"}, {"undo", "", "", "yes"}}},
+    {"unknown name", "dimension", {{"set", "no_such_value", "1", "no:unknown setting: no_such_value"}, {"set", "dimupt", "1", "no:unknown setting: dimupt"}, {"set", "", "1", "no:unknown setting: "}, {"get", "DIMUPT", "", "0"}, {"undo", "", "", "no"}}},
 };
 
 inline const std::vector<Case> k_autocad0325_c2 = {
@@ -2199,7 +2199,7 @@ inline const std::vector<Case> k_autocad0529_c1 = {
     {"refuses '-'", "interface", {{"set", "SHORTCUTMENUDURATION", "0", "ok"}, {"set", "SHORTCUTMENUDURATION", "-", "no:SHORTCUTMENUDURATION: expected a whole number from 0 to 10000"}, {"get", "SHORTCUTMENUDURATION", "", "0"}, {"undo", "", "", "yes"}, {"get", "SHORTCUTMENUDURATION", "", "250"}, {"undo", "", "", "no"}}},
     {"refuses '--1'", "interface", {{"set", "SHORTCUTMENUDURATION", "0", "ok"}, {"set", "SHORTCUTMENUDURATION", "--1", "no:SHORTCUTMENUDURATION: expected a whole number from 0 to 10000"}, {"get", "SHORTCUTMENUDURATION", "", "0"}, {"undo", "", "", "yes"}, {"get", "SHORTCUTMENUDURATION", "", "250"}, {"undo", "", "", "no"}}},
     {"refuses '-0000000000'", "interface", {{"set", "SHORTCUTMENUDURATION", "0", "ok"}, {"set", "SHORTCUTMENUDURATION", "-0000000000", "no:SHORTCUTMENUDURATION: expected a whole number from 0 to 10000"}, {"get", "SHORTCUTMENUDURATION", "", "0"}, {"undo", "", "", "yes"}, {"get", "SHORTCUTMENUDURATION", "", "250"}, {"undo", "", "", "no"}}},
-    {"unknown name", "interface", {{"set", "no_such_value", "0", "no:unknown setting: no_such_value"}, {"set", "SHORTCUTMENUDURATION", "0", "ok"}, {"set", "", "0", "no:unknown setting: "}, {"get", "SHORTCUTMENUDURATION", "", "0"}, {"undo", "", "", "yes"}}},
+    {"unknown name", "interface", {{"set", "no_such_value", "0", "no:unknown setting: no_such_value"}, {"set", "shortcutmenuduration", "0", "no:unknown setting: shortcutmenuduration"}, {"set", "", "0", "no:unknown setting: "}, {"get", "SHORTCUTMENUDURATION", "", "250"}, {"undo", "", "", "no"}}},
 };
 
 inline const std::vector<Case> k_autocad0529_c2 = {
@@ -2243,7 +2243,7 @@ inline const std::vector<Case> k_autocad0572_c1 = {
     {"refuses '-'", "interface", {{"set", "TRAYICONS", "0", "ok"}, {"set", "TRAYICONS", "-", "no:TRAYICONS: expected a whole number from 0 to 1"}, {"get", "TRAYICONS", "", "0"}, {"undo", "", "", "yes"}, {"get", "TRAYICONS", "", "1"}, {"undo", "", "", "no"}}},
     {"refuses '--1'", "interface", {{"set", "TRAYICONS", "0", "ok"}, {"set", "TRAYICONS", "--1", "no:TRAYICONS: expected a whole number from 0 to 1"}, {"get", "TRAYICONS", "", "0"}, {"undo", "", "", "yes"}, {"get", "TRAYICONS", "", "1"}, {"undo", "", "", "no"}}},
     {"refuses '-0000000000'", "interface", {{"set", "TRAYICONS", "0", "ok"}, {"set", "TRAYICONS", "-0000000000", "no:TRAYICONS: expected a whole number from 0 to 1"}, {"get", "TRAYICONS", "", "0"}, {"undo", "", "", "yes"}, {"get", "TRAYICONS", "", "1"}, {"undo", "", "", "no"}}},
-    {"unknown name", "interface", {{"set", "no_such_value", "0", "no:unknown setting: no_such_value"}, {"set", "TRAYICONS", "0", "ok"}, {"set", "", "0", "no:unknown setting: "}, {"get", "TRAYICONS", "", "0"}, {"undo", "", "", "yes"}}},
+    {"unknown name", "interface", {{"set", "no_such_value", "0", "no:unknown setting: no_such_value"}, {"set", "trayicons", "0", "no:unknown setting: trayicons"}, {"set", "", "0", "no:unknown setting: "}, {"get", "TRAYICONS", "", "1"}, {"undo", "", "", "no"}}},
 };
 
 inline const std::vector<Case> k_autocad0572_c2 = {
@@ -2287,7 +2287,7 @@ inline const std::vector<Case> k_autocad0573_c1 = {
     {"refuses '-'", "interface", {{"set", "TRAYNOTIFY", "0", "ok"}, {"set", "TRAYNOTIFY", "-", "no:TRAYNOTIFY: expected a whole number from 0 to 1"}, {"get", "TRAYNOTIFY", "", "0"}, {"undo", "", "", "yes"}, {"get", "TRAYNOTIFY", "", "1"}, {"undo", "", "", "no"}}},
     {"refuses '--1'", "interface", {{"set", "TRAYNOTIFY", "0", "ok"}, {"set", "TRAYNOTIFY", "--1", "no:TRAYNOTIFY: expected a whole number from 0 to 1"}, {"get", "TRAYNOTIFY", "", "0"}, {"undo", "", "", "yes"}, {"get", "TRAYNOTIFY", "", "1"}, {"undo", "", "", "no"}}},
     {"refuses '-0000000000'", "interface", {{"set", "TRAYNOTIFY", "0", "ok"}, {"set", "TRAYNOTIFY", "-0000000000", "no:TRAYNOTIFY: expected a whole number from 0 to 1"}, {"get", "TRAYNOTIFY", "", "0"}, {"undo", "", "", "yes"}, {"get", "TRAYNOTIFY", "", "1"}, {"undo", "", "", "no"}}},
-    {"unknown name", "interface", {{"set", "no_such_value", "0", "no:unknown setting: no_such_value"}, {"set", "TRAYNOTIFY", "0", "ok"}, {"set", "", "0", "no:unknown setting: "}, {"get", "TRAYNOTIFY", "", "0"}, {"undo", "", "", "yes"}}},
+    {"unknown name", "interface", {{"set", "no_such_value", "0", "no:unknown setting: no_such_value"}, {"set", "traynotify", "0", "no:unknown setting: traynotify"}, {"set", "", "0", "no:unknown setting: "}, {"get", "TRAYNOTIFY", "", "1"}, {"undo", "", "", "no"}}},
 };
 
 inline const std::vector<Case> k_autocad0573_c2 = {
@@ -2334,7 +2334,7 @@ inline const std::vector<Case> k_autocad0574_c1 = {
     {"refuses '-'", "interface", {{"set", "TRAYTIMEOUT", "10", "ok"}, {"set", "TRAYTIMEOUT", "-", "no:TRAYTIMEOUT: expected a whole number from 0 to 10"}, {"get", "TRAYTIMEOUT", "", "10"}, {"undo", "", "", "yes"}, {"get", "TRAYTIMEOUT", "", "0"}, {"undo", "", "", "no"}}},
     {"refuses '--1'", "interface", {{"set", "TRAYTIMEOUT", "10", "ok"}, {"set", "TRAYTIMEOUT", "--1", "no:TRAYTIMEOUT: expected a whole number from 0 to 10"}, {"get", "TRAYTIMEOUT", "", "10"}, {"undo", "", "", "yes"}, {"get", "TRAYTIMEOUT", "", "0"}, {"undo", "", "", "no"}}},
     {"refuses '-0000000000'", "interface", {{"set", "TRAYTIMEOUT", "10", "ok"}, {"set", "TRAYTIMEOUT", "-0000000000", "no:TRAYTIMEOUT: expected a whole number from 0 to 10"}, {"get", "TRAYTIMEOUT", "", "10"}, {"undo", "", "", "yes"}, {"get", "TRAYTIMEOUT", "", "0"}, {"undo", "", "", "no"}}},
-    {"unknown name", "interface", {{"set", "no_such_value", "10", "no:unknown setting: no_such_value"}, {"set", "TRAYTIMEOUT", "10", "ok"}, {"set", "", "10", "no:unknown setting: "}, {"get", "TRAYTIMEOUT", "", "10"}, {"undo", "", "", "yes"}}},
+    {"unknown name", "interface", {{"set", "no_such_value", "10", "no:unknown setting: no_such_value"}, {"set", "traytimeout", "10", "no:unknown setting: traytimeout"}, {"set", "", "10", "no:unknown setting: "}, {"get", "TRAYTIMEOUT", "", "0"}, {"undo", "", "", "no"}}},
 };
 
 inline const std::vector<Case> k_autocad0574_c2 = {
@@ -2378,7 +2378,7 @@ inline const std::vector<Case> k_autocad0566_c1 = {
     {"refuses '-'", "interface", {{"set", "TOOLTIPMERGE", "1", "ok"}, {"set", "TOOLTIPMERGE", "-", "no:TOOLTIPMERGE: expected a whole number from 0 to 1"}, {"get", "TOOLTIPMERGE", "", "1"}, {"undo", "", "", "yes"}, {"get", "TOOLTIPMERGE", "", "0"}, {"undo", "", "", "no"}}},
     {"refuses '--1'", "interface", {{"set", "TOOLTIPMERGE", "1", "ok"}, {"set", "TOOLTIPMERGE", "--1", "no:TOOLTIPMERGE: expected a whole number from 0 to 1"}, {"get", "TOOLTIPMERGE", "", "1"}, {"undo", "", "", "yes"}, {"get", "TOOLTIPMERGE", "", "0"}, {"undo", "", "", "no"}}},
     {"refuses '-0000000000'", "interface", {{"set", "TOOLTIPMERGE", "1", "ok"}, {"set", "TOOLTIPMERGE", "-0000000000", "no:TOOLTIPMERGE: expected a whole number from 0 to 1"}, {"get", "TOOLTIPMERGE", "", "1"}, {"undo", "", "", "yes"}, {"get", "TOOLTIPMERGE", "", "0"}, {"undo", "", "", "no"}}},
-    {"unknown name", "interface", {{"set", "no_such_value", "1", "no:unknown setting: no_such_value"}, {"set", "TOOLTIPMERGE", "1", "ok"}, {"set", "", "1", "no:unknown setting: "}, {"get", "TOOLTIPMERGE", "", "1"}, {"undo", "", "", "yes"}}},
+    {"unknown name", "interface", {{"set", "no_such_value", "1", "no:unknown setting: no_such_value"}, {"set", "tooltipmerge", "1", "no:unknown setting: tooltipmerge"}, {"set", "", "1", "no:unknown setting: "}, {"get", "TOOLTIPMERGE", "", "0"}, {"undo", "", "", "no"}}},
 };
 
 inline const std::vector<Case> k_autocad0566_c2 = {
@@ -2422,7 +2422,7 @@ inline const std::vector<Case> k_autocad0561_c1 = {
     {"refuses '-'", "interface", {{"set", "TEMPOVERRIDES", "0", "ok"}, {"set", "TEMPOVERRIDES", "-", "no:TEMPOVERRIDES: expected a whole number from 0 to 1"}, {"get", "TEMPOVERRIDES", "", "0"}, {"undo", "", "", "yes"}, {"get", "TEMPOVERRIDES", "", "1"}, {"undo", "", "", "no"}}},
     {"refuses '--1'", "interface", {{"set", "TEMPOVERRIDES", "0", "ok"}, {"set", "TEMPOVERRIDES", "--1", "no:TEMPOVERRIDES: expected a whole number from 0 to 1"}, {"get", "TEMPOVERRIDES", "", "0"}, {"undo", "", "", "yes"}, {"get", "TEMPOVERRIDES", "", "1"}, {"undo", "", "", "no"}}},
     {"refuses '-0000000000'", "interface", {{"set", "TEMPOVERRIDES", "0", "ok"}, {"set", "TEMPOVERRIDES", "-0000000000", "no:TEMPOVERRIDES: expected a whole number from 0 to 1"}, {"get", "TEMPOVERRIDES", "", "0"}, {"undo", "", "", "yes"}, {"get", "TEMPOVERRIDES", "", "1"}, {"undo", "", "", "no"}}},
-    {"unknown name", "interface", {{"set", "no_such_value", "0", "no:unknown setting: no_such_value"}, {"set", "TEMPOVERRIDES", "0", "ok"}, {"set", "", "0", "no:unknown setting: "}, {"get", "TEMPOVERRIDES", "", "0"}, {"undo", "", "", "yes"}}},
+    {"unknown name", "interface", {{"set", "no_such_value", "0", "no:unknown setting: no_such_value"}, {"set", "tempoverrides", "0", "no:unknown setting: tempoverrides"}, {"set", "", "0", "no:unknown setting: "}, {"get", "TEMPOVERRIDES", "", "1"}, {"undo", "", "", "no"}}},
 };
 
 inline const std::vector<Case> k_autocad0561_c2 = {
@@ -2467,7 +2467,7 @@ inline const std::vector<Case> k_autocad0359_c1 = {
     {"refuses '-'", "interface", {{"set", "FILETABPREVIEW", "0", "ok"}, {"set", "FILETABPREVIEW", "-", "no:FILETABPREVIEW: expected a whole number from 0 to 2"}, {"get", "FILETABPREVIEW", "", "0"}, {"undo", "", "", "yes"}, {"get", "FILETABPREVIEW", "", "1"}, {"undo", "", "", "no"}}},
     {"refuses '--1'", "interface", {{"set", "FILETABPREVIEW", "0", "ok"}, {"set", "FILETABPREVIEW", "--1", "no:FILETABPREVIEW: expected a whole number from 0 to 2"}, {"get", "FILETABPREVIEW", "", "0"}, {"undo", "", "", "yes"}, {"get", "FILETABPREVIEW", "", "1"}, {"undo", "", "", "no"}}},
     {"refuses '-0000000000'", "interface", {{"set", "FILETABPREVIEW", "0", "ok"}, {"set", "FILETABPREVIEW", "-0000000000", "no:FILETABPREVIEW: expected a whole number from 0 to 2"}, {"get", "FILETABPREVIEW", "", "0"}, {"undo", "", "", "yes"}, {"get", "FILETABPREVIEW", "", "1"}, {"undo", "", "", "no"}}},
-    {"unknown name", "interface", {{"set", "no_such_value", "0", "no:unknown setting: no_such_value"}, {"set", "FILETABPREVIEW", "0", "ok"}, {"set", "", "0", "no:unknown setting: "}, {"get", "FILETABPREVIEW", "", "0"}, {"undo", "", "", "yes"}}},
+    {"unknown name", "interface", {{"set", "no_such_value", "0", "no:unknown setting: no_such_value"}, {"set", "filetabpreview", "0", "no:unknown setting: filetabpreview"}, {"set", "", "0", "no:unknown setting: "}, {"get", "FILETABPREVIEW", "", "1"}, {"undo", "", "", "no"}}},
 };
 
 inline const std::vector<Case> k_autocad0359_c2 = {
@@ -2511,7 +2511,7 @@ inline const std::vector<Case> k_autocad0360_c1 = {
     {"refuses '-'", "interface", {{"set", "FILETABTHUMBHOVER", "0", "ok"}, {"set", "FILETABTHUMBHOVER", "-", "no:FILETABTHUMBHOVER: expected a whole number from 0 to 1"}, {"get", "FILETABTHUMBHOVER", "", "0"}, {"undo", "", "", "yes"}, {"get", "FILETABTHUMBHOVER", "", "1"}, {"undo", "", "", "no"}}},
     {"refuses '--1'", "interface", {{"set", "FILETABTHUMBHOVER", "0", "ok"}, {"set", "FILETABTHUMBHOVER", "--1", "no:FILETABTHUMBHOVER: expected a whole number from 0 to 1"}, {"get", "FILETABTHUMBHOVER", "", "0"}, {"undo", "", "", "yes"}, {"get", "FILETABTHUMBHOVER", "", "1"}, {"undo", "", "", "no"}}},
     {"refuses '-0000000000'", "interface", {{"set", "FILETABTHUMBHOVER", "0", "ok"}, {"set", "FILETABTHUMBHOVER", "-0000000000", "no:FILETABTHUMBHOVER: expected a whole number from 0 to 1"}, {"get", "FILETABTHUMBHOVER", "", "0"}, {"undo", "", "", "yes"}, {"get", "FILETABTHUMBHOVER", "", "1"}, {"undo", "", "", "no"}}},
-    {"unknown name", "interface", {{"set", "no_such_value", "0", "no:unknown setting: no_such_value"}, {"set", "FILETABTHUMBHOVER", "0", "ok"}, {"set", "", "0", "no:unknown setting: "}, {"get", "FILETABTHUMBHOVER", "", "0"}, {"undo", "", "", "yes"}}},
+    {"unknown name", "interface", {{"set", "no_such_value", "0", "no:unknown setting: no_such_value"}, {"set", "filetabthumbhover", "0", "no:unknown setting: filetabthumbhover"}, {"set", "", "0", "no:unknown setting: "}, {"get", "FILETABTHUMBHOVER", "", "1"}, {"undo", "", "", "no"}}},
 };
 
 inline const std::vector<Case> k_autocad0360_c2 = {
@@ -2556,7 +2556,7 @@ inline const std::vector<Case> k_autocad0334_c1 = {
     {"refuses '-'", "interface", {{"set", "DTEXTED", "0", "ok"}, {"set", "DTEXTED", "-", "no:DTEXTED: expected a whole number from 0 to 2"}, {"get", "DTEXTED", "", "0"}, {"undo", "", "", "yes"}, {"get", "DTEXTED", "", "2"}, {"undo", "", "", "no"}}},
     {"refuses '--1'", "interface", {{"set", "DTEXTED", "0", "ok"}, {"set", "DTEXTED", "--1", "no:DTEXTED: expected a whole number from 0 to 2"}, {"get", "DTEXTED", "", "0"}, {"undo", "", "", "yes"}, {"get", "DTEXTED", "", "2"}, {"undo", "", "", "no"}}},
     {"refuses '-0000000000'", "interface", {{"set", "DTEXTED", "0", "ok"}, {"set", "DTEXTED", "-0000000000", "no:DTEXTED: expected a whole number from 0 to 2"}, {"get", "DTEXTED", "", "0"}, {"undo", "", "", "yes"}, {"get", "DTEXTED", "", "2"}, {"undo", "", "", "no"}}},
-    {"unknown name", "interface", {{"set", "no_such_value", "0", "no:unknown setting: no_such_value"}, {"set", "DTEXTED", "0", "ok"}, {"set", "", "0", "no:unknown setting: "}, {"get", "DTEXTED", "", "0"}, {"undo", "", "", "yes"}}},
+    {"unknown name", "interface", {{"set", "no_such_value", "0", "no:unknown setting: no_such_value"}, {"set", "dtexted", "0", "no:unknown setting: dtexted"}, {"set", "", "0", "no:unknown setting: "}, {"get", "DTEXTED", "", "2"}, {"undo", "", "", "no"}}},
 };
 
 inline const std::vector<Case> k_autocad0334_c2 = {
@@ -2590,7 +2590,7 @@ inline const std::vector<Case> k_autocad0337_c1 = {
     {"refuses 'other'", "interface", {{"set", "DYNPIFORMAT", "cartesian", "ok"}, {"set", "DYNPIFORMAT", "other", "no:DYNPIFORMAT: expected one of polar, cartesian"}, {"get", "DYNPIFORMAT", "", "cartesian"}, {"undo", "", "", "yes"}, {"get", "DYNPIFORMAT", "", "polar"}, {"undo", "", "", "no"}}},
     {"refuses 'pola'", "interface", {{"set", "DYNPIFORMAT", "cartesian", "ok"}, {"set", "DYNPIFORMAT", "pola", "no:DYNPIFORMAT: expected one of polar, cartesian"}, {"get", "DYNPIFORMAT", "", "cartesian"}, {"undo", "", "", "yes"}, {"get", "DYNPIFORMAT", "", "polar"}, {"undo", "", "", "no"}}},
     {"refuses 'polarx'", "interface", {{"set", "DYNPIFORMAT", "cartesian", "ok"}, {"set", "DYNPIFORMAT", "polarx", "no:DYNPIFORMAT: expected one of polar, cartesian"}, {"get", "DYNPIFORMAT", "", "cartesian"}, {"undo", "", "", "yes"}, {"get", "DYNPIFORMAT", "", "polar"}, {"undo", "", "", "no"}}},
-    {"unknown name", "interface", {{"set", "no_such_value", "cartesian", "no:unknown setting: no_such_value"}, {"set", "DYNPIFORMAT", "cartesian", "ok"}, {"set", "", "cartesian", "no:unknown setting: "}, {"get", "DYNPIFORMAT", "", "cartesian"}, {"undo", "", "", "yes"}}},
+    {"unknown name", "interface", {{"set", "no_such_value", "cartesian", "no:unknown setting: no_such_value"}, {"set", "dynpiformat", "cartesian", "no:unknown setting: dynpiformat"}, {"set", "", "cartesian", "no:unknown setting: "}, {"get", "DYNPIFORMAT", "", "polar"}, {"undo", "", "", "no"}}},
 };
 
 inline const std::vector<Case> k_autocad0337_c2 = {
@@ -2625,7 +2625,7 @@ inline const std::vector<Case> k_autocad0338_c1 = {
     {"refuses 'other'", "interface", {{"set", "DYNPIVIS", "never", "ok"}, {"set", "DYNPIVIS", "other", "no:DYNPIVIS: expected one of never, during, always"}, {"get", "DYNPIVIS", "", "never"}, {"undo", "", "", "yes"}, {"get", "DYNPIVIS", "", "during"}, {"undo", "", "", "no"}}},
     {"refuses 'neve'", "interface", {{"set", "DYNPIVIS", "never", "ok"}, {"set", "DYNPIVIS", "neve", "no:DYNPIVIS: expected one of never, during, always"}, {"get", "DYNPIVIS", "", "never"}, {"undo", "", "", "yes"}, {"get", "DYNPIVIS", "", "during"}, {"undo", "", "", "no"}}},
     {"refuses 'neverx'", "interface", {{"set", "DYNPIVIS", "never", "ok"}, {"set", "DYNPIVIS", "neverx", "no:DYNPIVIS: expected one of never, during, always"}, {"get", "DYNPIVIS", "", "never"}, {"undo", "", "", "yes"}, {"get", "DYNPIVIS", "", "during"}, {"undo", "", "", "no"}}},
-    {"unknown name", "interface", {{"set", "no_such_value", "never", "no:unknown setting: no_such_value"}, {"set", "DYNPIVIS", "never", "ok"}, {"set", "", "never", "no:unknown setting: "}, {"get", "DYNPIVIS", "", "never"}, {"undo", "", "", "yes"}}},
+    {"unknown name", "interface", {{"set", "no_such_value", "never", "no:unknown setting: no_such_value"}, {"set", "dynpivis", "never", "no:unknown setting: dynpivis"}, {"set", "", "never", "no:unknown setting: "}, {"get", "DYNPIVIS", "", "during"}, {"undo", "", "", "no"}}},
 };
 
 inline const std::vector<Case> k_autocad0338_c2 = {
@@ -2671,7 +2671,7 @@ inline const std::vector<Case> k_autocad0405_c1 = {
     {"refuses '\\n'", "names", {{"set", "INSNAME", "Alpha 1", "ok"}, {"set", "INSNAME", "\012", "no:INSNAME: expected printable text of 0 to 255 characters"}, {"get", "INSNAME", "", "Alpha 1"}, {"undo", "", "", "yes"}, {"get", "INSNAME", "", ""}, {"undo", "", "", "no"}}},
     {"refuses 'cr\\rhere'", "names", {{"set", "INSNAME", "Alpha 1", "ok"}, {"set", "INSNAME", "cr\015here", "no:INSNAME: expected printable text of 0 to 255 characters"}, {"get", "INSNAME", "", "Alpha 1"}, {"undo", "", "", "yes"}, {"get", "INSNAME", "", ""}, {"undo", "", "", "no"}}},
     {"refuses 'aaaaaaaaaaaaaaaaaaaaaaaa'", "names", {{"set", "INSNAME", "Alpha 1", "ok"}, {"set", "INSNAME", "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\012", "no:INSNAME: expected printable text of 0 to 255 characters"}, {"get", "INSNAME", "", "Alpha 1"}, {"undo", "", "", "yes"}, {"get", "INSNAME", "", ""}, {"undo", "", "", "no"}}},
-    {"unknown name", "names", {{"set", "no_such_value", "Alpha 1", "no:unknown setting: no_such_value"}, {"set", "INSNAME", "Alpha 1", "ok"}, {"set", "", "Alpha 1", "no:unknown setting: "}, {"get", "INSNAME", "", "Alpha 1"}, {"undo", "", "", "yes"}}},
+    {"unknown name", "names", {{"set", "no_such_value", "Alpha 1", "no:unknown setting: no_such_value"}, {"set", "insname", "Alpha 1", "no:unknown setting: insname"}, {"set", "", "Alpha 1", "no:unknown setting: "}, {"get", "INSNAME", "", ""}, {"undo", "", "", "no"}}},
 };
 
 inline const std::vector<Case> k_autocad0405_c2 = {
@@ -2724,7 +2724,7 @@ inline const std::vector<Case> k_autocad0240_c1 = {
     {"refuses 'cr\\rhere'", "names", {{"set", "CMATERIAL", "Alpha 1", "ok"}, {"set", "CMATERIAL", "cr\015here", "no:CMATERIAL: expected printable text of 1 to 255 characters"}, {"get", "CMATERIAL", "", "Alpha 1"}, {"undo", "", "", "yes"}, {"get", "CMATERIAL", "", "ByLayer"}, {"undo", "", "", "no"}}},
     {"refuses 'aaaaaaaaaaaaaaaaaaaaaaaa'", "names", {{"set", "CMATERIAL", "Alpha 1", "ok"}, {"set", "CMATERIAL", "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\012", "no:CMATERIAL: expected printable text of 1 to 255 characters"}, {"get", "CMATERIAL", "", "Alpha 1"}, {"undo", "", "", "yes"}, {"get", "CMATERIAL", "", "ByLayer"}, {"undo", "", "", "no"}}},
     {"refuses ''", "names", {{"set", "CMATERIAL", "Alpha 1", "ok"}, {"set", "CMATERIAL", "", "no:CMATERIAL: expected printable text of 1 to 255 characters"}, {"get", "CMATERIAL", "", "Alpha 1"}, {"undo", "", "", "yes"}, {"get", "CMATERIAL", "", "ByLayer"}, {"undo", "", "", "no"}}},
-    {"unknown name", "names", {{"set", "no_such_value", "Alpha 1", "no:unknown setting: no_such_value"}, {"set", "CMATERIAL", "Alpha 1", "ok"}, {"set", "", "Alpha 1", "no:unknown setting: "}, {"get", "CMATERIAL", "", "Alpha 1"}, {"undo", "", "", "yes"}}},
+    {"unknown name", "names", {{"set", "no_such_value", "Alpha 1", "no:unknown setting: no_such_value"}, {"set", "cmaterial", "Alpha 1", "no:unknown setting: cmaterial"}, {"set", "", "Alpha 1", "no:unknown setting: "}, {"get", "CMATERIAL", "", "ByLayer"}, {"undo", "", "", "no"}}},
 };
 
 inline const std::vector<Case> k_autocad0240_c2 = {
@@ -2777,7 +2777,7 @@ inline const std::vector<Case> k_autocad0254_c1 = {
     {"refuses 'cr\\rhere'", "names", {{"set", "CPLOTSTYLE", "Alpha 1", "ok"}, {"set", "CPLOTSTYLE", "cr\015here", "no:CPLOTSTYLE: expected printable text of 1 to 255 characters"}, {"get", "CPLOTSTYLE", "", "Alpha 1"}, {"undo", "", "", "yes"}, {"get", "CPLOTSTYLE", "", "ByColor"}, {"undo", "", "", "no"}}},
     {"refuses 'aaaaaaaaaaaaaaaaaaaaaaaa'", "names", {{"set", "CPLOTSTYLE", "Alpha 1", "ok"}, {"set", "CPLOTSTYLE", "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\012", "no:CPLOTSTYLE: expected printable text of 1 to 255 characters"}, {"get", "CPLOTSTYLE", "", "Alpha 1"}, {"undo", "", "", "yes"}, {"get", "CPLOTSTYLE", "", "ByColor"}, {"undo", "", "", "no"}}},
     {"refuses ''", "names", {{"set", "CPLOTSTYLE", "Alpha 1", "ok"}, {"set", "CPLOTSTYLE", "", "no:CPLOTSTYLE: expected printable text of 1 to 255 characters"}, {"get", "CPLOTSTYLE", "", "Alpha 1"}, {"undo", "", "", "yes"}, {"get", "CPLOTSTYLE", "", "ByColor"}, {"undo", "", "", "no"}}},
-    {"unknown name", "names", {{"set", "no_such_value", "Alpha 1", "no:unknown setting: no_such_value"}, {"set", "CPLOTSTYLE", "Alpha 1", "ok"}, {"set", "", "Alpha 1", "no:unknown setting: "}, {"get", "CPLOTSTYLE", "", "Alpha 1"}, {"undo", "", "", "yes"}}},
+    {"unknown name", "names", {{"set", "no_such_value", "Alpha 1", "no:unknown setting: no_such_value"}, {"set", "cplotstyle", "Alpha 1", "no:unknown setting: cplotstyle"}, {"set", "", "Alpha 1", "no:unknown setting: "}, {"get", "CPLOTSTYLE", "", "ByColor"}, {"undo", "", "", "no"}}},
 };
 
 inline const std::vector<Case> k_autocad0254_c2 = {
@@ -2828,7 +2828,7 @@ inline const std::vector<Case> k_autocad0500_c1 = {
     {"refuses '\\n'", "names", {{"set", "QNEWTEMPLATE", "Alpha 1", "ok"}, {"set", "QNEWTEMPLATE", "\012", "no:QNEWTEMPLATE: expected printable text of 0 to 255 characters"}, {"get", "QNEWTEMPLATE", "", "Alpha 1"}, {"undo", "", "", "yes"}, {"get", "QNEWTEMPLATE", "", ""}, {"undo", "", "", "no"}}},
     {"refuses 'cr\\rhere'", "names", {{"set", "QNEWTEMPLATE", "Alpha 1", "ok"}, {"set", "QNEWTEMPLATE", "cr\015here", "no:QNEWTEMPLATE: expected printable text of 0 to 255 characters"}, {"get", "QNEWTEMPLATE", "", "Alpha 1"}, {"undo", "", "", "yes"}, {"get", "QNEWTEMPLATE", "", ""}, {"undo", "", "", "no"}}},
     {"refuses 'aaaaaaaaaaaaaaaaaaaaaaaa'", "names", {{"set", "QNEWTEMPLATE", "Alpha 1", "ok"}, {"set", "QNEWTEMPLATE", "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\012", "no:QNEWTEMPLATE: expected printable text of 0 to 255 characters"}, {"get", "QNEWTEMPLATE", "", "Alpha 1"}, {"undo", "", "", "yes"}, {"get", "QNEWTEMPLATE", "", ""}, {"undo", "", "", "no"}}},
-    {"unknown name", "names", {{"set", "no_such_value", "Alpha 1", "no:unknown setting: no_such_value"}, {"set", "QNEWTEMPLATE", "Alpha 1", "ok"}, {"set", "", "Alpha 1", "no:unknown setting: "}, {"get", "QNEWTEMPLATE", "", "Alpha 1"}, {"undo", "", "", "yes"}}},
+    {"unknown name", "names", {{"set", "no_such_value", "Alpha 1", "no:unknown setting: no_such_value"}, {"set", "qnewtemplate", "Alpha 1", "no:unknown setting: qnewtemplate"}, {"set", "", "Alpha 1", "no:unknown setting: "}, {"get", "QNEWTEMPLATE", "", ""}, {"undo", "", "", "no"}}},
 };
 
 inline const std::vector<Case> k_autocad0500_c2 = {

@@ -25,9 +25,9 @@
    "class": "EXACT",
    "threshold": "exact text and count equality; reals compared as their canonical %.9g text; no numeric tolerance"
   },
-  "split_id": "D8-AUTOCAD-SPLITB-10001",
+  "split_id": "D8-AUTOCAD-SPLITB-9601",
   "group": "view",
-  "notes": "P2 census46 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortysix_tests.cpp, data from tools/xo/family_harness/gen_censusfortysix.py) of the kernel code ViewSettings and Table in cad2d_census46_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-AUTOCAD-SPLITB-10001; equality with the reference application's own results is not claimed."
+  "notes": "P2 census46 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortysix_tests.cpp, data from tools/xo/family_harness/gen_censusfortysix.py) of the kernel code ViewSettings and Table in cad2d_census46_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-AUTOCAD-SPLITB-9601; equality with the reference application's own results is not claimed."
  },
  {
   "id": "D8-AUTOCAD-CENSUS-0455",
@@ -55,9 +55,9 @@
    "class": "EXACT",
    "threshold": "exact text and count equality; reals compared as their canonical %.9g text; no numeric tolerance"
   },
-  "split_id": "D8-AUTOCAD-SPLITB-10002",
+  "split_id": "D8-AUTOCAD-SPLITB-9602",
   "group": "view",
-  "notes": "P2 census46 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortysix_tests.cpp, data from tools/xo/family_harness/gen_censusfortysix.py) of the kernel code ViewSettings and Table in cad2d_census46_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-AUTOCAD-SPLITB-10002; equality with the reference application's own results is not claimed."
+  "notes": "P2 census46 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortysix_tests.cpp, data from tools/xo/family_harness/gen_censusfortysix.py) of the kernel code ViewSettings and Table in cad2d_census46_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-AUTOCAD-SPLITB-9602; equality with the reference application's own results is not claimed."
  },
  {
   "id": "D8-AUTOCAD-CENSUS-0457",
@@ -85,9 +85,9 @@
    "class": "EXACT",
    "threshold": "exact text and count equality; reals compared as their canonical %.9g text; no numeric tolerance"
   },
-  "split_id": "D8-AUTOCAD-SPLITB-10003",
+  "split_id": "D8-AUTOCAD-SPLITB-9603",
   "group": "view",
-  "notes": "P2 census46 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortysix_tests.cpp, data from tools/xo/family_harness/gen_censusfortysix.py) of the kernel code ViewSettings and Table in cad2d_census46_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-AUTOCAD-SPLITB-10003; equality with the reference application's own results is not claimed."
+  "notes": "P2 census46 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortysix_tests.cpp, data from tools/xo/family_harness/gen_censusfortysix.py) of the kernel code ViewSettings and Table in cad2d_census46_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-AUTOCAD-SPLITB-9603; equality with the reference application's own results is not claimed."
  },
  {
   "id": "D8-AUTOCAD-CENSUS-0451",
@@ -115,9 +115,9 @@
    "class": "EXACT",
    "threshold": "exact text and count equality; reals compared as their canonical %.9g text; no numeric tolerance"
   },
-  "split_id": "D8-AUTOCAD-SPLITB-10004",
+  "split_id": "D8-AUTOCAD-SPLITB-9604",
   "group": "view",
-  "notes": "P2 census46 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortysix_tests.cpp, data from tools/xo/family_harness/gen_censusfortysix.py) of the kernel code ViewSettings and Table in cad2d_census46_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-AUTOCAD-SPLITB-10004; equality with the reference application's own results is not claimed."
+  "notes": "P2 census46 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortysix_tests.cpp, data from tools/xo/family_harness/gen_censusfortysix.py) of the kernel code ViewSettings and Table in cad2d_census46_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-AUTOCAD-SPLITB-9604; equality with the reference application's own results is not claimed."
  },
  {
   "id": "D8-AUTOCAD-CENSUS-0452",
@@ -145,9 +145,9 @@
    "class": "EXACT",
    "threshold": "exact text and count equality; reals compared as their canonical %.9g text; no numeric tolerance"
   },
-  "split_id": "D8-AUTOCAD-SPLITB-10005",
+  "split_id": "D8-AUTOCAD-SPLITB-9605",
   "group": "view",
-  "notes": "P2 census46 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortysix_tests.cpp, data from tools/xo/family_harness/gen_censusfortysix.py) of the kernel code ViewSettings and Table in cad2d_census46_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-AUTOCAD-SPLITB-10005; equality with the reference application's own results is not claimed."
+  "notes": "P2 census46 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortysix_tests.cpp, data from tools/xo/family_harness/gen_censusfortysix.py) of the kernel code ViewSettings and Table in cad2d_census46_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-AUTOCAD-SPLITB-9605; equality with the reference application's own results is not claimed."
  },
  {
   "id": "D8-AUTOCAD-CENSUS-0625",
@@ -175,9 +175,9 @@
    "class": "EXACT",
    "threshold": "exact text and count equality; reals compared as their canonical %.9g text; no numeric tolerance"
   },
-  "split_id": "D8-AUTOCAD-SPLITB-10006",
+  "split_id": "D8-AUTOCAD-SPLITB-9606",
   "group": "view",
-  "notes": "P2 census46 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortysix_tests.cpp, data from tools/xo/family_harness/gen_censusfortysix.py) of the kernel code ViewSettings and Table in cad2d_census46_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-AUTOCAD-SPLITB-10006; equality with the reference application's own results is not claimed."
+  "notes": "P2 census46 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortysix_tests.cpp, data from tools/xo/family_harness/gen_censusfortysix.py) of the kernel code ViewSettings and Table in cad2d_census46_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-AUTOCAD-SPLITB-9606; equality with the reference application's own results is not claimed."
  },
  {
   "id": "D8-AUTOCAD-CENSUS-0627",
@@ -205,9 +205,9 @@
    "class": "EXACT",
    "threshold": "exact text and count equality; reals compared as their canonical %.9g text; no numeric tolerance"
   },
-  "split_id": "D8-AUTOCAD-SPLITB-10007",
+  "split_id": "D8-AUTOCAD-SPLITB-9607",
   "group": "view",
-  "notes": "P2 census46 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortysix_tests.cpp, data from tools/xo/family_harness/gen_censusfortysix.py) of the kernel code ViewSettings and Table in cad2d_census46_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-AUTOCAD-SPLITB-10007; equality with the reference application's own results is not claimed."
+  "notes": "P2 census46 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortysix_tests.cpp, data from tools/xo/family_harness/gen_censusfortysix.py) of the kernel code ViewSettings and Table in cad2d_census46_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-AUTOCAD-SPLITB-9607; equality with the reference application's own results is not claimed."
  },
  {
   "id": "D8-AUTOCAD-CENSUS-0626",
@@ -235,9 +235,9 @@
    "class": "EXACT",
    "threshold": "exact text and count equality; reals compared as their canonical %.9g text; no numeric tolerance"
   },
-  "split_id": "D8-AUTOCAD-SPLITB-10008",
+  "split_id": "D8-AUTOCAD-SPLITB-9608",
   "group": "view",
-  "notes": "P2 census46 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortysix_tests.cpp, data from tools/xo/family_harness/gen_censusfortysix.py) of the kernel code ViewSettings and Table in cad2d_census46_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-AUTOCAD-SPLITB-10008; equality with the reference application's own results is not claimed."
+  "notes": "P2 census46 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortysix_tests.cpp, data from tools/xo/family_harness/gen_censusfortysix.py) of the kernel code ViewSettings and Table in cad2d_census46_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-AUTOCAD-SPLITB-9608; equality with the reference application's own results is not claimed."
  },
  {
   "id": "D8-AUTOCAD-CENSUS-0641",
@@ -265,9 +265,9 @@
    "class": "EXACT",
    "threshold": "exact text and count equality; reals compared as their canonical %.9g text; no numeric tolerance"
   },
-  "split_id": "D8-AUTOCAD-SPLITB-10009",
+  "split_id": "D8-AUTOCAD-SPLITB-9609",
   "group": "view",
-  "notes": "P2 census46 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortysix_tests.cpp, data from tools/xo/family_harness/gen_censusfortysix.py) of the kernel code ViewSettings and Table in cad2d_census46_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-AUTOCAD-SPLITB-10009; equality with the reference application's own results is not claimed."
+  "notes": "P2 census46 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortysix_tests.cpp, data from tools/xo/family_harness/gen_censusfortysix.py) of the kernel code ViewSettings and Table in cad2d_census46_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-AUTOCAD-SPLITB-9609; equality with the reference application's own results is not claimed."
  },
  {
   "id": "D8-AUTOCAD-CENSUS-0373",
@@ -295,9 +295,9 @@
    "class": "EXACT",
    "threshold": "exact text and count equality; reals compared as their canonical %.9g text; no numeric tolerance"
   },
-  "split_id": "D8-AUTOCAD-SPLITB-10010",
+  "split_id": "D8-AUTOCAD-SPLITB-9610",
   "group": "view",
-  "notes": "P2 census46 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortysix_tests.cpp, data from tools/xo/family_harness/gen_censusfortysix.py) of the kernel code ViewSettings and Table in cad2d_census46_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-AUTOCAD-SPLITB-10010; equality with the reference application's own results is not claimed."
+  "notes": "P2 census46 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortysix_tests.cpp, data from tools/xo/family_harness/gen_censusfortysix.py) of the kernel code ViewSettings and Table in cad2d_census46_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-AUTOCAD-SPLITB-9610; equality with the reference application's own results is not claimed."
  },
  {
   "id": "D8-AUTOCAD-CENSUS-0633",
@@ -325,9 +325,9 @@
    "class": "EXACT",
    "threshold": "exact text and count equality; reals compared as their canonical %.9g text; no numeric tolerance"
   },
-  "split_id": "D8-AUTOCAD-SPLITB-10011",
+  "split_id": "D8-AUTOCAD-SPLITB-9611",
   "group": "view",
-  "notes": "P2 census46 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortysix_tests.cpp, data from tools/xo/family_harness/gen_censusfortysix.py) of the kernel code ViewSettings and Table in cad2d_census46_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-AUTOCAD-SPLITB-10011; equality with the reference application's own results is not claimed."
+  "notes": "P2 census46 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortysix_tests.cpp, data from tools/xo/family_harness/gen_censusfortysix.py) of the kernel code ViewSettings and Table in cad2d_census46_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-AUTOCAD-SPLITB-9611; equality with the reference application's own results is not claimed."
  },
  {
   "id": "D8-AUTOCAD-CENSUS-0595",
@@ -355,9 +355,9 @@
    "class": "EXACT",
    "threshold": "exact text and count equality; reals compared as their canonical %.9g text; no numeric tolerance"
   },
-  "split_id": "D8-AUTOCAD-SPLITB-10012",
+  "split_id": "D8-AUTOCAD-SPLITB-9612",
   "group": "view",
-  "notes": "P2 census46 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortysix_tests.cpp, data from tools/xo/family_harness/gen_censusfortysix.py) of the kernel code ViewSettings and Table in cad2d_census46_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-AUTOCAD-SPLITB-10012; equality with the reference application's own results is not claimed."
+  "notes": "P2 census46 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortysix_tests.cpp, data from tools/xo/family_harness/gen_censusfortysix.py) of the kernel code ViewSettings and Table in cad2d_census46_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-AUTOCAD-SPLITB-9612; equality with the reference application's own results is not claimed."
  },
  {
   "id": "D8-AUTOCAD-CENSUS-0598",
@@ -385,9 +385,9 @@
    "class": "EXACT",
    "threshold": "exact text and count equality; reals compared as their canonical %.9g text; no numeric tolerance"
   },
-  "split_id": "D8-AUTOCAD-SPLITB-10013",
+  "split_id": "D8-AUTOCAD-SPLITB-9613",
   "group": "visualstyle",
-  "notes": "P2 census46 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortysix_tests.cpp, data from tools/xo/family_harness/gen_censusfortysix.py) of the kernel code VisualStyleSettings and Table in cad2d_census46_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-AUTOCAD-SPLITB-10013; equality with the reference application's own results is not claimed."
+  "notes": "P2 census46 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortysix_tests.cpp, data from tools/xo/family_harness/gen_censusfortysix.py) of the kernel code VisualStyleSettings and Table in cad2d_census46_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-AUTOCAD-SPLITB-9613; equality with the reference application's own results is not claimed."
  },
  {
   "id": "D8-AUTOCAD-CENSUS-0599",
@@ -415,9 +415,9 @@
    "class": "EXACT",
    "threshold": "exact text and count equality; reals compared as their canonical %.9g text; no numeric tolerance"
   },
-  "split_id": "D8-AUTOCAD-SPLITB-10014",
+  "split_id": "D8-AUTOCAD-SPLITB-9614",
   "group": "visualstyle",
-  "notes": "P2 census46 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortysix_tests.cpp, data from tools/xo/family_harness/gen_censusfortysix.py) of the kernel code VisualStyleSettings and Table in cad2d_census46_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-AUTOCAD-SPLITB-10014; equality with the reference application's own results is not claimed."
+  "notes": "P2 census46 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortysix_tests.cpp, data from tools/xo/family_harness/gen_censusfortysix.py) of the kernel code VisualStyleSettings and Table in cad2d_census46_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-AUTOCAD-SPLITB-9614; equality with the reference application's own results is not claimed."
  },
  {
   "id": "D8-AUTOCAD-CENSUS-0602",
@@ -445,9 +445,9 @@
    "class": "EXACT",
    "threshold": "exact text and count equality; reals compared as their canonical %.9g text; no numeric tolerance"
   },
-  "split_id": "D8-AUTOCAD-SPLITB-10015",
+  "split_id": "D8-AUTOCAD-SPLITB-9615",
   "group": "visualstyle",
-  "notes": "P2 census46 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortysix_tests.cpp, data from tools/xo/family_harness/gen_censusfortysix.py) of the kernel code VisualStyleSettings and Table in cad2d_census46_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-AUTOCAD-SPLITB-10015; equality with the reference application's own results is not claimed."
+  "notes": "P2 census46 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortysix_tests.cpp, data from tools/xo/family_harness/gen_censusfortysix.py) of the kernel code VisualStyleSettings and Table in cad2d_census46_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-AUTOCAD-SPLITB-9615; equality with the reference application's own results is not claimed."
  },
  {
   "id": "D8-AUTOCAD-CENSUS-0606",
@@ -475,9 +475,9 @@
    "class": "EXACT",
    "threshold": "exact text and count equality; reals compared as their canonical %.9g text; no numeric tolerance"
   },
-  "split_id": "D8-AUTOCAD-SPLITB-10016",
+  "split_id": "D8-AUTOCAD-SPLITB-9616",
   "group": "visualstyle",
-  "notes": "P2 census46 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortysix_tests.cpp, data from tools/xo/family_harness/gen_censusfortysix.py) of the kernel code VisualStyleSettings and Table in cad2d_census46_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-AUTOCAD-SPLITB-10016; equality with the reference application's own results is not claimed."
+  "notes": "P2 census46 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortysix_tests.cpp, data from tools/xo/family_harness/gen_censusfortysix.py) of the kernel code VisualStyleSettings and Table in cad2d_census46_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-AUTOCAD-SPLITB-9616; equality with the reference application's own results is not claimed."
  },
  {
   "id": "D8-AUTOCAD-CENSUS-0622",
@@ -505,9 +505,9 @@
    "class": "EXACT",
    "threshold": "exact text and count equality; reals compared as their canonical %.9g text; no numeric tolerance"
   },
-  "split_id": "D8-AUTOCAD-SPLITB-10017",
+  "split_id": "D8-AUTOCAD-SPLITB-9617",
   "group": "visualstyle",
-  "notes": "P2 census46 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortysix_tests.cpp, data from tools/xo/family_harness/gen_censusfortysix.py) of the kernel code VisualStyleSettings and Table in cad2d_census46_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-AUTOCAD-SPLITB-10017; equality with the reference application's own results is not claimed."
+  "notes": "P2 census46 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortysix_tests.cpp, data from tools/xo/family_harness/gen_censusfortysix.py) of the kernel code VisualStyleSettings and Table in cad2d_census46_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-AUTOCAD-SPLITB-9617; equality with the reference application's own results is not claimed."
  },
  {
   "id": "D8-AUTOCAD-CENSUS-0605",
@@ -535,9 +535,9 @@
    "class": "EXACT",
    "threshold": "exact text and count equality; reals compared as their canonical %.9g text; no numeric tolerance"
   },
-  "split_id": "D8-AUTOCAD-SPLITB-10018",
+  "split_id": "D8-AUTOCAD-SPLITB-9618",
   "group": "visualstyle",
-  "notes": "P2 census46 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortysix_tests.cpp, data from tools/xo/family_harness/gen_censusfortysix.py) of the kernel code VisualStyleSettings and Table in cad2d_census46_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-AUTOCAD-SPLITB-10018; equality with the reference application's own results is not claimed."
+  "notes": "P2 census46 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortysix_tests.cpp, data from tools/xo/family_harness/gen_censusfortysix.py) of the kernel code VisualStyleSettings and Table in cad2d_census46_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-AUTOCAD-SPLITB-9618; equality with the reference application's own results is not claimed."
  },
  {
   "id": "D8-AUTOCAD-CENSUS-0611",
@@ -565,9 +565,9 @@
    "class": "EXACT",
    "threshold": "exact text and count equality; reals compared as their canonical %.9g text; no numeric tolerance"
   },
-  "split_id": "D8-AUTOCAD-SPLITB-10019",
+  "split_id": "D8-AUTOCAD-SPLITB-9619",
   "group": "visualstyle",
-  "notes": "P2 census46 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortysix_tests.cpp, data from tools/xo/family_harness/gen_censusfortysix.py) of the kernel code VisualStyleSettings and Table in cad2d_census46_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-AUTOCAD-SPLITB-10019; equality with the reference application's own results is not claimed."
+  "notes": "P2 census46 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortysix_tests.cpp, data from tools/xo/family_harness/gen_censusfortysix.py) of the kernel code VisualStyleSettings and Table in cad2d_census46_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-AUTOCAD-SPLITB-9619; equality with the reference application's own results is not claimed."
  },
  {
   "id": "D8-AUTOCAD-CENSUS-0620",
@@ -595,9 +595,9 @@
    "class": "EXACT",
    "threshold": "exact text and count equality; reals compared as their canonical %.9g text; no numeric tolerance"
   },
-  "split_id": "D8-AUTOCAD-SPLITB-10020",
+  "split_id": "D8-AUTOCAD-SPLITB-9620",
   "group": "visualstyle",
-  "notes": "P2 census46 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortysix_tests.cpp, data from tools/xo/family_harness/gen_censusfortysix.py) of the kernel code VisualStyleSettings and Table in cad2d_census46_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-AUTOCAD-SPLITB-10020; equality with the reference application's own results is not claimed."
+  "notes": "P2 census46 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortysix_tests.cpp, data from tools/xo/family_harness/gen_censusfortysix.py) of the kernel code VisualStyleSettings and Table in cad2d_census46_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-AUTOCAD-SPLITB-9620; equality with the reference application's own results is not claimed."
  },
  {
   "id": "D8-AUTOCAD-CENSUS-0621",
@@ -625,9 +625,9 @@
    "class": "EXACT",
    "threshold": "exact text and count equality; reals compared as their canonical %.9g text; no numeric tolerance"
   },
-  "split_id": "D8-AUTOCAD-SPLITB-10021",
+  "split_id": "D8-AUTOCAD-SPLITB-9621",
   "group": "visualstyle",
-  "notes": "P2 census46 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortysix_tests.cpp, data from tools/xo/family_harness/gen_censusfortysix.py) of the kernel code VisualStyleSettings and Table in cad2d_census46_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-AUTOCAD-SPLITB-10021; equality with the reference application's own results is not claimed."
+  "notes": "P2 census46 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortysix_tests.cpp, data from tools/xo/family_harness/gen_censusfortysix.py) of the kernel code VisualStyleSettings and Table in cad2d_census46_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-AUTOCAD-SPLITB-9621; equality with the reference application's own results is not claimed."
  },
  {
   "id": "D8-AUTOCAD-CENSUS-0526",
@@ -655,9 +655,9 @@
    "class": "EXACT",
    "threshold": "exact text and count equality; reals compared as their canonical %.9g text; no numeric tolerance"
   },
-  "split_id": "D8-AUTOCAD-SPLITB-10022",
+  "split_id": "D8-AUTOCAD-SPLITB-9622",
   "group": "visualstyle",
-  "notes": "P2 census46 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortysix_tests.cpp, data from tools/xo/family_harness/gen_censusfortysix.py) of the kernel code VisualStyleSettings and Table in cad2d_census46_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-AUTOCAD-SPLITB-10022; equality with the reference application's own results is not claimed."
+  "notes": "P2 census46 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortysix_tests.cpp, data from tools/xo/family_harness/gen_censusfortysix.py) of the kernel code VisualStyleSettings and Table in cad2d_census46_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-AUTOCAD-SPLITB-9622; equality with the reference application's own results is not claimed."
  },
  {
   "id": "D8-AUTOCAD-CENSUS-0527",
@@ -685,9 +685,9 @@
    "class": "EXACT",
    "threshold": "exact text and count equality; reals compared as their canonical %.9g text; no numeric tolerance"
   },
-  "split_id": "D8-AUTOCAD-SPLITB-10023",
+  "split_id": "D8-AUTOCAD-SPLITB-9623",
   "group": "visualstyle",
-  "notes": "P2 census46 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortysix_tests.cpp, data from tools/xo/family_harness/gen_censusfortysix.py) of the kernel code VisualStyleSettings and Table in cad2d_census46_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-AUTOCAD-SPLITB-10023; equality with the reference application's own results is not claimed."
+  "notes": "P2 census46 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortysix_tests.cpp, data from tools/xo/family_harness/gen_censusfortysix.py) of the kernel code VisualStyleSettings and Table in cad2d_census46_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-AUTOCAD-SPLITB-9623; equality with the reference application's own results is not claimed."
  },
  {
   "id": "D8-AUTOCAD-CENSUS-0348",
@@ -715,9 +715,9 @@
    "class": "EXACT",
    "threshold": "exact text and count equality; reals compared as their canonical %.9g text; no numeric tolerance"
   },
-  "split_id": "D8-AUTOCAD-SPLITB-10024",
+  "split_id": "D8-AUTOCAD-SPLITB-9624",
   "group": "mesh",
-  "notes": "P2 census46 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortysix_tests.cpp, data from tools/xo/family_harness/gen_censusfortysix.py) of the kernel code MeshSettings and Table in cad2d_census46_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-AUTOCAD-SPLITB-10024; equality with the reference application's own results is not claimed."
+  "notes": "P2 census46 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortysix_tests.cpp, data from tools/xo/family_harness/gen_censusfortysix.py) of the kernel code MeshSettings and Table in cad2d_census46_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-AUTOCAD-SPLITB-9624; equality with the reference application's own results is not claimed."
  },
  {
   "id": "D8-AUTOCAD-CENSUS-0349",
@@ -745,9 +745,9 @@
    "class": "EXACT",
    "threshold": "exact text and count equality; reals compared as their canonical %.9g text; no numeric tolerance"
   },
-  "split_id": "D8-AUTOCAD-SPLITB-10025",
+  "split_id": "D8-AUTOCAD-SPLITB-9625",
   "group": "mesh",
-  "notes": "P2 census46 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortysix_tests.cpp, data from tools/xo/family_harness/gen_censusfortysix.py) of the kernel code MeshSettings and Table in cad2d_census46_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-AUTOCAD-SPLITB-10025; equality with the reference application's own results is not claimed."
+  "notes": "P2 census46 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortysix_tests.cpp, data from tools/xo/family_harness/gen_censusfortysix.py) of the kernel code MeshSettings and Table in cad2d_census46_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-AUTOCAD-SPLITB-9625; equality with the reference application's own results is not claimed."
  },
  {
   "id": "D8-AUTOCAD-CENSUS-0350",
@@ -775,9 +775,9 @@
    "class": "EXACT",
    "threshold": "exact text and count equality; reals compared as their canonical %.9g text; no numeric tolerance"
   },
-  "split_id": "D8-AUTOCAD-SPLITB-10026",
+  "split_id": "D8-AUTOCAD-SPLITB-9626",
   "group": "mesh",
-  "notes": "P2 census46 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortysix_tests.cpp, data from tools/xo/family_harness/gen_censusfortysix.py) of the kernel code MeshSettings and Table in cad2d_census46_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-AUTOCAD-SPLITB-10026; equality with the reference application's own results is not claimed."
+  "notes": "P2 census46 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortysix_tests.cpp, data from tools/xo/family_harness/gen_censusfortysix.py) of the kernel code MeshSettings and Table in cad2d_census46_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-AUTOCAD-SPLITB-9626; equality with the reference application's own results is not claimed."
  },
  {
   "id": "D8-AUTOCAD-CENSUS-0351",
@@ -805,9 +805,9 @@
    "class": "EXACT",
    "threshold": "exact text and count equality; reals compared as their canonical %.9g text; no numeric tolerance"
   },
-  "split_id": "D8-AUTOCAD-SPLITB-10027",
+  "split_id": "D8-AUTOCAD-SPLITB-9627",
   "group": "mesh",
-  "notes": "P2 census46 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortysix_tests.cpp, data from tools/xo/family_harness/gen_censusfortysix.py) of the kernel code MeshSettings and Table in cad2d_census46_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-AUTOCAD-SPLITB-10027; equality with the reference application's own results is not claimed."
+  "notes": "P2 census46 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortysix_tests.cpp, data from tools/xo/family_harness/gen_censusfortysix.py) of the kernel code MeshSettings and Table in cad2d_census46_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-AUTOCAD-SPLITB-9627; equality with the reference application's own results is not claimed."
  },
  {
   "id": "D8-AUTOCAD-CENSUS-0352",
@@ -835,9 +835,9 @@
    "class": "EXACT",
    "threshold": "exact text and count equality; reals compared as their canonical %.9g text; no numeric tolerance"
   },
-  "split_id": "D8-AUTOCAD-SPLITB-10028",
+  "split_id": "D8-AUTOCAD-SPLITB-9628",
   "group": "mesh",
-  "notes": "P2 census46 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortysix_tests.cpp, data from tools/xo/family_harness/gen_censusfortysix.py) of the kernel code MeshSettings and Table in cad2d_census46_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-AUTOCAD-SPLITB-10028; equality with the reference application's own results is not claimed."
+  "notes": "P2 census46 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortysix_tests.cpp, data from tools/xo/family_harness/gen_censusfortysix.py) of the kernel code MeshSettings and Table in cad2d_census46_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-AUTOCAD-SPLITB-9628; equality with the reference application's own results is not claimed."
  },
  {
   "id": "D8-AUTOCAD-CENSUS-0354",
@@ -865,9 +865,9 @@
    "class": "EXACT",
    "threshold": "exact text and count equality; reals compared as their canonical %.9g text; no numeric tolerance"
   },
-  "split_id": "D8-AUTOCAD-SPLITB-10029",
+  "split_id": "D8-AUTOCAD-SPLITB-9629",
   "group": "mesh",
-  "notes": "P2 census46 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortysix_tests.cpp, data from tools/xo/family_harness/gen_censusfortysix.py) of the kernel code MeshSettings and Table in cad2d_census46_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-AUTOCAD-SPLITB-10029; equality with the reference application's own results is not claimed."
+  "notes": "P2 census46 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortysix_tests.cpp, data from tools/xo/family_harness/gen_censusfortysix.py) of the kernel code MeshSettings and Table in cad2d_census46_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-AUTOCAD-SPLITB-9629; equality with the reference application's own results is not claimed."
  },
  {
   "id": "D8-AUTOCAD-CENSUS-0355",
@@ -895,9 +895,9 @@
    "class": "EXACT",
    "threshold": "exact text and count equality; reals compared as their canonical %.9g text; no numeric tolerance"
   },
-  "split_id": "D8-AUTOCAD-SPLITB-10030",
+  "split_id": "D8-AUTOCAD-SPLITB-9630",
   "group": "mesh",
-  "notes": "P2 census46 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortysix_tests.cpp, data from tools/xo/family_harness/gen_censusfortysix.py) of the kernel code MeshSettings and Table in cad2d_census46_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-AUTOCAD-SPLITB-10030; equality with the reference application's own results is not claimed."
+  "notes": "P2 census46 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortysix_tests.cpp, data from tools/xo/family_harness/gen_censusfortysix.py) of the kernel code MeshSettings and Table in cad2d_census46_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-AUTOCAD-SPLITB-9630; equality with the reference application's own results is not claimed."
  },
  {
   "id": "D8-AUTOCAD-CENSUS-0353",
@@ -925,9 +925,9 @@
    "class": "EXACT",
    "threshold": "exact text and count equality; reals compared as their canonical %.9g text; no numeric tolerance"
   },
-  "split_id": "D8-AUTOCAD-SPLITB-10031",
+  "split_id": "D8-AUTOCAD-SPLITB-9631",
   "group": "mesh",
-  "notes": "P2 census46 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortysix_tests.cpp, data from tools/xo/family_harness/gen_censusfortysix.py) of the kernel code MeshSettings and Table in cad2d_census46_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-AUTOCAD-SPLITB-10031; equality with the reference application's own results is not claimed."
+  "notes": "P2 census46 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortysix_tests.cpp, data from tools/xo/family_harness/gen_censusfortysix.py) of the kernel code MeshSettings and Table in cad2d_census46_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-AUTOCAD-SPLITB-9631; equality with the reference application's own results is not claimed."
  },
  {
   "id": "D8-AUTOCAD-CENSUS-0534",
@@ -955,9 +955,9 @@
    "class": "EXACT",
    "threshold": "exact text and count equality; reals compared as their canonical %.9g text; no numeric tolerance"
   },
-  "split_id": "D8-AUTOCAD-SPLITB-10032",
+  "split_id": "D8-AUTOCAD-SPLITB-9632",
   "group": "mesh",
-  "notes": "P2 census46 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortysix_tests.cpp, data from tools/xo/family_harness/gen_censusfortysix.py) of the kernel code MeshSettings and Table in cad2d_census46_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-AUTOCAD-SPLITB-10032; equality with the reference application's own results is not claimed."
+  "notes": "P2 census46 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortysix_tests.cpp, data from tools/xo/family_harness/gen_censusfortysix.py) of the kernel code MeshSettings and Table in cad2d_census46_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-AUTOCAD-SPLITB-9632; equality with the reference application's own results is not claimed."
  },
  {
   "id": "D8-AUTOCAD-CENSUS-0535",
@@ -985,9 +985,9 @@
    "class": "EXACT",
    "threshold": "exact text and count equality; reals compared as their canonical %.9g text; no numeric tolerance"
   },
-  "split_id": "D8-AUTOCAD-SPLITB-10033",
+  "split_id": "D8-AUTOCAD-SPLITB-9633",
   "group": "mesh",
-  "notes": "P2 census46 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortysix_tests.cpp, data from tools/xo/family_harness/gen_censusfortysix.py) of the kernel code MeshSettings and Table in cad2d_census46_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-AUTOCAD-SPLITB-10033; equality with the reference application's own results is not claimed."
+  "notes": "P2 census46 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortysix_tests.cpp, data from tools/xo/family_harness/gen_censusfortysix.py) of the kernel code MeshSettings and Table in cad2d_census46_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-AUTOCAD-SPLITB-9633; equality with the reference application's own results is not claimed."
  },
  {
   "id": "D8-AUTOCAD-CENSUS-0424",
@@ -1015,9 +1015,9 @@
    "class": "EXACT",
    "threshold": "exact text and count equality; reals compared as their canonical %.9g text; no numeric tolerance"
   },
-  "split_id": "D8-AUTOCAD-SPLITB-10034",
+  "split_id": "D8-AUTOCAD-SPLITB-9634",
   "group": "mesh",
-  "notes": "P2 census46 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortysix_tests.cpp, data from tools/xo/family_harness/gen_censusfortysix.py) of the kernel code MeshSettings and Table in cad2d_census46_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-AUTOCAD-SPLITB-10034; equality with the reference application's own results is not claimed."
+  "notes": "P2 census46 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortysix_tests.cpp, data from tools/xo/family_harness/gen_censusfortysix.py) of the kernel code MeshSettings and Table in cad2d_census46_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-AUTOCAD-SPLITB-9634; equality with the reference application's own results is not claimed."
  },
  {
   "id": "D8-AUTOCAD-CENSUS-0425",
@@ -1045,9 +1045,9 @@
    "class": "EXACT",
    "threshold": "exact text and count equality; reals compared as their canonical %.9g text; no numeric tolerance"
   },
-  "split_id": "D8-AUTOCAD-SPLITB-10035",
+  "split_id": "D8-AUTOCAD-SPLITB-9635",
   "group": "mesh",
-  "notes": "P2 census46 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortysix_tests.cpp, data from tools/xo/family_harness/gen_censusfortysix.py) of the kernel code MeshSettings and Table in cad2d_census46_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-AUTOCAD-SPLITB-10035; equality with the reference application's own results is not claimed."
+  "notes": "P2 census46 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortysix_tests.cpp, data from tools/xo/family_harness/gen_censusfortysix.py) of the kernel code MeshSettings and Table in cad2d_census46_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-AUTOCAD-SPLITB-9635; equality with the reference application's own results is not claimed."
  },
  {
   "id": "D8-AUTOCAD-CENSUS-0276",
@@ -1075,9 +1075,9 @@
    "class": "EXACT",
    "threshold": "exact text and count equality; reals compared as their canonical %.9g text; no numeric tolerance"
   },
-  "split_id": "D8-AUTOCAD-SPLITB-10036",
+  "split_id": "D8-AUTOCAD-SPLITB-9636",
   "group": "dimension",
-  "notes": "P2 census46 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortysix_tests.cpp, data from tools/xo/family_harness/gen_censusfortysix.py) of the kernel code DimensionSettings and Table in cad2d_census46_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-AUTOCAD-SPLITB-10036; equality with the reference application's own results is not claimed."
+  "notes": "P2 census46 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortysix_tests.cpp, data from tools/xo/family_harness/gen_censusfortysix.py) of the kernel code DimensionSettings and Table in cad2d_census46_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-AUTOCAD-SPLITB-9636; equality with the reference application's own results is not claimed."
  },
  {
   "id": "D8-AUTOCAD-CENSUS-0281",
@@ -1105,9 +1105,9 @@
    "class": "EXACT",
    "threshold": "exact text and count equality; reals compared as their canonical %.9g text; no numeric tolerance"
   },
-  "split_id": "D8-AUTOCAD-SPLITB-10037",
+  "split_id": "D8-AUTOCAD-SPLITB-9637",
   "group": "dimension",
-  "notes": "P2 census46 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortysix_tests.cpp, data from tools/xo/family_harness/gen_censusfortysix.py) of the kernel code DimensionSettings and Table in cad2d_census46_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-AUTOCAD-SPLITB-10037; equality with the reference application's own results is not claimed."
+  "notes": "P2 census46 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortysix_tests.cpp, data from tools/xo/family_harness/gen_censusfortysix.py) of the kernel code DimensionSettings and Table in cad2d_census46_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-AUTOCAD-SPLITB-9637; equality with the reference application's own results is not claimed."
  },
  {
   "id": "D8-AUTOCAD-CENSUS-0287",
@@ -1135,9 +1135,9 @@
    "class": "EXACT",
    "threshold": "exact text and count equality; reals compared as their canonical %.9g text; no numeric tolerance"
   },
-  "split_id": "D8-AUTOCAD-SPLITB-10038",
+  "split_id": "D8-AUTOCAD-SPLITB-9638",
   "group": "dimension",
-  "notes": "P2 census46 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortysix_tests.cpp, data from tools/xo/family_harness/gen_censusfortysix.py) of the kernel code DimensionSettings and Table in cad2d_census46_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-AUTOCAD-SPLITB-10038; equality with the reference application's own results is not claimed."
+  "notes": "P2 census46 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortysix_tests.cpp, data from tools/xo/family_harness/gen_censusfortysix.py) of the kernel code DimensionSettings and Table in cad2d_census46_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-AUTOCAD-SPLITB-9638; equality with the reference application's own results is not claimed."
  },
  {
   "id": "D8-AUTOCAD-CENSUS-0288",
@@ -1165,9 +1165,9 @@
    "class": "EXACT",
    "threshold": "exact text and count equality; reals compared as their canonical %.9g text; no numeric tolerance"
   },
-  "split_id": "D8-AUTOCAD-SPLITB-10039",
+  "split_id": "D8-AUTOCAD-SPLITB-9639",
   "group": "dimension",
-  "notes": "P2 census46 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortysix_tests.cpp, data from tools/xo/family_harness/gen_censusfortysix.py) of the kernel code DimensionSettings and Table in cad2d_census46_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-AUTOCAD-SPLITB-10039; equality with the reference application's own results is not claimed."
+  "notes": "P2 census46 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortysix_tests.cpp, data from tools/xo/family_harness/gen_censusfortysix.py) of the kernel code DimensionSettings and Table in cad2d_census46_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-AUTOCAD-SPLITB-9639; equality with the reference application's own results is not claimed."
  },
  {
   "id": "D8-AUTOCAD-CENSUS-0293",
@@ -1195,9 +1195,9 @@
    "class": "EXACT",
    "threshold": "exact text and count equality; reals compared as their canonical %.9g text; no numeric tolerance"
   },
-  "split_id": "D8-AUTOCAD-SPLITB-10040",
+  "split_id": "D8-AUTOCAD-SPLITB-9640",
   "group": "dimension",
-  "notes": "P2 census46 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortysix_tests.cpp, data from tools/xo/family_harness/gen_censusfortysix.py) of the kernel code DimensionSettings and Table in cad2d_census46_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-AUTOCAD-SPLITB-10040; equality with the reference application's own results is not claimed."
+  "notes": "P2 census46 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortysix_tests.cpp, data from tools/xo/family_harness/gen_censusfortysix.py) of the kernel code DimensionSettings and Table in cad2d_census46_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-AUTOCAD-SPLITB-9640; equality with the reference application's own results is not claimed."
  },
  {
   "id": "D8-AUTOCAD-CENSUS-0299",
@@ -1225,9 +1225,9 @@
    "class": "EXACT",
    "threshold": "exact text and count equality; reals compared as their canonical %.9g text; no numeric tolerance"
   },
-  "split_id": "D8-AUTOCAD-SPLITB-10041",
+  "split_id": "D8-AUTOCAD-SPLITB-9641",
   "group": "dimension",
-  "notes": "P2 census46 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortysix_tests.cpp, data from tools/xo/family_harness/gen_censusfortysix.py) of the kernel code DimensionSettings and Table in cad2d_census46_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-AUTOCAD-SPLITB-10041; equality with the reference application's own results is not claimed."
+  "notes": "P2 census46 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortysix_tests.cpp, data from tools/xo/family_harness/gen_censusfortysix.py) of the kernel code DimensionSettings and Table in cad2d_census46_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-AUTOCAD-SPLITB-9641; equality with the reference application's own results is not claimed."
  },
  {
   "id": "D8-AUTOCAD-CENSUS-0304",
@@ -1255,9 +1255,9 @@
    "class": "EXACT",
    "threshold": "exact text and count equality; reals compared as their canonical %.9g text; no numeric tolerance"
   },
-  "split_id": "D8-AUTOCAD-SPLITB-10042",
+  "split_id": "D8-AUTOCAD-SPLITB-9642",
   "group": "dimension",
-  "notes": "P2 census46 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortysix_tests.cpp, data from tools/xo/family_harness/gen_censusfortysix.py) of the kernel code DimensionSettings and Table in cad2d_census46_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-AUTOCAD-SPLITB-10042; equality with the reference application's own results is not claimed."
+  "notes": "P2 census46 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortysix_tests.cpp, data from tools/xo/family_harness/gen_censusfortysix.py) of the kernel code DimensionSettings and Table in cad2d_census46_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-AUTOCAD-SPLITB-9642; equality with the reference application's own results is not claimed."
  },
  {
   "id": "D8-AUTOCAD-CENSUS-0305",
@@ -1285,9 +1285,9 @@
    "class": "EXACT",
    "threshold": "exact text and count equality; reals compared as their canonical %.9g text; no numeric tolerance"
   },
-  "split_id": "D8-AUTOCAD-SPLITB-10043",
+  "split_id": "D8-AUTOCAD-SPLITB-9643",
   "group": "dimension",
-  "notes": "P2 census46 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortysix_tests.cpp, data from tools/xo/family_harness/gen_censusfortysix.py) of the kernel code DimensionSettings and Table in cad2d_census46_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-AUTOCAD-SPLITB-10043; equality with the reference application's own results is not claimed."
+  "notes": "P2 census46 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortysix_tests.cpp, data from tools/xo/family_harness/gen_censusfortysix.py) of the kernel code DimensionSettings and Table in cad2d_census46_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-AUTOCAD-SPLITB-9643; equality with the reference application's own results is not claimed."
  },
  {
   "id": "D8-AUTOCAD-CENSUS-0307",
@@ -1315,9 +1315,9 @@
    "class": "EXACT",
    "threshold": "exact text and count equality; reals compared as their canonical %.9g text; no numeric tolerance"
   },
-  "split_id": "D8-AUTOCAD-SPLITB-10044",
+  "split_id": "D8-AUTOCAD-SPLITB-9644",
   "group": "dimension",
-  "notes": "P2 census46 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortysix_tests.cpp, data from tools/xo/family_harness/gen_censusfortysix.py) of the kernel code DimensionSettings and Table in cad2d_census46_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-AUTOCAD-SPLITB-10044; equality with the reference application's own results is not claimed."
+  "notes": "P2 census46 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortysix_tests.cpp, data from tools/xo/family_harness/gen_censusfortysix.py) of the kernel code DimensionSettings and Table in cad2d_census46_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-AUTOCAD-SPLITB-9644; equality with the reference application's own results is not claimed."
  },
  {
   "id": "D8-AUTOCAD-CENSUS-0325",
@@ -1345,9 +1345,9 @@
    "class": "EXACT",
    "threshold": "exact text and count equality; reals compared as their canonical %.9g text; no numeric tolerance"
   },
-  "split_id": "D8-AUTOCAD-SPLITB-10045",
+  "split_id": "D8-AUTOCAD-SPLITB-9645",
   "group": "dimension",
-  "notes": "P2 census46 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortysix_tests.cpp, data from tools/xo/family_harness/gen_censusfortysix.py) of the kernel code DimensionSettings and Table in cad2d_census46_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-AUTOCAD-SPLITB-10045; equality with the reference application's own results is not claimed."
+  "notes": "P2 census46 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortysix_tests.cpp, data from tools/xo/family_harness/gen_censusfortysix.py) of the kernel code DimensionSettings and Table in cad2d_census46_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-AUTOCAD-SPLITB-9645; equality with the reference application's own results is not claimed."
  },
  {
   "id": "D8-AUTOCAD-CENSUS-0529",
@@ -1375,9 +1375,9 @@
    "class": "EXACT",
    "threshold": "exact text and count equality; reals compared as their canonical %.9g text; no numeric tolerance"
   },
-  "split_id": "D8-AUTOCAD-SPLITB-10046",
+  "split_id": "D8-AUTOCAD-SPLITB-9646",
   "group": "interface",
-  "notes": "P2 census46 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortysix_tests.cpp, data from tools/xo/family_harness/gen_censusfortysix.py) of the kernel code InterfaceSettings and Table in cad2d_census46_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-AUTOCAD-SPLITB-10046; equality with the reference application's own results is not claimed."
+  "notes": "P2 census46 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortysix_tests.cpp, data from tools/xo/family_harness/gen_censusfortysix.py) of the kernel code InterfaceSettings and Table in cad2d_census46_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-AUTOCAD-SPLITB-9646; equality with the reference application's own results is not claimed."
  },
  {
   "id": "D8-AUTOCAD-CENSUS-0572",
@@ -1405,9 +1405,9 @@
    "class": "EXACT",
    "threshold": "exact text and count equality; reals compared as their canonical %.9g text; no numeric tolerance"
   },
-  "split_id": "D8-AUTOCAD-SPLITB-10047",
+  "split_id": "D8-AUTOCAD-SPLITB-9647",
   "group": "interface",
-  "notes": "P2 census46 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortysix_tests.cpp, data from tools/xo/family_harness/gen_censusfortysix.py) of the kernel code InterfaceSettings and Table in cad2d_census46_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-AUTOCAD-SPLITB-10047; equality with the reference application's own results is not claimed."
+  "notes": "P2 census46 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortysix_tests.cpp, data from tools/xo/family_harness/gen_censusfortysix.py) of the kernel code InterfaceSettings and Table in cad2d_census46_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-AUTOCAD-SPLITB-9647; equality with the reference application's own results is not claimed."
  },
  {
   "id": "D8-AUTOCAD-CENSUS-0573",
@@ -1435,9 +1435,9 @@
    "class": "EXACT",
    "threshold": "exact text and count equality; reals compared as their canonical %.9g text; no numeric tolerance"
   },
-  "split_id": "D8-AUTOCAD-SPLITB-10048",
+  "split_id": "D8-AUTOCAD-SPLITB-9648",
   "group": "interface",
-  "notes": "P2 census46 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortysix_tests.cpp, data from tools/xo/family_harness/gen_censusfortysix.py) of the kernel code InterfaceSettings and Table in cad2d_census46_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-AUTOCAD-SPLITB-10048; equality with the reference application's own results is not claimed."
+  "notes": "P2 census46 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortysix_tests.cpp, data from tools/xo/family_harness/gen_censusfortysix.py) of the kernel code InterfaceSettings and Table in cad2d_census46_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-AUTOCAD-SPLITB-9648; equality with the reference application's own results is not claimed."
  },
  {
   "id": "D8-AUTOCAD-CENSUS-0574",
@@ -1465,9 +1465,9 @@
    "class": "EXACT",
    "threshold": "exact text and count equality; reals compared as their canonical %.9g text; no numeric tolerance"
   },
-  "split_id": "D8-AUTOCAD-SPLITB-10049",
+  "split_id": "D8-AUTOCAD-SPLITB-9649",
   "group": "interface",
-  "notes": "P2 census46 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortysix_tests.cpp, data from tools/xo/family_harness/gen_censusfortysix.py) of the kernel code InterfaceSettings and Table in cad2d_census46_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-AUTOCAD-SPLITB-10049; equality with the reference application's own results is not claimed."
+  "notes": "P2 census46 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortysix_tests.cpp, data from tools/xo/family_harness/gen_censusfortysix.py) of the kernel code InterfaceSettings and Table in cad2d_census46_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-AUTOCAD-SPLITB-9649; equality with the reference application's own results is not claimed."
  },
  {
   "id": "D8-AUTOCAD-CENSUS-0566",
@@ -1495,9 +1495,9 @@
    "class": "EXACT",
    "threshold": "exact text and count equality; reals compared as their canonical %.9g text; no numeric tolerance"
   },
-  "split_id": "D8-AUTOCAD-SPLITB-10050",
+  "split_id": "D8-AUTOCAD-SPLITB-9650",
   "group": "interface",
-  "notes": "P2 census46 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortysix_tests.cpp, data from tools/xo/family_harness/gen_censusfortysix.py) of the kernel code InterfaceSettings and Table in cad2d_census46_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-AUTOCAD-SPLITB-10050; equality with the reference application's own results is not claimed."
+  "notes": "P2 census46 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortysix_tests.cpp, data from tools/xo/family_harness/gen_censusfortysix.py) of the kernel code InterfaceSettings and Table in cad2d_census46_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-AUTOCAD-SPLITB-9650; equality with the reference application's own results is not claimed."
  },
  {
   "id": "D8-AUTOCAD-CENSUS-0561",
@@ -1525,9 +1525,9 @@
    "class": "EXACT",
    "threshold": "exact text and count equality; reals compared as their canonical %.9g text; no numeric tolerance"
   },
-  "split_id": "D8-AUTOCAD-SPLITB-10051",
+  "split_id": "D8-AUTOCAD-SPLITB-9651",
   "group": "interface",
-  "notes": "P2 census46 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortysix_tests.cpp, data from tools/xo/family_harness/gen_censusfortysix.py) of the kernel code InterfaceSettings and Table in cad2d_census46_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-AUTOCAD-SPLITB-10051; equality with the reference application's own results is not claimed."
+  "notes": "P2 census46 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortysix_tests.cpp, data from tools/xo/family_harness/gen_censusfortysix.py) of the kernel code InterfaceSettings and Table in cad2d_census46_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-AUTOCAD-SPLITB-9651; equality with the reference application's own results is not claimed."
  },
  {
   "id": "D8-AUTOCAD-CENSUS-0359",
@@ -1555,9 +1555,9 @@
    "class": "EXACT",
    "threshold": "exact text and count equality; reals compared as their canonical %.9g text; no numeric tolerance"
   },
-  "split_id": "D8-AUTOCAD-SPLITB-10052",
+  "split_id": "D8-AUTOCAD-SPLITB-9652",
   "group": "interface",
-  "notes": "P2 census46 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortysix_tests.cpp, data from tools/xo/family_harness/gen_censusfortysix.py) of the kernel code InterfaceSettings and Table in cad2d_census46_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-AUTOCAD-SPLITB-10052; equality with the reference application's own results is not claimed."
+  "notes": "P2 census46 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortysix_tests.cpp, data from tools/xo/family_harness/gen_censusfortysix.py) of the kernel code InterfaceSettings and Table in cad2d_census46_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-AUTOCAD-SPLITB-9652; equality with the reference application's own results is not claimed."
  },
  {
   "id": "D8-AUTOCAD-CENSUS-0360",
@@ -1585,9 +1585,9 @@
    "class": "EXACT",
    "threshold": "exact text and count equality; reals compared as their canonical %.9g text; no numeric tolerance"
   },
-  "split_id": "D8-AUTOCAD-SPLITB-10053",
+  "split_id": "D8-AUTOCAD-SPLITB-9653",
   "group": "interface",
-  "notes": "P2 census46 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortysix_tests.cpp, data from tools/xo/family_harness/gen_censusfortysix.py) of the kernel code InterfaceSettings and Table in cad2d_census46_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-AUTOCAD-SPLITB-10053; equality with the reference application's own results is not claimed."
+  "notes": "P2 census46 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortysix_tests.cpp, data from tools/xo/family_harness/gen_censusfortysix.py) of the kernel code InterfaceSettings and Table in cad2d_census46_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-AUTOCAD-SPLITB-9653; equality with the reference application's own results is not claimed."
  },
  {
   "id": "D8-AUTOCAD-CENSUS-0334",
@@ -1615,9 +1615,9 @@
    "class": "EXACT",
    "threshold": "exact text and count equality; reals compared as their canonical %.9g text; no numeric tolerance"
   },
-  "split_id": "D8-AUTOCAD-SPLITB-10054",
+  "split_id": "D8-AUTOCAD-SPLITB-9654",
   "group": "interface",
-  "notes": "P2 census46 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortysix_tests.cpp, data from tools/xo/family_harness/gen_censusfortysix.py) of the kernel code InterfaceSettings and Table in cad2d_census46_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-AUTOCAD-SPLITB-10054; equality with the reference application's own results is not claimed."
+  "notes": "P2 census46 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortysix_tests.cpp, data from tools/xo/family_harness/gen_censusfortysix.py) of the kernel code InterfaceSettings and Table in cad2d_census46_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-AUTOCAD-SPLITB-9654; equality with the reference application's own results is not claimed."
  },
  {
   "id": "D8-AUTOCAD-CENSUS-0337",
@@ -1645,9 +1645,9 @@
    "class": "EXACT",
    "threshold": "exact text and count equality; reals compared as their canonical %.9g text; no numeric tolerance"
   },
-  "split_id": "D8-AUTOCAD-SPLITB-10055",
+  "split_id": "D8-AUTOCAD-SPLITB-9655",
   "group": "interface",
-  "notes": "P2 census46 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortysix_tests.cpp, data from tools/xo/family_harness/gen_censusfortysix.py) of the kernel code InterfaceSettings and Table in cad2d_census46_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-AUTOCAD-SPLITB-10055; equality with the reference application's own results is not claimed."
+  "notes": "P2 census46 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortysix_tests.cpp, data from tools/xo/family_harness/gen_censusfortysix.py) of the kernel code InterfaceSettings and Table in cad2d_census46_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-AUTOCAD-SPLITB-9655; equality with the reference application's own results is not claimed."
  },
  {
   "id": "D8-AUTOCAD-CENSUS-0338",
@@ -1675,9 +1675,9 @@
    "class": "EXACT",
    "threshold": "exact text and count equality; reals compared as their canonical %.9g text; no numeric tolerance"
   },
-  "split_id": "D8-AUTOCAD-SPLITB-10056",
+  "split_id": "D8-AUTOCAD-SPLITB-9656",
   "group": "interface",
-  "notes": "P2 census46 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortysix_tests.cpp, data from tools/xo/family_harness/gen_censusfortysix.py) of the kernel code InterfaceSettings and Table in cad2d_census46_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-AUTOCAD-SPLITB-10056; equality with the reference application's own results is not claimed."
+  "notes": "P2 census46 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortysix_tests.cpp, data from tools/xo/family_harness/gen_censusfortysix.py) of the kernel code InterfaceSettings and Table in cad2d_census46_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-AUTOCAD-SPLITB-9656; equality with the reference application's own results is not claimed."
  },
  {
   "id": "D8-AUTOCAD-CENSUS-0405",
@@ -1705,9 +1705,9 @@
    "class": "EXACT",
    "threshold": "exact text and count equality; reals compared as their canonical %.9g text; no numeric tolerance"
   },
-  "split_id": "D8-AUTOCAD-SPLITB-10057",
+  "split_id": "D8-AUTOCAD-SPLITB-9657",
   "group": "names",
-  "notes": "P2 census46 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortysix_tests.cpp, data from tools/xo/family_harness/gen_censusfortysix.py) of the kernel code NameSettings and Table in cad2d_census46_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-AUTOCAD-SPLITB-10057; equality with the reference application's own results is not claimed."
+  "notes": "P2 census46 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortysix_tests.cpp, data from tools/xo/family_harness/gen_censusfortysix.py) of the kernel code NameSettings and Table in cad2d_census46_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-AUTOCAD-SPLITB-9657; equality with the reference application's own results is not claimed."
  },
  {
   "id": "D8-AUTOCAD-CENSUS-0240",
@@ -1735,9 +1735,9 @@
    "class": "EXACT",
    "threshold": "exact text and count equality; reals compared as their canonical %.9g text; no numeric tolerance"
   },
-  "split_id": "D8-AUTOCAD-SPLITB-10058",
+  "split_id": "D8-AUTOCAD-SPLITB-9658",
   "group": "names",
-  "notes": "P2 census46 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortysix_tests.cpp, data from tools/xo/family_harness/gen_censusfortysix.py) of the kernel code NameSettings and Table in cad2d_census46_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-AUTOCAD-SPLITB-10058; equality with the reference application's own results is not claimed."
+  "notes": "P2 census46 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortysix_tests.cpp, data from tools/xo/family_harness/gen_censusfortysix.py) of the kernel code NameSettings and Table in cad2d_census46_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-AUTOCAD-SPLITB-9658; equality with the reference application's own results is not claimed."
  },
  {
   "id": "D8-AUTOCAD-CENSUS-0254",
@@ -1765,9 +1765,9 @@
    "class": "EXACT",
    "threshold": "exact text and count equality; reals compared as their canonical %.9g text; no numeric tolerance"
   },
-  "split_id": "D8-AUTOCAD-SPLITB-10059",
+  "split_id": "D8-AUTOCAD-SPLITB-9659",
   "group": "names",
-  "notes": "P2 census46 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortysix_tests.cpp, data from tools/xo/family_harness/gen_censusfortysix.py) of the kernel code NameSettings and Table in cad2d_census46_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-AUTOCAD-SPLITB-10059; equality with the reference application's own results is not claimed."
+  "notes": "P2 census46 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortysix_tests.cpp, data from tools/xo/family_harness/gen_censusfortysix.py) of the kernel code NameSettings and Table in cad2d_census46_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-AUTOCAD-SPLITB-9659; equality with the reference application's own results is not claimed."
  },
  {
   "id": "D8-AUTOCAD-CENSUS-0500",
@@ -1795,8 +1795,8 @@
    "class": "EXACT",
    "threshold": "exact text and count equality; reals compared as their canonical %.9g text; no numeric tolerance"
   },
-  "split_id": "D8-AUTOCAD-SPLITB-10060",
+  "split_id": "D8-AUTOCAD-SPLITB-9660",
   "group": "names",
-  "notes": "P2 census46 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortysix_tests.cpp, data from tools/xo/family_harness/gen_censusfortysix.py) of the kernel code NameSettings and Table in cad2d_census46_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-AUTOCAD-SPLITB-10060; equality with the reference application's own results is not claimed."
+  "notes": "P2 census46 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortysix_tests.cpp, data from tools/xo/family_harness/gen_censusfortysix.py) of the kernel code NameSettings and Table in cad2d_census46_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-AUTOCAD-SPLITB-9660; equality with the reference application's own results is not claimed."
  }
 ]

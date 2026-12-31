@@ -535,7 +535,7 @@ def build():
         tests += body
         tests.append("}")
         tests.append("")
-        split_id = "D8-AUTOCAD-SPLITB-%d" % (10001 + k)
+        split_id = "D8-AUTOCAD-SPLITB-%d" % (9601 + k)
         ROW_OUT.append({"id": rid, "test": "extra::FamCensusFortySix" + tname, "op": op, "statement": statement, "rest": REST_TEXT[group], "clauses": clause_out, "cases": ncases,
                         "corpus": "tables of %d cases in tools/xo/family_harness/gen_censusfortysix.py (independent Python model of the declared settings table), grouped into %d clauses" % (ncases, len(clause_out)),
                         "tolerance": {"class": "EXACT", "threshold": "exact text and count equality; reals compared as their canonical %.9g text; no numeric tolerance"}, "split_id": split_id, "group": group,
