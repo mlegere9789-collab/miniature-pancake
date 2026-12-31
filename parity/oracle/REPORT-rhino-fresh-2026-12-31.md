@@ -1,0 +1,29 @@
+# Rhino 8 fresh observation (2026-12-31), Observer side
+
+Build 8.36.26296.17001 (Educational licence), Windows 11, NVIDIA GeForce RTX 5090 Laptop GPU (Rhino's own OpenGL page reports it). Started from scratch: none of the earlier sessions' results were used.
+All files are under `parity/oracle/rhino/fresh/`. Numbers, flags and identifiers only (command names, option NAMES, public API names). Menu labels, dialog titles and Options-page labels were read on this machine and are NOT in the repo.
+
+## What was done and what it produced
+
+| Area | Method | Result |
+|---|---|---|
+| Every command (1,181 names from Rhino's own command list) | Each run against fixed fixtures (curves, solid, 2 solids, surface, mesh, point, SubD) with 12 input recipes; watchdog presses Escape or closes dialogs; records objects added/removed/modified by type with length/area/volume sums, document-table changes, whether it waited for input, dialogs opened | `commands_effect_sweep.jsonl`: 1,181 records. 1,116 run, 65 skipped by safety rule (file, network, exit, settings, Enscape), 4 crashed Rhino (recorded as such: DownloadLibraryTextures, IncrementalSave, ToggleFloatingViewport, CopyLinkedBlockDefinition). 145 commands changed geometry under the standard inputs |
+| Every command's prompts | Step through each command's prompts in 5 selection contexts, feeding standard inputs; per prompt records the option NAMES offered, whether a numeric default is shown and its value, final object-count change | `commands_prompt_walk.jsonl`: 1,181 records (76 skipped by safety rule). 539 commands expose command-line options; 886 distinct option names (`option_name_frequency.json`) |
+| File formats | Export the same model to 60 extensions, re-import into a clean document, record bytes and re-imported counts, areas, volumes, bounding box | `file_io_roundtrip.jsonl`: 56 formats written, 4 not written; per-format what survives |
+| Menu bar | Every leaf item of the menu bar invoked once through its menu command id in the open Rhino window; records the command identifier it ran, dialog kind, object-count change | `menu_item_commands.jsonl`: 946 distinct menu ids (of 964 leaf items; some share ids), 753 ran a command, 79 opened a dialog, 78 skipped by safety rule. Structure: 1,258 entries, 117 submenus, depth 3 |
+| Settings surface | Rhino Options and Document Properties dialogs: all 167 pages read through the accessibility interface (value, checkbox and radio states) | `options_defaults_digest.jsonl`: 167 pages, 276 settings with default values, no labels |
+| Public API | Reflection over the 24 Rhino assemblies loaded in the session (RhinoCommon, Rhino.UI, Eto, Rhino Python host, Grasshopper SDK) | `api_surface.jsonl.gz`: 5,413 public types (1,409 in RhinoCommon), 56,794 members with signatures |
+
+Also physically exercised in the owner's Rhino window with mouse and keyboard: Curve menu and submenus opened, Circle drawn through the menu, Options dialog opened and read, command line driven.
+
+## Limits, stated plainly
+* Menu items and commands were run by script, not each by a person clicking: 1,181 commands and 946 menu ids cannot be clicked one by one in a session. The command runner and menu command ids are the same paths a click takes.
+* The standard inputs are generic. `ran: 0` or no change means "did nothing with these inputs", not "does nothing". Commands that need specific geometry (sweeps with rails, networks, Booleans of curved solids, many SubD and mesh editors) need purpose-built cases.
+* One pass of the sweeps, not two: the determinism check (G5) was done only on the earlier corpora, not here.
+* 65 commands and 76 prompt-walk commands were skipped for safety (they save, open, export, print, exit, open vendor web pages or change the owner's saved settings). The file-format sweep covers export and import with scripted paths.
+* Toolbar buttons were not mapped one by one; each runs a command that is in the sweep.
+* Phase D (disassembly of Rhino) was NOT performed (decision D2 stands). "How it is coded" is covered at the public API and observed-behaviour level only.
+* Rhino's saved settings were backed up before the sweeps (`C:\Dino8Observer\work\settings_backup`); several instances of Rhino ran on this machine, and some commands may have changed the owner's Rhino settings or the open document.
+
+## Reproduce
+Scripts are Observer tooling on this machine (`C:\Dino8Observer\fresh`), not part of the repo.
