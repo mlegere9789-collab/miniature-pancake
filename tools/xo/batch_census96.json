@@ -235,8 +235,8 @@
     "parity/qc/w0_p2_census96_gate/helpers.json",
     "parity/qc/w0_p2_census96_gate/canon.json"
    ],
-   "own_mutants": 5,
-   "own_killed": 5,
+   "own_mutants": 7,
+   "own_killed": 7,
    "split_rows": [
     "D8-AUTOCAD-SPLITB-9040"
    ]
@@ -277,8 +277,8 @@
     "parity/qc/w0_p2_census96_gate/helpers.json",
     "parity/qc/w0_p2_census96_gate/canon.json"
    ],
-   "own_mutants": 5,
-   "own_killed": 5,
+   "own_mutants": 7,
+   "own_killed": 7,
    "split_rows": [
     "D8-AUTOCAD-SPLITB-9041"
    ]
@@ -319,8 +319,8 @@
     "parity/qc/w0_p2_census96_gate/helpers.json",
     "parity/qc/w0_p2_census96_gate/canon.json"
    ],
-   "own_mutants": 2,
-   "own_killed": 2,
+   "own_mutants": 4,
+   "own_killed": 4,
    "split_rows": [
     "D8-AUTOCAD-SPLITB-9042"
    ]
@@ -361,8 +361,8 @@
     "parity/qc/w0_p2_census96_gate/helpers.json",
     "parity/qc/w0_p2_census96_gate/canon.json"
    ],
-   "own_mutants": 2,
-   "own_killed": 2,
+   "own_mutants": 4,
+   "own_killed": 4,
    "split_rows": [
     "D8-AUTOCAD-SPLITB-9043"
    ]
@@ -403,8 +403,8 @@
     "parity/qc/w0_p2_census96_gate/helpers.json",
     "parity/qc/w0_p2_census96_gate/canon.json"
    ],
-   "own_mutants": 2,
-   "own_killed": 2,
+   "own_mutants": 4,
+   "own_killed": 4,
    "split_rows": [
     "D8-AUTOCAD-SPLITB-9044"
    ]
@@ -445,8 +445,8 @@
     "parity/qc/w0_p2_census96_gate/helpers.json",
     "parity/qc/w0_p2_census96_gate/canon.json"
    ],
-   "own_mutants": 10,
-   "own_killed": 10,
+   "own_mutants": 12,
+   "own_killed": 12,
    "split_rows": [
     "D8-AUTOCAD-SPLITB-9045"
    ]
@@ -487,8 +487,8 @@
     "parity/qc/w0_p2_census96_gate/helpers.json",
     "parity/qc/w0_p2_census96_gate/canon.json"
    ],
-   "own_mutants": 2,
-   "own_killed": 2,
+   "own_mutants": 4,
+   "own_killed": 4,
    "split_rows": [
     "D8-AUTOCAD-SPLITB-9046"
    ]
@@ -529,8 +529,8 @@
     "parity/qc/w0_p2_census96_gate/helpers.json",
     "parity/qc/w0_p2_census96_gate/canon.json"
    ],
-   "own_mutants": 2,
-   "own_killed": 2,
+   "own_mutants": 4,
+   "own_killed": 4,
    "split_rows": [
     "D8-AUTOCAD-SPLITB-9047"
    ]
@@ -571,8 +571,8 @@
     "parity/qc/w0_p2_census96_gate/helpers.json",
     "parity/qc/w0_p2_census96_gate/canon.json"
    ],
-   "own_mutants": 6,
-   "own_killed": 6,
+   "own_mutants": 8,
+   "own_killed": 8,
    "split_rows": [
     "D8-AUTOCAD-SPLITB-9048"
    ]
@@ -613,8 +613,8 @@
     "parity/qc/w0_p2_census96_gate/helpers.json",
     "parity/qc/w0_p2_census96_gate/canon.json"
    ],
-   "own_mutants": 6,
-   "own_killed": 6,
+   "own_mutants": 8,
+   "own_killed": 8,
    "split_rows": [
     "D8-AUTOCAD-SPLITB-9049"
    ]
@@ -655,8 +655,8 @@
     "parity/qc/w0_p2_census96_gate/helpers.json",
     "parity/qc/w0_p2_census96_gate/canon.json"
    ],
-   "own_mutants": 6,
-   "own_killed": 6,
+   "own_mutants": 8,
+   "own_killed": 8,
    "split_rows": [
     "D8-AUTOCAD-SPLITB-9050"
    ]
@@ -697,8 +697,8 @@
     "parity/qc/w0_p2_census96_gate/helpers.json",
     "parity/qc/w0_p2_census96_gate/canon.json"
    ],
-   "own_mutants": 10,
-   "own_killed": 10,
+   "own_mutants": 12,
+   "own_killed": 12,
    "split_rows": [
     "D8-AUTOCAD-SPLITB-9051"
    ]
@@ -739,8 +739,8 @@
     "parity/qc/w0_p2_census96_gate/helpers.json",
     "parity/qc/w0_p2_census96_gate/canon.json"
    ],
-   "own_mutants": 10,
-   "own_killed": 10,
+   "own_mutants": 12,
+   "own_killed": 12,
    "split_rows": [
     "D8-AUTOCAD-SPLITB-9052"
    ]
@@ -781,8 +781,8 @@
     "parity/qc/w0_p2_census96_gate/helpers.json",
     "parity/qc/w0_p2_census96_gate/canon.json"
    ],
-   "own_mutants": 6,
-   "own_killed": 6,
+   "own_mutants": 8,
+   "own_killed": 8,
    "split_rows": [
     "D8-AUTOCAD-SPLITB-9053"
    ]
@@ -823,8 +823,8 @@
     "parity/qc/w0_p2_census96_gate/helpers.json",
     "parity/qc/w0_p2_census96_gate/canon.json"
    ],
-   "own_mutants": 5,
-   "own_killed": 5,
+   "own_mutants": 7,
+   "own_killed": 7,
    "split_rows": [
     "D8-AUTOCAD-SPLITB-9054"
    ]
@@ -865,8 +865,8 @@
     "parity/qc/w0_p2_census96_gate/helpers.json",
     "parity/qc/w0_p2_census96_gate/canon.json"
    ],
-   "own_mutants": 5,
-   "own_killed": 5,
+   "own_mutants": 7,
+   "own_killed": 7,
    "split_rows": [
     "D8-AUTOCAD-SPLITB-9055"
    ]
@@ -907,8 +907,8 @@
     "parity/qc/w0_p2_census96_gate/helpers.json",
     "parity/qc/w0_p2_census96_gate/canon.json"
    ],
-   "own_mutants": 2,
-   "own_killed": 2,
+   "own_mutants": 4,
+   "own_killed": 4,
    "split_rows": [
     "D8-AUTOCAD-SPLITB-9056"
    ]
@@ -949,8 +949,8 @@
     "parity/qc/w0_p2_census96_gate/helpers.json",
     "parity/qc/w0_p2_census96_gate/canon.json"
    ],
-   "own_mutants": 5,
-   "own_killed": 5,
+   "own_mutants": 7,
+   "own_killed": 7,
    "split_rows": [
     "D8-AUTOCAD-SPLITB-9057"
    ]
@@ -991,8 +991,8 @@
     "parity/qc/w0_p2_census96_gate/helpers.json",
     "parity/qc/w0_p2_census96_gate/canon.json"
    ],
-   "own_mutants": 2,
-   "own_killed": 2,
+   "own_mutants": 4,
+   "own_killed": 4,
    "split_rows": [
     "D8-AUTOCAD-SPLITB-9058"
    ]
@@ -1033,8 +1033,8 @@
     "parity/qc/w0_p2_census96_gate/helpers.json",
     "parity/qc/w0_p2_census96_gate/canon.json"
    ],
-   "own_mutants": 5,
-   "own_killed": 5,
+   "own_mutants": 7,
+   "own_killed": 7,
    "split_rows": [
     "D8-AUTOCAD-SPLITB-9059"
    ]
@@ -1075,8 +1075,8 @@
     "parity/qc/w0_p2_census96_gate/helpers.json",
     "parity/qc/w0_p2_census96_gate/canon.json"
    ],
-   "own_mutants": 6,
-   "own_killed": 6,
+   "own_mutants": 8,
+   "own_killed": 8,
    "split_rows": [
     "D8-AUTOCAD-SPLITB-9060"
    ]
@@ -1117,8 +1117,8 @@
     "parity/qc/w0_p2_census96_gate/helpers.json",
     "parity/qc/w0_p2_census96_gate/canon.json"
    ],
-   "own_mutants": 2,
-   "own_killed": 2,
+   "own_mutants": 4,
+   "own_killed": 4,
    "split_rows": [
     "D8-AUTOCAD-SPLITB-9061"
    ]
@@ -1159,8 +1159,8 @@
     "parity/qc/w0_p2_census96_gate/helpers.json",
     "parity/qc/w0_p2_census96_gate/canon.json"
    ],
-   "own_mutants": 2,
-   "own_killed": 2,
+   "own_mutants": 4,
+   "own_killed": 4,
    "split_rows": [
     "D8-AUTOCAD-SPLITB-9062"
    ]
@@ -1201,8 +1201,8 @@
     "parity/qc/w0_p2_census96_gate/helpers.json",
     "parity/qc/w0_p2_census96_gate/canon.json"
    ],
-   "own_mutants": 2,
-   "own_killed": 2,
+   "own_mutants": 4,
+   "own_killed": 4,
    "split_rows": [
     "D8-AUTOCAD-SPLITB-9063"
    ]
@@ -1243,8 +1243,8 @@
     "parity/qc/w0_p2_census96_gate/helpers.json",
     "parity/qc/w0_p2_census96_gate/canon.json"
    ],
-   "own_mutants": 6,
-   "own_killed": 6,
+   "own_mutants": 8,
+   "own_killed": 8,
    "split_rows": [
     "D8-AUTOCAD-SPLITB-9064"
    ]
@@ -1285,8 +1285,8 @@
     "parity/qc/w0_p2_census96_gate/helpers.json",
     "parity/qc/w0_p2_census96_gate/canon.json"
    ],
-   "own_mutants": 5,
-   "own_killed": 5,
+   "own_mutants": 7,
+   "own_killed": 7,
    "split_rows": [
     "D8-AUTOCAD-SPLITB-9065"
    ]
@@ -1327,8 +1327,8 @@
     "parity/qc/w0_p2_census96_gate/helpers.json",
     "parity/qc/w0_p2_census96_gate/canon.json"
    ],
-   "own_mutants": 2,
-   "own_killed": 2,
+   "own_mutants": 4,
+   "own_killed": 4,
    "split_rows": [
     "D8-AUTOCAD-SPLITB-9066"
    ]
@@ -1369,8 +1369,8 @@
     "parity/qc/w0_p2_census96_gate/helpers.json",
     "parity/qc/w0_p2_census96_gate/canon.json"
    ],
-   "own_mutants": 2,
-   "own_killed": 2,
+   "own_mutants": 4,
+   "own_killed": 4,
    "split_rows": [
     "D8-AUTOCAD-SPLITB-9067"
    ]
@@ -1411,8 +1411,8 @@
     "parity/qc/w0_p2_census96_gate/helpers.json",
     "parity/qc/w0_p2_census96_gate/canon.json"
    ],
-   "own_mutants": 2,
-   "own_killed": 2,
+   "own_mutants": 4,
+   "own_killed": 4,
    "split_rows": [
     "D8-AUTOCAD-SPLITB-9068"
    ]
@@ -1453,8 +1453,8 @@
     "parity/qc/w0_p2_census96_gate/helpers.json",
     "parity/qc/w0_p2_census96_gate/canon.json"
    ],
-   "own_mutants": 5,
-   "own_killed": 5,
+   "own_mutants": 7,
+   "own_killed": 7,
    "split_rows": [
     "D8-AUTOCAD-SPLITB-9069"
    ]
@@ -1495,8 +1495,8 @@
     "parity/qc/w0_p2_census96_gate/helpers.json",
     "parity/qc/w0_p2_census96_gate/canon.json"
    ],
-   "own_mutants": 5,
-   "own_killed": 5,
+   "own_mutants": 7,
+   "own_killed": 7,
    "split_rows": [
     "D8-AUTOCAD-SPLITB-9070"
    ]
@@ -1537,8 +1537,8 @@
     "parity/qc/w0_p2_census96_gate/helpers.json",
     "parity/qc/w0_p2_census96_gate/canon.json"
    ],
-   "own_mutants": 5,
-   "own_killed": 5,
+   "own_mutants": 7,
+   "own_killed": 7,
    "split_rows": [
     "D8-AUTOCAD-SPLITB-9071"
    ]
@@ -1579,8 +1579,8 @@
     "parity/qc/w0_p2_census96_gate/helpers.json",
     "parity/qc/w0_p2_census96_gate/canon.json"
    ],
-   "own_mutants": 5,
-   "own_killed": 5,
+   "own_mutants": 7,
+   "own_killed": 7,
    "split_rows": [
     "D8-AUTOCAD-SPLITB-9072"
    ]
@@ -1621,8 +1621,8 @@
     "parity/qc/w0_p2_census96_gate/helpers.json",
     "parity/qc/w0_p2_census96_gate/canon.json"
    ],
-   "own_mutants": 5,
-   "own_killed": 5,
+   "own_mutants": 7,
+   "own_killed": 7,
    "split_rows": [
     "D8-AUTOCAD-SPLITB-9073"
    ]
@@ -1663,8 +1663,8 @@
     "parity/qc/w0_p2_census96_gate/helpers.json",
     "parity/qc/w0_p2_census96_gate/canon.json"
    ],
-   "own_mutants": 5,
-   "own_killed": 5,
+   "own_mutants": 7,
+   "own_killed": 7,
    "split_rows": [
     "D8-AUTOCAD-SPLITB-9074"
    ]
@@ -1705,8 +1705,8 @@
     "parity/qc/w0_p2_census96_gate/helpers.json",
     "parity/qc/w0_p2_census96_gate/canon.json"
    ],
-   "own_mutants": 5,
-   "own_killed": 5,
+   "own_mutants": 7,
+   "own_killed": 7,
    "split_rows": [
     "D8-AUTOCAD-SPLITB-9075"
    ]
@@ -1747,8 +1747,8 @@
     "parity/qc/w0_p2_census96_gate/helpers.json",
     "parity/qc/w0_p2_census96_gate/canon.json"
    ],
-   "own_mutants": 10,
-   "own_killed": 10,
+   "own_mutants": 12,
+   "own_killed": 12,
    "split_rows": [
     "D8-AUTOCAD-SPLITB-9076"
    ]
@@ -1789,8 +1789,8 @@
     "parity/qc/w0_p2_census96_gate/helpers.json",
     "parity/qc/w0_p2_census96_gate/canon.json"
    ],
-   "own_mutants": 2,
-   "own_killed": 2,
+   "own_mutants": 4,
+   "own_killed": 4,
    "split_rows": [
     "D8-AUTOCAD-SPLITB-9077"
    ]
@@ -1831,8 +1831,8 @@
     "parity/qc/w0_p2_census96_gate/helpers.json",
     "parity/qc/w0_p2_census96_gate/canon.json"
    ],
-   "own_mutants": 6,
-   "own_killed": 6,
+   "own_mutants": 8,
+   "own_killed": 8,
    "split_rows": [
     "D8-AUTOCAD-SPLITB-9078"
    ]
@@ -1873,8 +1873,8 @@
     "parity/qc/w0_p2_census96_gate/helpers.json",
     "parity/qc/w0_p2_census96_gate/canon.json"
    ],
-   "own_mutants": 6,
-   "own_killed": 6,
+   "own_mutants": 8,
+   "own_killed": 8,
    "split_rows": [
     "D8-AUTOCAD-SPLITB-9079"
    ]
@@ -1915,8 +1915,8 @@
     "parity/qc/w0_p2_census96_gate/helpers.json",
     "parity/qc/w0_p2_census96_gate/canon.json"
    ],
-   "own_mutants": 2,
-   "own_killed": 2,
+   "own_mutants": 4,
+   "own_killed": 4,
    "split_rows": [
     "D8-AUTOCAD-SPLITB-9080"
    ]
@@ -1957,8 +1957,8 @@
     "parity/qc/w0_p2_census96_gate/helpers.json",
     "parity/qc/w0_p2_census96_gate/canon.json"
    ],
-   "own_mutants": 2,
-   "own_killed": 2,
+   "own_mutants": 4,
+   "own_killed": 4,
    "split_rows": [
     "D8-AUTOCAD-SPLITB-9081"
    ]
@@ -1999,8 +1999,8 @@
     "parity/qc/w0_p2_census96_gate/helpers.json",
     "parity/qc/w0_p2_census96_gate/canon.json"
    ],
-   "own_mutants": 5,
-   "own_killed": 5,
+   "own_mutants": 7,
+   "own_killed": 7,
    "split_rows": [
     "D8-AUTOCAD-SPLITB-9082"
    ]
@@ -2041,8 +2041,8 @@
     "parity/qc/w0_p2_census96_gate/helpers.json",
     "parity/qc/w0_p2_census96_gate/canon.json"
    ],
-   "own_mutants": 10,
-   "own_killed": 10,
+   "own_mutants": 12,
+   "own_killed": 12,
    "split_rows": [
     "D8-AUTOCAD-SPLITB-9083"
    ]
@@ -2083,8 +2083,8 @@
     "parity/qc/w0_p2_census96_gate/helpers.json",
     "parity/qc/w0_p2_census96_gate/canon.json"
    ],
-   "own_mutants": 10,
-   "own_killed": 10,
+   "own_mutants": 12,
+   "own_killed": 12,
    "split_rows": [
     "D8-AUTOCAD-SPLITB-9084"
    ]
@@ -2125,8 +2125,8 @@
     "parity/qc/w0_p2_census96_gate/helpers.json",
     "parity/qc/w0_p2_census96_gate/canon.json"
    ],
-   "own_mutants": 6,
-   "own_killed": 6,
+   "own_mutants": 8,
+   "own_killed": 8,
    "split_rows": [
     "D8-AUTOCAD-SPLITB-9085"
    ]
@@ -2167,8 +2167,8 @@
     "parity/qc/w0_p2_census96_gate/helpers.json",
     "parity/qc/w0_p2_census96_gate/canon.json"
    ],
-   "own_mutants": 6,
-   "own_killed": 6,
+   "own_mutants": 8,
+   "own_killed": 8,
    "split_rows": [
     "D8-AUTOCAD-SPLITB-9086"
    ]
@@ -2209,8 +2209,8 @@
     "parity/qc/w0_p2_census96_gate/helpers.json",
     "parity/qc/w0_p2_census96_gate/canon.json"
    ],
-   "own_mutants": 5,
-   "own_killed": 5,
+   "own_mutants": 7,
+   "own_killed": 7,
    "split_rows": [
     "D8-AUTOCAD-SPLITB-9087"
    ]
@@ -2251,8 +2251,8 @@
     "parity/qc/w0_p2_census96_gate/helpers.json",
     "parity/qc/w0_p2_census96_gate/canon.json"
    ],
-   "own_mutants": 2,
-   "own_killed": 2,
+   "own_mutants": 4,
+   "own_killed": 4,
    "split_rows": [
     "D8-AUTOCAD-SPLITB-9088"
    ]
@@ -2293,8 +2293,8 @@
     "parity/qc/w0_p2_census96_gate/helpers.json",
     "parity/qc/w0_p2_census96_gate/canon.json"
    ],
-   "own_mutants": 2,
-   "own_killed": 2,
+   "own_mutants": 4,
+   "own_killed": 4,
    "split_rows": [
     "D8-AUTOCAD-SPLITB-9089"
    ]
@@ -2335,8 +2335,8 @@
     "parity/qc/w0_p2_census96_gate/helpers.json",
     "parity/qc/w0_p2_census96_gate/canon.json"
    ],
-   "own_mutants": 5,
-   "own_killed": 5,
+   "own_mutants": 7,
+   "own_killed": 7,
    "split_rows": [
     "D8-AUTOCAD-SPLITB-9090"
    ]
@@ -2377,8 +2377,8 @@
     "parity/qc/w0_p2_census96_gate/helpers.json",
     "parity/qc/w0_p2_census96_gate/canon.json"
    ],
-   "own_mutants": 5,
-   "own_killed": 5,
+   "own_mutants": 7,
+   "own_killed": 7,
    "split_rows": [
     "D8-AUTOCAD-SPLITB-9091"
    ]
@@ -2419,8 +2419,8 @@
     "parity/qc/w0_p2_census96_gate/helpers.json",
     "parity/qc/w0_p2_census96_gate/canon.json"
    ],
-   "own_mutants": 5,
-   "own_killed": 5,
+   "own_mutants": 7,
+   "own_killed": 7,
    "split_rows": [
     "D8-AUTOCAD-SPLITB-9092"
    ]
@@ -2461,8 +2461,8 @@
     "parity/qc/w0_p2_census96_gate/helpers.json",
     "parity/qc/w0_p2_census96_gate/canon.json"
    ],
-   "own_mutants": 5,
-   "own_killed": 5,
+   "own_mutants": 7,
+   "own_killed": 7,
    "split_rows": [
     "D8-AUTOCAD-SPLITB-9093"
    ]
