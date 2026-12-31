@@ -1,0 +1,58 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/view_workflow_settings_census99.h",
+"line": 74,
+"original": "MkChoice(\"view.shading.color_type\", {\"material\", \"object\", \"attribute\", \"single\", \"random\"}, \"material\"),",
+"mutated": "MkChoice(\"view.shading.color_type\", {\"material\", \"object\", \"attribute\", \"single\", \"random\"}, \"object\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/view_workflow_settings_census99.h",
+"line": 74,
+"original": "MkChoice(\"view.shading.color_type\", {\"material\", \"object\", \"attribute\", \"single\", \"random\"}, \"material\"),",
+"mutated": "MkChoice(\"view.shading.color_typex\", {\"material\", \"object\", \"attribute\", \"single\", \"random\"}, \"material\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/view_workflow_settings_census99.h",
+"line": 74,
+"original": "MkChoice(\"view.shading.color_type\", {\"material\", \"object\", \"attribute\", \"single\", \"random\"}, \"material\"),",
+"mutated": "MkChoice(\"view.shading.color_type\", {\"materialz\", \"object\", \"attribute\", \"single\", \"random\"}, \"material\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/view_workflow_settings_census99.h",
+"line": 74,
+"original": "MkChoice(\"view.shading.color_type\", {\"material\", \"object\", \"attribute\", \"single\", \"random\"}, \"material\"),",
+"mutated": "MkChoice(\"view.shading.color_type\", {\"material\", \"object\", \"attribute\", \"single\"}, \"material\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/view_workflow_settings_census99.h",
+"line": 74,
+"original": "MkChoice(\"view.shading.color_type\", {\"material\", \"object\", \"attribute\", \"single\", \"random\"}, \"material\"),",
+"mutated": "MkChoice(\"view.shading.color_type\", {\"material\", \"object\", \"attribute\", \"single\", \"random\", \"auto\"}, \"material\"),",
+"status": "killed",
+"round": "extra word appended"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/view_workflow_settings_census99.h",
+"line": 74,
+"original": "MkChoice(\"view.shading.color_type\", {\"material\", \"object\", \"attribute\", \"single\", \"random\"}, \"material\"),",
+"mutated": "MkChoice(\"view.shading.color_type\", {\"none\", \"material\", \"object\", \"attribute\", \"single\", \"random\"}, \"material\"),",
+"status": "killed",
+"round": "extra word prepended"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/view_workflow_settings_census99.h",
+"line": 74,
+"original": "MkChoice(\"view.shading.color_type\", {\"material\", \"object\", \"attribute\", \"single\", \"random\"}, \"material\"),",
+"mutated": "MkChoice(\"view.shading.color_type\", {\"random\", \"object\", \"attribute\", \"single\", \"material\"}, \"material\"),",
+"status": "killed",
+"round": "first and last word swapped"
+}
+]

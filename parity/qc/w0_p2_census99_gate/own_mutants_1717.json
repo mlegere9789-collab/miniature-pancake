@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/view_workflow_settings_census99.h",
+"line": 34,
+"original": "MkSwitch(\"view.overlay.annotations\", true),",
+"mutated": "MkSwitch(\"view.overlay.annotations\", false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/view_workflow_settings_census99.h",
+"line": 34,
+"original": "MkSwitch(\"view.overlay.annotations\", true),",
+"mutated": "MkSwitch(\"view.overlay.annotationsx\", true),",
+"status": "killed",
+"round": "key renamed"
+}
+]

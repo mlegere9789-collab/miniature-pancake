@@ -1,0 +1,58 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/view_workflow_settings_census99.h",
+"line": 72,
+"original": "MkChoice(\"view.shading.mode\", {\"wireframe\", \"solid\", \"material_preview\", \"rendered\"}, \"solid\"),",
+"mutated": "MkChoice(\"view.shading.mode\", {\"wireframe\", \"solid\", \"material_preview\", \"rendered\"}, \"wireframe\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/view_workflow_settings_census99.h",
+"line": 72,
+"original": "MkChoice(\"view.shading.mode\", {\"wireframe\", \"solid\", \"material_preview\", \"rendered\"}, \"solid\"),",
+"mutated": "MkChoice(\"view.shading.modex\", {\"wireframe\", \"solid\", \"material_preview\", \"rendered\"}, \"solid\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/view_workflow_settings_census99.h",
+"line": 72,
+"original": "MkChoice(\"view.shading.mode\", {\"wireframe\", \"solid\", \"material_preview\", \"rendered\"}, \"solid\"),",
+"mutated": "MkChoice(\"view.shading.mode\", {\"wireframez\", \"solid\", \"material_preview\", \"rendered\"}, \"solid\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/view_workflow_settings_census99.h",
+"line": 72,
+"original": "MkChoice(\"view.shading.mode\", {\"wireframe\", \"solid\", \"material_preview\", \"rendered\"}, \"solid\"),",
+"mutated": "MkChoice(\"view.shading.mode\", {\"wireframe\", \"solid\", \"material_preview\"}, \"solid\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/view_workflow_settings_census99.h",
+"line": 72,
+"original": "MkChoice(\"view.shading.mode\", {\"wireframe\", \"solid\", \"material_preview\", \"rendered\"}, \"solid\"),",
+"mutated": "MkChoice(\"view.shading.mode\", {\"wireframe\", \"solid\", \"material_preview\", \"rendered\", \"auto\"}, \"solid\"),",
+"status": "killed",
+"round": "extra word appended"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/view_workflow_settings_census99.h",
+"line": 72,
+"original": "MkChoice(\"view.shading.mode\", {\"wireframe\", \"solid\", \"material_preview\", \"rendered\"}, \"solid\"),",
+"mutated": "MkChoice(\"view.shading.mode\", {\"none\", \"wireframe\", \"solid\", \"material_preview\", \"rendered\"}, \"solid\"),",
+"status": "killed",
+"round": "extra word prepended"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/view_workflow_settings_census99.h",
+"line": 72,
+"original": "MkChoice(\"view.shading.mode\", {\"wireframe\", \"solid\", \"material_preview\", \"rendered\"}, \"solid\"),",
+"mutated": "MkChoice(\"view.shading.mode\", {\"rendered\", \"solid\", \"material_preview\", \"wireframe\"}, \"solid\"),",
+"status": "killed",
+"round": "first and last word swapped"
+}
+]

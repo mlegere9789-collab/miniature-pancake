@@ -1,0 +1,58 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/view_workflow_settings_census99.h",
+"line": 75,
+"original": "MkChoice(\"view.shading.background\", {\"theme\", \"world\", \"viewport\"}, \"theme\"),",
+"mutated": "MkChoice(\"view.shading.background\", {\"theme\", \"world\", \"viewport\"}, \"world\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/view_workflow_settings_census99.h",
+"line": 75,
+"original": "MkChoice(\"view.shading.background\", {\"theme\", \"world\", \"viewport\"}, \"theme\"),",
+"mutated": "MkChoice(\"view.shading.backgroundx\", {\"theme\", \"world\", \"viewport\"}, \"theme\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/view_workflow_settings_census99.h",
+"line": 75,
+"original": "MkChoice(\"view.shading.background\", {\"theme\", \"world\", \"viewport\"}, \"theme\"),",
+"mutated": "MkChoice(\"view.shading.background\", {\"themez\", \"world\", \"viewport\"}, \"theme\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/view_workflow_settings_census99.h",
+"line": 75,
+"original": "MkChoice(\"view.shading.background\", {\"theme\", \"world\", \"viewport\"}, \"theme\"),",
+"mutated": "MkChoice(\"view.shading.background\", {\"theme\", \"world\"}, \"theme\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/view_workflow_settings_census99.h",
+"line": 75,
+"original": "MkChoice(\"view.shading.background\", {\"theme\", \"world\", \"viewport\"}, \"theme\"),",
+"mutated": "MkChoice(\"view.shading.background\", {\"theme\", \"world\", \"viewport\", \"auto\"}, \"theme\"),",
+"status": "killed",
+"round": "extra word appended"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/view_workflow_settings_census99.h",
+"line": 75,
+"original": "MkChoice(\"view.shading.background\", {\"theme\", \"world\", \"viewport\"}, \"theme\"),",
+"mutated": "MkChoice(\"view.shading.background\", {\"none\", \"theme\", \"world\", \"viewport\"}, \"theme\"),",
+"status": "killed",
+"round": "extra word prepended"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/view_workflow_settings_census99.h",
+"line": 75,
+"original": "MkChoice(\"view.shading.background\", {\"theme\", \"world\", \"viewport\"}, \"theme\"),",
+"mutated": "MkChoice(\"view.shading.background\", {\"viewport\", \"world\", \"theme\"}, \"theme\"),",
+"status": "killed",
+"round": "first and last word swapped"
+}
+]
