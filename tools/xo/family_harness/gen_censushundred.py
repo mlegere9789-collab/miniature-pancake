@@ -31,7 +31,7 @@ GEOSCALE = ["small", "medium", "large", "extra_large"]
 ARROWS = ["arrow", "diagonal", "heavy_end_tick", "dot", "loop", "datum_triangle", "elevation_target", "tick"]
 SPEC = [
     ("0045", "wall.structural_usage", "c", "non_bearing", ["non_bearing", "bearing", "shear"]),
-    ("0057", "wall.angle_from_vertical_deg", "r", 0.0, (-89.0, 89.0, False)),
+    ("0057", "wall.angle_from_vertical_deg", "i", 0, (-89, 89)),
     ("0077", "opening.head_height", "r", 2.1, (0.0, 1000.0, True)),
     ("0147", "refplane.reference_kind", "c", "not_a_reference", ["not_a_reference", "weak", "strong"]),
     ("0181", "rebar.bar_style", "c", "standard", ["standard", "stirrup_tie"]),

@@ -27,7 +27,7 @@ using ms::Spec;
 inline std::vector<Spec> BuildRegistry() {
   return {
       ms::MkChoice("wall.structural_usage", {"non_bearing", "bearing", "shear"}, "non_bearing"),
-      ms::MkReal("wall.angle_from_vertical_deg", 0.0, -89.0, 89.0, false),
+      ms::MkWhole("wall.angle_from_vertical_deg", 0, -89, 89),
       ms::MkReal("opening.head_height", 2.1, 0.0, 1000.0, true),
       ms::MkChoice("refplane.reference_kind", {"not_a_reference", "weak", "strong"}, "not_a_reference"),
       ms::MkChoice("rebar.bar_style", {"standard", "stirrup_tie"}, "standard"),
