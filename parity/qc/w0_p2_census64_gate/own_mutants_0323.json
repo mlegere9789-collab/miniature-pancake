@@ -1,0 +1,50 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_autocad_table.h",
+"line": 68,
+"original": "MkWhole(\"var.dimtzin\", 0, 0, 15),",
+"mutated": "MkWhole(\"var.dimtzin\", 1, 0, 15),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_autocad_table.h",
+"line": 68,
+"original": "MkWhole(\"var.dimtzin\", 0, 0, 15),",
+"mutated": "MkWhole(\"var.dimtzinx\", 0, 0, 15),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_autocad_table.h",
+"line": 68,
+"original": "MkWhole(\"var.dimtzin\", 0, 0, 15),",
+"mutated": "MkWhole(\"var.dimtzin\", 0, 1, 15),",
+"status": "killed",
+"round": "lower bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_autocad_table.h",
+"line": 68,
+"original": "MkWhole(\"var.dimtzin\", 0, 0, 15),",
+"mutated": "MkWhole(\"var.dimtzin\", 0, -1, 15),",
+"status": "killed",
+"round": "lower bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_autocad_table.h",
+"line": 68,
+"original": "MkWhole(\"var.dimtzin\", 0, 0, 15),",
+"mutated": "MkWhole(\"var.dimtzin\", 0, 0, 16),",
+"status": "killed",
+"round": "upper bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_autocad_table.h",
+"line": 68,
+"original": "MkWhole(\"var.dimtzin\", 0, 0, 15),",
+"mutated": "MkWhole(\"var.dimtzin\", 0, 0, 14),",
+"status": "killed",
+"round": "upper bound lowered"
+}
+]

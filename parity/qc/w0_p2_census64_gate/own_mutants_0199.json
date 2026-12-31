@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_autocad_table.h",
+"line": 82,
+"original": "MkText(\"var.actpath\", \"\", 260, true),",
+"mutated": "MkText(\"var.actpath\", \"X\", 260, true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_autocad_table.h",
+"line": 82,
+"original": "MkText(\"var.actpath\", \"\", 260, true),",
+"mutated": "MkText(\"var.actpathx\", \"\", 260, true),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_autocad_table.h",
+"line": 82,
+"original": "MkText(\"var.actpath\", \"\", 260, true),",
+"mutated": "MkText(\"var.actpath\", \"\", 261, true),",
+"status": "killed",
+"round": "text length limit raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_autocad_table.h",
+"line": 82,
+"original": "MkText(\"var.actpath\", \"\", 260, true),",
+"mutated": "MkText(\"var.actpath\", \"\", 259, true),",
+"status": "killed",
+"round": "text length limit lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_autocad_table.h",
+"line": 82,
+"original": "MkText(\"var.actpath\", \"\", 260, true),",
+"mutated": "MkText(\"var.actpath\", \"\", 260, false),",
+"status": "killed",
+"round": "empty text flag flipped"
+}
+]

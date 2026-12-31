@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_autocad_table.h",
+"line": 31,
+"original": "MkSwitch(\"var.actui\", false),",
+"mutated": "MkSwitch(\"var.actui\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_autocad_table.h",
+"line": 31,
+"original": "MkSwitch(\"var.actui\", false),",
+"mutated": "MkSwitch(\"var.actuix\", false),",
+"status": "killed",
+"round": "key renamed"
+}
+]

@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_autocad_table.h",
+"line": 45,
+"original": "MkSwitch(\"var.rasterpreview\", true),",
+"mutated": "MkSwitch(\"var.rasterpreview\", false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_autocad_table.h",
+"line": 45,
+"original": "MkSwitch(\"var.rasterpreview\", true),",
+"mutated": "MkSwitch(\"var.rasterpreviewx\", true),",
+"status": "killed",
+"round": "key renamed"
+}
+]

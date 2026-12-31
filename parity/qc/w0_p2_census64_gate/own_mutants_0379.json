@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_autocad_table.h",
+"line": 78,
+"original": "MkColour(\"var.gripdyncolor\", \"#A0A0A0\"),",
+"mutated": "MkColour(\"var.gripdyncolor\", \"#00A0A0\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_autocad_table.h",
+"line": 78,
+"original": "MkColour(\"var.gripdyncolor\", \"#A0A0A0\"),",
+"mutated": "MkColour(\"var.gripdyncolorx\", \"#A0A0A0\"),",
+"status": "killed",
+"round": "key renamed"
+}
+]

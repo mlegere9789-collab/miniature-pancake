@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_autocad_table.h",
+"line": 86,
+"original": "MkText(\"var.logfilepath\", \"\", 260, true),",
+"mutated": "MkText(\"var.logfilepath\", \"X\", 260, true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_autocad_table.h",
+"line": 86,
+"original": "MkText(\"var.logfilepath\", \"\", 260, true),",
+"mutated": "MkText(\"var.logfilepathx\", \"\", 260, true),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_autocad_table.h",
+"line": 86,
+"original": "MkText(\"var.logfilepath\", \"\", 260, true),",
+"mutated": "MkText(\"var.logfilepath\", \"\", 261, true),",
+"status": "killed",
+"round": "text length limit raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_autocad_table.h",
+"line": 86,
+"original": "MkText(\"var.logfilepath\", \"\", 260, true),",
+"mutated": "MkText(\"var.logfilepath\", \"\", 259, true),",
+"status": "killed",
+"round": "text length limit lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_autocad_table.h",
+"line": 86,
+"original": "MkText(\"var.logfilepath\", \"\", 260, true),",
+"mutated": "MkText(\"var.logfilepath\", \"\", 260, false),",
+"status": "killed",
+"round": "empty text flag flipped"
+}
+]
