@@ -60,7 +60,7 @@ def row_gates(rid):
 
 
 manifest = {"batch_id": a.batch_id, "branch": a.branch,
-            "scope_note": "These credits cover 45 Grasshopper and Rhino census settings rows (canvas display, preview, 3D view, snapping, material and environment settings) whose feature the kernel has as a typed settings table; each row is rewritten into a measurable clause set (declared kind and default, accepted and refused texts, save and reload, load counting, undo and redo) and pinned by tables from an independent Python model; none claims equality with the reference application.",
+            "scope_note": "These credits cover %d Grasshopper and Rhino census settings rows (canvas display and preview, dimension colours, render and environment switches) whose feature the kernel has as a typed settings table; each row is rewritten into a measurable clause set (declared kind and default, accepted and refused texts, save and reload, load counting, undo and redo) and pinned by tables from an independent Python model; none claims equality with the reference application." % len(rows),
             "claim_map": claims, "rows": []}
 lines = []
 for r in rows:

@@ -6,7 +6,7 @@
 
 Every survivor of every gate must be accounted for: either a label (file name and line, kind 'equivalent' with a proof, or
 'outside_claim' with the reason the rows do not claim it) or a sanitizer run that killed it (an out-of-range loop bound is undefined
-behaviour; AddressSanitizer abort = kill). A survivor without either makes the script exit 1 and nothing is written. The number of
+behaviour; abort = kill). A survivor without either makes the script exit 1 and nothing is written. The number of
 survivors behind each label comes from the gate files, never from the label file.
 """
 import argparse
@@ -60,7 +60,7 @@ if stale:
     print("labels without a survivor in these gate files:", stale)
     sys.exit(1)
 
-out = {"note": "Survivors of the mutgate2 runs at the branch tip%s. Every survivor is either provably equivalent (proof given), outside what the rows claim (reason given), or an out-of-range loop bound that is undefined behaviour and was killed in a sanitizer run (AddressSanitizer, abort = kill). Nothing is excluded from the gated ranges; counts per label are taken from the gate files." % ((" (seed %s)" % a.seed) if a.seed else ""),
+out = {"note": "Survivors of the mutgate2 runs at the branch tip%s. Every survivor is either provably equivalent (proof given), outside what the rows claim (reason given), or an out-of-range loop bound that is undefined behaviour and was killed by a library assertion abort (the standard library's string index check, enabled with -D_GLIBCXX_ASSERTIONS, in a build that also uses -fsanitize=address,undefined; the sanitizers alone do not abort on it). Nothing is excluded from the gated ranges; counts per label are taken from the gate files." % ((" (seed %s)" % a.seed) if a.seed else ""),
        "gate_groups": groups,
        "sanitizer_runs": [],
        "equivalent": [], "outside_claim": []}
@@ -77,7 +77,7 @@ for grp, s in asan_used:
     run = [r for r in asan_runs if (os.path.basename(r["file"]), r["line"], r["mutated"].strip()) == key and r.get("status", "").startswith("killed")][0]
     run = dict(run)
     run["group"] = grp
-    run["method"] = ("the mutated file compiled with -fsanitize=address and linked with the family tests; the out-of-range read is inside an uninstrumented library call, so the run adds -D_GLIBCXX_ASSERTIONS and the vector index check aborts"
+    run["method"] = ("the mutated file compiled with -fsanitize=address,undefined and -D_GLIBCXX_ASSERTIONS and linked with the family tests; the out-of-range read of the string is inside a library call that the sanitizers do not check, and it is the library's own index assertion that aborts (the sanitizers alone do not abort on it)"
                      if "assertion" in run["status"] else "the mutated file compiled with -fsanitize=address and linked with the family tests (abort = kill)")
     out["sanitizer_runs"].append(run)
 os.makedirs(os.path.dirname(a.out), exist_ok=True)

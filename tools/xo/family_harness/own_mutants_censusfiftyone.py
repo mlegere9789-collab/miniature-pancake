@@ -171,8 +171,8 @@ def main():
     real_rows = [rid for k, ids in key_rows.items() if re.search(r'^\s+MkReal\("%s",' % re.escape(k), lines[idx[k]]) for rid in ids]
     lines38 = open(os.path.join(wt, H38)).read().split("\n")
     pn = [n for n, l in enumerate(lines38) if '"%.10g"' in l]
-    assert len(pn) == 1 and real_rows, (pn, real_rows)
-    for name, lit in (("real text precision raised", "%.11g"), ("real text precision lowered", "%.9g"), ("real text precision raised far", "%.17g")):
+    assert len(pn) == 1, pn
+    for name, lit in () if not real_rows else (("real text precision raised", "%.11g"), ("real text precision lowered", "%.9g"), ("real text precision raised far", "%.17g")):
         new_lines = list(lines38)
         new_lines[pn[0]] = lines38[pn[0]].replace("%.10g", lit)
         rounds.append((name, new_lines, {rid: (pn[0] + 1, lines38[pn[0]].strip(), new_lines[pn[0]].strip()) for rid in real_rows}, H38))
