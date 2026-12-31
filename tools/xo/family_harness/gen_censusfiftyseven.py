@@ -357,7 +357,8 @@ def quantity_cases():
 
 
 PCT_COLUMNS = [[1.0, 1.0], [1.0, 3.0], [25.0, 75.0], [10.0, 20.0, 30.0, 40.0], [3.0, 3.0, 3.0], [5.0], [0.5, 0.25, 0.25], [1e-3, 2e-3, 3e-3], [1e6, 2e6, 7e6], [0.0, 4.0, 0.0, 6.0], [-10.0, 30.0], [-1.0, 3.0, 2.0],
-               [7.0, 11.0, 13.0, 17.0, 19.0], [100.0, 0.0], [2.5, 2.5, 5.0, 10.0]]
+               [7.0, 11.0, 13.0, 17.0, 19.0], [100.0, 0.0], [2.5, 2.5, 5.0, 10.0],
+               [-1.0, -3.0], [-5.0, -5.0], [-1e-9, -3e-9], [1e-9, 3e-9], [1e-9], [4e-7, 4e-7], [-2.5e-4, 7.5e-4, -1e-4], [1e-300, 3e-300]]
 PCT_REFUSED = [([], "no values"), ([0.0], "total is zero"), ([0.0, 0.0, 0.0], "total is zero"), ([1.0, -1.0], "total is zero"), ([5.0, -2.0, -3.0], "total is zero"), ([-4.0, 4.0, 0.0], "total is zero")]
 
 
@@ -433,7 +434,7 @@ def build_rows(reg):
             "op": op, "name": name, "does": does, "clauses": cl, "split": "D8-REVIT-SPLITB-%d" % (SPLIT0 + idx),
             "statement": "Dino 8 keeps the %s setting (%s) as the model setting %s, %s: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change." % (name, does, key, type_text(spec)),
             "rest": "what the setting does in the application (%s), the reference application's own panel, values, ranges and defaults, and its own file format" % does,
-            "corpus": "fam_censusfiftyseven_tests.cpp: %s offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script" % key,
+            "corpus": "fam_censusfiftyseven_tests.cpp: %s offered the oracle's accepted and refused texts, saved and reloaded, loaded from %d settings texts, and walked through an undo and redo script" % (key, len(load_cases(spec, *offers(spec)))),
         })
     return rows
 

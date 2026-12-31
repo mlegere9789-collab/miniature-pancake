@@ -258,6 +258,7 @@ inline void CheckQuantity(const char* row, bool area) {
     Ck(ok == q.ok, row, label.c_str(), q.ok ? "the text is accepted: " + msg : "the text is refused");
     if (q.ok) {
       Ck(si == q.si, row, label.c_str(), "SI value " + std::to_string(q.si) + ", got " + std::to_string(si));
+      Ck(std::signbit(si) == std::signbit(q.si), row, label.c_str(), "a zero result carries no minus sign (and a non-zero one keeps its sign)");
       Ck(std::fabs(si - q.si) <= 1e-9 * std::fabs(q.si), row, label.c_str(), "within a relative 1e-9 of the oracle value");
     } else {
       Ck(si == 777.0, row, label.c_str(), "the output is untouched by a refusal");
