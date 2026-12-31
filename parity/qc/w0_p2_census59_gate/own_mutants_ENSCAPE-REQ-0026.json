@@ -1,0 +1,34 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/render_collab_settings.h",
+"line": 32,
+"original": "ms::MkChoice(\"export.id_pass\", {\"off\", \"flat_colours\", \"layered\"}, \"off\"),",
+"mutated": "ms::MkChoice(\"export.id_pass\", {\"off\", \"flat_colours\", \"layered\"}, \"flat_colours\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_collab_settings.h",
+"line": 32,
+"original": "ms::MkChoice(\"export.id_pass\", {\"off\", \"flat_colours\", \"layered\"}, \"off\"),",
+"mutated": "ms::MkChoice(\"export.id_passx\", {\"off\", \"flat_colours\", \"layered\"}, \"off\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_collab_settings.h",
+"line": 32,
+"original": "ms::MkChoice(\"export.id_pass\", {\"off\", \"flat_colours\", \"layered\"}, \"off\"),",
+"mutated": "ms::MkChoice(\"export.id_pass\", {\"offz\", \"flat_colours\", \"layered\"}, \"off\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_collab_settings.h",
+"line": 32,
+"original": "ms::MkChoice(\"export.id_pass\", {\"off\", \"flat_colours\", \"layered\"}, \"off\"),",
+"mutated": "ms::MkChoice(\"export.id_pass\", {\"off\", \"flat_colours\"}, \"off\"),",
+"status": "killed",
+"round": "last word dropped"
+}
+]

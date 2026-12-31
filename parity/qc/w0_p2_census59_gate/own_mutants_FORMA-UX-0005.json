@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/render_collab_settings.h",
+"line": 49,
+"original": "ms::MkColour(\"palette.function_colour\", \"#4F81BD\"),",
+"mutated": "ms::MkColour(\"palette.function_colour\", \"#0F81BD\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_collab_settings.h",
+"line": 49,
+"original": "ms::MkColour(\"palette.function_colour\", \"#4F81BD\"),",
+"mutated": "ms::MkColour(\"palette.function_colourx\", \"#4F81BD\"),",
+"status": "killed",
+"round": "key renamed"
+}
+]

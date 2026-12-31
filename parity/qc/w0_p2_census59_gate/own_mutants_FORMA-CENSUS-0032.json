@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/render_collab_settings.h",
+"line": 60,
+"original": "ms::MkText(\"issue.type\", \"General\", 48, false),",
+"mutated": "ms::MkText(\"issue.type\", \"GeneralX\", 48, false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_collab_settings.h",
+"line": 60,
+"original": "ms::MkText(\"issue.type\", \"General\", 48, false),",
+"mutated": "ms::MkText(\"issue.typex\", \"General\", 48, false),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_collab_settings.h",
+"line": 60,
+"original": "ms::MkText(\"issue.type\", \"General\", 48, false),",
+"mutated": "ms::MkText(\"issue.type\", \"General\", 49, false),",
+"status": "killed",
+"round": "text length limit raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_collab_settings.h",
+"line": 60,
+"original": "ms::MkText(\"issue.type\", \"General\", 48, false),",
+"mutated": "ms::MkText(\"issue.type\", \"General\", 47, false),",
+"status": "killed",
+"round": "text length limit lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_collab_settings.h",
+"line": 60,
+"original": "ms::MkText(\"issue.type\", \"General\", 48, false),",
+"mutated": "ms::MkText(\"issue.type\", \"General\", 48, true),",
+"status": "killed",
+"round": "empty text flag flipped"
+}
+]
