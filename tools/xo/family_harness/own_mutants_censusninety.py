@@ -138,6 +138,26 @@ def main():
             return l.replace("{" + m.group(3) + "}", "{" + ", ".join('"%s"' % w for w in keep) + "}")
         return None
 
+    def word_appended(l, k):
+        m = re.match(r'(\s+)MkChoice\("([^"]+)", \{(.*)\}, "([^"]+)"\)', l)
+        if m:
+            return l.replace("{" + m.group(3) + "}", "{" + m.group(3) + ', "auto"}', 1)
+        return None
+
+    def word_prepended(l, k):
+        m = re.match(r'(\s+)MkChoice\("([^"]+)", \{(.*)\}, "([^"]+)"\)', l)
+        if m:
+            return l.replace("{" + m.group(3) + "}", '{"none", ' + m.group(3) + "}", 1)
+        return None
+
+    def words_swapped(l, k):
+        m = re.match(r'(\s+)MkChoice\("([^"]+)", \{(.*)\}, "([^"]+)"\)', l)
+        if m:
+            w = re.findall(r'"([^"]+)"', m.group(3))
+            w[0], w[-1] = w[-1], w[0]
+            return l.replace("{" + m.group(3) + "}", "{" + ", ".join('"%s"' % x for x in w) + "}", 1)
+        return None
+
     def maxlen_changed(l, k):
         m = re.match(r'(\s+)MkText\("([^"]+)", "([^"]*)", (\d+), (true|false)\)', l)
         if m:
@@ -164,6 +184,9 @@ def main():
     rnd("exclusive bound flag flipped", excl_flipped)
     rnd("first word changed", word_changed)
     rnd("last word dropped", word_dropped)
+    rnd("extra word appended", word_appended)
+    rnd("extra word prepended", word_prepended)
+    rnd("first and last word swapped", words_swapped)
     rnd("text length limit raised", maxlen_changed)
     rnd("text length limit lowered", maxlen_lowered)
     rnd("empty text flag flipped", empty_flipped)

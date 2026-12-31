@@ -193,6 +193,8 @@ def offers(spec):
         for w in par:
             cands += [w, w.upper(), "  " + w.capitalize() + " ", w + "x", w[:-1] if len(w) > 1 else w + "0", w + " " + w, "x" + w]
         cands += ["", "other", " ", "-1", "9"]
+        # foreign words: generic ones and the words of every other choice row (a word list that grew by one of them must be caught)
+        cands += ["auto", "none", "default"] + [w for s2 in SPEC if s2[2] == "c" for w in s2[4] if w not in par]
     elif kind == "i":
         lo, hi = par
         mid = (lo + hi) // 2
@@ -307,7 +309,8 @@ def load_cases(spec, acc, rej):
     key, d = spec[1], default_text(spec)
     vals = [c for _, c in acc if c != d]
     a1 = vals[0]
-    a2 = vals[1] if len(vals) > 1 else a1
+    # the later line must differ from the first one (else a first-line-wins Load would pass): a distinct canonical value, the default for two-valued settings
+    a2 = next((c for _, c in acc if c != a1 and c != d), d)
     bad_value = rej[0] if rej else None
     cs = []
 
@@ -337,7 +340,7 @@ def load_cases(spec, acc, rej):
             else:
                 val = c
         return val, bad
-    texts = ["", "%s=%s\n" % (key, a1), "%s=%s\n%s=%s\n" % (key, a1, key, a2), "nosuch.key=1\n%s=%s\n" % (key, a1), "%s %s\n" % (key, a1), "  %s = %s  \r\n# comment\n\n%s\n" % (key, a1, "   "),
+    texts = ["", "%s=%s\n" % (key, a1), "%s=%s\n%s=%s\n" % (key, a1, key, a2), "%s=%s\n%s=%s\n" % (key, a1, key, d), "nosuch.key=1\n%s=%s\n" % (key, a1), "%s %s\n" % (key, a1), "  %s = %s  \r\n# comment\n\n%s\n" % (key, a1, "   "),
              "%s=%s\nx" % (key, a1), "%s=%s\n\n\n" % (key, a1), "\n%s=%s" % (key, a1), "x", "%s=%s\r\n%s=zz\r\n" % (key, a1, key), "junk\n%s=%s\n" % (key, a1), "%s=%s\njunk\n" % (key, a1),
              "%s\n" % key, "=%s\n" % a1, "%s=%s" % (key, a1), "# %s=%s\n" % (key, a1)]
     if bad_value is not None:
@@ -396,6 +399,10 @@ def build_rows(reg):
         name, does = feature(reg, suffix)
         tok = TOKEN.get(suffix)
         cl = dict(CL)
+        _acc, _rej = offers(spec)
+        nload = len(load_cases(spec, _acc, _rej))
+        if spec[2] == "c":
+            cl["c1"] = CL["c1"] + ", and the declared word list is exactly " + ", ".join(spec[4]) + " in that order"
         eff = EFFECT.get(suffix)
         if eff == "time":
             cl["c8"] = "the time limit effect: a limit of zero never stops a render, any positive limit stops it once the elapsed seconds reach the limit (equal counts) and not before, the limit read from the stored setting"
@@ -410,13 +417,22 @@ def build_rows(reg):
             "op": op, "name": name, "does": does, "clauses": cl, "split": "D8-BLENDER-SPLITB-%d" % (SPLIT0 + idx),
             "statement": "Dino 8 keeps the %s option (%s) as the render quality setting %s, %s: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change." % (name, does, key, type_text(spec)),
             "rest": "what the setting does to a rendered image (%s), the reference application\'s own panel, values, ranges, defaults and file format, and equality of any rendered result with it" % does,
-            "corpus": "fam_censusninety_tests.cpp: %s offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script" % key,
+            "corpus": "fam_censusninety_tests.cpp: %s offered the oracle's accepted and refused texts%s, saved and reloaded, loaded from %d settings texts (including two lines for the key with distinct values, the later one wanted, and a refused later line), and walked through an undo and redo script%s%s" % (
+                key, " (for a word list: foreign words from the other word rows, auto, none and default, are refused)" if spec[2] == "c" else "", nload, "; the declared word list compared word for word" if spec[2] == "c" else "", "" if not eff else "; effect cases of the stored setting" ),
         })
     return rows
 
 
-def tolerance():
-    return {"class": "EXACT", "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"}
+def tolerance(spec):
+    kind = spec[2]
+    base = "canonical text and refusal of every offer compared exactly"
+    if kind == "r":
+        return {"class": "EXACT", "threshold": base + "; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"}
+    if kind == "i":
+        return {"class": "EXACT", "threshold": base + "; whole numbers are compared as exact text and both sides of each bound are offered"}
+    if kind == "c":
+        return {"class": "EXACT", "threshold": base + "; the declared word list is compared word for word and in order, and words outside it are refused"}
+    return {"class": "EXACT", "threshold": base + "; the two switch spellings groups (true, 1, on and false, 0, off) are compared as exact text"}
 
 
 def emit(reg):
@@ -455,7 +471,8 @@ def emit(reg):
         assert vals
         script = undo_script(spec, acc)
         lc = load_cases(spec, acc, rej)
-        D.append("    {%s, %s, '%s', %s, %s," % (q(r["id"]), q(r["key"]), spec[2], q(default_text(spec)), q(r["token"] or "")))
+        words = "{" + ", ".join(q(w) for w in spec[4]) + "}" if spec[2] == "c" else "{}"
+        D.append("    {%s, %s, '%s', %s, %s, %s," % (q(r["id"]), q(r["key"]), spec[2], q(default_text(spec)), q(r["token"] or ""), words))
         D.append("     {" + ", ".join("{%s, %s}" % (q(a), q(c)) for a, c in acc) + "},")
         D.append("     {" + ", ".join(q(x) for x in rej) + "},")
         D.append("     {" + ", ".join("{'%s', %s, %s, %s, %d, %d}" % (o, q(t), "true" if ok else "false", q(v), u, rd) for o, t, ok, v, u, rd in script) + "},")
@@ -518,7 +535,7 @@ def rows_json(rows):
         notes = "P2 census90 2026-12-31: test extra::%s in dino8-kernel/tests/extra/fam_censusninety_tests.cpp, tables from tools/xo/family_harness/gen_censusninety.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses %s all asserted; narrowed to %s, remainder in open row %s" % (
             r["test"], ", ".join(sorted(r["clauses"])), r["op"], r["split"])
         out.append({"id": r["id"], "split_id": r["split"], "test": "extra::" + r["test"], "program": "blender", "op": r["op"], "statement": r["statement"],
-                    "corpus": r["corpus"], "tolerance": tolerance(), "clauses": [{"id": c, "text": r["clauses"][c]} for c in sorted(r["clauses"])],
+                    "corpus": r["corpus"], "tolerance": tolerance(r["spec"]), "clauses": [{"id": c, "text": r["clauses"][c]} for c in sorted(r["clauses"])],
                     "rest": r["rest"], "notes": notes})
     return out
 

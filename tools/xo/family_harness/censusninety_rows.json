@@ -6,15 +6,15 @@
   "program": "blender",
   "op": "the render quality setting render.perf.build_mode as one of the words fast_build, balanced, fast_trace (any letter case), default balanced",
   "statement": "Dino 8 keeps the \"Performance Acceleration Structure\" option (choose BVH build options) as the render quality setting render.perf.build_mode, one of the words fast_build, balanced, fast_trace (any letter case), default balanced: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusninety_tests.cpp: render.perf.build_mode offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusninety_tests.cpp: render.perf.build_mode offered the oracle's accepted and refused texts (for a word list: foreign words from the other word rows, auto, none and default, are refused), saved and reloaded, loaded from 20 settings texts (including two lines for the key with distinct values, the later one wanted, and a refused later line), and walked through an undo and redo script; the declared word list compared word for word",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+   "threshold": "canonical text and refusal of every offer compared exactly; the declared word list is compared word for word and in order, and words outside it are refused"
   },
   "clauses": [
    {
     "id": "c1",
-    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds, and the declared word list is exactly fast_build, balanced, fast_trace in that order"
    },
    {
     "id": "c2",
@@ -47,15 +47,15 @@
   "program": "blender",
   "op": "the render quality setting render.bake.pass_filter as one of the words combined, direct, indirect, color (any letter case), default combined",
   "statement": "Dino 8 keeps the \"Bake Pass Filter\" option (choose which light contributions to bake) as the render quality setting render.bake.pass_filter, one of the words combined, direct, indirect, color (any letter case), default combined: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusninety_tests.cpp: render.bake.pass_filter offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusninety_tests.cpp: render.bake.pass_filter offered the oracle's accepted and refused texts (for a word list: foreign words from the other word rows, auto, none and default, are refused), saved and reloaded, loaded from 20 settings texts (including two lines for the key with distinct values, the later one wanted, and a refused later line), and walked through an undo and redo script; the declared word list compared word for word",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+   "threshold": "canonical text and refusal of every offer compared exactly; the declared word list is compared word for word and in order, and words outside it are refused"
   },
   "clauses": [
    {
     "id": "c1",
-    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds, and the declared word list is exactly combined, direct, indirect, color in that order"
    },
    {
     "id": "c2",
@@ -88,15 +88,15 @@
   "program": "blender",
   "op": "the render quality setting render.bake.multires_kind as one of the words displacement, normals (any letter case), default normals",
   "statement": "Dino 8 keeps the \"Bake Multires\" option (bake multires displacement or normals) as the render quality setting render.bake.multires_kind, one of the words displacement, normals (any letter case), default normals: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusninety_tests.cpp: render.bake.multires_kind offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusninety_tests.cpp: render.bake.multires_kind offered the oracle's accepted and refused texts (for a word list: foreign words from the other word rows, auto, none and default, are refused), saved and reloaded, loaded from 20 settings texts (including two lines for the key with distinct values, the later one wanted, and a refused later line), and walked through an undo and redo script; the declared word list compared word for word",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+   "threshold": "canonical text and refusal of every offer compared exactly; the declared word list is compared word for word and in order, and words outside it are refused"
   },
   "clauses": [
    {
     "id": "c1",
-    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds, and the declared word list is exactly displacement, normals in that order"
    },
    {
     "id": "c2",
@@ -129,10 +129,10 @@
   "program": "blender",
   "op": "the render quality setting render.layer.world_override as a switch (true, false, 1, 0, on or off in any letter case), default false",
   "statement": "Dino 8 keeps the \"View Layer World Override\" option (replace the world during render) as the render quality setting render.layer.world_override, a switch (true, false, 1, 0, on or off in any letter case), default false: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusninety_tests.cpp: render.layer.world_override offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusninety_tests.cpp: render.layer.world_override offered the oracle's accepted and refused texts, saved and reloaded, loaded from 20 settings texts (including two lines for the key with distinct values, the later one wanted, and a refused later line), and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+   "threshold": "canonical text and refusal of every offer compared exactly; the two switch spellings groups (true, 1, on and false, 0, off) are compared as exact text"
   },
   "clauses": [
    {
@@ -170,10 +170,10 @@
   "program": "blender",
   "op": "the render quality setting render.object.visibility_holdout as a switch (true, false, 1, 0, on or off in any letter case), default false",
   "statement": "Dino 8 keeps the \"Object Visibility Holdout\" option (holdout in the render) as the render quality setting render.object.visibility_holdout, a switch (true, false, 1, 0, on or off in any letter case), default false: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusninety_tests.cpp: render.object.visibility_holdout offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusninety_tests.cpp: render.object.visibility_holdout offered the oracle's accepted and refused texts, saved and reloaded, loaded from 20 settings texts (including two lines for the key with distinct values, the later one wanted, and a refused later line), and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+   "threshold": "canonical text and refusal of every offer compared exactly; the two switch spellings groups (true, 1, on and false, 0, off) are compared as exact text"
   },
   "clauses": [
    {
@@ -211,10 +211,10 @@
   "program": "blender",
   "op": "the render quality setting render.stills.current_frame_only as a switch (true, false, 1, 0, on or off in any letter case), default false",
   "statement": "Dino 8 keeps the \"Render Stills Only Current Frame\" option (render only the current frame) as the render quality setting render.stills.current_frame_only, a switch (true, false, 1, 0, on or off in any letter case), default false: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusninety_tests.cpp: render.stills.current_frame_only offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusninety_tests.cpp: render.stills.current_frame_only offered the oracle's accepted and refused texts, saved and reloaded, loaded from 20 settings texts (including two lines for the key with distinct values, the later one wanted, and a refused later line), and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+   "threshold": "canonical text and refusal of every offer compared exactly; the two switch spellings groups (true, 1, on and false, 0, off) are compared as exact text"
   },
   "clauses": [
    {
@@ -252,10 +252,10 @@
   "program": "blender",
   "op": "the render quality setting render.slots.count as a whole number from 1 to 32, default 8",
   "statement": "Dino 8 keeps the \"Render Slots\" option (keep multiple render results) as the render quality setting render.slots.count, a whole number from 1 to 32, default 8: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusninety_tests.cpp: render.slots.count offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusninety_tests.cpp: render.slots.count offered the oracle's accepted and refused texts, saved and reloaded, loaded from 20 settings texts (including two lines for the key with distinct values, the later one wanted, and a refused later line), and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+   "threshold": "canonical text and refusal of every offer compared exactly; whole numbers are compared as exact text and both sides of each bound are offered"
   },
   "clauses": [
    {
@@ -293,15 +293,15 @@
   "program": "blender",
   "op": "the render quality setting render.result.window_mode as one of the words new_window, full_screen, image_editor (any letter case), default image_editor",
   "statement": "Dino 8 keeps the \"Render Result Window Mode\" option (choose new window, full screen or image editor) as the render quality setting render.result.window_mode, one of the words new_window, full_screen, image_editor (any letter case), default image_editor: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusninety_tests.cpp: render.result.window_mode offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusninety_tests.cpp: render.result.window_mode offered the oracle's accepted and refused texts (for a word list: foreign words from the other word rows, auto, none and default, are refused), saved and reloaded, loaded from 20 settings texts (including two lines for the key with distinct values, the later one wanted, and a refused later line), and walked through an undo and redo script; the declared word list compared word for word",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+   "threshold": "canonical text and refusal of every offer compared exactly; the declared word list is compared word for word and in order, and words outside it are refused"
   },
   "clauses": [
    {
     "id": "c1",
-    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds, and the declared word list is exactly new_window, full_screen, image_editor in that order"
    },
    {
     "id": "c2",
@@ -334,10 +334,10 @@
   "program": "blender",
   "op": "the render quality setting render.border.enabled as a switch (true, false, 1, 0, on or off in any letter case), default false",
   "statement": "Dino 8 keeps the \"Render Border Region\" option (restrict rendering to a border) as the render quality setting render.border.enabled, a switch (true, false, 1, 0, on or off in any letter case), default false: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusninety_tests.cpp: render.border.enabled offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusninety_tests.cpp: render.border.enabled offered the oracle's accepted and refused texts, saved and reloaded, loaded from 20 settings texts (including two lines for the key with distinct values, the later one wanted, and a refused later line), and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+   "threshold": "canonical text and refusal of every offer compared exactly; the two switch spellings groups (true, 1, on and false, 0, off) are compared as exact text"
   },
   "clauses": [
    {
@@ -375,10 +375,10 @@
   "program": "blender",
   "op": "the render quality setting render.stamp.metadata as a switch (true, false, 1, 0, on or off in any letter case), default false",
   "statement": "Dino 8 keeps the \"Render Stamp Metadata\" option (write metadata onto images) as the render quality setting render.stamp.metadata, a switch (true, false, 1, 0, on or off in any letter case), default false: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusninety_tests.cpp: render.stamp.metadata offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusninety_tests.cpp: render.stamp.metadata offered the oracle's accepted and refused texts, saved and reloaded, loaded from 20 settings texts (including two lines for the key with distinct values, the later one wanted, and a refused later line), and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+   "threshold": "canonical text and refusal of every offer compared exactly; the two switch spellings groups (true, 1, on and false, 0, off) are compared as exact text"
   },
   "clauses": [
    {
@@ -416,10 +416,10 @@
   "program": "blender",
   "op": "the render quality setting render.shadow_catcher as a switch (true, false, 1, 0, on or off in any letter case), default false",
   "statement": "Dino 8 keeps the \"Render Shadow Catcher\" option (composite objects onto footage) as the render quality setting render.shadow_catcher, a switch (true, false, 1, 0, on or off in any letter case), default false: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusninety_tests.cpp: render.shadow_catcher offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusninety_tests.cpp: render.shadow_catcher offered the oracle's accepted and refused texts, saved and reloaded, loaded from 20 settings texts (including two lines for the key with distinct values, the later one wanted, and a refused later line), and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+   "threshold": "canonical text and refusal of every offer compared exactly; the two switch spellings groups (true, 1, on and false, 0, off) are compared as exact text"
   },
   "clauses": [
    {
@@ -457,10 +457,10 @@
   "program": "blender",
   "op": "the render quality setting render.holdout as a switch (true, false, 1, 0, on or off in any letter case), default false",
   "statement": "Dino 8 keeps the \"Render Holdout\" option (cut out geometry from the render) as the render quality setting render.holdout, a switch (true, false, 1, 0, on or off in any letter case), default false: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusninety_tests.cpp: render.holdout offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusninety_tests.cpp: render.holdout offered the oracle's accepted and refused texts, saved and reloaded, loaded from 20 settings texts (including two lines for the key with distinct values, the later one wanted, and a refused later line), and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+   "threshold": "canonical text and refusal of every offer compared exactly; the two switch spellings groups (true, 1, on and false, 0, off) are compared as exact text"
   },
   "clauses": [
    {
@@ -498,10 +498,10 @@
   "program": "blender",
   "op": "the render quality setting render.indirect_only as a switch (true, false, 1, 0, on or off in any letter case), default false",
   "statement": "Dino 8 keeps the \"Render Indirect Only\" option (render object only through indirect light) as the render quality setting render.indirect_only, a switch (true, false, 1, 0, on or off in any letter case), default false: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusninety_tests.cpp: render.indirect_only offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusninety_tests.cpp: render.indirect_only offered the oracle's accepted and refused texts, saved and reloaded, loaded from 20 settings texts (including two lines for the key with distinct values, the later one wanted, and a refused later line), and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+   "threshold": "canonical text and refusal of every offer compared exactly; the two switch spellings groups (true, 1, on and false, 0, off) are compared as exact text"
   },
   "clauses": [
    {
@@ -539,10 +539,10 @@
   "program": "blender",
   "op": "the render quality setting render.denoise.passes as a switch (true, false, 1, 0, on or off in any letter case), default false",
   "statement": "Dino 8 keeps the \"Render Denoising Passes\" option (auxiliary passes for denoising) as the render quality setting render.denoise.passes, a switch (true, false, 1, 0, on or off in any letter case), default false: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusninety_tests.cpp: render.denoise.passes offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusninety_tests.cpp: render.denoise.passes offered the oracle's accepted and refused texts, saved and reloaded, loaded from 20 settings texts (including two lines for the key with distinct values, the later one wanted, and a refused later line), and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+   "threshold": "canonical text and refusal of every offer compared exactly; the two switch spellings groups (true, 1, on and false, 0, off) are compared as exact text"
   },
   "clauses": [
    {
@@ -580,10 +580,10 @@
   "program": "blender",
   "op": "the render quality setting render.fast_gi as a switch (true, false, 1, 0, on or off in any letter case), default false",
   "statement": "Dino 8 keeps the \"Render Fast GI\" option (fast global illumination approximation) as the render quality setting render.fast_gi, a switch (true, false, 1, 0, on or off in any letter case), default false: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusninety_tests.cpp: render.fast_gi offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusninety_tests.cpp: render.fast_gi offered the oracle's accepted and refused texts, saved and reloaded, loaded from 20 settings texts (including two lines for the key with distinct values, the later one wanted, and a refused later line), and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+   "threshold": "canonical text and refusal of every offer compared exactly; the two switch spellings groups (true, 1, on and false, 0, off) are compared as exact text"
   },
   "clauses": [
    {
@@ -621,10 +621,10 @@
   "program": "blender",
   "op": "the render quality setting render.sampling.adaptive as a switch (true, false, 1, 0, on or off in any letter case), default true",
   "statement": "Dino 8 keeps the \"Render Adaptive Sampling\" option (per-pixel sample control) as the render quality setting render.sampling.adaptive, a switch (true, false, 1, 0, on or off in any letter case), default true: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusninety_tests.cpp: render.sampling.adaptive offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusninety_tests.cpp: render.sampling.adaptive offered the oracle's accepted and refused texts, saved and reloaded, loaded from 20 settings texts (including two lines for the key with distinct values, the later one wanted, and a refused later line), and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+   "threshold": "canonical text and refusal of every offer compared exactly; the two switch spellings groups (true, 1, on and false, 0, off) are compared as exact text"
   },
   "clauses": [
    {
@@ -662,7 +662,7 @@
   "program": "blender",
   "op": "the render quality setting render.time_limit_seconds as a decimal number from 0 up to 86400, default 0",
   "statement": "Dino 8 keeps the \"Render Time Limit\" option (stop after a set time) as the render quality setting render.time_limit_seconds, a decimal number from 0 up to 86400, default 0: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusninety_tests.cpp: render.time_limit_seconds offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusninety_tests.cpp: render.time_limit_seconds offered the oracle's accepted and refused texts, saved and reloaded, loaded from 20 settings texts (including two lines for the key with distinct values, the later one wanted, and a refused later line), and walked through an undo and redo script; effect cases of the stored setting",
   "tolerance": {
    "class": "EXACT",
    "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
@@ -707,10 +707,10 @@
   "program": "blender",
   "op": "the render quality setting render.persistent_data as a switch (true, false, 1, 0, on or off in any letter case), default false",
   "statement": "Dino 8 keeps the \"Render Persistent Data\" option (keep data between frames) as the render quality setting render.persistent_data, a switch (true, false, 1, 0, on or off in any letter case), default false: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusninety_tests.cpp: render.persistent_data offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusninety_tests.cpp: render.persistent_data offered the oracle's accepted and refused texts, saved and reloaded, loaded from 20 settings texts (including two lines for the key with distinct values, the later one wanted, and a refused later line), and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+   "threshold": "canonical text and refusal of every offer compared exactly; the two switch spellings groups (true, 1, on and false, 0, off) are compared as exact text"
   },
   "clauses": [
    {
@@ -748,15 +748,15 @@
   "program": "blender",
   "op": "the render quality setting render.subsurface.method as one of the words random_walk, burley (any letter case), default random_walk",
   "statement": "Dino 8 keeps the \"Cycles Subsurface Methods\" option (choose Random Walk or Christensen-Burley) as the render quality setting render.subsurface.method, one of the words random_walk, burley (any letter case), default random_walk: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusninety_tests.cpp: render.subsurface.method offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusninety_tests.cpp: render.subsurface.method offered the oracle's accepted and refused texts (for a word list: foreign words from the other word rows, auto, none and default, are refused), saved and reloaded, loaded from 20 settings texts (including two lines for the key with distinct values, the later one wanted, and a refused later line), and walked through an undo and redo script; the declared word list compared word for word",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+   "threshold": "canonical text and refusal of every offer compared exactly; the declared word list is compared word for word and in order, and words outside it are refused"
   },
   "clauses": [
    {
     "id": "c1",
-    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds, and the declared word list is exactly random_walk, burley in that order"
    },
    {
     "id": "c2",
@@ -789,15 +789,15 @@
   "program": "blender",
   "op": "the render quality setting render.hair.model as one of the words chiang, huang (any letter case), default chiang",
   "statement": "Dino 8 keeps the \"Cycles Principled Hair Models\" option (Chiang or Huang hair shading) as the render quality setting render.hair.model, one of the words chiang, huang (any letter case), default chiang: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusninety_tests.cpp: render.hair.model offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusninety_tests.cpp: render.hair.model offered the oracle's accepted and refused texts (for a word list: foreign words from the other word rows, auto, none and default, are refused), saved and reloaded, loaded from 20 settings texts (including two lines for the key with distinct values, the later one wanted, and a refused later line), and walked through an undo and redo script; the declared word list compared word for word",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+   "threshold": "canonical text and refusal of every offer compared exactly; the declared word list is compared word for word and in order, and words outside it are refused"
   },
   "clauses": [
    {
     "id": "c1",
-    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds, and the declared word list is exactly chiang, huang in that order"
    },
    {
     "id": "c2",
@@ -830,15 +830,15 @@
   "program": "blender",
   "op": "the render quality setting render.displacement.method as one of the words bump, displacement, both (any letter case), default bump",
   "statement": "Dino 8 keeps the \"Cycles Displacement Methods\" option (choose bump, displacement or both) as the render quality setting render.displacement.method, one of the words bump, displacement, both (any letter case), default bump: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusninety_tests.cpp: render.displacement.method offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusninety_tests.cpp: render.displacement.method offered the oracle's accepted and refused texts (for a word list: foreign words from the other word rows, auto, none and default, are refused), saved and reloaded, loaded from 20 settings texts (including two lines for the key with distinct values, the later one wanted, and a refused later line), and walked through an undo and redo script; the declared word list compared word for word",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+   "threshold": "canonical text and refusal of every offer compared exactly; the declared word list is compared word for word and in order, and words outside it are refused"
   },
   "clauses": [
    {
     "id": "c1",
-    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds, and the declared word list is exactly bump, displacement, both in that order"
    },
    {
     "id": "c2",
@@ -871,7 +871,7 @@
   "program": "blender",
   "op": "the render quality setting render.shadow_terminator.offset as a decimal number from 0 up to 1, default 0",
   "statement": "Dino 8 keeps the \"Cycles Shadow Terminator\" option (reduce shadow terminator artifacts) as the render quality setting render.shadow_terminator.offset, a decimal number from 0 up to 1, default 0: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusninety_tests.cpp: render.shadow_terminator.offset offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusninety_tests.cpp: render.shadow_terminator.offset offered the oracle's accepted and refused texts, saved and reloaded, loaded from 20 settings texts (including two lines for the key with distinct values, the later one wanted, and a refused later line), and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
    "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
@@ -912,15 +912,15 @@
   "program": "blender",
   "op": "the render quality setting render.hair.shape as one of the words ribbon, thick (any letter case), default ribbon",
   "statement": "Dino 8 keeps the \"Cycles Hair Rendering Shapes\" option (ribbon or thick curves) as the render quality setting render.hair.shape, one of the words ribbon, thick (any letter case), default ribbon: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusninety_tests.cpp: render.hair.shape offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusninety_tests.cpp: render.hair.shape offered the oracle's accepted and refused texts (for a word list: foreign words from the other word rows, auto, none and default, are refused), saved and reloaded, loaded from 20 settings texts (including two lines for the key with distinct values, the later one wanted, and a refused later line), and walked through an undo and redo script; the declared word list compared word for word",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+   "threshold": "canonical text and refusal of every offer compared exactly; the declared word list is compared word for word and in order, and words outside it are refused"
   },
   "clauses": [
    {
     "id": "c1",
-    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds, and the declared word list is exactly ribbon, thick in that order"
    },
    {
     "id": "c2",
@@ -953,15 +953,15 @@
   "program": "blender",
   "op": "the render quality setting render.volume.sampling as one of the words distance, equiangular, multiple (any letter case), default distance",
   "statement": "Dino 8 keeps the \"Cycles Volume Rendering Sampling\" option (distance and equiangular sampling) as the render quality setting render.volume.sampling, one of the words distance, equiangular, multiple (any letter case), default distance: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusninety_tests.cpp: render.volume.sampling offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusninety_tests.cpp: render.volume.sampling offered the oracle's accepted and refused texts (for a word list: foreign words from the other word rows, auto, none and default, are refused), saved and reloaded, loaded from 20 settings texts (including two lines for the key with distinct values, the later one wanted, and a refused later line), and walked through an undo and redo script; the declared word list compared word for word",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+   "threshold": "canonical text and refusal of every offer compared exactly; the declared word list is compared word for word and in order, and words outside it are refused"
   },
   "clauses": [
    {
     "id": "c1",
-    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds, and the declared word list is exactly distance, equiangular, multiple in that order"
    },
    {
     "id": "c2",
@@ -994,10 +994,10 @@
   "program": "blender",
   "op": "the render quality setting render.light_portal as a switch (true, false, 1, 0, on or off in any letter case), default false",
   "statement": "Dino 8 keeps the \"Cycles Light Portal\" option (helps sample interior lighting) as the render quality setting render.light_portal, a switch (true, false, 1, 0, on or off in any letter case), default false: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusninety_tests.cpp: render.light_portal offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusninety_tests.cpp: render.light_portal offered the oracle's accepted and refused texts, saved and reloaded, loaded from 20 settings texts (including two lines for the key with distinct values, the later one wanted, and a refused later line), and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+   "threshold": "canonical text and refusal of every offer compared exactly; the two switch spellings groups (true, 1, on and false, 0, off) are compared as exact text"
   },
   "clauses": [
    {
@@ -1035,10 +1035,10 @@
   "program": "blender",
   "op": "the render quality setting render.denoise.data as a switch (true, false, 1, 0, on or off in any letter case), default false",
   "statement": "Dino 8 keeps the \"Cycles Denoising Data\" option (feature passes for denoising) as the render quality setting render.denoise.data, a switch (true, false, 1, 0, on or off in any letter case), default false: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusninety_tests.cpp: render.denoise.data offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusninety_tests.cpp: render.denoise.data offered the oracle's accepted and refused texts, saved and reloaded, loaded from 20 settings texts (including two lines for the key with distinct values, the later one wanted, and a refused later line), and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+   "threshold": "canonical text and refusal of every offer compared exactly; the two switch spellings groups (true, 1, on and false, 0, off) are compared as exact text"
   },
   "clauses": [
    {
@@ -1076,10 +1076,10 @@
   "program": "blender",
   "op": "the render quality setting render.texture_cache as a switch (true, false, 1, 0, on or off in any letter case), default false",
   "statement": "Dino 8 keeps the \"Cycles Texture Cache\" option (baked texture data for faster loading) as the render quality setting render.texture_cache, a switch (true, false, 1, 0, on or off in any letter case), default false: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusninety_tests.cpp: render.texture_cache offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusninety_tests.cpp: render.texture_cache offered the oracle's accepted and refused texts, saved and reloaded, loaded from 20 settings texts (including two lines for the key with distinct values, the later one wanted, and a refused later line), and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+   "threshold": "canonical text and refusal of every offer compared exactly; the two switch spellings groups (true, 1, on and false, 0, off) are compared as exact text"
   },
   "clauses": [
    {
@@ -1117,10 +1117,10 @@
   "program": "blender",
   "op": "the render quality setting render.adaptive_subdivision as a switch (true, false, 1, 0, on or off in any letter case), default false",
   "statement": "Dino 8 keeps the \"Cycles Adaptive Subdivision\" option (subdivide by size on screen) as the render quality setting render.adaptive_subdivision, a switch (true, false, 1, 0, on or off in any letter case), default false: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusninety_tests.cpp: render.adaptive_subdivision offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusninety_tests.cpp: render.adaptive_subdivision offered the oracle's accepted and refused texts, saved and reloaded, loaded from 20 settings texts (including two lines for the key with distinct values, the later one wanted, and a refused later line), and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+   "threshold": "canonical text and refusal of every offer compared exactly; the two switch spellings groups (true, 1, on and false, 0, off) are compared as exact text"
   },
   "clauses": [
    {
@@ -1158,7 +1158,7 @@
   "program": "blender",
   "op": "the render quality setting render.dicing.rate as a decimal number from 0.1 up to 1000, default 1",
   "statement": "Dino 8 keeps the \"Cycles Dicing Rate\" option (size of micropolygons) as the render quality setting render.dicing.rate, a decimal number from 0.1 up to 1000, default 1: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusninety_tests.cpp: render.dicing.rate offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusninety_tests.cpp: render.dicing.rate offered the oracle's accepted and refused texts, saved and reloaded, loaded from 20 settings texts (including two lines for the key with distinct values, the later one wanted, and a refused later line), and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
    "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
@@ -1199,10 +1199,10 @@
   "program": "blender",
   "op": "the render quality setting render.motion_blur.camera as a switch (true, false, 1, 0, on or off in any letter case), default false",
   "statement": "Dino 8 keeps the \"Cycles Camera Motion Blur\" option (blur from camera movement) as the render quality setting render.motion_blur.camera, a switch (true, false, 1, 0, on or off in any letter case), default false: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusninety_tests.cpp: render.motion_blur.camera offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusninety_tests.cpp: render.motion_blur.camera offered the oracle's accepted and refused texts, saved and reloaded, loaded from 20 settings texts (including two lines for the key with distinct values, the later one wanted, and a refused later line), and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+   "threshold": "canonical text and refusal of every offer compared exactly; the two switch spellings groups (true, 1, on and false, 0, off) are compared as exact text"
   },
   "clauses": [
    {
@@ -1240,10 +1240,10 @@
   "program": "blender",
   "op": "the render quality setting render.motion_blur.object as a switch (true, false, 1, 0, on or off in any letter case), default false",
   "statement": "Dino 8 keeps the \"Cycles Object Motion Blur\" option (blur from object movement) as the render quality setting render.motion_blur.object, a switch (true, false, 1, 0, on or off in any letter case), default false: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusninety_tests.cpp: render.motion_blur.object offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusninety_tests.cpp: render.motion_blur.object offered the oracle's accepted and refused texts, saved and reloaded, loaded from 20 settings texts (including two lines for the key with distinct values, the later one wanted, and a refused later line), and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+   "threshold": "canonical text and refusal of every offer compared exactly; the two switch spellings groups (true, 1, on and false, 0, off) are compared as exact text"
   },
   "clauses": [
    {
@@ -1281,10 +1281,10 @@
   "program": "blender",
   "op": "the render quality setting render.motion_blur.deformation as a switch (true, false, 1, 0, on or off in any letter case), default false",
   "statement": "Dino 8 keeps the \"Cycles Deformation Motion Blur\" option (blur from geometry changes) as the render quality setting render.motion_blur.deformation, a switch (true, false, 1, 0, on or off in any letter case), default false: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusninety_tests.cpp: render.motion_blur.deformation offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusninety_tests.cpp: render.motion_blur.deformation offered the oracle's accepted and refused texts, saved and reloaded, loaded from 20 settings texts (including two lines for the key with distinct values, the later one wanted, and a refused later line), and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+   "threshold": "canonical text and refusal of every offer compared exactly; the two switch spellings groups (true, 1, on and false, 0, off) are compared as exact text"
   },
   "clauses": [
    {
@@ -1322,10 +1322,10 @@
   "program": "blender",
   "op": "the render quality setting render.eevee.screen_space_tracing as a switch (true, false, 1, 0, on or off in any letter case), default false",
   "statement": "Dino 8 keeps the \"EEVEE Screen Space Ray Tracing\" option (reflection and refraction from the screen) as the render quality setting render.eevee.screen_space_tracing, a switch (true, false, 1, 0, on or off in any letter case), default false: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusninety_tests.cpp: render.eevee.screen_space_tracing offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusninety_tests.cpp: render.eevee.screen_space_tracing offered the oracle's accepted and refused texts, saved and reloaded, loaded from 20 settings texts (including two lines for the key with distinct values, the later one wanted, and a refused later line), and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+   "threshold": "canonical text and refusal of every offer compared exactly; the two switch spellings groups (true, 1, on and false, 0, off) are compared as exact text"
   },
   "clauses": [
    {
@@ -1363,10 +1363,10 @@
   "program": "blender",
   "op": "the render quality setting render.eevee.horizon_scan as a switch (true, false, 1, 0, on or off in any letter case), default false",
   "statement": "Dino 8 keeps the \"EEVEE Horizon Scan\" option (screen-space ambient lighting) as the render quality setting render.eevee.horizon_scan, a switch (true, false, 1, 0, on or off in any letter case), default false: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusninety_tests.cpp: render.eevee.horizon_scan offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusninety_tests.cpp: render.eevee.horizon_scan offered the oracle's accepted and refused texts, saved and reloaded, loaded from 20 settings texts (including two lines for the key with distinct values, the later one wanted, and a refused later line), and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+   "threshold": "canonical text and refusal of every offer compared exactly; the two switch spellings groups (true, 1, on and false, 0, off) are compared as exact text"
   },
   "clauses": [
    {
@@ -1404,10 +1404,10 @@
   "program": "blender",
   "op": "the render quality setting render.eevee.volumetrics as a switch (true, false, 1, 0, on or off in any letter case), default false",
   "statement": "Dino 8 keeps the \"EEVEE Volumetrics\" option (fog and volumes) as the render quality setting render.eevee.volumetrics, a switch (true, false, 1, 0, on or off in any letter case), default false: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusninety_tests.cpp: render.eevee.volumetrics offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusninety_tests.cpp: render.eevee.volumetrics offered the oracle's accepted and refused texts, saved and reloaded, loaded from 20 settings texts (including two lines for the key with distinct values, the later one wanted, and a refused later line), and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+   "threshold": "canonical text and refusal of every offer compared exactly; the two switch spellings groups (true, 1, on and false, 0, off) are compared as exact text"
   },
   "clauses": [
    {
@@ -1445,10 +1445,10 @@
   "program": "blender",
   "op": "the render quality setting render.eevee.subsurface as a switch (true, false, 1, 0, on or off in any letter case), default true",
   "statement": "Dino 8 keeps the \"EEVEE Subsurface Scattering\" option (skin and wax shading) as the render quality setting render.eevee.subsurface, a switch (true, false, 1, 0, on or off in any letter case), default true: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusninety_tests.cpp: render.eevee.subsurface offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusninety_tests.cpp: render.eevee.subsurface offered the oracle's accepted and refused texts, saved and reloaded, loaded from 20 settings texts (including two lines for the key with distinct values, the later one wanted, and a refused later line), and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+   "threshold": "canonical text and refusal of every offer compared exactly; the two switch spellings groups (true, 1, on and false, 0, off) are compared as exact text"
   },
   "clauses": [
    {
@@ -1486,15 +1486,15 @@
   "program": "blender",
   "op": "the render quality setting render.eevee.transparency_mode as one of the words blend, hashed, clip (any letter case), default hashed",
   "statement": "Dino 8 keeps the \"EEVEE Transparency Modes\" option (blend, hashed or clip) as the render quality setting render.eevee.transparency_mode, one of the words blend, hashed, clip (any letter case), default hashed: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusninety_tests.cpp: render.eevee.transparency_mode offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusninety_tests.cpp: render.eevee.transparency_mode offered the oracle's accepted and refused texts (for a word list: foreign words from the other word rows, auto, none and default, are refused), saved and reloaded, loaded from 20 settings texts (including two lines for the key with distinct values, the later one wanted, and a refused later line), and walked through an undo and redo script; the declared word list compared word for word",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+   "threshold": "canonical text and refusal of every offer compared exactly; the declared word list is compared word for word and in order, and words outside it are refused"
   },
   "clauses": [
    {
     "id": "c1",
-    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds, and the declared word list is exactly blend, hashed, clip in that order"
    },
    {
     "id": "c2",
@@ -1527,15 +1527,15 @@
   "program": "blender",
   "op": "the render quality setting render.eevee.displacement_mode as one of the words bump, displacement, both (any letter case), default bump",
   "statement": "Dino 8 keeps the \"EEVEE Displacement\" option (bump and displacement in EEVEE) as the render quality setting render.eevee.displacement_mode, one of the words bump, displacement, both (any letter case), default bump: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusninety_tests.cpp: render.eevee.displacement_mode offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusninety_tests.cpp: render.eevee.displacement_mode offered the oracle's accepted and refused texts (for a word list: foreign words from the other word rows, auto, none and default, are refused), saved and reloaded, loaded from 20 settings texts (including two lines for the key with distinct values, the later one wanted, and a refused later line), and walked through an undo and redo script; the declared word list compared word for word",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+   "threshold": "canonical text and refusal of every offer compared exactly; the declared word list is compared word for word and in order, and words outside it are refused"
   },
   "clauses": [
    {
     "id": "c1",
-    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds, and the declared word list is exactly bump, displacement, both in that order"
    },
    {
     "id": "c2",
@@ -1568,15 +1568,15 @@
   "program": "blender",
   "op": "the render quality setting render.eevee.shadow_method as one of the words map, ray_traced (any letter case), default map",
   "statement": "Dino 8 keeps the \"EEVEE Shadow Mapping\" option (shadow methods) as the render quality setting render.eevee.shadow_method, one of the words map, ray_traced (any letter case), default map: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusninety_tests.cpp: render.eevee.shadow_method offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusninety_tests.cpp: render.eevee.shadow_method offered the oracle's accepted and refused texts (for a word list: foreign words from the other word rows, auto, none and default, are refused), saved and reloaded, loaded from 20 settings texts (including two lines for the key with distinct values, the later one wanted, and a refused later line), and walked through an undo and redo script; the declared word list compared word for word",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+   "threshold": "canonical text and refusal of every offer compared exactly; the declared word list is compared word for word and in order, and words outside it are refused"
   },
   "clauses": [
    {
     "id": "c1",
-    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds, and the declared word list is exactly map, ray_traced in that order"
    },
    {
     "id": "c2",
@@ -1609,7 +1609,7 @@
   "program": "blender",
   "op": "the render quality setting render.eevee.film_filter_width as a decimal number from 0 up to 10, default 1.5",
   "statement": "Dino 8 keeps the \"EEVEE Film Filter\" option (pixel reconstruction filter) as the render quality setting render.eevee.film_filter_width, a decimal number from 0 up to 10, default 1.5: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusninety_tests.cpp: render.eevee.film_filter_width offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusninety_tests.cpp: render.eevee.film_filter_width offered the oracle's accepted and refused texts, saved and reloaded, loaded from 20 settings texts (including two lines for the key with distinct values, the later one wanted, and a refused later line), and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
    "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
@@ -1650,7 +1650,7 @@
   "program": "blender",
   "op": "the render quality setting render.eevee.overscan_percent as a decimal number from 0 up to 50, default 0",
   "statement": "Dino 8 keeps the \"EEVEE Overscan\" option (extra margin around the film) as the render quality setting render.eevee.overscan_percent, a decimal number from 0 up to 50, default 0: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusninety_tests.cpp: render.eevee.overscan_percent offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusninety_tests.cpp: render.eevee.overscan_percent offered the oracle's accepted and refused texts, saved and reloaded, loaded from 20 settings texts (including two lines for the key with distinct values, the later one wanted, and a refused later line), and walked through an undo and redo script; effect cases of the stored setting",
   "tolerance": {
    "class": "EXACT",
    "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
@@ -1695,10 +1695,10 @@
   "program": "blender",
   "op": "the render quality setting render.eevee.legacy_bloom as a switch (true, false, 1, 0, on or off in any letter case), default false",
   "statement": "Dino 8 keeps the \"EEVEE Bloom Legacy\" option (legacy glow effect) as the render quality setting render.eevee.legacy_bloom, a switch (true, false, 1, 0, on or off in any letter case), default false: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusninety_tests.cpp: render.eevee.legacy_bloom offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusninety_tests.cpp: render.eevee.legacy_bloom offered the oracle's accepted and refused texts, saved and reloaded, loaded from 20 settings texts (including two lines for the key with distinct values, the later one wanted, and a refused later line), and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+   "threshold": "canonical text and refusal of every offer compared exactly; the two switch spellings groups (true, 1, on and false, 0, off) are compared as exact text"
   },
   "clauses": [
    {
@@ -1736,10 +1736,10 @@
   "program": "blender",
   "op": "the render quality setting render.eevee.legacy_contact_shadows as a switch (true, false, 1, 0, on or off in any letter case), default false",
   "statement": "Dino 8 keeps the \"EEVEE Contact Shadows Legacy\" option (legacy contact shadows) as the render quality setting render.eevee.legacy_contact_shadows, a switch (true, false, 1, 0, on or off in any letter case), default false: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusninety_tests.cpp: render.eevee.legacy_contact_shadows offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusninety_tests.cpp: render.eevee.legacy_contact_shadows offered the oracle's accepted and refused texts, saved and reloaded, loaded from 20 settings texts (including two lines for the key with distinct values, the later one wanted, and a refused later line), and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+   "threshold": "canonical text and refusal of every offer compared exactly; the two switch spellings groups (true, 1, on and false, 0, off) are compared as exact text"
   },
   "clauses": [
    {
@@ -1777,10 +1777,10 @@
   "program": "blender",
   "op": "the render quality setting render.eevee.legacy_soft_shadows as a switch (true, false, 1, 0, on or off in any letter case), default false",
   "statement": "Dino 8 keeps the \"EEVEE Soft Shadows Legacy\" option (legacy soft shadows) as the render quality setting render.eevee.legacy_soft_shadows, a switch (true, false, 1, 0, on or off in any letter case), default false: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusninety_tests.cpp: render.eevee.legacy_soft_shadows offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusninety_tests.cpp: render.eevee.legacy_soft_shadows offered the oracle's accepted and refused texts, saved and reloaded, loaded from 20 settings texts (including two lines for the key with distinct values, the later one wanted, and a refused later line), and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+   "threshold": "canonical text and refusal of every offer compared exactly; the two switch spellings groups (true, 1, on and false, 0, off) are compared as exact text"
   },
   "clauses": [
    {
@@ -1818,10 +1818,10 @@
   "program": "blender",
   "op": "the render quality setting render.eevee.legacy_indirect_lighting as a switch (true, false, 1, 0, on or off in any letter case), default false",
   "statement": "Dino 8 keeps the \"EEVEE Indirect Lighting Legacy\" option (legacy baked lighting) as the render quality setting render.eevee.legacy_indirect_lighting, a switch (true, false, 1, 0, on or off in any letter case), default false: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusninety_tests.cpp: render.eevee.legacy_indirect_lighting offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusninety_tests.cpp: render.eevee.legacy_indirect_lighting offered the oracle's accepted and refused texts, saved and reloaded, loaded from 20 settings texts (including two lines for the key with distinct values, the later one wanted, and a refused later line), and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+   "threshold": "canonical text and refusal of every offer compared exactly; the two switch spellings groups (true, 1, on and false, 0, off) are compared as exact text"
   },
   "clauses": [
    {
@@ -1859,10 +1859,10 @@
   "program": "blender",
   "op": "the render quality setting render.eevee.legacy_reflections as a switch (true, false, 1, 0, on or off in any letter case), default false",
   "statement": "Dino 8 keeps the \"EEVEE Screen Space Reflections Legacy\" option (legacy screen-space reflections) as the render quality setting render.eevee.legacy_reflections, a switch (true, false, 1, 0, on or off in any letter case), default false: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusninety_tests.cpp: render.eevee.legacy_reflections offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusninety_tests.cpp: render.eevee.legacy_reflections offered the oracle's accepted and refused texts, saved and reloaded, loaded from 20 settings texts (including two lines for the key with distinct values, the later one wanted, and a refused later line), and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+   "threshold": "canonical text and refusal of every offer compared exactly; the two switch spellings groups (true, 1, on and false, 0, off) are compared as exact text"
   },
   "clauses": [
    {
@@ -1900,15 +1900,15 @@
   "program": "blender",
   "op": "the render quality setting render.output.image_format as one of the words png, jpeg, tiff, exr, bmp (any letter case), default png",
   "statement": "Dino 8 keeps the \"ImageFormatSettings\" option (image output format) as the render quality setting render.output.image_format, one of the words png, jpeg, tiff, exr, bmp (any letter case), default png: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusninety_tests.cpp: render.output.image_format offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusninety_tests.cpp: render.output.image_format offered the oracle's accepted and refused texts (for a word list: foreign words from the other word rows, auto, none and default, are refused), saved and reloaded, loaded from 20 settings texts (including two lines for the key with distinct values, the later one wanted, and a refused later line), and walked through an undo and redo script; the declared word list compared word for word",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+   "threshold": "canonical text and refusal of every offer compared exactly; the declared word list is compared word for word and in order, and words outside it are refused"
   },
   "clauses": [
    {
     "id": "c1",
-    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds, and the declared word list is exactly png, jpeg, tiff, exr, bmp in that order"
    },
    {
     "id": "c2",
@@ -1941,15 +1941,15 @@
   "program": "blender",
   "op": "the render quality setting render.output.stereo_format as one of the words side_by_side, top_bottom, interlace, anaglyph (any letter case), default side_by_side",
   "statement": "Dino 8 keeps the \"Stereo3dFormat\" option (stereo 3D output format) as the render quality setting render.output.stereo_format, one of the words side_by_side, top_bottom, interlace, anaglyph (any letter case), default side_by_side: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusninety_tests.cpp: render.output.stereo_format offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusninety_tests.cpp: render.output.stereo_format offered the oracle's accepted and refused texts (for a word list: foreign words from the other word rows, auto, none and default, are refused), saved and reloaded, loaded from 20 settings texts (including two lines for the key with distinct values, the later one wanted, and a refused later line), and walked through an undo and redo script; the declared word list compared word for word",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+   "threshold": "canonical text and refusal of every offer compared exactly; the declared word list is compared word for word and in order, and words outside it are refused"
   },
   "clauses": [
    {
     "id": "c1",
-    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds, and the declared word list is exactly side_by_side, top_bottom, interlace, anaglyph in that order"
    },
    {
     "id": "c2",
@@ -1982,10 +1982,10 @@
   "program": "blender",
   "op": "the render quality setting render.metadata_display as a switch (true, false, 1, 0, on or off in any letter case), default false",
   "statement": "Dino 8 keeps the \"Image Editor Metadata Display\" option (show render metadata) as the render quality setting render.metadata_display, a switch (true, false, 1, 0, on or off in any letter case), default false: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusninety_tests.cpp: render.metadata_display offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusninety_tests.cpp: render.metadata_display offered the oracle's accepted and refused texts, saved and reloaded, loaded from 20 settings texts (including two lines for the key with distinct values, the later one wanted, and a refused later line), and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+   "threshold": "canonical text and refusal of every offer compared exactly; the two switch spellings groups (true, 1, on and false, 0, off) are compared as exact text"
   },
   "clauses": [
    {
@@ -2023,15 +2023,15 @@
   "program": "blender",
   "op": "the render quality setting render.bake.type as one of the words combined, ao, shadow, normal, uv, roughness, emit (any letter case), default combined",
   "statement": "Dino 8 keeps the \"Cycles Bake Types\" option (combined, AO, shadow, normal, UV, roughness, emit and more) as the render quality setting render.bake.type, one of the words combined, ao, shadow, normal, uv, roughness, emit (any letter case), default combined: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusninety_tests.cpp: render.bake.type offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusninety_tests.cpp: render.bake.type offered the oracle's accepted and refused texts (for a word list: foreign words from the other word rows, auto, none and default, are refused), saved and reloaded, loaded from 20 settings texts (including two lines for the key with distinct values, the later one wanted, and a refused later line), and walked through an undo and redo script; the declared word list compared word for word",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+   "threshold": "canonical text and refusal of every offer compared exactly; the declared word list is compared word for word and in order, and words outside it are refused"
   },
   "clauses": [
    {
     "id": "c1",
-    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds, and the declared word list is exactly combined, ao, shadow, normal, uv, roughness, emit in that order"
    },
    {
     "id": "c2",
@@ -2064,10 +2064,10 @@
   "program": "blender",
   "op": "the render quality setting render.lightgroups.count as a whole number from 0 to 32, default 0",
   "statement": "Dino 8 keeps the \"Cycles Lightgroups\" option (render separate light contributions) as the render quality setting render.lightgroups.count, a whole number from 0 to 32, default 0: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusninety_tests.cpp: render.lightgroups.count offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusninety_tests.cpp: render.lightgroups.count offered the oracle's accepted and refused texts, saved and reloaded, loaded from 20 settings texts (including two lines for the key with distinct values, the later one wanted, and a refused later line), and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+   "threshold": "canonical text and refusal of every offer compared exactly; whole numbers are compared as exact text and both sides of each bound are offered"
   },
   "clauses": [
    {
@@ -2105,10 +2105,10 @@
   "program": "blender",
   "op": "the render quality setting render.debug_passes as a switch (true, false, 1, 0, on or off in any letter case), default false",
   "statement": "Dino 8 keeps the \"Cycles Debug Passes\" option (developer render passes) as the render quality setting render.debug_passes, a switch (true, false, 1, 0, on or off in any letter case), default false: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusninety_tests.cpp: render.debug_passes offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusninety_tests.cpp: render.debug_passes offered the oracle's accepted and refused texts, saved and reloaded, loaded from 20 settings texts (including two lines for the key with distinct values, the later one wanted, and a refused later line), and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+   "threshold": "canonical text and refusal of every offer compared exactly; the two switch spellings groups (true, 1, on and false, 0, off) are compared as exact text"
   },
   "clauses": [
    {
@@ -2146,10 +2146,10 @@
   "program": "blender",
   "op": "the render quality setting render.passes.lighting_components as a switch (true, false, 1, 0, on or off in any letter case), default false",
   "statement": "Dino 8 keeps the \"Render Passes\" option (separate lighting components) as the render quality setting render.passes.lighting_components, a switch (true, false, 1, 0, on or off in any letter case), default false: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusninety_tests.cpp: render.passes.lighting_components offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusninety_tests.cpp: render.passes.lighting_components offered the oracle's accepted and refused texts, saved and reloaded, loaded from 20 settings texts (including two lines for the key with distinct values, the later one wanted, and a refused later line), and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+   "threshold": "canonical text and refusal of every offer compared exactly; the two switch spellings groups (true, 1, on and false, 0, off) are compared as exact text"
   },
   "clauses": [
    {
@@ -2187,10 +2187,10 @@
   "program": "blender",
   "op": "the render quality setting render.multiview as a switch (true, false, 1, 0, on or off in any letter case), default false",
   "statement": "Dino 8 keeps the \"Render Multiview\" option (render several views for stereo) as the render quality setting render.multiview, a switch (true, false, 1, 0, on or off in any letter case), default false: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusninety_tests.cpp: render.multiview offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusninety_tests.cpp: render.multiview offered the oracle's accepted and refused texts, saved and reloaded, loaded from 20 settings texts (including two lines for the key with distinct values, the later one wanted, and a refused later line), and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+   "threshold": "canonical text and refusal of every offer compared exactly; the two switch spellings groups (true, 1, on and false, 0, off) are compared as exact text"
   },
   "clauses": [
    {
@@ -2228,10 +2228,10 @@
   "program": "blender",
   "op": "the render quality setting render.freestyle_lines as a switch (true, false, 1, 0, on or off in any letter case), default false",
   "statement": "Dino 8 keeps the \"Render Freestyle Lines\" option (toon-style outline rendering) as the render quality setting render.freestyle_lines, a switch (true, false, 1, 0, on or off in any letter case), default false: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusninety_tests.cpp: render.freestyle_lines offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusninety_tests.cpp: render.freestyle_lines offered the oracle's accepted and refused texts, saved and reloaded, loaded from 20 settings texts (including two lines for the key with distinct values, the later one wanted, and a refused later line), and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+   "threshold": "canonical text and refusal of every offer compared exactly; the two switch spellings groups (true, 1, on and false, 0, off) are compared as exact text"
   },
   "clauses": [
    {
@@ -2269,10 +2269,10 @@
   "program": "blender",
   "op": "the render quality setting render.line_art as a switch (true, false, 1, 0, on or off in any letter case), default false",
   "statement": "Dino 8 keeps the \"Render Line Art\" option (grease pencil lines from 3D geometry) as the render quality setting render.line_art, a switch (true, false, 1, 0, on or off in any letter case), default false: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusninety_tests.cpp: render.line_art offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusninety_tests.cpp: render.line_art offered the oracle's accepted and refused texts, saved and reloaded, loaded from 20 settings texts (including two lines for the key with distinct values, the later one wanted, and a refused later line), and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+   "threshold": "canonical text and refusal of every offer compared exactly; the two switch spellings groups (true, 1, on and false, 0, off) are compared as exact text"
   },
   "clauses": [
    {
@@ -2310,10 +2310,10 @@
   "program": "blender",
   "op": "the render quality setting render.light_linking as a switch (true, false, 1, 0, on or off in any letter case), default false",
   "statement": "Dino 8 keeps the \"Render Light Linking\" option (limit light effects per object) as the render quality setting render.light_linking, a switch (true, false, 1, 0, on or off in any letter case), default false: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusninety_tests.cpp: render.light_linking offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusninety_tests.cpp: render.light_linking offered the oracle's accepted and refused texts, saved and reloaded, loaded from 20 settings texts (including two lines for the key with distinct values, the later one wanted, and a refused later line), and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+   "threshold": "canonical text and refusal of every offer compared exactly; the two switch spellings groups (true, 1, on and false, 0, off) are compared as exact text"
   },
   "clauses": [
    {
@@ -2351,15 +2351,15 @@
   "program": "blender",
   "op": "the render quality setting render.engine as one of the words cycles, eevee, workbench (any letter case), default cycles",
   "statement": "Dino 8 keeps the \"Render Engine Cycles\" option (physically based path tracer) as the render quality setting render.engine, one of the words cycles, eevee, workbench (any letter case), default cycles: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusninety_tests.cpp: render.engine offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusninety_tests.cpp: render.engine offered the oracle's accepted and refused texts (for a word list: foreign words from the other word rows, auto, none and default, are refused), saved and reloaded, loaded from 20 settings texts (including two lines for the key with distinct values, the later one wanted, and a refused later line), and walked through an undo and redo script; the declared word list compared word for word",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+   "threshold": "canonical text and refusal of every offer compared exactly; the declared word list is compared word for word and in order, and words outside it are refused"
   },
   "clauses": [
    {
     "id": "c1",
-    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds, and the declared word list is exactly cycles, eevee, workbench in that order"
    },
    {
     "id": "c2",
@@ -2396,15 +2396,15 @@
   "program": "blender",
   "op": "the render quality setting render.engine as one of the words cycles, eevee, workbench (any letter case), default cycles",
   "statement": "Dino 8 keeps the \"Render Engine EEVEE\" option (real-time render engine) as the render quality setting render.engine, one of the words cycles, eevee, workbench (any letter case), default cycles: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusninety_tests.cpp: render.engine offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusninety_tests.cpp: render.engine offered the oracle's accepted and refused texts (for a word list: foreign words from the other word rows, auto, none and default, are refused), saved and reloaded, loaded from 20 settings texts (including two lines for the key with distinct values, the later one wanted, and a refused later line), and walked through an undo and redo script; the declared word list compared word for word",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+   "threshold": "canonical text and refusal of every offer compared exactly; the declared word list is compared word for word and in order, and words outside it are refused"
   },
   "clauses": [
    {
     "id": "c1",
-    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds, and the declared word list is exactly cycles, eevee, workbench in that order"
    },
    {
     "id": "c2",
@@ -2441,15 +2441,15 @@
   "program": "blender",
   "op": "the render quality setting render.engine as one of the words cycles, eevee, workbench (any letter case), default cycles",
   "statement": "Dino 8 keeps the \"Render Engine Workbench\" option (fast viewport and preview engine) as the render quality setting render.engine, one of the words cycles, eevee, workbench (any letter case), default cycles: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusninety_tests.cpp: render.engine offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusninety_tests.cpp: render.engine offered the oracle's accepted and refused texts (for a word list: foreign words from the other word rows, auto, none and default, are refused), saved and reloaded, loaded from 20 settings texts (including two lines for the key with distinct values, the later one wanted, and a refused later line), and walked through an undo and redo script; the declared word list compared word for word",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+   "threshold": "canonical text and refusal of every offer compared exactly; the declared word list is compared word for word and in order, and words outside it are refused"
   },
   "clauses": [
    {
     "id": "c1",
-    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds, and the declared word list is exactly cycles, eevee, workbench in that order"
    },
    {
     "id": "c2",

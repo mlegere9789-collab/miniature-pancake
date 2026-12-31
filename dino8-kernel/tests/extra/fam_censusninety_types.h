@@ -54,6 +54,7 @@ struct RowCase {
   char kind;
   const char* def;
   const char* token;  // the word a choice row stands for ("" when none)
+  std::vector<const char*> words;  // a choice row: the declared word list in order (empty for other kinds)
   std::vector<std::pair<const char*, const char*>> accept;  // text offered, canonical spelling wanted
   std::vector<const char*> refuse;
   std::vector<Step> script;

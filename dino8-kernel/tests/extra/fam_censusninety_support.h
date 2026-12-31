@@ -77,6 +77,12 @@ inline void CheckDeclared(const char* row) {
   if (sp) {
     Ck(KindLetter(sp->kind) == c.kind, row, c.key, std::string("kind letter ") + c.kind);
     Ck(sp->def == c.def, row, c.key, "default " + std::string(c.def) + ", got " + sp->def);
+    if (c.kind == 'c') {
+      Ck(sp->words.size() == c.words.size(), row, c.key, "the declared word list has " + std::to_string(c.words.size()) + " words, got " + std::to_string(sp->words.size()));
+      for (size_t i = 0; i < sp->words.size() && i < c.words.size(); ++i) Ck(sp->words[i] == c.words[i], row, c.key, "declared word " + std::to_string(i) + " is " + c.words[i] + ", got " + sp->words[i]);
+    } else {
+      Ck(sp->words.empty(), row, c.key, "a setting that is not a word list declares no words");
+    }
   }
   Ck(rq::FindSpec(std::string(c.key) + "x") == nullptr, row, c.key, "a longer key is not declared");
   Ck(rq::FindSpec(std::string(c.key).substr(1)) == nullptr, row, c.key, "a shorter key is not declared");
