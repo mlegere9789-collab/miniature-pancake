@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Writes the presubmit manifest and the QC mutants record of the censuseightytwo family (AutoCAD and Revit rows) from censuseightytwo_rows.json and the mutation-gate JSONs.
+"""Writes the presubmit manifest and the QC mutants record of the censuseightytwo family (SketchUp, Rhino and Grasshopper rows) from censuseightytwo_rows.json and the mutation-gate JSONs.
 
     python3 tools/xo/family_harness/make_manifest_censuseightytwo.py --gate normals=S/g/normals.json --gate rings=S/g/rings.json ...
         [--claims claims.json] [--justify TEXT ...] [--scope TEXT]
@@ -60,7 +60,7 @@ def row_gates(rid):
 
 
 manifest = {"batch_id": a.batch_id, "branch": a.branch,
-            "scope_note": "These credits cover 60 AutoCAD and Revit census rows (Options-dialog settings, Modify-tab, measure, status-bar, open and image-export options, user name) whose feature the kernel has as a typed settings table; each row is rewritten into a measurable clause set (declared kind and default, accepted and refused texts, save and reload, load counting, undo and redo) and pinned by tables from an independent Python model; none claims equality with the reference application.",
+            "scope_note": "These credits cover 60 SketchUp, Rhino and Grasshopper census rows (import, export and file-format options, document units, layout and preference settings) whose feature the kernel has as a typed settings table; each row is rewritten into a measurable clause set (declared kind and default, accepted and refused texts, save and reload, load counting, undo and redo) and pinned by tables from an independent Python model; none claims equality with the reference application.",
             "claim_map": claims, "rows": []}
 lines = []
 for r in rows:
