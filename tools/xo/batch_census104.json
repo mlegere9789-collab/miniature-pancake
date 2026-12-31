@@ -4,7 +4,7 @@
  "scope_note": "These credits cover 31 AutoCAD command-alias rows (the alias L and thirty further aliases) whose feature the kernel has as an alias table with a journaled editor; each row is rewritten into a measurable clause set (the alias resolves to its command in any letter case, words that are not aliases resolve to themselves, rebinding accepts exactly the declared word grammar and refuses the rest with a message naming the alias, removal, save and reload with line counting, undo and redo, and the underlying table rules) and pinned by tables from an independent Python model; none claims that the command itself behaves like the reference application command.",
  "claim_map": {
   "file": "dino8-kernel/include/dino8/kernel/cad2d_census104_alias.h",
-  "note": "Claimed code, two groups, every mutant the tool generates (--max-per-line 100, --max 3000, above the candidate counts, nothing sampled out) at the code tip 0433b584d (later commits only add register rows, gate records and tools). Group 'editor': the whole alias header (ValidWord, AliasEditor Rebind/Remove/Undo/Redo/UndoDepth/RedoDepth/Resolve/Has/Count/Save/Load/Reset/Journal/Put/Apply), lines 1-169, seed 1051. Group 'table': the alias table that header builds on (cad2d_sq11_text.h lines 22-85: AliasUp, AliasTrim and the whole AliasTable class: Load, Set, Remove, Resolve, Has, Size, Save), seed 1052. Nothing in these ranges is excluded. The two alias lists (string literals, which the generated gate does not mutate) are covered by hand-made mutants (own_mutants_*.json: command changed, alias changed, line deleted, line commented out, command taken from the next row, a second definition that wins, an extra line, and the core-list line of the alias L; all killed).",
+  "note": "Claimed code, two groups, every mutant the tool generates (--max-per-line 100, --max 3000, above the candidate counts, nothing sampled out) at the code tip aa6df8fe4 (later commits only add gate records and the manifest). Group 'editor': the whole alias header (ValidWord, AliasEditor Rebind/Remove/Undo/Redo/UndoDepth/RedoDepth/Resolve/Has/Count/Save/Load/Reset/Journal/Put/Apply), lines 1-169, seed 3071. Group 'table': the alias table that header builds on and the code that builds the shipped lists: cad2d_sq11_text.h lines 22-85 (AliasUp, AliasTrim, AliasTable) and lines 105-164 (DefaultPgpText, DraftingAliasPgpText, ShippedPgpText, EditingAliasPgpText, FullShippedPgpText), cad2d_sq23_alias.h lines 13-42 (LeaderPlotAliasPgpText, AllShippedPgpText), seed 3072. Nothing in these ranges is excluded. The alias lists are string literals and the list concatenations mostly do not compile after an operator swap, so both are covered by hand-made mutants (own_mutants_*.json, 367 in all, all killed): command changed, alias changed, line deleted, line commented out, command taken from the next row, a second definition that wins, an extra line, the core-list line of the alias L, and each concatenation with an operand dropped (drafting list, core list, editing list, leader list, all earlier lists).",
   "tests_run": "all 31 tests of the family",
   "groups": [
    {
@@ -50,8 +50,8 @@
    {
     "gate": "parity/qc/w0_p2_census104_gate/table.json",
     "file": "dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h",
-    "lines": "22-85",
-    "what": "AliasUp, AliasTrim and the AliasTable class",
+    "lines": "22-85, 105-164",
+    "what": "AliasUp, AliasTrim, the AliasTable class, and the shipped list builders of cad2d_sq11_text.h (lines 105-164)",
     "excluded": "nothing",
     "rows": [
      "D8-AUTOCAD-CENSUS-0060",
@@ -85,6 +85,13 @@
      "D8-AUTOCAD-CENSUS-0133",
      "D8-AUTOCAD-CENSUS-0134",
      "D8-AUTOCAD-CENSUS-0138"
+    ],
+    "also": [
+     {
+      "file": "dino8-kernel/include/dino8/kernel/cad2d_sq23_alias.h",
+      "lines": "13-42",
+      "what": "LeaderPlotAliasPgpText and AllShippedPgpText"
+     }
     ]
    }
   ]
@@ -129,8 +136,8 @@
     "parity/qc/w0_p2_census104_gate/editor.json",
     "parity/qc/w0_p2_census104_gate/table.json"
    ],
-   "own_mutants": 2,
-   "own_killed": 2,
+   "own_mutants": 7,
+   "own_killed": 7,
    "split_rows": [
     "D8-AUTOCAD-SPLITB-9801"
    ]
@@ -174,8 +181,8 @@
     "parity/qc/w0_p2_census104_gate/editor.json",
     "parity/qc/w0_p2_census104_gate/table.json"
    ],
-   "own_mutants": 7,
-   "own_killed": 7,
+   "own_mutants": 12,
+   "own_killed": 12,
    "split_rows": [
     "D8-AUTOCAD-SPLITB-9802"
    ]
@@ -219,8 +226,8 @@
     "parity/qc/w0_p2_census104_gate/editor.json",
     "parity/qc/w0_p2_census104_gate/table.json"
    ],
-   "own_mutants": 7,
-   "own_killed": 7,
+   "own_mutants": 12,
+   "own_killed": 12,
    "split_rows": [
     "D8-AUTOCAD-SPLITB-9803"
    ]
@@ -264,8 +271,8 @@
     "parity/qc/w0_p2_census104_gate/editor.json",
     "parity/qc/w0_p2_census104_gate/table.json"
    ],
-   "own_mutants": 7,
-   "own_killed": 7,
+   "own_mutants": 12,
+   "own_killed": 12,
    "split_rows": [
     "D8-AUTOCAD-SPLITB-9804"
    ]
@@ -309,8 +316,8 @@
     "parity/qc/w0_p2_census104_gate/editor.json",
     "parity/qc/w0_p2_census104_gate/table.json"
    ],
-   "own_mutants": 7,
-   "own_killed": 7,
+   "own_mutants": 12,
+   "own_killed": 12,
    "split_rows": [
     "D8-AUTOCAD-SPLITB-9805"
    ]
@@ -354,8 +361,8 @@
     "parity/qc/w0_p2_census104_gate/editor.json",
     "parity/qc/w0_p2_census104_gate/table.json"
    ],
-   "own_mutants": 7,
-   "own_killed": 7,
+   "own_mutants": 12,
+   "own_killed": 12,
    "split_rows": [
     "D8-AUTOCAD-SPLITB-9806"
    ]
@@ -399,8 +406,8 @@
     "parity/qc/w0_p2_census104_gate/editor.json",
     "parity/qc/w0_p2_census104_gate/table.json"
    ],
-   "own_mutants": 7,
-   "own_killed": 7,
+   "own_mutants": 12,
+   "own_killed": 12,
    "split_rows": [
     "D8-AUTOCAD-SPLITB-9807"
    ]
@@ -444,8 +451,8 @@
     "parity/qc/w0_p2_census104_gate/editor.json",
     "parity/qc/w0_p2_census104_gate/table.json"
    ],
-   "own_mutants": 7,
-   "own_killed": 7,
+   "own_mutants": 12,
+   "own_killed": 12,
    "split_rows": [
     "D8-AUTOCAD-SPLITB-9808"
    ]
@@ -489,8 +496,8 @@
     "parity/qc/w0_p2_census104_gate/editor.json",
     "parity/qc/w0_p2_census104_gate/table.json"
    ],
-   "own_mutants": 7,
-   "own_killed": 7,
+   "own_mutants": 12,
+   "own_killed": 12,
    "split_rows": [
     "D8-AUTOCAD-SPLITB-9809"
    ]
@@ -534,8 +541,8 @@
     "parity/qc/w0_p2_census104_gate/editor.json",
     "parity/qc/w0_p2_census104_gate/table.json"
    ],
-   "own_mutants": 7,
-   "own_killed": 7,
+   "own_mutants": 12,
+   "own_killed": 12,
    "split_rows": [
     "D8-AUTOCAD-SPLITB-9810"
    ]
@@ -579,8 +586,8 @@
     "parity/qc/w0_p2_census104_gate/editor.json",
     "parity/qc/w0_p2_census104_gate/table.json"
    ],
-   "own_mutants": 7,
-   "own_killed": 7,
+   "own_mutants": 12,
+   "own_killed": 12,
    "split_rows": [
     "D8-AUTOCAD-SPLITB-9811"
    ]
@@ -624,8 +631,8 @@
     "parity/qc/w0_p2_census104_gate/editor.json",
     "parity/qc/w0_p2_census104_gate/table.json"
    ],
-   "own_mutants": 7,
-   "own_killed": 7,
+   "own_mutants": 12,
+   "own_killed": 12,
    "split_rows": [
     "D8-AUTOCAD-SPLITB-9812"
    ]
@@ -669,8 +676,8 @@
     "parity/qc/w0_p2_census104_gate/editor.json",
     "parity/qc/w0_p2_census104_gate/table.json"
    ],
-   "own_mutants": 7,
-   "own_killed": 7,
+   "own_mutants": 12,
+   "own_killed": 12,
    "split_rows": [
     "D8-AUTOCAD-SPLITB-9813"
    ]
@@ -714,8 +721,8 @@
     "parity/qc/w0_p2_census104_gate/editor.json",
     "parity/qc/w0_p2_census104_gate/table.json"
    ],
-   "own_mutants": 7,
-   "own_killed": 7,
+   "own_mutants": 12,
+   "own_killed": 12,
    "split_rows": [
     "D8-AUTOCAD-SPLITB-9814"
    ]
@@ -759,8 +766,8 @@
     "parity/qc/w0_p2_census104_gate/editor.json",
     "parity/qc/w0_p2_census104_gate/table.json"
    ],
-   "own_mutants": 7,
-   "own_killed": 7,
+   "own_mutants": 12,
+   "own_killed": 12,
    "split_rows": [
     "D8-AUTOCAD-SPLITB-9815"
    ]
@@ -804,8 +811,8 @@
     "parity/qc/w0_p2_census104_gate/editor.json",
     "parity/qc/w0_p2_census104_gate/table.json"
    ],
-   "own_mutants": 7,
-   "own_killed": 7,
+   "own_mutants": 12,
+   "own_killed": 12,
    "split_rows": [
     "D8-AUTOCAD-SPLITB-9816"
    ]
@@ -849,8 +856,8 @@
     "parity/qc/w0_p2_census104_gate/editor.json",
     "parity/qc/w0_p2_census104_gate/table.json"
    ],
-   "own_mutants": 7,
-   "own_killed": 7,
+   "own_mutants": 12,
+   "own_killed": 12,
    "split_rows": [
     "D8-AUTOCAD-SPLITB-9817"
    ]
@@ -894,8 +901,8 @@
     "parity/qc/w0_p2_census104_gate/editor.json",
     "parity/qc/w0_p2_census104_gate/table.json"
    ],
-   "own_mutants": 7,
-   "own_killed": 7,
+   "own_mutants": 12,
+   "own_killed": 12,
    "split_rows": [
     "D8-AUTOCAD-SPLITB-9818"
    ]
@@ -939,8 +946,8 @@
     "parity/qc/w0_p2_census104_gate/editor.json",
     "parity/qc/w0_p2_census104_gate/table.json"
    ],
-   "own_mutants": 7,
-   "own_killed": 7,
+   "own_mutants": 12,
+   "own_killed": 12,
    "split_rows": [
     "D8-AUTOCAD-SPLITB-9819"
    ]
@@ -984,8 +991,8 @@
     "parity/qc/w0_p2_census104_gate/editor.json",
     "parity/qc/w0_p2_census104_gate/table.json"
    ],
-   "own_mutants": 7,
-   "own_killed": 7,
+   "own_mutants": 12,
+   "own_killed": 12,
    "split_rows": [
     "D8-AUTOCAD-SPLITB-9820"
    ]
@@ -1029,8 +1036,8 @@
     "parity/qc/w0_p2_census104_gate/editor.json",
     "parity/qc/w0_p2_census104_gate/table.json"
    ],
-   "own_mutants": 7,
-   "own_killed": 7,
+   "own_mutants": 12,
+   "own_killed": 12,
    "split_rows": [
     "D8-AUTOCAD-SPLITB-9821"
    ]
@@ -1074,8 +1081,8 @@
     "parity/qc/w0_p2_census104_gate/editor.json",
     "parity/qc/w0_p2_census104_gate/table.json"
    ],
-   "own_mutants": 7,
-   "own_killed": 7,
+   "own_mutants": 12,
+   "own_killed": 12,
    "split_rows": [
     "D8-AUTOCAD-SPLITB-9822"
    ]
@@ -1119,8 +1126,8 @@
     "parity/qc/w0_p2_census104_gate/editor.json",
     "parity/qc/w0_p2_census104_gate/table.json"
    ],
-   "own_mutants": 7,
-   "own_killed": 7,
+   "own_mutants": 12,
+   "own_killed": 12,
    "split_rows": [
     "D8-AUTOCAD-SPLITB-9823"
    ]
@@ -1164,8 +1171,8 @@
     "parity/qc/w0_p2_census104_gate/editor.json",
     "parity/qc/w0_p2_census104_gate/table.json"
    ],
-   "own_mutants": 7,
-   "own_killed": 7,
+   "own_mutants": 12,
+   "own_killed": 12,
    "split_rows": [
     "D8-AUTOCAD-SPLITB-9824"
    ]
@@ -1209,8 +1216,8 @@
     "parity/qc/w0_p2_census104_gate/editor.json",
     "parity/qc/w0_p2_census104_gate/table.json"
    ],
-   "own_mutants": 7,
-   "own_killed": 7,
+   "own_mutants": 12,
+   "own_killed": 12,
    "split_rows": [
     "D8-AUTOCAD-SPLITB-9825"
    ]
@@ -1254,8 +1261,8 @@
     "parity/qc/w0_p2_census104_gate/editor.json",
     "parity/qc/w0_p2_census104_gate/table.json"
    ],
-   "own_mutants": 7,
-   "own_killed": 7,
+   "own_mutants": 12,
+   "own_killed": 12,
    "split_rows": [
     "D8-AUTOCAD-SPLITB-9826"
    ]
@@ -1299,8 +1306,8 @@
     "parity/qc/w0_p2_census104_gate/editor.json",
     "parity/qc/w0_p2_census104_gate/table.json"
    ],
-   "own_mutants": 7,
-   "own_killed": 7,
+   "own_mutants": 12,
+   "own_killed": 12,
    "split_rows": [
     "D8-AUTOCAD-SPLITB-9827"
    ]
@@ -1344,8 +1351,8 @@
     "parity/qc/w0_p2_census104_gate/editor.json",
     "parity/qc/w0_p2_census104_gate/table.json"
    ],
-   "own_mutants": 7,
-   "own_killed": 7,
+   "own_mutants": 12,
+   "own_killed": 12,
    "split_rows": [
     "D8-AUTOCAD-SPLITB-9828"
    ]
@@ -1389,8 +1396,8 @@
     "parity/qc/w0_p2_census104_gate/editor.json",
     "parity/qc/w0_p2_census104_gate/table.json"
    ],
-   "own_mutants": 7,
-   "own_killed": 7,
+   "own_mutants": 12,
+   "own_killed": 12,
    "split_rows": [
     "D8-AUTOCAD-SPLITB-9829"
    ]
@@ -1434,8 +1441,8 @@
     "parity/qc/w0_p2_census104_gate/editor.json",
     "parity/qc/w0_p2_census104_gate/table.json"
    ],
-   "own_mutants": 7,
-   "own_killed": 7,
+   "own_mutants": 12,
+   "own_killed": 12,
    "split_rows": [
     "D8-AUTOCAD-SPLITB-9830"
    ]
@@ -1479,8 +1486,8 @@
     "parity/qc/w0_p2_census104_gate/editor.json",
     "parity/qc/w0_p2_census104_gate/table.json"
    ],
-   "own_mutants": 7,
-   "own_killed": 7,
+   "own_mutants": 12,
+   "own_killed": 12,
    "split_rows": [
     "D8-AUTOCAD-SPLITB-9831"
    ]

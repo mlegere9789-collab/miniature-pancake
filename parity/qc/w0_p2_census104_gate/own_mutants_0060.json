@@ -14,5 +14,45 @@
 "mutated": "\"L,   *LINEX\\n\"",
 "status": "killed",
 "round": "core alias L command changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h",
+"line": 138,
+"original": "inline std::string ShippedPgpText() { return std::string(DefaultPgpText()) + DraftingAliasPgpText(); }",
+"mutated": "inline std::string ShippedPgpText() { return std::string(DefaultPgpText()); }",
+"status": "killed",
+"round": "shipped list without the drafting list"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h",
+"line": 138,
+"original": "inline std::string ShippedPgpText() { return std::string(DefaultPgpText()) + DraftingAliasPgpText(); }",
+"mutated": "inline std::string ShippedPgpText() { return std::string(DraftingAliasPgpText()); }",
+"status": "killed",
+"round": "shipped list without the core list"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h",
+"line": 164,
+"original": "inline std::string FullShippedPgpText() { return ShippedPgpText() + EditingAliasPgpText(); }",
+"mutated": "inline std::string FullShippedPgpText() { return ShippedPgpText(); }",
+"status": "killed",
+"round": "full list without the editing list"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/cad2d_sq23_alias.h",
+"line": 42,
+"original": "inline std::string AllShippedPgpText() { return sq11::FullShippedPgpText() + LeaderPlotAliasPgpText(); }",
+"mutated": "inline std::string AllShippedPgpText() { return sq11::FullShippedPgpText(); }",
+"status": "killed",
+"round": "all list without the leader list"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/cad2d_sq23_alias.h",
+"line": 42,
+"original": "inline std::string AllShippedPgpText() { return sq11::FullShippedPgpText() + LeaderPlotAliasPgpText(); }",
+"mutated": "inline std::string AllShippedPgpText() { return std::string(LeaderPlotAliasPgpText()); }",
+"status": "killed",
+"round": "all list without the earlier lists"
 }
 ]
