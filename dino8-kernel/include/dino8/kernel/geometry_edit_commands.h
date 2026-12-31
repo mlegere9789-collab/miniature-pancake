@@ -577,9 +577,9 @@ class Document {
       ++s_.next_morph;
       Morph* mm = FindMorph(low);
       mm->z1 = n[1];
-      s_.morphs.push_back(top);
-      return Done(cmd, "morphs " + std::to_string(low) + " " + std::to_string(top.id) + " volume2 " + std::to_string(Area2(mm->v) * (mm->z1 - mm->z0)) + " " +
-                           std::to_string(Area2(top.v) * (top.z1 - top.z0)));
+      const std::string lower_volume = std::to_string(Area2(mm->v) * (mm->z1 - mm->z0));
+      s_.morphs.push_back(top);   // may move the vector: mm is not used after this line
+      return Done(cmd, "morphs " + std::to_string(low) + " " + std::to_string(top.id) + " volume2 " + lower_volume + " " + std::to_string(Area2(top.v) * (top.z1 - top.z0)));
     }
     // divide_edge
     if (n[1] < 1 || n[1] > static_cast<long long>(m->v.size())) return Fail(cmd, "no such edge");
