@@ -153,6 +153,22 @@ inline void CheckSaveReload(const char* row) {
   Ck(back.Get(c.key) == alt.second, row, "load", "the value comes back as " + alt.second + ", got " + back.Get(c.key));
   Ck(back.UndoDepth() == 0 && back.RedoDepth() == 0, row, "load", "a loaded model starts with empty lists");
   Ck(back.Save() == text, row, "load", "the loaded model saves the same text");
+  // every accepted offer (text values holding an equals sign or a hash included) is written as its own line and restored by a reload
+  for (const auto& a : c.accept) {
+    ms::Model one;
+    std::string m1;
+    Ck(one.Set(c.key, a.first, m1), row, "offer", "an accepted offer is set");
+    const std::string saved = one.Save();
+    const std::string want_line = std::string(c.key) + "=" + a.second;
+    bool found = false;
+    for (const std::string& ln : Lines(saved)) found = found || ln == want_line;
+    ms::Model again;
+    const std::string lab = "offer " + Short(a.first);
+    Ck(found, row, lab.c_str(), "the saved text holds the line " + want_line);
+    Ck(again.Load(saved) == 0, row, lab.c_str(), "the saved text loads without a bad line");
+    Ck(again.Get(c.key) == a.second, row, lab.c_str(), "the value comes back as " + std::string(a.second) + ", got " + again.Get(c.key));
+    Ck(again.Save() == saved, row, lab.c_str(), "the reloaded model saves the same text");
+  }
 }
 
 inline void CheckLoad(const char* row) {

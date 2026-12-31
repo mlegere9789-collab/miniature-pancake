@@ -237,7 +237,8 @@ def offers(spec):
         cands = ["#a1B2c3", "a1B2c3", "#000000", "#FFFFFF", " #ff00ff ", "123456", "#abcdef", "ABCDEF", "", "#fff", "#12345", "#1234567", "#GGGGGG", "##112233", "12 456", "#12345g", "rgb(1,2,3)", "#", "0x112233", "#12-456"]
     elif kind == "t":
         mx, empty = par
-        cands = ["x", "  padded  ", "a b", "a" * mx, "a" * (mx + 1), "", "   ", "tab\tinside", "line\nbreak", "ctl\001", "del\177", "\tlead", "trail \t", " ", "\t", "\t\t", "caf\u00e9", "\u00e9" * (mx // 2), "\u00e9" * (mx // 2 + 1), "a" * (mx - 1) + " "]
+        cands = ["x", "  padded  ", "a b", "a" * mx, "a" * (mx + 1), "", "   ", "tab\tinside", "line\nbreak", "ctl\001", "del\177", "\tlead", "trail \t", " ", "\t", "\t\t", "caf\u00e9", "\u00e9" * (mx // 2), "\u00e9" * (mx // 2 + 1), "a" * (mx - 1) + " ",
+                "a=b", "x=y=z", "#hash", "a#b", " =lead", "end=", "k=#v", "a==b", "#"]
     base = next((c for c in cands if canon(spec, c) not in (None, "")), None) or "x"
     for pad in ("\r", "\x0c", "\x0b", "\n", "\x00", "\xa0", "\x1f"):
         cands += [pad + base, base + pad, pad + base + pad]
@@ -371,10 +372,20 @@ def load_cases(spec, acc, rej):
     mixed3 = "junk\nnosuch.key=1\n%s=%s\n%s=%s\n" % (key, bv, key, a1)  # no equals sign, unknown key, refused value, then a good line
     mixed5 = "=x\nnoequals\nnosuch.key=1\n%s=%s\n%s=%s\n%s=%s\n" % (key, bv, key, a1, key, bv)  # five lines it cannot apply, one good line between
     texts += [mixed3, mixed5]
+    if spec[2] == "t":
+        # text values that hold an equals sign or a hash: only the first equals sign splits the line, a hash starts a comment only at the start of a line
+        eq1 = next(c for a, c in acc if "=" in c and "#" not in c)
+        eq2 = next(c for a, c in acc if c.count("=") >= 2)
+        h1 = next(c for a, c in acc if c.startswith("#"))
+        h2 = next(c for a, c in acc if "#" in c[1:] and "=" not in c)
+        texts += ["%s=%s\n" % (key, eq1), "%s=%s\n" % (key, eq2), "%s=%s\n" % (key, h1), "%s=%s\n  # %s=%s\n" % (key, h2, key, a1)]
     for t in texts:
         v, b = model(t)
         cs.append((t, b, v))
-    assert cs[-2][1] == 3 and cs[-2][2] == a1 and cs[-1][1] == 5 and cs[-1][2] == a1
+    nx = 4 if spec[2] == "t" else 0
+    assert cs[-2 - nx][1] == 3 and cs[-2 - nx][2] == a1 and cs[-1 - nx][1] == 5 and cs[-1 - nx][2] == a1
+    if nx:
+        assert [c[2] for c in cs[-4:]] == [eq1, eq2, h1, h2] and all(c[1] == 0 for c in cs[-4:])
     return cs
 
 
@@ -416,7 +427,7 @@ def build_rows(reg):
     CL = {
         "c1": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds",
         "c2": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range",
-        "c3": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were",
+        "c3": "every other text (as the kind has them: wrong kind, just outside a bound, empty, malformed, or too long; each of these applies only to the kinds that have it) is refused with a message that names the setting, and the stored value and the undo list stay as they were",
         "c4": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value",
         "c5": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty",
         "c6": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list",
@@ -435,7 +446,7 @@ def build_rows(reg):
             "op": op, "name": name, "does": does, "clauses": cl, "split": "D8-REVIT-SPLITB-%d" % (SPLIT0 + idx),
             "statement": "Dino 8 keeps the %s setting (%s) as the model setting %s, %s: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change." % (name, does, key, type_text(spec)),
             "rest": "what the setting does in the application (%s), the reference application's own panel, values, ranges and defaults, and its own file format" % does,
-            "corpus": "fam_censushundred_tests.cpp: %s offered the oracle's accepted and refused texts, saved and reloaded, loaded from 22 settings texts, and walked through an undo and redo script" % key,
+            "corpus": "fam_censushundred_tests.cpp: %s offered the oracle's accepted and refused texts, saved and reloaded, loaded from %d settings texts, and walked through an undo and redo script" % (key, 26 if spec[2] == "t" else 22),
         })
     return rows
 
@@ -470,7 +481,7 @@ def emit(reg):
         assert vals
         script = undo_script(spec, acc)
         lc = load_cases(spec, acc, rej)
-        assert len(lc) == 22, (r["id"], len(lc))  # the corpus text says 22 settings texts
+        assert len(lc) == (26 if spec[2] == "t" else 22), (r["id"], len(lc))  # the corpus text says so
         D.append("    {%s, %s, '%s', %s, %s," % (q(r["id"]), q(r["key"]), spec[2], q(default_text(spec)), q(r["token"] or "")))
         D.append("     {" + ", ".join(q(w) for w in (spec[4] if spec[2] == "c" else [])) + "},")
         D.append("     {" + ", ".join("{%s, %s}" % (q(a), q(c)) for a, c in acc) + "},")

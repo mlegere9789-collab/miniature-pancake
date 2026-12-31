@@ -22,7 +22,7 @@
    },
    {
     "id": "c3",
-    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    "text": "every other text (as the kind has them: wrong kind, just outside a bound, empty, malformed, or too long; each of these applies only to the kinds that have it) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
    },
    {
     "id": "c4",
@@ -63,7 +63,7 @@
    },
    {
     "id": "c3",
-    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    "text": "every other text (as the kind has them: wrong kind, just outside a bound, empty, malformed, or too long; each of these applies only to the kinds that have it) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
    },
    {
     "id": "c4",
@@ -104,7 +104,7 @@
    },
    {
     "id": "c3",
-    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    "text": "every other text (as the kind has them: wrong kind, just outside a bound, empty, malformed, or too long; each of these applies only to the kinds that have it) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
    },
    {
     "id": "c4",
@@ -145,7 +145,7 @@
    },
    {
     "id": "c3",
-    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    "text": "every other text (as the kind has them: wrong kind, just outside a bound, empty, malformed, or too long; each of these applies only to the kinds that have it) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
    },
    {
     "id": "c4",
@@ -186,7 +186,7 @@
    },
    {
     "id": "c3",
-    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    "text": "every other text (as the kind has them: wrong kind, just outside a bound, empty, malformed, or too long; each of these applies only to the kinds that have it) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
    },
    {
     "id": "c4",
@@ -231,7 +231,7 @@
    },
    {
     "id": "c3",
-    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    "text": "every other text (as the kind has them: wrong kind, just outside a bound, empty, malformed, or too long; each of these applies only to the kinds that have it) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
    },
    {
     "id": "c4",
@@ -276,7 +276,7 @@
    },
    {
     "id": "c3",
-    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    "text": "every other text (as the kind has them: wrong kind, just outside a bound, empty, malformed, or too long; each of these applies only to the kinds that have it) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
    },
    {
     "id": "c4",
@@ -317,7 +317,7 @@
    },
    {
     "id": "c3",
-    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    "text": "every other text (as the kind has them: wrong kind, just outside a bound, empty, malformed, or too long; each of these applies only to the kinds that have it) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
    },
    {
     "id": "c4",
@@ -358,7 +358,7 @@
    },
    {
     "id": "c3",
-    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    "text": "every other text (as the kind has them: wrong kind, just outside a bound, empty, malformed, or too long; each of these applies only to the kinds that have it) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
    },
    {
     "id": "c4",
@@ -399,7 +399,7 @@
    },
    {
     "id": "c3",
-    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    "text": "every other text (as the kind has them: wrong kind, just outside a bound, empty, malformed, or too long; each of these applies only to the kinds that have it) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
    },
    {
     "id": "c4",
@@ -444,7 +444,7 @@
    },
    {
     "id": "c3",
-    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    "text": "every other text (as the kind has them: wrong kind, just outside a bound, empty, malformed, or too long; each of these applies only to the kinds that have it) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
    },
    {
     "id": "c4",
@@ -489,7 +489,7 @@
    },
    {
     "id": "c3",
-    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    "text": "every other text (as the kind has them: wrong kind, just outside a bound, empty, malformed, or too long; each of these applies only to the kinds that have it) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
    },
    {
     "id": "c4",
@@ -530,7 +530,7 @@
    },
    {
     "id": "c3",
-    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    "text": "every other text (as the kind has them: wrong kind, just outside a bound, empty, malformed, or too long; each of these applies only to the kinds that have it) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
    },
    {
     "id": "c4",
@@ -571,7 +571,7 @@
    },
    {
     "id": "c3",
-    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    "text": "every other text (as the kind has them: wrong kind, just outside a bound, empty, malformed, or too long; each of these applies only to the kinds that have it) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
    },
    {
     "id": "c4",
@@ -616,7 +616,7 @@
    },
    {
     "id": "c3",
-    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    "text": "every other text (as the kind has them: wrong kind, just outside a bound, empty, malformed, or too long; each of these applies only to the kinds that have it) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
    },
    {
     "id": "c4",
@@ -661,7 +661,7 @@
    },
    {
     "id": "c3",
-    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    "text": "every other text (as the kind has them: wrong kind, just outside a bound, empty, malformed, or too long; each of these applies only to the kinds that have it) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
    },
    {
     "id": "c4",
@@ -702,7 +702,7 @@
    },
    {
     "id": "c3",
-    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    "text": "every other text (as the kind has them: wrong kind, just outside a bound, empty, malformed, or too long; each of these applies only to the kinds that have it) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
    },
    {
     "id": "c4",
@@ -743,7 +743,7 @@
    },
    {
     "id": "c3",
-    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    "text": "every other text (as the kind has them: wrong kind, just outside a bound, empty, malformed, or too long; each of these applies only to the kinds that have it) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
    },
    {
     "id": "c4",
@@ -788,7 +788,7 @@
    },
    {
     "id": "c3",
-    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    "text": "every other text (as the kind has them: wrong kind, just outside a bound, empty, malformed, or too long; each of these applies only to the kinds that have it) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
    },
    {
     "id": "c4",
@@ -833,7 +833,7 @@
    },
    {
     "id": "c3",
-    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    "text": "every other text (as the kind has them: wrong kind, just outside a bound, empty, malformed, or too long; each of these applies only to the kinds that have it) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
    },
    {
     "id": "c4",
@@ -878,7 +878,7 @@
    },
    {
     "id": "c3",
-    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    "text": "every other text (as the kind has them: wrong kind, just outside a bound, empty, malformed, or too long; each of these applies only to the kinds that have it) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
    },
    {
     "id": "c4",
@@ -923,7 +923,7 @@
    },
    {
     "id": "c3",
-    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    "text": "every other text (as the kind has them: wrong kind, just outside a bound, empty, malformed, or too long; each of these applies only to the kinds that have it) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
    },
    {
     "id": "c4",
@@ -968,7 +968,7 @@
    },
    {
     "id": "c3",
-    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    "text": "every other text (as the kind has them: wrong kind, just outside a bound, empty, malformed, or too long; each of these applies only to the kinds that have it) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
    },
    {
     "id": "c4",
@@ -1013,7 +1013,7 @@
    },
    {
     "id": "c3",
-    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    "text": "every other text (as the kind has them: wrong kind, just outside a bound, empty, malformed, or too long; each of these applies only to the kinds that have it) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
    },
    {
     "id": "c4",
@@ -1058,7 +1058,7 @@
    },
    {
     "id": "c3",
-    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    "text": "every other text (as the kind has them: wrong kind, just outside a bound, empty, malformed, or too long; each of these applies only to the kinds that have it) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
    },
    {
     "id": "c4",
@@ -1103,7 +1103,7 @@
    },
    {
     "id": "c3",
-    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    "text": "every other text (as the kind has them: wrong kind, just outside a bound, empty, malformed, or too long; each of these applies only to the kinds that have it) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
    },
    {
     "id": "c4",
@@ -1148,7 +1148,7 @@
    },
    {
     "id": "c3",
-    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    "text": "every other text (as the kind has them: wrong kind, just outside a bound, empty, malformed, or too long; each of these applies only to the kinds that have it) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
    },
    {
     "id": "c4",
@@ -1193,7 +1193,7 @@
    },
    {
     "id": "c3",
-    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    "text": "every other text (as the kind has them: wrong kind, just outside a bound, empty, malformed, or too long; each of these applies only to the kinds that have it) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
    },
    {
     "id": "c4",
@@ -1238,7 +1238,7 @@
    },
    {
     "id": "c3",
-    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    "text": "every other text (as the kind has them: wrong kind, just outside a bound, empty, malformed, or too long; each of these applies only to the kinds that have it) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
    },
    {
     "id": "c4",
@@ -1283,7 +1283,7 @@
    },
    {
     "id": "c3",
-    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    "text": "every other text (as the kind has them: wrong kind, just outside a bound, empty, malformed, or too long; each of these applies only to the kinds that have it) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
    },
    {
     "id": "c4",
@@ -1328,7 +1328,7 @@
    },
    {
     "id": "c3",
-    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    "text": "every other text (as the kind has them: wrong kind, just outside a bound, empty, malformed, or too long; each of these applies only to the kinds that have it) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
    },
    {
     "id": "c4",
@@ -1369,7 +1369,7 @@
    },
    {
     "id": "c3",
-    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    "text": "every other text (as the kind has them: wrong kind, just outside a bound, empty, malformed, or too long; each of these applies only to the kinds that have it) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
    },
    {
     "id": "c4",
@@ -1410,7 +1410,7 @@
    },
    {
     "id": "c3",
-    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    "text": "every other text (as the kind has them: wrong kind, just outside a bound, empty, malformed, or too long; each of these applies only to the kinds that have it) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
    },
    {
     "id": "c4",
@@ -1435,7 +1435,7 @@
   "program": "revit",
   "op": "the model setting paths.user_files as text of at most 260 bytes with blanks around it removed, no control characters, an empty text is refused, default \"files\"",
   "statement": "Dino 8 keeps the Default Path for User Files setting (folder where user files save) as the model setting paths.user_files, text of at most 260 bytes with blanks around it removed, no control characters, an empty text is refused, default \"files\": it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censushundred_tests.cpp: paths.user_files offered the oracle's accepted and refused texts, saved and reloaded, loaded from 22 settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censushundred_tests.cpp: paths.user_files offered the oracle's accepted and refused texts, saved and reloaded, loaded from 26 settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
    "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
@@ -1451,7 +1451,7 @@
    },
    {
     "id": "c3",
-    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    "text": "every other text (as the kind has them: wrong kind, just outside a bound, empty, malformed, or too long; each of these applies only to the kinds that have it) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
    },
    {
     "id": "c4",
@@ -1476,7 +1476,7 @@
   "program": "revit",
   "op": "the model setting paths.family_templates as text of at most 260 bytes with blanks around it removed, no control characters, an empty text is refused, default \"templates\"",
   "statement": "Dino 8 keeps the Default Path for Family Template Files setting (folder holding family templates) as the model setting paths.family_templates, text of at most 260 bytes with blanks around it removed, no control characters, an empty text is refused, default \"templates\": it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censushundred_tests.cpp: paths.family_templates offered the oracle's accepted and refused texts, saved and reloaded, loaded from 22 settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censushundred_tests.cpp: paths.family_templates offered the oracle's accepted and refused texts, saved and reloaded, loaded from 26 settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
    "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
@@ -1492,7 +1492,7 @@
    },
    {
     "id": "c3",
-    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    "text": "every other text (as the kind has them: wrong kind, just outside a bound, empty, malformed, or too long; each of these applies only to the kinds that have it) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
    },
    {
     "id": "c4",
@@ -1517,7 +1517,7 @@
   "program": "revit",
   "op": "the model setting paths.project_template as text of at most 260 bytes with blanks around it removed, no control characters, an empty text is accepted, default \"\"",
   "statement": "Dino 8 keeps the Default Project Template setting (template used for new projects) as the model setting paths.project_template, text of at most 260 bytes with blanks around it removed, no control characters, an empty text is accepted, default \"\": it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censushundred_tests.cpp: paths.project_template offered the oracle's accepted and refused texts, saved and reloaded, loaded from 22 settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censushundred_tests.cpp: paths.project_template offered the oracle's accepted and refused texts, saved and reloaded, loaded from 26 settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
    "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
@@ -1533,7 +1533,7 @@
    },
    {
     "id": "c3",
-    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    "text": "every other text (as the kind has them: wrong kind, just outside a bound, empty, malformed, or too long; each of these applies only to the kinds that have it) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
    },
    {
     "id": "c4",
@@ -1574,7 +1574,7 @@
    },
    {
     "id": "c3",
-    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    "text": "every other text (as the kind has them: wrong kind, just outside a bound, empty, malformed, or too long; each of these applies only to the kinds that have it) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
    },
    {
     "id": "c4",
@@ -1615,7 +1615,7 @@
    },
    {
     "id": "c3",
-    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    "text": "every other text (as the kind has them: wrong kind, just outside a bound, empty, malformed, or too long; each of these applies only to the kinds that have it) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
    },
    {
     "id": "c4",
@@ -1656,7 +1656,7 @@
    },
    {
     "id": "c3",
-    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    "text": "every other text (as the kind has them: wrong kind, just outside a bound, empty, malformed, or too long; each of these applies only to the kinds that have it) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
    },
    {
     "id": "c4",
@@ -1697,7 +1697,7 @@
    },
    {
     "id": "c3",
-    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    "text": "every other text (as the kind has them: wrong kind, just outside a bound, empty, malformed, or too long; each of these applies only to the kinds that have it) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
    },
    {
     "id": "c4",
@@ -1738,7 +1738,7 @@
    },
    {
     "id": "c3",
-    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    "text": "every other text (as the kind has them: wrong kind, just outside a bound, empty, malformed, or too long; each of these applies only to the kinds that have it) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
    },
    {
     "id": "c4",
@@ -1779,7 +1779,7 @@
    },
    {
     "id": "c3",
-    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    "text": "every other text (as the kind has them: wrong kind, just outside a bound, empty, malformed, or too long; each of these applies only to the kinds that have it) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
    },
    {
     "id": "c4",
@@ -1820,7 +1820,7 @@
    },
    {
     "id": "c3",
-    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    "text": "every other text (as the kind has them: wrong kind, just outside a bound, empty, malformed, or too long; each of these applies only to the kinds that have it) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
    },
    {
     "id": "c4",
@@ -1861,7 +1861,7 @@
    },
    {
     "id": "c3",
-    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    "text": "every other text (as the kind has them: wrong kind, just outside a bound, empty, malformed, or too long; each of these applies only to the kinds that have it) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
    },
    {
     "id": "c4",
@@ -1902,7 +1902,7 @@
    },
    {
     "id": "c3",
-    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    "text": "every other text (as the kind has them: wrong kind, just outside a bound, empty, malformed, or too long; each of these applies only to the kinds that have it) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
    },
    {
     "id": "c4",
@@ -1947,7 +1947,7 @@
    },
    {
     "id": "c3",
-    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    "text": "every other text (as the kind has them: wrong kind, just outside a bound, empty, malformed, or too long; each of these applies only to the kinds that have it) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
    },
    {
     "id": "c4",
@@ -1992,7 +1992,7 @@
    },
    {
     "id": "c3",
-    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    "text": "every other text (as the kind has them: wrong kind, just outside a bound, empty, malformed, or too long; each of these applies only to the kinds that have it) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
    },
    {
     "id": "c4",
@@ -2037,7 +2037,7 @@
    },
    {
     "id": "c3",
-    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    "text": "every other text (as the kind has them: wrong kind, just outside a bound, empty, malformed, or too long; each of these applies only to the kinds that have it) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
    },
    {
     "id": "c4",
@@ -2078,7 +2078,7 @@
    },
    {
     "id": "c3",
-    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    "text": "every other text (as the kind has them: wrong kind, just outside a bound, empty, malformed, or too long; each of these applies only to the kinds that have it) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
    },
    {
     "id": "c4",
@@ -2123,7 +2123,7 @@
    },
    {
     "id": "c3",
-    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    "text": "every other text (as the kind has them: wrong kind, just outside a bound, empty, malformed, or too long; each of these applies only to the kinds that have it) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
    },
    {
     "id": "c4",
@@ -2164,7 +2164,7 @@
    },
    {
     "id": "c3",
-    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    "text": "every other text (as the kind has them: wrong kind, just outside a bound, empty, malformed, or too long; each of these applies only to the kinds that have it) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
    },
    {
     "id": "c4",
@@ -2205,7 +2205,7 @@
    },
    {
     "id": "c3",
-    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    "text": "every other text (as the kind has them: wrong kind, just outside a bound, empty, malformed, or too long; each of these applies only to the kinds that have it) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
    },
    {
     "id": "c4",
@@ -2246,7 +2246,7 @@
    },
    {
     "id": "c3",
-    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    "text": "every other text (as the kind has them: wrong kind, just outside a bound, empty, malformed, or too long; each of these applies only to the kinds that have it) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
    },
    {
     "id": "c4",
@@ -2287,7 +2287,7 @@
    },
    {
     "id": "c3",
-    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    "text": "every other text (as the kind has them: wrong kind, just outside a bound, empty, malformed, or too long; each of these applies only to the kinds that have it) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
    },
    {
     "id": "c4",
@@ -2328,7 +2328,7 @@
    },
    {
     "id": "c3",
-    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    "text": "every other text (as the kind has them: wrong kind, just outside a bound, empty, malformed, or too long; each of these applies only to the kinds that have it) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
    },
    {
     "id": "c4",
@@ -2373,7 +2373,7 @@
    },
    {
     "id": "c3",
-    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    "text": "every other text (as the kind has them: wrong kind, just outside a bound, empty, malformed, or too long; each of these applies only to the kinds that have it) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
    },
    {
     "id": "c4",
@@ -2418,7 +2418,7 @@
    },
    {
     "id": "c3",
-    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    "text": "every other text (as the kind has them: wrong kind, just outside a bound, empty, malformed, or too long; each of these applies only to the kinds that have it) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
    },
    {
     "id": "c4",
@@ -2463,7 +2463,7 @@
    },
    {
     "id": "c3",
-    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    "text": "every other text (as the kind has them: wrong kind, just outside a bound, empty, malformed, or too long; each of these applies only to the kinds that have it) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
    },
    {
     "id": "c4",
@@ -2508,7 +2508,7 @@
    },
    {
     "id": "c3",
-    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    "text": "every other text (as the kind has them: wrong kind, just outside a bound, empty, malformed, or too long; each of these applies only to the kinds that have it) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
    },
    {
     "id": "c4",
@@ -2553,7 +2553,7 @@
    },
    {
     "id": "c3",
-    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    "text": "every other text (as the kind has them: wrong kind, just outside a bound, empty, malformed, or too long; each of these applies only to the kinds that have it) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
    },
    {
     "id": "c4",
