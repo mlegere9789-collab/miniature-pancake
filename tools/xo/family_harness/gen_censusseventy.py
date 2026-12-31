@@ -64,7 +64,7 @@ SPEC = [
     (A + "0908", "plot.offset_relative_to", "c", "printable_area", ["printable_area", "paper_edge"]),
     (A + "0909", "plot.style_behaviour", "c", "colour_dependent", ["colour_dependent", "named"]),
     (A + "0957", "create3d.deletion_control", "c", "ask", ["keep_nothing", "keep_profiles", "ask"]),
-    (A + "0875", "display.rendered_smoothness", "r", 0.5, (0.0, 10.0, True)),
+    (A + "0875", "display.rendered_smoothness", "r", 0.5, (0.1, 10.0, True)),
     (A + "0968", "grips.selected_colour", "k", "#FF0000", None),
     (A + "0969", "grips.hover_colour", "k", "#FF7F00", None),
     (A + "0966", "select.crossing_colour", "k", "#00AA00", None),

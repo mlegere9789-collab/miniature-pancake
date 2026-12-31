@@ -46,7 +46,7 @@ inline std::vector<Spec> BuildRegistry() {
       MkSwitch("display.true_silhouettes", false),
       MkWhole("display.arc_smoothness", 1000, 1, 20000),
       MkWhole("display.polyline_curve_segments", 8, 0, 200),
-      MkReal("display.rendered_smoothness", 0.5, 0, 10, true),
+      MkReal("display.rendered_smoothness", 0.5, 0.1, 10, true),
       MkWhole("display.contour_lines", 4, 0, 2000),
       MkWhole("display.xref_fade", 70, 0, 90),
       // open and save
