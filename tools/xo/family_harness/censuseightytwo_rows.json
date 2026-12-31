@@ -1029,8 +1029,8 @@
   "split_id": "D8-SKETCHUP-SPLITB-1345",
   "test": "extra::FamCensusEightyTwoExportHiddenLineProfileWeight",
   "program": "sketchup",
-  "op": "the model setting export.hidden_line_profile_weight as a decimal number above 0 up to 20, default 1",
-  "statement": "Dino 8 keeps the Hidden Line export options setting (vector export options (profile, extension and section line weights)) as the model setting export.hidden_line_profile_weight, a decimal number above 0 up to 20, default 1: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "op": "the model setting export.hidden_line_profile_weight as a decimal number from 0 up to 20, default 1",
+  "statement": "Dino 8 keeps the Hidden Line export options setting (vector export options (profile, extension and section line weights)) as the model setting export.hidden_line_profile_weight, a decimal number from 0 up to 20, default 1: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
   "corpus": "fam_censuseightytwo_tests.cpp: export.hidden_line_profile_weight offered the oracle's accepted and refused texts, saved and reloaded, loaded from a table of settings texts covering blank, comment, duplicate-key, unknown-key and refused-value lines, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
@@ -1063,7 +1063,7 @@
    }
   ],
   "rest": "what the setting does in the application (vector export options (profile, extension and section line weights)), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census82 2026-12-31: test extra::FamCensusEightyTwoExportHiddenLineProfileWeight in dino8-kernel/tests/extra/fam_censuseightytwo_tests.cpp, tables from tools/xo/family_harness/gen_censuseightytwo.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting export.hidden_line_profile_weight as a decimal number above 0 up to 20, default 1, remainder in open row D8-SKETCHUP-SPLITB-1345"
+  "notes": "P2 census82 2026-12-31: test extra::FamCensusEightyTwoExportHiddenLineProfileWeight in dino8-kernel/tests/extra/fam_censuseightytwo_tests.cpp, tables from tools/xo/family_harness/gen_censuseightytwo.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting export.hidden_line_profile_weight as a decimal number from 0 up to 20, default 1, remainder in open row D8-SKETCHUP-SPLITB-1345"
  },
  {
   "id": "D8-SKETCHUP-CENSUS-0545",
@@ -1480,8 +1480,8 @@
   "split_id": "D8-SKETCHUP-SPLITB-1356",
   "test": "extra::FamCensusEightyTwoExportPdfPageRange",
   "program": "sketchup",
-  "op": "the model setting export.pdf_page_range as text of at most 128 bytes with blanks around it removed, no control characters, an empty text is accepted, default \"\"",
-  "statement": "Dino 8 keeps the PDF Export Page range setting (choose pages to export) as the model setting export.pdf_page_range, text of at most 128 bytes with blanks around it removed, no control characters, an empty text is accepted, default \"\": it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "op": "the model setting export.pdf_page_range as text of at most 128 bytes with blanks around it removed, no control characters, an empty text is refused, default \"all\"",
+  "statement": "Dino 8 keeps the PDF Export Page range setting (choose pages to export) as the model setting export.pdf_page_range, text of at most 128 bytes with blanks around it removed, no control characters, an empty text is refused, default \"all\": it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
   "corpus": "fam_censuseightytwo_tests.cpp: export.pdf_page_range offered the oracle's accepted and refused texts, saved and reloaded, loaded from a table of settings texts covering blank, comment, duplicate-key, unknown-key and refused-value lines, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
@@ -1514,7 +1514,7 @@
    }
   ],
   "rest": "what the setting does in the application (choose pages to export), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census82 2026-12-31: test extra::FamCensusEightyTwoExportPdfPageRange in dino8-kernel/tests/extra/fam_censuseightytwo_tests.cpp, tables from tools/xo/family_harness/gen_censuseightytwo.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting export.pdf_page_range as text of at most 128 bytes with blanks around it removed, no control characters, an empty text is accepted, default \"\", remainder in open row D8-SKETCHUP-SPLITB-1356"
+  "notes": "P2 census82 2026-12-31: test extra::FamCensusEightyTwoExportPdfPageRange in dino8-kernel/tests/extra/fam_censuseightytwo_tests.cpp, tables from tools/xo/family_harness/gen_censuseightytwo.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting export.pdf_page_range as text of at most 128 bytes with blanks around it removed, no control characters, an empty text is refused, default \"all\", remainder in open row D8-SKETCHUP-SPLITB-1356"
  },
  {
   "id": "D8-SKETCHUP-CENSUS-0611",
@@ -1685,8 +1685,8 @@
   "split_id": "D8-SKETCHUP-SPLITB-1361",
   "test": "extra::FamCensusEightyTwoPrintTileRange",
   "program": "sketchup",
-  "op": "the model setting print.tile_range as text of at most 128 bytes with blanks around it removed, no control characters, an empty text is accepted, default \"\"",
-  "statement": "Dino 8 keeps the Tile sheet print range setting (choose which tiles to print) as the model setting print.tile_range, text of at most 128 bytes with blanks around it removed, no control characters, an empty text is accepted, default \"\": it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "op": "the model setting print.tile_range as text of at most 128 bytes with blanks around it removed, no control characters, an empty text is accepted, default \"all\"",
+  "statement": "Dino 8 keeps the Tile sheet print range setting (choose which tiles to print) as the model setting print.tile_range, text of at most 128 bytes with blanks around it removed, no control characters, an empty text is accepted, default \"all\": it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
   "corpus": "fam_censuseightytwo_tests.cpp: print.tile_range offered the oracle's accepted and refused texts, saved and reloaded, loaded from a table of settings texts covering blank, comment, duplicate-key, unknown-key and refused-value lines, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
@@ -1719,7 +1719,7 @@
    }
   ],
   "rest": "what the setting does in the application (choose which tiles to print), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census82 2026-12-31: test extra::FamCensusEightyTwoPrintTileRange in dino8-kernel/tests/extra/fam_censuseightytwo_tests.cpp, tables from tools/xo/family_harness/gen_censuseightytwo.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting print.tile_range as text of at most 128 bytes with blanks around it removed, no control characters, an empty text is accepted, default \"\", remainder in open row D8-SKETCHUP-SPLITB-1361"
+  "notes": "P2 census82 2026-12-31: test extra::FamCensusEightyTwoPrintTileRange in dino8-kernel/tests/extra/fam_censuseightytwo_tests.cpp, tables from tools/xo/family_harness/gen_censuseightytwo.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting print.tile_range as text of at most 128 bytes with blanks around it removed, no control characters, an empty text is accepted, default \"all\", remainder in open row D8-SKETCHUP-SPLITB-1361"
  },
  {
   "id": "D8-RHINO-CENSUS-0330",
@@ -1972,8 +1972,8 @@
   "split_id": "D8-RHINO-SPLITB-1368",
   "test": "extra::FamCensusEightyTwoFileEmfLineScale",
   "program": "rhino",
-  "op": "the model setting file.emf_line_scale as a decimal number above 0 up to 100, default 1",
-  "statement": "Dino 8 keeps the EMF file format option setting (enhanced metafile vector image) as the model setting file.emf_line_scale, a decimal number above 0 up to 100, default 1: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "op": "the model setting file.emf_line_scale as a decimal number from 0.25 up to 100, default 1",
+  "statement": "Dino 8 keeps the EMF file format option setting (enhanced metafile vector image) as the model setting file.emf_line_scale, a decimal number from 0.25 up to 100, default 1: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
   "corpus": "fam_censuseightytwo_tests.cpp: file.emf_line_scale offered the oracle's accepted and refused texts, saved and reloaded, loaded from a table of settings texts covering blank, comment, duplicate-key, unknown-key and refused-value lines, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
@@ -2006,7 +2006,7 @@
    }
   ],
   "rest": "what the setting does in the application (enhanced metafile vector image), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census82 2026-12-31: test extra::FamCensusEightyTwoFileEmfLineScale in dino8-kernel/tests/extra/fam_censuseightytwo_tests.cpp, tables from tools/xo/family_harness/gen_censuseightytwo.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting file.emf_line_scale as a decimal number above 0 up to 100, default 1, remainder in open row D8-RHINO-SPLITB-1368"
+  "notes": "P2 census82 2026-12-31: test extra::FamCensusEightyTwoFileEmfLineScale in dino8-kernel/tests/extra/fam_censuseightytwo_tests.cpp, tables from tools/xo/family_harness/gen_censuseightytwo.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting file.emf_line_scale as a decimal number from 0.25 up to 100, default 1, remainder in open row D8-RHINO-SPLITB-1368"
  },
  {
   "id": "D8-RHINO-CENSUS-0342",
