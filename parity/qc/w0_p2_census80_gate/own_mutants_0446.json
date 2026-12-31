@@ -1,0 +1,34 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_sheetsched_options.h",
+"line": 76,
+"original": "MkChoice(\"textnote.leader_style\", {\"none\", \"straight\", \"arc\"}, \"none\"),",
+"mutated": "MkChoice(\"textnote.leader_style\", {\"none\", \"straight\", \"arc\"}, \"straight\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_sheetsched_options.h",
+"line": 76,
+"original": "MkChoice(\"textnote.leader_style\", {\"none\", \"straight\", \"arc\"}, \"none\"),",
+"mutated": "MkChoice(\"textnote.leader_stylex\", {\"none\", \"straight\", \"arc\"}, \"none\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_sheetsched_options.h",
+"line": 76,
+"original": "MkChoice(\"textnote.leader_style\", {\"none\", \"straight\", \"arc\"}, \"none\"),",
+"mutated": "MkChoice(\"textnote.leader_style\", {\"nonez\", \"straight\", \"arc\"}, \"none\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_sheetsched_options.h",
+"line": 76,
+"original": "MkChoice(\"textnote.leader_style\", {\"none\", \"straight\", \"arc\"}, \"none\"),",
+"mutated": "MkChoice(\"textnote.leader_style\", {\"none\", \"straight\"}, \"none\"),",
+"status": "killed",
+"round": "last word dropped"
+}
+]

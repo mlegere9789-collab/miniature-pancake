@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_sheetsched_options.h",
+"line": 84,
+"original": "MkSwitch(\"viewport.title_shown\", true),",
+"mutated": "MkSwitch(\"viewport.title_shown\", false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_sheetsched_options.h",
+"line": 84,
+"original": "MkSwitch(\"viewport.title_shown\", true),",
+"mutated": "MkSwitch(\"viewport.title_shownx\", true),",
+"status": "killed",
+"round": "key renamed"
+}
+]

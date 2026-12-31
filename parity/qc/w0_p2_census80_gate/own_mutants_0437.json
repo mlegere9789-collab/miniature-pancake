@@ -1,0 +1,34 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_sheetsched_options.h",
+"line": 57,
+"original": "MkChoice(\"revision.numbering\", {\"per_project\", \"per_sheet\"}, \"per_project\"),",
+"mutated": "MkChoice(\"revision.numbering\", {\"per_project\", \"per_sheet\"}, \"per_sheet\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_sheetsched_options.h",
+"line": 57,
+"original": "MkChoice(\"revision.numbering\", {\"per_project\", \"per_sheet\"}, \"per_project\"),",
+"mutated": "MkChoice(\"revision.numberingx\", {\"per_project\", \"per_sheet\"}, \"per_project\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_sheetsched_options.h",
+"line": 57,
+"original": "MkChoice(\"revision.numbering\", {\"per_project\", \"per_sheet\"}, \"per_project\"),",
+"mutated": "MkChoice(\"revision.numbering\", {\"per_projectz\", \"per_sheet\"}, \"per_project\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_sheetsched_options.h",
+"line": 57,
+"original": "MkChoice(\"revision.numbering\", {\"per_project\", \"per_sheet\"}, \"per_project\"),",
+"mutated": "MkChoice(\"revision.numbering\", {\"per_project\"}, \"per_project\"),",
+"status": "killed",
+"round": "last word dropped"
+}
+]

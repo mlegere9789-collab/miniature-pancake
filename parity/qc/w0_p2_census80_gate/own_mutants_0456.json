@@ -1,0 +1,34 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_sheetsched_options.h",
+"line": 73,
+"original": "MkChoice(\"textnote.justify\", {\"left\", \"centre\", \"right\"}, \"left\"),",
+"mutated": "MkChoice(\"textnote.justify\", {\"left\", \"centre\", \"right\"}, \"centre\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_sheetsched_options.h",
+"line": 73,
+"original": "MkChoice(\"textnote.justify\", {\"left\", \"centre\", \"right\"}, \"left\"),",
+"mutated": "MkChoice(\"textnote.justifyx\", {\"left\", \"centre\", \"right\"}, \"left\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_sheetsched_options.h",
+"line": 73,
+"original": "MkChoice(\"textnote.justify\", {\"left\", \"centre\", \"right\"}, \"left\"),",
+"mutated": "MkChoice(\"textnote.justify\", {\"leftz\", \"centre\", \"right\"}, \"left\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_sheetsched_options.h",
+"line": 73,
+"original": "MkChoice(\"textnote.justify\", {\"left\", \"centre\", \"right\"}, \"left\"),",
+"mutated": "MkChoice(\"textnote.justify\", {\"left\", \"centre\"}, \"left\"),",
+"status": "killed",
+"round": "last word dropped"
+}
+]
