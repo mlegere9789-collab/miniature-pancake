@@ -8,6 +8,7 @@
   "rest": "the dialog that offers the choice, the transfer of the file to a server or cloud, the permissions of the people who join, and everything a start does beyond the state the kernel keeps",
   "factory": "collab-cloud",
   "model": "w",
+  "op": "the kernel's own worksharing model (collab_session_model.h)",
   "corpus": "fam_censussixtynine_tests.cpp: 18 scripts of commands on the kernel model (data/fam_censussixtynine_data.h), 4 of them specific to this row and 14 random ones shared by the family; every command's result or refusal text is compared with the oracle's",
   "tolerance": {
    "class": "EXACT",
@@ -46,6 +47,7 @@
   "rest": "the sign-in to the cloud service, the hub and project the path stands for, and the upload itself",
   "factory": "collab-cloud",
   "model": "w",
+  "op": "the kernel's own worksharing model (collab_session_model.h)",
   "corpus": "fam_censussixtynine_tests.cpp: 17 scripts of commands on the kernel model (data/fam_censussixtynine_data.h), 3 of them specific to this row and 14 random ones shared by the family; every command's result or refusal text is compared with the oracle's",
   "tolerance": {
    "class": "EXACT",
@@ -80,6 +82,7 @@
   "rest": "the server and its address, the file access of other computers, and the transfer of the file",
   "factory": "collab-cloud",
   "model": "w",
+  "op": "the kernel's own worksharing model (collab_session_model.h)",
   "corpus": "fam_censussixtynine_tests.cpp: 18 scripts of commands on the kernel model (data/fam_censussixtynine_data.h), 4 of them specific to this row and 14 random ones shared by the family; every command's result or refusal text is compared with the oracle's",
   "tolerance": {
    "class": "EXACT",
@@ -118,6 +121,7 @@
   "rest": "storing the model in a cloud service, the latency and conflicts of real sharing, and the viewers who see the shared model",
   "factory": "collab-cloud",
   "model": "w",
+  "op": "the kernel's own worksharing model (collab_session_model.h)",
   "corpus": "fam_censussixtynine_tests.cpp: 17 scripts of commands on the kernel model (data/fam_censussixtynine_data.h), 3 of them specific to this row and 14 random ones shared by the family; every command's result or refusal text is compared with the oracle's",
   "tolerance": {
    "class": "EXACT",
@@ -152,6 +156,7 @@
   "rest": "the dialog that lists them, the open and editable columns, per-workset visibility and the user-created and system workset kinds",
   "factory": "collab-cloud",
   "model": "w",
+  "op": "the kernel's own worksharing model (collab_session_model.h)",
   "corpus": "fam_censussixtynine_tests.cpp: 17 scripts of commands on the kernel model (data/fam_censussixtynine_data.h), 3 of them specific to this row and 14 random ones shared by the family; every command's result or refusal text is compared with the oracle's",
   "tolerance": {
    "class": "EXACT",
@@ -186,6 +191,7 @@
   "rest": "how the grey drawing looks, the effect on selection and the display in views",
   "factory": "collab-cloud",
   "model": "w",
+  "op": "the kernel's own worksharing model (collab_session_model.h)",
   "corpus": "fam_censussixtynine_tests.cpp: 16 scripts of commands on the kernel model (data/fam_censussixtynine_data.h), 2 of them specific to this row and 14 random ones shared by the family; every command's result or refusal text is compared with the oracle's",
   "tolerance": {
    "class": "EXACT",
@@ -216,6 +222,7 @@
   "rest": "the dialog with its options, the compact central model option, the save of the local file and conflicts between users",
   "factory": "collab-cloud",
   "model": "w",
+  "op": "the kernel's own worksharing model (collab_session_model.h)",
   "corpus": "fam_censussixtynine_tests.cpp: 18 scripts of commands on the kernel model (data/fam_censussixtynine_data.h), 4 of them specific to this row and 14 random ones shared by the family; every command's result or refusal text is compared with the oracle's",
   "tolerance": {
    "class": "EXACT",
@@ -254,6 +261,7 @@
   "rest": "the network transfer, the merge of other users' changes and the progress and result display",
   "factory": "collab-cloud",
   "model": "w",
+  "op": "the kernel's own worksharing model (collab_session_model.h)",
   "corpus": "fam_censussixtynine_tests.cpp: 18 scripts of commands on the kernel model (data/fam_censussixtynine_data.h), 4 of them specific to this row and 14 random ones shared by the family; every command's result or refusal text is compared with the oracle's",
   "tolerance": {
    "class": "EXACT",
@@ -292,6 +300,7 @@
   "rest": "the extra release options of a synchronise, the effect on other users' views and borrowed worksets",
   "factory": "collab-cloud",
   "model": "w",
+  "op": "the kernel's own worksharing model (collab_session_model.h)",
   "corpus": "fam_censussixtynine_tests.cpp: 17 scripts of commands on the kernel model (data/fam_censussixtynine_data.h), 3 of them specific to this row and 14 random ones shared by the family; every command's result or refusal text is compared with the oracle's",
   "tolerance": {
    "class": "EXACT",
@@ -326,6 +335,7 @@
   "rest": "the history window, its filters, the export of the list and times and dates",
   "factory": "collab-cloud",
   "model": "w",
+  "op": "the kernel's own worksharing model (collab_session_model.h)",
   "corpus": "fam_censussixtynine_tests.cpp: 17 scripts of commands on the kernel model (data/fam_censussixtynine_data.h), 3 of them specific to this row and 14 random ones shared by the family; every command's result or refusal text is compared with the oracle's",
   "tolerance": {
    "class": "EXACT",
@@ -360,7 +370,8 @@
   "rest": "the backup folders on disk, choosing a backup by date and the effect on other users' local copies",
   "factory": "collab-cloud",
   "model": "w",
-  "corpus": "fam_censussixtynine_tests.cpp: 17 scripts of commands on the kernel model (data/fam_censussixtynine_data.h), 3 of them specific to this row and 14 random ones shared by the family; every command's result or refusal text is compared with the oracle's",
+  "op": "the kernel's own worksharing model (collab_session_model.h)",
+  "corpus": "fam_censussixtynine_tests.cpp: 18 scripts of commands on the kernel model (data/fam_censussixtynine_data.h), 4 of them specific to this row and 14 random ones shared by the family; every command's result or refusal text is compared with the oracle's",
   "tolerance": {
    "class": "EXACT",
    "threshold": "every result and refusal text equal to the oracle's; numbers are written with six decimals from closed forms the oracle computes with its own math library"
@@ -380,10 +391,14 @@
    },
    {
     "id": "c4",
+    "text": "a restored element counts as changed centrally for an older copy, and a restore itself can be restored"
+   },
+   {
+    "id": "c5",
     "text": "the whole worksharing model agrees with the oracle on 14 shared random scripts of 70 commands each, valid and refused alike"
    }
   ],
-  "notes": "P2 census69 2026-12-31: test extra::FamCensusSixtyNineRestoreBackup in dino8-kernel/tests/extra/fam_censussixtynine_tests.cpp, scripts from tools/xo/family_harness/gen_censussixtynine.py (oracle: oracle_censussixtynine.py, a separately written model); clauses c1, c2, c3, c4 all asserted; narrowed to the kernel's own worksharing model, remainder in open row D8-REVIT-SPLITB-0111"
+  "notes": "P2 census69 2026-12-31: test extra::FamCensusSixtyNineRestoreBackup in dino8-kernel/tests/extra/fam_censussixtynine_tests.cpp, scripts from tools/xo/family_harness/gen_censussixtynine.py (oracle: oracle_censussixtynine.py, a separately written model); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the kernel's own worksharing model, remainder in open row D8-REVIT-SPLITB-0111"
  },
  {
   "id": "D8-REVIT-CENSUS-0545",
@@ -394,6 +409,7 @@
   "rest": "the window with its columns, the notification to the owner and live updating",
   "factory": "collab-cloud",
   "model": "w",
+  "op": "the kernel's own worksharing model (collab_session_model.h)",
   "corpus": "fam_censussixtynine_tests.cpp: 17 scripts of commands on the kernel model (data/fam_censussixtynine_data.h), 3 of them specific to this row and 14 random ones shared by the family; every command's result or refusal text is compared with the oracle's",
   "tolerance": {
    "class": "EXACT",
@@ -428,6 +444,7 @@
   "rest": "sending the request to the person, waiting for the answer and the edit that follows",
   "factory": "collab-cloud",
   "model": "w",
+  "op": "the kernel's own worksharing model (collab_session_model.h)",
   "corpus": "fam_censussixtynine_tests.cpp: 16 scripts of commands on the kernel model (data/fam_censussixtynine_data.h), 2 of them specific to this row and 14 random ones shared by the family; every command's result or refusal text is compared with the oracle's",
   "tolerance": {
    "class": "EXACT",
@@ -458,6 +475,7 @@
   "rest": "the messages other people see, the work done by the new owner and the handling of simultaneous requests",
   "factory": "collab-cloud",
   "model": "w",
+  "op": "the kernel's own worksharing model (collab_session_model.h)",
   "corpus": "fam_censussixtynine_tests.cpp: 17 scripts of commands on the kernel model (data/fam_censussixtynine_data.h), 3 of them specific to this row and 14 random ones shared by the family; every command's result or refusal text is compared with the oracle's",
   "tolerance": {
    "class": "EXACT",
@@ -492,6 +510,7 @@
   "rest": "the notice sent to the requester and any reason text",
   "factory": "collab-cloud",
   "model": "w",
+  "op": "the kernel's own worksharing model (collab_session_model.h)",
   "corpus": "fam_censussixtynine_tests.cpp: 17 scripts of commands on the kernel model (data/fam_censussixtynine_data.h), 3 of them specific to this row and 14 random ones shared by the family; every command's result or refusal text is compared with the oracle's",
   "tolerance": {
    "class": "EXACT",
@@ -526,6 +545,7 @@
   "rest": "the colours of the reference application, the model updates mode, the legend and the drawing of the colours",
   "factory": "collab-cloud",
   "model": "w",
+  "op": "the kernel's own worksharing model (collab_session_model.h)",
   "corpus": "fam_censussixtynine_tests.cpp: 18 scripts of commands on the kernel model (data/fam_censussixtynine_data.h), 4 of them specific to this row and 14 random ones shared by the family; every command's result or refusal text is compared with the oracle's",
   "tolerance": {
    "class": "EXACT",
@@ -564,6 +584,7 @@
   "rest": "the dialog, the colours of the other display modes and how the colours are drawn",
   "factory": "collab-cloud",
   "model": "w",
+  "op": "the kernel's own worksharing model (collab_session_model.h)",
   "corpus": "fam_censussixtynine_tests.cpp: 17 scripts of commands on the kernel model (data/fam_censussixtynine_data.h), 3 of them specific to this row and 14 random ones shared by the family; every command's result or refusal text is compared with the oracle's",
   "tolerance": {
    "class": "EXACT",
@@ -598,7 +619,8 @@
   "rest": "writing the file, the folder permissions and the first local copies made from it",
   "factory": "collab-cloud",
   "model": "w",
-  "corpus": "fam_censussixtynine_tests.cpp: 17 scripts of commands on the kernel model (data/fam_censussixtynine_data.h), 3 of them specific to this row and 14 random ones shared by the family; every command's result or refusal text is compared with the oracle's",
+  "op": "the kernel's own worksharing model (collab_session_model.h)",
+  "corpus": "fam_censussixtynine_tests.cpp: 18 scripts of commands on the kernel model (data/fam_censussixtynine_data.h), 4 of them specific to this row and 14 random ones shared by the family; every command's result or refusal text is compared with the oracle's",
   "tolerance": {
    "class": "EXACT",
    "threshold": "every result and refusal text equal to the oracle's; numbers are written with six decimals from closed forms the oracle computes with its own math library"
@@ -618,10 +640,14 @@
    },
    {
     "id": "c4",
+    "text": "requests, the open set, the last-viewed record and the active workset are cleared or kept as stated, and the first backup holds the saved values"
+   },
+   {
+    "id": "c5",
     "text": "the whole worksharing model agrees with the oracle on 14 shared random scripts of 70 commands each, valid and refused alike"
    }
   ],
-  "notes": "P2 census69 2026-12-31: test extra::FamCensusSixtyNineSaveAsCentral in dino8-kernel/tests/extra/fam_censussixtynine_tests.cpp, scripts from tools/xo/family_harness/gen_censussixtynine.py (oracle: oracle_censussixtynine.py, a separately written model); clauses c1, c2, c3, c4 all asserted; narrowed to the kernel's own worksharing model, remainder in open row D8-REVIT-SPLITB-0118"
+  "notes": "P2 census69 2026-12-31: test extra::FamCensusSixtyNineSaveAsCentral in dino8-kernel/tests/extra/fam_censussixtynine_tests.cpp, scripts from tools/xo/family_harness/gen_censussixtynine.py (oracle: oracle_censussixtynine.py, a separately written model); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the kernel's own worksharing model, remainder in open row D8-REVIT-SPLITB-0118"
  },
  {
   "id": "D8-REVIT-CENSUS-0564",
@@ -632,6 +658,7 @@
   "rest": "copying the file to the user's disk, naming the file and the opening that follows",
   "factory": "collab-cloud",
   "model": "w",
+  "op": "the kernel's own worksharing model (collab_session_model.h)",
   "corpus": "fam_censussixtynine_tests.cpp: 16 scripts of commands on the kernel model (data/fam_censussixtynine_data.h), 2 of them specific to this row and 14 random ones shared by the family; every command's result or refusal text is compared with the oracle's",
   "tolerance": {
    "class": "EXACT",
@@ -662,6 +689,7 @@
   "rest": "the file written, the prompt text, the effect on the original central file and other users",
   "factory": "collab-cloud",
   "model": "w",
+  "op": "the kernel's own worksharing model (collab_session_model.h)",
   "corpus": "fam_censussixtynine_tests.cpp: 17 scripts of commands on the kernel model (data/fam_censussixtynine_data.h), 3 of them specific to this row and 14 random ones shared by the family; every command's result or refusal text is compared with the oracle's",
   "tolerance": {
    "class": "EXACT",
@@ -696,7 +724,8 @@
   "rest": "the file written, the prompt text, the effect on the original central file and other users",
   "factory": "collab-cloud",
   "model": "w",
-  "corpus": "fam_censussixtynine_tests.cpp: 16 scripts of commands on the kernel model (data/fam_censussixtynine_data.h), 2 of them specific to this row and 14 random ones shared by the family; every command's result or refusal text is compared with the oracle's",
+  "op": "the kernel's own worksharing model (collab_session_model.h)",
+  "corpus": "fam_censussixtynine_tests.cpp: 17 scripts of commands on the kernel model (data/fam_censussixtynine_data.h), 3 of them specific to this row and 14 random ones shared by the family; every command's result or refusal text is compared with the oracle's",
   "tolerance": {
    "class": "EXACT",
    "threshold": "every result and refusal text equal to the oracle's; numbers are written with six decimals from closed forms the oracle computes with its own math library"
@@ -712,10 +741,14 @@
    },
    {
     "id": "c3",
+    "text": "the active workset is kept for new elements"
+   },
+   {
+    "id": "c4",
     "text": "the whole worksharing model agrees with the oracle on 14 shared random scripts of 70 commands each, valid and refused alike"
    }
   ],
-  "notes": "P2 census69 2026-12-31: test extra::FamCensusSixtyNineDetachPreserveWorksets in dino8-kernel/tests/extra/fam_censussixtynine_tests.cpp, scripts from tools/xo/family_harness/gen_censussixtynine.py (oracle: oracle_censussixtynine.py, a separately written model); clauses c1, c2, c3 all asserted; narrowed to the kernel's own worksharing model, remainder in open row D8-REVIT-SPLITB-0121"
+  "notes": "P2 census69 2026-12-31: test extra::FamCensusSixtyNineDetachPreserveWorksets in dino8-kernel/tests/extra/fam_censussixtynine_tests.cpp, scripts from tools/xo/family_harness/gen_censussixtynine.py (oracle: oracle_censussixtynine.py, a separately written model); clauses c1, c2, c3, c4 all asserted; narrowed to the kernel's own worksharing model, remainder in open row D8-REVIT-SPLITB-0121"
  },
  {
   "id": "D8-REVIT-CENSUS-0567",
@@ -726,7 +759,8 @@
   "rest": "the file written, the prompt text, the effect on the original central file and other users",
   "factory": "collab-cloud",
   "model": "w",
-  "corpus": "fam_censussixtynine_tests.cpp: 16 scripts of commands on the kernel model (data/fam_censussixtynine_data.h), 2 of them specific to this row and 14 random ones shared by the family; every command's result or refusal text is compared with the oracle's",
+  "op": "the kernel's own worksharing model (collab_session_model.h)",
+  "corpus": "fam_censussixtynine_tests.cpp: 17 scripts of commands on the kernel model (data/fam_censussixtynine_data.h), 3 of them specific to this row and 14 random ones shared by the family; every command's result or refusal text is compared with the oracle's",
   "tolerance": {
    "class": "EXACT",
    "threshold": "every result and refusal text equal to the oracle's; numbers are written with six decimals from closed forms the oracle computes with its own math library"
@@ -742,10 +776,14 @@
    },
    {
     "id": "c3",
+    "text": "new elements join the one remaining workset"
+   },
+   {
+    "id": "c4",
     "text": "the whole worksharing model agrees with the oracle on 14 shared random scripts of 70 commands each, valid and refused alike"
    }
   ],
-  "notes": "P2 census69 2026-12-31: test extra::FamCensusSixtyNineDetachDiscardWorksets in dino8-kernel/tests/extra/fam_censussixtynine_tests.cpp, scripts from tools/xo/family_harness/gen_censussixtynine.py (oracle: oracle_censussixtynine.py, a separately written model); clauses c1, c2, c3 all asserted; narrowed to the kernel's own worksharing model, remainder in open row D8-REVIT-SPLITB-0122"
+  "notes": "P2 census69 2026-12-31: test extra::FamCensusSixtyNineDetachDiscardWorksets in dino8-kernel/tests/extra/fam_censussixtynine_tests.cpp, scripts from tools/xo/family_harness/gen_censussixtynine.py (oracle: oracle_censussixtynine.py, a separately written model); clauses c1, c2, c3, c4 all asserted; narrowed to the kernel's own worksharing model, remainder in open row D8-REVIT-SPLITB-0122"
  },
  {
   "id": "D8-REVIT-CENSUS-0569",
@@ -756,6 +794,7 @@
   "rest": "the dialog for choosing worksets and loading the file",
   "factory": "collab-cloud",
   "model": "w",
+  "op": "the kernel's own worksharing model (collab_session_model.h)",
   "corpus": "fam_censussixtynine_tests.cpp: 16 scripts of commands on the kernel model (data/fam_censussixtynine_data.h), 2 of them specific to this row and 14 random ones shared by the family; every command's result or refusal text is compared with the oracle's",
   "tolerance": {
    "class": "EXACT",
@@ -786,6 +825,7 @@
   "rest": "the file copy, the naming of the local file and the user interface",
   "factory": "collab-cloud",
   "model": "w",
+  "op": "the kernel's own worksharing model (collab_session_model.h)",
   "corpus": "fam_censussixtynine_tests.cpp: 16 scripts of commands on the kernel model (data/fam_censussixtynine_data.h), 2 of them specific to this row and 14 random ones shared by the family; every command's result or refusal text is compared with the oracle's",
   "tolerance": {
    "class": "EXACT",
@@ -816,6 +856,7 @@
   "rest": "restoring the view state of windows and the per-user setting file",
   "factory": "collab-cloud",
   "model": "w",
+  "op": "the kernel's own worksharing model (collab_session_model.h)",
   "corpus": "fam_censussixtynine_tests.cpp: 16 scripts of commands on the kernel model (data/fam_censussixtynine_data.h), 2 of them specific to this row and 14 random ones shared by the family; every command's result or refusal text is compared with the oracle's",
   "tolerance": {
    "class": "EXACT",
@@ -846,6 +887,7 @@
   "rest": "per-workset editability by other users and loading time",
   "factory": "collab-cloud",
   "model": "w",
+  "op": "the kernel's own worksharing model (collab_session_model.h)",
   "corpus": "fam_censussixtynine_tests.cpp: 16 scripts of commands on the kernel model (data/fam_censussixtynine_data.h), 2 of them specific to this row and 14 random ones shared by the family; every command's result or refusal text is compared with the oracle's",
   "tolerance": {
    "class": "EXACT",
@@ -876,6 +918,7 @@
   "rest": "unloading of geometry and the speed of opening",
   "factory": "collab-cloud",
   "model": "w",
+  "op": "the kernel's own worksharing model (collab_session_model.h)",
   "corpus": "fam_censussixtynine_tests.cpp: 16 scripts of commands on the kernel model (data/fam_censussixtynine_data.h), 2 of them specific to this row and 14 random ones shared by the family; every command's result or refusal text is compared with the oracle's",
   "tolerance": {
    "class": "EXACT",
@@ -906,6 +949,7 @@
   "rest": "the dialog drawn at the due moment and the clock",
   "factory": "collab-cloud",
   "model": "w",
+  "op": "the kernel's own worksharing model (collab_session_model.h)",
   "corpus": "fam_censussixtynine_tests.cpp: 16 scripts of commands on the kernel model (data/fam_censussixtynine_data.h), 2 of them specific to this row and 14 random ones shared by the family; every command's result or refusal text is compared with the oracle's",
   "tolerance": {
    "class": "EXACT",
@@ -936,6 +980,7 @@
   "rest": "the dialog drawn at the due moment and the clock",
   "factory": "collab-cloud",
   "model": "w",
+  "op": "the kernel's own worksharing model (collab_session_model.h)",
   "corpus": "fam_censussixtynine_tests.cpp: 16 scripts of commands on the kernel model (data/fam_censussixtynine_data.h), 2 of them specific to this row and 14 random ones shared by the family; every command's result or refusal text is compared with the oracle's",
   "tolerance": {
    "class": "EXACT",
@@ -966,7 +1011,8 @@
   "rest": "the dialog that asks, the borrowing of whole worksets and the effect on the drawing",
   "factory": "collab-cloud",
   "model": "w",
-  "corpus": "fam_censussixtynine_tests.cpp: 18 scripts of commands on the kernel model (data/fam_censussixtynine_data.h), 4 of them specific to this row and 14 random ones shared by the family; every command's result or refusal text is compared with the oracle's",
+  "op": "the kernel's own worksharing model (collab_session_model.h)",
+  "corpus": "fam_censussixtynine_tests.cpp: 19 scripts of commands on the kernel model (data/fam_censussixtynine_data.h), 5 of them specific to this row and 14 random ones shared by the family; every command's result or refusal text is compared with the oracle's",
   "tolerance": {
    "class": "EXACT",
    "threshold": "every result and refusal text equal to the oracle's; numbers are written with six decimals from closed forms the oracle computes with its own math library"
@@ -990,10 +1036,14 @@
    },
    {
     "id": "c5",
+    "text": "an element added at a later revision is newer than an older local copy"
+   },
+   {
+    "id": "c6",
     "text": "the whole worksharing model agrees with the oracle on 14 shared random scripts of 70 commands each, valid and refused alike"
    }
   ],
-  "notes": "P2 census69 2026-12-31: test extra::FamCensusSixtyNineMakeElementsEditable in dino8-kernel/tests/extra/fam_censussixtynine_tests.cpp, scripts from tools/xo/family_harness/gen_censussixtynine.py (oracle: oracle_censussixtynine.py, a separately written model); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the kernel's own worksharing model, remainder in open row D8-REVIT-SPLITB-0130"
+  "notes": "P2 census69 2026-12-31: test extra::FamCensusSixtyNineMakeElementsEditable in dino8-kernel/tests/extra/fam_censussixtynine_tests.cpp, scripts from tools/xo/family_harness/gen_censussixtynine.py (oracle: oracle_censussixtynine.py, a separately written model); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the kernel's own worksharing model, remainder in open row D8-REVIT-SPLITB-0130"
  },
  {
   "id": "D8-REVIT-CENSUS-0577",
@@ -1004,6 +1054,7 @@
   "rest": "colouring by owner and the properties display",
   "factory": "collab-cloud",
   "model": "w",
+  "op": "the kernel's own worksharing model (collab_session_model.h)",
   "corpus": "fam_censussixtynine_tests.cpp: 16 scripts of commands on the kernel model (data/fam_censussixtynine_data.h), 2 of them specific to this row and 14 random ones shared by the family; every command's result or refusal text is compared with the oracle's",
   "tolerance": {
    "class": "EXACT",
@@ -1034,6 +1085,7 @@
   "rest": "the file dialog, relative and network path forms and path length limits of operating systems",
   "factory": "collab-cloud",
   "model": "w",
+  "op": "the kernel's own worksharing model (collab_session_model.h)",
   "corpus": "fam_censussixtynine_tests.cpp: 17 scripts of commands on the kernel model (data/fam_censussixtynine_data.h), 3 of them specific to this row and 14 random ones shared by the family; every command's result or refusal text is compared with the oracle's",
   "tolerance": {
    "class": "EXACT",
@@ -1068,6 +1120,7 @@
   "rest": "releasing borrowed worksets and notices to the others",
   "factory": "collab-cloud",
   "model": "w",
+  "op": "the kernel's own worksharing model (collab_session_model.h)",
   "corpus": "fam_censussixtynine_tests.cpp: 17 scripts of commands on the kernel model (data/fam_censussixtynine_data.h), 3 of them specific to this row and 14 random ones shared by the family; every command's result or refusal text is compared with the oracle's",
   "tolerance": {
    "class": "EXACT",
@@ -1102,6 +1155,7 @@
   "rest": "the file on disk, the loss of the central file and the rules of who may open it",
   "factory": "collab-cloud",
   "model": "w",
+  "op": "the kernel's own worksharing model (collab_session_model.h)",
   "corpus": "fam_censussixtynine_tests.cpp: 17 scripts of commands on the kernel model (data/fam_censussixtynine_data.h), 3 of them specific to this row and 14 random ones shared by the family; every command's result or refusal text is compared with the oracle's",
   "tolerance": {
    "class": "EXACT",
@@ -1136,6 +1190,7 @@
   "rest": "the dialog, the assignee, status workflow, the snapshot of the view and the sync with a cloud service",
   "factory": "collab-cloud",
   "model": "p",
+  "op": "the kernel's own project-store model (collab_session_model.h)",
   "corpus": "fam_censussixtynine_tests.cpp: 17 scripts of commands on the kernel model (data/fam_censussixtynine_data.h), 3 of them specific to this row and 14 random ones shared by the family; every command's result or refusal text is compared with the oracle's",
   "tolerance": {
    "class": "EXACT",
@@ -1170,6 +1225,7 @@
   "rest": "opening the view on a click, the camera of the stored view and the pin drawing",
   "factory": "collab-cloud",
   "model": "p",
+  "op": "the kernel's own project-store model (collab_session_model.h)",
   "corpus": "fam_censussixtynine_tests.cpp: 16 scripts of commands on the kernel model (data/fam_censussixtynine_data.h), 2 of them specific to this row and 14 random ones shared by the family; every command's result or refusal text is compared with the oracle's",
   "tolerance": {
    "class": "EXACT",
@@ -1200,6 +1256,7 @@
   "rest": "the files themselves, photos, thumbnails and the transfer",
   "factory": "collab-cloud",
   "model": "p",
+  "op": "the kernel's own project-store model (collab_session_model.h)",
   "corpus": "fam_censussixtynine_tests.cpp: 16 scripts of commands on the kernel model (data/fam_censussixtynine_data.h), 2 of them specific to this row and 14 random ones shared by the family; every command's result or refusal text is compared with the oracle's",
   "tolerance": {
    "class": "EXACT",
@@ -1230,6 +1287,7 @@
   "rest": "picking by a click in the view, the highlighting and the status text",
   "factory": "direct-modeling",
   "model": "e",
+  "op": "the kernel's own edit-session model (collab_session_model.h)",
   "corpus": "fam_censussixtynine_tests.cpp: 17 scripts of commands on the kernel model (data/fam_censussixtynine_data.h), 3 of them specific to this row and 14 random ones shared by the family; every command's result or refusal text is compared with the oracle's",
   "tolerance": {
    "class": "EXACT",
@@ -1264,6 +1322,7 @@
   "rest": "the modifier key and the rectangle selection",
   "factory": "direct-modeling",
   "model": "e",
+  "op": "the kernel's own edit-session model (collab_session_model.h)",
   "corpus": "fam_censussixtynine_tests.cpp: 17 scripts of commands on the kernel model (data/fam_censussixtynine_data.h), 3 of them specific to this row and 14 random ones shared by the family; every command's result or refusal text is compared with the oracle's",
   "tolerance": {
    "class": "EXACT",
@@ -1298,6 +1357,7 @@
   "rest": "the panel layout, other attributes, units and the order of fields",
   "factory": "direct-modeling",
   "model": "e",
+  "op": "the kernel's own edit-session model (collab_session_model.h)",
   "corpus": "fam_censussixtynine_tests.cpp: 17 scripts of commands on the kernel model (data/fam_censussixtynine_data.h), 3 of them specific to this row and 14 random ones shared by the family; every command's result or refusal text is compared with the oracle's",
   "tolerance": {
    "class": "EXACT",
@@ -1332,7 +1392,8 @@
   "rest": "dragging a handle, snapping to other geometry and the drawing of the move",
   "factory": "direct-modeling",
   "model": "e",
-  "corpus": "fam_censussixtynine_tests.cpp: 17 scripts of commands on the kernel model (data/fam_censussixtynine_data.h), 3 of them specific to this row and 14 random ones shared by the family; every command's result or refusal text is compared with the oracle's",
+  "op": "the kernel's own edit-session model (collab_session_model.h)",
+  "corpus": "fam_censussixtynine_tests.cpp: 18 scripts of commands on the kernel model (data/fam_censussixtynine_data.h), 4 of them specific to this row and 14 random ones shared by the family; every command's result or refusal text is compared with the oracle's",
   "tolerance": {
    "class": "EXACT",
    "threshold": "every result and refusal text equal to the oracle's; numbers are written with six decimals from closed forms the oracle computes with its own math library"
@@ -1352,10 +1413,14 @@
    },
    {
     "id": "c4",
+    "text": "a decimal number is at most 20 bytes, digits with an optional minus and one point with digits after it; other forms are refused"
+   },
+   {
+    "id": "c5",
     "text": "the whole edit-session model agrees with the oracle on 14 shared random scripts of 70 commands each, valid and refused alike"
    }
   ],
-  "notes": "P2 census69 2026-12-31: test extra::FamCensusSixtyNineMoveTool in dino8-kernel/tests/extra/fam_censussixtynine_tests.cpp, scripts from tools/xo/family_harness/gen_censussixtynine.py (oracle: oracle_censussixtynine.py, a separately written model); clauses c1, c2, c3, c4 all asserted; narrowed to the kernel's own edit-session model, remainder in open row D8-FORMA-SPLITB-0141"
+  "notes": "P2 census69 2026-12-31: test extra::FamCensusSixtyNineMoveTool in dino8-kernel/tests/extra/fam_censussixtynine_tests.cpp, scripts from tools/xo/family_harness/gen_censussixtynine.py (oracle: oracle_censussixtynine.py, a separately written model); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the kernel's own edit-session model, remainder in open row D8-FORMA-SPLITB-0141"
  },
  {
   "id": "D8-FORMA-CENSUS-0015",
@@ -1366,6 +1431,7 @@
   "rest": "dragging the rotation, the snapping of angles and rotation about a chosen pivot",
   "factory": "direct-modeling",
   "model": "e",
+  "op": "the kernel's own edit-session model (collab_session_model.h)",
   "corpus": "fam_censussixtynine_tests.cpp: 17 scripts of commands on the kernel model (data/fam_censussixtynine_data.h), 3 of them specific to this row and 14 random ones shared by the family; every command's result or refusal text is compared with the oracle's",
   "tolerance": {
    "class": "EXACT",
@@ -1400,6 +1466,7 @@
   "rest": "copying between documents, the offset of pasted items and the system clipboard",
   "factory": "direct-modeling",
   "model": "e",
+  "op": "the kernel's own edit-session model (collab_session_model.h)",
   "corpus": "fam_censussixtynine_tests.cpp: 18 scripts of commands on the kernel model (data/fam_censussixtynine_data.h), 4 of them specific to this row and 14 random ones shared by the family; every command's result or refusal text is compared with the oracle's",
   "tolerance": {
    "class": "EXACT",
@@ -1438,6 +1505,7 @@
   "rest": "undo of file operations, the history list and grouped steps",
   "factory": "direct-modeling",
   "model": "e",
+  "op": "the kernel's own edit-session model (collab_session_model.h)",
   "corpus": "fam_censussixtynine_tests.cpp: 17 scripts of commands on the kernel model (data/fam_censussixtynine_data.h), 3 of them specific to this row and 14 random ones shared by the family; every command's result or refusal text is compared with the oracle's",
   "tolerance": {
    "class": "EXACT",
@@ -1472,6 +1540,7 @@
   "rest": "redo shortcuts, the history list and grouped steps",
   "factory": "direct-modeling",
   "model": "e",
+  "op": "the kernel's own edit-session model (collab_session_model.h)",
   "corpus": "fam_censussixtynine_tests.cpp: 17 scripts of commands on the kernel model (data/fam_censussixtynine_data.h), 3 of them specific to this row and 14 random ones shared by the family; every command's result or refusal text is compared with the oracle's",
   "tolerance": {
    "class": "EXACT",
@@ -1506,6 +1575,7 @@
   "rest": "confirmation prompts, deleting from other tables and analysis recomputation",
   "factory": "direct-modeling",
   "model": "e",
+  "op": "the kernel's own edit-session model (collab_session_model.h)",
   "corpus": "fam_censussixtynine_tests.cpp: 17 scripts of commands on the kernel model (data/fam_censussixtynine_data.h), 3 of them specific to this row and 14 random ones shared by the family; every command's result or refusal text is compared with the oracle's",
   "tolerance": {
    "class": "EXACT",
@@ -1540,6 +1610,7 @@
   "rest": "dragging corners, snapping, keeping the polygon simple and the display of dimensions",
   "factory": "direct-modeling",
   "model": "e",
+  "op": "the kernel's own edit-session model (collab_session_model.h)",
   "corpus": "fam_censussixtynine_tests.cpp: 17 scripts of commands on the kernel model (data/fam_censussixtynine_data.h), 3 of them specific to this row and 14 random ones shared by the family; every command's result or refusal text is compared with the oracle's",
   "tolerance": {
    "class": "EXACT",
@@ -1574,6 +1645,7 @@
   "rest": "typing during every drawing tool, the on-screen entry field and other units or expressions",
   "factory": "direct-modeling",
   "model": "e",
+  "op": "the kernel's own edit-session model (collab_session_model.h)",
   "corpus": "fam_censussixtynine_tests.cpp: 17 scripts of commands on the kernel model (data/fam_censussixtynine_data.h), 3 of them specific to this row and 14 random ones shared by the family; every command's result or refusal text is compared with the oracle's",
   "tolerance": {
    "class": "EXACT",
@@ -1608,6 +1680,7 @@
   "rest": "terrain, trees and the import of existing context, and drawing the base scene differently from a proposal",
   "factory": "direct-modeling",
   "model": "e",
+  "op": "the kernel's own edit-session model (collab_session_model.h)",
   "corpus": "fam_censussixtynine_tests.cpp: 17 scripts of commands on the kernel model (data/fam_censussixtynine_data.h), 3 of them specific to this row and 14 random ones shared by the family; every command's result or refusal text is compared with the oracle's",
   "tolerance": {
    "class": "EXACT",
@@ -1642,6 +1715,7 @@
   "rest": "the drawing of a demolition, phasing and analyses that react to it",
   "factory": "direct-modeling",
   "model": "e",
+  "op": "the kernel's own edit-session model (collab_session_model.h)",
   "corpus": "fam_censussixtynine_tests.cpp: 17 scripts of commands on the kernel model (data/fam_censussixtynine_data.h), 3 of them specific to this row and 14 random ones shared by the family; every command's result or refusal text is compared with the oracle's",
   "tolerance": {
    "class": "EXACT",
@@ -1676,6 +1750,7 @@
   "rest": "picking points in the viewer, 3D models, units, snapping and the on-screen readout",
   "factory": "direct-modeling",
   "model": "e",
+  "op": "the kernel's own edit-session model (collab_session_model.h)",
   "corpus": "fam_censussixtynine_tests.cpp: 17 scripts of commands on the kernel model (data/fam_censussixtynine_data.h), 3 of them specific to this row and 14 random ones shared by the family; every command's result or refusal text is compared with the oracle's",
   "tolerance": {
    "class": "EXACT",
@@ -1710,6 +1785,7 @@
   "rest": "the window, the hub list from a service, the contents of a template and the first site's creation",
   "factory": "interop-migration",
   "model": "p",
+  "op": "the kernel's own project-store model (collab_session_model.h)",
   "corpus": "fam_censussixtynine_tests.cpp: 17 scripts of commands on the kernel model (data/fam_censussixtynine_data.h), 3 of them specific to this row and 14 random ones shared by the family; every command's result or refusal text is compared with the oracle's",
   "tolerance": {
    "class": "EXACT",
@@ -1744,6 +1820,7 @@
   "rest": "thumbnails, the date display, one-click opening in the interface and sorting by other columns",
   "factory": "interop-migration",
   "model": "p",
+  "op": "the kernel's own project-store model (collab_session_model.h)",
   "corpus": "fam_censussixtynine_tests.cpp: 18 scripts of commands on the kernel model (data/fam_censussixtynine_data.h), 4 of them specific to this row and 14 random ones shared by the family; every command's result or refusal text is compared with the oracle's",
   "tolerance": {
    "class": "EXACT",
@@ -1782,6 +1859,7 @@
   "rest": "the confirmation window, the purge after the limited time and notification of other people",
   "factory": "interop-migration",
   "model": "p",
+  "op": "the kernel's own project-store model (collab_session_model.h)",
   "corpus": "fam_censussixtynine_tests.cpp: 18 scripts of commands on the kernel model (data/fam_censussixtynine_data.h), 4 of them specific to this row and 14 random ones shared by the family; every command's result or refusal text is compared with the oracle's",
   "tolerance": {
    "class": "EXACT",
@@ -1820,6 +1898,7 @@
   "rest": "thumbnails, the layout of the page and the lists from a cloud service",
   "factory": "interop-migration",
   "model": "p",
+  "op": "the kernel's own project-store model (collab_session_model.h)",
   "corpus": "fam_censussixtynine_tests.cpp: 17 scripts of commands on the kernel model (data/fam_censussixtynine_data.h), 3 of them specific to this row and 14 random ones shared by the family; every command's result or refusal text is compared with the oracle's",
   "tolerance": {
    "class": "EXACT",
@@ -1854,6 +1933,7 @@
   "rest": "the drawings themselves, publishing from models and the viewing of sheets",
   "factory": "interop-migration",
   "model": "p",
+  "op": "the kernel's own project-store model (collab_session_model.h)",
   "corpus": "fam_censussixtynine_tests.cpp: 17 scripts of commands on the kernel model (data/fam_censussixtynine_data.h), 3 of them specific to this row and 14 random ones shared by the family; every command's result or refusal text is compared with the oracle's",
   "tolerance": {
    "class": "EXACT",
@@ -1888,6 +1968,7 @@
   "rest": "revision clouds, transmittal records and who receives a set",
   "factory": "interop-migration",
   "model": "p",
+  "op": "the kernel's own project-store model (collab_session_model.h)",
   "corpus": "fam_censussixtynine_tests.cpp: 16 scripts of commands on the kernel model (data/fam_censussixtynine_data.h), 2 of them specific to this row and 14 random ones shared by the family; every command's result or refusal text is compared with the oracle's",
   "tolerance": {
    "class": "EXACT",
@@ -1918,6 +1999,7 @@
   "rest": "the panel, expanding and collapsing, search, visibility in the 3D view and hidden states",
   "factory": "interop-migration",
   "model": "p",
+  "op": "the kernel's own project-store model (collab_session_model.h)",
   "corpus": "fam_censussixtynine_tests.cpp: 17 scripts of commands on the kernel model (data/fam_censussixtynine_data.h), 3 of them specific to this row and 14 random ones shared by the family; every command's result or refusal text is compared with the oracle's",
   "tolerance": {
    "class": "EXACT",

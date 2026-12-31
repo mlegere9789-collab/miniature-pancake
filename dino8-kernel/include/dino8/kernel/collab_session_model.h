@@ -16,15 +16,31 @@
 #include <cmath>
 #include <cstdio>
 #include <cstdlib>
+#include <initializer_list>
 #include <map>
 #include <set>
 #include <string>
+#include <type_traits>
 #include <utility>
 #include <vector>
 
 namespace dino8::kernel::collabsession {
 
 // ---- shared text helpers ----
+
+// Joins texts and whole numbers into one string (used for results and messages).
+inline std::string Str(const std::string& s) { return s; }
+inline std::string Str(const char* s) { return s; }
+template <class T, class = typename std::enable_if<std::is_integral<T>::value>::type>
+std::string Str(T v) {
+  return std::to_string(v);
+}
+template <class... A>
+std::string Cat(const A&... a) {
+  std::string r;
+  (void)std::initializer_list<int>{(r += Str(a), 0)...};
+  return r;
+}
 
 inline std::string TrimBlanks(const std::string& s) {
   size_t a = 0, b = s.size();
@@ -154,7 +170,7 @@ class Worksharing {
     int m = 0;
     if (mode == "cloud") m = 1;
     else if (mode == "network") m = 2;
-    else return Fail(out, "mode must be cloud or network, got '" + mode + "'");
+    else return Fail(out, Cat("mode must be cloud or network, got '", mode, "'"));
     std::string p;
     if (!CleanPath(rawpath, p)) return Fail(out, "path is not valid");
     const bool cloudish = p.compare(0, 6, "cloud:") == 0;
@@ -190,13 +206,13 @@ class Worksharing {
     return true;
   }
 
-  std::string Central() const { return mode_ == 0 ? "off" : std::string(mode_ == 1 ? "cloud" : "network") + "|" + path_; }
+  std::string Central() const { return mode_ == 0 ? "off" : Cat(mode_ == 1 ? "cloud" : "network", "|", path_); }
 
   bool AddWorkset(const std::string& raw, std::string& out) {
     if (!Need(out)) return false;
     std::string n;
     if (!CleanName(raw, n)) return Fail(out, "workset name is not valid");
-    if (FindWorkset(n) >= 0) return Fail(out, "workset '" + n + "' exists");
+    if (FindWorkset(n) >= 0) return Fail(out, Cat("workset '", n, "' exists"));
     worksets_.push_back(n);
     out = n;
     return true;
@@ -204,7 +220,7 @@ class Worksharing {
   bool SetActive(const std::string& raw, std::string& out) {
     if (!Need(out)) return false;
     const int i = FindWorkset(TrimBlanks(raw));
-    if (i < 0) return Fail(out, "workset '" + raw + "' is unknown");
+    if (i < 0) return Fail(out, Cat("workset '", raw, "' is unknown"));
     active_ = static_cast<size_t>(i);
     out = worksets_[active_];
     return true;
@@ -221,9 +237,9 @@ class Worksharing {
   bool AddElement(int id, const std::string& ws, std::string& out) {
     if (!Need(out)) return false;
     if (id <= 0) return Fail(out, "element number must be above zero");
-    if (elems_.count(id)) return Fail(out, "element " + std::to_string(id) + " exists");
+    if (elems_.count(id)) return Fail(out, Cat("element ", std::to_string(id), " exists"));
     std::string w = ws == "-" ? Active() : TrimBlanks(ws);
-    if (FindWorkset(w) < 0) return Fail(out, "workset '" + w + "' is unknown");
+    if (FindWorkset(w) < 0) return Fail(out, Cat("workset '", w, "' is unknown"));
     Elem e;
     e.workset = w;
     e.rev = revision_;
@@ -233,7 +249,7 @@ class Worksharing {
   }
   bool ElementWorkset(int id, std::string& out) const {
     auto it = elems_.find(id);
-    if (it == elems_.end()) return Fail(out, "element " + std::to_string(id) + " is unknown");
+    if (it == elems_.end()) return Fail(out, Cat("element ", std::to_string(id), " is unknown"));
     out = it->second.workset;
     return true;
   }
@@ -242,7 +258,7 @@ class Worksharing {
     if (!Need(out)) return false;
     std::string u;
     if (!CleanName(raw, u)) return Fail(out, "user name is not valid");
-    if (FindLocal(u) >= 0) return Fail(out, "user '" + u + "' has a local copy");
+    if (FindLocal(u) >= 0) return Fail(out, Cat("user '", u, "' has a local copy"));
     Local l;
     l.user = u;
     l.base = revision_;
@@ -257,7 +273,7 @@ class Worksharing {
   }
   bool Base(const std::string& u, std::string& out) const {
     const int i = FindLocal(u);
-    if (i < 0) return Fail(out, "user '" + u + "' has no local copy");
+    if (i < 0) return Fail(out, Cat("user '", u, "' has no local copy"));
     out = std::to_string(locals_[i].base);
     return true;
   }
@@ -265,12 +281,12 @@ class Worksharing {
   bool MakeEditable(const std::string& u, int id, std::string& out) {
     if (!Need(out)) return false;
     const int li = FindLocal(u);
-    if (li < 0) return Fail(out, "user '" + u + "' has no local copy");
+    if (li < 0) return Fail(out, Cat("user '", u, "' has no local copy"));
     auto it = elems_.find(id);
-    if (it == elems_.end()) return Fail(out, "element " + std::to_string(id) + " is unknown");
+    if (it == elems_.end()) return Fail(out, Cat("element ", std::to_string(id), " is unknown"));
     Elem& e = it->second;
-    if (!e.owner.empty() && e.owner != u) return Fail(out, "element " + std::to_string(id) + " is owned by " + e.owner);
-    if (e.rev > locals_[li].base) return Fail(out, "element " + std::to_string(id) + " changed in the central model, synchronise first");
+    if (!e.owner.empty() && e.owner != u) return Fail(out, Cat("element ", std::to_string(id), " is owned by ", e.owner));
+    if (e.rev > locals_[li].base) return Fail(out, Cat("element ", std::to_string(id), " changed in the central model, synchronise first"));
     e.owner = u;
     out = u;
     return true;
@@ -289,26 +305,26 @@ class Worksharing {
   bool Edit(const std::string& u, int id, int value, std::string& out) {
     if (!Need(out)) return false;
     const int li = FindLocal(u);
-    if (li < 0) return Fail(out, "user '" + u + "' has no local copy");
+    if (li < 0) return Fail(out, Cat("user '", u, "' has no local copy"));
     auto it = elems_.find(id);
-    if (it == elems_.end()) return Fail(out, "element " + std::to_string(id) + " is unknown");
-    if (it->second.owner != u) return Fail(out, "element " + std::to_string(id) + " is not editable by " + u);
+    if (it == elems_.end()) return Fail(out, Cat("element ", std::to_string(id), " is unknown"));
+    if (it->second.owner != u) return Fail(out, Cat("element ", std::to_string(id), " is not editable by ", u));
     locals_[li].pending[id] = value;
     out = std::to_string(value);
     return true;
   }
   bool LocalValue(const std::string& u, int id, std::string& out) const {
     const int li = FindLocal(u);
-    if (li < 0) return Fail(out, "user '" + u + "' has no local copy");
+    if (li < 0) return Fail(out, Cat("user '", u, "' has no local copy"));
     auto it = elems_.find(id);
-    if (it == elems_.end()) return Fail(out, "element " + std::to_string(id) + " is unknown");
+    if (it == elems_.end()) return Fail(out, Cat("element ", std::to_string(id), " is unknown"));
     auto p = locals_[li].pending.find(id);
     out = std::to_string(p != locals_[li].pending.end() ? p->second : it->second.value);
     return true;
   }
   bool CentralValue(int id, std::string& out) const {
     auto it = elems_.find(id);
-    if (it == elems_.end()) return Fail(out, "element " + std::to_string(id) + " is unknown");
+    if (it == elems_.end()) return Fail(out, Cat("element ", std::to_string(id), " is unknown"));
     out = std::to_string(it->second.value);
     return true;
   }
@@ -316,11 +332,11 @@ class Worksharing {
   bool Relinquish(const std::string& u, int id, std::string& out) {
     if (!Need(out)) return false;
     const int li = FindLocal(u);
-    if (li < 0) return Fail(out, "user '" + u + "' has no local copy");
+    if (li < 0) return Fail(out, Cat("user '", u, "' has no local copy"));
     auto it = elems_.find(id);
-    if (it == elems_.end()) return Fail(out, "element " + std::to_string(id) + " is unknown");
-    if (it->second.owner != u) return Fail(out, "element " + std::to_string(id) + " is not owned by " + u);
-    if (locals_[li].pending.count(id)) return Fail(out, "element " + std::to_string(id) + " has changes to synchronise first");
+    if (it == elems_.end()) return Fail(out, Cat("element ", std::to_string(id), " is unknown"));
+    if (it->second.owner != u) return Fail(out, Cat("element ", std::to_string(id), " is not owned by ", u));
+    if (locals_[li].pending.count(id)) return Fail(out, Cat("element ", std::to_string(id), " has changes to synchronise first"));
     it->second.owner.clear();
     out = "released";
     return true;
@@ -329,7 +345,7 @@ class Worksharing {
   bool RelinquishAllMine(const std::string& u, std::string& out) {
     if (!Need(out)) return false;
     const int li = FindLocal(u);
-    if (li < 0) return Fail(out, "user '" + u + "' has no local copy");
+    if (li < 0) return Fail(out, Cat("user '", u, "' has no local copy"));
     int n = 0;
     for (auto& kv : elems_)
       if (kv.second.owner == u && !locals_[li].pending.count(kv.first)) {
@@ -342,11 +358,11 @@ class Worksharing {
 
   bool PlaceRequest(const std::string& u, int id, std::string& out) {
     if (!Need(out)) return false;
-    if (FindLocal(u) < 0) return Fail(out, "user '" + u + "' has no local copy");
+    if (FindLocal(u) < 0) return Fail(out, Cat("user '", u, "' has no local copy"));
     auto it = elems_.find(id);
-    if (it == elems_.end()) return Fail(out, "element " + std::to_string(id) + " is unknown");
-    if (it->second.owner.empty()) return Fail(out, "element " + std::to_string(id) + " is not owned, make it editable instead");
-    if (it->second.owner == u) return Fail(out, "element " + std::to_string(id) + " is already yours");
+    if (it == elems_.end()) return Fail(out, Cat("element ", std::to_string(id), " is unknown"));
+    if (it->second.owner.empty()) return Fail(out, Cat("element ", std::to_string(id), " is not owned, make it editable instead"));
+    if (it->second.owner == u) return Fail(out, Cat("element ", std::to_string(id), " is already yours"));
     for (const Req& r : reqs_)
       if (r.element == id && r.who == u) return Fail(out, "request already placed");
     reqs_.push_back({id, u});
@@ -357,7 +373,7 @@ class Worksharing {
     std::vector<std::string> v;
     for (const Req& r : reqs_) {
       auto it = elems_.find(r.element);
-      if (it != elems_.end() && it->second.owner == owner) v.push_back(std::to_string(r.element) + ":" + r.who);
+      if (it != elems_.end() && it->second.owner == owner) v.push_back(Cat(r.element, ":", r.who));
     }
     return Join(v, ",");
   }
@@ -366,7 +382,7 @@ class Worksharing {
     const int ri = FindReq(owner, id, who, out);
     if (ri < 0) return false;
     const int li = FindLocal(owner);
-    if (li >= 0 && locals_[li].pending.count(id)) return Fail(out, "element " + std::to_string(id) + " has changes to synchronise first");
+    if (li >= 0 && locals_[li].pending.count(id)) return Fail(out, Cat("element ", std::to_string(id), " has changes to synchronise first"));
     elems_[id].owner = who;
     reqs_.erase(reqs_.begin() + ri);
     out = who;
@@ -400,20 +416,20 @@ class Worksharing {
   int Revision() const { return revision_; }
   std::string History() const {
     std::vector<std::string> v;
-    for (const Hist& h : hist_) v.push_back(std::to_string(h.rev) + ":" + h.user + ":" + std::to_string(h.changes) + ":" + h.comment);
+    for (const Hist& h : hist_) v.push_back(Cat(h.rev, ":", h.user, ":", h.changes, ":", h.comment));
     return Join(v, ";");
   }
   bool RestoreBackup(int rev, std::string& out) {
     if (!Need(out)) return false;
     auto it = snaps_.find(rev);
-    if (rev >= revision_ || it == snaps_.end()) return Fail(out, "backup " + std::to_string(rev) + " is not available");
+    if (rev >= revision_ || it == snaps_.end()) return Fail(out, Cat("backup ", std::to_string(rev), " is not available"));
     for (auto& kv : elems_) {
       auto s = it->second.find(kv.first);
       kv.second.value = s == it->second.end() ? 0 : s->second;
       kv.second.rev = revision_ + 1;
     }
     ++revision_;
-    hist_.push_back({revision_, "", "restored " + std::to_string(rev), 0});
+    hist_.push_back({revision_, "", Cat("restored ", rev), 0});
     snaps_[revision_] = Values();
     out = std::to_string(revision_);
     return true;
@@ -422,7 +438,7 @@ class Worksharing {
   // Detach: a stand-alone copy; with preserve the worksets stay, otherwise all elements move to one workset.
   bool Detach(const std::string& u, const std::string& how, Worksharing& result, std::string& out) const {
     if (!Need(out)) return false;
-    if (FindLocal(u) < 0) return Fail(out, "user '" + u + "' has no local copy");
+    if (FindLocal(u) < 0) return Fail(out, Cat("user '", u, "' has no local copy"));
     if (how != "preserve" && how != "discard") return Fail(out, "detach option must be preserve or discard");
     Worksharing w;
     w.mode_ = 0;
@@ -445,8 +461,8 @@ class Worksharing {
   // The detached model is stand-alone: not on, but it keeps its worksets and elements.
   std::string Describe() const {
     std::vector<std::string> v;
-    for (const auto& kv : elems_) v.push_back(std::to_string(kv.first) + "=" + kv.second.workset + "/" + std::to_string(kv.second.value));
-    return Worksets() + "|" + Join(v, ",");
+    for (const auto& kv : elems_) v.push_back(Cat(kv.first, "=", kv.second.workset, "/", kv.second.value));
+    return Cat(Worksets(), "|", Join(v, ","));
   }
 
   // Opening: option specify (with names), last, editable, closed or newlocal (with a user name).
@@ -458,7 +474,7 @@ class Worksharing {
       for (size_t i = 0; i <= arg.size(); ++i) {
         if (i == arg.size() || arg[i] == ',') {
           const std::string n = TrimBlanks(cur);
-          if (FindWorkset(n) < 0) return Fail(out, "workset '" + n + "' is unknown");
+          if (FindWorkset(n) < 0) return Fail(out, Cat("workset '", n, "' is unknown"));
           next.insert(n);
           cur.clear();
         } else {
@@ -476,7 +492,7 @@ class Worksharing {
       if (!CreateLocal(arg, r)) return Fail(out, r);
       next.insert(worksets_.begin(), worksets_.end());
     } else {
-      return Fail(out, "open option '" + option + "' is unknown");
+      return Fail(out, Cat("open option '", option, "' is unknown"));
     }
     open_ = next;
     out = OpenList();
@@ -535,7 +551,7 @@ class Worksharing {
   }
   bool ElementColour(int id, const std::string& viewer, std::string& out) const {
     auto it = elems_.find(id);
-    if (it == elems_.end()) return Fail(out, "element " + std::to_string(id) + " is unknown");
+    if (it == elems_.end()) return Fail(out, Cat("element ", std::to_string(id), " is unknown"));
     static const char* pal[] = {"#2a6f97", "#c8553d", "#5a9a3c", "#8e5ea2", "#d4a017", "#3aa6a0"};
     const Elem& e = it->second;
     if (display_ == "off") {
@@ -544,7 +560,7 @@ class Worksharing {
       const int li = FindLocal(e.owner);
       out = e.owner.empty() || li < 0 ? colours_.at("free") : pal[li % 6];
     } else if (display_ == "checkout") {
-      if (FindLocal(viewer) < 0) return Fail(out, "user '" + viewer + "' has no local copy");
+      if (FindLocal(viewer) < 0) return Fail(out, Cat("user '", viewer, "' has no local copy"));
       out = e.owner.empty() ? colours_.at("free") : (e.owner == viewer ? colours_.at("mine") : colours_.at("others"));
     } else {
       out = pal[FindWorkset(e.workset) % 6];
@@ -603,11 +619,11 @@ class Worksharing {
   int FindReq(const std::string& owner, int id, const std::string& who, std::string& out) const {
     auto it = elems_.find(id);
     if (it == elems_.end()) {
-      Fail(out, "element " + std::to_string(id) + " is unknown");
+      Fail(out, Cat("element ", std::to_string(id), " is unknown"));
       return -1;
     }
     if (it->second.owner != owner) {
-      Fail(out, "element " + std::to_string(id) + " is not owned by " + owner);
+      Fail(out, Cat("element ", std::to_string(id), " is not owned by ", owner));
       return -1;
     }
     for (size_t i = 0; i < reqs_.size(); ++i)
@@ -618,7 +634,7 @@ class Worksharing {
   bool Sync(const std::string& u, const std::string& comment, bool relinquish, std::string& out) {
     if (!Need(out)) return false;
     const int li = FindLocal(u);
-    if (li < 0) return Fail(out, "user '" + u + "' has no local copy");
+    if (li < 0) return Fail(out, Cat("user '", u, "' has no local copy"));
     if (!CleanComment(comment)) return Fail(out, "comment is not valid");
     Local& l = locals_[li];
     const int changes = static_cast<int>(l.pending.size());
@@ -636,7 +652,7 @@ class Worksharing {
       for (auto& kv : elems_)
         if (kv.second.owner == u) kv.second.owner.clear();
     l.base = revision_;
-    out = std::to_string(revision_) + "/" + std::to_string(changes);
+    out = Cat(revision_, "/", changes);
     return true;
   }
 
@@ -709,14 +725,14 @@ class EditSession {
     std::string n;
     if (!CleanName(raw, n)) return Fail(out, "proposal name is not valid");
     for (const Prop& p : st_.props)
-      if (Lower(p.name) == Lower(n)) return Fail(out, "proposal '" + n + "' exists");
+      if (Lower(p.name) == Lower(n)) return Fail(out, Cat("proposal '", n, "' exists"));
     Push();
     st_.props.push_back({n, {}, {}});
     out = std::to_string(st_.props.size());
     return true;
   }
   bool Use(int n, std::string& out) {
-    if (n < 1 || n > static_cast<int>(st_.props.size())) return Fail(out, "proposal " + std::to_string(n) + " does not exist");
+    if (n < 1 || n > static_cast<int>(st_.props.size())) return Fail(out, Cat("proposal ", std::to_string(n), " does not exist"));
     cur_ = static_cast<size_t>(n - 1);
     sel_.clear();
     out = st_.props[cur_].name;
@@ -724,13 +740,13 @@ class EditSession {
   }
 
   bool Select(int id, std::string& out) {
-    if (!Find(id)) return Fail(out, "element " + std::to_string(id) + " is not in the proposal");
+    if (!Find(id)) return Fail(out, Cat("element ", std::to_string(id), " is not in the proposal"));
     sel_ = {id};
     out = Selected();
     return true;
   }
   bool Toggle(int id, std::string& out) {
-    if (!Find(id)) return Fail(out, "element " + std::to_string(id) + " is not in the proposal");
+    if (!Find(id)) return Fail(out, Cat("element ", std::to_string(id), " is not in the proposal"));
     auto it = std::find(sel_.begin(), sel_.end(), id);
     if (it == sel_.end()) sel_.push_back(id);
     else sel_.erase(it);
@@ -758,7 +774,7 @@ class EditSession {
     } else if (attr == "floors") {
       if (!ParseWhole(value, floors) || floors < 1 || floors > 200) return Fail(out, "floors must be a whole number from 1 to 200");
     } else {
-      return Fail(out, "attribute '" + attr + "' is unknown");
+      return Fail(out, Cat("attribute '", attr, "' is unknown"));
     }
     Push();
     for (int id : sel_) {
@@ -808,12 +824,12 @@ class EditSession {
   bool MoveVertex(int id, int idx, const std::string& sx, const std::string& sy, std::string& out) {
     Elem* e = FindMut(id);
     double x, y;
-    if (!e) return Fail(out, "element " + std::to_string(id) + " is not in the proposal");
-    if (idx < 0 || idx >= static_cast<int>(e->poly.size())) return Fail(out, "vertex " + std::to_string(idx) + " does not exist");
+    if (!e) return Fail(out, Cat("element ", std::to_string(id), " is not in the proposal"));
+    if (idx < 0 || idx >= static_cast<int>(e->poly.size())) return Fail(out, Cat("vertex ", std::to_string(idx), " does not exist"));
     if (!ParseReal(sx, x) || !ParseReal(sy, y)) return Fail(out, "coordinates must be decimal numbers");
     Push();
     e->poly[idx] = {x, y};
-    out = Num(x) + " " + Num(y);
+    out = Cat(Num(x), " ", Num(y));
     return true;
   }
 
@@ -827,7 +843,7 @@ class EditSession {
   }
   bool Paste(int n, std::string& out) {
     if (clip_.empty()) return Fail(out, "nothing was copied");
-    if (n < 1 || n > static_cast<int>(st_.props.size())) return Fail(out, "proposal " + std::to_string(n) + " does not exist");
+    if (n < 1 || n > static_cast<int>(st_.props.size())) return Fail(out, Cat("proposal ", std::to_string(n), " does not exist"));
     Push();
     std::vector<int> ids;
     for (Elem e : clip_) {
@@ -858,9 +874,9 @@ class EditSession {
   bool Demolish(int id, std::string& out) {
     bool isbase = false;
     for (const Elem& e : st_.base) isbase = isbase || e.id == id;
-    if (!isbase) return Fail(out, "item " + std::to_string(id) + " is not in the base scene");
+    if (!isbase) return Fail(out, Cat("item ", std::to_string(id), " is not in the base scene"));
     auto& d = Cur().demolished;
-    if (std::find(d.begin(), d.end(), id) != d.end()) return Fail(out, "item " + std::to_string(id) + " is already removed here");
+    if (std::find(d.begin(), d.end(), id) != d.end()) return Fail(out, Cat("item ", std::to_string(id), " is already removed here"));
     Push();
     Cur().demolished.push_back(id);
     out = "removed";
@@ -880,7 +896,7 @@ class EditSession {
     for (const Elem& e : st_.base)
       if (std::find(Cur().demolished.begin(), Cur().demolished.end(), e.id) == Cur().demolished.end()) ++n, gross += Area(e) * e.floors;
     for (const Elem& e : Cur().elems) ++n, gross += Area(e) * e.floors;
-    return std::to_string(n) + "|" + Num(gross);
+    return Cat(n, "|", Num(gross));
   }
   bool Get(int id, const std::string& attr, std::string& out) const {
     const Elem* e = nullptr;
@@ -888,7 +904,7 @@ class EditSession {
       if (b.id == id) e = &b;
     for (const Elem& b : Cur().elems)
       if (b.id == id) e = &b;
-    if (!e) return Fail(out, "element " + std::to_string(id) + " is not in the scene");
+    if (!e) return Fail(out, Cat("element ", std::to_string(id), " is not in the scene"));
     if (attr == "name") out = e->name;
     else if (attr == "function") out = e->func;
     else if (attr == "floors") out = std::to_string(e->floors);
@@ -896,10 +912,10 @@ class EditSession {
     else if (attr == "gross") out = Num(Area(*e) * e->floors);
     else if (attr == "poly") {
       std::vector<std::string> v;
-      for (const Pt& p : e->poly) v.push_back(Num(p.x) + " " + Num(p.y));
+      for (const Pt& p : e->poly) v.push_back(Cat(Num(p.x), " ", Num(p.y)));
       out = Join(v, ";");
     } else {
-      return Fail(out, "attribute '" + attr + "' is unknown");
+      return Fail(out, Cat("attribute '", attr, "' is unknown"));
     }
     return true;
   }
@@ -922,7 +938,7 @@ class EditSession {
     out = "ok";
     return true;
   }
-  std::string Depth() const { return std::to_string(undo_.size()) + "|" + std::to_string(redo_.size()); }
+  std::string Depth() const { return Cat(undo_.size(), "|", redo_.size()); }
 
   // Typed dimension: a decimal number with the unit m, cm or mm (metres when no unit); above zero; result in metres.
   static bool Dimension(const std::string& text, std::string& out) {
@@ -933,7 +949,7 @@ class EditSession {
     else if (ends("mm")) t.resize(t.size() - 2), scale = 0.001;
     else if (ends("m")) t.resize(t.size() - 1);
     double v;
-    if (!ParseReal(t, v)) return Fail(out, "'" + text + "' is not a length");
+    if (!ParseReal(t, v)) return Fail(out, Cat("'", text, "' is not a length"));
     if (!(v > 0)) return Fail(out, "a length must be above zero");
     out = Num(v * scale);
     return true;
@@ -943,7 +959,7 @@ class EditSession {
     if (!ParseReal(sx, x) || !ParseReal(sy, y) || !ParseReal(sl, l) || !ParseReal(sa, a)) return Fail(out, "values must be decimal numbers");
     if (l < 0) return Fail(out, "length must not be negative");
     const double r = a * 3.14159265358979323846 / 180.0;
-    out = Num(x + l * std::cos(r)) + " " + Num(y + l * std::sin(r));
+    out = Cat(Num(x + l * std::cos(r)), " ", Num(y + l * std::sin(r)));
     return true;
   }
 
@@ -1072,7 +1088,7 @@ class ProjectStore {
     std::string n;
     if (!CleanName(raw, n)) return Fail(out, "hub name is not valid");
     for (const std::string& h : hubs_)
-      if (Lower(h) == Lower(n)) return Fail(out, "hub '" + n + "' exists");
+      if (Lower(h) == Lower(n)) return Fail(out, Cat("hub '", n, "' exists"));
     hubs_.push_back(n);
     out = n;
     return true;
@@ -1082,12 +1098,12 @@ class ProjectStore {
     int hi = -1;
     for (size_t i = 0; i < hubs_.size(); ++i)
       if (hubs_[i] == hub) hi = static_cast<int>(i);
-    if (hi < 0) return Fail(out, "hub '" + hub + "' is unknown");
+    if (hi < 0) return Fail(out, Cat("hub '", hub, "' is unknown"));
     std::string n;
     if (!CleanName(rawname, n)) return Fail(out, "project name is not valid");
-    if (tmpl != "-" && tmpl != "blank" && tmpl != "residential" && tmpl != "mixed_use" && tmpl != "campus") return Fail(out, "template '" + tmpl + "' is unknown");
+    if (tmpl != "-" && tmpl != "blank" && tmpl != "residential" && tmpl != "mixed_use" && tmpl != "campus") return Fail(out, Cat("template '", tmpl, "' is unknown"));
     for (const Project& p : projects_)
-      if (p.hub == hub && Lower(p.name) == Lower(n)) return Fail(out, "project '" + n + "' exists in the hub");
+      if (p.hub == hub && Lower(p.name) == Lower(n)) return Fail(out, Cat("project '", n, "' exists in the hub"));
     Project p;
     p.id = ++next_project_;
     p.hub = hub;
@@ -1095,19 +1111,19 @@ class ProjectStore {
     p.tmpl = tmpl == "-" ? "" : tmpl;
     projects_.push_back(p);
     Touch(p.id);
-    out = "p" + std::to_string(p.id);
+    out = Cat("p", p.id);
     return true;
   }
   bool OpenProject(const std::string& ref, std::string& out) {
     int id;
-    if (!ParseRef(ref, 'p', id) || !HasProject(id)) return Fail(out, "project '" + ref + "' is unknown");
+    if (!ParseRef(ref, 'p', id) || !HasProject(id)) return Fail(out, Cat("project '", ref, "' is unknown"));
     Touch(id);
     out = ref;
     return true;
   }
   std::string Recent() const {
     std::vector<std::string> v;
-    for (int id : recent_) v.push_back("p" + std::to_string(id));
+    for (int id : recent_) v.push_back(Cat("p", id));
     return Join(v, ",");
   }
   std::string Current() const {
@@ -1115,19 +1131,19 @@ class ProjectStore {
     if (!recent_.empty())
       for (const Site& s : sites_)
         if (s.project == recent_[0] && !s.deleted) ++n;
-    return (recent_.empty() ? std::string("none") : "p" + std::to_string(recent_[0])) + "|" + (cur_site_ ? "s" + std::to_string(cur_site_) : std::string("none")) + "|" + std::to_string(n);
+    return Cat(recent_.empty() ? std::string("none") : Cat("p", recent_[0]), "|", cur_site_ ? Cat("s", cur_site_) : std::string("none"), "|", n);
   }
   std::string ProjectInfo(const std::string& ref) const {
     int id;
     if (!ParseRef(ref, 'p', id) || !HasProject(id)) return "unknown";
     for (const Project& p : projects_)
-      if (p.id == id) return p.hub + "/" + p.name + "/" + (p.tmpl.empty() ? "none" : p.tmpl);
+      if (p.id == id) return Cat(p.hub, "/", p.name, "/", p.tmpl.empty() ? "none" : p.tmpl);
     return "unknown";
   }
 
   bool AddSite(const std::string& pref, const std::string& rawname, const std::string& rawloc, const std::string& st, std::string& out) {
     int pid;
-    if (!ParseRef(pref, 'p', pid) || !HasProject(pid)) return Fail(out, "project '" + pref + "' is unknown");
+    if (!ParseRef(pref, 'p', pid) || !HasProject(pid)) return Fail(out, Cat("project '", pref, "' is unknown"));
     return NewSite(pid, rawname, rawloc, st, out);
   }
   bool QuickSite(const std::string& rawname, const std::string& rawloc, const std::string& st, std::string& out) {
@@ -1143,12 +1159,12 @@ class ProjectStore {
       if (s.project == pid && !s.deleted) v.push_back(&s);
     std::sort(v.begin(), v.end(), [](const Site* a, const Site* b) { return a->edit != b->edit ? a->edit > b->edit : a->name < b->name; });
     std::vector<std::string> o;
-    for (const Site* s : v) o.push_back("s" + std::to_string(s->id) + ":" + s->name + ":" + s->loc + ":" + std::to_string(s->edit));
+    for (const Site* s : v) o.push_back(Cat("s", s->id, ":", s->name, ":", s->loc, ":", s->edit));
     return Join(o, ";");
   }
   bool OpenSite(const std::string& ref, std::string& out) {
     Site* s = LiveSite(ref);
-    if (!s) return Fail(out, "site '" + ref + "' is unknown");
+    if (!s) return Fail(out, Cat("site '", ref, "' is unknown"));
     cur_site_ = s->id;
     Touch(s->project);
     out = ref;
@@ -1157,7 +1173,7 @@ class ProjectStore {
   bool EditSite(const std::string& ref, const std::string& st, std::string& out) {
     Site* s = LiveSite(ref);
     long long t;
-    if (!s) return Fail(out, "site '" + ref + "' is unknown");
+    if (!s) return Fail(out, Cat("site '", ref, "' is unknown"));
     if (!ParseTime(st, t)) return Fail(out, "time must be a whole number of seconds");
     if (t < s->edit) return Fail(out, "time is before the last edit");
     s->edit = t;
@@ -1167,10 +1183,10 @@ class ProjectStore {
   bool AddSiteProposal(const std::string& ref, const std::string& raw, std::string& out) {
     Site* s = LiveSite(ref);
     std::string n;
-    if (!s) return Fail(out, "site '" + ref + "' is unknown");
+    if (!s) return Fail(out, Cat("site '", ref, "' is unknown"));
     if (!CleanName(raw, n)) return Fail(out, "proposal name is not valid");
     for (const std::string& p : s->proposals)
-      if (Lower(p) == Lower(n)) return Fail(out, "proposal '" + n + "' exists");
+      if (Lower(p) == Lower(n)) return Fail(out, Cat("proposal '", n, "' exists"));
     s->proposals.push_back(n);
     out = std::to_string(s->proposals.size());
     return true;
@@ -1183,12 +1199,12 @@ class ProjectStore {
           out = Join(s.proposals, ",");
           return true;
         }
-    return Fail(out, "site '" + ref + "' is unknown");
+    return Fail(out, Cat("site '", ref, "' is unknown"));
   }
   bool DeleteSite(const std::string& ref, const std::string& confirm, const std::string& st, std::string& out) {
     Site* s = LiveSite(ref);
     long long t;
-    if (!s) return Fail(out, "site '" + ref + "' is unknown");
+    if (!s) return Fail(out, Cat("site '", ref, "' is unknown"));
     if (confirm != "yes") return Fail(out, "deleting a site needs confirmation");
     if (!ParseTime(st, t)) return Fail(out, "time must be a whole number of seconds");
     if (t < s->edit) return Fail(out, "time is before the last edit");
@@ -1206,25 +1222,25 @@ class ProjectStore {
       if (s.deleted && t - s.deleted_at <= kRecoverySeconds) v.push_back(&s);
     std::sort(v.begin(), v.end(), [](const Site* a, const Site* b) { return a->deleted_at != b->deleted_at ? a->deleted_at < b->deleted_at : a->id < b->id; });
     std::vector<std::string> o;
-    for (const Site* s : v) o.push_back("s" + std::to_string(s->id));
+    for (const Site* s : v) o.push_back(Cat("s", s->id));
     return Join(o, ",");
   }
   bool Recover(const std::string& ref, const std::string& st, std::string& out) {
     int id;
     long long t;
-    if (!ParseRef(ref, 's', id)) return Fail(out, "site '" + ref + "' is not in the bin");
+    if (!ParseRef(ref, 's', id)) return Fail(out, Cat("site '", ref, "' is not in the bin"));
     for (Site& s : sites_) {
       if (s.id != id || !s.deleted) continue;
       if (!ParseTime(st, t)) return Fail(out, "time must be a whole number of seconds");
       if (t < s.deleted_at) return Fail(out, "time is before the deletion");
       if (t - s.deleted_at > kRecoverySeconds) return Fail(out, "the recovery period has passed");
       for (const Site& o : sites_)
-        if (!o.deleted && o.project == s.project && Lower(o.name) == Lower(s.name)) return Fail(out, "a site named '" + s.name + "' exists");
+        if (!o.deleted && o.project == s.project && Lower(o.name) == Lower(s.name)) return Fail(out, Cat("a site named '", s.name, "' exists"));
       s.deleted = false;
       out = ref;
       return true;
     }
-    return Fail(out, "site '" + ref + "' is not in the bin");
+    return Fail(out, Cat("site '", ref, "' is not in the bin"));
   }
 
   // sheets
@@ -1238,31 +1254,31 @@ class ProjectStore {
   }
   std::string Sheets() const {
     std::vector<std::string> v;
-    for (const auto& kv : sheets_) v.push_back(kv.first + ":" + kv.second.titles.back() + ":v" + std::to_string(kv.second.titles.size()));
+    for (const auto& kv : sheets_) v.push_back(Cat(kv.first, ":", kv.second.titles.back(), ":v", kv.second.titles.size()));
     return Join(v, ";");
   }
   bool SheetVersion(const std::string& num, const std::string& sn, std::string& out) const {
     int n;
     auto it = sheets_.find(num);
-    if (it == sheets_.end()) return Fail(out, "sheet '" + num + "' is unknown");
-    if (!ParseWhole(sn, n) || n < 1 || n > static_cast<int>(it->second.titles.size())) return Fail(out, "version " + sn + " does not exist");
+    if (it == sheets_.end()) return Fail(out, Cat("sheet '", num, "' is unknown"));
+    if (!ParseWhole(sn, n) || n < 1 || n > static_cast<int>(it->second.titles.size())) return Fail(out, Cat("version ", sn, " does not exist"));
     out = it->second.titles[n - 1];
     return true;
   }
   bool IssueSet(const std::string& raw, std::string& out) {
     std::string n;
     if (!CleanName(raw, n)) return Fail(out, "set name is not valid");
-    if (sets_.count(n)) return Fail(out, "set '" + n + "' exists");
+    if (sets_.count(n)) return Fail(out, Cat("set '", n, "' exists"));
     if (sheets_.empty()) return Fail(out, "there are no sheets to issue");
     std::vector<std::string> v;
-    for (const auto& kv : sheets_) v.push_back(kv.first + ":v" + std::to_string(kv.second.titles.size()));
+    for (const auto& kv : sheets_) v.push_back(Cat(kv.first, ":v", kv.second.titles.size()));
     sets_[n] = Join(v, ",");
     out = sets_[n];
     return true;
   }
   bool SetContents(const std::string& n, std::string& out) const {
     auto it = sets_.find(n);
-    if (it == sets_.end()) return Fail(out, "set '" + n + "' is unknown");
+    if (it == sets_.end()) return Fail(out, Cat("set '", n, "' is unknown"));
     out = it->second;
     return true;
   }
@@ -1275,32 +1291,32 @@ class ProjectStore {
     int n;
     if (kind == "element") {
       if (!ParseWhole(a, n) || n < 1) return Fail(out, "element number must be above zero");
-      where = "element:" + std::to_string(n);
+      where = Cat("element:", n);
     } else if (kind == "view") {
       std::string vn;
       if (!CleanName(a, vn)) return Fail(out, "view name is not valid");
-      where = "view:" + vn;
+      where = Cat("view:", vn);
     } else if (kind == "pinsheet") {
-      if (!sheets_.count(a)) return Fail(out, "sheet '" + a + "' is unknown");
+      if (!sheets_.count(a)) return Fail(out, Cat("sheet '", a, "' is unknown"));
       if (!ParseReal(b, x) || !ParseReal(c, y)) return Fail(out, "position must be decimal numbers");
-      where = "sheet:" + a + ":" + Num(x) + ":" + Num(y);
+      where = Cat("sheet:", a, ":", Num(x), ":", Num(y));
     } else if (kind == "pinmodel") {
       if (!ParseReal(a, x) || !ParseReal(b, y) || !ParseReal(c, z)) return Fail(out, "position must be decimal numbers");
-      where = "model:" + Num(x) + ":" + Num(y) + ":" + Num(z);
+      where = Cat("model:", Num(x), ":", Num(y), ":", Num(z));
     } else {
-      return Fail(out, "issue kind '" + kind + "' is unknown");
+      return Fail(out, Cat("issue kind '", kind, "' is unknown"));
     }
     Issue i;
     i.title = title;
     i.where = where;
     i.log.push_back("created");
     issues_.push_back(i);
-    out = "i" + std::to_string(issues_.size());
+    out = Cat("i", issues_.size());
     return true;
   }
   bool Reopen(const std::string& ref, std::string& out) const {
     const Issue* i = FindIssue(ref);
-    if (!i) return Fail(out, "issue '" + ref + "' is unknown");
+    if (!i) return Fail(out, Cat("issue '", ref, "' is unknown"));
     out = i->where;
     return true;
   }
@@ -1308,24 +1324,24 @@ class ProjectStore {
     Issue* i = const_cast<Issue*>(FindIssue(ref));
     std::string n;
     int size;
-    if (!i) return Fail(out, "issue '" + ref + "' is unknown");
+    if (!i) return Fail(out, Cat("issue '", ref, "' is unknown"));
     if (!CleanName(rawname, n)) return Fail(out, "attachment name is not valid");
     if (!ParseWhole(ssize, size) || size < 1 || size > 52428800) return Fail(out, "size must be 1 to 52428800 bytes");
-    i->atts.push_back(n + ":" + std::to_string(size));
-    i->log.push_back("attach:" + n);
+    i->atts.push_back(Cat(n, ":", size));
+    i->log.push_back(Cat("attach:", n));
     out = std::to_string(i->atts.size());
     return true;
   }
   bool Attachments(const std::string& ref, std::string& out) const {
     const Issue* i = FindIssue(ref);
-    if (!i) return Fail(out, "issue '" + ref + "' is unknown");
+    if (!i) return Fail(out, Cat("issue '", ref, "' is unknown"));
     out = Join(i->atts, ";");
     return true;
   }
   bool IssueLog(const std::string& ref, std::string& out) const {
     const Issue* i = FindIssue(ref);
-    if (!i) return Fail(out, "issue '" + ref + "' is unknown");
-    out = i->title + "|" + Join(i->log, ",");
+    if (!i) return Fail(out, Cat("issue '", ref, "' is unknown"));
+    out = Cat(i->title, "|", Join(i->log, ","));
     return true;
   }
 
@@ -1333,8 +1349,8 @@ class ProjectStore {
   bool AddNode(int id, int parent, const std::string& rawname, std::string& out) {
     std::string n;
     if (id < 1) return Fail(out, "node number must be above zero");
-    if (nodes_.count(id)) return Fail(out, "node " + std::to_string(id) + " exists");
-    if (parent != 0 && !nodes_.count(parent)) return Fail(out, "parent " + std::to_string(parent) + " is unknown");
+    if (nodes_.count(id)) return Fail(out, Cat("node ", std::to_string(id), " exists"));
+    if (parent != 0 && !nodes_.count(parent)) return Fail(out, Cat("parent ", std::to_string(parent), " is unknown"));
     if (!CleanName(rawname, n)) return Fail(out, "node name is not valid");
     nodes_[id] = {parent, n};
     out = std::to_string(id);
@@ -1346,7 +1362,7 @@ class ProjectStore {
     return Join(v, ",");
   }
   bool Isolate(int id, std::string& out) {
-    if (!nodes_.count(id)) return Fail(out, "node " + std::to_string(id) + " is unknown");
+    if (!nodes_.count(id)) return Fail(out, Cat("node ", std::to_string(id), " is unknown"));
     isolated_ = id;
     out = Shown();
     return true;
@@ -1424,7 +1440,7 @@ class ProjectStore {
     if (!CleanName(rawloc, loc)) return Fail(out, "site location is not valid");
     if (!ParseTime(st, t)) return Fail(out, "time must be a whole number of seconds");
     for (const Site& s : sites_)
-      if (s.project == pid && !s.deleted && Lower(s.name) == Lower(n)) return Fail(out, "site '" + n + "' exists in the project");
+      if (s.project == pid && !s.deleted && Lower(s.name) == Lower(n)) return Fail(out, Cat("site '", n, "' exists in the project"));
     Site s;
     s.id = ++next_site_;
     s.project = pid;
@@ -1432,7 +1448,7 @@ class ProjectStore {
     s.loc = loc;
     s.edit = t;
     sites_.push_back(s);
-    out = "s" + std::to_string(s.id);
+    out = Cat("s", s.id);
     return true;
   }
   const Issue* FindIssue(const std::string& ref) const {
@@ -1441,7 +1457,7 @@ class ProjectStore {
     return &issues_[id - 1];
   }
   void Walk(int node, int depth, std::vector<std::string>& v, bool plain) const {
-    if (node != 0) v.push_back(plain ? std::to_string(node) : std::to_string(node) + ":" + std::to_string(depth));
+    if (node != 0) v.push_back(plain ? std::to_string(node) : Cat(node, ":", depth));
     for (const auto& kv : nodes_)
       if (kv.second.parent == node) Walk(kv.first, depth + 1, v, plain);
   }

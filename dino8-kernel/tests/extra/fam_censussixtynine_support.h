@@ -33,6 +33,9 @@ inline std::vector<std::string> Split(const std::string& cmd) {
     }
   }
   v.push_back(cur);
+  for (std::string& f : v)
+    for (char& c : f)
+      if (c == '\x1e') c = '|';
   return v;
 }
 

@@ -1085,7 +1085,7 @@ def need_whole(s):
 
 
 def execute(rig, cmd):
-    a = cmd.split("|")
+    a = [x.replace("\x1e", "|") for x in cmd.split("|")]
     op = a[0]
 
     def g(i):

@@ -44,7 +44,7 @@ row("D8-REVIT-CENSUS-0534", R, "w", "CollaborationStart",
      ("a model that is not started refuses every worksharing operation with the message that collaboration is off",
       ["workset|X", "local|ann", "addelem|1|-", "editable|ann|1", "sync|ann", "restore|1", "open|closed|", "detach|ann|preserve"]),
      ("an unknown mode, an empty, blank, over-long or control-byte path and a second start are refused with a message and change nothing",
-      ["enable|hybrid|//srv/a.cen", "enable|network|", "enable|network|   ", "enable|network|//srv/\x01.cen", "enable|network|//srv/a|b.cen", "enable|network|/" + "a" * 200, "enable|network|/" + "a" * 199,
+      ["enable|hybrid|//srv/a.cen", "enable|network|", "enable|network|   ", "enable|network|//srv/\x01.cen", "enable|network|//srv/a\x1eb.cen", "enable|network|//srv/\x7f", "enable|network|/" + "a" * 200, "enable|network|/" + "a" * 199,
        "enable|network|//srv/a.cen", "enable|cloud|cloud:b", "central"]),
      ("the cloud mode started after a failed start works in the same fresh state",
       ["enable|hybrid|x", "enable|cloud|cloud:proj/1", "central", "revision"])], "collab-cloud")
@@ -87,9 +87,9 @@ row("D8-REVIT-CENSUS-0537", R, "w", "Worksets",
     [("the default workset exists, new worksets are listed in creation order with trimmed names and the first becomes active until another is chosen",
       ["enable|network|//s/a", "worksets", "workset|  Structure ", "workset|Facade", "worksets", "active|Facade", "active|structure", "active|nothing"]),
      ("names that are empty, blank, over 64 bytes, hold a control byte or a separator, or repeat an existing name in another case are refused",
-      ["enable|network|//s/a", "workset|", "workset|  ", "workset|" + "w" * 65, "workset|" + "w" * 64, "workset|a\x07b", "workset|a|b", "workset|a;b", "workset|a,b", "workset|a:b", "workset|a=b", "workset|WORKSET1", "workset|workset1", "worksets"]),
+      ["enable|network|//s/a", "workset|", "workset|  ", "workset|" + "w" * 65, "workset|" + "w" * 64, "workset|a\x07b", "workset|a\x1eb", "workset|a\x7fb", "workset|ZZ", "workset|zz", "workset|AA", "workset|aa", "workset|@x", "workset|[x", "workset|a;b", "workset|a,b", "workset|a:b", "workset|a=b", "workset|WORKSET1", "workset|workset1", "worksets"]),
      ("a new element joins the active workset by default or the named one, and refuses an unknown workset, a repeated number and a number of zero",
-      W0[:3] + ["addelem|1|-", "active|Facade", "addelem|2|-", "addelem|3|Structure", "addelem|4|Nope", "addelem|3|Facade", "addelem|0|-", "elemws|1", "elemws|2", "elemws|3", "elemws|4"])], "collab-cloud")
+      W0[:3] + ["addelem|1|-", "active|Facade", "addelem|2|-", "addelem|3|Structure", "addelem|4|Nope", "addelem|3|Facade", "addelem|0|-", "addelem|999999999|-", "addelem|1000000000|-", "addelem|0000000001|-", "addelem|-1|-", "elemws|1", "elemws|2", "elemws|3", "elemws|4"])], "collab-cloud")
 
 row("D8-REVIT-CENSUS-0539", R, "w", "GrayInactiveWorksets",
     "Dino 8 reports an element as greyed exactly when the grey option is on and the element is not in the active workset; the report follows the active workset, switching the option off clears it, and an unknown element is never greyed.",
@@ -107,7 +107,7 @@ row("D8-REVIT-CENSUS-0540", R, "w", "SynchronizeWithSettings",
      ("a synchronise without relinquish keeps the ownership",
       W1 + ["edit|ann|1|5", "syncwith|ann|keep|off", "owner|1", "history"]),
      ("a comment that is over 200 bytes, holds a control byte, | ; or : is refused and the earlier settings stay for the next plain synchronise",
-      W1 + ["edit|ann|1|5", "syncwith|ann|" + "c" * 201, "syncwith|ann|a:b", "syncwith|ann|a|b", "syncwith|ann|a;b", "syncwith|ann|a\x01b", "syncwith|zed|ok|on", "history", "owner|1", "syncwith|ann|" + "c" * 200 + "|off", "history"]),
+      W1 + ["edit|ann|1|5", "syncwith|ann|" + "c" * 201, "syncwith|ann|a:b", "syncwith|ann|a\x1eb|on", "syncwith|ann|a\x7fb|on", "syncwith|ann|a;b", "syncwith|ann|a\x01b", "syncwith|zed|ok|on", "history", "owner|1", "syncwith|ann|" + "c" * 200 + "|off", "history"]),
      ("the settings given by a synchronise are used by the next plain synchronise",
       W1 + ["edit|ann|1|5", "syncwith|ann|first|on", "editable|ann|1", "edit|ann|1|6", "sync|ann", "history", "owner|1"])], "collab-cloud")
 
@@ -151,7 +151,9 @@ row("D8-REVIT-CENSUS-0544", R, "w", "RestoreBackup",
      ("the current revision, a later one and revision 0 are refused",
       W1 + ["edit|ann|1|10", "sync|ann", "restore|2", "restore|3", "restore|9", "restore|0", "revision", "value|1"]),
      ("an element added after the restored revision returns to value zero",
-      ["enable|network|//s/a", "local|ann", "addelem|1|-", "editable|ann|1", "edit|ann|1|3", "sync|ann", "addelem|2|-", "editable|ann|2", "edit|ann|2|4", "sync|ann", "restore|2", "value|1", "value|2", "restore|1", "value|1", "value|2"])], "collab-cloud")
+      ["enable|network|//s/a", "local|ann", "addelem|1|-", "editable|ann|1", "edit|ann|1|3", "sync|ann", "addelem|2|-", "editable|ann|2", "edit|ann|2|4", "sync|ann", "restore|2", "value|1", "value|2", "restore|1", "value|1", "value|2"]),
+     ("a restored element counts as changed centrally for an older copy, and a restore itself can be restored",
+      ["enable|network|//s/a", "local|ann", "addelem|1|-", "editable|ann|1", "edit|ann|1|7", "sync|ann", "relinquish|ann|1", "local|bob", "restore|1", "value|1", "editable|bob|1", "sync|bob", "editable|bob|1", "restore|2", "value|1", "restore|3", "value|1", "restore|4", "value|1", "history"])], "collab-cloud")
 
 row("D8-REVIT-CENSUS-0545", R, "w", "EditingRequests",
     "Dino 8 lists the pending requests for the elements a user owns as element:requester pairs in the order they were placed, only for elements that user currently owns, and the list follows grants, denials and releases.",
@@ -221,7 +223,9 @@ row("D8-REVIT-CENSUS-0563", R, "w", "SaveAsCentral",
      ("the same path, an empty path and a control byte are refused and the model is unchanged",
       W1 + ["saveascentral|//srv/tower.cen", "saveascentral|", "saveascentral|a\x02b", "central", "owner|1"]),
      ("saving as central from a stand-alone model starts a network central file",
-      W1 + ["edit|ann|1|6", "detach|ann|preserve", "central", "saveascentral|//srv/c.cen", "central", "describe", "history", "revision"])], "collab-cloud")
+      W1 + ["edit|ann|1|6", "detach|ann|preserve", "central", "saveascentral|//srv/c.cen", "central", "describe", "history", "revision"]),
+     ("requests, the open set, the last-viewed record and the active workset are cleared or kept as stated, and the first backup holds the saved values",
+      W1 + ["edit|ann|1|6", "sync|ann", "active|Facade", "request|bob|1", "open|specify|Facade", "closefile", "open|editable|", "saveascentral|//srv/e.cen", "requests|ann", "openlist", "open|last|", "addelem|9|-", "elemws|9", "local|ann", "editable|ann|1", "edit|ann|1|9", "sync|ann", "restore|1", "value|1", "history"])], "collab-cloud")
 
 row("D8-REVIT-CENSUS-0564", R, "w", "CreateNewLocal",
     "Dino 8 makes a named local copy of the central model that remembers the central revision at the time; a user name is 1 to 64 bytes without control bytes or separators and has only one local copy; a not started model refuses.",
@@ -229,7 +233,7 @@ row("D8-REVIT-CENSUS-0564", R, "w", "CreateNewLocal",
     [("a local copy remembers the revision it was made at and the list names the users in order",
       W1 + ["edit|ann|1|1", "sync|ann", "local|cy", "locals", "base|ann", "base|cy", "base|zed"]),
      ("a repeated, empty, over-long or separator user name is refused",
-      W0 + ["local|ann", "local|", "local|" + "u" * 65, "local|a|b", "local|a;b", "local|a,b", "local|a:b", "local|a=b", "local| tom ", "locals"])], "collab-cloud")
+      W0 + ["local|ann", "local|", "local|" + "u" * 65, "local|a\x1eb", "local|a\x7fb", "local|a;b", "local|a,b", "local|a:b", "local|a=b", "local| tom ", "locals"])], "collab-cloud")
 
 for rid, how, camel, stmt, c2 in [
     ("D8-REVIT-CENSUS-0565", "preserve", "DetachFromCentral", "Dino 8 detaches a model from its central file into a stand-alone model that is off, has no owners, history or local copies, restarts at revision 1, carries the detaching user's local values and keeps its elements; an unknown user or option is refused.", None),
@@ -241,17 +245,21 @@ for rid, how, camel, stmt, c2 in [
               ("an unknown user or option is refused and the model stays started",
                W1 + ["detach|zed|preserve", "detach|ann|keep", "detach|ann|", "central", "locals"]),
               ("a stand-alone model refuses collaboration operations until it is started or saved as central",
-               W1 + ["detach|ann|discard", "local|ann", "workset|Z", "editable|ann|1", "enable|network|//srv/z.cen", "central", "describe"])]
+               W1 + ["detach|ann|discard", "local|ann", "workset|Z", "editable|ann|1", "enable|network|//srv/z.cen", "central", "describe", "relinquish|ann|1", "relall|ann", "request|ann|1", "edit|ann|1|1", "restore|1", "addelem|8|-", "grant|ann|1|bob", "deny|ann|1|bob", "relinquish|ann|1"])]
     elif how == "preserve":
         cl = [("the worksets, each element's workset and the active workset are kept",
                W1 + ["active|Facade", "detach|bob|preserve", "describe", "worksets"]),
               ("the elements and values of the detaching user show in the preserved model",
-               W1 + ["edit|bob|2|5", "detach|bob|preserve", "describe"])]
+               W1 + ["edit|bob|2|5", "detach|bob|preserve", "describe"]),
+               ("the active workset is kept for new elements",
+                W1 + ["active|Facade", "detach|ann|preserve", "saveascentral|//srv/d.cen", "addelem|9|-", "elemws|9"])]
     else:
         cl = [("one default workset remains and all elements belong to it",
                W1 + ["detach|ann|discard", "describe", "worksets"]),
               ("the values of the detaching user are kept",
-               W1 + ["edit|bob|2|5", "detach|bob|discard", "describe"])]
+               W1 + ["edit|bob|2|5", "detach|bob|discard", "describe"]),
+               ("new elements join the one remaining workset",
+                W1 + ["active|Facade", "detach|ann|discard", "saveascentral|//srv/d.cen", "addelem|9|-", "elemws|9"])]
     row(rid, R, "w", camel, stmt, "the file written, the prompt text, the effect on the original central file and other users",
         cl, "collab-cloud")
 
@@ -321,7 +329,9 @@ row("D8-REVIT-CENSUS-0576", R, "w", "MakeElementsEditable",
      ("an element changed centrally after the local copy was made needs a synchronise first, and then works",
       W0 + ["editable|ann|1", "edit|ann|1|5", "syncwith|ann|x|on", "owner|1", "editable|bob|1", "sync|bob", "editable|bob|1", "owner|1", "editable|ann|1"]),
      ("an element added after the copy was made is as new as the copy only when added before it",
-      ["enable|network|//s/a", "local|ann", "addelem|1|-", "editable|ann|1", "local|bob", "editable|bob|1", "editable|bob|1", "relinquish|ann|1", "editable|bob|1", "owner|1"])], "collab-cloud")
+      ["enable|network|//s/a", "local|ann", "addelem|1|-", "editable|ann|1", "local|bob", "editable|bob|1", "editable|bob|1", "relinquish|ann|1", "editable|bob|1", "owner|1"]),
+     ("an element added at a later revision is newer than an older local copy",
+      ["enable|network|//s/a", "local|ann", "local|bob", "addelem|1|-", "editable|ann|1", "edit|ann|1|1", "sync|ann", "addelem|2|-", "editable|bob|2", "sync|bob", "editable|bob|2", "editable|ann|2"])], "collab-cloud")
 
 row("D8-REVIT-CENSUS-0577", R, "w", "ElementOwnership",
     "Dino 8 reports which user owns an element, or none, through its life: free at first, the user after make-editable, the requester after a grant, none after a release, a restore or a synchronise with relinquish; an unknown element reports none.",
@@ -427,7 +437,9 @@ row("D8-FORMA-CENSUS-0014", F, "e", "MoveTool",
      ("snapping rounds each distance to the grid, halves up, also for negative values",
       E0 + ["select|1", "movesnap|2.4|-2.6|1", "get|1|poly", "movesnap|0.5|-0.5|1", "get|1|poly", "movesnap|7|7|5", "get|1|poly", "movesnap|2.5|2.4999|0.5", "get|1|poly"]),
      ("an empty selection, bad numbers, a zero or negative grid are refused",
-      E0 + ["move|1|1", "select|1", "move|a|1", "move|1|", "movesnap|1|1|0", "movesnap|1|1|-1", "movesnap|1|1|x", "movesnap|x|1|1", "get|1|poly", "depth"])], "direct-modeling")
+      E0 + ["move|1|1", "select|1", "move|a|1", "move|1|", "movesnap|1|1|0", "movesnap|1|1|-1", "movesnap|1|1|x", "movesnap|x|1|1", "get|1|poly", "depth"]),
+     ("a decimal number is at most 20 bytes, digits with an optional minus and one point with digits after it; other forms are refused",
+      E0 + ["select|1", "move|0.123456789012345678|0", "get|1|poly", "move|0.1234567890123456789|0", "move|1.5x|0", "move|1x|0", "move|1..5|0", "move|-|0", "move|.|0", "move|-1.|0", "move|1.5.5|0", "move|--1|0", "move|+1|0", "move|1e2|0", "move|-0|0", "move|-1.5|-2.50", "move| 1|0", "get|1|poly"])], "direct-modeling")
 
 row("D8-FORMA-CENSUS-0015", F, "e", "RotateTool",
     "Dino 8 rotates the selected elements about a vertical axis through the mean of their footprint vertices by a typed angle in degrees (positive counter-clockwise), by the closed form of a plane rotation; a bad angle or an empty selection is refused.",
@@ -628,7 +640,7 @@ def fuzz_w(seed, n):
         elif k in ("grant", "deny"): c = "%s|%s|%s|%s" % (k, u, e, r.choice(users))
         elif k == "restore": c = "restore|%d" % r.randint(0, 5)
         elif k == "local": c = "local|" + r.choice(["cy", "dee", "ann", ""])
-        elif k == "workset": c = "workset|" + r.choice(["Late", "late", "Roof", "x|y"])
+        elif k == "workset": c = "workset|" + r.choice(["Late", "late", "Roof", "x\x1ey"])
         elif k == "active": c = "active|" + r.choice(wsn)
         elif k == "open": c = "open|%s|%s" % (r.choice(["specify", "last", "editable", "closed", "newlocal", "bad"]), r.choice(["Facade", "Structure,Late", "Workset1, facade", "eve", "nope"]))
         elif k == "closefile": c = "closefile"
@@ -658,7 +670,7 @@ def fuzz_e(seed, n):
     for i in range(n):
         k = r.choice(["addbox", "addbase", "proposal", "use", "select", "toggle", "toggle", "clearsel", "set", "set", "move", "movesnap", "rotate", "movev", "copy", "paste", "delete", "demolish",
                       "undo", "undo", "redo", "depth", "selected", "visible", "total", "get", "dim", "polar", "calibrate", "dist", "parea", "angle", "scale"])
-        if k in ("addbox", "addbase"): c = "%s|%s|%s|%s|%s|%s|%s" % (k, r.choice(["N1", "N2", "", "a|b"]), r.choice(nums), r.choice(nums), r.choice(nums), r.choice(nums), r.choice(["1", "2", "5", "0", "201", "x"]))
+        if k in ("addbox", "addbase"): c = "%s|%s|%s|%s|%s|%s|%s" % (k, r.choice(["N1", "N2", "", "a\x1eb"]), r.choice(nums), r.choice(nums), r.choice(nums), r.choice(nums), r.choice(["1", "2", "5", "0", "201", "x"]))
         elif k == "proposal": c = "proposal|" + r.choice(["P2", "p2", "P3", ""])
         elif k == "use": c = "use|" + r.choice(["1", "2", "3", "0"])
         elif k in ("select", "toggle", "demolish"): c = "%s|%s" % (k, r.choice(ids))
@@ -795,7 +807,7 @@ def emit():
                  "(oracle: oracle_censussixtynine.py, a separately written model); clauses %s all asserted; narrowed to the kernel's own %s model, remainder in open row %s") % (
             camel_row(r), ", ".join(c["id"] for c in r["clause_list"]), {"w": "worksharing", "e": "edit-session", "p": "project-store"}[r["model"]], split)
         out_rows.append({"id": r["id"], "split_id": split, "test": "extra::" + camel_row(r), "program": r["program"], "statement": r["statement"], "rest": r["rest"],
-                         "factory": r["factory"], "model": r["model"],
+                         "factory": r["factory"], "model": r["model"], "op": "the kernel's own " + {"w": "worksharing", "e": "edit-session", "p": "project-store"}[r["model"]] + " model (collab_session_model.h)",
                          "corpus": "fam_censussixtynine_tests.cpp: %d scripts of commands on the kernel model (data/fam_censussixtynine_data.h), %d of them specific to this row and %d random ones shared by the family; every command's result or refusal text is compared with the oracle's" % (
                              len(r["clause_list"]) - 1 + len(FUZZ[r["model"]]), len(r["clause_list"]) - 1, len(FUZZ[r["model"]])),
                          "tolerance": {"class": "EXACT", "threshold": "every result and refusal text equal to the oracle's; numbers are written with six decimals from closed forms the oracle computes with its own math library"},
