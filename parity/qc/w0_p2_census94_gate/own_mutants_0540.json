@@ -1,7 +1,7 @@
 [
 {
 "file": "dino8-kernel/include/dino8/kernel/publish_print_settings_census94.h",
-"line": 57,
+"line": 56,
 "original": "ms::MkText(\"publisher.set_name\", \"Publisher Set\", 64, false),",
 "mutated": "ms::MkText(\"publisher.set_name\", \"Publisher SetX\", 64, false),",
 "status": "killed",
@@ -9,7 +9,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/publish_print_settings_census94.h",
-"line": 57,
+"line": 56,
 "original": "ms::MkText(\"publisher.set_name\", \"Publisher Set\", 64, false),",
 "mutated": "ms::MkText(\"publisher.set_namex\", \"Publisher Set\", 64, false),",
 "status": "killed",
@@ -17,7 +17,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/publish_print_settings_census94.h",
-"line": 57,
+"line": 56,
 "original": "ms::MkText(\"publisher.set_name\", \"Publisher Set\", 64, false),",
 "mutated": "ms::MkText(\"publisher.set_name\", \"Publisher Set\", 65, false),",
 "status": "killed",
@@ -25,7 +25,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/publish_print_settings_census94.h",
-"line": 57,
+"line": 56,
 "original": "ms::MkText(\"publisher.set_name\", \"Publisher Set\", 64, false),",
 "mutated": "ms::MkText(\"publisher.set_name\", \"Publisher Set\", 63, false),",
 "status": "killed",
@@ -33,7 +33,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/publish_print_settings_census94.h",
-"line": 57,
+"line": 56,
 "original": "ms::MkText(\"publisher.set_name\", \"Publisher Set\", 64, false),",
 "mutated": "ms::MkText(\"publisher.set_name\", \"Publisher Set\", 64, true),",
 "status": "killed",

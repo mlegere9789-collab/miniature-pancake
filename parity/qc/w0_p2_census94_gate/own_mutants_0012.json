@@ -1,7 +1,7 @@
 [
 {
 "file": "dino8-kernel/include/dino8/kernel/publish_print_settings_census94.h",
-"line": 66,
+"line": 65,
 "original": "ms::MkChoice(\"print.orientation\", {\"portrait\", \"landscape\"}, \"portrait\"),",
 "mutated": "ms::MkChoice(\"print.orientation\", {\"portrait\", \"landscape\"}, \"landscape\"),",
 "status": "killed",
@@ -9,7 +9,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/publish_print_settings_census94.h",
-"line": 66,
+"line": 65,
 "original": "ms::MkChoice(\"print.orientation\", {\"portrait\", \"landscape\"}, \"portrait\"),",
 "mutated": "ms::MkChoice(\"print.orientationx\", {\"portrait\", \"landscape\"}, \"portrait\"),",
 "status": "killed",
@@ -17,7 +17,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/publish_print_settings_census94.h",
-"line": 66,
+"line": 65,
 "original": "ms::MkChoice(\"print.orientation\", {\"portrait\", \"landscape\"}, \"portrait\"),",
 "mutated": "ms::MkChoice(\"print.orientation\", {\"portraitz\", \"landscape\"}, \"portrait\"),",
 "status": "killed",
@@ -25,7 +25,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/publish_print_settings_census94.h",
-"line": 66,
+"line": 65,
 "original": "ms::MkChoice(\"print.orientation\", {\"portrait\", \"landscape\"}, \"portrait\"),",
 "mutated": "ms::MkChoice(\"print.orientation\", {\"portrait\"}, \"portrait\"),",
 "status": "killed",
@@ -33,7 +33,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/publish_print_settings_census94.h",
-"line": 66,
+"line": 65,
 "original": "ms::MkChoice(\"print.orientation\", {\"portrait\", \"landscape\"}, \"portrait\"),",
 "mutated": "ms::MkChoice(\"print.orientation\", {\"portrait\", \"landscape\", \"zz\"}, \"portrait\"),",
 "status": "killed",

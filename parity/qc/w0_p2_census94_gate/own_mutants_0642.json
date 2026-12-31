@@ -1,7 +1,7 @@
 [
 {
 "file": "dino8-kernel/include/dino8/kernel/publish_print_settings_census94.h",
-"line": 58,
+"line": 57,
 "original": "ms::MkSwitch(\"print.selected_area_only\", false),",
 "mutated": "ms::MkSwitch(\"print.selected_area_only\", true),",
 "status": "killed",
@@ -9,7 +9,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/publish_print_settings_census94.h",
-"line": 58,
+"line": 57,
 "original": "ms::MkSwitch(\"print.selected_area_only\", false),",
 "mutated": "ms::MkSwitch(\"print.selected_area_onlyx\", false),",
 "status": "killed",

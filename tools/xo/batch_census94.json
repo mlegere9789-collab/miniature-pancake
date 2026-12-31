@@ -4,13 +4,13 @@
  "scope_note": "These credits cover 60 Revit census rows of mechanical, piping, electrical and structural analysis options (load combinations, analytical model options, boundary supports, duct, pipe, cable tray and conduit options, analysis display options) whose feature the kernel has as a typed settings table; each row is rewritten into a measurable clause set (declared kind and default, accepted and refused texts, save and reload, load counting, undo and redo) and pinned by tables from an independent Python model; none claims equality with the reference application.",
  "claim_map": {
   "file": "dino8-kernel/include/dino8/kernel/publish_print_settings_census94.h; dino8-kernel/include/dino8/kernel/model_settings_table.h",
-  "note": "Claimed code: (1) the whole settings registry header publish_print_settings_census94.h, lines 1-169 (BuildRegistry, Registry, FindSpec, Model Has/Get/Number/Set/Undo/Redo/UndoDepth/RedoDepth/Save/Load/Reset); (2) the helpers of model_settings_table.h that the registry and Model rely on: TrimBlanks, Lower, the Mk builders and RealText, lines 36-108; (3) AllDigits and Canonical of the same header for all six kinds, lines 184-267. Not claimed and not gated: BuildRegistry, Registry, FindSpec and Model of model_settings_table.h (lines 111-182 and 269-352), which belong to another lane's settings table and which no row here uses. Every mutant the tool generates is run (--max-per-line 100, --max 3000, above the candidate count, nothing sampled out), at the branch tip, seed 9427. The Mk builder calls in BuildRegistry (defaults, bounds, words, limits, keys) are additionally covered by hand-made mutants (own_mutants_*.json).",
-  "tests_run": "all 45 tests of the family",
+  "note": "Claimed code: (1) the whole settings registry header publish_print_settings_census94.h, lines 1-168 (BuildRegistry, Registry, FindSpec, Model Has/Get/Number/Set/Undo/Redo/UndoDepth/RedoDepth/Save/Load/Reset); (2) the helpers of model_settings_table.h that the registry and Model rely on: TrimBlanks, Lower, the Mk builders and RealText, lines 36-108; (3) AllDigits and Canonical of the same header for all six kinds, lines 184-267. Not claimed and not gated: BuildRegistry, Registry, FindSpec and Model of model_settings_table.h (lines 111-182 and 269-352), which belong to another lane's settings table and which no row here uses. Every mutant the tool generates is run (--max-per-line 100, --max 3000, above the candidate count, nothing sampled out), at the branch tip, seed 9428 for the settings header and seed 9427 for the two ranges of model_settings_table.h (that file is unchanged since the 9427 runs, so those two gate records stand). The Mk builder calls in BuildRegistry (defaults, bounds, words, limits, keys) are additionally covered by hand-made mutants (own_mutants_*.json).",
+  "tests_run": "all 44 tests of the family",
   "groups": [
    {
     "gate": "parity/qc/w0_p2_census94_gate/publishprint.json",
     "file": "dino8-kernel/include/dino8/kernel/publish_print_settings_census94.h",
-    "lines": "1-169",
+    "lines": "1-168",
     "what": "the settings registry header with its Model",
     "excluded": "nothing",
     "rows": [
@@ -44,7 +44,6 @@
      "D8-AUTOCAD-CENSUS-1177",
      "D8-AUTOCAD-CENSUS-1180",
      "D8-AUTOCAD-CENSUS-1187",
-     "D8-AUTOCAD-CENSUS-1211",
      "D8-AUTOCAD-CENSUS-1231",
      "D8-ARCHICAD-CENSUS-0540",
      "D8-ARCHICAD-CENSUS-0642",
@@ -98,7 +97,6 @@
      "D8-AUTOCAD-CENSUS-1177",
      "D8-AUTOCAD-CENSUS-1180",
      "D8-AUTOCAD-CENSUS-1187",
-     "D8-AUTOCAD-CENSUS-1211",
      "D8-AUTOCAD-CENSUS-1231",
      "D8-ARCHICAD-CENSUS-0540",
      "D8-ARCHICAD-CENSUS-0642",
@@ -152,7 +150,6 @@
      "D8-AUTOCAD-CENSUS-1177",
      "D8-AUTOCAD-CENSUS-1180",
      "D8-AUTOCAD-CENSUS-1187",
-     "D8-AUTOCAD-CENSUS-1211",
      "D8-AUTOCAD-CENSUS-1231",
      "D8-ARCHICAD-CENSUS-0540",
      "D8-ARCHICAD-CENSUS-0642",
@@ -1454,48 +1451,6 @@
    "own_killed": 2,
    "split_rows": [
     "D8-AUTOCAD-SPLITB-1639"
-   ]
-  },
-  {
-   "id": "D8-AUTOCAD-CENSUS-1211",
-   "tests": [
-    "extra::FamCensusNinetyFourBlockMatchLayoutOrientation"
-   ],
-   "clauses": [
-    {
-     "id": "c1",
-     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
-    },
-    {
-     "id": "c2",
-     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
-    },
-    {
-     "id": "c3",
-     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
-    },
-    {
-     "id": "c4",
-     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
-    },
-    {
-     "id": "c5",
-     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
-    },
-    {
-     "id": "c6",
-     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
-    }
-   ],
-   "gate_files": [
-    "parity/qc/w0_p2_census94_gate/publishprint.json",
-    "parity/qc/w0_p2_census94_gate/helpers.json",
-    "parity/qc/w0_p2_census94_gate/canon.json"
-   ],
-   "own_mutants": 2,
-   "own_killed": 2,
-   "split_rows": [
-    "D8-AUTOCAD-SPLITB-1640"
    ]
   },
   {

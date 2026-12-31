@@ -1,12 +1,12 @@
 {
  "file": "dino8-kernel/include/dino8/kernel/publish_print_settings_census94.h; dino8-kernel/include/dino8/kernel/model_settings_table.h",
- "note": "Claimed code: (1) the whole settings registry header publish_print_settings_census94.h, lines 1-169 (BuildRegistry, Registry, FindSpec, Model Has/Get/Number/Set/Undo/Redo/UndoDepth/RedoDepth/Save/Load/Reset); (2) the helpers of model_settings_table.h that the registry and Model rely on: TrimBlanks, Lower, the Mk builders and RealText, lines 36-108; (3) AllDigits and Canonical of the same header for all six kinds, lines 184-267. Not claimed and not gated: BuildRegistry, Registry, FindSpec and Model of model_settings_table.h (lines 111-182 and 269-352), which belong to another lane's settings table and which no row here uses. Every mutant the tool generates is run (--max-per-line 100, --max 3000, above the candidate count, nothing sampled out), at the branch tip, seed 9427. The Mk builder calls in BuildRegistry (defaults, bounds, words, limits, keys) are additionally covered by hand-made mutants (own_mutants_*.json).",
- "tests_run": "all 45 tests of the family",
+ "note": "Claimed code: (1) the whole settings registry header publish_print_settings_census94.h, lines 1-168 (BuildRegistry, Registry, FindSpec, Model Has/Get/Number/Set/Undo/Redo/UndoDepth/RedoDepth/Save/Load/Reset); (2) the helpers of model_settings_table.h that the registry and Model rely on: TrimBlanks, Lower, the Mk builders and RealText, lines 36-108; (3) AllDigits and Canonical of the same header for all six kinds, lines 184-267. Not claimed and not gated: BuildRegistry, Registry, FindSpec and Model of model_settings_table.h (lines 111-182 and 269-352), which belong to another lane's settings table and which no row here uses. Every mutant the tool generates is run (--max-per-line 100, --max 3000, above the candidate count, nothing sampled out), at the branch tip, seed 9428 for the settings header and seed 9427 for the two ranges of model_settings_table.h (that file is unchanged since the 9427 runs, so those two gate records stand). The Mk builder calls in BuildRegistry (defaults, bounds, words, limits, keys) are additionally covered by hand-made mutants (own_mutants_*.json).",
+ "tests_run": "all 44 tests of the family",
  "groups": [
   {
    "gate": "parity/qc/w0_p2_census94_gate/publishprint.json",
    "file": "dino8-kernel/include/dino8/kernel/publish_print_settings_census94.h",
-   "lines": "1-169",
+   "lines": "1-168",
    "what": "the settings registry header with its Model",
    "excluded": "nothing",
    "rows": [
@@ -40,7 +40,6 @@
     "D8-AUTOCAD-CENSUS-1177",
     "D8-AUTOCAD-CENSUS-1180",
     "D8-AUTOCAD-CENSUS-1187",
-    "D8-AUTOCAD-CENSUS-1211",
     "D8-AUTOCAD-CENSUS-1231",
     "D8-ARCHICAD-CENSUS-0540",
     "D8-ARCHICAD-CENSUS-0642",
@@ -94,7 +93,6 @@
     "D8-AUTOCAD-CENSUS-1177",
     "D8-AUTOCAD-CENSUS-1180",
     "D8-AUTOCAD-CENSUS-1187",
-    "D8-AUTOCAD-CENSUS-1211",
     "D8-AUTOCAD-CENSUS-1231",
     "D8-ARCHICAD-CENSUS-0540",
     "D8-ARCHICAD-CENSUS-0642",
@@ -148,7 +146,6 @@
     "D8-AUTOCAD-CENSUS-1177",
     "D8-AUTOCAD-CENSUS-1180",
     "D8-AUTOCAD-CENSUS-1187",
-    "D8-AUTOCAD-CENSUS-1211",
     "D8-AUTOCAD-CENSUS-1231",
     "D8-ARCHICAD-CENSUS-0540",
     "D8-ARCHICAD-CENSUS-0642",

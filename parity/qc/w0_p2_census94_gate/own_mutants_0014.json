@@ -1,7 +1,7 @@
 [
 {
 "file": "dino8-kernel/include/dino8/kernel/publish_print_settings_census94.h",
-"line": 67,
+"line": 66,
 "original": "ms::MkWhole(\"print.copies\", 1, 1, 999),",
 "mutated": "ms::MkWhole(\"print.copies\", 2, 1, 999),",
 "status": "killed",
@@ -9,7 +9,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/publish_print_settings_census94.h",
-"line": 67,
+"line": 66,
 "original": "ms::MkWhole(\"print.copies\", 1, 1, 999),",
 "mutated": "ms::MkWhole(\"print.copiesx\", 1, 1, 999),",
 "status": "killed",
@@ -17,7 +17,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/publish_print_settings_census94.h",
-"line": 67,
+"line": 66,
 "original": "ms::MkWhole(\"print.copies\", 1, 1, 999),",
 "mutated": "ms::MkWhole(\"print.copies\", 1, 2, 999),",
 "status": "killed",
@@ -25,7 +25,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/publish_print_settings_census94.h",
-"line": 67,
+"line": 66,
 "original": "ms::MkWhole(\"print.copies\", 1, 1, 999),",
 "mutated": "ms::MkWhole(\"print.copies\", 1, 0, 999),",
 "status": "killed",
@@ -33,7 +33,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/publish_print_settings_census94.h",
-"line": 67,
+"line": 66,
 "original": "ms::MkWhole(\"print.copies\", 1, 1, 999),",
 "mutated": "ms::MkWhole(\"print.copies\", 1, 1, 1000),",
 "status": "killed",
@@ -41,7 +41,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/publish_print_settings_census94.h",
-"line": 67,
+"line": 66,
 "original": "ms::MkWhole(\"print.copies\", 1, 1, 999),",
 "mutated": "ms::MkWhole(\"print.copies\", 1, 1, 998),",
 "status": "killed",

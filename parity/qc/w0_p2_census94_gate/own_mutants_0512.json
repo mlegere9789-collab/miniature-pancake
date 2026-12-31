@@ -1,7 +1,7 @@
 [
 {
 "file": "dino8-kernel/include/dino8/kernel/publish_print_settings_census94.h",
-"line": 69,
+"line": 68,
 "original": "ms::MkChoice(\"layout.export_image_format\", {\"png\", \"jpg\", \"tif\"}, \"png\"),",
 "mutated": "ms::MkChoice(\"layout.export_image_format\", {\"png\", \"jpg\", \"tif\"}, \"jpg\"),",
 "status": "killed",
@@ -9,7 +9,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/publish_print_settings_census94.h",
-"line": 69,
+"line": 68,
 "original": "ms::MkChoice(\"layout.export_image_format\", {\"png\", \"jpg\", \"tif\"}, \"png\"),",
 "mutated": "ms::MkChoice(\"layout.export_image_formatx\", {\"png\", \"jpg\", \"tif\"}, \"png\"),",
 "status": "killed",
@@ -17,7 +17,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/publish_print_settings_census94.h",
-"line": 69,
+"line": 68,
 "original": "ms::MkChoice(\"layout.export_image_format\", {\"png\", \"jpg\", \"tif\"}, \"png\"),",
 "mutated": "ms::MkChoice(\"layout.export_image_format\", {\"pngz\", \"jpg\", \"tif\"}, \"png\"),",
 "status": "killed",
@@ -25,7 +25,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/publish_print_settings_census94.h",
-"line": 69,
+"line": 68,
 "original": "ms::MkChoice(\"layout.export_image_format\", {\"png\", \"jpg\", \"tif\"}, \"png\"),",
 "mutated": "ms::MkChoice(\"layout.export_image_format\", {\"png\", \"jpg\"}, \"png\"),",
 "status": "killed",
@@ -33,7 +33,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/publish_print_settings_census94.h",
-"line": 69,
+"line": 68,
 "original": "ms::MkChoice(\"layout.export_image_format\", {\"png\", \"jpg\", \"tif\"}, \"png\"),",
 "mutated": "ms::MkChoice(\"layout.export_image_format\", {\"png\", \"jpg\", \"tif\", \"zz\"}, \"png\"),",
 "status": "killed",

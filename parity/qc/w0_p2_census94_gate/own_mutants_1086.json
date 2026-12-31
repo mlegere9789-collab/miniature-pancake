@@ -1,7 +1,7 @@
 [
 {
 "file": "dino8-kernel/include/dino8/kernel/publish_print_settings_census94.h",
-"line": 64,
+"line": 63,
 "original": "ms::MkText(\"dwf.export_setup_name\", \"Default\", 64, false),",
 "mutated": "ms::MkText(\"dwf.export_setup_name\", \"DefaultX\", 64, false),",
 "status": "killed",
@@ -9,7 +9,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/publish_print_settings_census94.h",
-"line": 64,
+"line": 63,
 "original": "ms::MkText(\"dwf.export_setup_name\", \"Default\", 64, false),",
 "mutated": "ms::MkText(\"dwf.export_setup_namex\", \"Default\", 64, false),",
 "status": "killed",
@@ -17,7 +17,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/publish_print_settings_census94.h",
-"line": 64,
+"line": 63,
 "original": "ms::MkText(\"dwf.export_setup_name\", \"Default\", 64, false),",
 "mutated": "ms::MkText(\"dwf.export_setup_name\", \"Default\", 65, false),",
 "status": "killed",
@@ -25,7 +25,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/publish_print_settings_census94.h",
-"line": 64,
+"line": 63,
 "original": "ms::MkText(\"dwf.export_setup_name\", \"Default\", 64, false),",
 "mutated": "ms::MkText(\"dwf.export_setup_name\", \"Default\", 63, false),",
 "status": "killed",
@@ -33,7 +33,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/publish_print_settings_census94.h",
-"line": 64,
+"line": 63,
 "original": "ms::MkText(\"dwf.export_setup_name\", \"Default\", 64, false),",
 "mutated": "ms::MkText(\"dwf.export_setup_name\", \"Default\", 64, true),",
 "status": "killed",

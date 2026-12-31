@@ -1,7 +1,7 @@
 [
 {
 "file": "dino8-kernel/include/dino8/kernel/publish_print_settings_census94.h",
-"line": 61,
+"line": 60,
 "original": "ms::MkSwitch(\"print.hide_scope_boxes\", true),",
 "mutated": "ms::MkSwitch(\"print.hide_scope_boxes\", false),",
 "status": "killed",
@@ -9,7 +9,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/publish_print_settings_census94.h",
-"line": 61,
+"line": 60,
 "original": "ms::MkSwitch(\"print.hide_scope_boxes\", true),",
 "mutated": "ms::MkSwitch(\"print.hide_scope_boxesx\", true),",
 "status": "killed",

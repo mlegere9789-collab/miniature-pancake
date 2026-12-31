@@ -1,7 +1,7 @@
 [
 {
 "file": "dino8-kernel/include/dino8/kernel/publish_print_settings_census94.h",
-"line": 59,
+"line": 58,
 "original": "ms::MkChoice(\"publish.scope\", {\"all_sheets\", \"selected_sheets\", \"selected_views\"}, \"all_sheets\"),",
 "mutated": "ms::MkChoice(\"publish.scope\", {\"all_sheets\", \"selected_sheets\", \"selected_views\"}, \"selected_sheets\"),",
 "status": "killed",
@@ -9,7 +9,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/publish_print_settings_census94.h",
-"line": 59,
+"line": 58,
 "original": "ms::MkChoice(\"publish.scope\", {\"all_sheets\", \"selected_sheets\", \"selected_views\"}, \"all_sheets\"),",
 "mutated": "ms::MkChoice(\"publish.scopex\", {\"all_sheets\", \"selected_sheets\", \"selected_views\"}, \"all_sheets\"),",
 "status": "killed",
@@ -17,7 +17,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/publish_print_settings_census94.h",
-"line": 59,
+"line": 58,
 "original": "ms::MkChoice(\"publish.scope\", {\"all_sheets\", \"selected_sheets\", \"selected_views\"}, \"all_sheets\"),",
 "mutated": "ms::MkChoice(\"publish.scope\", {\"all_sheetsz\", \"selected_sheets\", \"selected_views\"}, \"all_sheets\"),",
 "status": "killed",
@@ -25,7 +25,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/publish_print_settings_census94.h",
-"line": 59,
+"line": 58,
 "original": "ms::MkChoice(\"publish.scope\", {\"all_sheets\", \"selected_sheets\", \"selected_views\"}, \"all_sheets\"),",
 "mutated": "ms::MkChoice(\"publish.scope\", {\"all_sheets\", \"selected_sheets\"}, \"all_sheets\"),",
 "status": "killed",
@@ -33,7 +33,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/publish_print_settings_census94.h",
-"line": 59,
+"line": 58,
 "original": "ms::MkChoice(\"publish.scope\", {\"all_sheets\", \"selected_sheets\", \"selected_views\"}, \"all_sheets\"),",
 "mutated": "ms::MkChoice(\"publish.scope\", {\"all_sheets\", \"selected_sheets\", \"selected_views\", \"zz\"}, \"all_sheets\"),",
 "status": "killed",

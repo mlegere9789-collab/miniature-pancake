@@ -1,7 +1,7 @@
 [
 {
 "file": "dino8-kernel/include/dino8/kernel/publish_print_settings_census94.h",
-"line": 65,
+"line": 64,
 "original": "ms::MkChoice(\"print.destination\", {\"printer\", \"file\", \"combined_file\"}, \"printer\"),",
 "mutated": "ms::MkChoice(\"print.destination\", {\"printer\", \"file\", \"combined_file\"}, \"file\"),",
 "status": "killed",
@@ -9,7 +9,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/publish_print_settings_census94.h",
-"line": 65,
+"line": 64,
 "original": "ms::MkChoice(\"print.destination\", {\"printer\", \"file\", \"combined_file\"}, \"printer\"),",
 "mutated": "ms::MkChoice(\"print.destinationx\", {\"printer\", \"file\", \"combined_file\"}, \"printer\"),",
 "status": "killed",
@@ -17,7 +17,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/publish_print_settings_census94.h",
-"line": 65,
+"line": 64,
 "original": "ms::MkChoice(\"print.destination\", {\"printer\", \"file\", \"combined_file\"}, \"printer\"),",
 "mutated": "ms::MkChoice(\"print.destination\", {\"printerz\", \"file\", \"combined_file\"}, \"printer\"),",
 "status": "killed",
@@ -25,7 +25,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/publish_print_settings_census94.h",
-"line": 65,
+"line": 64,
 "original": "ms::MkChoice(\"print.destination\", {\"printer\", \"file\", \"combined_file\"}, \"printer\"),",
 "mutated": "ms::MkChoice(\"print.destination\", {\"printer\", \"file\"}, \"printer\"),",
 "status": "killed",
@@ -33,7 +33,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/publish_print_settings_census94.h",
-"line": 65,
+"line": 64,
 "original": "ms::MkChoice(\"print.destination\", {\"printer\", \"file\", \"combined_file\"}, \"printer\"),",
 "mutated": "ms::MkChoice(\"print.destination\", {\"printer\", \"file\", \"combined_file\", \"zz\"}, \"printer\"),",
 "status": "killed",
