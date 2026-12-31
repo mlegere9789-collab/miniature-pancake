@@ -183,6 +183,16 @@ def main():
         new_lines = list(mlines)
         new_lines[pn[0]] = mlines[pn[0]].replace("%.10g", lit)
         rounds.append((name, new_lines, {rid: (pn[0] + 1, mlines[pn[0]].strip(), new_lines[pn[0]].strip()) for rid in real_rows}, MH))
+    # Load mutants (hand-made, the generated gate also covers them): the first valid line for a key wins; a line equal to the default is skipped
+    ln_assign = [n for n, l in enumerate(lines) if l.strip() == "values_[sp->key] = canon;"]
+    assert len(ln_assign) == 1, ln_assign
+    n = ln_assign[0]
+    all_rows = [r["id"] for r in rows]
+    for name, mut in (("load first valid line wins", "if (values_[sp->key] == sp->def) values_[sp->key] = canon;"),
+                      ("load skips a line equal to the default", "if (canon != sp->def) values_[sp->key] = canon;")):
+        new = list(lines)
+        new[n] = lines[n].replace("values_[sp->key] = canon;", mut)
+        rounds.append((name, new, {rid: (n + 1, lines[n].strip(), new[n].strip()) for rid in all_rows}, H))
     per_row = {r["id"]: [] for r in rows}
     ovl = os.path.join(scratch, "ovl")
     for name, new, meta, hdr in rounds:

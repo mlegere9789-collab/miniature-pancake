@@ -310,9 +310,12 @@ def undo_script(spec, acc):
 def load_cases(spec, acc, rej):
     """texts for Load: (text, bad lines, value of the key afterwards)"""
     key, d = spec[1], default_text(spec)
-    vals = [c for _, c in acc if c != d]
+    vals = []
+    for _, c in acc:
+        if c != d and c not in vals:
+            vals.append(c)
     a1 = vals[0]
-    a2 = vals[1] if len(vals) > 1 else a1
+    a2 = vals[1] if len(vals) > 1 else a1  # distinct canonical values wherever the kind has two non-default values
     bad_value = rej[0] if rej else None
     cs = []
 
@@ -344,7 +347,8 @@ def load_cases(spec, acc, rej):
         return val, bad
     texts = ["", "%s=%s\n" % (key, a1), "%s=%s\n%s=%s\n" % (key, a1, key, a2), "nosuch.key=1\n%s=%s\n" % (key, a1), "%s %s\n" % (key, a1), "  %s = %s  \r\n# comment\n\n%s\n" % (key, a1, "   "),
              "%s=%s\nx" % (key, a1), "%s=%s\n\n\n" % (key, a1), "\n%s=%s" % (key, a1), "x", "%s=%s\r\n%s=zz\r\n" % (key, a1, key), "junk\n%s=%s\n" % (key, a1), "%s=%s\njunk\n" % (key, a1),
-             "%s\n" % key, "=%s\n" % a1, "%s=%s" % (key, a1), "# %s=%s\n" % (key, a1)]
+             "%s\n" % key, "=%s\n" % a1, "%s=%s" % (key, a1), "# %s=%s\n" % (key, a1),
+             "%s=%s\n%s=%s\n" % (key, a1, key, d)]  # alternative value then the default: the later line, the default, must win
     if bad_value is not None:
         texts.append("%s=%s\n" % (key, bad_value.replace("\n", "").replace("\r", "")) if "\n" not in bad_value and "\r" not in bad_value else "%s=zz\n" % key)
         texts.append("%s=%s\n%s=%s\n" % (key, a1, key, "zz" if spec[2] != "t" else "a\001"))
@@ -415,7 +419,7 @@ def build_rows(reg):
             "op": op, "name": name, "does": does, "clauses": cl, "split": "D8-AUTOCAD-SPLITB-%d" % (SPLIT0 + idx),
             "statement": "Dino 8 keeps the %s setting (%s) as the model setting %s, %s: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change." % (name, does, key, type_text(spec)),
             "rest": "what the setting does in the application (%s), the reference application's own panel, values, ranges and defaults, and its own file format" % does,
-            "corpus": "fam_censusninetysix_tests.cpp: %s offered the oracle's accepted and refused texts, saved and reloaded, loaded from 21 settings texts, and walked through an undo and redo script" % key,
+            "corpus": "fam_censusninetysix_tests.cpp: %s offered the oracle's accepted and refused texts, saved and reloaded, loaded from 22 settings texts, and walked through an undo and redo script" % key,
         })
     return rows
 
@@ -450,7 +454,7 @@ def emit(reg):
         assert vals
         script = undo_script(spec, acc)
         lc = load_cases(spec, acc, rej)
-        assert len(lc) == 21, (r["id"], len(lc))  # the corpus text says 21 settings texts
+        assert len(lc) == 22, (r["id"], len(lc))  # the corpus text says 22 settings texts
         D.append("    {%s, %s, '%s', %s, %s," % (q(r["id"]), q(r["key"]), spec[2], q(default_text(spec)), q(r["token"] or "")))
         D.append("     {" + ", ".join(q(w) for w in (spec[4] if spec[2] == "c" else [])) + "},")
         D.append("     {" + ", ".join("{%s, %s}" % (q(a), q(c)) for a, c in acc) + "},")
