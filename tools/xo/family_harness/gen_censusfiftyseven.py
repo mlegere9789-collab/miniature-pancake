@@ -543,10 +543,16 @@ def emit(reg):
 def rows_json(rows):
     out = []
     for r in rows:
-        notes = "P2 census57 2026-12-31: test extra::%s in dino8-kernel/tests/extra/fam_censusfiftyseven_tests.cpp, tables from tools/xo/family_harness/gen_censusfiftyseven.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses %s all asserted; narrowed to %s, remainder in open row %s" % (
-            r["test"], ", ".join(sorted(r["clauses"])), r["op"], r["split"])
+        if r["spec"] is None:
+            oracle = "a Python model: the decimal number grammar, a unit table written from the public unit definitions (inch = 25.4 mm, foot = 12 inch) and IEEE double arithmetic" if r["suffix"] != "1336" else "a Python model: left to right sum of the column and value * 100 / total in IEEE double arithmetic"
+            tol = {"class": "EXACT", "threshold": "refusals and their reasons compared exactly; accepted results compared exactly with the oracle's double and within a relative 1e-9 (a 0.1 percent error in any unit factor or in the percentage formula is far outside)"}
+        else:
+            oracle = "a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal"
+            tol = tolerance()
+        notes = "P2 census57 2026-12-31: test extra::%s in dino8-kernel/tests/extra/fam_censusfiftyseven_tests.cpp, tables from tools/xo/family_harness/gen_censusfiftyseven.py (oracle: %s); clauses %s all asserted; narrowed to %s, remainder in open row %s" % (
+            r["test"], oracle, ", ".join(sorted(r["clauses"])), r["op"], r["split"])
         out.append({"id": r["id"], "split_id": r["split"], "test": "extra::" + r["test"], "program": "revit", "op": r["op"], "statement": r["statement"],
-                    "corpus": r["corpus"], "tolerance": tolerance(), "clauses": [{"id": c, "text": r["clauses"][c]} for c in sorted(r["clauses"])],
+                    "corpus": r["corpus"], "tolerance": tol, "clauses": [{"id": c, "text": r["clauses"][c]} for c in sorted(r["clauses"])],
                     "rest": r["rest"], "notes": notes})
     return out
 

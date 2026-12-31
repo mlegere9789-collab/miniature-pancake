@@ -1075,7 +1075,7 @@
   "corpus": "fam_censusfiftyseven_tests.cpp: 65 typed length texts (every unit, blanks, signs, exponents, overflow, wrong unit case and malformed numbers) with SI values computed by the Python oracle",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+   "threshold": "refusals and their reasons compared exactly; accepted results compared exactly with the oracle's double and within a relative 1e-9 (a 0.1 percent error in any unit factor or in the percentage formula is far outside)"
   },
   "clauses": [
    {
@@ -1088,7 +1088,7 @@
    }
   ],
   "rest": "how the reference application stores, displays and rounds length parameters, its unit settings and dialog, and its own file format",
-  "notes": "P2 census57 2026-12-31: test extra::FamCensusFiftySevenParameterTypeLength in dino8-kernel/tests/extra/fam_censusfiftyseven_tests.cpp, tables from tools/xo/family_harness/gen_censusfiftyseven.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2 all asserted; narrowed to the typed length value reader (ParseLength / ParseArea style: number with optional unit mm, cm, in, ft, m, result in SI), remainder in open row D8-REVIT-SPLITB-4127"
+  "notes": "P2 census57 2026-12-31: test extra::FamCensusFiftySevenParameterTypeLength in dino8-kernel/tests/extra/fam_censusfiftyseven_tests.cpp, tables from tools/xo/family_harness/gen_censusfiftyseven.py (oracle: a Python model: the decimal number grammar, a unit table written from the public unit definitions (inch = 25.4 mm, foot = 12 inch) and IEEE double arithmetic); clauses c1, c2 all asserted; narrowed to the typed length value reader (ParseLength / ParseArea style: number with optional unit mm, cm, in, ft, m, result in SI), remainder in open row D8-REVIT-SPLITB-4127"
  },
  {
   "id": "D8-REVIT-CENSUS-1184",
@@ -1100,7 +1100,7 @@
   "corpus": "fam_censusfiftyseven_tests.cpp: 62 typed area texts (every unit, blanks, signs, exponents, overflow, wrong unit case and malformed numbers) with SI values computed by the Python oracle",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+   "threshold": "refusals and their reasons compared exactly; accepted results compared exactly with the oracle's double and within a relative 1e-9 (a 0.1 percent error in any unit factor or in the percentage formula is far outside)"
   },
   "clauses": [
    {
@@ -1113,7 +1113,7 @@
    }
   ],
   "rest": "how the reference application stores, displays and rounds area parameters, its unit settings and dialog, and its own file format",
-  "notes": "P2 census57 2026-12-31: test extra::FamCensusFiftySevenParameterTypeArea in dino8-kernel/tests/extra/fam_censusfiftyseven_tests.cpp, tables from tools/xo/family_harness/gen_censusfiftyseven.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2 all asserted; narrowed to the typed area value reader (ParseLength / ParseArea style: number with optional unit mm2, cm2, in2, ft2, m2, result in SI), remainder in open row D8-REVIT-SPLITB-4128"
+  "notes": "P2 census57 2026-12-31: test extra::FamCensusFiftySevenParameterTypeArea in dino8-kernel/tests/extra/fam_censusfiftyseven_tests.cpp, tables from tools/xo/family_harness/gen_censusfiftyseven.py (oracle: a Python model: the decimal number grammar, a unit table written from the public unit definitions (inch = 25.4 mm, foot = 12 inch) and IEEE double arithmetic); clauses c1, c2 all asserted; narrowed to the typed area value reader (ParseLength / ParseArea style: number with optional unit mm2, cm2, in2, ft2, m2, result in SI), remainder in open row D8-REVIT-SPLITB-4128"
  },
  {
   "id": "D8-REVIT-CENSUS-1336",
@@ -1125,7 +1125,7 @@
   "corpus": "fam_censusfiftyseven_tests.cpp: 21 schedule columns, 15 accepted with percentages from the Python oracle and 6 refused",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+   "threshold": "refusals and their reasons compared exactly; accepted results compared exactly with the oracle's double and within a relative 1e-9 (a 0.1 percent error in any unit factor or in the percentage formula is far outside)"
   },
   "clauses": [
    {
@@ -1138,6 +1138,6 @@
    }
   ],
   "rest": "the reference application's own percentage field (which totals it uses, grouping and sorting effects, display format and rounding), and its file format",
-  "notes": "P2 census57 2026-12-31: test extra::FamCensusFiftySevenSchedulePercentage in dino8-kernel/tests/extra/fam_censusfiftyseven_tests.cpp, tables from tools/xo/family_harness/gen_censusfiftyseven.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2 all asserted; narrowed to the schedule column percentage (value times one hundred over the column total), remainder in open row D8-REVIT-SPLITB-4129"
+  "notes": "P2 census57 2026-12-31: test extra::FamCensusFiftySevenSchedulePercentage in dino8-kernel/tests/extra/fam_censusfiftyseven_tests.cpp, tables from tools/xo/family_harness/gen_censusfiftyseven.py (oracle: a Python model: left to right sum of the column and value * 100 / total in IEEE double arithmetic); clauses c1, c2 all asserted; narrowed to the schedule column percentage (value times one hundred over the column total), remainder in open row D8-REVIT-SPLITB-4129"
  }
 ]
