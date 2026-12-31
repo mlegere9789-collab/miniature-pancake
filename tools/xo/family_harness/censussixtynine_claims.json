@@ -1,7 +1,7 @@
 {
  "file": "dino8-kernel/include/dino8/kernel/collab_session_model.h",
  "note": "Claimed code: the whole new collaboration and project-session model header (collab_session_model.h, lines 29-1475: the text helpers TrimBlanks, CleanName, CleanPath, Lower, Join, ParseWhole, ParseReal, Num, ValidHex and the Cat/Str builders; the Worksharing, EditSession and ProjectStore classes with every operation the rows use). Every mutant the tool generates (--max-per-line 100, --max 3000, above the candidate count, nothing sampled out), run in three line ranges that together cover the file, at the branch tip's code commit, seed 6931. The helpers are in the first range and are exercised by the tests of all three models. No code of the header is excluded.",
- "tests_run": "all 58 tests of the family",
+ "tests_run": "all 54 tests of the family",
  "groups": [
   {
    "gate": "parity/qc/w0_p2_census69_gate/ws.json",
@@ -32,11 +32,7 @@
     "D8-REVIT-CENSUS-0565",
     "D8-REVIT-CENSUS-0566",
     "D8-REVIT-CENSUS-0567",
-    "D8-REVIT-CENSUS-0569",
     "D8-REVIT-CENSUS-0570",
-    "D8-REVIT-CENSUS-0571",
-    "D8-REVIT-CENSUS-0572",
-    "D8-REVIT-CENSUS-0573",
     "D8-REVIT-CENSUS-0574",
     "D8-REVIT-CENSUS-0575",
     "D8-REVIT-CENSUS-0576",

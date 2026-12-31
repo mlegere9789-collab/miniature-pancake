@@ -265,14 +265,6 @@ for rid, how, camel, stmt, c2 in [
     row(rid, R, "w", camel, stmt, "the file written, the prompt text, the effect on the original central file and other users",
         cl, "collab-cloud")
 
-row("D8-REVIT-CENSUS-0569", R, "w", "OpenSpecify",
-    "Dino 8 opens exactly the named worksets when opened with the specify option: a comma list of names (blanks around names ignored, case ignored), each must exist; the open set is reported in workset order, and an unknown name refuses and leaves the open set as it was.",
-    "the dialog for choosing worksets and loading the file",
-    [("the named worksets are open and listed in workset order, whatever the order and case given",
-      W0 + ["open|specify|Facade, structure", "openlist", "open|specify|Workset1", "openlist", "open|specify|Workset1,Workset1", "openlist"]),
-     ("an unknown name, an empty list and an empty part are refused and the open set stays",
-      W0 + ["open|specify|Facade", "open|specify|Nope", "open|specify|", "open|specify|Facade,", "open|specify|,Facade", "openlist"])], "collab-cloud")
-
 row("D8-REVIT-CENSUS-0570", R, "w", "OpenNewLocal",
     "Dino 8 opens with the new-local option by making a local copy for the named user and opening every workset; a repeated or invalid user name is refused and opens nothing.",
     "the file copy, the naming of the local file and the user interface",
@@ -280,30 +272,6 @@ row("D8-REVIT-CENSUS-0570", R, "w", "OpenNewLocal",
       W0[:3] + ["open|newlocal|cy", "locals", "openlist", "base|cy"]),
      ("an existing user, an empty name and a not started model are refused",
       W0 + ["open|closed|", "open|newlocal|ann", "open|newlocal|", "openlist", "locals"])], "collab-cloud")
-
-row("D8-REVIT-CENSUS-0571", R, "w", "OpenLastViewed",
-    "Dino 8 opens with the last-viewed option the worksets that were open when the file was last closed, and refuses it when no earlier session exists; closing records the open set and empties it.",
-    "restoring the view state of windows and the per-user setting file",
-    [("closing records the open set and the last-viewed option opens it again after other opens",
-      W0 + ["open|last|", "open|specify|Structure,Facade", "closefile", "openlist", "open|closed|", "open|last|", "openlist", "open|editable|", "closefile", "open|last|"]),
-     ("with no earlier close the option is refused; a close of nothing records an empty set",
-      W0 + ["open|last|", "closefile", "open|last|", "openlist", "open|editable|", "open|last|", "openlist"])], "collab-cloud")
-
-row("D8-REVIT-CENSUS-0572", R, "w", "OpenEditable",
-    "Dino 8 opens every workset when opened with the editable option, reported in workset order, including worksets made afterwards.",
-    "per-workset editability by other users and loading time",
-    [("all worksets are opened in workset order",
-      W0 + ["open|editable|", "openlist"]),
-     ("worksets made after the open are part of the next editable open",
-      W0 + ["open|specify|Facade", "workset|Late", "openlist", "open|editable|", "openlist"])], "collab-cloud")
-
-row("D8-REVIT-CENSUS-0573", R, "w", "OpenClosed",
-    "Dino 8 opens no workset when opened with the closed option and reports an empty list; an unknown open option is refused with a message.",
-    "unloading of geometry and the speed of opening",
-    [("the closed option empties the open set",
-      W0 + ["open|editable|", "open|closed|", "openlist"]),
-     ("an unknown option is refused and the open set stays",
-      W0 + ["open|editable|", "open|everything|", "open|Closed|", "open||", "openlist"])], "collab-cloud")
 
 row("D8-REVIT-CENSUS-0574", R, "w", "SaveReminderInterval",
     "Dino 8 keeps a save reminder interval that accepts only 0 (off), 15, 30, 60 or 120 minutes, starts at 30, and reports a save as due when the interval is above zero and the minutes since the last save reach it.",

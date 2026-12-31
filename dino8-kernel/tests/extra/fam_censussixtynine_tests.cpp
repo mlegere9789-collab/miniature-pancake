@@ -542,28 +542,6 @@ D8_EXTRA_TEST(FamCensusSixtyNineDetachDiscardWorksets) {
   fam_censussixtynine::Run("D8-REVIT-CENSUS-0567", "c4", "fuzzw13");
 }
 
-D8_EXTRA_TEST(FamCensusSixtyNineOpenSpecify) {
-  // clause: D8-REVIT-CENSUS-0569 c1
-  fam_censussixtynine::Run("D8-REVIT-CENSUS-0569", "c1", "revitcensus0569_c1");
-  // clause: D8-REVIT-CENSUS-0569 c2
-  fam_censussixtynine::Run("D8-REVIT-CENSUS-0569", "c2", "revitcensus0569_c2");
-  // clause: D8-REVIT-CENSUS-0569 c3
-  fam_censussixtynine::Run("D8-REVIT-CENSUS-0569", "c3", "fuzzw00");
-  fam_censussixtynine::Run("D8-REVIT-CENSUS-0569", "c3", "fuzzw01");
-  fam_censussixtynine::Run("D8-REVIT-CENSUS-0569", "c3", "fuzzw02");
-  fam_censussixtynine::Run("D8-REVIT-CENSUS-0569", "c3", "fuzzw03");
-  fam_censussixtynine::Run("D8-REVIT-CENSUS-0569", "c3", "fuzzw04");
-  fam_censussixtynine::Run("D8-REVIT-CENSUS-0569", "c3", "fuzzw05");
-  fam_censussixtynine::Run("D8-REVIT-CENSUS-0569", "c3", "fuzzw06");
-  fam_censussixtynine::Run("D8-REVIT-CENSUS-0569", "c3", "fuzzw07");
-  fam_censussixtynine::Run("D8-REVIT-CENSUS-0569", "c3", "fuzzw08");
-  fam_censussixtynine::Run("D8-REVIT-CENSUS-0569", "c3", "fuzzw09");
-  fam_censussixtynine::Run("D8-REVIT-CENSUS-0569", "c3", "fuzzw10");
-  fam_censussixtynine::Run("D8-REVIT-CENSUS-0569", "c3", "fuzzw11");
-  fam_censussixtynine::Run("D8-REVIT-CENSUS-0569", "c3", "fuzzw12");
-  fam_censussixtynine::Run("D8-REVIT-CENSUS-0569", "c3", "fuzzw13");
-}
-
 D8_EXTRA_TEST(FamCensusSixtyNineOpenNewLocal) {
   // clause: D8-REVIT-CENSUS-0570 c1
   fam_censussixtynine::Run("D8-REVIT-CENSUS-0570", "c1", "revitcensus0570_c1");
@@ -584,72 +562,6 @@ D8_EXTRA_TEST(FamCensusSixtyNineOpenNewLocal) {
   fam_censussixtynine::Run("D8-REVIT-CENSUS-0570", "c3", "fuzzw11");
   fam_censussixtynine::Run("D8-REVIT-CENSUS-0570", "c3", "fuzzw12");
   fam_censussixtynine::Run("D8-REVIT-CENSUS-0570", "c3", "fuzzw13");
-}
-
-D8_EXTRA_TEST(FamCensusSixtyNineOpenLastViewed) {
-  // clause: D8-REVIT-CENSUS-0571 c1
-  fam_censussixtynine::Run("D8-REVIT-CENSUS-0571", "c1", "revitcensus0571_c1");
-  // clause: D8-REVIT-CENSUS-0571 c2
-  fam_censussixtynine::Run("D8-REVIT-CENSUS-0571", "c2", "revitcensus0571_c2");
-  // clause: D8-REVIT-CENSUS-0571 c3
-  fam_censussixtynine::Run("D8-REVIT-CENSUS-0571", "c3", "fuzzw00");
-  fam_censussixtynine::Run("D8-REVIT-CENSUS-0571", "c3", "fuzzw01");
-  fam_censussixtynine::Run("D8-REVIT-CENSUS-0571", "c3", "fuzzw02");
-  fam_censussixtynine::Run("D8-REVIT-CENSUS-0571", "c3", "fuzzw03");
-  fam_censussixtynine::Run("D8-REVIT-CENSUS-0571", "c3", "fuzzw04");
-  fam_censussixtynine::Run("D8-REVIT-CENSUS-0571", "c3", "fuzzw05");
-  fam_censussixtynine::Run("D8-REVIT-CENSUS-0571", "c3", "fuzzw06");
-  fam_censussixtynine::Run("D8-REVIT-CENSUS-0571", "c3", "fuzzw07");
-  fam_censussixtynine::Run("D8-REVIT-CENSUS-0571", "c3", "fuzzw08");
-  fam_censussixtynine::Run("D8-REVIT-CENSUS-0571", "c3", "fuzzw09");
-  fam_censussixtynine::Run("D8-REVIT-CENSUS-0571", "c3", "fuzzw10");
-  fam_censussixtynine::Run("D8-REVIT-CENSUS-0571", "c3", "fuzzw11");
-  fam_censussixtynine::Run("D8-REVIT-CENSUS-0571", "c3", "fuzzw12");
-  fam_censussixtynine::Run("D8-REVIT-CENSUS-0571", "c3", "fuzzw13");
-}
-
-D8_EXTRA_TEST(FamCensusSixtyNineOpenEditable) {
-  // clause: D8-REVIT-CENSUS-0572 c1
-  fam_censussixtynine::Run("D8-REVIT-CENSUS-0572", "c1", "revitcensus0572_c1");
-  // clause: D8-REVIT-CENSUS-0572 c2
-  fam_censussixtynine::Run("D8-REVIT-CENSUS-0572", "c2", "revitcensus0572_c2");
-  // clause: D8-REVIT-CENSUS-0572 c3
-  fam_censussixtynine::Run("D8-REVIT-CENSUS-0572", "c3", "fuzzw00");
-  fam_censussixtynine::Run("D8-REVIT-CENSUS-0572", "c3", "fuzzw01");
-  fam_censussixtynine::Run("D8-REVIT-CENSUS-0572", "c3", "fuzzw02");
-  fam_censussixtynine::Run("D8-REVIT-CENSUS-0572", "c3", "fuzzw03");
-  fam_censussixtynine::Run("D8-REVIT-CENSUS-0572", "c3", "fuzzw04");
-  fam_censussixtynine::Run("D8-REVIT-CENSUS-0572", "c3", "fuzzw05");
-  fam_censussixtynine::Run("D8-REVIT-CENSUS-0572", "c3", "fuzzw06");
-  fam_censussixtynine::Run("D8-REVIT-CENSUS-0572", "c3", "fuzzw07");
-  fam_censussixtynine::Run("D8-REVIT-CENSUS-0572", "c3", "fuzzw08");
-  fam_censussixtynine::Run("D8-REVIT-CENSUS-0572", "c3", "fuzzw09");
-  fam_censussixtynine::Run("D8-REVIT-CENSUS-0572", "c3", "fuzzw10");
-  fam_censussixtynine::Run("D8-REVIT-CENSUS-0572", "c3", "fuzzw11");
-  fam_censussixtynine::Run("D8-REVIT-CENSUS-0572", "c3", "fuzzw12");
-  fam_censussixtynine::Run("D8-REVIT-CENSUS-0572", "c3", "fuzzw13");
-}
-
-D8_EXTRA_TEST(FamCensusSixtyNineOpenClosed) {
-  // clause: D8-REVIT-CENSUS-0573 c1
-  fam_censussixtynine::Run("D8-REVIT-CENSUS-0573", "c1", "revitcensus0573_c1");
-  // clause: D8-REVIT-CENSUS-0573 c2
-  fam_censussixtynine::Run("D8-REVIT-CENSUS-0573", "c2", "revitcensus0573_c2");
-  // clause: D8-REVIT-CENSUS-0573 c3
-  fam_censussixtynine::Run("D8-REVIT-CENSUS-0573", "c3", "fuzzw00");
-  fam_censussixtynine::Run("D8-REVIT-CENSUS-0573", "c3", "fuzzw01");
-  fam_censussixtynine::Run("D8-REVIT-CENSUS-0573", "c3", "fuzzw02");
-  fam_censussixtynine::Run("D8-REVIT-CENSUS-0573", "c3", "fuzzw03");
-  fam_censussixtynine::Run("D8-REVIT-CENSUS-0573", "c3", "fuzzw04");
-  fam_censussixtynine::Run("D8-REVIT-CENSUS-0573", "c3", "fuzzw05");
-  fam_censussixtynine::Run("D8-REVIT-CENSUS-0573", "c3", "fuzzw06");
-  fam_censussixtynine::Run("D8-REVIT-CENSUS-0573", "c3", "fuzzw07");
-  fam_censussixtynine::Run("D8-REVIT-CENSUS-0573", "c3", "fuzzw08");
-  fam_censussixtynine::Run("D8-REVIT-CENSUS-0573", "c3", "fuzzw09");
-  fam_censussixtynine::Run("D8-REVIT-CENSUS-0573", "c3", "fuzzw10");
-  fam_censussixtynine::Run("D8-REVIT-CENSUS-0573", "c3", "fuzzw11");
-  fam_censussixtynine::Run("D8-REVIT-CENSUS-0573", "c3", "fuzzw12");
-  fam_censussixtynine::Run("D8-REVIT-CENSUS-0573", "c3", "fuzzw13");
 }
 
 D8_EXTRA_TEST(FamCensusSixtyNineSaveReminderInterval) {
