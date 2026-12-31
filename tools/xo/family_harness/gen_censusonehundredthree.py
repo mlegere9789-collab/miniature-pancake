@@ -459,6 +459,19 @@ with_cases("D8-ARCHICAD-CENSUS-0600", EXTRA_POLY)
 with_cases("D8-ARCHICAD-CENSUS-0107", EXTRA_MORPH)
 
 
+UNIT = "poly_new 0 0 1 0 1 1 0 1"
+MUNIT = [UNIT, "morph_new 1 0 3"]
+with_cases("D8-ARCHICAD-CENSUS-0607", [S(UNIT, "move_edge 1 %d %d" % (i, d)) for i in (1, 2, 3, 4) for d in (1, 2, -1)] + [S("poly_new 0 0 3 0 0 1", "move_edge 1 3 -2"), S("poly_new 0 0 3 0 0 1", "move_edge 1 3 -3"), S("poly_new 0 0 3 0 0 1", "move_edge 1 3 -1")])
+with_cases("D8-ARCHICAD-CENSUS-0102", [S(MUNIT, "pull_face 1 s%d 1" % i) for i in (1, 2, 3, 4)])
+with_cases("D8-ARCHICAD-CENSUS-0104", [S(MUNIT, "offset_face 1 s%d %d" % (i, d)) for i in (1, 2, 3, 4) for d in (1, -1)])
+with_cases("D8-ARCHICAD-CENSUS-0605", [S(UNIT, "chamfer 1 %d 1" % i) for i in (1, 2, 3, 4)] + [S(RC, "chamfer 1 1 20"), S(RC, "chamfer 1 1 19"), S(RC, "chamfer 1 1 21"), S(RC, "chamfer 1 2 21"), S(RC, "chamfer 1 2 19"), S(RC, "chamfer 1 4 19"), S(RC, "chamfer 1 4 20"), S(RC, "chamfer 1 3 20"), S(RC, "chamfer 1 3 19")])
+with_cases("D8-ARCHICAD-CENSUS-0600", [S("poly_new 0 0 1 0 0 1"), S("poly_new 0 0 0 1 1 0"), S("poly_new 0 0 0 1 1 0", "delete_node 1 1")])
+with_cases("D8-ARCHICAD-CENSUS-0026", [S(SELSQ, "profile_create 09azAZ_-"), S(SELSQ, "profile_create 9"), S(SELSQ, "profile_create Z"), S(SELSQ, "profile_create z"), S(SELSQ, "profile_create A"), S(SELSQ, "profile_create a"), S(SELSQ, "profile_create 0")])
+with_cases("D8-ARCHICAD-CENSUS-0154", [S("window_new 0 -50 100 -50 -10 -50"), S("window_new 0 -50 100 -50 110 -50"), S("window_new 0 -50 100 -50 0 -50"), S("window_new 0 -50 100 -50 100 -50"), S("window_new -50 0 -50 100 -50 -10"),
+                                       S("window_new -50 0 -50 100 -50 110"), S("window_new -50 0 -50 100 -60 0"), S("window_new 0 50 100 50 -10 50"), S("window_new 0 50 100 50 110 50"), S("window_new 50 0 50 100 50 -10"), S("window_new 50 0 50 100 50 110"),
+                                       S("window_new 0 -50 -100 -50 -110 -50"), S("window_new 0 -50 -100 -50 10 -50"), S("window_new -50 0 -50 -100 -50 10"), S("window_new -50 0 -50 -100 -50 -110")])
+
+
 # ------------------------------------------------------------------------------------------------------------------------------ run the oracle
 def run_case(lines):
     m = O.Model()

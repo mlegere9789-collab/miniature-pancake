@@ -7,7 +7,7 @@
   "statement": "Dino 8 keeps the Delete Node (Pet Palette > Polygon) feature as the command delete_node of its geometry edit model: it removes node i of polygon p (the edge that joins its neighbours is straight), refused for a polygon with 3 nodes, a node or polygon that does not exist, or when the area would be zero or negative; it answers the new doubled area, in one undo step; it takes only the declared arguments and refuses every other call with a message that starts with the command name, leaving the document and the undo list as they were.",
   "split_id": "D8-ARCHICAD-SPLITB-2411",
   "rest": "oblique-edge intersections, curved-edge fitting and the reference program's polygon repair",
-  "corpus": "fam_censusonehundredthree_tests.cpp: 264 scripted calls of the model command delete_node and its setup (accepted, refused, undone, redone) replayed against the independent model's texts",
+  "corpus": "fam_censusonehundredthree_tests.cpp: 268 scripted calls of the model command delete_node and its setup (accepted, refused, undone, redone) replayed against the independent model's texts",
   "tolerance": {
    "class": "EXACT",
    "threshold": "document texts, refusal messages and depths compared exactly"
@@ -65,7 +65,7 @@
   "statement": "Dino 8 keeps the Pet Palette Move Edge (Pet Palette > Polygon) feature as the command move_edge of its geometry edit model: it shifts a horizontal or vertical edge i of polygon p by d perpendicular to itself (a positive d moves it outward, a negative one inward; both end nodes move), refused for d = 0, an oblique edge, a missing edge or polygon, a coordinate beyond 99999, or a result whose doubled area is zero or negative; it answers the new doubled area, in one undo step; it takes only the declared arguments and refuses every other call with a message that starts with the command name, leaving the document and the undo list as they were.",
   "split_id": "D8-ARCHICAD-SPLITB-2413",
   "rest": "oblique edges, the reference program's neighbour-edge adjustment and its drag preview",
-  "corpus": "fam_censusonehundredthree_tests.cpp: 215 scripted calls of the model command move_edge and its setup (accepted, refused, undone, redone) replayed against the independent model's texts",
+  "corpus": "fam_censusonehundredthree_tests.cpp: 245 scripted calls of the model command move_edge and its setup (accepted, refused, undone, redone) replayed against the independent model's texts",
   "tolerance": {
    "class": "EXACT",
    "threshold": "document texts, refusal messages and depths compared exactly"
@@ -94,7 +94,7 @@
   "statement": "Dino 8 keeps the Polygon Corner Chamfer (Pet Palette > Polygon) feature as the command chamfer of its geometry edit model: it cuts a right-angle corner (node i of polygon p, both edges horizontal or vertical and straight) by the distance d along both edges, replacing the node by two, refused unless 0 < d < both edge lengths, for any other node, for a twelfth node being exceeded, or a missing node or polygon; it answers the new doubled area (a convex corner loses d squared), in one undo step; it takes only the declared arguments and refuses every other call with a message that starts with the command name, leaving the document and the undo list as they were.",
   "split_id": "D8-ARCHICAD-SPLITB-2414",
   "rest": "chamfers of oblique corners, rounded corners and the reference program's preview",
-  "corpus": "fam_censusonehundredthree_tests.cpp: 253 scripted calls of the model command chamfer and its setup (accepted, refused, undone, redone) replayed against the independent model's texts",
+  "corpus": "fam_censusonehundredthree_tests.cpp: 279 scripted calls of the model command chamfer and its setup (accepted, refused, undone, redone) replayed against the independent model's texts",
   "tolerance": {
    "class": "EXACT",
    "threshold": "document texts, refusal messages and depths compared exactly"
@@ -152,7 +152,7 @@
   "statement": "Dino 8 keeps the Pull Face (Morph Tool) feature as the command pull_face of its geometry edit model: it moves a face of prism m (top, bottom, or side s<N> that is a horizontal or vertical outline edge) outward by a whole number d of at least 1, refused for any other face, a distance below 1, a coordinate beyond 99999, or a missing prism, and answers the new doubled volume (outline doubled area times height), in one undo step; it takes only the declared arguments and refuses every other call with a message that starts with the command name, leaving the document and the undo list as they were.",
   "split_id": "D8-ARCHICAD-SPLITB-2416",
   "rest": "pulling by a drawn path, new faces from oblique pulls and the reference program's preview of the pulled solid",
-  "corpus": "fam_censusonehundredthree_tests.cpp: 315 scripted calls of the model command pull_face and its setup (accepted, refused, undone, redone) replayed against the independent model's texts",
+  "corpus": "fam_censusonehundredthree_tests.cpp: 327 scripted calls of the model command pull_face and its setup (accepted, refused, undone, redone) replayed against the independent model's texts",
   "tolerance": {
    "class": "EXACT",
    "threshold": "document texts, refusal messages and depths compared exactly"
@@ -181,7 +181,7 @@
   "statement": "Dino 8 keeps the Offset Face (Morph Tool) feature as the command offset_face of its geometry edit model: it moves a face of prism m (top, bottom, or side s<N> that is a horizontal or vertical outline edge) along its outward normal by a whole number d that is not 0 (a negative d moves it inward), refused for a distance of 0, a prism that would lose its height or its area, a coordinate beyond 99999, any other face, or a missing prism, and answers the new doubled volume, in one undo step; it takes only the declared arguments and refuses every other call with a message that starts with the command name, leaving the document and the undo list as they were.",
   "split_id": "D8-ARCHICAD-SPLITB-2417",
   "rest": "offsetting faces that are not axis-parallel, offsets with a drawn reference and the reference program's preview",
-  "corpus": "fam_censusonehundredthree_tests.cpp: 332 scripted calls of the model command offset_face and its setup (accepted, refused, undone, redone) replayed against the independent model's texts",
+  "corpus": "fam_censusonehundredthree_tests.cpp: 356 scripted calls of the model command offset_face and its setup (accepted, refused, undone, redone) replayed against the independent model's texts",
   "tolerance": {
    "class": "EXACT",
    "threshold": "document texts, refusal messages and depths compared exactly"
@@ -326,7 +326,7 @@
   "statement": "Dino 8 keeps the Window Orientation Flip (Door and Window Tool) feature as the command window_flip of its geometry edit model: it mirrors window k across the centre line of its horizontal or vertical wall (the coordinate across the wall becomes twice the wall's coordinate minus its own, the one along the wall stays) and toggles its flipped flag, so a second flip restores it, refused for a missing window, a malformed number, or a mirrored coordinate beyond 99999 in absolute value; it answers the new position and flag, in one undo step; it takes only the declared arguments and refuses every other call with a message that starts with the command name, leaving the document and the undo list as they were.",
   "split_id": "D8-ARCHICAD-SPLITB-2422",
   "rest": "walls that are not axis-parallel, reveal and hinge handling and the reference program's door swing",
-  "corpus": "fam_censusonehundredthree_tests.cpp: 196 scripted calls of the model command window_flip and its setup (accepted, refused, undone, redone) replayed against the independent model's texts",
+  "corpus": "fam_censusonehundredthree_tests.cpp: 211 scripted calls of the model command window_flip and its setup (accepted, refused, undone, redone) replayed against the independent model's texts",
   "tolerance": {
    "class": "EXACT",
    "threshold": "document texts, refusal messages and depths compared exactly"
@@ -355,7 +355,7 @@
   "statement": "Dino 8 keeps the Create Profile from Selection (Design) feature as the command profile_create of its geometry edit model: it stores the outline of the selected polygon (nodes and edge bulges, in the polygon's order) as a profile with the given name (1 to 32 letters, digits, underscore or minus; no two names equal ignoring letter case), refused when no polygon is selected, the name is malformed or taken, or the argument count is wrong; it answers the name and the doubled area, in one undo step; select is not an undo step; it takes only the declared arguments and refuses every other call with a message that starts with the command name, leaving the document and the undo list as they were.",
   "split_id": "D8-ARCHICAD-SPLITB-2423",
   "rest": "profiles with holes, the profile manager's library, preview and the reference program's complex-profile file",
-  "corpus": "fam_censusonehundredthree_tests.cpp: 279 scripted calls of the model command profile_create and its setup (accepted, refused, undone, redone) replayed against the independent model's texts",
+  "corpus": "fam_censusonehundredthree_tests.cpp: 300 scripted calls of the model command profile_create and its setup (accepted, refused, undone, redone) replayed against the independent model's texts",
   "tolerance": {
    "class": "EXACT",
    "threshold": "document texts, refusal messages and depths compared exactly"

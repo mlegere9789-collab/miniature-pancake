@@ -7,6 +7,7 @@
 // All coordinates are whole numbers with an absolute value of at most 99999, so every area and volume stays far from overflow.
 
 #include <algorithm>
+#include <array>
 #include <cstdlib>
 #include <string>
 #include <utility>
@@ -35,7 +36,7 @@ struct Morph {
 };
 struct Mesh {
   int id = 0;
-  std::vector<long long> p;   // x y z per point
+  std::vector<std::array<long long, 3>> p;   // x y z per point
 };
 struct Window {
   int id = 0;
@@ -64,8 +65,8 @@ constexpr long long kLimit = 99999;
 constexpr int kMaxNodes = 12;
 constexpr long long kViewW = 1000, kViewH = 600;
 
+// On failure the value of 'out' is not set; every caller reads it only after a success.
 inline bool ParseInt(const std::string& t, long long& out) {
-  out = 0;
   size_t i = (!t.empty() && t[0] == '-') ? 1 : 0;
   if (i >= t.size() || t.size() - i > 9) return false;
   for (size_t k = i; k < t.size(); ++k)
@@ -91,7 +92,7 @@ inline long long Gcd(long long a, long long b) {
     a = b;
     b = t;
   }
-  return a < 0 ? -a : a;
+  return a;
 }
 inline std::string Fraction(long long n, long long d) {
   const long long g = Gcd(n, d);
@@ -135,9 +136,9 @@ inline std::string DumpState(const State& s) {
   for (const Mesh& m : s.meshes) {
     std::string pts;
     long long zsum = 0;
-    for (size_t i = 0; i + 2 < m.p.size(); i += 3) {
-      pts += (i ? ";" : "") + std::to_string(m.p[i]) + "," + std::to_string(m.p[i + 1]) + "," + std::to_string(m.p[i + 2]);
-      zsum += m.p[i + 2];
+    for (const std::array<long long, 3>& q : m.p) {
+      pts += (pts.empty() ? "" : ";") + std::to_string(q[0]) + "," + std::to_string(q[1]) + "," + std::to_string(q[2]);
+      zsum += q[2];
     }
     o += "mesh " + std::to_string(m.id) + " pts=" + pts + " zsum=" + std::to_string(zsum) + "\n";
   }
@@ -198,24 +199,19 @@ class Document {
     undo_.push_back(before);
     redo_.clear();
   }
-  Poly* FindPoly(int id) {
-    for (Poly& p : s_.polys)
-      if (p.id == id) return &p;
-    return nullptr;
+  Poly* FindPoly(long long id) {
+    const auto it = std::find_if(s_.polys.begin(), s_.polys.end(), [id](const Poly& p) { return p.id == id; });
+    return it == s_.polys.end() ? nullptr : &*it;
   }
-  Morph* FindMorph(int id) {
-    for (Morph& m : s_.morphs)
-      if (m.id == id) return &m;
-    return nullptr;
+  Morph* FindMorph(long long id) {
+    const auto it = std::find_if(s_.morphs.begin(), s_.morphs.end(), [id](const Morph& m) { return m.id == id; });
+    return it == s_.morphs.end() ? nullptr : &*it;
   }
   bool KeepSelection() const {
-    for (const Poly& p : s_.polys)
-      if (p.id == sel_) return true;
-    return false;
+    return std::any_of(s_.polys.begin(), s_.polys.end(), [this](const Poly& p) { return p.id == sel_; });
   }
-  // Numbers: all words from 'from' on must be whole numbers.
+  // Numbers: all words from 'from' on must be whole numbers; 'out' must be empty.
   static bool Nums(const std::vector<std::string>& w, size_t from, std::vector<long long>& out) {
-    out.clear();
     for (size_t i = from; i < w.size(); ++i) {
       long long v;
       if (!ParseInt(w[i], v)) return false;
@@ -229,23 +225,32 @@ class Document {
     dx = b.first - a.first;
     dy = b.second - a.second;
     if ((dx != 0) == (dy != 0)) return false;
-    len = std::llabs(dx + dy);
+    len = std::llabs(dx) + std::llabs(dy);
     return true;
   }
-  // Moves edge i outward (to the right of its direction) by d; false when it leaves the range or the polygon loses its area.
-  static const char* ShiftEdge(std::vector<Pt>& v, size_t i, long long d) {
+  // Moves edge i outward (to the right of its direction) by d; on failure 'why' says why and v is unchanged.
+  static bool ShiftEdge(std::vector<Pt>& v, size_t i, long long d, std::string& why) {
     long long dx, dy, len;
-    if (!EdgeAxis(v, i, dx, dy, len)) return "edge is not horizontal or vertical";
+    if (!EdgeAxis(v, i, dx, dy, len)) {
+      why = "edge is not horizontal or vertical";
+      return false;
+    }
     std::vector<Pt> r = v;
     const long long nx = Sign(dy) * d, ny = -Sign(dx) * d;
     for (size_t k : {i, (i + 1) % v.size()}) {
       r[k].first += nx;
       r[k].second += ny;
-      if (!InRange(r[k].first) || !InRange(r[k].second)) return "coordinate out of range";
+      if (!InRange(r[k].first) || !InRange(r[k].second)) {
+        why = "coordinate out of range";
+        return false;
+      }
     }
-    if (Area2(r) <= 0) return "the polygon would lose its area";
+    if (Area2(r) <= 0) {
+      why = "the polygon would lose its area";
+      return false;
+    }
     v = r;
-    return nullptr;
+    return true;
   }
 
   Reply Dispatch(const std::string& cmd, const std::vector<std::string>& w) {
@@ -268,7 +273,7 @@ class Document {
       }
       long long id;
       if (!ParseInt(w[0], id)) return Fail(cmd, "bad number");
-      if (id < 1 || id > 999999999 || !FindPoly(static_cast<int>(id))) return Fail(cmd, "no such polygon");
+      if (!FindPoly(id)) return Fail(cmd, "no such polygon");
       sel_ = static_cast<int>(id);
       return Done(cmd, std::to_string(sel_));
     }
@@ -313,20 +318,18 @@ class Document {
       hist_.pop_back();
       return Done(cmd, ViewText());
     }
-    // fit_window and fit_selection
-    long long lo_x = 0, hi_x = 0, lo_y = 0, hi_y = 0;
-    bool any = false;
-    for (const Poly& p : s_.polys) {
-      if (cmd == "fit_selection" && p.id != sel_) continue;
-      for (const Pt& q : p.v) {
-        if (!any || q.first < lo_x) lo_x = q.first;
-        if (!any || q.first > hi_x) hi_x = q.first;
-        if (!any || q.second < lo_y) lo_y = q.second;
-        if (!any || q.second > hi_y) hi_y = q.second;
-        any = true;
-      }
+    // fit_window and fit_selection: the nodes of all polygons, or of the selected one
+    std::vector<Pt> nodes;
+    for (const Poly& p : s_.polys)
+      if (cmd == "fit_window" || p.id == sel_) nodes.insert(nodes.end(), p.v.begin(), p.v.end());
+    if (nodes.empty()) return Fail(cmd, cmd == "fit_selection" ? "nothing selected" : "nothing to fit");
+    long long lo_x = nodes[0].first, hi_x = lo_x, lo_y = nodes[0].second, hi_y = lo_y;
+    for (const Pt& q : nodes) {
+      lo_x = std::min(lo_x, q.first);
+      hi_x = std::max(hi_x, q.first);
+      lo_y = std::min(lo_y, q.second);
+      hi_y = std::max(hi_y, q.second);
     }
-    if (!any) return Fail(cmd, cmd == "fit_selection" ? "nothing selected" : "nothing to fit");
     const long long ww = hi_x - lo_x, hh = hi_y - lo_y;
     long long num = kViewW, den = ww;
     if (kViewH * ww < kViewW * hh) {
@@ -341,18 +344,19 @@ class Document {
   std::string ViewText() const { return "centre2 " + std::to_string(view_.cx2) + " " + std::to_string(view_.cy2) + " zoom " + Fraction(view_.num, view_.den); }
 
   Reply PolyNew(const std::string& cmd, const std::vector<std::string>& w) {
-    if (w.size() % 2 != 0 || w.size() < 6 || w.size() > 2 * kMaxNodes) return Fail(cmd, "needs 3 to 12 nodes as pairs of numbers");
+    const size_t count = w.size() / 2;
+    if (w.size() % 2 != 0 || count < 3 || count > static_cast<size_t>(kMaxNodes)) return Fail(cmd, "needs 3 to 12 nodes as pairs of numbers");
     std::vector<long long> n;
     if (!Nums(w, 0, n)) return Fail(cmd, "bad number");
     Poly p;
-    for (size_t i = 0; i < n.size(); i += 2) {
-      if (!InRange(n[i]) || !InRange(n[i + 1])) return Fail(cmd, "coordinate out of range");
-      p.v.push_back({n[i], n[i + 1]});
+    for (size_t i = 0; i < count; ++i) {
+      if (!InRange(n[2 * i]) || !InRange(n[2 * i + 1])) return Fail(cmd, "coordinate out of range");
+      p.v.push_back({n[2 * i], n[2 * i + 1]});
     }
     const long long a = Area2(p.v);
     if (a == 0) return Fail(cmd, "the polygon has no area");
     if (a < 0) std::reverse(p.v.begin(), p.v.end());
-    p.bulge.assign(p.v.size(), 0);
+    p.bulge.assign(count, 0);
     p.id = s_.next_poly;
     Record(s_);
     ++s_.next_poly;
@@ -361,18 +365,19 @@ class Document {
   }
 
   Reply MeshNew(const std::string& cmd, const std::vector<std::string>& w) {
-    if (w.size() % 3 != 0 || w.size() < 9 || w.size() > 3 * kMaxNodes) return Fail(cmd, "needs 3 to 12 points as triples of numbers");
+    const size_t count = w.size() / 3;
+    if (w.size() % 3 != 0 || count < 3 || count > static_cast<size_t>(kMaxNodes)) return Fail(cmd, "needs 3 to 12 points as triples of numbers");
     std::vector<long long> n;
     if (!Nums(w, 0, n)) return Fail(cmd, "bad number");
     for (long long a : n)
       if (!InRange(a)) return Fail(cmd, "coordinate out of range");
     Mesh m;
     m.id = s_.next_mesh;
-    m.p = n;
+    for (size_t i = 0; i < count; ++i) m.p.push_back({n[3 * i], n[3 * i + 1], n[3 * i + 2]});
     Record(s_);
     ++s_.next_mesh;
     s_.meshes.push_back(m);
-    return Done(cmd, "mesh " + std::to_string(m.id) + " points " + std::to_string(n.size() / 3));
+    return Done(cmd, "mesh " + std::to_string(m.id) + " points " + std::to_string(count));
   }
 
   Reply WindowNew(const std::string& cmd, const std::vector<std::string>& w) {
@@ -402,23 +407,20 @@ class Document {
     if (w.size() != 1) return Fail(cmd, "needs one window number");
     long long id;
     if (!ParseInt(w[0], id)) return Fail(cmd, "bad number");
-    for (Window& k : s_.windows) {
-      if (k.id != id) continue;
-      Pt r = k.at;
-      if (k.a.second == k.b.second)
-        r.second = 2 * k.a.second - k.at.second;
-      else
-        r.first = 2 * k.a.first - k.at.first;
-      if (!InRange(r.first) || !InRange(r.second)) return Fail(cmd, "coordinate out of range");
-      Record(s_);
-      Window* t = nullptr;
-      for (Window& q : s_.windows)
-        if (q.id == id) t = &q;
-      t->at = r;
-      t->flipped ^= 1;
-      return Done(cmd, "at " + std::to_string(r.first) + " " + std::to_string(r.second) + " flipped " + std::to_string(t->flipped));
-    }
-    return Fail(cmd, "no such window");
+    const auto it = std::find_if(s_.windows.begin(), s_.windows.end(), [id](const Window& k) { return k.id == id; });
+    if (it == s_.windows.end()) return Fail(cmd, "no such window");
+    Pt r = it->at;
+    if (it->a.second == it->b.second)
+      r.second = 2 * it->a.second - it->at.second;
+    else
+      r.first = 2 * it->a.first - it->at.first;
+    if (!InRange(r.first) || !InRange(r.second)) return Fail(cmd, "coordinate out of range");
+    const size_t index = static_cast<size_t>(it - s_.windows.begin());
+    Record(s_);
+    Window& t = s_.windows[index];
+    t.at = r;
+    t.flipped ^= 1;
+    return Done(cmd, "at " + std::to_string(r.first) + " " + std::to_string(r.second) + " flipped " + std::to_string(t.flipped));
   }
 
   Reply OriginCmd(const std::string& cmd, const std::vector<std::string>& w) {
@@ -450,38 +452,35 @@ class Document {
     p.name = w[0];
     p.v = src->v;
     p.bulge = src->bulge;
-    const long long a = Area2(p.v);
     Record(s_);
     s_.profiles.push_back(p);
-    return Done(cmd, p.name + " area2 " + std::to_string(a));
+    return Done(cmd, p.name + " area2 " + std::to_string(Area2(p.v)));
   }
 
   Reply MeshDelete(const std::string& cmd, const std::vector<std::string>& w) {
     if (w.size() < 2) return Fail(cmd, "needs a mesh number and point numbers");
     std::vector<long long> n;
     if (!Nums(w, 0, n)) return Fail(cmd, "bad number");
-    Mesh* m = nullptr;
-    for (Mesh& q : s_.meshes)
-      if (q.id == n[0]) m = &q;
-    if (!m) return Fail(cmd, "no such mesh");
-    const size_t count = m->p.size() / 3;
-    std::vector<char> gone(count, 0);
+    const auto it = std::find_if(s_.meshes.begin(), s_.meshes.end(), [&n](const Mesh& m) { return m.id == n[0]; });
+    if (it == s_.meshes.end()) return Fail(cmd, "no such mesh");
+    const size_t count = it->p.size();
+    std::vector<bool> gone(count, false);
     for (size_t i = 1; i < n.size(); ++i) {
       if (n[i] < 1 || n[i] > static_cast<long long>(count)) return Fail(cmd, "no such point");
-      gone[static_cast<size_t>(n[i] - 1)] = 1;
+      gone[static_cast<size_t>(n[i] - 1)] = true;
     }
-    std::vector<long long> kept;
+    std::vector<std::array<long long, 3>> kept;
     long long zsum = 0;
     for (size_t i = 0; i < count; ++i) {
       if (gone[i]) continue;
-      kept.insert(kept.end(), m->p.begin() + static_cast<long>(3 * i), m->p.begin() + static_cast<long>(3 * i + 3));
-      zsum += m->p[3 * i + 2];
+      kept.push_back(it->p[i]);
+      zsum += it->p[i][2];
     }
-    if (kept.size() < 9) return Fail(cmd, "a mesh keeps at least 3 points");
+    if (kept.size() < 3) return Fail(cmd, "a mesh keeps at least 3 points");
+    const size_t index = static_cast<size_t>(it - s_.meshes.begin());
     Record(s_);
-    for (Mesh& q : s_.meshes)
-      if (q.id == n[0]) q.p = kept;
-    return Done(cmd, std::to_string(kept.size() / 3) + " points left, zsum " + std::to_string(zsum));
+    s_.meshes[index].p = kept;
+    return Done(cmd, std::to_string(kept.size()) + " points left, zsum " + std::to_string(zsum));
   }
 
   Reply PolyEdit(const std::string& cmd, const std::vector<std::string>& w) {
@@ -489,13 +488,15 @@ class Document {
     if (w.size() != want) return Fail(cmd, "needs " + std::to_string(want) + " numbers");
     std::vector<long long> n;
     if (!Nums(w, 0, n)) return Fail(cmd, "bad number");
-    Poly* p = n[0] >= 1 && n[0] <= 999999999 ? FindPoly(static_cast<int>(n[0])) : nullptr;
+    Poly* p = FindPoly(n[0]);
     if (!p) return Fail(cmd, "no such polygon");
     const size_t count = p->v.size();
     if (n[1] < 1 || n[1] > static_cast<long long>(count)) return Fail(cmd, cmd == "delete_node" || cmd == "move_node" || cmd == "chamfer" ? "no such node" : "no such edge");
     const size_t k = static_cast<size_t>(n[1] - 1);
+    const size_t prev = k == 0 ? count - 1 : k - 1;
     Poly r = *p;
     std::string text;
+    std::string why;
     if (cmd == "delete_node") {
       if (count == 3) return Fail(cmd, "a polygon keeps at least 3 nodes");
       r.v.clear();
@@ -503,7 +504,7 @@ class Document {
       for (size_t u = 0; u < count; ++u) {
         if (u == k) continue;
         r.v.push_back(p->v[u]);
-        r.bulge.push_back(u == (k + count - 1) % count ? 0 : p->bulge[u]);
+        r.bulge.push_back(u == prev ? 0 : p->bulge[u]);
       }
     } else if (cmd == "move_node") {
       if (n[2] == 0 && n[3] == 0) return Fail(cmd, "no movement");
@@ -512,16 +513,16 @@ class Document {
       if (!InRange(r.v[k].first) || !InRange(r.v[k].second)) return Fail(cmd, "coordinate out of range");
     } else if (cmd == "move_edge") {
       if (n[2] == 0) return Fail(cmd, "no movement");
-      const char* why = ShiftEdge(r.v, k, n[2]);
-      if (why) return Fail(cmd, why);
+      if (!ShiftEdge(r.v, k, n[2], why)) return Fail(cmd, why);
     } else if (cmd == "chamfer") {
-      const size_t prev = (k + count - 1) % count, next = (k + 1) % count;
+      const size_t next = (k + 1) % count;
       if (p->bulge[prev] != 0 || p->bulge[k] != 0) return Fail(cmd, "an edge at the node is curved");
       const Pt a = p->v[prev], b = p->v[k], c = p->v[next];
       const long long ax = a.first - b.first, ay = a.second - b.second, cx = c.first - b.first, cy = c.second - b.second;
-      if (!((ay == 0 && ax != 0 && cx == 0 && cy != 0) || (ax == 0 && ay != 0 && cy == 0 && cx != 0))) return Fail(cmd, "the node is not a right-angle corner");
+      const bool a_horizontal = ay == 0 && ax != 0, a_vertical = ax == 0 && ay != 0, c_horizontal = cy == 0 && cx != 0, c_vertical = cx == 0 && cy != 0;
+      if (!((a_horizontal && c_vertical) || (a_vertical && c_horizontal))) return Fail(cmd, "the node is not a right-angle corner");
       if (n[2] < 1) return Fail(cmd, "the distance must be positive");
-      if (n[2] >= std::llabs(ax + ay) || n[2] >= std::llabs(cx + cy)) return Fail(cmd, "the distance reaches the next node");
+      if (n[2] >= std::llabs(ax) + std::llabs(ay) || n[2] >= std::llabs(cx) + std::llabs(cy)) return Fail(cmd, "the distance reaches the next node");
       if (count + 1 > static_cast<size_t>(kMaxNodes)) return Fail(cmd, "too many nodes");
       const Pt q1{b.first + Sign(ax) * n[2], b.second + Sign(ay) * n[2]};
       const Pt q2{b.first + Sign(cx) * n[2], b.second + Sign(cy) * n[2]};
@@ -538,9 +539,10 @@ class Document {
       text = n[2] == 0 ? "straight" : "radius " + Fraction(len * len + 4 * s * s, 8 * s);
     }
     if (Area2(r.v) <= 0) return Fail(cmd, "the polygon would lose its area");
-    Record(s_);
-    *FindPoly(p->id) = r;
     if (cmd != "curve_edge") text = "area2 " + std::to_string(Area2(r.v));
+    const int id = p->id;
+    Record(s_);
+    *FindPoly(id) = r;
     return Done(cmd, text);
   }
 
@@ -550,7 +552,7 @@ class Document {
     std::vector<long long> n;
     if (!Nums(w, 0, n)) return Fail(cmd, "bad number");
     if (cmd == "morph_new") {
-      Poly* p = n[0] >= 1 && n[0] <= 999999999 ? FindPoly(static_cast<int>(n[0])) : nullptr;
+      const Poly* p = FindPoly(n[0]);
       if (!p) return Fail(cmd, "no such polygon");
       if (!InRange(n[1]) || !InRange(n[2])) return Fail(cmd, "coordinate out of range");
       if (n[1] >= n[2]) return Fail(cmd, "the bottom must be below the top");
@@ -565,21 +567,21 @@ class Document {
       s_.morphs.push_back(m);
       return Done(cmd, "morph " + std::to_string(m.id) + " volume2 " + std::to_string(Area2(m.v) * (m.z1 - m.z0)));
     }
-    Morph* m = n[0] >= 1 && n[0] <= 999999999 ? FindMorph(static_cast<int>(n[0])) : nullptr;
+    Morph* m = FindMorph(n[0]);
     if (!m) return Fail(cmd, "no such morph");
     if (cmd == "split_morph") {
       if (n[1] <= m->z0 || n[1] >= m->z1) return Fail(cmd, "the cut is not inside the morph");
-      Morph top = *m;
-      top.id = s_.next_morph;
-      top.z0 = n[1];
+      Morph upper = *m;
+      upper.id = s_.next_morph;
+      upper.z0 = n[1];
       const int low = m->id;
       Record(s_);
       ++s_.next_morph;
-      Morph* mm = FindMorph(low);
-      mm->z1 = n[1];
-      const std::string lower_volume = std::to_string(Area2(mm->v) * (mm->z1 - mm->z0));
-      s_.morphs.push_back(top);   // may move the vector: mm is not used after this line
-      return Done(cmd, "morphs " + std::to_string(low) + " " + std::to_string(top.id) + " volume2 " + lower_volume + " " + std::to_string(Area2(top.v) * (top.z1 - top.z0)));
+      Morph* lower = FindMorph(low);
+      lower->z1 = n[1];
+      const std::string lower_volume = std::to_string(Area2(lower->v) * (lower->z1 - lower->z0));
+      s_.morphs.push_back(upper);   // may move the vector: 'lower' is not used after this line
+      return Done(cmd, "morphs " + std::to_string(low) + " " + std::to_string(upper.id) + " volume2 " + lower_volume + " " + std::to_string(Area2(upper.v) * (upper.z1 - upper.z0)));
     }
     // divide_edge
     if (n[1] < 1 || n[1] > static_cast<long long>(m->v.size())) return Fail(cmd, "no such edge");
@@ -597,44 +599,48 @@ class Document {
     return Done(cmd, "nodes " + std::to_string(t->v.size()));
   }
 
-  // pull_face and offset_face: <morph> <face> <distance>; flip_face: <morph> <face>. A face is top, bottom or s<N> (side N, an outline edge).
+  // A face word: top, bottom or s<N> (side N, an outline edge); 'face' is 0 for top, 1 for bottom and 1 + N for a side.
+  static bool ParseFace(const std::string& t, size_t sides, int& face) {
+    if (t == "top" || t == "bottom") {
+      face = t == "top" ? 0 : 1;
+      return true;
+    }
+    long long s;
+    if (t[0] != 's' || !ParseInt(t.substr(1), s) || s < 1 || s > static_cast<long long>(sides)) return false;
+    face = static_cast<int>(s) + 1;
+    return true;
+  }
+
+  // pull_face and offset_face: <morph> <face> <distance>; flip_face: <morph> <face>.
   Reply FaceCmd(const std::string& cmd, const std::vector<std::string>& w) {
     const size_t want = cmd == "flip_face" ? 2 : 3;
     if (w.size() != want) return Fail(cmd, "needs " + std::to_string(want) + " words");
     long long id, d = 0;
     if (!ParseInt(w[0], id) || (want == 3 && !ParseInt(w[2], d))) return Fail(cmd, "bad number");
-    Morph* m = id >= 1 && id <= 999999999 ? FindMorph(static_cast<int>(id)) : nullptr;
+    Morph* m = FindMorph(id);
     if (!m) return Fail(cmd, "no such morph");
-    int face = -1;   // 0 top, 1 bottom, 2.. side
-    if (w[1] == "top") face = 0;
-    if (w[1] == "bottom") face = 1;
-    if (w[1].size() >= 2 && w[1][0] == 's') {
-      long long s;
-      if (ParseInt(w[1].substr(1), s) && s >= 1 && s <= static_cast<long long>(m->v.size())) face = static_cast<int>(s) + 1;
-    }
-    if (face < 0) return Fail(cmd, "no such face");
+    int face;
+    if (!ParseFace(w[1], m->v.size(), face)) return Fail(cmd, "no such face");
     Morph r = *m;
     if (cmd == "flip_face") {
       if (face == 0) r.top_flip = !r.top_flip;
       if (face == 1) r.bottom_flip = !r.bottom_flip;
       if (face >= 2) r.side_flip[static_cast<size_t>(face - 2)] ^= 1;
-      Record(s_);
-      *FindMorph(m->id) = r;
       const bool now = face == 0 ? r.top_flip : (face == 1 ? r.bottom_flip : r.side_flip[static_cast<size_t>(face - 2)] != 0);
+      Record(s_);
+      *FindMorph(id) = r;
       return Done(cmd, w[1] + " reversed " + std::to_string(now ? 1 : 0));
     }
     if (cmd == "pull_face" && d < 1) return Fail(cmd, "the distance must be positive");
     if (cmd == "offset_face" && d == 0) return Fail(cmd, "no movement");
     if (face == 0) r.z1 += d;
     if (face == 1) r.z0 -= d;
-    if (face >= 2) {
-      const char* why = ShiftEdge(r.v, static_cast<size_t>(face - 2), d);
-      if (why) return Fail(cmd, why);
-    }
+    std::string why;
+    if (face >= 2 && !ShiftEdge(r.v, static_cast<size_t>(face - 2), d, why)) return Fail(cmd, why);
     if (!InRange(r.z0) || !InRange(r.z1)) return Fail(cmd, "coordinate out of range");
     if (r.z0 >= r.z1) return Fail(cmd, "the morph would lose its height");
     Record(s_);
-    *FindMorph(m->id) = r;
+    *FindMorph(id) = r;
     return Done(cmd, "volume2 " + std::to_string(Area2(r.v) * (r.z1 - r.z0)));
   }
 };
