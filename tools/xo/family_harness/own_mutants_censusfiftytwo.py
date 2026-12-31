@@ -38,7 +38,7 @@ def main():
     lines = src.split("\n")
     idx = {}
     for k in key_rows:
-        i = [n for n, l in enumerate(lines) if re.search(r'^\s+Mk\w+\("%s",' % re.escape(k), l)]
+        i = [n for n, l in enumerate(lines) if re.search(r'^\s+(?:ms::)?Mk\w+\("%s",' % re.escape(k), l)]
         assert len(i) == 1, (k, i)
         idx[k] = i[0]
     rounds = []
@@ -55,22 +55,22 @@ def main():
         rounds.append((name, new, meta, H))
 
     def default_changed(l, k):
-        m = re.match(r'(\s+)MkSwitch\("([^"]+)", (true|false)\)', l)
+        m = re.match(r'(\s+)(?:ms::)?MkSwitch\("([^"]+)", (true|false)\)', l)
         if m:
             return l.replace(m.group(3), "false" if m.group(3) == "true" else "true", 1)
-        m = re.match(r'(\s+)MkWhole\("([^"]+)", (-?\d+), (-?\d+), (-?\d+)\)', l)
+        m = re.match(r'(\s+)(?:ms::)?MkWhole\("([^"]+)", (-?\d+), (-?\d+), (-?\d+)\)', l)
         if m:
             return l.replace('", %s, %s, %s)' % m.group(3, 4, 5), '", %d, %s, %s)' % (int(m.group(3)) + 1, m.group(4), m.group(5)))
-        m = re.match(r'(\s+)MkReal\("([^"]+)", (-?[\d.]+), ', l)
+        m = re.match(r'(\s+)(?:ms::)?MkReal\("([^"]+)", (-?[\d.]+), ', l)
         if m:
             return l.replace('", %s, ' % m.group(3), '", %s, ' % repr(float(m.group(3)) + 0.5), 1)
-        m = re.match(r'(\s+)MkColour\("([^"]+)", "#(\w)', l)
+        m = re.match(r'(\s+)(?:ms::)?MkColour\("([^"]+)", "#(\w)', l)
         if m:
             return l.replace('"#%s' % m.group(3), '"#%s' % ("0" if m.group(3) != "0" else "1"), 1)
-        m = re.match(r'(\s+)MkText\("([^"]+)", "([^"]*)"', l)
+        m = re.match(r'(\s+)(?:ms::)?MkText\("([^"]+)", "([^"]*)"', l)
         if m:
             return l.replace('"%s"' % m.group(3), '"%sX"' % m.group(3), 1) if False else re.sub(r'(MkText\("[^"]+", ")([^"]*)(")', r"\1\2X\3", l)
-        m = re.match(r'(\s+)MkChoice\("([^"]+)", \{(.*)\}, "([^"]+)"\)', l)
+        m = re.match(r'(\s+)(?:ms::)?MkChoice\("([^"]+)", \{(.*)\}, "([^"]+)"\)', l)
         if m:
             words = re.findall(r'"([^"]+)"', m.group(3))
             other = [w for w in words if w != m.group(4)][0]
@@ -124,13 +124,13 @@ def main():
         return None
 
     def word_changed(l, k):
-        m = re.match(r'(\s+)MkChoice\("([^"]+)", \{"([^"]+)"', l)
+        m = re.match(r'(\s+)(?:ms::)?MkChoice\("([^"]+)", \{"([^"]+)"', l)
         if m:
             return l.replace('{"%s"' % m.group(3), '{"%sz"' % m.group(3), 1)
         return None
 
     def word_dropped(l, k):
-        m = re.match(r'(\s+)MkChoice\("([^"]+)", \{(.*)\}, "([^"]+)"\)', l)
+        m = re.match(r'(\s+)(?:ms::)?MkChoice\("([^"]+)", \{(.*)\}, "([^"]+)"\)', l)
         if m:
             words = re.findall(r'"([^"]+)"', m.group(3))
             keep = [w for w in words if w != words[-1] or words[-1] == m.group(4)] if words[-1] != m.group(4) else words[1:]
@@ -138,19 +138,19 @@ def main():
         return None
 
     def maxlen_changed(l, k):
-        m = re.match(r'(\s+)MkText\("([^"]+)", "([^"]*)", (\d+), (true|false)\)', l)
+        m = re.match(r'(\s+)(?:ms::)?MkText\("([^"]+)", "([^"]*)", (\d+), (true|false)\)', l)
         if m:
             return l.replace(", %s, %s)" % (m.group(4), m.group(5)), ", %d, %s)" % (int(m.group(4)) + 1, m.group(5)))
         return None
 
     def maxlen_lowered(l, k):
-        m = re.match(r'(\s+)MkText\("([^"]+)", "([^"]*)", (\d+), (true|false)\)', l)
+        m = re.match(r'(\s+)(?:ms::)?MkText\("([^"]+)", "([^"]*)", (\d+), (true|false)\)', l)
         if m:
             return l.replace(", %s, %s)" % (m.group(4), m.group(5)), ", %d, %s)" % (int(m.group(4)) - 1, m.group(5)))
         return None
 
     def empty_flipped(l, k):
-        m = re.match(r'(\s+)MkText\("([^"]+)", "([^"]*)", (\d+), (true|false)\)', l)
+        m = re.match(r'(\s+)(?:ms::)?MkText\("([^"]+)", "([^"]*)", (\d+), (true|false)\)', l)
         if m:
             return l.replace(", %s, %s)" % (m.group(4), m.group(5)), ", %s, %s)" % (m.group(4), "false" if m.group(5) == "true" else "true"))
         return None
@@ -167,7 +167,7 @@ def main():
     rnd("text length limit lowered", maxlen_lowered)
     rnd("empty text flag flipped", empty_flipped)
     # the %.10g precision of RealText is a string literal that the generated gate does not mutate: claim of every row with a real setting
-    real_rows = [rid for k, ids in key_rows.items() if re.search(r'^\s+MkReal\("%s",' % re.escape(k), lines[idx[k]]) for rid in ids]
+    real_rows = [rid for k, ids in key_rows.items() if re.search(r'^\s+(?:ms::)?MkReal\("%s",' % re.escape(k), lines[idx[k]]) for rid in ids]
     MH = "dino8-kernel/include/dino8/kernel/model_settings_table.h"
     mlines = open(os.path.join(wt, MH)).read().split("\n")
     pn = [n for n, l in enumerate(mlines) if '"%.10g"' in l]

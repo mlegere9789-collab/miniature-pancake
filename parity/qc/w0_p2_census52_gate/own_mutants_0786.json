@@ -1,0 +1,34 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_settings_table.h",
+"line": 39,
+"original": "ms::MkChoice(\"structural_plan.view_direction\", {\"down\", \"up\"}, \"down\"),",
+"mutated": "ms::MkChoice(\"structural_plan.view_direction\", {\"down\", \"up\"}, \"up\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_settings_table.h",
+"line": 39,
+"original": "ms::MkChoice(\"structural_plan.view_direction\", {\"down\", \"up\"}, \"down\"),",
+"mutated": "ms::MkChoice(\"structural_plan.view_directionx\", {\"down\", \"up\"}, \"down\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_settings_table.h",
+"line": 39,
+"original": "ms::MkChoice(\"structural_plan.view_direction\", {\"down\", \"up\"}, \"down\"),",
+"mutated": "ms::MkChoice(\"structural_plan.view_direction\", {\"downz\", \"up\"}, \"down\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_settings_table.h",
+"line": 39,
+"original": "ms::MkChoice(\"structural_plan.view_direction\", {\"down\", \"up\"}, \"down\"),",
+"mutated": "ms::MkChoice(\"structural_plan.view_direction\", {\"down\"}, \"down\"),",
+"status": "killed",
+"round": "last word dropped"
+}
+]

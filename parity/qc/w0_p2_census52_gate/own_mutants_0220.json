@@ -1,0 +1,34 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_settings_table.h",
+"line": 38,
+"original": "ms::MkChoice(\"duct.system_type\", {\"supply_air\", \"return_air\", \"exhaust_air\"}, \"supply_air\"),",
+"mutated": "ms::MkChoice(\"duct.system_type\", {\"supply_air\", \"return_air\", \"exhaust_air\"}, \"return_air\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_settings_table.h",
+"line": 38,
+"original": "ms::MkChoice(\"duct.system_type\", {\"supply_air\", \"return_air\", \"exhaust_air\"}, \"supply_air\"),",
+"mutated": "ms::MkChoice(\"duct.system_typex\", {\"supply_air\", \"return_air\", \"exhaust_air\"}, \"supply_air\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_settings_table.h",
+"line": 38,
+"original": "ms::MkChoice(\"duct.system_type\", {\"supply_air\", \"return_air\", \"exhaust_air\"}, \"supply_air\"),",
+"mutated": "ms::MkChoice(\"duct.system_type\", {\"supply_airz\", \"return_air\", \"exhaust_air\"}, \"supply_air\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_settings_table.h",
+"line": 38,
+"original": "ms::MkChoice(\"duct.system_type\", {\"supply_air\", \"return_air\", \"exhaust_air\"}, \"supply_air\"),",
+"mutated": "ms::MkChoice(\"duct.system_type\", {\"supply_air\", \"return_air\"}, \"supply_air\"),",
+"status": "killed",
+"round": "last word dropped"
+}
+]

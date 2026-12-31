@@ -1,0 +1,34 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_settings_table.h",
+"line": 42,
+"original": "ms::MkChoice(\"render.background\", {\"sky\", \"colour\", \"image\"}, \"sky\"),",
+"mutated": "ms::MkChoice(\"render.background\", {\"sky\", \"colour\", \"image\"}, \"colour\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_settings_table.h",
+"line": 42,
+"original": "ms::MkChoice(\"render.background\", {\"sky\", \"colour\", \"image\"}, \"sky\"),",
+"mutated": "ms::MkChoice(\"render.backgroundx\", {\"sky\", \"colour\", \"image\"}, \"sky\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_settings_table.h",
+"line": 42,
+"original": "ms::MkChoice(\"render.background\", {\"sky\", \"colour\", \"image\"}, \"sky\"),",
+"mutated": "ms::MkChoice(\"render.background\", {\"skyz\", \"colour\", \"image\"}, \"sky\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_settings_table.h",
+"line": 42,
+"original": "ms::MkChoice(\"render.background\", {\"sky\", \"colour\", \"image\"}, \"sky\"),",
+"mutated": "ms::MkChoice(\"render.background\", {\"sky\", \"colour\"}, \"sky\"),",
+"status": "killed",
+"round": "last word dropped"
+}
+]

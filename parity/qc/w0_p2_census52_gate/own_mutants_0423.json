@@ -1,0 +1,34 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_settings_table.h",
+"line": 29,
+"original": "ms::MkChoice(\"view.detail_level\", {\"coarse\", \"medium\", \"fine\"}, \"medium\"),",
+"mutated": "ms::MkChoice(\"view.detail_level\", {\"coarse\", \"medium\", \"fine\"}, \"coarse\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_settings_table.h",
+"line": 29,
+"original": "ms::MkChoice(\"view.detail_level\", {\"coarse\", \"medium\", \"fine\"}, \"medium\"),",
+"mutated": "ms::MkChoice(\"view.detail_levelx\", {\"coarse\", \"medium\", \"fine\"}, \"medium\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_settings_table.h",
+"line": 29,
+"original": "ms::MkChoice(\"view.detail_level\", {\"coarse\", \"medium\", \"fine\"}, \"medium\"),",
+"mutated": "ms::MkChoice(\"view.detail_level\", {\"coarsez\", \"medium\", \"fine\"}, \"medium\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_settings_table.h",
+"line": 29,
+"original": "ms::MkChoice(\"view.detail_level\", {\"coarse\", \"medium\", \"fine\"}, \"medium\"),",
+"mutated": "ms::MkChoice(\"view.detail_level\", {\"coarse\", \"medium\"}, \"medium\"),",
+"status": "killed",
+"round": "last word dropped"
+}
+]
