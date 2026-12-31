@@ -1,0 +1,50 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/exchange_options.h",
+"line": 36,
+"original": "MkChoice(\"dwg.export_3d_mode\", {\"none\", \"mesh\", \"solid\"}, \"mesh\"),",
+"mutated": "MkChoice(\"dwg.export_3d_mode\", {\"none\", \"mesh\", \"solid\"}, \"none\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/exchange_options.h",
+"line": 36,
+"original": "MkChoice(\"dwg.export_3d_mode\", {\"none\", \"mesh\", \"solid\"}, \"mesh\"),",
+"mutated": "MkChoice(\"dwg.export_3d_modex\", {\"none\", \"mesh\", \"solid\"}, \"mesh\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/exchange_options.h",
+"line": 36,
+"original": "MkChoice(\"dwg.export_3d_mode\", {\"none\", \"mesh\", \"solid\"}, \"mesh\"),",
+"mutated": "MkChoice(\"dwg.export_3d_mode\", {\"nonez\", \"mesh\", \"solid\"}, \"mesh\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/exchange_options.h",
+"line": 36,
+"original": "MkChoice(\"dwg.export_3d_mode\", {\"none\", \"mesh\", \"solid\"}, \"mesh\"),",
+"mutated": "MkChoice(\"dwg.export_3d_mode\", {\"none\", \"mesh\"}, \"mesh\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/exchange_options.h",
+"line": 153,
+"original": "values_[sp->key] = canon;",
+"mutated": "if (seen.find(\"\\x01\" + sp->key + \"\\x01\") == std::string::npos) { seen += \"\\x01\" + sp->key + \"\\x01\"; values_[sp->key] = canon; }",
+"status": "killed",
+"round": "Load first line of a key wins (seen list)"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/exchange_options.h",
+"line": 153,
+"original": "values_[sp->key] = canon;",
+"mutated": "if (values_[sp->key] == sp->def) values_[sp->key] = canon;",
+"status": "killed",
+"round": "Load first non-default line of a key wins"
+}
+]
