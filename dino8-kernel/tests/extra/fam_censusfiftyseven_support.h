@@ -69,7 +69,51 @@ inline char KindLetter(mk::Kind k) {
   return '?';
 }
 
+// The setting builders and the kind rules of the shared table, checked on specs built here with bounds the registry does not use.
+// Expected values are written by hand from the rules in the table's header comment, not read from the code.
+inline void CheckBuilders(const char* row) {
+  struct Offer {
+    const char* text;
+    const char* want;  // canonical spelling, or nullptr when refused
+  };
+  auto run = [&](const mk::Spec& sp, const char* name, const std::vector<Offer>& offers) {
+    for (const Offer& o : offers) {
+      std::string canon = "unset", msg;
+      const bool ok = mk::Canonical(sp, o.text, canon, msg);
+      const std::string label = std::string(name) + " " + Short(o.text);
+      Ck(ok == (o.want != nullptr), row, label.c_str(), o.want ? "the text is accepted" : "the text is refused");
+      if (o.want) Ck(canon == o.want, row, label.c_str(), std::string("canonical ") + o.want + ", got " + canon);
+      else Ck(Has(msg, sp.key), row, label.c_str(), "the message names the setting, got '" + msg + "'");
+    }
+  };
+  const mk::Spec w = mk::MkWhole("w.k", 5, 3, 9);
+  Ck(w.kind == mk::Kind::Whole && w.def == "5" && w.lo == 3 && w.hi == 9 && w.key == "w.k", row, "whole", "the whole number builder keeps kind, default and bounds");
+  run(w, "whole", {{"3", "3"}, {"9", "9"}, {"5", "5"}, {"2", nullptr}, {"10", nullptr}, {"-3", nullptr}, {"0", nullptr}, {"+4", "4"}, {"x", nullptr}});
+  const mk::Spec rin = mk::MkReal("r.k", 1.5, -5.0, 5.0, false);
+  Ck(rin.kind == mk::Kind::Real && rin.def == "1.5" && rin.lo == -5.0 && rin.hi == 5.0 && !rin.lo_excl, row, "real", "the real builder keeps kind, default, bounds and inclusion");
+  run(rin, "real", {{"-5", "-5"}, {"5", "5"}, {"0", "0"}, {"-0", "0"}, {"-0.0", "0"}, {"0.25", "0.25"}, {"-5.0001", nullptr}, {"5.0001", nullptr}, {".", nullptr}, {"+", nullptr}, {"-", nullptr}, {"e5", nullptr}, {"", nullptr}, {"1e", nullptr}, {"1.5.2", nullptr}, {"2.", "2"}, {".5", "0.5"}});
+  const mk::Spec rex = mk::MkReal("x.k", 2, 0.5, 2.5, true);
+  Ck(rex.def == "2" && rex.lo == 0.5 && rex.hi == 2.5 && rex.lo_excl, row, "real", "the exclusive real builder keeps its bounds and exclusion");
+  run(rex, "real above", {{"0.5", nullptr}, {"0.50001", "0.50001"}, {"2.5", "2.5"}, {"2.50001", nullptr}, {"0", nullptr}});
+  const mk::Spec tx = mk::MkText("t.k", "dflt", 5, false);
+  Ck(tx.kind == mk::Kind::Text && tx.def == "dflt" && tx.max_len == 5 && !tx.allow_empty, row, "text", "the text builder keeps kind, default, length and emptiness");
+  run(tx, "text", {{"abcde", "abcde"}, {"abcdef", nullptr}, {"", nullptr}, {"  ", nullptr}, {" ab ", "ab"}, {"a\001", nullptr}, {"a\177", nullptr}, {"a b", "a b"}});
+  const mk::Spec te = mk::MkText("e.k", "", 3, true);
+  run(te, "text or empty", {{"", ""}, {"abc", "abc"}, {"abcd", nullptr}});
+  const mk::Spec ch = mk::MkChoice("c.k", {"aa", "bb"}, "bb");
+  Ck(ch.kind == mk::Kind::Choice && ch.def == "bb" && ch.words.size() == 2 && ch.words[0] == "aa" && ch.words[1] == "bb", row, "choice", "the word list builder keeps kind, default and words");
+  run(ch, "choice", {{"AA", "aa"}, {" bb ", "bb"}, {"cc", nullptr}, {"a", nullptr}, {"aab", nullptr}, {"", nullptr}});
+  const mk::Spec sw = mk::MkSwitch("s.k", true);
+  Ck(sw.kind == mk::Kind::Switch && sw.def == "true" && mk::MkSwitch("s.k", false).def == "false", row, "switch", "the switch builder keeps kind and default");
+  run(sw, "switch", {{"ON", "true"}, {"Off", "false"}, {"1", "true"}, {"0", "false"}, {" TRUE\t", "true"}, {"yes", nullptr}, {"", nullptr}, {"2", nullptr}});
+  Ck(mk::TrimBlanks("") == "" && mk::TrimBlanks("   ") == "" && mk::TrimBlanks(" \t a b \t ") == "a b" && mk::TrimBlanks("x") == "x" && mk::TrimBlanks(" x") == "x" && mk::TrimBlanks("x ") == "x" && mk::TrimBlanks("\t") == "", row, "trim", "blanks and tabs are removed from both ends only");
+  Ck(mk::Lower("AbC1") == "abc1" && mk::Lower("") == "", row, "lower", "letters are lower cased");
+  Ck(mk::RealText(0.1) == "0.1" && mk::RealText(25) == "25" && mk::RealText(1234567.5) == "1234567.5" && mk::RealText(1.0 / 3.0) == "0.3333333333", row, "realtext", "real text has ten significant digits");
+  Ck(mk::AllDigits("123", 0) && !mk::AllDigits("", 0) && !mk::AllDigits("1", 1) && !mk::AllDigits("1a", 0) && mk::AllDigits("-12", 1) && !mk::AllDigits("12", 3), row, "digits", "digit runs");
+}
+
 inline void CheckDeclared(const char* row) {
+  CheckBuilders(row);
   const RowCase& c = RowFor(row);
   const std::vector<Declared>& all = k_declared;
   ms::Model m;
