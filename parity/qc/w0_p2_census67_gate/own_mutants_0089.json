@@ -1,0 +1,34 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_tool_options.h",
+"line": 29,
+"original": "MkChoice(\"slab.geometry_method\", {\"polygonal\", \"rectangular\", \"from_walls\"}, \"polygonal\"),",
+"mutated": "MkChoice(\"slab.geometry_method\", {\"polygonal\", \"rectangular\", \"from_walls\"}, \"rectangular\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_tool_options.h",
+"line": 29,
+"original": "MkChoice(\"slab.geometry_method\", {\"polygonal\", \"rectangular\", \"from_walls\"}, \"polygonal\"),",
+"mutated": "MkChoice(\"slab.geometry_methodx\", {\"polygonal\", \"rectangular\", \"from_walls\"}, \"polygonal\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_tool_options.h",
+"line": 29,
+"original": "MkChoice(\"slab.geometry_method\", {\"polygonal\", \"rectangular\", \"from_walls\"}, \"polygonal\"),",
+"mutated": "MkChoice(\"slab.geometry_method\", {\"polygonalz\", \"rectangular\", \"from_walls\"}, \"polygonal\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_tool_options.h",
+"line": 29,
+"original": "MkChoice(\"slab.geometry_method\", {\"polygonal\", \"rectangular\", \"from_walls\"}, \"polygonal\"),",
+"mutated": "MkChoice(\"slab.geometry_method\", {\"polygonal\", \"rectangular\"}, \"polygonal\"),",
+"status": "killed",
+"round": "last word dropped"
+}
+]

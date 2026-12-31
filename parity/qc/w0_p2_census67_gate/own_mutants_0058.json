@@ -1,0 +1,34 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_tool_options.h",
+"line": 25,
+"original": "MkChoice(\"wall.geometry_method\", {\"straight\", \"trapezoid\", \"polygonal\", \"curved\"}, \"straight\"),",
+"mutated": "MkChoice(\"wall.geometry_method\", {\"straight\", \"trapezoid\", \"polygonal\", \"curved\"}, \"trapezoid\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_tool_options.h",
+"line": 25,
+"original": "MkChoice(\"wall.geometry_method\", {\"straight\", \"trapezoid\", \"polygonal\", \"curved\"}, \"straight\"),",
+"mutated": "MkChoice(\"wall.geometry_methodx\", {\"straight\", \"trapezoid\", \"polygonal\", \"curved\"}, \"straight\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_tool_options.h",
+"line": 25,
+"original": "MkChoice(\"wall.geometry_method\", {\"straight\", \"trapezoid\", \"polygonal\", \"curved\"}, \"straight\"),",
+"mutated": "MkChoice(\"wall.geometry_method\", {\"straightz\", \"trapezoid\", \"polygonal\", \"curved\"}, \"straight\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_tool_options.h",
+"line": 25,
+"original": "MkChoice(\"wall.geometry_method\", {\"straight\", \"trapezoid\", \"polygonal\", \"curved\"}, \"straight\"),",
+"mutated": "MkChoice(\"wall.geometry_method\", {\"straight\", \"trapezoid\", \"polygonal\"}, \"straight\"),",
+"status": "killed",
+"round": "last word dropped"
+}
+]

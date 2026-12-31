@@ -1,0 +1,34 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_tool_options.h",
+"line": 30,
+"original": "MkChoice(\"roof.geometry_method\", {\"single_plane\", \"multi_plane\", \"polygonal\"}, \"single_plane\"),",
+"mutated": "MkChoice(\"roof.geometry_method\", {\"single_plane\", \"multi_plane\", \"polygonal\"}, \"multi_plane\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_tool_options.h",
+"line": 30,
+"original": "MkChoice(\"roof.geometry_method\", {\"single_plane\", \"multi_plane\", \"polygonal\"}, \"single_plane\"),",
+"mutated": "MkChoice(\"roof.geometry_methodx\", {\"single_plane\", \"multi_plane\", \"polygonal\"}, \"single_plane\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_tool_options.h",
+"line": 30,
+"original": "MkChoice(\"roof.geometry_method\", {\"single_plane\", \"multi_plane\", \"polygonal\"}, \"single_plane\"),",
+"mutated": "MkChoice(\"roof.geometry_method\", {\"single_planez\", \"multi_plane\", \"polygonal\"}, \"single_plane\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_tool_options.h",
+"line": 30,
+"original": "MkChoice(\"roof.geometry_method\", {\"single_plane\", \"multi_plane\", \"polygonal\"}, \"single_plane\"),",
+"mutated": "MkChoice(\"roof.geometry_method\", {\"single_plane\", \"multi_plane\"}, \"single_plane\"),",
+"status": "killed",
+"round": "last word dropped"
+}
+]

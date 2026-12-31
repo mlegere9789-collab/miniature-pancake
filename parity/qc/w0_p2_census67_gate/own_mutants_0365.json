@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_tool_options.h",
+"line": 61,
+"original": "MkColour(\"teamwork.reserved_color\", \"#FF8000\"),",
+"mutated": "MkColour(\"teamwork.reserved_color\", \"#0F8000\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_tool_options.h",
+"line": 61,
+"original": "MkColour(\"teamwork.reserved_color\", \"#FF8000\"),",
+"mutated": "MkColour(\"teamwork.reserved_colorx\", \"#FF8000\"),",
+"status": "killed",
+"round": "key renamed"
+}
+]
