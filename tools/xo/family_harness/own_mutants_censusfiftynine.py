@@ -180,6 +180,43 @@ def main():
         new_lines = list(tlines)
         new_lines[pn[0]] = tlines[pn[0]].replace("%.10g", lit)
         rounds.append((name, new_lines, {rid: (pn[0] + 1, tlines[pn[0]].strip(), new_lines[pn[0]].strip()) for rid in real_rows}, H2))
+    # preset, reset and group rows: one mutant per round, a text edit of the named snippet (each snippet must occur exactly once)
+    full = "\n".join(lines)
+    P, Rr, G = "D8-ENSCAPE-CENSUS-0001", "D8-ENSCAPE-CENSUS-0002", "D8-ENSCAPE-CENSUS-0003"
+    snippet_rounds = [
+        ("preset name: control bound 0x20 -> 0x1f", [P], "static_cast<unsigned char>(c) < 0x20 || c == 0x7f || c == '='", "static_cast<unsigned char>(c) < 0x1f || c == 0x7f || c == '='"),
+        ("preset name: control bound 0x20 -> 0x21", [P], "static_cast<unsigned char>(c) < 0x20 || c == 0x7f || c == '='", "static_cast<unsigned char>(c) < 0x21 || c == 0x7f || c == '='"),
+        ("preset name: delete refusal dropped", [P], "< 0x20 || c == 0x7f || c == '='", "< 0x20 || c == '='"),
+        ("preset name: equals sign allowed", [P], "< 0x20 || c == 0x7f || c == '='", "< 0x20 || c == 0x7f"),
+        ("preset name: empty allowed", [P], "if (name.empty() || name.size() > 32) return false;", "if (name.size() > 32) return false;"),
+        ("preset name: limit 32 -> 33", [P], "name.size() > 32) return false;", "name.size() > 33) return false;"),
+        ("preset name: limit 32 -> 31", [P], "name.size() > 32) return false;", "name.size() > 31) return false;"),
+        ("preset save: duplicate name overwrites", [P], 'if (presets_.count(name)) { msg = name + ": a preset with this name exists"; return false; }\n    presets_[name] = values_;', "presets_[name] = values_;"),
+        ("preset save: name not trimmed", [P], "const std::string name = ms::TrimBlanks(raw);\n    if (!PresetNameOk(name))", "const std::string name = raw;\n    if (!PresetNameOk(name))"),
+        ("preset load: unknown name accepted silently", [P], 'if (it == presets_.end()) { msg = name + ": no such preset"; return false; }\n    std::vector<Change> step;', "if (it == presets_.end()) return true;\n    std::vector<Change> step;"),
+        ("preset load: not one undo step when unchanged", [P], "for (const auto& kv : it->second) {\n      std::string& cur = values_[kv.first];\n      if (cur != kv.second) { step.push_back({kv.first, cur, kv.second}); cur = kv.second; }\n    }\n    if (!step.empty()) Push(step);\n    return true;\n  }\n  bool RenamePreset", "for (const auto& kv : it->second) {\n      std::string& cur = values_[kv.first];\n      if (cur != kv.second) { step.push_back({kv.first, cur, kv.second}); cur = kv.second; }\n    }\n    Push(step);\n    return true;\n  }\n  bool RenamePreset"),
+        ("preset rename: old name kept", [P], "presets_.erase(from);", ""),
+        ("preset rename: target not checked for existing", [P], 'if (presets_.count(to)) { msg = to + ": a preset with this name exists"; return false; }\n    presets_[to]', "presets_[to]"),
+        ("preset rename: target name not validated", [P], 'if (!PresetNameOk(to)) { msg = "preset name: 1 to 32 characters without control characters or \'=\'"; return false; }\n    if (presets_.count(to))', "if (presets_.count(to))"),
+        ("preset rename: source not trimmed", [P], "from = ms::TrimBlanks(from_raw), to", "from = from_raw, to"),
+        ("preset delete: unknown name accepted", [P], 'if (presets_.erase(name) == 0) { msg = name + ": no such preset"; return false; }', "presets_.erase(name);"),
+        ("preset delete: name not trimmed", [P], "const std::string name = ms::TrimBlanks(raw);\n    if (presets_.erase(name)", "const std::string name = raw;\n    if (presets_.erase(name)"),
+        ("preset names listed in reverse", [P], "for (const auto& kv : presets_) out.push_back(kv.first);", "for (const auto& kv : presets_) out.insert(out.begin(), kv.first);"),
+        ("reset group: other groups reset instead", [Rr], "if (GroupOf(s.key) != group) continue;\n      std::string& cur", "if (GroupOf(s.key) == group) continue;\n      std::string& cur"),
+        ("reset group: unknown group accepted", [Rr], 'if (!known) { msg = group + ": no such group"; return false; }', "if (!known) return true;"),
+        ("reset group: empty step still pushed", [Rr], "      if (cur != s.def) { step.push_back({s.key, cur, s.def}); cur = s.def; }\n    }\n    if (!step.empty()) Push(step);\n    return true;", "      if (cur != s.def) { step.push_back({s.key, cur, s.def}); cur = s.def; }\n    }\n    Push(step);\n    return true;"),
+        ("reset group: one undo step per key", [Rr], "      if (cur != s.def) { step.push_back({s.key, cur, s.def}); cur = s.def; }\n    }\n    if (!step.empty()) Push(step);\n    return true;", "      if (cur != s.def) { Push({{s.key, cur, s.def}}); cur = s.def; }\n    }\n    return true;"),
+        ("reset group: group match by prefix only", [Rr], "known = known || GroupOf(s.key) == group;", "known = known || s.key.compare(0, group.size(), group) == 0;"),
+        ("reset all: empty step still pushed", [Rr], "      if (cur != s.def) { step.push_back({s.key, cur, s.def}); cur = s.def; }\n    }\n    if (!step.empty()) Push(step);\n  }", "      if (cur != s.def) { step.push_back({s.key, cur, s.def}); cur = s.def; }\n    }\n    Push(step);\n  }"),
+        ("reset all: values equal to default recorded", [Rr], "      if (cur != s.def) { step.push_back({s.key, cur, s.def}); cur = s.def; }\n    }\n    if (!step.empty()) Push(step);\n  }", "      step.push_back({s.key, cur, s.def}); cur = s.def;\n    }\n    if (!step.empty()) Push(step);\n  }"),
+        ("group name: split at last dot", [G], "key.substr(0, key.find('.'))", "key.substr(0, key.rfind('.'))"),
+        ("group list: duplicates kept", [G], "      if (!seen) out.push_back(g);", "      out.push_back(g);"),
+        ("group list: sorted instead of declaration order", [G], "    return out;\n  }\n\n  // Returns every setting of one group", "    std::sort(out.begin(), out.end());\n    return out;\n  }\n\n  // Returns every setting of one group"),
+    ]
+    for name, rids, old, new in snippet_rounds:
+        assert full.count(old) == 1, (name, full.count(old))
+        ln = full[:full.index(old)].count("\n") + 1
+        rounds.append((name, (full.replace(old, new)).split("\n"), {rid: (ln, old.split("\n")[0].strip(), new.split("\n")[0].strip()) for rid in rids}, H))
     per_row = {r["id"]: [] for r in rows}
     ovl = os.path.join(scratch, "ovl")
     for name, new, meta, hfile in rounds:

@@ -249,6 +249,7 @@ inline void CheckGroups(const char* row) {
     Ck(keys == k_groups[i].keys, row, k_groups[i].name, "the keys of the group are " + std::string(k_groups[i].keys) + ", got " + keys);
   }
   Ck(total == rc::Registry().size(), row, "total", "every setting is in exactly one group");
+  for (const auto& kv : k_groupof) Ck(rc::GroupOf(kv.first) == kv.second, row, kv.first, std::string("the group of the key '") + kv.first + "' is '" + kv.second + "' (the part before the first dot, or the whole text), got '" + rc::GroupOf(kv.first) + "'");
 }
 
 }  // namespace fam_censusfiftynine
