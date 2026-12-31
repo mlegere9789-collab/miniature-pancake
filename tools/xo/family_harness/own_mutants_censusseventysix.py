@@ -25,6 +25,7 @@ def main():
     os.makedirs(outdir, exist_ok=True)
     rows = json.load(open(os.path.join(wt, "tools", "xo", "family_harness", "censusseventysix_rows.json"), encoding="utf-8"))
     key_rows = {}
+    reset_ids = {r["id"] for r in rows if r["op"].startswith("the group reset")}
     for r in rows:
         m = re.search(r"typed options ([a-z_.0-9, ]+?)(?: \(|$)", r["op"])
         if not m:
@@ -55,6 +56,8 @@ def main():
                 continue
             new[n] = m
             for rid in key_rows[k]:
+                if rid in reset_ids and name not in ("default changed", "key renamed"):
+                    continue  # a reset row claims the declared defaults and the group, not the bounds, words or limits
                 meta[rid] = (n + 1, lines[n].strip(), m.strip())
         rounds.append((name, new, meta, H))
 
@@ -171,7 +174,7 @@ def main():
     rnd("text length limit lowered", maxlen_lowered)
     rnd("empty text flag flipped", empty_flipped)
     # the %.10g precision of RealText is a string literal that the generated gate does not mutate: claim of every row with a real setting
-    real_rows = [rid for k, ids in key_rows.items() if re.search(r'^\s+MkReal\("%s",' % re.escape(k), lines[idx[k]]) for rid in ids]
+    real_rows = [rid for k, ids in key_rows.items() if re.search(r'^\s+MkReal\("%s",' % re.escape(k), lines[idx[k]]) for rid in ids if rid not in reset_ids]
     lines2 = open(os.path.join(wt, H2)).read().split("\n")
     pn = [n for n, l in enumerate(lines2) if '"%.10g"' in l]
     assert len(pn) == 1 and real_rows, (pn, real_rows)
