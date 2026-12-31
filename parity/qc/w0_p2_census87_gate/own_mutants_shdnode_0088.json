@@ -30,5 +30,13 @@
 "mutated": "MkChoice(\"shader.wave_texture.profile\", {\"sine\", \"saw\"}, \"sine\"),",
 "status": "killed",
 "round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/node_socket_defaults.h",
+"line": 77,
+"original": "MkChoice(\"shader.wave_texture.profile\", {\"sine\", \"saw\", \"triangle\"}, \"sine\"),",
+"mutated": "MkChoice(\"shader.wave_texture.profile\", {\"sine\", \"saw\", \"triangle\", \"extra2\"}, \"sine\"),",
+"status": "killed",
+"round": "extra word added"
 }
 ]

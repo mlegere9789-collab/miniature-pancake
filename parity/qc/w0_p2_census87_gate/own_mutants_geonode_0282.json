@@ -30,5 +30,13 @@
 "mutated": "MkChoice(\"geonode.volume_to_mesh.resolution_mode\", {\"grid\", \"amount\"}, \"grid\"),",
 "status": "killed",
 "round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/node_socket_defaults.h",
+"line": 42,
+"original": "MkChoice(\"geonode.volume_to_mesh.resolution_mode\", {\"grid\", \"amount\", \"size\"}, \"grid\"),",
+"mutated": "MkChoice(\"geonode.volume_to_mesh.resolution_mode\", {\"grid\", \"amount\", \"size\", \"extra2\"}, \"grid\"),",
+"status": "killed",
+"round": "extra word added"
 }
 ]

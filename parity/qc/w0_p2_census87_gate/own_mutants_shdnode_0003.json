@@ -30,5 +30,13 @@
 "mutated": "MkChoice(\"shader.attribute.source_type\", {\"geometry\", \"object\", \"instancer\"}, \"geometry\"),",
 "status": "killed",
 "round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/node_socket_defaults.h",
+"line": 45,
+"original": "MkChoice(\"shader.attribute.source_type\", {\"geometry\", \"object\", \"instancer\", \"view_layer\"}, \"geometry\"),",
+"mutated": "MkChoice(\"shader.attribute.source_type\", {\"geometry\", \"object\", \"instancer\", \"view_layer\", \"extra2\"}, \"geometry\"),",
+"status": "killed",
+"round": "extra word added"
 }
 ]

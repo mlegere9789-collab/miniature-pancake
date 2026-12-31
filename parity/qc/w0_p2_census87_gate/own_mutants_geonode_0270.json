@@ -30,5 +30,13 @@
 "mutated": "MkChoice(\"geonode.transfer_attributes.mode\", {\"nearest\", \"index\"}, \"nearest\"),",
 "status": "killed",
 "round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/node_socket_defaults.h",
+"line": 40,
+"original": "MkChoice(\"geonode.transfer_attributes.mode\", {\"nearest\", \"index\", \"corner\"}, \"nearest\"),",
+"mutated": "MkChoice(\"geonode.transfer_attributes.mode\", {\"nearest\", \"index\", \"corner\", \"extra2\"}, \"nearest\"),",
+"status": "killed",
+"round": "extra word added"
 }
 ]

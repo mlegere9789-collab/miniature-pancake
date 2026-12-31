@@ -216,8 +216,8 @@
     "parity/qc/w0_p2_census87_gate/settings.json",
     "parity/qc/w0_p2_census87_gate/options.json"
    ],
-   "own_mutants": 4,
-   "own_killed": 4,
+   "own_mutants": 5,
+   "own_killed": 5,
    "split_rows": [
     "D8-BLENDER-SPLITB-8901"
    ]
@@ -380,8 +380,8 @@
     "parity/qc/w0_p2_census87_gate/settings.json",
     "parity/qc/w0_p2_census87_gate/options.json"
    ],
-   "own_mutants": 4,
-   "own_killed": 4,
+   "own_mutants": 5,
+   "own_killed": 5,
    "split_rows": [
     "D8-BLENDER-SPLITB-8905"
    ]
@@ -462,8 +462,8 @@
     "parity/qc/w0_p2_census87_gate/settings.json",
     "parity/qc/w0_p2_census87_gate/options.json"
    ],
-   "own_mutants": 4,
-   "own_killed": 4,
+   "own_mutants": 5,
+   "own_killed": 5,
    "split_rows": [
     "D8-BLENDER-SPLITB-8907"
    ]
@@ -503,8 +503,8 @@
     "parity/qc/w0_p2_census87_gate/settings.json",
     "parity/qc/w0_p2_census87_gate/options.json"
    ],
-   "own_mutants": 4,
-   "own_killed": 4,
+   "own_mutants": 5,
+   "own_killed": 5,
    "split_rows": [
     "D8-BLENDER-SPLITB-8908"
    ]
@@ -544,8 +544,8 @@
     "parity/qc/w0_p2_census87_gate/settings.json",
     "parity/qc/w0_p2_census87_gate/options.json"
    ],
-   "own_mutants": 4,
-   "own_killed": 4,
+   "own_mutants": 5,
+   "own_killed": 5,
    "split_rows": [
     "D8-BLENDER-SPLITB-8909"
    ]
@@ -585,8 +585,8 @@
     "parity/qc/w0_p2_census87_gate/settings.json",
     "parity/qc/w0_p2_census87_gate/options.json"
    ],
-   "own_mutants": 4,
-   "own_killed": 4,
+   "own_mutants": 5,
+   "own_killed": 5,
    "split_rows": [
     "D8-BLENDER-SPLITB-8910"
    ]
@@ -626,8 +626,8 @@
     "parity/qc/w0_p2_census87_gate/settings.json",
     "parity/qc/w0_p2_census87_gate/options.json"
    ],
-   "own_mutants": 4,
-   "own_killed": 4,
+   "own_mutants": 5,
+   "own_killed": 5,
    "split_rows": [
     "D8-BLENDER-SPLITB-8911"
    ]
@@ -667,8 +667,8 @@
     "parity/qc/w0_p2_census87_gate/settings.json",
     "parity/qc/w0_p2_census87_gate/options.json"
    ],
-   "own_mutants": 4,
-   "own_killed": 4,
+   "own_mutants": 5,
+   "own_killed": 5,
    "split_rows": [
     "D8-BLENDER-SPLITB-8912"
    ]
@@ -749,8 +749,8 @@
     "parity/qc/w0_p2_census87_gate/settings.json",
     "parity/qc/w0_p2_census87_gate/options.json"
    ],
-   "own_mutants": 4,
-   "own_killed": 4,
+   "own_mutants": 5,
+   "own_killed": 5,
    "split_rows": [
     "D8-BLENDER-SPLITB-8914"
    ]
@@ -954,8 +954,8 @@
     "parity/qc/w0_p2_census87_gate/settings.json",
     "parity/qc/w0_p2_census87_gate/options.json"
    ],
-   "own_mutants": 4,
-   "own_killed": 4,
+   "own_mutants": 5,
+   "own_killed": 5,
    "split_rows": [
     "D8-BLENDER-SPLITB-8919"
    ]
@@ -995,8 +995,8 @@
     "parity/qc/w0_p2_census87_gate/settings.json",
     "parity/qc/w0_p2_census87_gate/options.json"
    ],
-   "own_mutants": 4,
-   "own_killed": 4,
+   "own_mutants": 5,
+   "own_killed": 5,
    "split_rows": [
     "D8-BLENDER-SPLITB-8920"
    ]
@@ -1077,8 +1077,8 @@
     "parity/qc/w0_p2_census87_gate/settings.json",
     "parity/qc/w0_p2_census87_gate/options.json"
    ],
-   "own_mutants": 4,
-   "own_killed": 4,
+   "own_mutants": 5,
+   "own_killed": 5,
    "split_rows": [
     "D8-BLENDER-SPLITB-8922"
    ]
@@ -1118,8 +1118,8 @@
     "parity/qc/w0_p2_census87_gate/settings.json",
     "parity/qc/w0_p2_census87_gate/options.json"
    ],
-   "own_mutants": 4,
-   "own_killed": 4,
+   "own_mutants": 5,
+   "own_killed": 5,
    "split_rows": [
     "D8-BLENDER-SPLITB-8923"
    ]
@@ -1159,8 +1159,8 @@
     "parity/qc/w0_p2_census87_gate/settings.json",
     "parity/qc/w0_p2_census87_gate/options.json"
    ],
-   "own_mutants": 4,
-   "own_killed": 4,
+   "own_mutants": 5,
+   "own_killed": 5,
    "split_rows": [
     "D8-BLENDER-SPLITB-8924"
    ]
@@ -1241,8 +1241,8 @@
     "parity/qc/w0_p2_census87_gate/settings.json",
     "parity/qc/w0_p2_census87_gate/options.json"
    ],
-   "own_mutants": 4,
-   "own_killed": 4,
+   "own_mutants": 5,
+   "own_killed": 5,
    "split_rows": [
     "D8-BLENDER-SPLITB-8926"
    ]
@@ -1323,8 +1323,8 @@
     "parity/qc/w0_p2_census87_gate/settings.json",
     "parity/qc/w0_p2_census87_gate/options.json"
    ],
-   "own_mutants": 4,
-   "own_killed": 4,
+   "own_mutants": 5,
+   "own_killed": 5,
    "split_rows": [
     "D8-BLENDER-SPLITB-8928"
    ]
@@ -1364,8 +1364,8 @@
     "parity/qc/w0_p2_census87_gate/settings.json",
     "parity/qc/w0_p2_census87_gate/options.json"
    ],
-   "own_mutants": 4,
-   "own_killed": 4,
+   "own_mutants": 5,
+   "own_killed": 5,
    "split_rows": [
     "D8-BLENDER-SPLITB-8929"
    ]
@@ -1405,8 +1405,8 @@
     "parity/qc/w0_p2_census87_gate/settings.json",
     "parity/qc/w0_p2_census87_gate/options.json"
    ],
-   "own_mutants": 4,
-   "own_killed": 4,
+   "own_mutants": 5,
+   "own_killed": 5,
    "split_rows": [
     "D8-BLENDER-SPLITB-8930"
    ]
@@ -1610,8 +1610,8 @@
     "parity/qc/w0_p2_census87_gate/settings.json",
     "parity/qc/w0_p2_census87_gate/options.json"
    ],
-   "own_mutants": 4,
-   "own_killed": 4,
+   "own_mutants": 5,
+   "own_killed": 5,
    "split_rows": [
     "D8-BLENDER-SPLITB-8935"
    ]
@@ -1651,8 +1651,8 @@
     "parity/qc/w0_p2_census87_gate/settings.json",
     "parity/qc/w0_p2_census87_gate/options.json"
    ],
-   "own_mutants": 4,
-   "own_killed": 4,
+   "own_mutants": 5,
+   "own_killed": 5,
    "split_rows": [
     "D8-BLENDER-SPLITB-8936"
    ]
@@ -1733,8 +1733,8 @@
     "parity/qc/w0_p2_census87_gate/settings.json",
     "parity/qc/w0_p2_census87_gate/options.json"
    ],
-   "own_mutants": 4,
-   "own_killed": 4,
+   "own_mutants": 5,
+   "own_killed": 5,
    "split_rows": [
     "D8-BLENDER-SPLITB-8938"
    ]
@@ -1815,8 +1815,8 @@
     "parity/qc/w0_p2_census87_gate/settings.json",
     "parity/qc/w0_p2_census87_gate/options.json"
    ],
-   "own_mutants": 4,
-   "own_killed": 4,
+   "own_mutants": 5,
+   "own_killed": 5,
    "split_rows": [
     "D8-BLENDER-SPLITB-8940"
    ]
@@ -1856,8 +1856,8 @@
     "parity/qc/w0_p2_census87_gate/settings.json",
     "parity/qc/w0_p2_census87_gate/options.json"
    ],
-   "own_mutants": 4,
-   "own_killed": 4,
+   "own_mutants": 5,
+   "own_killed": 5,
    "split_rows": [
     "D8-BLENDER-SPLITB-8941"
    ]
@@ -1897,8 +1897,8 @@
     "parity/qc/w0_p2_census87_gate/settings.json",
     "parity/qc/w0_p2_census87_gate/options.json"
    ],
-   "own_mutants": 4,
-   "own_killed": 4,
+   "own_mutants": 5,
+   "own_killed": 5,
    "split_rows": [
     "D8-BLENDER-SPLITB-8942"
    ]
@@ -1938,8 +1938,8 @@
     "parity/qc/w0_p2_census87_gate/settings.json",
     "parity/qc/w0_p2_census87_gate/options.json"
    ],
-   "own_mutants": 4,
-   "own_killed": 4,
+   "own_mutants": 5,
+   "own_killed": 5,
    "split_rows": [
     "D8-BLENDER-SPLITB-8943"
    ]
@@ -1979,8 +1979,8 @@
     "parity/qc/w0_p2_census87_gate/settings.json",
     "parity/qc/w0_p2_census87_gate/options.json"
    ],
-   "own_mutants": 4,
-   "own_killed": 4,
+   "own_mutants": 5,
+   "own_killed": 5,
    "split_rows": [
     "D8-BLENDER-SPLITB-8944"
    ]
@@ -2061,8 +2061,8 @@
     "parity/qc/w0_p2_census87_gate/settings.json",
     "parity/qc/w0_p2_census87_gate/options.json"
    ],
-   "own_mutants": 4,
-   "own_killed": 4,
+   "own_mutants": 5,
+   "own_killed": 5,
    "split_rows": [
     "D8-BLENDER-SPLITB-8946"
    ]
@@ -2143,8 +2143,8 @@
     "parity/qc/w0_p2_census87_gate/settings.json",
     "parity/qc/w0_p2_census87_gate/options.json"
    ],
-   "own_mutants": 4,
-   "own_killed": 4,
+   "own_mutants": 5,
+   "own_killed": 5,
    "split_rows": [
     "D8-BLENDER-SPLITB-8948"
    ]
@@ -2184,8 +2184,8 @@
     "parity/qc/w0_p2_census87_gate/settings.json",
     "parity/qc/w0_p2_census87_gate/options.json"
    ],
-   "own_mutants": 4,
-   "own_killed": 4,
+   "own_mutants": 5,
+   "own_killed": 5,
    "split_rows": [
     "D8-BLENDER-SPLITB-8949"
    ]
@@ -2225,8 +2225,8 @@
     "parity/qc/w0_p2_census87_gate/settings.json",
     "parity/qc/w0_p2_census87_gate/options.json"
    ],
-   "own_mutants": 4,
-   "own_killed": 4,
+   "own_mutants": 5,
+   "own_killed": 5,
    "split_rows": [
     "D8-BLENDER-SPLITB-8950"
    ]
@@ -2266,8 +2266,8 @@
     "parity/qc/w0_p2_census87_gate/settings.json",
     "parity/qc/w0_p2_census87_gate/options.json"
    ],
-   "own_mutants": 4,
-   "own_killed": 4,
+   "own_mutants": 5,
+   "own_killed": 5,
    "split_rows": [
     "D8-BLENDER-SPLITB-8951"
    ]
@@ -2307,8 +2307,8 @@
     "parity/qc/w0_p2_census87_gate/settings.json",
     "parity/qc/w0_p2_census87_gate/options.json"
    ],
-   "own_mutants": 4,
-   "own_killed": 4,
+   "own_mutants": 5,
+   "own_killed": 5,
    "split_rows": [
     "D8-BLENDER-SPLITB-8952"
    ]
@@ -2389,8 +2389,8 @@
     "parity/qc/w0_p2_census87_gate/settings.json",
     "parity/qc/w0_p2_census87_gate/options.json"
    ],
-   "own_mutants": 4,
-   "own_killed": 4,
+   "own_mutants": 5,
+   "own_killed": 5,
    "split_rows": [
     "D8-BLENDER-SPLITB-8954"
    ]
@@ -2430,8 +2430,8 @@
     "parity/qc/w0_p2_census87_gate/settings.json",
     "parity/qc/w0_p2_census87_gate/options.json"
    ],
-   "own_mutants": 4,
-   "own_killed": 4,
+   "own_mutants": 5,
+   "own_killed": 5,
    "split_rows": [
     "D8-BLENDER-SPLITB-8955"
    ]

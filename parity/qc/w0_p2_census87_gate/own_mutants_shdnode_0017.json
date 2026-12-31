@@ -30,5 +30,13 @@
 "mutated": "MkChoice(\"shader.sheen_bsdf.distribution\", {\"microfiber\"}, \"microfiber\"),",
 "status": "killed",
 "round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/node_socket_defaults.h",
+"line": 68,
+"original": "MkChoice(\"shader.sheen_bsdf.distribution\", {\"ashikhmin\", \"microfiber\"}, \"microfiber\"),",
+"mutated": "MkChoice(\"shader.sheen_bsdf.distribution\", {\"ashikhmin\", \"microfiber\", \"extra2\"}, \"microfiber\"),",
+"status": "killed",
+"round": "extra word added"
 }
 ]

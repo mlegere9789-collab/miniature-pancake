@@ -30,5 +30,13 @@
 "mutated": "MkChoice(\"geonode.sample_grid.interpolation\", {\"nearest\", \"trilinear\"}, \"trilinear\"),",
 "status": "killed",
 "round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/node_socket_defaults.h",
+"line": 36,
+"original": "MkChoice(\"geonode.sample_grid.interpolation\", {\"nearest\", \"trilinear\", \"triquadratic\"}, \"trilinear\"),",
+"mutated": "MkChoice(\"geonode.sample_grid.interpolation\", {\"nearest\", \"trilinear\", \"triquadratic\", \"extra2\"}, \"trilinear\"),",
+"status": "killed",
+"round": "extra word added"
 }
 ]

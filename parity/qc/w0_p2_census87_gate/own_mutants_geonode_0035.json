@@ -30,5 +30,13 @@
 "mutated": "MkChoice(\"geonode.set_spline_type.spline_type\", {\"cubic_bezier\", \"catmull_rom\", \"poly\"}, \"poly\"),",
 "status": "killed",
 "round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/node_socket_defaults.h",
+"line": 38,
+"original": "MkChoice(\"geonode.set_spline_type.spline_type\", {\"cubic_bezier\", \"catmull_rom\", \"poly\", \"nurbs\"}, \"poly\"),",
+"mutated": "MkChoice(\"geonode.set_spline_type.spline_type\", {\"cubic_bezier\", \"catmull_rom\", \"poly\", \"nurbs\", \"extra2\"}, \"poly\"),",
+"status": "killed",
+"round": "extra word added"
 }
 ]

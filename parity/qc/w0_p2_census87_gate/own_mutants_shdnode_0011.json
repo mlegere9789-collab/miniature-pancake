@@ -30,5 +30,13 @@
 "mutated": "MkChoice(\"shader.hair_bsdf.component\", {\"reflection\"}, \"reflection\"),",
 "status": "killed",
 "round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/node_socket_defaults.h",
+"line": 57,
+"original": "MkChoice(\"shader.hair_bsdf.component\", {\"reflection\", \"transmission\"}, \"reflection\"),",
+"mutated": "MkChoice(\"shader.hair_bsdf.component\", {\"reflection\", \"transmission\", \"extra2\"}, \"reflection\"),",
+"status": "killed",
+"round": "extra word added"
 }
 ]

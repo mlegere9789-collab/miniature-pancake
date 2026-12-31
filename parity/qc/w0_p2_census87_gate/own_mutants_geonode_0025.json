@@ -30,5 +30,13 @@
 "mutated": "MkChoice(\"geonode.handle_type_selection.handle_type\", {\"free\", \"auto\", \"vector\"}, \"auto\"),",
 "status": "killed",
 "round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/node_socket_defaults.h",
+"line": 29,
+"original": "MkChoice(\"geonode.handle_type_selection.handle_type\", {\"free\", \"auto\", \"vector\", \"align\"}, \"auto\"),",
+"mutated": "MkChoice(\"geonode.handle_type_selection.handle_type\", {\"free\", \"auto\", \"vector\", \"align\", \"extra2\"}, \"auto\"),",
+"status": "killed",
+"round": "extra word added"
 }
 ]

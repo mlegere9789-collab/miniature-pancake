@@ -30,5 +30,13 @@
 "mutated": "MkChoice(\"geonode.collection_info.transform_space\", {\"original\"}, \"original\"),",
 "status": "killed",
 "round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/node_socket_defaults.h",
+"line": 27,
+"original": "MkChoice(\"geonode.collection_info.transform_space\", {\"original\", \"relative\"}, \"original\"),",
+"mutated": "MkChoice(\"geonode.collection_info.transform_space\", {\"original\", \"relative\", \"extra2\"}, \"original\"),",
+"status": "killed",
+"round": "extra word added"
 }
 ]

@@ -30,5 +30,13 @@
 "mutated": "MkChoice(\"shader.glossy_bsdf.distribution\", {\"beckmann\", \"multi_ggx\"}, \"multi_ggx\"),",
 "status": "killed",
 "round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/node_socket_defaults.h",
+"line": 56,
+"original": "MkChoice(\"shader.glossy_bsdf.distribution\", {\"ggx\", \"beckmann\", \"multi_ggx\"}, \"multi_ggx\"),",
+"mutated": "MkChoice(\"shader.glossy_bsdf.distribution\", {\"ggx\", \"beckmann\", \"multi_ggx\", \"extra2\"}, \"multi_ggx\"),",
+"status": "killed",
+"round": "extra word added"
 }
 ]

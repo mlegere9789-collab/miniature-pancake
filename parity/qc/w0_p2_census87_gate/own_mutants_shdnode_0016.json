@@ -30,5 +30,13 @@
 "mutated": "MkChoice(\"shader.refraction_bsdf.distribution\", {\"sharp\", \"ggx\"}, \"ggx\"),",
 "status": "killed",
 "round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/node_socket_defaults.h",
+"line": 67,
+"original": "MkChoice(\"shader.refraction_bsdf.distribution\", {\"sharp\", \"ggx\", \"beckmann\"}, \"ggx\"),",
+"mutated": "MkChoice(\"shader.refraction_bsdf.distribution\", {\"sharp\", \"ggx\", \"beckmann\", \"extra2\"}, \"ggx\"),",
+"status": "killed",
+"round": "extra word added"
 }
 ]

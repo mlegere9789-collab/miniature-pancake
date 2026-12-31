@@ -30,5 +30,13 @@
 "mutated": "MkChoice(\"geonode.accumulate_field.domain\", {\"point\", \"edge\", \"face\", \"face_corner\", \"curve\"}, \"point\"),",
 "status": "killed",
 "round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/node_socket_defaults.h",
+"line": 23,
+"original": "MkChoice(\"geonode.accumulate_field.domain\", {\"point\", \"edge\", \"face\", \"face_corner\", \"curve\", \"instance\"}, \"point\"),",
+"mutated": "MkChoice(\"geonode.accumulate_field.domain\", {\"point\", \"edge\", \"face\", \"face_corner\", \"curve\", \"instance\", \"extra2\"}, \"point\"),",
+"status": "killed",
+"round": "extra word added"
 }
 ]

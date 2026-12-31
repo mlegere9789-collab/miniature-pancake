@@ -30,5 +30,13 @@
 "mutated": "MkChoice(\"geonode.uv_unwrap.method\", {\"angle_based\"}, \"angle_based\"),",
 "status": "killed",
 "round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/node_socket_defaults.h",
+"line": 41,
+"original": "MkChoice(\"geonode.uv_unwrap.method\", {\"angle_based\", \"conformal\"}, \"angle_based\"),",
+"mutated": "MkChoice(\"geonode.uv_unwrap.method\", {\"angle_based\", \"conformal\", \"extra2\"}, \"angle_based\"),",
+"status": "killed",
+"round": "extra word added"
 }
 ]

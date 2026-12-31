@@ -1,5 +1,5 @@
 {
- "note": "Survivors of the mutgate2 runs at the branch tip (seed 8712). Every survivor is either provably equivalent (proof given), outside what the rows claim (reason given), or an out-of-range loop bound that is undefined behaviour and was killed in a checked run: the mutated file linked with the family tests under -fsanitize=address,undefined together with -D_GLIBCXX_ASSERTIONS. The plain sanitizers alone do NOT kill the model_settings_table.h line 39 mutant (the out-of-range read happens inside an uninstrumented library call and survived in a run without the flag); it is the standard library assertion on string indexing that aborts. Nothing is excluded from the gated ranges; counts per label are taken from the gate files.",
+ "note": "Survivors of the mutgate2 runs at the branch tip (seed 9931). Every survivor is either provably equivalent (proof given), outside what the rows claim (reason given), or an out-of-range loop bound that is undefined behaviour and was killed in a checked run: the mutated file linked with the family tests under -fsanitize=address,undefined (plain sanitizers, no library assertion flag; the family tests offer an empty text held in heap storage so that the read before the first byte is seen by the address sanitizer). A plain build without sanitizers cannot see that read: for the model_settings_table.h line 39 mutant the kill exists only in a sanitizer build, and the claim of the rows does not rest on it (the trimming result is identical for every non-empty text). Nothing is excluded from the gated ranges; counts per label are taken from the gate files.",
  "gate_groups": {
   "settings": {
    "tried": 257,
@@ -7,7 +7,7 @@
    "survived": 8,
    "compile_failed": 16,
    "kill_rate": 0.9668,
-   "seed": "8712"
+   "seed": "9931"
   },
   "options": {
    "tried": 81,
@@ -15,7 +15,7 @@
    "survived": 2,
    "compile_failed": 5,
    "kill_rate": 0.9737,
-   "seed": "8712"
+   "seed": "9931"
   }
  },
  "sanitizer_runs": [
@@ -26,9 +26,9 @@
    "mutated": "  while (b >= a && (s[b - 1] == ' ' || s[b - 1] == '\\t')) --b;",
    "operator": "relational",
    "status": "killed (sanitizer or library assertion abort)",
-   "abort": "ok: D8-BLENDER-GEONODE-0001 [refused text #curve curve] the lists are unc/usr/include/c++/13/bits/basic_string.h:1238: std::__cxx11::basic_string<_CharT, _Traits, _Alloc>::const_reference std::__cxx11::basic_string<_CharT, _Traits, _Alloc>::operator[](size_type) const [with _CharT = char; _Traits = ",
+   "abort": "==7770==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x51200001083f at pc 0x55e05406d1ac bp 0x7ffc2061f670 sp 0x7ffc2061f660",
    "group": "settings",
-   "method": "the mutated file compiled with -fsanitize=address and linked with the family tests; the out-of-range read is inside an uninstrumented library call, so the run adds -D_GLIBCXX_ASSERTIONS and the vector index check aborts"
+   "method": "the mutated file compiled with -fsanitize=address,undefined (no library assertion flag) and linked with the family tests (abort = kill)"
   }
  ],
  "equivalent": [

@@ -30,5 +30,13 @@
 "mutated": "MkChoice(\"shader.environment_texture.projection\", {\"equirectangular\"}, \"equirectangular\"),",
 "status": "killed",
 "round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/node_socket_defaults.h",
+"line": 53,
+"original": "MkChoice(\"shader.environment_texture.projection\", {\"equirectangular\", \"mirror_ball\"}, \"equirectangular\"),",
+"mutated": "MkChoice(\"shader.environment_texture.projection\", {\"equirectangular\", \"mirror_ball\", \"extra2\"}, \"equirectangular\"),",
+"status": "killed",
+"round": "extra word added"
 }
 ]

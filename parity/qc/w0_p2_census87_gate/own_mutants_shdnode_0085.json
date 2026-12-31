@@ -30,5 +30,13 @@
 "mutated": "MkChoice(\"shader.noise_texture.dimensions\", {\"1d\", \"2d\", \"3d\"}, \"3d\"),",
 "status": "killed",
 "round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/node_socket_defaults.h",
+"line": 61,
+"original": "MkChoice(\"shader.noise_texture.dimensions\", {\"1d\", \"2d\", \"3d\", \"4d\"}, \"3d\"),",
+"mutated": "MkChoice(\"shader.noise_texture.dimensions\", {\"1d\", \"2d\", \"3d\", \"4d\", \"extra2\"}, \"3d\"),",
+"status": "killed",
+"round": "extra word added"
 }
 ]

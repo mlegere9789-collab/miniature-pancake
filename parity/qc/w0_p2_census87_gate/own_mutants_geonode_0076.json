@@ -30,5 +30,13 @@
 "mutated": "MkChoice(\"geonode.linear_gizmo.draw_style\", {\"arrow\", \"cross\"}, \"arrow\"),",
 "status": "killed",
 "round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/node_socket_defaults.h",
+"line": 30,
+"original": "MkChoice(\"geonode.linear_gizmo.draw_style\", {\"arrow\", \"cross\", \"box\"}, \"arrow\"),",
+"mutated": "MkChoice(\"geonode.linear_gizmo.draw_style\", {\"arrow\", \"cross\", \"box\", \"extra2\"}, \"arrow\"),",
+"status": "killed",
+"round": "extra word added"
 }
 ]
