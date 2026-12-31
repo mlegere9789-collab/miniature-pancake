@@ -296,7 +296,7 @@
     "text": "refusals"
    }
   ],
-  "corpus": "13 cases of StockSplit (accepted cases and refusals) with expected values from the independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py",
+  "corpus": "15 cases of StockSplit (accepted cases and refusals) with expected values from the independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py",
   "id": "D8-REVIT-STRUCT-0078",
   "notes": "P2 census33 2026-12-30: narrowed to the clauses c1: a bar within the stock is one piece; c2: pieces and last piece; c3: refusals; independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py; remainder row D8-REVIT-SPLITB-8711.",
   "op": "StockSplit",
@@ -1200,7 +1200,7 @@
     "text": "refusals"
    }
   ],
-  "corpus": "30 cases of ShortestRoute (accepted cases and refusals) with expected values from the independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py",
+  "corpus": "36 cases of ShortestRoute (accepted cases and refusals) with expected values from the independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py",
   "id": "D8-REVIT-SYS-0050",
   "notes": "P2 census33 2026-12-30: narrowed to the clauses c1: a known maze; c2: open and straight; c3: refusals; independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py; remainder row D8-REVIT-SPLITB-8743.",
   "op": "ShortestRoute",

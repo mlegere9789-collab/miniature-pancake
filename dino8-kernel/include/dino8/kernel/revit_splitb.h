@@ -228,10 +228,9 @@ inline Calc DarcyLoss(double length, double diameter, double velocity, double de
 
 // water density in kg/m3 from a declared table at 0, 10, 20, 30, 40 degrees C, linear in between
 inline Calc WaterDensity(double celsius) {
-  static const double rho[5] = {999.84, 999.70, 998.21, 995.65, 992.22};
+  static const double rho[6] = {999.84, 999.70, 998.21, 995.65, 992.22, 992.22};  // the last entry repeats 40 C so that 40 C itself is the end of the last segment
   if (!(celsius >= 0.0) || !(celsius <= 40.0)) return Refuse("temperature outside the table (0 to 40 C)");
-  if (celsius == 40.0) return Done({rho[4]});
-  const int i = static_cast<int>(celsius / 10.0);
+  const int i = std::min(3, static_cast<int>(celsius / 10.0));
   return Done({rho[i] + (rho[i + 1] - rho[i]) * (celsius - 10.0 * i) / 10.0});
 }
 
@@ -414,14 +413,14 @@ inline Calc ShortestRoute(const std::vector<double>& a) {
   auto index = [&](int r, int c) { return static_cast<std::size_t>(r) * static_cast<std::size_t>(cols) + static_cast<std::size_t>(c); };
   if (a.at(7 + index(sr, sc)) != 0.0 || a.at(7 + index(tr, tc)) != 0.0) return Refuse("start and target must be open cells");
   std::vector<int> dist(cells, 0);
-  std::vector<char> seen(cells, 0);
+  std::vector<char> seen(cells, false);
   std::vector<int> queue;
-  seen.at(index(sr, sc)) = 1;
+  seen.at(index(sr, sc)) = true;
   queue.push_back(sr * cols + sc);
   auto visit = [&](int from_r, int from_c, int r, int c) {
     if (r < 0 || c < 0 || r >= rows || c >= cols) return;
-    if (a.at(7 + index(r, c)) != 0.0 || seen.at(index(r, c)) != 0) return;
-    seen.at(index(r, c)) = 1;
+    if (a.at(7 + index(r, c)) != 0.0 || seen.at(index(r, c))) return;
+    seen.at(index(r, c)) = true;
     dist.at(index(r, c)) = dist.at(index(from_r, from_c)) + 1;
     queue.push_back(r * cols + c);
   };
@@ -433,7 +432,7 @@ inline Calc ShortestRoute(const std::vector<double>& a) {
     visit(r, c, r, c + 1);
     visit(r, c, r, c - 1);
   }
-  if (seen.at(index(tr, tc)) == 0) return Refuse("the target cannot be reached");
+  if (!seen.at(index(tr, tc))) return Refuse("the target cannot be reached");
   const int steps = dist.at(index(tr, tc));
   return Done({static_cast<double>(steps), steps * cell});
 }
