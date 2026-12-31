@@ -230,7 +230,8 @@ inline Calc DarcyLoss(double length, double diameter, double velocity, double de
 inline Calc WaterDensity(double celsius) {
   static const double rho[5] = {999.84, 999.70, 998.21, 995.65, 992.22};
   if (!(celsius >= 0.0) || !(celsius <= 40.0)) return Refuse("temperature outside the table (0 to 40 C)");
-  const int i = std::min(3, static_cast<int>(celsius / 10.0));
+  if (celsius == 40.0) return Done({rho[4]});
+  const int i = static_cast<int>(celsius / 10.0);
   return Done({rho[i] + (rho[i + 1] - rho[i]) * (celsius - 10.0 * i) / 10.0});
 }
 
@@ -397,11 +398,11 @@ inline Calc ShortestRoute(const std::vector<double>& a) {
   const double rd = a[1];
   const double cd = a[2];
   if (!(cell > 0.0) || !(rd >= 1.0) || !(cd >= 1.0) || !IsWhole(rd) || !IsWhole(cd)) return Refuse("cell size and grid size must be positive whole numbers");
+  if (!(rd * cd == static_cast<double>(a.size() - 7))) return Refuse("the cell list does not match the grid size");
   const int rows = static_cast<int>(rd);
   const int cols = static_cast<int>(cd);
   const std::size_t cells = static_cast<std::size_t>(rows) * static_cast<std::size_t>(cols);
-  if (a.size() != 7 + cells) return Refuse("the cell list does not match the grid size");
-  const double vals[4] = {a[3], a[4], a[5], a[6]};
+  const double vals[4] = {a.at(3), a.at(4), a.at(5), a.at(6)};
   for (double v : vals) {
     if (!IsWhole(v) || v < 0.0) return Refuse("start and target must be cells of the grid");
   }
@@ -526,8 +527,7 @@ inline Calc BoxSurfaceAreas(double l, double w, double h) {
 
 // window opening w x h with a frame of width f all round: {opening area, glazing area}
 inline Calc OpeningAreas(double w, double h, double frame) {
-  if (!(w > 0.0) || !(h > 0.0)) return Refuse("window sizes must be positive");
-  if (!(frame >= 0.0) || !(2.0 * frame < w) || !(2.0 * frame < h)) return Refuse("the frame must leave glazing");
+  if (!(frame >= 0.0) || !(2.0 * frame < w) || !(2.0 * frame < h)) return Refuse("the frame must be non-negative and leave glazing, so the window sizes must be positive");
   return Done({w * h, (w - 2.0 * frame) * (h - 2.0 * frame)});
 }
 

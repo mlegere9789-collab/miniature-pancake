@@ -964,7 +964,7 @@
     "text": "refusals"
    }
   ],
-  "corpus": "11 cases of DemandLoad (accepted cases and refusals) with expected values from the independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py",
+  "corpus": "14 cases of DemandLoad (accepted cases and refusals) with expected values from the independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py",
   "id": "D8-REVIT-SYS-0041",
   "notes": "P2 census33 2026-12-30: narrowed to the clauses c1: below the threshold nothing is reduced; c2: above the threshold the factor applies; c3: refusals; independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py; remainder row D8-REVIT-SPLITB-8735.",
   "op": "DemandLoad",
@@ -1200,7 +1200,7 @@
     "text": "refusals"
    }
   ],
-  "corpus": "26 cases of ShortestRoute (accepted cases and refusals) with expected values from the independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py",
+  "corpus": "30 cases of ShortestRoute (accepted cases and refusals) with expected values from the independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py",
   "id": "D8-REVIT-SYS-0050",
   "notes": "P2 census33 2026-12-30: narrowed to the clauses c1: a known maze; c2: open and straight; c3: refusals; independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py; remainder row D8-REVIT-SPLITB-8743.",
   "op": "ShortestRoute",
@@ -1291,7 +1291,7 @@
     "text": "refusals"
    }
   ],
-  "corpus": "8 cases of RiserLengths (accepted cases and refusals) with expected values from the independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py",
+  "corpus": "9 cases of RiserLengths (accepted cases and refusals) with expected values from the independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py",
   "id": "D8-REVIT-SYS-0081",
   "notes": "P2 census33 2026-12-30: narrowed to the clauses c1: a pure riser; c2: mixed; c3: a level run has no vertical length; c4: refusals; independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py; remainder row D8-REVIT-SPLITB-8746.",
   "op": "RiserLengths",
@@ -1561,7 +1561,7 @@
     "text": "refusals"
    }
   ],
-  "corpus": "12 cases of OpeningAreas (accepted cases and refusals) with expected values from the independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py",
+  "corpus": "10 cases of OpeningAreas (accepted cases and refusals) with expected values from the independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py",
   "id": "D8-REVIT-ANALYZE-0006",
   "notes": "P2 census33 2026-12-30: narrowed to the clauses c1: opening and glazing; c2: refusals; independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py; remainder row D8-REVIT-SPLITB-8756.",
   "op": "OpeningAreas",
