@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/block_xref_settings_censusninetysix.h",
+"line": 66,
+"original": "ms::MkSwitch(\"attribute.align_below_previous\", true),",
+"mutated": "ms::MkSwitch(\"attribute.align_below_previous\", false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/block_xref_settings_censusninetysix.h",
+"line": 66,
+"original": "ms::MkSwitch(\"attribute.align_below_previous\", true),",
+"mutated": "ms::MkSwitch(\"attribute.align_below_previousx\", true),",
+"status": "killed",
+"round": "key renamed"
+}
+]

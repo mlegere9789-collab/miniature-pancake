@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/block_xref_settings_censusninetysix.h",
+"line": 70,
+"original": "ms::MkSwitch(\"attrman.remove_confirm\", true),",
+"mutated": "ms::MkSwitch(\"attrman.remove_confirm\", false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/block_xref_settings_censusninetysix.h",
+"line": 70,
+"original": "ms::MkSwitch(\"attrman.remove_confirm\", true),",
+"mutated": "ms::MkSwitch(\"attrman.remove_confirmx\", true),",
+"status": "killed",
+"round": "key renamed"
+}
+]

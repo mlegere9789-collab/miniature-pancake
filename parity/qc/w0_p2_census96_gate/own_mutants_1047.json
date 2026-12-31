@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/block_xref_settings_censusninetysix.h",
+"line": 30,
+"original": "ms::MkChoice(\"hatch.type\", {\"solid\", \"gradient\", \"pattern\", \"user_defined\"}, \"pattern\"),",
+"mutated": "ms::MkChoice(\"hatch.type\", {\"solid\", \"gradient\", \"pattern\", \"user_defined\"}, \"solid\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/block_xref_settings_censusninetysix.h",
+"line": 30,
+"original": "ms::MkChoice(\"hatch.type\", {\"solid\", \"gradient\", \"pattern\", \"user_defined\"}, \"pattern\"),",
+"mutated": "ms::MkChoice(\"hatch.typex\", {\"solid\", \"gradient\", \"pattern\", \"user_defined\"}, \"pattern\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/block_xref_settings_censusninetysix.h",
+"line": 30,
+"original": "ms::MkChoice(\"hatch.type\", {\"solid\", \"gradient\", \"pattern\", \"user_defined\"}, \"pattern\"),",
+"mutated": "ms::MkChoice(\"hatch.type\", {\"solidz\", \"gradient\", \"pattern\", \"user_defined\"}, \"pattern\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/block_xref_settings_censusninetysix.h",
+"line": 30,
+"original": "ms::MkChoice(\"hatch.type\", {\"solid\", \"gradient\", \"pattern\", \"user_defined\"}, \"pattern\"),",
+"mutated": "ms::MkChoice(\"hatch.type\", {\"solid\", \"gradient\", \"pattern\"}, \"pattern\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/block_xref_settings_censusninetysix.h",
+"line": 30,
+"original": "ms::MkChoice(\"hatch.type\", {\"solid\", \"gradient\", \"pattern\", \"user_defined\"}, \"pattern\"),",
+"mutated": "ms::MkChoice(\"hatch.type\", {\"solid\", \"gradient\", \"pattern\", \"user_defined\", \"zz\"}, \"pattern\"),",
+"status": "killed",
+"round": "word added"
+}
+]

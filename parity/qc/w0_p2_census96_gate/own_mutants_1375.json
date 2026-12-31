@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/block_xref_settings_censusninetysix.h",
+"line": 81,
+"original": "ms::MkChoice(\"annotative.sync_scope\", {\"none\", \"selected\", \"all\"}, \"none\"),",
+"mutated": "ms::MkChoice(\"annotative.sync_scope\", {\"none\", \"selected\", \"all\"}, \"selected\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/block_xref_settings_censusninetysix.h",
+"line": 81,
+"original": "ms::MkChoice(\"annotative.sync_scope\", {\"none\", \"selected\", \"all\"}, \"none\"),",
+"mutated": "ms::MkChoice(\"annotative.sync_scopex\", {\"none\", \"selected\", \"all\"}, \"none\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/block_xref_settings_censusninetysix.h",
+"line": 81,
+"original": "ms::MkChoice(\"annotative.sync_scope\", {\"none\", \"selected\", \"all\"}, \"none\"),",
+"mutated": "ms::MkChoice(\"annotative.sync_scope\", {\"nonez\", \"selected\", \"all\"}, \"none\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/block_xref_settings_censusninetysix.h",
+"line": 81,
+"original": "ms::MkChoice(\"annotative.sync_scope\", {\"none\", \"selected\", \"all\"}, \"none\"),",
+"mutated": "ms::MkChoice(\"annotative.sync_scope\", {\"none\", \"selected\"}, \"none\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/block_xref_settings_censusninetysix.h",
+"line": 81,
+"original": "ms::MkChoice(\"annotative.sync_scope\", {\"none\", \"selected\", \"all\"}, \"none\"),",
+"mutated": "ms::MkChoice(\"annotative.sync_scope\", {\"none\", \"selected\", \"all\", \"zz\"}, \"none\"),",
+"status": "killed",
+"round": "word added"
+}
+]

@@ -1,0 +1,82 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/block_xref_settings_censusninetysix.h",
+"line": 65,
+"original": "ms::MkReal(\"attribute.text_height\", 2.5, 0.1, 10000, true),",
+"mutated": "ms::MkReal(\"attribute.text_height\", 3.0, 0.1, 10000, true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/block_xref_settings_censusninetysix.h",
+"line": 65,
+"original": "ms::MkReal(\"attribute.text_height\", 2.5, 0.1, 10000, true),",
+"mutated": "ms::MkReal(\"attribute.text_heightx\", 2.5, 0.1, 10000, true),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/block_xref_settings_censusninetysix.h",
+"line": 65,
+"original": "ms::MkReal(\"attribute.text_height\", 2.5, 0.1, 10000, true),",
+"mutated": "ms::MkReal(\"attribute.text_height\", 2.5, 0.101, 10000, true),",
+"status": "killed",
+"round": "lower bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/block_xref_settings_censusninetysix.h",
+"line": 65,
+"original": "ms::MkReal(\"attribute.text_height\", 2.5, 0.1, 10000, true),",
+"mutated": "ms::MkReal(\"attribute.text_height\", 2.5, 0.099, 10000, true),",
+"status": "killed",
+"round": "lower bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/block_xref_settings_censusninetysix.h",
+"line": 65,
+"original": "ms::MkReal(\"attribute.text_height\", 2.5, 0.1, 10000, true),",
+"mutated": "ms::MkReal(\"attribute.text_height\", 2.5, 0.1, 10010.0, true),",
+"status": "killed",
+"round": "upper bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/block_xref_settings_censusninetysix.h",
+"line": 65,
+"original": "ms::MkReal(\"attribute.text_height\", 2.5, 0.1, 10000, true),",
+"mutated": "ms::MkReal(\"attribute.text_height\", 2.5, 0.1, 9990.0, true),",
+"status": "killed",
+"round": "upper bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/block_xref_settings_censusninetysix.h",
+"line": 65,
+"original": "ms::MkReal(\"attribute.text_height\", 2.5, 0.1, 10000, true),",
+"mutated": "ms::MkReal(\"attribute.text_height\", 2.5, 0.1, 10000, false),",
+"status": "killed",
+"round": "exclusive bound flag flipped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+"line": 77,
+"original": "std::snprintf(b, sizeof b, \"%.10g\", v);",
+"mutated": "std::snprintf(b, sizeof b, \"%.11g\", v);",
+"status": "killed",
+"round": "real text precision raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+"line": 77,
+"original": "std::snprintf(b, sizeof b, \"%.10g\", v);",
+"mutated": "std::snprintf(b, sizeof b, \"%.9g\", v);",
+"status": "killed",
+"round": "real text precision lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+"line": 77,
+"original": "std::snprintf(b, sizeof b, \"%.10g\", v);",
+"mutated": "std::snprintf(b, sizeof b, \"%.17g\", v);",
+"status": "killed",
+"round": "real text precision raised far"
+}
+]

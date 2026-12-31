@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/block_xref_settings_censusninetysix.h",
+"line": 77,
+"original": "ms::MkSwitch(\"annotative.keep_per_scale_forms\", true),",
+"mutated": "ms::MkSwitch(\"annotative.keep_per_scale_forms\", false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/block_xref_settings_censusninetysix.h",
+"line": 77,
+"original": "ms::MkSwitch(\"annotative.keep_per_scale_forms\", true),",
+"mutated": "ms::MkSwitch(\"annotative.keep_per_scale_formsx\", true),",
+"status": "killed",
+"round": "key renamed"
+}
+]

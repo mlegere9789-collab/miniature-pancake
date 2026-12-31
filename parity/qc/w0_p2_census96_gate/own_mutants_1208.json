@@ -1,0 +1,50 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/block_xref_settings_censusninetysix.h",
+"line": 53,
+"original": "ms::MkWhole(\"xref.refedit.fade_percent\", 50, 0, 90),",
+"mutated": "ms::MkWhole(\"xref.refedit.fade_percent\", 51, 0, 90),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/block_xref_settings_censusninetysix.h",
+"line": 53,
+"original": "ms::MkWhole(\"xref.refedit.fade_percent\", 50, 0, 90),",
+"mutated": "ms::MkWhole(\"xref.refedit.fade_percentx\", 50, 0, 90),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/block_xref_settings_censusninetysix.h",
+"line": 53,
+"original": "ms::MkWhole(\"xref.refedit.fade_percent\", 50, 0, 90),",
+"mutated": "ms::MkWhole(\"xref.refedit.fade_percent\", 50, 1, 90),",
+"status": "killed",
+"round": "lower bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/block_xref_settings_censusninetysix.h",
+"line": 53,
+"original": "ms::MkWhole(\"xref.refedit.fade_percent\", 50, 0, 90),",
+"mutated": "ms::MkWhole(\"xref.refedit.fade_percent\", 50, -1, 90),",
+"status": "killed",
+"round": "lower bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/block_xref_settings_censusninetysix.h",
+"line": 53,
+"original": "ms::MkWhole(\"xref.refedit.fade_percent\", 50, 0, 90),",
+"mutated": "ms::MkWhole(\"xref.refedit.fade_percent\", 50, 0, 91),",
+"status": "killed",
+"round": "upper bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/block_xref_settings_censusninetysix.h",
+"line": 53,
+"original": "ms::MkWhole(\"xref.refedit.fade_percent\", 50, 0, 90),",
+"mutated": "ms::MkWhole(\"xref.refedit.fade_percent\", 50, 0, 89),",
+"status": "killed",
+"round": "upper bound lowered"
+}
+]

@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/block_xref_settings_censusninetysix.h",
+"line": 43,
+"original": "ms::MkChoice(\"xref.path_type\", {\"full\", \"relative\", \"none\"}, \"relative\"),",
+"mutated": "ms::MkChoice(\"xref.path_type\", {\"full\", \"relative\", \"none\"}, \"full\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/block_xref_settings_censusninetysix.h",
+"line": 43,
+"original": "ms::MkChoice(\"xref.path_type\", {\"full\", \"relative\", \"none\"}, \"relative\"),",
+"mutated": "ms::MkChoice(\"xref.path_typex\", {\"full\", \"relative\", \"none\"}, \"relative\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/block_xref_settings_censusninetysix.h",
+"line": 43,
+"original": "ms::MkChoice(\"xref.path_type\", {\"full\", \"relative\", \"none\"}, \"relative\"),",
+"mutated": "ms::MkChoice(\"xref.path_type\", {\"fullz\", \"relative\", \"none\"}, \"relative\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/block_xref_settings_censusninetysix.h",
+"line": 43,
+"original": "ms::MkChoice(\"xref.path_type\", {\"full\", \"relative\", \"none\"}, \"relative\"),",
+"mutated": "ms::MkChoice(\"xref.path_type\", {\"full\", \"relative\"}, \"relative\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/block_xref_settings_censusninetysix.h",
+"line": 43,
+"original": "ms::MkChoice(\"xref.path_type\", {\"full\", \"relative\", \"none\"}, \"relative\"),",
+"mutated": "ms::MkChoice(\"xref.path_type\", {\"full\", \"relative\", \"none\", \"zz\"}, \"relative\"),",
+"status": "killed",
+"round": "word added"
+}
+]

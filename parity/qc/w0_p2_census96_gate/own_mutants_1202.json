@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/block_xref_settings_censusninetysix.h",
+"line": 47,
+"original": "ms::MkSwitch(\"xref.open_in_new_window\", false),",
+"mutated": "ms::MkSwitch(\"xref.open_in_new_window\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/block_xref_settings_censusninetysix.h",
+"line": 47,
+"original": "ms::MkSwitch(\"xref.open_in_new_window\", false),",
+"mutated": "ms::MkSwitch(\"xref.open_in_new_windowx\", false),",
+"status": "killed",
+"round": "key renamed"
+}
+]

@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/block_xref_settings_censusninetysix.h",
+"line": 62,
+"original": "ms::MkChoice(\"wblock.source\", {\"block\", \"entire_drawing\", \"objects\"}, \"objects\"),",
+"mutated": "ms::MkChoice(\"wblock.source\", {\"block\", \"entire_drawing\", \"objects\"}, \"block\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/block_xref_settings_censusninetysix.h",
+"line": 62,
+"original": "ms::MkChoice(\"wblock.source\", {\"block\", \"entire_drawing\", \"objects\"}, \"objects\"),",
+"mutated": "ms::MkChoice(\"wblock.sourcex\", {\"block\", \"entire_drawing\", \"objects\"}, \"objects\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/block_xref_settings_censusninetysix.h",
+"line": 62,
+"original": "ms::MkChoice(\"wblock.source\", {\"block\", \"entire_drawing\", \"objects\"}, \"objects\"),",
+"mutated": "ms::MkChoice(\"wblock.source\", {\"blockz\", \"entire_drawing\", \"objects\"}, \"objects\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/block_xref_settings_censusninetysix.h",
+"line": 62,
+"original": "ms::MkChoice(\"wblock.source\", {\"block\", \"entire_drawing\", \"objects\"}, \"objects\"),",
+"mutated": "ms::MkChoice(\"wblock.source\", {\"entire_drawing\", \"objects\"}, \"objects\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/block_xref_settings_censusninetysix.h",
+"line": 62,
+"original": "ms::MkChoice(\"wblock.source\", {\"block\", \"entire_drawing\", \"objects\"}, \"objects\"),",
+"mutated": "ms::MkChoice(\"wblock.source\", {\"block\", \"entire_drawing\", \"objects\", \"zz\"}, \"objects\"),",
+"status": "killed",
+"round": "word added"
+}
+]

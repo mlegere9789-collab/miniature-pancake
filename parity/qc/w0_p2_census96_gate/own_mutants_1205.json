@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/block_xref_settings_censusninetysix.h",
+"line": 50,
+"original": "ms::MkSwitch(\"xref.workingset.add_nested\", true),",
+"mutated": "ms::MkSwitch(\"xref.workingset.add_nested\", false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/block_xref_settings_censusninetysix.h",
+"line": 50,
+"original": "ms::MkSwitch(\"xref.workingset.add_nested\", true),",
+"mutated": "ms::MkSwitch(\"xref.workingset.add_nestedx\", true),",
+"status": "killed",
+"round": "key renamed"
+}
+]

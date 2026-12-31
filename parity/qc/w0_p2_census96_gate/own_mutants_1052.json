@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/block_xref_settings_censusninetysix.h",
+"line": 35,
+"original": "ms::MkSwitch(\"hatch.gradient.cylinder.centred\", true),",
+"mutated": "ms::MkSwitch(\"hatch.gradient.cylinder.centred\", false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/block_xref_settings_censusninetysix.h",
+"line": 35,
+"original": "ms::MkSwitch(\"hatch.gradient.cylinder.centred\", true),",
+"mutated": "ms::MkSwitch(\"hatch.gradient.cylinder.centredx\", true),",
+"status": "killed",
+"round": "key renamed"
+}
+]

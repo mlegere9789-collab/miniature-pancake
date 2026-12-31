@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/block_xref_settings_censusninetysix.h",
+"line": 55,
+"original": "ms::MkSwitch(\"xref.refedit.show_attdefs\", false),",
+"mutated": "ms::MkSwitch(\"xref.refedit.show_attdefs\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/block_xref_settings_censusninetysix.h",
+"line": 55,
+"original": "ms::MkSwitch(\"xref.refedit.show_attdefs\", false),",
+"mutated": "ms::MkSwitch(\"xref.refedit.show_attdefsx\", false),",
+"status": "killed",
+"round": "key renamed"
+}
+]

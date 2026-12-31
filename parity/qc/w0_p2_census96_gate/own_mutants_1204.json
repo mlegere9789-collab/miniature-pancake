@@ -1,0 +1,50 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/block_xref_settings_censusninetysix.h",
+"line": 49,
+"original": "ms::MkWhole(\"xref.tree_view_expanded_levels\", 2, 0, 32),",
+"mutated": "ms::MkWhole(\"xref.tree_view_expanded_levels\", 3, 0, 32),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/block_xref_settings_censusninetysix.h",
+"line": 49,
+"original": "ms::MkWhole(\"xref.tree_view_expanded_levels\", 2, 0, 32),",
+"mutated": "ms::MkWhole(\"xref.tree_view_expanded_levelsx\", 2, 0, 32),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/block_xref_settings_censusninetysix.h",
+"line": 49,
+"original": "ms::MkWhole(\"xref.tree_view_expanded_levels\", 2, 0, 32),",
+"mutated": "ms::MkWhole(\"xref.tree_view_expanded_levels\", 2, 1, 32),",
+"status": "killed",
+"round": "lower bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/block_xref_settings_censusninetysix.h",
+"line": 49,
+"original": "ms::MkWhole(\"xref.tree_view_expanded_levels\", 2, 0, 32),",
+"mutated": "ms::MkWhole(\"xref.tree_view_expanded_levels\", 2, -1, 32),",
+"status": "killed",
+"round": "lower bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/block_xref_settings_censusninetysix.h",
+"line": 49,
+"original": "ms::MkWhole(\"xref.tree_view_expanded_levels\", 2, 0, 32),",
+"mutated": "ms::MkWhole(\"xref.tree_view_expanded_levels\", 2, 0, 33),",
+"status": "killed",
+"round": "upper bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/block_xref_settings_censusninetysix.h",
+"line": 49,
+"original": "ms::MkWhole(\"xref.tree_view_expanded_levels\", 2, 0, 32),",
+"mutated": "ms::MkWhole(\"xref.tree_view_expanded_levels\", 2, 0, 31),",
+"status": "killed",
+"round": "upper bound lowered"
+}
+]
