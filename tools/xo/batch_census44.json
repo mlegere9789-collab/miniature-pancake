@@ -227,72 +227,72 @@
    },
    "Model::WorkspaceDuplicate": {
     "file": "dino8-kernel/src/uisettings_sq44.cpp",
-    "lines": "648-669"
+    "lines": "648-671"
    },
    "Model::WorkspaceDelete": {
     "file": "dino8-kernel/src/uisettings_sq44.cpp",
-    "lines": "671-680"
+    "lines": "673-682"
    },
    "Model::WorkspaceToFront": {
     "file": "dino8-kernel/src/uisettings_sq44.cpp",
-    "lines": "682-690"
+    "lines": "684-692"
    },
    "Model::WorkspaceToBack": {
     "file": "dino8-kernel/src/uisettings_sq44.cpp",
-    "lines": "692-700"
+    "lines": "694-702"
    },
    "Model::WorkspaceCycle": {
     "file": "dino8-kernel/src/uisettings_sq44.cpp",
-    "lines": "702-707"
+    "lines": "704-709"
    },
    "Model::ScreenSet": {
     "file": "dino8-kernel/src/uisettings_sq44.cpp",
-    "lines": "709-715"
+    "lines": "711-717"
    },
    "Model::ScenePinToggle": {
     "file": "dino8-kernel/src/uisettings_sq44.cpp",
-    "lines": "717-723"
+    "lines": "719-725"
    },
    "Model::StatusTextSet": {
     "file": "dino8-kernel/src/uisettings_sq44.cpp",
-    "lines": "725-730"
+    "lines": "727-732"
    },
    "Model::ListWorkspaces": {
     "file": "dino8-kernel/src/uisettings_sq44.cpp",
-    "lines": "732-741"
+    "lines": "734-743"
    },
    "Model::DefineContexts": {
     "file": "dino8-kernel/src/uisettings_sq44.cpp",
-    "lines": "746-759"
+    "lines": "748-761"
    },
    "Model::TogglePin": {
     "file": "dino8-kernel/src/uisettings_sq44.cpp",
-    "lines": "761-766"
+    "lines": "763-768"
    },
    "Model::SpaceContextCycle": {
     "file": "dino8-kernel/src/uisettings_sq44.cpp",
-    "lines": "768-774"
+    "lines": "770-776"
    },
    "Model::ContextChange": {
     "file": "dino8-kernel/src/uisettings_sq44.cpp",
-    "lines": "776-783"
+    "lines": "778-785"
    },
    "Model::StartFilter": {
     "file": "dino8-kernel/src/uisettings_sq44.cpp",
-    "lines": "785-791"
+    "lines": "787-793"
    },
    "Model::ClearFilter": {
     "file": "dino8-kernel/src/uisettings_sq44.cpp",
-    "lines": "793-798"
+    "lines": "795-800"
    },
    "Model::DescribeEditor": {
     "file": "dino8-kernel/src/uisettings_sq44.cpp",
-    "lines": "800-803"
+    "lines": "802-805"
    }
   },
   "test_file": "dino8-kernel/tests/extra/fam_uisettingsmodel_tests.cpp",
   "gate": "parity/qc/w0_p2_census44_gate/uisettings_part1.json",
-  "gate_range": "13-803"
+  "gate_range": "13-805"
  },
  "rows": [
   {

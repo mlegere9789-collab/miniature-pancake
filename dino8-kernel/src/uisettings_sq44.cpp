@@ -649,8 +649,10 @@ Outcome Model::WorkspaceDuplicate(const std::string& name) {
   const std::size_t at = FindWorkspace(state_, name);
   if (at == state_.workspaces.size()) return Fail("unknown workspace: " + name);
   std::string base = name;
-  if (base.size() >= 4 && base[base.size() - 4] == '.' && std::all_of(base.end() - 3, base.end(), [](char c) { return c >= '0' && c <= '9'; }))
-    base.resize(base.size() - 4);
+  const std::size_t dot = base.rfind('.');
+  if (dot != std::string::npos && dot + 4 == base.size() &&
+      std::all_of(base.begin() + static_cast<std::ptrdiff_t>(dot) + 1, base.end(), [](char c) { return c >= '0' && c <= '9'; }))
+    base.resize(dot);
   std::string fresh;
   for (int k = 1;; ++k) {
     char suffix[16];
