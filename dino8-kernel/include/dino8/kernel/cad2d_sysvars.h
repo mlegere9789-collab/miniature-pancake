@@ -21,6 +21,7 @@
 #include <utility>
 #include <vector>
 
+#include "dino8/kernel/cad2d_census37_rules.h"
 #include "dino8/kernel/cad2d_text.h"
 
 namespace dino8::kernel::cad2d::sv {
@@ -307,6 +308,55 @@ inline const std::vector<Def>& Table() {
       // (0 single-byte, 1 UTF-8, 2 UTF-16 little endian, 3 UTF-16 big endian). Both belong to the user's settings, not to the drawing.
       MkInt("ERHIGHLIGHT", 1).Min(0).Max(1),
       MkInt("TEXTOUTPUTFILEFORMAT", 0).Min(0).Max(3),
+      // Census37: settings of hatch and gradient defaults, linetypes of dimension and hidden-line display, interface state and export options.
+      MkInt("3DDWFPREC", 1).Min(1).Max(4),
+      MkInt("ATTDIA", 1).Min(0).Max(1).Saved(),
+      MkReal("CENTERLTSCALE", 1).MinExcl(0).Saved(),
+      MkInt("COORDS", 1).Min(0).Max(2),
+      MkInt("DIASTAT", 1).Min(0).Max(1).Ro(),
+      MkInt("DIMANNO", 0).Min(0).Max(1).Ro().Saved(),
+      MkText("DIMLTEX1", "BYBLOCK").TextRule(censusthirtyseven::LinetypeName).Saved(),
+      MkText("DIMLTEX2", "BYBLOCK").TextRule(censusthirtyseven::LinetypeName).Saved(),
+      MkText("DIMLTYPE", "BYBLOCK").TextRule(censusthirtyseven::LinetypeName).Saved(),
+      MkInt("EXPORTMODELSPACE", 0).Min(0).Max(2),
+      MkText("GFCLR1", "0,0,255").TextRule(censusthirtyseven::GradientColor).Saved(),
+      MkText("GFCLR2", "255,255,255").TextRule(censusthirtyseven::GradientColor).Saved(),
+      MkReal("GFCLRLUM", 0.5).Min(0).Max(1).Saved(),
+      MkInt("GFCLRSTATE", 0).Min(0).Max(1).Saved(),
+      MkInt("GFSHIFT", 0).Min(0).Max(1).Saved(),
+      MkInt("HPBOUNDRETAIN", 0).Min(0).Max(1).Saved(),
+      MkInt("HPDOUBLE", 0).Min(0).Max(1).Saved(),
+      MkInt("HPISLANDDETECTIONMODE", 1).Min(0).Max(2).Saved(),
+      MkInt("HPORIGINMODE", 0).Min(0).Max(4).Saved(),
+      MkReal("HPSPACE", 1).Metric(25).MinExcl(0).Saved(),
+      MkInt("LAYERDLGMODE", 1).Min(0).Max(1),
+      MkInt("LOCKUI", 0).Min(0).Max(15),
+      MkInt("LTGAPSELECTION", 0).Min(0).Max(1).Saved(),
+      MkInt("MIRRHATCH", 1).Min(0).Max(1).Saved(),
+      MkInt("MTEXTTOOLBAR", 2).Min(0).Max(2),
+      MkText("OBSCUREDLTYPE", "HIDDEN").TextRule(censusthirtyseven::LinetypeName).Saved(),
+      MkInt("OPMSTATE", 0).Min(0).Max(1).Ro(),
+      MkInt("OSNAPHATCH", 0).Min(0).Max(1),
+      MkInt("PALETTEOPAQUE", 0).Min(0).Max(1),
+      MkInt("PDFSHX", 0).Min(0).Max(1),
+      MkInt("PLOTLEGACY", 0).Min(0).Max(1),
+      MkInt("PLQUIET", 0).Min(0).Max(1),
+      MkInt("POPUPS", 1).Min(0).Max(1).Ro(),
+      MkInt("PROPOBJLIMIT", 25000).Min(0).Max(32767),
+      MkInt("RIBBONCONTEXTSELECT", 0).Min(0).Max(2),
+      MkInt("RIBBONDOCKEDHEIGHT", 0).Min(0).Max(4000),
+      MkInt("RIBBONSELECTMODE", 0).Min(0).Max(1),
+      MkInt("RIBBONSTATE", 0).Min(0).Max(1).Ro(),
+      MkInt("SHOWPAGESETUPFORNEWLAYOUTS", 0).Min(0).Max(1).Saved(),
+      MkInt("SPLINETYPE", 1).Min(0).Max(1).Saved(),
+      MkReal("STEPSIZE", 1).Metric(25).MinExcl(0),
+      MkReal("STEPSPERSEC", 2).MinExcl(0).Max(30),
+      MkInt("TBCUSTOMIZE", 1).Min(0).Max(1),
+      MkInt("TPSTATE", 0).Min(0).Max(1).Ro(),
+      MkText("VSINTERSECTIONLTYPE", "CONTINUOUS").TextRule(censusthirtyseven::LinetypeName).Saved(),
+      MkText("VSOBSCUREDLTYPE", "HIDDEN").TextRule(censusthirtyseven::LinetypeName).Saved(),
+      MkInt("WSAUTOSAVE", 0).Min(0).Max(1),
+      MkText("WSCURRENT", "Drafting").TextRule(censusthirtyseven::WorkspaceName),
   };
   return t;
 }
