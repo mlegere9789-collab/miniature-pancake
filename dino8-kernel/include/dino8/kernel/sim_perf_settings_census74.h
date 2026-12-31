@@ -52,7 +52,7 @@ inline std::vector<base::Spec> BuildRegistry() {
       MkChoice("physics.paint.effect", {"none", "spread", "drip", "shrink"}, "none"),
       MkChoice("physics.particles.type", {"emitter", "hair"}, "emitter"),
       MkWhole("physics.particles.count", 1000, 1, 10000000),
-      MkChoice("physics.particles.rotation_mode", {"none", "normal", "velocity", "global_x", "global_y", "global_z"}, "none"),
+      MkWhole("physics.particles.initial_rotation", 0, -180, 180),
       MkChoice("physics.particles.physics", {"none", "newtonian", "keyed", "boids", "fluid"}, "newtonian"),
       MkChoice("physics.particles.render_as", {"none", "halo", "line", "path", "object", "collection", "billboard"}, "halo"),
       MkChoice("physics.particles.children", {"none", "simple", "interpolated"}, "none"),

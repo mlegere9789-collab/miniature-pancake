@@ -58,7 +58,7 @@ SPEC = [
     ("0357", "physics.paint.effect", "c", "none", ["none", "spread", "drip", "shrink"]),
     ("0359", "physics.particles.type", "c", "emitter", ["emitter", "hair"]),
     ("0360", "physics.particles.count", "i", 1000, (1, 10000000)),
-    ("0362", "physics.particles.rotation_mode", "c", "none", ["none", "normal", "velocity", "global_x", "global_y", "global_z"]),
+    ("0362", "physics.particles.initial_rotation", "i", 0, (-180, 180)),
     ("0363", "physics.particles.physics", "c", "newtonian", ["none", "newtonian", "keyed", "boids", "fluid"]),
     ("0365", "physics.particles.physics", "c", "newtonian", ["none", "newtonian", "keyed", "boids", "fluid"]),
     ("0366", "physics.particles.physics", "c", "newtonian", ["none", "newtonian", "keyed", "boids", "fluid"]),

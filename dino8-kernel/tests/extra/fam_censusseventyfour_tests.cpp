@@ -544,7 +544,7 @@ D8_EXTRA_TEST(FamCensusSeventyFourPhysicsParticlesCount) {
   fam_censusseventyfour::CheckUndoRedo("D8-BLENDER-CENSUS-0360");
 }
 
-D8_EXTRA_TEST(FamCensusSeventyFourPhysicsParticlesRotationMode) {
+D8_EXTRA_TEST(FamCensusSeventyFourPhysicsParticlesInitialRotation) {
   // clause: D8-BLENDER-CENSUS-0362 c1
   fam_censusseventyfour::CheckDeclared("D8-BLENDER-CENSUS-0362");
   // clause: D8-BLENDER-CENSUS-0362 c2
