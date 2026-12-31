@@ -6,7 +6,7 @@
   {
    "gate": "parity/qc/w0_p2_census89_gate/layout.json",
    "file": "dino8-kernel/include/dino8/kernel/workspace_layout_censuseightynine.h",
-   "lines": "20-396",
+   "lines": "18-397",
    "what": "the workspace layout model header",
    "excluded": "nothing",
    "rows": [
