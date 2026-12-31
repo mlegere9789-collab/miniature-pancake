@@ -34,7 +34,7 @@ SPEC = [
     ("0112", "mesh.base_level", "r", 0.0, (-100000.0, 100000.0, False)),
     ("0114", "mesh.point_elevation", "r", 0.0, (-100000.0, 100000.0, False)),
     ("0116", "mesh.edge_surface", "t", "General", (40, False)),
-    ("0122", "zone.manual_area", "r", 0.0, (0.0, 1000000000.0, False)),
+    ("0122", "zone.manual_area", "r", 0.0, (0.0, 1000000.0, False)),
     ("0126", "stair.riser_type", "c", "closed", ["open", "closed", "slanted"]),
     ("0127", "stair.nosing", "r", 0.0, (0.0, 1000.0, False)),
     ("0128", "stair.reference_line", "c", "centre", ["left", "centre", "right"]),

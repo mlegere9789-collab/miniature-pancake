@@ -33,7 +33,7 @@ inline std::vector<ms::Spec> BuildRegistry() {
       ms::MkReal("mesh.base_level", 0, -100000, 100000, false),
       ms::MkReal("mesh.point_elevation", 0, -100000, 100000, false),
       ms::MkText("mesh.edge_surface", "General", 40, false),
-      ms::MkReal("zone.manual_area", 0, 0, 1000000000, false),
+      ms::MkReal("zone.manual_area", 0, 0, 1000000, false),
       ms::MkChoice("stair.riser_type", {"open", "closed", "slanted"}, "closed"),
       ms::MkReal("stair.nosing", 0, 0, 1000, false),
       ms::MkChoice("stair.reference_line", {"left", "centre", "right"}, "centre"),

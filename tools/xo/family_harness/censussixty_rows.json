@@ -414,8 +414,8 @@
   "split_id": "D8-ARCHICAD-SPLITB-1210",
   "test": "extra::FamCensusSixtyZoneManualArea",
   "program": "archicad",
-  "op": "the option zone.manual_area as a decimal number from 0 up to 1000000000, default 0",
-  "statement": "Dino 8 keeps the option behind Zone Manual Area (area typed in by the user) as the option zone.manual_area, a decimal number from 0 up to 1000000000, default 0: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "op": "the option zone.manual_area as a decimal number from 0 up to 1000000, default 0",
+  "statement": "Dino 8 keeps the option behind Zone Manual Area (area typed in by the user) as the option zone.manual_area, a decimal number from 0 up to 1000000, default 0: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
   "corpus": "fam_censussixty_tests.cpp: zone.manual_area offered the oracle's accepted and refused texts, saved and reloaded, loaded from 17 to 19 settings texts (built from its accepted and refused offers and the line-handling cases), and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
@@ -448,7 +448,7 @@
    }
   ],
   "rest": "what the setting does in the application (area typed in by the user), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census60 2026-12-30: test extra::FamCensusSixtyZoneManualArea in dino8-kernel/tests/extra/fam_censussixty_tests.cpp, tables from tools/xo/family_harness/gen_censussixty.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the option zone.manual_area as a decimal number from 0 up to 1000000000, default 0, remainder in open row D8-ARCHICAD-SPLITB-1210"
+  "notes": "P2 census60 2026-12-30: test extra::FamCensusSixtyZoneManualArea in dino8-kernel/tests/extra/fam_censussixty_tests.cpp, tables from tools/xo/family_harness/gen_censussixty.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the option zone.manual_area as a decimal number from 0 up to 1000000, default 0, remainder in open row D8-ARCHICAD-SPLITB-1210"
  },
  {
   "id": "D8-ARCHICAD-CENSUS-0126",
