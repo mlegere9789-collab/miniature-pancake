@@ -171,6 +171,17 @@ inline void CheckSaveReload(const char* row) {
   Ck(back.Get(c.key) == alt.second, row, "load", "the value comes back as " + alt.second + ", got " + back.Get(c.key));
   Ck(back.UndoDepth() == 0 && back.RedoDepth() == 0, row, "load", "a loaded model starts with empty lists");
   Ck(back.Save() == text, row, "load", "the loaded model saves the same text");
+  // every accepted text offered: set it, save, load into a fresh model, the same value comes back with no bad line
+  for (const auto& a : c.accept) {
+    rq::Store one;
+    std::string m1;
+    Ck(one.Set(c.key, a.first, m1), row, Short(a.first).c_str(), "the offered text is accepted before saving");
+    const std::string saved = one.Save();
+    rq::Store again;
+    Ck(again.Load(saved) == 0, row, Short(a.first).c_str(), "the saved text of an accepted value loads without a bad line");
+    Ck(again.Get(c.key) == a.second, row, Short(a.first).c_str(), "the accepted value " + std::string(a.second) + " comes back after save and load, got " + again.Get(c.key));
+    Ck(again.Save() == saved, row, Short(a.first).c_str(), "the reloaded model saves the same text");
+  }
 }
 
 inline void CheckLoad(const char* row) {
