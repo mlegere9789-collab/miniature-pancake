@@ -2018,15 +2018,18 @@ inline const std::vector<OScript> k_common_ref = {
     {"linear_too_few_numbers", {
         {"add group Gr 0", true, "add: done", "node 1 group Gr parent=0 expanded=1 hidden=0 locked=0 glued=0 m=1,0,0,0,1,0,0,0,1,0,0,0 pts=-\ncontext -\n", 1, 0},
         {"linear 1 1 0 0 0 1 0 0 0", false, "linear: wrong number of arguments", "", 1, 0}}},
+    {"linear_too_many_numbers", {
+        {"add group Gr 0", true, "add: done", "node 1 group Gr parent=0 expanded=1 hidden=0 locked=0 glued=0 m=1,0,0,0,1,0,0,0,1,0,0,0 pts=-\ncontext -\n", 1, 0},
+        {"linear 1 1 0 0 0 1 0 0 0 1 1", false, "linear: wrong number of arguments", "", 1, 0}}},
     {"linear_last_number_bad", {
         {"add group Gr 0", true, "add: done", "node 1 group Gr parent=0 expanded=1 hidden=0 locked=0 glued=0 m=1,0,0,0,1,0,0,0,1,0,0,0 pts=-\ncontext -\n", 1, 0},
-        {"linear 1 1 0 0 0 1 0 0 q9", false, "linear: wrong number of arguments", "", 1, 0}}},
+        {"linear 1 1 0 0 0 1 0 0 0 q9", false, "linear: bad number q9", "", 1, 0}}},
     {"linear_first_number_bad", {
         {"add group Gr 0", true, "add: done", "node 1 group Gr parent=0 expanded=1 hidden=0 locked=0 glued=0 m=1,0,0,0,1,0,0,0,1,0,0,0 pts=-\ncontext -\n", 1, 0},
-        {"linear 1 q1 0 0 0 1 0 0 0", false, "linear: wrong number of arguments", "", 1, 0}}},
+        {"linear 1 q1 0 0 0 1 0 0 0 1", false, "linear: bad number q1", "", 1, 0}}},
     {"linear_middle_number_bad", {
         {"add group Gr 0", true, "add: done", "node 1 group Gr parent=0 expanded=1 hidden=0 locked=0 glued=0 m=1,0,0,0,1,0,0,0,1,0,0,0 pts=-\ncontext -\n", 1, 0},
-        {"linear 1 1 0 0 0 q5 0 0 0", false, "linear: wrong number of arguments", "", 1, 0}}},
+        {"linear 1 1 0 0 0 q5 0 0 0 1", false, "linear: bad number q5", "", 1, 0}}},
     {"point_first_number_bad", {
         {"add group Gr 0", true, "add: done", "node 1 group Gr parent=0 expanded=1 hidden=0 locked=0 glued=0 m=1,0,0,0,1,0,0,0,1,0,0,0 pts=-\ncontext -\n", 1, 0},
         {"point 1 q1 2 3", false, "point: bad number q1", "", 1, 0}}},

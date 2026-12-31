@@ -1,0 +1,54 @@
+{
+ "file": "dino8-kernel/include/dino8/kernel/censusninetytwo_formula.h and censusninetytwo_outline.h",
+ "note": "Claimed code in two groups, every mutant the tool generates (--max-per-line 100, --max 3000, above the candidate count, nothing sampled out), at the branch tip. Group formula: the whole of censusninetytwo_formula.h from the Value type to the end of Call (lines 26-143), including UpperAscii, Names, Declared, Arity, Refuse and Give. Group outline: the whole of censusninetytwo_outline.h from Reply to the end of Model (lines 25-445), including the parsers ParseReal and ParseId, GoodName, LowerAscii, Num, Dump, Load and every command. Survivors are labelled in survivors.json.",
+ "tests_run": "all 29 tests of the family",
+ "groups": [
+  {
+   "gate": "parity/qc/w0_p2_census92_gate/formula.json",
+   "file": "dino8-kernel/include/dino8/kernel/censusninetytwo_formula.h",
+   "lines": "26-143",
+   "what": "the formula function table and Call",
+   "excluded": "nothing",
+   "rows": [
+    "D8-SKETCHUP-CENSUS-0437",
+    "D8-SKETCHUP-CENSUS-0438",
+    "D8-SKETCHUP-CENSUS-0439",
+    "D8-SKETCHUP-CENSUS-0440",
+    "D8-SKETCHUP-CENSUS-0441",
+    "D8-SKETCHUP-CENSUS-0442",
+    "D8-SKETCHUP-CENSUS-0443",
+    "D8-SKETCHUP-CENSUS-0444",
+    "D8-SKETCHUP-CENSUS-0445",
+    "D8-SKETCHUP-CENSUS-0446",
+    "D8-SKETCHUP-CENSUS-0447",
+    "D8-SKETCHUP-CENSUS-0448",
+    "D8-SKETCHUP-CENSUS-0449",
+    "D8-SKETCHUP-CENSUS-0450"
+   ]
+  },
+  {
+   "gate": "parity/qc/w0_p2_census92_gate/outline.json",
+   "file": "dino8-kernel/include/dino8/kernel/censusninetytwo_outline.h",
+   "lines": "25-445",
+   "what": "the instance tree model with its parsers, commands, undo journal and text save and load",
+   "excluded": "nothing",
+   "rows": [
+    "D8-SKETCHUP-CENSUS-0123",
+    "D8-SKETCHUP-CENSUS-0124",
+    "D8-SKETCHUP-CENSUS-0125",
+    "D8-SKETCHUP-CENSUS-0126",
+    "D8-SKETCHUP-CENSUS-0127",
+    "D8-SKETCHUP-CENSUS-0128",
+    "D8-SKETCHUP-CENSUS-0132",
+    "D8-SKETCHUP-CENSUS-0029",
+    "D8-SKETCHUP-CENSUS-0133",
+    "D8-SKETCHUP-CENSUS-0426",
+    "D8-SKETCHUP-CENSUS-0421",
+    "D8-SKETCHUP-CENSUS-0422",
+    "D8-SKETCHUP-CENSUS-0420",
+    "D8-SKETCHUP-CENSUS-0423",
+    "D8-SKETCHUP-CENSUS-0424"
+   ]
+  }
+ ]
+}

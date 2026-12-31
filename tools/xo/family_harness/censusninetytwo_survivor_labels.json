@@ -1,0 +1,92 @@
+[
+ {
+  "file": "censusninetytwo_formula.h",
+  "line": 83,
+  "kind": "equivalent",
+  "reason": "MAX and MIN have arity 0 meaning 'one or more'; 'return {}' for an int is the value 0, the same as 'return 0'"
+ },
+ {
+  "file": "censusninetytwo_formula.h",
+  "line": 104,
+  "kind": "equivalent",
+  "reason": "when n equals the text length both branches give the whole length (static_cast<size_t>(n) == t.size() for a whole number), so '>=' and '>' return the same count"
+ },
+ {
+  "file": "censusninetytwo_formula.h",
+  "line": 117,
+  "kind": "equivalent",
+  "reason": "std::fmod takes the sign of its result from the dividend only, so fmod(x, -180.0) == fmod(x, 180.0) for every x"
+ },
+ {
+  "file": "censusninetytwo_formula.h",
+  "line": 138,
+  "kind": "outside_claim",
+  "reason": "on a tie the mutant replaces the best value by an equal number; only the sign of a zero result (MAX or MIN of 0.0 and -0.0) can differ, and the rows compare numbers, not the sign of zero"
+ },
+ {
+  "file": "censusninetytwo_outline.h",
+  "line": 66,
+  "kind": "equivalent",
+  "reason": "ParseReal assigns out = 0.0 before checks; every caller returns immediately when it gives false and ignores out, and on true out is assigned from strtod afterwards, so the first assignment is never observed"
+ },
+ {
+  "file": "censusninetytwo_outline.h",
+  "line": 78,
+  "kind": "equivalent",
+  "reason": "ParseId assigns out = 0 before checks; every caller returns immediately when it gives false and ignores out, and on true out is assigned from atoi afterwards, so the first assignment is never observed"
+ },
+ {
+  "file": "censusninetytwo_outline.h",
+  "line": 135,
+  "kind": "equivalent",
+  "reason": "at pos == text.size() the body reads an empty line (nl = npos is clamped to the size, substr gives an empty text), Words gives no words and the loop continues to its end, so '<=' and '<' load the same model"
+ },
+ {
+  "file": "censusninetytwo_outline.h",
+  "line": 227,
+  "kind": "equivalent",
+  "reason": "'return {}' in a function returning a pointer is the null pointer, the same as 'return nullptr'"
+ },
+ {
+  "file": "censusninetytwo_outline.h",
+  "line": 232,
+  "kind": "equivalent",
+  "reason": "'return {}' in a function returning a pointer is the null pointer, the same as 'return nullptr'"
+ },
+ {
+  "file": "censusninetytwo_outline.h",
+  "line": 243,
+  "kind": "equivalent",
+  "reason": "'return {}' in a function returning a pointer is the null pointer, the same as 'return nullptr'"
+ },
+ {
+  "file": "censusninetytwo_outline.h",
+  "line": 248,
+  "kind": "equivalent",
+  "reason": "'return {}' in a function returning a pointer is the null pointer, the same as 'return nullptr'"
+ },
+ {
+  "file": "censusninetytwo_outline.h",
+  "line": 332,
+  "kind": "equivalent",
+  "reason": "axis is only compared with '< 0' after the three assignments, so -1 and -2 both mean 'no axis' and give the same refusal"
+ },
+ {
+  "file": "censusninetytwo_outline.h",
+  "line": 425,
+  "kind": "equivalent",
+  "reason": "top is the largest node id; with a node present it is at least 1 whatever the start value 0 or 1, and with no node the vector keep is never read"
+ },
+ {
+  "file": "censusninetytwo_outline.h",
+  "line": 426,
+  "kind": "equivalent",
+  "reason": "on equal ids '>=' and '>' both leave the same value in top"
+ },
+ {
+  "file": "censusninetytwo_outline.h",
+  "line": 427,
+  "kind": "equivalent",
+  "reason": "a vector of top + 2 flags instead of top + 1 only adds one flag that is never read; every index used is at most top"
+ }
+]
