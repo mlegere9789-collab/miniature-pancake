@@ -18,6 +18,7 @@ struct FCase {
   std::vector<Arg> args;
   bool ok;
   Arg res;
+  const char* msg;   // the whole refusal message wanted ("" when only the leading "<NAME>: " is pinned)
 };
 
 struct FormulaRow {
@@ -26,7 +27,7 @@ struct FormulaRow {
   std::vector<FCase> values, arity, types, domain, spell, edge;
 };
 
-// One command of a script: the reply wanted (exact text for a success, the leading "<command>: " for a refusal), the model text afterwards and the two list depths.
+// One command of a script: the reply wanted (the exact message), the model text afterwards and the two list depths.
 struct OStep {
   const char* cmd;
   bool ok;
@@ -39,6 +40,11 @@ struct OStep {
 struct OScript {
   const char* label;
   std::vector<OStep> steps;
+};
+
+struct GoodLoad {
+  const char* text;
+  const char* dump;   // the model text a model holds after loading it
 };
 
 struct OutlineRow {

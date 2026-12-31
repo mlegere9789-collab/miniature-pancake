@@ -116,7 +116,7 @@ def right_cases():
 
 
 add("RIGHT", "D8-SKETCHUP-CENSUS-0447", "FamCensusNinetyTwoDcRight", "the last characters of ASCII text",
-    right_cases(), [[T("abc"), N(-1.0)], [T("abc"), N(1.5)], [T("abc"), N(INF)], [T("caf\xc3\xa9"), N(2.0)], [T("abc"), N(0.5)]], 2)
+    right_cases(), [[T("abc"), N(-1.0)], [T("abc"), N(1.5)], [T("abc"), N(INF)], [T("caf\xc3\xa9"), N(2.0)], [T("abc"), N(0.5)], [T("a\x80"), N(1.0)], [T("\x7f\x80"), N(1.0)]], 2)
 
 EDGE = {"SIN": [1e4, -1e4], "COS": [1e4, -36000.0], "TAN": [1e4, -89.999999], "ASIN": [], "ACOS": [], "ATAN": [1e300, -1e300],
         "ATAN2": [(1e300, 1e-300), (-1e-300, -1e300)], "DEGREES": [1e300, -1e300], "RADIANS": [1e300, -1e300], "LOG": [1e-308, 1.7e308],
@@ -267,18 +267,18 @@ class Ref:
             if len(w) != 4:
                 return False, "add: needs a kind, a name and a parent"
             if w[1] not in ("group", "component", "edge", "face"):
-                return False, "add: unknown kind"
+                return False, "add: unknown kind " + w[1]
             if not good_name(w[2]):
-                return False, "add: bad name"
+                return False, "add: bad name " + w[2]
             p = parse_id(w[3])
             if p is None:
-                return False, "add: bad parent"
+                return False, "add: bad parent " + w[3]
             if p != 0:
                 pn = self.get(p)
                 if pn is None:
-                    return False, "add: no node"
+                    return False, "add: no node " + w[3]
                 if pn["kind"] not in ("group", "component"):
-                    return False, "add: parent cannot hold children"
+                    return False, "add: parent " + w[3] + " cannot hold children"
             self.nodes.append({"id": (self.nodes[-1]["id"] + 1) if self.nodes else 1, "kind": w[1], "name": w[2], "parent": p, "expanded": 1, "hidden": 0,
                                "locked": 0, "glued": 0, "m": [Fraction(v) for v in (1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)], "pts": []})
             return done
@@ -288,7 +288,7 @@ class Ref:
             if bad:
                 return bad
             if n["kind"] not in ("group", "component"):
-                return False, c + ": node is not a group or component"
+                return False, c + ": node " + w[1] + " is not a group or component"
             vals = []
             for t in w[2:]:
                 v = parse_real(t)
@@ -303,14 +303,14 @@ class Ref:
                 n["m"][9:12] = vals
             else:
                 if n["locked"]:
-                    return False, "change_axes: locked"
+                    return False, "change_axes: node " + w[1] + " is locked"
                 a = n["m"][0:9]
                 # inverse of the 3x3 matrix with columns a[0:3], a[3:6], a[6:9] by Gauss-Jordan elimination on fractions
                 M = [[a[0], a[3], a[6], Fraction(1), Fraction(0), Fraction(0)], [a[1], a[4], a[7], Fraction(0), Fraction(1), Fraction(0)],
                      [a[2], a[5], a[8], Fraction(0), Fraction(0), Fraction(1)]]
                 det = (a[0] * (a[4] * a[8] - a[7] * a[5]) - a[3] * (a[1] * a[8] - a[7] * a[2]) + a[6] * (a[1] * a[5] - a[4] * a[2]))
                 if abs(det) < Fraction(1, 10 ** 9):
-                    return False, "change_axes: the axes are flat"
+                    return False, "change_axes: the axes of node " + w[1] + " are flat"
                 for col in range(3):
                     piv = next(r for r in range(col, 3) if M[r][col] != 0)
                     M[col], M[piv] = M[piv], M[col]
@@ -334,12 +334,12 @@ class Ref:
             if bad:
                 return bad
             if n["kind"] != kind:
-                return False, c + ": wrong kind"
+                return False, c + ": node " + w[1] + " is not a " + kind
             axis = {"red": 0, "green": 1, "blue": 2}.get(w[2])
             if axis is None:
-                return False, c + ": unknown axis"
+                return False, c + ": unknown axis " + w[2]
             if n["locked"]:
-                return False, c + ": locked"
+                return False, c + ": node " + w[1] + " is locked"
             for i in range(3):
                 n["m"][3 * axis + i] = -n["m"][3 * axis + i]
             return done
@@ -348,10 +348,10 @@ class Ref:
             if bad:
                 return bad
             if n["kind"] != "component":
-                return False, c + ": not a component"
+                return False, c + ": node " + w[1] + " is not a component"
             want = c == "glue"
             if bool(n["glued"]) == want:
-                return False, c + ": no change"
+                return False, c + ": node " + w[1] + (" is already glued" if want else " is not glued")
             n["glued"] = 1 if want else 0
             return done
         if c in ("toggle_hidden", "toggle_locked"):
@@ -366,18 +366,18 @@ class Ref:
             if bad:
                 return bad
             if n["kind"] != "component":
-                return False, c + ": not a component"
+                return False, c + ": node " + w[1] + " is not a component"
             if n["locked"]:
-                return False, c + ": locked"
+                return False, c + ": node " + w[1] + " is locked"
             if n["parent"] != (self.context[-1] if self.context else 0):
-                return False, c + ": not directly inside the edit context"
+                return False, c + ": node " + w[1] + " is not directly inside the current edit context"
             self.context.append(n["id"])
             return done
         if c == "close":
             if len(w) != 1:
                 return False, "close: takes no arguments"
             if not self.context:
-                return False, "close: nothing open"
+                return False, "close: no group or component is open"
             self.context.pop()
             return done
         if c in ("collapse_all", "expand_all"):
@@ -424,11 +424,61 @@ class Ref:
                 return False, c + ": takes no arguments"
             src, dst = (self.undo, self.redo) if c == "undo" else (self.redo, self.undo)
             if not src:
-                return False, c + ": nothing"
+                return False, c + (": nothing to undo" if c == "undo" else ": nothing to redo")
             dst.append(self.snap())
             self.nodes = src.pop()
             return done
         return False, "unknown command " + c
+
+
+def load_text(text):
+    """independent reading of the model text; None when any line is malformed"""
+    nodes = []
+    ctx = []
+    for ln in text.split("\n"):
+        w = ln.split()
+        if not w:
+            continue
+        if w[0] == "context" and len(w) == 2:
+            if w[1] != "-":
+                for t in w[1].split(","):
+                    i = parse_id(t)
+                    if i is None:
+                        return None
+                    ctx.append(i)
+            continue
+        if w[0] != "node" or len(w) != 11:
+            return None
+        i = parse_id(w[1])
+        if i is None:
+            return None
+        keys = ["parent=", "expanded=", "hidden=", "locked=", "glued="]
+        vals = []
+        for k, t in zip(keys, w[4:9]):
+            if not t.startswith(k):
+                return None
+            vals.append(t[len(k):])
+        par = parse_id(vals[0])
+        if par is None or any(v not in ("0", "1") for v in vals[1:]):
+            return None
+        if not w[9].startswith("m=") or not w[10].startswith("pts="):
+            return None
+        m = [parse_real(t) for t in w[9][2:].split(",")]
+        if len(m) != 12 or any(v is None for v in m):
+            return None
+        pts = []
+        if w[10][4:] != "-":
+            for q in w[10][4:].split(";"):
+                c = [parse_real(t) for t in q.split(",")]
+                if len(c) != 3 or any(v is None for v in c):
+                    return None
+                pts.append(c)
+        nodes.append({"id": i, "kind": w[2], "name": w[3], "parent": par, "expanded": int(vals[1]), "hidden": int(vals[2]), "locked": int(vals[3]),
+                      "glued": int(vals[4]), "m": m, "pts": pts})
+    r = Ref()
+    r.nodes = nodes
+    r.context = ctx
+    return r
 
 
 def script(cmds):
@@ -437,7 +487,7 @@ def script(cmds):
     steps = []
     for line in cmds:
         ok, msg = r.run(line)
-        steps.append({"cmd": line, "ok": ok, "msg": msg if ok else (line.split()[0] + ": "), "dump": r.dump(), "undo": len(r.undo), "redo": len(r.redo)})
+        steps.append({"cmd": line, "ok": ok, "msg": msg, "dump": r.dump(), "undo": len(r.undo), "redo": len(r.redo)})
     return steps
 
 
@@ -608,11 +658,107 @@ orow("D8-SKETCHUP-CENSUS-0424", "FamCensusNinetyTwoOutlinerLock", "toggle_locked
       ("locked_blocks_change_axes", BASE + ["toggle_locked 1", "change_axes 1 1 1 1"])],
      [("undo_redo", BASE + ["toggle_locked 2", "undo", "redo", "undo", "undo", "redo"])])
 
+ONE = ["add group Gr 0"]
+LN = "n" * 32
+LONGNAME = "n" * 33
+COMMON_EFF = [
+    ("name_of_32_characters_and_symbols", ["add group %s 0" % LN, "add group a_b-c9 0", "add edge Zz 1", "add face aA 2"]),
+    ("filter_letter_boundaries", ["add group Zz 0", "add group aA 0", "add group mM 0", "filter z", "filter Z", "filter a", "filter A", "filter m", "filter M", "filter zZ"]),
+    ("real_spellings", ONE + ["place 1 1e2 1E2 +5", "place 1 .5 5. -0.25", "point 1 00000000000000000001 -1000000000 1000000000"]),
+    ("real_printing", ONE + ["point 1 5e-10 4e-10 -4e-10", "point 1 1e-8 -5e-10 0.000000001234", "point 1 123456789.123 -0.000001 987654321.5"]),
+    ("id_with_leading_zero", ONE + ["toggle_hidden 01", "toggle_locked 001"]),
+    ("general_axes_change", ["add component Co 0", "linear 1 2 1 3 1 4 2 3 1 5", "place 1 1 2 3", "point 1 1 0 0", "point 1 0 1 0", "point 1 0 0 1", "point 1 2 -1 3",
+                             "change_axes 1 -4 7 2"]),
+    ("general_axes_change_negative_entries", ["add group Gr 0", "linear 1 -2 1 3 1 -4 1 3 2 5", "place 1 -1 5 -3", "point 1 3 1 -2", "point 1 -1 -1 -1", "change_axes 1 0.5 -2 4"]),
+    ("tree_with_folding", ["add group A 0", "add group B 1", "add edge C 2", "add group D 0", "collapse_all", "rows", "expand_all", "rows", "filter c"]),
+]
+BADNUM = ["1e400", "1-2", "1e", "--5", "1e10", "1000000001", "-1000000001", "000000000000000000001", "nan", "inf", "+", ".", "e5", "1.5.5", "abc", "1e+"]
+COMMON_REF = [
+    ("add_no_arguments", ["add group"]),
+    ("add_too_many_arguments", ["add group A 0 1"]),
+    ("add_unknown_kind", ["add wall A 0"]),
+    ("add_name_of_33_characters", ["add group %s 0" % LONGNAME]),
+    ("add_name_with_dot", ["add group a.b 0"]),
+    ("add_name_with_non_ascii_letter", ["add group a\xc3\xa9 0"]),
+    ("add_bad_parent_text", ["add group A x"]),
+    ("add_parent_missing", ["add group A 5"]),
+    ("add_parent_is_an_edge", ["add edge E 0", "add group G 1"]),
+    ("add_parent_is_a_face", ["add face F 0", "add group G 1"]),
+    ("point_missing_node", ONE + ["point 9 1 1 1"]),
+    ("point_bad_id", ONE + ["point x 1 1 1"]),
+    ("point_id_ends_in_slash", ONE + ["point 1/ 1 1 1"]),
+    ("point_id_ends_in_colon", ONE + ["point 1: 1 1 1"]),
+    ("point_id_of_seven_digits", ONE + ["point 1000000 1 1 1"]),
+    ("point_id_of_six_digits_missing", ONE + ["point 999999 1 1 1"]),
+    ("point_id_zero", ONE + ["point 0 1 1 1"]),
+    ("point_id_negative", ONE + ["point -1 1 1 1"]),
+    ("point_too_few_numbers", ONE + ["point 1 1 1"]),
+    ("point_on_an_edge", ["add edge E 0", "point 1 1 1 1"]),
+    ("linear_on_an_edge", ["add edge E 0", "linear 1 1 0 0 0 1 0 0 0 1"]),
+    ("linear_too_few_numbers", ONE + ["linear 1 1 0 0 0 1 0 0 0"]),
+    ("linear_last_number_bad", ONE + ["linear 1 1 0 0 0 1 0 0 q"]),
+    ("linear_missing_node", ONE + ["linear 4 1 0 0 0 1 0 0 0 1"]),
+    ("place_on_a_face", ["add face F 0", "place 1 1 1 1"]),
+    ("place_bad_number", ONE + ["place 1 1 2 z"]),
+    ("place_missing_node", ONE + ["place 3 1 2 3"]),
+    ("unknown_command", ONE + ["frobnicate 1"]),
+    ("empty_command", ONE + [""]),
+    ("blank_command", ONE + ["   "]),
+    ("rows_with_argument", ONE + ["rows 1"]),
+    ("undo_on_a_new_model", ["undo"]),
+    ("redo_on_a_new_model", ["redo"]),
+    ("redo_after_new_change", ONE + ["toggle_hidden 1", "undo", "toggle_locked 1", "redo"]),
+    ("undo_with_argument", ONE + ["toggle_hidden 1", "undo 1"]),
+    ("redo_with_argument", ONE + ["toggle_hidden 1", "undo", "redo 1"]),
+    ("filter_without_text", ONE + ["filter"]),
+] + [("place_number_%s" % i, ONE + ["place 1 %s 0 0" % t]) for i, t in enumerate(BADNUM)]
+
+GOOD_SRC = [BASE + ["edit_component 2", "edit_component 3", "toggle_hidden 2", "point 1 1 2 3", "point 1 -1 -2 -3", "collapse_all"],
+            ["add component A 0", "add component B 0", "edit_component 2", "linear 2 1 2 3 4 5 6 7 8 10"], ["add group G 0"]]
+
+
+def good_loads():
+    out = []
+    for cmds in GOOD_SRC:
+        r = Ref()
+        for c in cmds:
+            r.run(c)
+        d = r.dump()
+        lines = d.rstrip("\n").split("\n")
+        ctx = [l for l in lines if l.startswith("context")][0]
+        nodes = [l for l in lines if not l.startswith("context")]
+        variants = [d, ctx + "\n" + "\n".join(nodes) + "\n", "\n\n".join(nodes) + "\n\n" + ctx, "\n".join(nodes) + "\n" + ctx]
+        for t in variants:
+            ref = load_text(t)
+            assert ref is not None and ref.dump() == d, t
+            out.append((t, d))
+    out.append(("", "context -\n"))
+    return out
+
+
 BAD_LOADS = ["node 1 group Wall parent=0", "garbage line here", "node x group Wall parent=0 expanded=1 hidden=0 locked=0 glued=0 m=1,0,0,0,1,0,0,0,1,0,0,0 pts=-\ncontext -\n",
              "node 1 group Wall parent=0 expanded=1 hidden=0 locked=0 glued=0 m=1,0,0 pts=-\ncontext -\n",
              "node 1 group Wall parent=0 expanded=1 hidden=0 locked=0 glued=0 m=1,0,0,0,1,0,0,0,1,0,0,q pts=-\ncontext -\n",
              "node 1 group Wall parent=0 expanded=1 hidden=0 locked=0 glued=0 m=1,0,0,0,1,0,0,0,1,0,0,0 pts=1,2\ncontext -\n",
-             "node 1 group Wall parent=0 expanded=1 hidden=0 locked=0 glued=0 m=1,0,0,0,1,0,0,0,1,0,0,0 pts=-\ncontext a\n"]
+             "node 1 group Wall parent=0 expanded=1 hidden=0 locked=0 glued=0 m=1,0,0,0,1,0,0,0,1,0,0,0 pts=-\ncontext a\n",
+             "foo -", "context 1 2", "context 1,x", "context 1,\n",
+             "node 1 group Wall parent=x expanded=1 hidden=0 locked=0 glued=0 m=1,0,0,0,1,0,0,0,1,0,0,0 pts=-\n",
+             "node 1 group Wall par=0 expanded=1 hidden=0 locked=0 glued=0 m=1,0,0,0,1,0,0,0,1,0,0,0 pts=-\n",
+             "node 1 group Wall parent=0 expanded=2 hidden=0 locked=0 glued=0 m=1,0,0,0,1,0,0,0,1,0,0,0 pts=-\n",
+             "node 1 group Wall parent=0 expanded=1 hidden=x locked=0 glued=0 m=1,0,0,0,1,0,0,0,1,0,0,0 pts=-\n",
+             "node 1 group Wall parent=0 expanded=1 hidden=0 locked=-1 glued=0 m=1,0,0,0,1,0,0,0,1,0,0,0 pts=-\n",
+             "node 1 group Wall parent=0 expanded=1 hidden=0 locked=0 glued=00 m=1,0,0,0,1,0,0,0,1,0,0,0 pts=-\n",
+             "node 1 group Wall parent=0 expanded=1 hidden=0 locked=0 glued=0 m=1,0,0,0,1,0,0,0,1,0,0,0,1 pts=-\n",
+             "node 1 group Wall parent=0 expanded=1 hidden=0 locked=0 glued=0 mm=1,0,0,0,1,0,0,0,1,0,0,0 pts=-\n",
+             "node 1 group Wall parent=0 expanded=1 hidden=0 locked=0 glued=0 m=1,0,0,0,1,0,0,0,1,0,0,0 pt=-\n",
+             "node 1 group Wall parent=0 expanded=1 hidden=0 locked=0 glued=0 m=1,0,0,0,1,0,0,0,1,0,0,0 pts=1,2,x\n",
+             "node 1 group Wall parent=0 expanded=1 hidden=0 locked=0 glued=0 m=1,0,0,0,1,0,0,0,1,0,0,0 pts=1,2,3;4,5\n",
+             "node 1 group Wall parent=0 expanded=1 hidden=0 locked=0 glued=0 m=1,0,0,0,1,0,0,0,1,0,0,0 pts=1,2,3;\n",
+             "node 1 group Wall parent=0 expanded=1 hidden=0 locked=0 glued=0 m=1,0,0,0,1,0,0,0,1,0,0,0 pts=1,2,3,4\n",
+             "node 1 group Wall parent=0 expanded=1 hidden=0 locked=0 glued=0 m=1,0,0,0,1,0,0,0,1,0,0,0 pts=-\nnode 2 group A parent=0 expanded=1 hidden=0 locked=0 glued=0 m=1,0,0,0,1,0,0,0,1,0,0,1e10 pts=-\n",
+             "node 1 group Wall parent=0 expanded=1 hidden=0 locked=0 glued=0 m=1,0,0,0,1,0,0,0,1,0,0,0 pts=-\ncontext 1\nnode 2 bad\n"]
+for _t in BAD_LOADS:
+    assert load_text(_t) is None, _t
 
 # ------------------------------------------------------------------------------------------------ rows file and statements
 DC_ROW_NOTE = "formula function"
@@ -647,11 +793,16 @@ def carg(a):
     return "{'n', %s, \"\"}" % repr(float(v))
 
 
-def cfcase(name, args, ok, res):
+def cfcase(name, args, ok, res, msg=""):
     r = "{'-', 0.0, \"\"}"
     if ok:
         r = carg(res)
-    return "{%s, {%s}, %s, %s}" % (cstr(name), ", ".join(carg(a) for a in args), "true" if ok else "false", r)
+    return "{%s, {%s}, %s, %s, %s}" % (cstr(name), ", ".join(carg(a) for a in args), "true" if ok else "false", r, cstr(msg))
+
+
+def arity_msg(name):
+    n = F[name]["nargs"]
+    return "%s: needs %s" % (name, "at least one argument" if n == 0 else ("1 argument" if n == 1 else "%d arguments" % n))
 
 
 def gen_data():
@@ -664,7 +815,7 @@ def gen_data():
     for name in ORDER:
         f = F[name]
         vals = ",\n      ".join(cfcase(name, c["args"], True, c["res"]) for c in f["values"])
-        ar = ",\n      ".join(cfcase(name, a, False, None) for a in arity_cases(name))
+        ar = ",\n      ".join(cfcase(name, a, False, None, arity_msg(name)) for a in arity_cases(name))
         ty = ",\n      ".join(cfcase(name, a, False, None) for a in type_cases(name))
         dom = ",\n      ".join(cfcase(name, a, False, None) for a in f["domain"])
         sp = ",\n      ".join(cfcase(nm, c["args"], True, c["res"]) for nm, c in spell_cases(name))
@@ -672,7 +823,7 @@ def gen_data():
         o.append("    {%s, %s,\n     {%s},\n     {%s},\n     {%s},\n     {%s},\n     {%s},\n     {%s}}," % (cstr(f["row"]), cstr(name), vals, ar, ty, dom or "", sp, ed))
     o.append("};")
     o.append("")
-    o.append("inline const std::vector<const char*> k_unknown_names = {\"SINH\", \"SQRT\", \"\", \"SIN \", \"AT\"};")
+    o.append("inline const std::vector<const char*> k_unknown_names = {\"SINH\", \"SQRT\", \"\", \"SIN \", \"AT\", \"zz\", \"az\"};")
     o.append("")
     o.append("inline const std::vector<OutlineRow> k_outline_rows = {")
 
@@ -688,6 +839,14 @@ def gen_data():
             parts.append("{" + ",\n       ".join(sc) + "}")
         o.append("    {%s,\n     %s,\n     %s,\n     %s}," % (cstr(r["id"]), parts[0], parts[1], parts[2]))
     o.append("};")
+    o.append("")
+    for nm, lst in (("k_common_eff", COMMON_EFF), ("k_common_ref", COMMON_REF)):
+        o.append("inline const std::vector<OScript> %s = {" % nm)
+        for label, cmds in lst:
+            o.append("    {%s, {\n        %s}}," % (cstr(label), steps_c(script(cmds))))
+        o.append("};")
+        o.append("")
+    o.append("inline const std::vector<GoodLoad> k_good_loads = {%s};" % ",\n    ".join("{%s, %s}" % (cstr(t), cstr(d)) for t, d in good_loads()))
     o.append("")
     o.append("inline const std::vector<const char*> k_bad_loads = {%s};" % ", ".join(cstr(b) for b in BAD_LOADS))
     o.append("")

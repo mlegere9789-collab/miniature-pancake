@@ -42,7 +42,7 @@ struct Node {
   std::string name;
   int parent = 0;
   bool expanded = true, hidden = false, locked = false, glued = false;
-  double m[12] = {1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0};   // axes x, y, z, then origin
+  std::array<double, 12> m{{1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0}};   // axes x, y, z, then origin
   std::vector<std::array<double, 3>> pts;
 };
 
@@ -114,7 +114,7 @@ class Model {
     for (const Node& n : nodes_) {
       o += "node " + std::to_string(n.id) + " " + n.kind + " " + n.name + " parent=" + std::to_string(n.parent) + " expanded=" + (n.expanded ? "1" : "0") +
            " hidden=" + (n.hidden ? "1" : "0") + " locked=" + (n.locked ? "1" : "0") + " glued=" + (n.glued ? "1" : "0") + " m=";
-      for (int i = 0; i < 12; ++i) o += (i ? "," : "") + Num(n.m[i]);
+      for (size_t i = 0; i < 12; ++i) o += (i ? "," : "") + Num(n.m.at(i));
       o += " pts=";
       if (n.pts.empty()) o += "-";
       for (size_t i = 0; i < n.pts.size(); ++i) o += (i ? ";" : "") + Num(n.pts[i][0]) + "," + Num(n.pts[i][1]) + "," + Num(n.pts[i][2]);
@@ -155,8 +155,8 @@ class Model {
       if (!Flag(w[5], "expanded=", n.expanded) || !Flag(w[6], "hidden=", n.hidden) || !Flag(w[7], "locked=", n.locked) || !Flag(w[8], "glued=", n.glued)) return false;
       const std::vector<std::string> mv = Split(Tail(w[9], "m="), ',');
       if (mv.size() != 12) return false;
-      for (int i = 0; i < 12; ++i)
-        if (!ParseReal(mv[static_cast<size_t>(i)], n.m[i])) return false;
+      for (size_t i = 0; i < 12; ++i)
+        if (!ParseReal(mv[i], n.m.at(i))) return false;
       const std::string pv = Tail(w[10], "pts=");
       if (pv != "-")
         for (const std::string& p : Split(pv, ';')) {
@@ -307,10 +307,10 @@ class Model {
     Node* n = Target(w, 11, r);
     if (!n) return r;
     if (!HoldsChildren(n->kind)) return Refuse("linear", "node " + w[1] + " is not a group or component");
-    double v[9];
+    std::array<double, 9> v{};
     for (size_t i = 0; i < 9; ++i)
-      if (!ParseReal(w[2 + i], v[i])) return Refuse("linear", "bad number " + w[2 + i]);
-    for (int i = 0; i < 9; ++i) n->m[i] = v[i];
+      if (!ParseReal(w[2 + i], v.at(i))) return Refuse("linear", "bad number " + w[2 + i]);
+    for (size_t i = 0; i < 9; ++i) n->m.at(i) = v.at(i);
     return Done("linear");
   }
   Reply Place(const std::vector<std::string>& w) {
@@ -318,10 +318,10 @@ class Model {
     Node* n = Target(w, 5, r);
     if (!n) return r;
     if (!HoldsChildren(n->kind)) return Refuse("place", "node " + w[1] + " is not a group or component");
-    double v[3];
+    std::array<double, 3> v{};
     for (size_t i = 0; i < 3; ++i)
-      if (!ParseReal(w[2 + i], v[i])) return Refuse("place", "bad number " + w[2 + i]);
-    for (int i = 0; i < 3; ++i) n->m[9 + i] = v[i];
+      if (!ParseReal(w[2 + i], v.at(i))) return Refuse("place", "bad number " + w[2 + i]);
+    for (size_t i = 0; i < 3; ++i) n->m.at(9 + i) = v.at(i);
     return Done("place");
   }
   Reply Flip(const std::vector<std::string>& w, const std::string& kind) {
@@ -335,7 +335,7 @@ class Model {
     if (w[2] == "blue") axis = 2;
     if (axis < 0) return Refuse(w[0], "unknown axis " + w[2]);
     if (n->locked) return Refuse(w[0], "node " + w[1] + " is locked");
-    for (int i = 0; i < 3; ++i) n->m[3 * axis + i] = -n->m[3 * axis + i];
+    for (size_t i = 0; i < 3; ++i) n->m.at(3 * static_cast<size_t>(axis) + i) = -n->m.at(3 * static_cast<size_t>(axis) + i);
     return Done(w[0]);
   }
   Reply ChangeAxes(const std::vector<std::string>& w) {
@@ -343,11 +343,11 @@ class Model {
     Node* n = Target(w, 5, r);
     if (!n) return r;
     if (!HoldsChildren(n->kind)) return Refuse("change_axes", "node " + w[1] + " is not a group or component");
-    double o[3];
+    std::array<double, 3> o{};
     for (size_t i = 0; i < 3; ++i)
-      if (!ParseReal(w[2 + i], o[i])) return Refuse("change_axes", "bad number " + w[2 + i]);
+      if (!ParseReal(w[2 + i], o.at(i))) return Refuse("change_axes", "bad number " + w[2 + i]);
     if (n->locked) return Refuse("change_axes", "node " + w[1] + " is locked");
-    const double* a = n->m;   // columns a[0..2], a[3..5], a[6..8]
+    const double* a = n->m.data();   // columns a[0..2], a[3..5], a[6..8]
     // cofactors of the matrix with columns c0, c1, c2: the inverse has rows (c1 x c2, c2 x c0, c0 x c1) divided by the determinant
     const double r0[3] = {a[4] * a[8] - a[5] * a[7], a[5] * a[6] - a[3] * a[8], a[3] * a[7] - a[4] * a[6]};
     const double r1[3] = {a[7] * a[2] - a[8] * a[1], a[8] * a[0] - a[6] * a[2], a[6] * a[1] - a[7] * a[0]};
@@ -358,8 +358,8 @@ class Model {
     const double s[3] = {(r0[0] * d[0] + r0[1] * d[1] + r0[2] * d[2]) / det, (r1[0] * d[0] + r1[1] * d[1] + r1[2] * d[2]) / det,
                          (r2[0] * d[0] + r2[1] * d[1] + r2[2] * d[2]) / det};
     for (std::array<double, 3>& p : n->pts)
-      for (int i = 0; i < 3; ++i) p[static_cast<size_t>(i)] += s[i];
-    for (int i = 0; i < 3; ++i) n->m[9 + i] = o[i];
+      for (size_t i = 0; i < 3; ++i) p.at(i) += s[i];
+    for (size_t i = 0; i < 3; ++i) n->m.at(9 + i) = o.at(i);
     return Done("change_axes");
   }
   Reply Glue(const std::vector<std::string>& w, bool on) {
@@ -408,7 +408,7 @@ class Model {
   void Walk(int parent, int depth, bool respect_fold, const std::vector<bool>* keep, std::string& out) const {
     for (const Node& n : nodes_) {
       if (n.parent != parent) continue;
-      if (keep && !(*keep)[static_cast<size_t>(n.id)]) continue;
+      if (keep && !keep->at(static_cast<size_t>(n.id))) continue;
       out += (out.empty() ? "" : ",") + std::to_string(n.id) + ":" + std::to_string(depth);
       if (!respect_fold || n.expanded) Walk(n.id, depth + 1, respect_fold, keep, out);
     }
@@ -427,7 +427,7 @@ class Model {
     std::vector<bool> keep(static_cast<size_t>(top) + 1, false);
     for (const Node& n : nodes_) {
       if (LowerAscii(n.name).find(key) == std::string::npos) continue;
-      for (int id = n.id; id != 0; id = FindC(id)->parent) keep[static_cast<size_t>(id)] = true;
+      for (int id = n.id; id != 0; id = FindC(id)->parent) keep.at(static_cast<size_t>(id)) = true;
     }
     std::string out;
     Walk(0, 0, false, &keep, out);

@@ -72,6 +72,7 @@ inline void CheckRefused(const char* row, const FCase& c, size_t i, const char* 
   const std::string lab = Label(c, i);
   Ck(!r.ok, row, lab, std::string(what) + ": refused");
   Ck(StartsWith(r.message, fx::UpperAscii(c.fn) + ": "), row, lab, std::string(what) + ": message starts with the name, got '" + r.message + "'");
+  if (std::string(c.msg) != "") Ck(r.message == c.msg, row, lab, std::string(what) + ": message '" + r.message + "' want '" + c.msg + "'");
 }
 
 inline void CheckValues(const char* row) {
@@ -132,10 +133,7 @@ inline void RunScript(const char* row, const OScript& sc, bool must_end_refused,
     const size_t ub = m.UndoDepth(), rb = m.RedoDepth();
     const ol::Reply r = m.Run(st.cmd);
     Ck(r.ok == st.ok, row, lab, "reply ok flag is " + std::string(st.ok ? "true" : "false") + ", message '" + r.message + "'");
-    if (st.ok)
-      Ck(r.message == st.msg, row, lab, "reply message '" + r.message + "' want '" + st.msg + "'");
-    else
-      Ck(StartsWith(r.message, st.msg), row, lab, "refusal message starts with the command name, got '" + r.message + "'");
+    Ck(r.message == st.msg, row, lab, "reply message '" + r.message + "' want '" + st.msg + "'");
     Ck(m.Dump() == st.dump, row, lab, "model text\n" + m.Dump() + "want\n" + st.dump);
     Ck(m.UndoDepth() == static_cast<size_t>(st.undo) && m.RedoDepth() == static_cast<size_t>(st.redo), row, lab, "undo and redo depths");
     if (!st.ok) {
@@ -150,12 +148,14 @@ inline void CheckEffects(const char* row) {
   const OutlineRow& r = OutlineFor(row);
   Ck(!r.eff.empty(), row, "effects", "effect scripts exist");
   for (const OScript& sc : r.eff) RunScript(row, sc, false, nullptr);
+  for (const OScript& sc : k_common_eff) RunScript(row, sc, false, nullptr);
 }
 
 inline void CheckRefusals(const char* row) {
   const OutlineRow& r = OutlineFor(row);
   Ck(!r.ref.empty(), row, "refusals", "refusal scripts exist");
   for (const OScript& sc : r.ref) RunScript(row, sc, true, nullptr);
+  for (const OScript& sc : k_common_ref) RunScript(row, sc, true, nullptr);
 }
 
 inline void CheckUndo(const char* row) {
@@ -168,7 +168,11 @@ inline void CheckUndo(const char* row) {
 
 inline void CheckSaveReload(const char* row) {
   const OutlineRow& r = OutlineFor(row);
-  for (const OScript& sc : r.eff) {
+  std::vector<const OScript*> all;
+  for (const OScript& sc : r.eff) all.push_back(&sc);
+  for (const OScript& sc : k_common_eff) all.push_back(&sc);
+  for (const OScript* scp : all) {
+    const OScript& sc = *scp;
     ol::Model m;
     for (size_t i = 0; i < sc.steps.size(); ++i) {
       m.Run(sc.steps[i].cmd);
@@ -192,6 +196,11 @@ inline void CheckBadLoads(const char* row) {
     Ck(m.Dump() == keep, row, "bad#" + std::to_string(i), "a refused load leaves the model unchanged");
   }
   Ck(m.Load(keep) && m.Dump() == keep, row, "good", "the model's own text loads");
+  for (size_t i = 0; i < k_good_loads.size(); ++i) {
+    ol::Model fresh;
+    Ck(fresh.Load(k_good_loads[i].text), row, "good#" + std::to_string(i), "model text in a looser layout loads");
+    Ck(fresh.Dump() == k_good_loads[i].dump, row, "good#" + std::to_string(i), "the loaded model text equals the oracle text");
+  }
 }
 
 }  // namespace fam_censusninetytwo
