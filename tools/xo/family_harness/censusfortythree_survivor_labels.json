@@ -62,26 +62,6 @@
  {
   "gate": "settings",
   "file": "dino8-kernel/include/dino8/kernel/option_settings_census43.h",
-  "line": 230,
-  "operator": "relational",
-  "mutation": "< -> <=",
-  "mutated": "for (std::size_t i = 0; i <= kSpecCount; ++i) {",
-  "label": "UB (aborts under AddressSanitizer)",
-  "reason": "UB survivor: reads kSpecs[kSpecCount].key, one past the table; aborts under AddressSanitizer (SEGV in strlen on the garbage key pointer), see asan_survivors.txt"
- },
- {
-  "gate": "settings",
-  "file": "dino8-kernel/include/dino8/kernel/option_settings_census43.h",
-  "line": 233,
-  "operator": "literal-int",
-  "mutation": "1 -> 2",
-  "mutated": "return -2;",
-  "label": "equivalent",
-  "reason": "every caller tests the index with i < 0, so -2 and -1 behave the same; no value outside that test is observable"
- },
- {
-  "gate": "settings",
-  "file": "dino8-kernel/include/dino8/kernel/option_settings_census43.h",
   "line": 278,
   "operator": "delete-statement",
   "mutation": "delete statement",
