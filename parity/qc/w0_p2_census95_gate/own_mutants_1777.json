@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/anim_physics_settings_census95.h",
+"line": 62,
+"original": "MkSwitch(\"overlay.gizmo.force_field\", true),",
+"mutated": "MkSwitch(\"overlay.gizmo.force_field\", false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/anim_physics_settings_census95.h",
+"line": 62,
+"original": "MkSwitch(\"overlay.gizmo.force_field\", true),",
+"mutated": "MkSwitch(\"overlay.gizmo.force_fieldx\", true),",
+"status": "killed",
+"round": "key renamed"
+}
+]

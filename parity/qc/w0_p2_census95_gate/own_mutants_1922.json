@@ -1,0 +1,82 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/anim_physics_settings_census95.h",
+"line": 56,
+"original": "MkReal(\"sculpt.cloth.damping\", 0.01, 0, 1, false),",
+"mutated": "MkReal(\"sculpt.cloth.damping\", 0.51, 0, 1, false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/anim_physics_settings_census95.h",
+"line": 56,
+"original": "MkReal(\"sculpt.cloth.damping\", 0.01, 0, 1, false),",
+"mutated": "MkReal(\"sculpt.cloth.dampingx\", 0.01, 0, 1, false),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/anim_physics_settings_census95.h",
+"line": 56,
+"original": "MkReal(\"sculpt.cloth.damping\", 0.01, 0, 1, false),",
+"mutated": "MkReal(\"sculpt.cloth.damping\", 0.01, 0.001, 1, false),",
+"status": "killed",
+"round": "lower bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/anim_physics_settings_census95.h",
+"line": 56,
+"original": "MkReal(\"sculpt.cloth.damping\", 0.01, 0, 1, false),",
+"mutated": "MkReal(\"sculpt.cloth.damping\", 0.01, -0.001, 1, false),",
+"status": "killed",
+"round": "lower bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/anim_physics_settings_census95.h",
+"line": 56,
+"original": "MkReal(\"sculpt.cloth.damping\", 0.01, 0, 1, false),",
+"mutated": "MkReal(\"sculpt.cloth.damping\", 0.01, 0, 1.001, false),",
+"status": "killed",
+"round": "upper bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/anim_physics_settings_census95.h",
+"line": 56,
+"original": "MkReal(\"sculpt.cloth.damping\", 0.01, 0, 1, false),",
+"mutated": "MkReal(\"sculpt.cloth.damping\", 0.01, 0, 0.999, false),",
+"status": "killed",
+"round": "upper bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/anim_physics_settings_census95.h",
+"line": 56,
+"original": "MkReal(\"sculpt.cloth.damping\", 0.01, 0, 1, false),",
+"mutated": "MkReal(\"sculpt.cloth.damping\", 0.01, 0, 1, true),",
+"status": "killed",
+"round": "exclusive bound flag flipped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+"line": 77,
+"original": "std::snprintf(b, sizeof b, \"%.10g\", v);",
+"mutated": "std::snprintf(b, sizeof b, \"%.11g\", v);",
+"status": "killed",
+"round": "real text precision raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+"line": 77,
+"original": "std::snprintf(b, sizeof b, \"%.10g\", v);",
+"mutated": "std::snprintf(b, sizeof b, \"%.9g\", v);",
+"status": "killed",
+"round": "real text precision lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+"line": 77,
+"original": "std::snprintf(b, sizeof b, \"%.10g\", v);",
+"mutated": "std::snprintf(b, sizeof b, \"%.17g\", v);",
+"status": "killed",
+"round": "real text precision raised far"
+}
+]

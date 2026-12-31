@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/anim_physics_settings_census95.h",
+"line": 47,
+"original": "MkChoice(\"armature.display_type\", {\"octahedral\", \"stick\", \"bbone\", \"envelope\", \"wire\"}, \"octahedral\"),",
+"mutated": "MkChoice(\"armature.display_type\", {\"octahedral\", \"stick\", \"bbone\", \"envelope\", \"wire\"}, \"stick\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/anim_physics_settings_census95.h",
+"line": 47,
+"original": "MkChoice(\"armature.display_type\", {\"octahedral\", \"stick\", \"bbone\", \"envelope\", \"wire\"}, \"octahedral\"),",
+"mutated": "MkChoice(\"armature.display_typex\", {\"octahedral\", \"stick\", \"bbone\", \"envelope\", \"wire\"}, \"octahedral\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/anim_physics_settings_census95.h",
+"line": 47,
+"original": "MkChoice(\"armature.display_type\", {\"octahedral\", \"stick\", \"bbone\", \"envelope\", \"wire\"}, \"octahedral\"),",
+"mutated": "MkChoice(\"armature.display_type\", {\"octahedralz\", \"stick\", \"bbone\", \"envelope\", \"wire\"}, \"octahedral\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/anim_physics_settings_census95.h",
+"line": 47,
+"original": "MkChoice(\"armature.display_type\", {\"octahedral\", \"stick\", \"bbone\", \"envelope\", \"wire\"}, \"octahedral\"),",
+"mutated": "MkChoice(\"armature.display_type\", {\"octahedral\", \"stick\", \"bbone\", \"envelope\"}, \"octahedral\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/anim_physics_settings_census95.h",
+"line": 47,
+"original": "MkChoice(\"armature.display_type\", {\"octahedral\", \"stick\", \"bbone\", \"envelope\", \"wire\"}, \"octahedral\"),",
+"mutated": "MkChoice(\"armature.display_type\", {\"octahedral\", \"stick\", \"bbone\", \"envelope\", \"wire\", \"zz\"}, \"octahedral\"),",
+"status": "killed",
+"round": "word added"
+}
+]

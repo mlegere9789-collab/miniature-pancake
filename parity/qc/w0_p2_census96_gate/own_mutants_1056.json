@@ -1,0 +1,66 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/block_xref_settings_censusninetysix.h",
+"line": 39,
+"original": "ms::MkWhole(\"hatch.gradient.hemispherical.steps\", 16, 2, 256),",
+"mutated": "ms::MkWhole(\"hatch.gradient.hemispherical.steps\", 17, 2, 256),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/block_xref_settings_censusninetysix.h",
+"line": 39,
+"original": "ms::MkWhole(\"hatch.gradient.hemispherical.steps\", 16, 2, 256),",
+"mutated": "ms::MkWhole(\"hatch.gradient.hemispherical.stepsx\", 16, 2, 256),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/block_xref_settings_censusninetysix.h",
+"line": 39,
+"original": "ms::MkWhole(\"hatch.gradient.hemispherical.steps\", 16, 2, 256),",
+"mutated": "ms::MkWhole(\"hatch.gradient.hemispherical.steps\", 16, 3, 256),",
+"status": "killed",
+"round": "lower bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/block_xref_settings_censusninetysix.h",
+"line": 39,
+"original": "ms::MkWhole(\"hatch.gradient.hemispherical.steps\", 16, 2, 256),",
+"mutated": "ms::MkWhole(\"hatch.gradient.hemispherical.steps\", 16, 1, 256),",
+"status": "killed",
+"round": "lower bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/block_xref_settings_censusninetysix.h",
+"line": 39,
+"original": "ms::MkWhole(\"hatch.gradient.hemispherical.steps\", 16, 2, 256),",
+"mutated": "ms::MkWhole(\"hatch.gradient.hemispherical.steps\", 16, 2, 257),",
+"status": "killed",
+"round": "upper bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/block_xref_settings_censusninetysix.h",
+"line": 39,
+"original": "ms::MkWhole(\"hatch.gradient.hemispherical.steps\", 16, 2, 256),",
+"mutated": "ms::MkWhole(\"hatch.gradient.hemispherical.steps\", 16, 2, 255),",
+"status": "killed",
+"round": "upper bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/block_xref_settings_censusninetysix.h",
+"line": 163,
+"original": "values_[sp->key] = canon;",
+"mutated": "if (values_[sp->key] == sp->def) values_[sp->key] = canon;",
+"status": "killed",
+"round": "load first valid line wins"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/block_xref_settings_censusninetysix.h",
+"line": 163,
+"original": "values_[sp->key] = canon;",
+"mutated": "if (canon != sp->def) values_[sp->key] = canon;",
+"status": "killed",
+"round": "load skips a line equal to the default"
+}
+]

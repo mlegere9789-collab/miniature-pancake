@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/anim_physics_settings_census95.h",
+"line": 50,
+"original": "MkSwitch(\"armature.pose.auto_ik\", false),",
+"mutated": "MkSwitch(\"armature.pose.auto_ik\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/anim_physics_settings_census95.h",
+"line": 50,
+"original": "MkSwitch(\"armature.pose.auto_ik\", false),",
+"mutated": "MkSwitch(\"armature.pose.auto_ikx\", false),",
+"status": "killed",
+"round": "key renamed"
+}
+]

@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/anim_physics_settings_census95.h",
+"line": 36,
+"original": "MkChoice(\"anim.playback.sync\", {\"play_every_frame\", \"frame_dropping\", \"sync_to_audio\"}, \"frame_dropping\"),",
+"mutated": "MkChoice(\"anim.playback.sync\", {\"play_every_frame\", \"frame_dropping\", \"sync_to_audio\"}, \"play_every_frame\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/anim_physics_settings_census95.h",
+"line": 36,
+"original": "MkChoice(\"anim.playback.sync\", {\"play_every_frame\", \"frame_dropping\", \"sync_to_audio\"}, \"frame_dropping\"),",
+"mutated": "MkChoice(\"anim.playback.syncx\", {\"play_every_frame\", \"frame_dropping\", \"sync_to_audio\"}, \"frame_dropping\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/anim_physics_settings_census95.h",
+"line": 36,
+"original": "MkChoice(\"anim.playback.sync\", {\"play_every_frame\", \"frame_dropping\", \"sync_to_audio\"}, \"frame_dropping\"),",
+"mutated": "MkChoice(\"anim.playback.sync\", {\"play_every_framez\", \"frame_dropping\", \"sync_to_audio\"}, \"frame_dropping\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/anim_physics_settings_census95.h",
+"line": 36,
+"original": "MkChoice(\"anim.playback.sync\", {\"play_every_frame\", \"frame_dropping\", \"sync_to_audio\"}, \"frame_dropping\"),",
+"mutated": "MkChoice(\"anim.playback.sync\", {\"play_every_frame\", \"frame_dropping\"}, \"frame_dropping\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/anim_physics_settings_census95.h",
+"line": 36,
+"original": "MkChoice(\"anim.playback.sync\", {\"play_every_frame\", \"frame_dropping\", \"sync_to_audio\"}, \"frame_dropping\"),",
+"mutated": "MkChoice(\"anim.playback.sync\", {\"play_every_frame\", \"frame_dropping\", \"sync_to_audio\", \"zz\"}, \"frame_dropping\"),",
+"status": "killed",
+"round": "word added"
+}
+]

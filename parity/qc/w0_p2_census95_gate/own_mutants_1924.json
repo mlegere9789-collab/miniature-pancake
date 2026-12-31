@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/anim_physics_settings_census95.h",
+"line": 58,
+"original": "MkChoice(\"sculpt.pose.origin\", {\"topology\", \"face_sets\", \"active_vertex\"}, \"topology\"),",
+"mutated": "MkChoice(\"sculpt.pose.origin\", {\"topology\", \"face_sets\", \"active_vertex\"}, \"face_sets\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/anim_physics_settings_census95.h",
+"line": 58,
+"original": "MkChoice(\"sculpt.pose.origin\", {\"topology\", \"face_sets\", \"active_vertex\"}, \"topology\"),",
+"mutated": "MkChoice(\"sculpt.pose.originx\", {\"topology\", \"face_sets\", \"active_vertex\"}, \"topology\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/anim_physics_settings_census95.h",
+"line": 58,
+"original": "MkChoice(\"sculpt.pose.origin\", {\"topology\", \"face_sets\", \"active_vertex\"}, \"topology\"),",
+"mutated": "MkChoice(\"sculpt.pose.origin\", {\"topologyz\", \"face_sets\", \"active_vertex\"}, \"topology\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/anim_physics_settings_census95.h",
+"line": 58,
+"original": "MkChoice(\"sculpt.pose.origin\", {\"topology\", \"face_sets\", \"active_vertex\"}, \"topology\"),",
+"mutated": "MkChoice(\"sculpt.pose.origin\", {\"topology\", \"face_sets\"}, \"topology\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/anim_physics_settings_census95.h",
+"line": 58,
+"original": "MkChoice(\"sculpt.pose.origin\", {\"topology\", \"face_sets\", \"active_vertex\"}, \"topology\"),",
+"mutated": "MkChoice(\"sculpt.pose.origin\", {\"topology\", \"face_sets\", \"active_vertex\", \"zz\"}, \"topology\"),",
+"status": "killed",
+"round": "word added"
+}
+]
