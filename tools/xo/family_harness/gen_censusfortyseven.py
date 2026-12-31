@@ -197,6 +197,10 @@ def offers(spec):
             cands += [str(v)]
         cands += ["+%d" % hi, " %d " % mid, "00%d" % hi, str(lo - 1), str(hi + 1), str(hi * 10 + 3), "-" + str(hi + 1), "1.5", str(mid) + ".0", "", "abc", "1e2", "0x10", "--1", "1 2", "99999999999999999999",
                   "+", "-", " ", "5-", "٣", "0" * 12 + str(mid), "+" + "0" * 12 + str(hi), "9" * 9, "1" + "0" * 9, "0" * 9 + str(lo if lo > 0 else hi), "-" + "0" * 9 + "1", "\t" + str(mid), str(mid) + "\t"]
+        # a leading minus on a magnitude that is inside the range: refused or accepted as a negative value, never read as the positive one
+        for v in (mid, lo, hi, lo + 1, hi - 1):
+            if v != 0:
+                cands += ["-" + str(abs(v)), "-" + "0" * 3 + str(abs(v))]
         if lo >= 1:
             cands.append("0")
         if lo <= 0:
@@ -214,6 +218,7 @@ def offers(spec):
                     cands.append("%s%se%d" % (sgn, m10, e))
         cands += ["12.345678901234", "0.12345678901", "0.123456789012345", "-12.345678901234", "-0.12345678901", "0.99999999994", "0.99999999996"]
         cands += ["%.3e" % mid,"+" + repr(mid), " " + repr(mid) + " ", "." + "5", "5.", "0", "-0", "-0.0", str(int(hi)), str(int(hi) + 1), "1e999", "-1e999", "nan", "inf", "-inf", "", "abc", "1.2.3",
+                  "%d.5.5" % int(mid), "%d.25.5" % int(mid), "%d.0.0" % int(lo), "-%d.5.5" % abs(int(mid)), "%d.5.5e0" % int(mid),
                   "0x1p3", "1,5", "1 2", "e5", ".", "+", "1e", "1e+", "--1", "1d2", "1f", "٣", g12(mid) + "e0", g12(mid) + "E+0", g12(mid) + "e-0", g12(mid) + "e00", g12(mid / 10.0) + "e1", g12(mid * 10.0) + "e-1", "\t" + g12(mid), g12(mid) + "\t"]
     elif kind == "k":
         cands = ["#a1B2c3", "a1B2c3", "#000000", "#FFFFFF", " #ff00ff ", "123456", "#abcdef", "ABCDEF", "", "#fff", "#12345", "#1234567", "#GGGGGG", "##112233", "12 456", "#12345g", "rgb(1,2,3)", "#", "0x112233", "#12-456"]
@@ -398,7 +403,7 @@ def build_rows(reg):
             "op": op, "name": name, "does": does, "clauses": cl, "split": "D8-ARCHICAD-SPLITB-%d" % (SPLIT0 + idx),
             "statement": "Dino 8 keeps the option behind %s (%s) as the option %s, %s: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change." % (name, does, key, type_text(spec)),
             "rest": "what the setting does in the application (%s), the reference application's own panel, values, ranges and defaults, and its own file format" % does,
-            "corpus": "fam_censusfortyseven_tests.cpp: %s offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script" % key,
+            "corpus": "fam_censusfortyseven_tests.cpp: %s offered the oracle's accepted and refused texts, saved and reloaded, loaded from 17 to 19 settings texts (built from its accepted and refused offers and the line-handling cases), and walked through an undo and redo script" % key,
         })
     return rows
 
@@ -433,6 +438,7 @@ def emit(reg):
         assert vals
         script = undo_script(spec, acc)
         lc = load_cases(spec, acc, rej)
+        assert 17 <= len(lc) <= 19, (r["id"], len(lc))
         D.append("    {%s, %s, '%s', %s, %s," % (q(r["id"]), q(r["key"]), spec[2], q(default_text(spec)), q(r["token"] or "")))
         D.append("     {" + ", ".join("{%s, %s}" % (q(a), q(c)) for a, c in acc) + "},")
         D.append("     {" + ", ".join(q(x) for x in rej) + "},")
