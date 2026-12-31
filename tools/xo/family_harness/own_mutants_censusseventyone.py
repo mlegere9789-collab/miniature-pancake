@@ -182,6 +182,24 @@ def main():
         for n, t in edits.items():
             new[n] = t
         rounds.append((name, new, {rid: (ld[0] + 1, lines[ld[0]].strip(), new[ld[0]].strip()) for rid in all_rows}, H))
+    # Set keeps the earlier journal entries (clause c6): the entry list is cut at the cursor, never emptied
+    sj = [n for n, l in enumerate(lines) if l.strip() == "journal_.resize(cursor_);"]
+    assert len(sj) == 1, sj
+    new = list(lines)
+    new[sj[0]] = "    journal_.clear();"
+    rounds.append(("Set clears the journal", new, {rid: (sj[0] + 1, lines[sj[0]].strip(), new[sj[0]].strip()) for rid in all_rows}, H))
+    # TrimBlanks (blank handling of every offered text and every Load line): a tab is a blank, a vertical tab is not
+    tb = [n for n, l in enumerate(lines2) if l.strip().startswith("while (a < b && (s[a] ==")]
+    te = [n for n, l in enumerate(lines2) if l.strip().startswith("while (b > a && (s[b - 1] ==")]
+    assert len(tb) == 1 and len(te) == 1, (tb, te)
+    for name, n, a_, b_ in (("TrimBlanks does not trim a leading tab", tb[0], " || s[a] == '\\t'", ""),
+                            ("TrimBlanks does not trim a trailing tab", te[0], " || s[b - 1] == '\\t'", ""),
+                            ("TrimBlanks also trims a leading vertical tab", tb[0], " || s[a] == '\\t'", " || s[a] == '\\t' || s[a] == '\\v'"),
+                            ("TrimBlanks also trims a trailing vertical tab", te[0], " || s[b - 1] == '\\t'", " || s[b - 1] == '\\t' || s[b - 1] == '\\v'")):
+        assert a_ in lines2[n], (name, lines2[n])
+        new_lines = list(lines2)
+        new_lines[n] = lines2[n].replace(a_, b_)
+        rounds.append((name, new_lines, {rid: (n + 1, lines2[n].strip(), new_lines[n].strip()) for rid in all_rows}, H2))
     # the %.10g precision of RealText is a string literal that the generated gate does not mutate: claim of every row with a real setting
     real_rows = [rid for k, ids in key_rows.items() if re.search(r'^\s+MkReal\("%s",' % re.escape(k), lines[idx[k]]) for rid in ids]
     pn = [n for n, l in enumerate(lines2) if '"%.10g"' in l]
