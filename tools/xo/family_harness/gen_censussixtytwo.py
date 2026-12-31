@@ -774,7 +774,23 @@ def mod_clauses(mid):
     rf.run("object.select_all", ["deselect"], True)
     rf.run("object.modifier_add", [mid], True)
     rf.query(ob)
-    cl["c6"] = [rf]
+    le = Sim("edit by load")
+    le.new()
+    le.run(mk0, (), True)
+    le.run("object.modifier_add", [mid], True)
+    etext = le.text().replace("mode object\n", "mode edit\n", 1)
+    assert etext != le.text()
+    le.load(etext, 0)
+    le.run("object.modifier_add", [mid], False)
+    le.run("object.modifier_add", [oth[0]], False)
+    le.run("object.modifier_move", [label, "0"], False)
+    le.run("object.modifier_set_enabled", [label, "0"], False)
+    le.run("object.modifier_remove", [label], False)
+    le.query(ob)
+    le.run("object.mode_set", ["object"], True)
+    le.run("object.modifier_add", [mid], True)
+    le.query(ob)
+    cl["c6"] = [rf, le]
     sl = Sim("reload")
     sl.new()
     sl.run(mk0, (), True)
@@ -1352,7 +1368,7 @@ def build_rows(reg):
         CUR[0] = rid
         cl = mod_clauses(mid)
         rows.append({"id": rid, "op": "object.modifier_add " + mid, "cls": "modifier", "clauses": cl, "clause_text": dict(CL_TEXT_MOD), "test": "FamCensusSixtyTwoModifier" + camel(mid),
-                     "statement": "Dino 8's scene document adds the %s modifier (type %s) to the active object when the object is of kind %s: it is appended to the stack named %s (then %s.001, %s.002 and so on), can be moved to an index, disabled and enabled, and removed by name (the evaluated stack leaves out disabled ones), is refused on every other object kind or without an active object or in edit mode with a message naming the modifier, is one undo step with redo, and survives save and reload." % (label, mid, ", ".join(kinds), label, label, label),
+                     "statement": "Dino 8's scene document adds the %s modifier (type %s) to the active object when the object is of kind %s: it is appended to the stack named %s (then %s.001, %s.002 and so on), can be moved to an index, disabled and enabled, and removed by name (the evaluated stack leaves out disabled ones), is refused on every other object kind or without an active object or in edit mode (also in edit mode reached by loading a saved text) with a message naming the operator (the wrong-kind message also names the modifier), is one undo step with redo, and survives save and reload." % (label, mid, ", ".join(kinds), label, label, label),
                      "rest": "what the modifier does to the geometry or data (its parameters and results), the reference application's own list of object kinds that accept it, its default names and panel, and its own file format",
                      "corpus": "fam_censussixtytwo_tests.cpp: %s added to objects of every kind, repeated, moved, disabled, removed, refused, undone and redone, saved and reloaded" % mid,
                      "table": ("modifier", mid)})
@@ -1442,8 +1458,22 @@ def emit(reg):
     return "\n".join(D), "\n".join(T), rows
 
 
-def tolerance():
-    return {"class": "EXACT", "threshold": "the saved document text, the messages and the undo and redo depths compared exactly after every step of every scenario; both sides of every boundary (kind in or out of the set, index at the end of the stack and one past it, first free name) are exercised"}
+TOL_HEAD = "the saved document text, the messages and the undo and redo depths compared exactly after every step of every scenario; "
+TOL_OF = {
+    "create": "both sides of these boundaries are exercised: object mode against edit mode, no argument against one argument, the first free name against a name already in use and a name freed again by a delete or an undo",
+    "modifier": "both sides of every boundary (kind in or out of the set, index at the end of the stack and one past it, first free name) are exercised",
+    "object.delete": "both sides of these boundaries are exercised: nothing selected against something selected, object mode against edit mode, no argument against one argument, the active object among the deleted ones against not among them",
+    "collection.create": "both sides of these boundaries are exercised: no argument against one argument, the first free collection name against a name already in use",
+    "collection.objects_add_active": "both sides of these boundaries are exercised: no active object against one, nothing selected against something selected, a target collection the object already has against one it lacks (no undo step against one step)",
+    "collection.objects_remove": "both sides of these boundaries are exercised: no active object against one, a known collection against an unknown name, a collection the active object is in against one it is not in",
+    "collection.objects_remove_active": "both sides of these boundaries are exercised: nothing selected against something selected, a selected object in the active collection against none in it (one undo step against none)",
+    "collection.objects_remove_all": "both sides of these boundaries are exercised: nothing selected against something selected, a selected object with collections against one with none (one undo step against none)",
+}
+
+
+def tolerance(r):
+    key = "modifier" if r["cls"] == "modifier" else ("create" if r["cls"] == "create" else r["op"])
+    return {"class": "EXACT", "threshold": TOL_HEAD + TOL_OF[key]}
 
 
 def rows_json(rows):
@@ -1454,7 +1484,7 @@ def rows_json(rows):
         notes = "P2 census62 2026-12-31: test extra::%s in dino8-kernel/tests/extra/fam_censussixtytwo_tests.cpp, scenarios from tools/xo/family_harness/gen_censussixtytwo.py (oracle: a separate Python model of the scene document, its operators, undo journal and save text; Dino 8's own operator, kind and modifier tables); clauses %s all asserted; narrowed to the Dino 8 scene document model, remainder in open row %s" % (
             r["test"], ", ".join(c["id"] for c in clauses), r["split"])
         out.append({"id": r["id"], "split_id": r["split"], "test": "extra::" + r["test"], "program": "blender", "op": r["op"], "statement": r["statement"],
-                    "corpus": r["corpus"], "tolerance": tolerance(), "clauses": clauses, "rest": r["rest"], "notes": notes})
+                    "corpus": r["corpus"], "tolerance": tolerance(r), "clauses": clauses, "rest": r["rest"], "notes": notes})
     return out
 
 

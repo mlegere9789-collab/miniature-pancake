@@ -9,7 +9,7 @@
   "corpus": "fam_censussixtytwo_tests.cpp: object.armature_add run on fresh scenes, scenes with other objects, collections and a deleted name, refused in edit mode and with arguments, undone, redone, saved and reloaded",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "the saved document text, the messages and the undo and redo depths compared exactly after every step of every scenario; both sides of every boundary (kind in or out of the set, index at the end of the stack and one past it, first free name) are exercised"
+   "threshold": "the saved document text, the messages and the undo and redo depths compared exactly after every step of every scenario; both sides of these boundaries are exercised: object mode against edit mode, no argument against one argument, the first free name against a name already in use and a name freed again by a delete or an undo"
   },
   "clauses": [
    {
@@ -46,7 +46,7 @@
   "corpus": "fam_censussixtytwo_tests.cpp: object.camera_add run on fresh scenes, scenes with other objects, collections and a deleted name, refused in edit mode and with arguments, undone, redone, saved and reloaded",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "the saved document text, the messages and the undo and redo depths compared exactly after every step of every scenario; both sides of every boundary (kind in or out of the set, index at the end of the stack and one past it, first free name) are exercised"
+   "threshold": "the saved document text, the messages and the undo and redo depths compared exactly after every step of every scenario; both sides of these boundaries are exercised: object mode against edit mode, no argument against one argument, the first free name against a name already in use and a name freed again by a delete or an undo"
   },
   "clauses": [
    {
@@ -83,7 +83,7 @@
   "corpus": "fam_censussixtytwo_tests.cpp: object.curves_empty_hair_add run on fresh scenes, scenes with other objects, collections and a deleted name, refused in edit mode and with arguments, undone, redone, saved and reloaded",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "the saved document text, the messages and the undo and redo depths compared exactly after every step of every scenario; both sides of every boundary (kind in or out of the set, index at the end of the stack and one past it, first free name) are exercised"
+   "threshold": "the saved document text, the messages and the undo and redo depths compared exactly after every step of every scenario; both sides of these boundaries are exercised: object mode against edit mode, no argument against one argument, the first free name against a name already in use and a name freed again by a delete or an undo"
   },
   "clauses": [
    {
@@ -120,7 +120,7 @@
   "corpus": "fam_censussixtytwo_tests.cpp: object.curves_random_add run on fresh scenes, scenes with other objects, collections and a deleted name, refused in edit mode and with arguments, undone, redone, saved and reloaded",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "the saved document text, the messages and the undo and redo depths compared exactly after every step of every scenario; both sides of every boundary (kind in or out of the set, index at the end of the stack and one past it, first free name) are exercised"
+   "threshold": "the saved document text, the messages and the undo and redo depths compared exactly after every step of every scenario; both sides of these boundaries are exercised: object mode against edit mode, no argument against one argument, the first free name against a name already in use and a name freed again by a delete or an undo"
   },
   "clauses": [
    {
@@ -157,7 +157,7 @@
   "corpus": "fam_censussixtytwo_tests.cpp: object.empty_add run on fresh scenes, scenes with other objects, collections and a deleted name, refused in edit mode and with arguments, undone, redone, saved and reloaded",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "the saved document text, the messages and the undo and redo depths compared exactly after every step of every scenario; both sides of every boundary (kind in or out of the set, index at the end of the stack and one past it, first free name) are exercised"
+   "threshold": "the saved document text, the messages and the undo and redo depths compared exactly after every step of every scenario; both sides of these boundaries are exercised: object mode against edit mode, no argument against one argument, the first free name against a name already in use and a name freed again by a delete or an undo"
   },
   "clauses": [
    {
@@ -194,7 +194,7 @@
   "corpus": "fam_censussixtytwo_tests.cpp: object.grease_pencil_add run on fresh scenes, scenes with other objects, collections and a deleted name, refused in edit mode and with arguments, undone, redone, saved and reloaded",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "the saved document text, the messages and the undo and redo depths compared exactly after every step of every scenario; both sides of every boundary (kind in or out of the set, index at the end of the stack and one past it, first free name) are exercised"
+   "threshold": "the saved document text, the messages and the undo and redo depths compared exactly after every step of every scenario; both sides of these boundaries are exercised: object mode against edit mode, no argument against one argument, the first free name against a name already in use and a name freed again by a delete or an undo"
   },
   "clauses": [
    {
@@ -231,7 +231,7 @@
   "corpus": "fam_censussixtytwo_tests.cpp: object.light_add run on fresh scenes, scenes with other objects, collections and a deleted name, refused in edit mode and with arguments, undone, redone, saved and reloaded",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "the saved document text, the messages and the undo and redo depths compared exactly after every step of every scenario; both sides of every boundary (kind in or out of the set, index at the end of the stack and one past it, first free name) are exercised"
+   "threshold": "the saved document text, the messages and the undo and redo depths compared exactly after every step of every scenario; both sides of these boundaries are exercised: object mode against edit mode, no argument against one argument, the first free name against a name already in use and a name freed again by a delete or an undo"
   },
   "clauses": [
    {
@@ -268,7 +268,7 @@
   "corpus": "fam_censussixtytwo_tests.cpp: object.lightprobe_add run on fresh scenes, scenes with other objects, collections and a deleted name, refused in edit mode and with arguments, undone, redone, saved and reloaded",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "the saved document text, the messages and the undo and redo depths compared exactly after every step of every scenario; both sides of every boundary (kind in or out of the set, index at the end of the stack and one past it, first free name) are exercised"
+   "threshold": "the saved document text, the messages and the undo and redo depths compared exactly after every step of every scenario; both sides of these boundaries are exercised: object mode against edit mode, no argument against one argument, the first free name against a name already in use and a name freed again by a delete or an undo"
   },
   "clauses": [
    {
@@ -305,7 +305,7 @@
   "corpus": "fam_censussixtytwo_tests.cpp: object.metaball_add run on fresh scenes, scenes with other objects, collections and a deleted name, refused in edit mode and with arguments, undone, redone, saved and reloaded",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "the saved document text, the messages and the undo and redo depths compared exactly after every step of every scenario; both sides of every boundary (kind in or out of the set, index at the end of the stack and one past it, first free name) are exercised"
+   "threshold": "the saved document text, the messages and the undo and redo depths compared exactly after every step of every scenario; both sides of these boundaries are exercised: object mode against edit mode, no argument against one argument, the first free name against a name already in use and a name freed again by a delete or an undo"
   },
   "clauses": [
    {
@@ -342,7 +342,7 @@
   "corpus": "fam_censussixtytwo_tests.cpp: object.pointcloud_random_add run on fresh scenes, scenes with other objects, collections and a deleted name, refused in edit mode and with arguments, undone, redone, saved and reloaded",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "the saved document text, the messages and the undo and redo depths compared exactly after every step of every scenario; both sides of every boundary (kind in or out of the set, index at the end of the stack and one past it, first free name) are exercised"
+   "threshold": "the saved document text, the messages and the undo and redo depths compared exactly after every step of every scenario; both sides of these boundaries are exercised: object mode against edit mode, no argument against one argument, the first free name against a name already in use and a name freed again by a delete or an undo"
   },
   "clauses": [
    {
@@ -379,7 +379,7 @@
   "corpus": "fam_censussixtytwo_tests.cpp: object.speaker_add run on fresh scenes, scenes with other objects, collections and a deleted name, refused in edit mode and with arguments, undone, redone, saved and reloaded",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "the saved document text, the messages and the undo and redo depths compared exactly after every step of every scenario; both sides of every boundary (kind in or out of the set, index at the end of the stack and one past it, first free name) are exercised"
+   "threshold": "the saved document text, the messages and the undo and redo depths compared exactly after every step of every scenario; both sides of these boundaries are exercised: object mode against edit mode, no argument against one argument, the first free name against a name already in use and a name freed again by a delete or an undo"
   },
   "clauses": [
    {
@@ -416,7 +416,7 @@
   "corpus": "fam_censussixtytwo_tests.cpp: object.text_add run on fresh scenes, scenes with other objects, collections and a deleted name, refused in edit mode and with arguments, undone, redone, saved and reloaded",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "the saved document text, the messages and the undo and redo depths compared exactly after every step of every scenario; both sides of every boundary (kind in or out of the set, index at the end of the stack and one past it, first free name) are exercised"
+   "threshold": "the saved document text, the messages and the undo and redo depths compared exactly after every step of every scenario; both sides of these boundaries are exercised: object mode against edit mode, no argument against one argument, the first free name against a name already in use and a name freed again by a delete or an undo"
   },
   "clauses": [
    {
@@ -453,7 +453,7 @@
   "corpus": "fam_censussixtytwo_tests.cpp: object.volume_add run on fresh scenes, scenes with other objects, collections and a deleted name, refused in edit mode and with arguments, undone, redone, saved and reloaded",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "the saved document text, the messages and the undo and redo depths compared exactly after every step of every scenario; both sides of every boundary (kind in or out of the set, index at the end of the stack and one past it, first free name) are exercised"
+   "threshold": "the saved document text, the messages and the undo and redo depths compared exactly after every step of every scenario; both sides of these boundaries are exercised: object mode against edit mode, no argument against one argument, the first free name against a name already in use and a name freed again by a delete or an undo"
   },
   "clauses": [
    {
@@ -486,7 +486,7 @@
   "test": "extra::FamCensusSixtyTwoModifierBevel",
   "program": "blender",
   "op": "object.modifier_add bevel",
-  "statement": "Dino 8's scene document adds the Bevel modifier (type bevel) to the active object when the object is of kind mesh, curve, surface, text: it is appended to the stack named Bevel (then Bevel.001, Bevel.002 and so on), can be moved to an index, disabled and enabled, and removed by name (the evaluated stack leaves out disabled ones), is refused on every other object kind or without an active object or in edit mode with a message naming the modifier, is one undo step with redo, and survives save and reload.",
+  "statement": "Dino 8's scene document adds the Bevel modifier (type bevel) to the active object when the object is of kind mesh, curve, surface, text: it is appended to the stack named Bevel (then Bevel.001, Bevel.002 and so on), can be moved to an index, disabled and enabled, and removed by name (the evaluated stack leaves out disabled ones), is refused on every other object kind or without an active object or in edit mode (also in edit mode reached by loading a saved text) with a message naming the operator (the wrong-kind message also names the modifier), is one undo step with redo, and survives save and reload.",
   "corpus": "fam_censussixtytwo_tests.cpp: bevel added to objects of every kind, repeated, moved, disabled, removed, refused, undone and redone, saved and reloaded",
   "tolerance": {
    "class": "EXACT",
@@ -531,7 +531,7 @@
   "test": "extra::FamCensusSixtyTwoModifierCollision",
   "program": "blender",
   "op": "object.modifier_add collision",
-  "statement": "Dino 8's scene document adds the Collision modifier (type collision) to the active object when the object is of kind mesh: it is appended to the stack named Collision (then Collision.001, Collision.002 and so on), can be moved to an index, disabled and enabled, and removed by name (the evaluated stack leaves out disabled ones), is refused on every other object kind or without an active object or in edit mode with a message naming the modifier, is one undo step with redo, and survives save and reload.",
+  "statement": "Dino 8's scene document adds the Collision modifier (type collision) to the active object when the object is of kind mesh: it is appended to the stack named Collision (then Collision.001, Collision.002 and so on), can be moved to an index, disabled and enabled, and removed by name (the evaluated stack leaves out disabled ones), is refused on every other object kind or without an active object or in edit mode (also in edit mode reached by loading a saved text) with a message naming the operator (the wrong-kind message also names the modifier), is one undo step with redo, and survives save and reload.",
   "corpus": "fam_censussixtytwo_tests.cpp: collision added to objects of every kind, repeated, moved, disabled, removed, refused, undone and redone, saved and reloaded",
   "tolerance": {
    "class": "EXACT",
@@ -576,7 +576,7 @@
   "test": "extra::FamCensusSixtyTwoModifierCorrectiveSmooth",
   "program": "blender",
   "op": "object.modifier_add corrective_smooth",
-  "statement": "Dino 8's scene document adds the Corrective Smooth modifier (type corrective_smooth) to the active object when the object is of kind mesh: it is appended to the stack named Corrective Smooth (then Corrective Smooth.001, Corrective Smooth.002 and so on), can be moved to an index, disabled and enabled, and removed by name (the evaluated stack leaves out disabled ones), is refused on every other object kind or without an active object or in edit mode with a message naming the modifier, is one undo step with redo, and survives save and reload.",
+  "statement": "Dino 8's scene document adds the Corrective Smooth modifier (type corrective_smooth) to the active object when the object is of kind mesh: it is appended to the stack named Corrective Smooth (then Corrective Smooth.001, Corrective Smooth.002 and so on), can be moved to an index, disabled and enabled, and removed by name (the evaluated stack leaves out disabled ones), is refused on every other object kind or without an active object or in edit mode (also in edit mode reached by loading a saved text) with a message naming the operator (the wrong-kind message also names the modifier), is one undo step with redo, and survives save and reload.",
   "corpus": "fam_censussixtytwo_tests.cpp: corrective_smooth added to objects of every kind, repeated, moved, disabled, removed, refused, undone and redone, saved and reloaded",
   "tolerance": {
    "class": "EXACT",
@@ -621,7 +621,7 @@
   "test": "extra::FamCensusSixtyTwoModifierDataTransfer",
   "program": "blender",
   "op": "object.modifier_add data_transfer",
-  "statement": "Dino 8's scene document adds the Data Transfer modifier (type data_transfer) to the active object when the object is of kind mesh: it is appended to the stack named Data Transfer (then Data Transfer.001, Data Transfer.002 and so on), can be moved to an index, disabled and enabled, and removed by name (the evaluated stack leaves out disabled ones), is refused on every other object kind or without an active object or in edit mode with a message naming the modifier, is one undo step with redo, and survives save and reload.",
+  "statement": "Dino 8's scene document adds the Data Transfer modifier (type data_transfer) to the active object when the object is of kind mesh: it is appended to the stack named Data Transfer (then Data Transfer.001, Data Transfer.002 and so on), can be moved to an index, disabled and enabled, and removed by name (the evaluated stack leaves out disabled ones), is refused on every other object kind or without an active object or in edit mode (also in edit mode reached by loading a saved text) with a message naming the operator (the wrong-kind message also names the modifier), is one undo step with redo, and survives save and reload.",
   "corpus": "fam_censussixtytwo_tests.cpp: data_transfer added to objects of every kind, repeated, moved, disabled, removed, refused, undone and redone, saved and reloaded",
   "tolerance": {
    "class": "EXACT",
@@ -666,7 +666,7 @@
   "test": "extra::FamCensusSixtyTwoModifierDynamicPaint",
   "program": "blender",
   "op": "object.modifier_add dynamic_paint",
-  "statement": "Dino 8's scene document adds the Dynamic Paint modifier (type dynamic_paint) to the active object when the object is of kind mesh: it is appended to the stack named Dynamic Paint (then Dynamic Paint.001, Dynamic Paint.002 and so on), can be moved to an index, disabled and enabled, and removed by name (the evaluated stack leaves out disabled ones), is refused on every other object kind or without an active object or in edit mode with a message naming the modifier, is one undo step with redo, and survives save and reload.",
+  "statement": "Dino 8's scene document adds the Dynamic Paint modifier (type dynamic_paint) to the active object when the object is of kind mesh: it is appended to the stack named Dynamic Paint (then Dynamic Paint.001, Dynamic Paint.002 and so on), can be moved to an index, disabled and enabled, and removed by name (the evaluated stack leaves out disabled ones), is refused on every other object kind or without an active object or in edit mode (also in edit mode reached by loading a saved text) with a message naming the operator (the wrong-kind message also names the modifier), is one undo step with redo, and survives save and reload.",
   "corpus": "fam_censussixtytwo_tests.cpp: dynamic_paint added to objects of every kind, repeated, moved, disabled, removed, refused, undone and redone, saved and reloaded",
   "tolerance": {
    "class": "EXACT",
@@ -711,7 +711,7 @@
   "test": "extra::FamCensusSixtyTwoModifierExplode",
   "program": "blender",
   "op": "object.modifier_add explode",
-  "statement": "Dino 8's scene document adds the Explode modifier (type explode) to the active object when the object is of kind mesh: it is appended to the stack named Explode (then Explode.001, Explode.002 and so on), can be moved to an index, disabled and enabled, and removed by name (the evaluated stack leaves out disabled ones), is refused on every other object kind or without an active object or in edit mode with a message naming the modifier, is one undo step with redo, and survives save and reload.",
+  "statement": "Dino 8's scene document adds the Explode modifier (type explode) to the active object when the object is of kind mesh: it is appended to the stack named Explode (then Explode.001, Explode.002 and so on), can be moved to an index, disabled and enabled, and removed by name (the evaluated stack leaves out disabled ones), is refused on every other object kind or without an active object or in edit mode (also in edit mode reached by loading a saved text) with a message naming the operator (the wrong-kind message also names the modifier), is one undo step with redo, and survives save and reload.",
   "corpus": "fam_censussixtytwo_tests.cpp: explode added to objects of every kind, repeated, moved, disabled, removed, refused, undone and redone, saved and reloaded",
   "tolerance": {
    "class": "EXACT",
@@ -756,7 +756,7 @@
   "test": "extra::FamCensusSixtyTwoModifierFluid",
   "program": "blender",
   "op": "object.modifier_add fluid",
-  "statement": "Dino 8's scene document adds the Fluid modifier (type fluid) to the active object when the object is of kind mesh: it is appended to the stack named Fluid (then Fluid.001, Fluid.002 and so on), can be moved to an index, disabled and enabled, and removed by name (the evaluated stack leaves out disabled ones), is refused on every other object kind or without an active object or in edit mode with a message naming the modifier, is one undo step with redo, and survives save and reload.",
+  "statement": "Dino 8's scene document adds the Fluid modifier (type fluid) to the active object when the object is of kind mesh: it is appended to the stack named Fluid (then Fluid.001, Fluid.002 and so on), can be moved to an index, disabled and enabled, and removed by name (the evaluated stack leaves out disabled ones), is refused on every other object kind or without an active object or in edit mode (also in edit mode reached by loading a saved text) with a message naming the operator (the wrong-kind message also names the modifier), is one undo step with redo, and survives save and reload.",
   "corpus": "fam_censussixtytwo_tests.cpp: fluid added to objects of every kind, repeated, moved, disabled, removed, refused, undone and redone, saved and reloaded",
   "tolerance": {
    "class": "EXACT",
@@ -801,7 +801,7 @@
   "test": "extra::FamCensusSixtyTwoModifierInstance",
   "program": "blender",
   "op": "object.modifier_add instance",
-  "statement": "Dino 8's scene document adds the Instance modifier (type instance) to the active object when the object is of kind grease_pencil: it is appended to the stack named Instance (then Instance.001, Instance.002 and so on), can be moved to an index, disabled and enabled, and removed by name (the evaluated stack leaves out disabled ones), is refused on every other object kind or without an active object or in edit mode with a message naming the modifier, is one undo step with redo, and survives save and reload.",
+  "statement": "Dino 8's scene document adds the Instance modifier (type instance) to the active object when the object is of kind grease_pencil: it is appended to the stack named Instance (then Instance.001, Instance.002 and so on), can be moved to an index, disabled and enabled, and removed by name (the evaluated stack leaves out disabled ones), is refused on every other object kind or without an active object or in edit mode (also in edit mode reached by loading a saved text) with a message naming the operator (the wrong-kind message also names the modifier), is one undo step with redo, and survives save and reload.",
   "corpus": "fam_censussixtytwo_tests.cpp: instance added to objects of every kind, repeated, moved, disabled, removed, refused, undone and redone, saved and reloaded",
   "tolerance": {
    "class": "EXACT",
@@ -846,7 +846,7 @@
   "test": "extra::FamCensusSixtyTwoModifierGpColor",
   "program": "blender",
   "op": "object.modifier_add gp_color",
-  "statement": "Dino 8's scene document adds the Grease Pencil Color modifier (type gp_color) to the active object when the object is of kind grease_pencil: it is appended to the stack named Grease Pencil Color (then Grease Pencil Color.001, Grease Pencil Color.002 and so on), can be moved to an index, disabled and enabled, and removed by name (the evaluated stack leaves out disabled ones), is refused on every other object kind or without an active object or in edit mode with a message naming the modifier, is one undo step with redo, and survives save and reload.",
+  "statement": "Dino 8's scene document adds the Grease Pencil Color modifier (type gp_color) to the active object when the object is of kind grease_pencil: it is appended to the stack named Grease Pencil Color (then Grease Pencil Color.001, Grease Pencil Color.002 and so on), can be moved to an index, disabled and enabled, and removed by name (the evaluated stack leaves out disabled ones), is refused on every other object kind or without an active object or in edit mode (also in edit mode reached by loading a saved text) with a message naming the operator (the wrong-kind message also names the modifier), is one undo step with redo, and survives save and reload.",
   "corpus": "fam_censussixtytwo_tests.cpp: gp_color added to objects of every kind, repeated, moved, disabled, removed, refused, undone and redone, saved and reloaded",
   "tolerance": {
    "class": "EXACT",
@@ -891,7 +891,7 @@
   "test": "extra::FamCensusSixtyTwoModifierGpDash",
   "program": "blender",
   "op": "object.modifier_add gp_dash",
-  "statement": "Dino 8's scene document adds the Grease Pencil Dash modifier (type gp_dash) to the active object when the object is of kind grease_pencil: it is appended to the stack named Grease Pencil Dash (then Grease Pencil Dash.001, Grease Pencil Dash.002 and so on), can be moved to an index, disabled and enabled, and removed by name (the evaluated stack leaves out disabled ones), is refused on every other object kind or without an active object or in edit mode with a message naming the modifier, is one undo step with redo, and survives save and reload.",
+  "statement": "Dino 8's scene document adds the Grease Pencil Dash modifier (type gp_dash) to the active object when the object is of kind grease_pencil: it is appended to the stack named Grease Pencil Dash (then Grease Pencil Dash.001, Grease Pencil Dash.002 and so on), can be moved to an index, disabled and enabled, and removed by name (the evaluated stack leaves out disabled ones), is refused on every other object kind or without an active object or in edit mode (also in edit mode reached by loading a saved text) with a message naming the operator (the wrong-kind message also names the modifier), is one undo step with redo, and survives save and reload.",
   "corpus": "fam_censussixtytwo_tests.cpp: gp_dash added to objects of every kind, repeated, moved, disabled, removed, refused, undone and redone, saved and reloaded",
   "tolerance": {
    "class": "EXACT",
@@ -936,7 +936,7 @@
   "test": "extra::FamCensusSixtyTwoModifierGpEnvelope",
   "program": "blender",
   "op": "object.modifier_add gp_envelope",
-  "statement": "Dino 8's scene document adds the Grease Pencil Envelope modifier (type gp_envelope) to the active object when the object is of kind grease_pencil: it is appended to the stack named Grease Pencil Envelope (then Grease Pencil Envelope.001, Grease Pencil Envelope.002 and so on), can be moved to an index, disabled and enabled, and removed by name (the evaluated stack leaves out disabled ones), is refused on every other object kind or without an active object or in edit mode with a message naming the modifier, is one undo step with redo, and survives save and reload.",
+  "statement": "Dino 8's scene document adds the Grease Pencil Envelope modifier (type gp_envelope) to the active object when the object is of kind grease_pencil: it is appended to the stack named Grease Pencil Envelope (then Grease Pencil Envelope.001, Grease Pencil Envelope.002 and so on), can be moved to an index, disabled and enabled, and removed by name (the evaluated stack leaves out disabled ones), is refused on every other object kind or without an active object or in edit mode (also in edit mode reached by loading a saved text) with a message naming the operator (the wrong-kind message also names the modifier), is one undo step with redo, and survives save and reload.",
   "corpus": "fam_censussixtytwo_tests.cpp: gp_envelope added to objects of every kind, repeated, moved, disabled, removed, refused, undone and redone, saved and reloaded",
   "tolerance": {
    "class": "EXACT",
@@ -981,7 +981,7 @@
   "test": "extra::FamCensusSixtyTwoModifierGpLattice",
   "program": "blender",
   "op": "object.modifier_add gp_lattice",
-  "statement": "Dino 8's scene document adds the Grease Pencil Lattice modifier (type gp_lattice) to the active object when the object is of kind grease_pencil: it is appended to the stack named Grease Pencil Lattice (then Grease Pencil Lattice.001, Grease Pencil Lattice.002 and so on), can be moved to an index, disabled and enabled, and removed by name (the evaluated stack leaves out disabled ones), is refused on every other object kind or without an active object or in edit mode with a message naming the modifier, is one undo step with redo, and survives save and reload.",
+  "statement": "Dino 8's scene document adds the Grease Pencil Lattice modifier (type gp_lattice) to the active object when the object is of kind grease_pencil: it is appended to the stack named Grease Pencil Lattice (then Grease Pencil Lattice.001, Grease Pencil Lattice.002 and so on), can be moved to an index, disabled and enabled, and removed by name (the evaluated stack leaves out disabled ones), is refused on every other object kind or without an active object or in edit mode (also in edit mode reached by loading a saved text) with a message naming the operator (the wrong-kind message also names the modifier), is one undo step with redo, and survives save and reload.",
   "corpus": "fam_censussixtytwo_tests.cpp: gp_lattice added to objects of every kind, repeated, moved, disabled, removed, refused, undone and redone, saved and reloaded",
   "tolerance": {
    "class": "EXACT",
@@ -1026,7 +1026,7 @@
   "test": "extra::FamCensusSixtyTwoModifierLength",
   "program": "blender",
   "op": "object.modifier_add length",
-  "statement": "Dino 8's scene document adds the Length modifier (type length) to the active object when the object is of kind grease_pencil: it is appended to the stack named Length (then Length.001, Length.002 and so on), can be moved to an index, disabled and enabled, and removed by name (the evaluated stack leaves out disabled ones), is refused on every other object kind or without an active object or in edit mode with a message naming the modifier, is one undo step with redo, and survives save and reload.",
+  "statement": "Dino 8's scene document adds the Length modifier (type length) to the active object when the object is of kind grease_pencil: it is appended to the stack named Length (then Length.001, Length.002 and so on), can be moved to an index, disabled and enabled, and removed by name (the evaluated stack leaves out disabled ones), is refused on every other object kind or without an active object or in edit mode (also in edit mode reached by loading a saved text) with a message naming the operator (the wrong-kind message also names the modifier), is one undo step with redo, and survives save and reload.",
   "corpus": "fam_censussixtytwo_tests.cpp: length added to objects of every kind, repeated, moved, disabled, removed, refused, undone and redone, saved and reloaded",
   "tolerance": {
    "class": "EXACT",
@@ -1071,7 +1071,7 @@
   "test": "extra::FamCensusSixtyTwoModifierLineArt",
   "program": "blender",
   "op": "object.modifier_add line_art",
-  "statement": "Dino 8's scene document adds the Line Art modifier (type line_art) to the active object when the object is of kind grease_pencil: it is appended to the stack named Line Art (then Line Art.001, Line Art.002 and so on), can be moved to an index, disabled and enabled, and removed by name (the evaluated stack leaves out disabled ones), is refused on every other object kind or without an active object or in edit mode with a message naming the modifier, is one undo step with redo, and survives save and reload.",
+  "statement": "Dino 8's scene document adds the Line Art modifier (type line_art) to the active object when the object is of kind grease_pencil: it is appended to the stack named Line Art (then Line Art.001, Line Art.002 and so on), can be moved to an index, disabled and enabled, and removed by name (the evaluated stack leaves out disabled ones), is refused on every other object kind or without an active object or in edit mode (also in edit mode reached by loading a saved text) with a message naming the operator (the wrong-kind message also names the modifier), is one undo step with redo, and survives save and reload.",
   "corpus": "fam_censussixtytwo_tests.cpp: line_art added to objects of every kind, repeated, moved, disabled, removed, refused, undone and redone, saved and reloaded",
   "tolerance": {
    "class": "EXACT",
@@ -1116,7 +1116,7 @@
   "test": "extra::FamCensusSixtyTwoModifierGpMirror",
   "program": "blender",
   "op": "object.modifier_add gp_mirror",
-  "statement": "Dino 8's scene document adds the Grease Pencil Mirror modifier (type gp_mirror) to the active object when the object is of kind grease_pencil: it is appended to the stack named Grease Pencil Mirror (then Grease Pencil Mirror.001, Grease Pencil Mirror.002 and so on), can be moved to an index, disabled and enabled, and removed by name (the evaluated stack leaves out disabled ones), is refused on every other object kind or without an active object or in edit mode with a message naming the modifier, is one undo step with redo, and survives save and reload.",
+  "statement": "Dino 8's scene document adds the Grease Pencil Mirror modifier (type gp_mirror) to the active object when the object is of kind grease_pencil: it is appended to the stack named Grease Pencil Mirror (then Grease Pencil Mirror.001, Grease Pencil Mirror.002 and so on), can be moved to an index, disabled and enabled, and removed by name (the evaluated stack leaves out disabled ones), is refused on every other object kind or without an active object or in edit mode (also in edit mode reached by loading a saved text) with a message naming the operator (the wrong-kind message also names the modifier), is one undo step with redo, and survives save and reload.",
   "corpus": "fam_censussixtytwo_tests.cpp: gp_mirror added to objects of every kind, repeated, moved, disabled, removed, refused, undone and redone, saved and reloaded",
   "tolerance": {
    "class": "EXACT",
@@ -1161,7 +1161,7 @@
   "test": "extra::FamCensusSixtyTwoModifierMultiply",
   "program": "blender",
   "op": "object.modifier_add multiply",
-  "statement": "Dino 8's scene document adds the Multiply modifier (type multiply) to the active object when the object is of kind grease_pencil: it is appended to the stack named Multiply (then Multiply.001, Multiply.002 and so on), can be moved to an index, disabled and enabled, and removed by name (the evaluated stack leaves out disabled ones), is refused on every other object kind or without an active object or in edit mode with a message naming the modifier, is one undo step with redo, and survives save and reload.",
+  "statement": "Dino 8's scene document adds the Multiply modifier (type multiply) to the active object when the object is of kind grease_pencil: it is appended to the stack named Multiply (then Multiply.001, Multiply.002 and so on), can be moved to an index, disabled and enabled, and removed by name (the evaluated stack leaves out disabled ones), is refused on every other object kind or without an active object or in edit mode (also in edit mode reached by loading a saved text) with a message naming the operator (the wrong-kind message also names the modifier), is one undo step with redo, and survives save and reload.",
   "corpus": "fam_censussixtytwo_tests.cpp: multiply added to objects of every kind, repeated, moved, disabled, removed, refused, undone and redone, saved and reloaded",
   "tolerance": {
    "class": "EXACT",
@@ -1206,7 +1206,7 @@
   "test": "extra::FamCensusSixtyTwoModifierGpNoise",
   "program": "blender",
   "op": "object.modifier_add gp_noise",
-  "statement": "Dino 8's scene document adds the Grease Pencil Noise modifier (type gp_noise) to the active object when the object is of kind grease_pencil: it is appended to the stack named Grease Pencil Noise (then Grease Pencil Noise.001, Grease Pencil Noise.002 and so on), can be moved to an index, disabled and enabled, and removed by name (the evaluated stack leaves out disabled ones), is refused on every other object kind or without an active object or in edit mode with a message naming the modifier, is one undo step with redo, and survives save and reload.",
+  "statement": "Dino 8's scene document adds the Grease Pencil Noise modifier (type gp_noise) to the active object when the object is of kind grease_pencil: it is appended to the stack named Grease Pencil Noise (then Grease Pencil Noise.001, Grease Pencil Noise.002 and so on), can be moved to an index, disabled and enabled, and removed by name (the evaluated stack leaves out disabled ones), is refused on every other object kind or without an active object or in edit mode (also in edit mode reached by loading a saved text) with a message naming the operator (the wrong-kind message also names the modifier), is one undo step with redo, and survives save and reload.",
   "corpus": "fam_censussixtytwo_tests.cpp: gp_noise added to objects of every kind, repeated, moved, disabled, removed, refused, undone and redone, saved and reloaded",
   "tolerance": {
    "class": "EXACT",
@@ -1251,7 +1251,7 @@
   "test": "extra::FamCensusSixtyTwoModifierGpOffset",
   "program": "blender",
   "op": "object.modifier_add gp_offset",
-  "statement": "Dino 8's scene document adds the Grease Pencil Offset modifier (type gp_offset) to the active object when the object is of kind grease_pencil: it is appended to the stack named Grease Pencil Offset (then Grease Pencil Offset.001, Grease Pencil Offset.002 and so on), can be moved to an index, disabled and enabled, and removed by name (the evaluated stack leaves out disabled ones), is refused on every other object kind or without an active object or in edit mode with a message naming the modifier, is one undo step with redo, and survives save and reload.",
+  "statement": "Dino 8's scene document adds the Grease Pencil Offset modifier (type gp_offset) to the active object when the object is of kind grease_pencil: it is appended to the stack named Grease Pencil Offset (then Grease Pencil Offset.001, Grease Pencil Offset.002 and so on), can be moved to an index, disabled and enabled, and removed by name (the evaluated stack leaves out disabled ones), is refused on every other object kind or without an active object or in edit mode (also in edit mode reached by loading a saved text) with a message naming the operator (the wrong-kind message also names the modifier), is one undo step with redo, and survives save and reload.",
   "corpus": "fam_censussixtytwo_tests.cpp: gp_offset added to objects of every kind, repeated, moved, disabled, removed, refused, undone and redone, saved and reloaded",
   "tolerance": {
    "class": "EXACT",
@@ -1296,7 +1296,7 @@
   "test": "extra::FamCensusSixtyTwoModifierGpOpacity",
   "program": "blender",
   "op": "object.modifier_add gp_opacity",
-  "statement": "Dino 8's scene document adds the Grease Pencil Opacity modifier (type gp_opacity) to the active object when the object is of kind grease_pencil: it is appended to the stack named Grease Pencil Opacity (then Grease Pencil Opacity.001, Grease Pencil Opacity.002 and so on), can be moved to an index, disabled and enabled, and removed by name (the evaluated stack leaves out disabled ones), is refused on every other object kind or without an active object or in edit mode with a message naming the modifier, is one undo step with redo, and survives save and reload.",
+  "statement": "Dino 8's scene document adds the Grease Pencil Opacity modifier (type gp_opacity) to the active object when the object is of kind grease_pencil: it is appended to the stack named Grease Pencil Opacity (then Grease Pencil Opacity.001, Grease Pencil Opacity.002 and so on), can be moved to an index, disabled and enabled, and removed by name (the evaluated stack leaves out disabled ones), is refused on every other object kind or without an active object or in edit mode (also in edit mode reached by loading a saved text) with a message naming the operator (the wrong-kind message also names the modifier), is one undo step with redo, and survives save and reload.",
   "corpus": "fam_censussixtytwo_tests.cpp: gp_opacity added to objects of every kind, repeated, moved, disabled, removed, refused, undone and redone, saved and reloaded",
   "tolerance": {
    "class": "EXACT",
@@ -1341,7 +1341,7 @@
   "test": "extra::FamCensusSixtyTwoModifierOutline",
   "program": "blender",
   "op": "object.modifier_add outline",
-  "statement": "Dino 8's scene document adds the Outline modifier (type outline) to the active object when the object is of kind grease_pencil: it is appended to the stack named Outline (then Outline.001, Outline.002 and so on), can be moved to an index, disabled and enabled, and removed by name (the evaluated stack leaves out disabled ones), is refused on every other object kind or without an active object or in edit mode with a message naming the modifier, is one undo step with redo, and survives save and reload.",
+  "statement": "Dino 8's scene document adds the Outline modifier (type outline) to the active object when the object is of kind grease_pencil: it is appended to the stack named Outline (then Outline.001, Outline.002 and so on), can be moved to an index, disabled and enabled, and removed by name (the evaluated stack leaves out disabled ones), is refused on every other object kind or without an active object or in edit mode (also in edit mode reached by loading a saved text) with a message naming the operator (the wrong-kind message also names the modifier), is one undo step with redo, and survives save and reload.",
   "corpus": "fam_censussixtytwo_tests.cpp: outline added to objects of every kind, repeated, moved, disabled, removed, refused, undone and redone, saved and reloaded",
   "tolerance": {
    "class": "EXACT",
@@ -1386,7 +1386,7 @@
   "test": "extra::FamCensusSixtyTwoModifierSimplify",
   "program": "blender",
   "op": "object.modifier_add simplify",
-  "statement": "Dino 8's scene document adds the Simplify modifier (type simplify) to the active object when the object is of kind mesh, grease_pencil: it is appended to the stack named Simplify (then Simplify.001, Simplify.002 and so on), can be moved to an index, disabled and enabled, and removed by name (the evaluated stack leaves out disabled ones), is refused on every other object kind or without an active object or in edit mode with a message naming the modifier, is one undo step with redo, and survives save and reload.",
+  "statement": "Dino 8's scene document adds the Simplify modifier (type simplify) to the active object when the object is of kind mesh, grease_pencil: it is appended to the stack named Simplify (then Simplify.001, Simplify.002 and so on), can be moved to an index, disabled and enabled, and removed by name (the evaluated stack leaves out disabled ones), is refused on every other object kind or without an active object or in edit mode (also in edit mode reached by loading a saved text) with a message naming the operator (the wrong-kind message also names the modifier), is one undo step with redo, and survives save and reload.",
   "corpus": "fam_censussixtytwo_tests.cpp: simplify added to objects of every kind, repeated, moved, disabled, removed, refused, undone and redone, saved and reloaded",
   "tolerance": {
    "class": "EXACT",
@@ -1431,7 +1431,7 @@
   "test": "extra::FamCensusSixtyTwoModifierGpTexture",
   "program": "blender",
   "op": "object.modifier_add gp_texture",
-  "statement": "Dino 8's scene document adds the Grease Pencil Texture modifier (type gp_texture) to the active object when the object is of kind grease_pencil: it is appended to the stack named Grease Pencil Texture (then Grease Pencil Texture.001, Grease Pencil Texture.002 and so on), can be moved to an index, disabled and enabled, and removed by name (the evaluated stack leaves out disabled ones), is refused on every other object kind or without an active object or in edit mode with a message naming the modifier, is one undo step with redo, and survives save and reload.",
+  "statement": "Dino 8's scene document adds the Grease Pencil Texture modifier (type gp_texture) to the active object when the object is of kind grease_pencil: it is appended to the stack named Grease Pencil Texture (then Grease Pencil Texture.001, Grease Pencil Texture.002 and so on), can be moved to an index, disabled and enabled, and removed by name (the evaluated stack leaves out disabled ones), is refused on every other object kind or without an active object or in edit mode (also in edit mode reached by loading a saved text) with a message naming the operator (the wrong-kind message also names the modifier), is one undo step with redo, and survives save and reload.",
   "corpus": "fam_censussixtytwo_tests.cpp: gp_texture added to objects of every kind, repeated, moved, disabled, removed, refused, undone and redone, saved and reloaded",
   "tolerance": {
    "class": "EXACT",
@@ -1476,7 +1476,7 @@
   "test": "extra::FamCensusSixtyTwoModifierGpThickness",
   "program": "blender",
   "op": "object.modifier_add gp_thickness",
-  "statement": "Dino 8's scene document adds the Grease Pencil Thickness modifier (type gp_thickness) to the active object when the object is of kind grease_pencil: it is appended to the stack named Grease Pencil Thickness (then Grease Pencil Thickness.001, Grease Pencil Thickness.002 and so on), can be moved to an index, disabled and enabled, and removed by name (the evaluated stack leaves out disabled ones), is refused on every other object kind or without an active object or in edit mode with a message naming the modifier, is one undo step with redo, and survives save and reload.",
+  "statement": "Dino 8's scene document adds the Grease Pencil Thickness modifier (type gp_thickness) to the active object when the object is of kind grease_pencil: it is appended to the stack named Grease Pencil Thickness (then Grease Pencil Thickness.001, Grease Pencil Thickness.002 and so on), can be moved to an index, disabled and enabled, and removed by name (the evaluated stack leaves out disabled ones), is refused on every other object kind or without an active object or in edit mode (also in edit mode reached by loading a saved text) with a message naming the operator (the wrong-kind message also names the modifier), is one undo step with redo, and survives save and reload.",
   "corpus": "fam_censussixtytwo_tests.cpp: gp_thickness added to objects of every kind, repeated, moved, disabled, removed, refused, undone and redone, saved and reloaded",
   "tolerance": {
    "class": "EXACT",
@@ -1521,7 +1521,7 @@
   "test": "extra::FamCensusSixtyTwoModifierGpTime",
   "program": "blender",
   "op": "object.modifier_add gp_time",
-  "statement": "Dino 8's scene document adds the Grease Pencil Time modifier (type gp_time) to the active object when the object is of kind grease_pencil: it is appended to the stack named Grease Pencil Time (then Grease Pencil Time.001, Grease Pencil Time.002 and so on), can be moved to an index, disabled and enabled, and removed by name (the evaluated stack leaves out disabled ones), is refused on every other object kind or without an active object or in edit mode with a message naming the modifier, is one undo step with redo, and survives save and reload.",
+  "statement": "Dino 8's scene document adds the Grease Pencil Time modifier (type gp_time) to the active object when the object is of kind grease_pencil: it is appended to the stack named Grease Pencil Time (then Grease Pencil Time.001, Grease Pencil Time.002 and so on), can be moved to an index, disabled and enabled, and removed by name (the evaluated stack leaves out disabled ones), is refused on every other object kind or without an active object or in edit mode (also in edit mode reached by loading a saved text) with a message naming the operator (the wrong-kind message also names the modifier), is one undo step with redo, and survives save and reload.",
   "corpus": "fam_censussixtytwo_tests.cpp: gp_time added to objects of every kind, repeated, moved, disabled, removed, refused, undone and redone, saved and reloaded",
   "tolerance": {
    "class": "EXACT",
@@ -1566,7 +1566,7 @@
   "test": "extra::FamCensusSixtyTwoModifierGpTint",
   "program": "blender",
   "op": "object.modifier_add gp_tint",
-  "statement": "Dino 8's scene document adds the Grease Pencil Tint modifier (type gp_tint) to the active object when the object is of kind grease_pencil: it is appended to the stack named Grease Pencil Tint (then Grease Pencil Tint.001, Grease Pencil Tint.002 and so on), can be moved to an index, disabled and enabled, and removed by name (the evaluated stack leaves out disabled ones), is refused on every other object kind or without an active object or in edit mode with a message naming the modifier, is one undo step with redo, and survives save and reload.",
+  "statement": "Dino 8's scene document adds the Grease Pencil Tint modifier (type gp_tint) to the active object when the object is of kind grease_pencil: it is appended to the stack named Grease Pencil Tint (then Grease Pencil Tint.001, Grease Pencil Tint.002 and so on), can be moved to an index, disabled and enabled, and removed by name (the evaluated stack leaves out disabled ones), is refused on every other object kind or without an active object or in edit mode (also in edit mode reached by loading a saved text) with a message naming the operator (the wrong-kind message also names the modifier), is one undo step with redo, and survives save and reload.",
   "corpus": "fam_censussixtytwo_tests.cpp: gp_tint added to objects of every kind, repeated, moved, disabled, removed, refused, undone and redone, saved and reloaded",
   "tolerance": {
    "class": "EXACT",
@@ -1611,7 +1611,7 @@
   "test": "extra::FamCensusSixtyTwoModifierWeightAngle",
   "program": "blender",
   "op": "object.modifier_add weight_angle",
-  "statement": "Dino 8's scene document adds the Weight Modifier Angle modifier (type weight_angle) to the active object when the object is of kind grease_pencil: it is appended to the stack named Weight Modifier Angle (then Weight Modifier Angle.001, Weight Modifier Angle.002 and so on), can be moved to an index, disabled and enabled, and removed by name (the evaluated stack leaves out disabled ones), is refused on every other object kind or without an active object or in edit mode with a message naming the modifier, is one undo step with redo, and survives save and reload.",
+  "statement": "Dino 8's scene document adds the Weight Modifier Angle modifier (type weight_angle) to the active object when the object is of kind grease_pencil: it is appended to the stack named Weight Modifier Angle (then Weight Modifier Angle.001, Weight Modifier Angle.002 and so on), can be moved to an index, disabled and enabled, and removed by name (the evaluated stack leaves out disabled ones), is refused on every other object kind or without an active object or in edit mode (also in edit mode reached by loading a saved text) with a message naming the operator (the wrong-kind message also names the modifier), is one undo step with redo, and survives save and reload.",
   "corpus": "fam_censussixtytwo_tests.cpp: weight_angle added to objects of every kind, repeated, moved, disabled, removed, refused, undone and redone, saved and reloaded",
   "tolerance": {
    "class": "EXACT",
@@ -1656,7 +1656,7 @@
   "test": "extra::FamCensusSixtyTwoModifierWeightProximity",
   "program": "blender",
   "op": "object.modifier_add weight_proximity",
-  "statement": "Dino 8's scene document adds the Weight Modifier Proximity modifier (type weight_proximity) to the active object when the object is of kind grease_pencil: it is appended to the stack named Weight Modifier Proximity (then Weight Modifier Proximity.001, Weight Modifier Proximity.002 and so on), can be moved to an index, disabled and enabled, and removed by name (the evaluated stack leaves out disabled ones), is refused on every other object kind or without an active object or in edit mode with a message naming the modifier, is one undo step with redo, and survives save and reload.",
+  "statement": "Dino 8's scene document adds the Weight Modifier Proximity modifier (type weight_proximity) to the active object when the object is of kind grease_pencil: it is appended to the stack named Weight Modifier Proximity (then Weight Modifier Proximity.001, Weight Modifier Proximity.002 and so on), can be moved to an index, disabled and enabled, and removed by name (the evaluated stack leaves out disabled ones), is refused on every other object kind or without an active object or in edit mode (also in edit mode reached by loading a saved text) with a message naming the operator (the wrong-kind message also names the modifier), is one undo step with redo, and survives save and reload.",
   "corpus": "fam_censussixtytwo_tests.cpp: weight_proximity added to objects of every kind, repeated, moved, disabled, removed, refused, undone and redone, saved and reloaded",
   "tolerance": {
    "class": "EXACT",
@@ -1701,7 +1701,7 @@
   "test": "extra::FamCensusSixtyTwoModifierLaplacianDeform",
   "program": "blender",
   "op": "object.modifier_add laplacian_deform",
-  "statement": "Dino 8's scene document adds the Laplacian Deform modifier (type laplacian_deform) to the active object when the object is of kind mesh: it is appended to the stack named Laplacian Deform (then Laplacian Deform.001, Laplacian Deform.002 and so on), can be moved to an index, disabled and enabled, and removed by name (the evaluated stack leaves out disabled ones), is refused on every other object kind or without an active object or in edit mode with a message naming the modifier, is one undo step with redo, and survives save and reload.",
+  "statement": "Dino 8's scene document adds the Laplacian Deform modifier (type laplacian_deform) to the active object when the object is of kind mesh: it is appended to the stack named Laplacian Deform (then Laplacian Deform.001, Laplacian Deform.002 and so on), can be moved to an index, disabled and enabled, and removed by name (the evaluated stack leaves out disabled ones), is refused on every other object kind or without an active object or in edit mode (also in edit mode reached by loading a saved text) with a message naming the operator (the wrong-kind message also names the modifier), is one undo step with redo, and survives save and reload.",
   "corpus": "fam_censussixtytwo_tests.cpp: laplacian_deform added to objects of every kind, repeated, moved, disabled, removed, refused, undone and redone, saved and reloaded",
   "tolerance": {
    "class": "EXACT",
@@ -1746,7 +1746,7 @@
   "test": "extra::FamCensusSixtyTwoModifierCache",
   "program": "blender",
   "op": "object.modifier_add cache",
-  "statement": "Dino 8's scene document adds the Cache modifier (type cache) to the active object when the object is of kind mesh, curves: it is appended to the stack named Cache (then Cache.001, Cache.002 and so on), can be moved to an index, disabled and enabled, and removed by name (the evaluated stack leaves out disabled ones), is refused on every other object kind or without an active object or in edit mode with a message naming the modifier, is one undo step with redo, and survives save and reload.",
+  "statement": "Dino 8's scene document adds the Cache modifier (type cache) to the active object when the object is of kind mesh, curves: it is appended to the stack named Cache (then Cache.001, Cache.002 and so on), can be moved to an index, disabled and enabled, and removed by name (the evaluated stack leaves out disabled ones), is refused on every other object kind or without an active object or in edit mode (also in edit mode reached by loading a saved text) with a message naming the operator (the wrong-kind message also names the modifier), is one undo step with redo, and survives save and reload.",
   "corpus": "fam_censussixtytwo_tests.cpp: cache added to objects of every kind, repeated, moved, disabled, removed, refused, undone and redone, saved and reloaded",
   "tolerance": {
    "class": "EXACT",
@@ -1791,7 +1791,7 @@
   "test": "extra::FamCensusSixtyTwoModifierMeshDeform",
   "program": "blender",
   "op": "object.modifier_add mesh_deform",
-  "statement": "Dino 8's scene document adds the MeshDeform modifier (type mesh_deform) to the active object when the object is of kind mesh: it is appended to the stack named MeshDeform (then MeshDeform.001, MeshDeform.002 and so on), can be moved to an index, disabled and enabled, and removed by name (the evaluated stack leaves out disabled ones), is refused on every other object kind or without an active object or in edit mode with a message naming the modifier, is one undo step with redo, and survives save and reload.",
+  "statement": "Dino 8's scene document adds the MeshDeform modifier (type mesh_deform) to the active object when the object is of kind mesh: it is appended to the stack named MeshDeform (then MeshDeform.001, MeshDeform.002 and so on), can be moved to an index, disabled and enabled, and removed by name (the evaluated stack leaves out disabled ones), is refused on every other object kind or without an active object or in edit mode (also in edit mode reached by loading a saved text) with a message naming the operator (the wrong-kind message also names the modifier), is one undo step with redo, and survives save and reload.",
   "corpus": "fam_censussixtytwo_tests.cpp: mesh_deform added to objects of every kind, repeated, moved, disabled, removed, refused, undone and redone, saved and reloaded",
   "tolerance": {
    "class": "EXACT",
@@ -1836,7 +1836,7 @@
   "test": "extra::FamCensusSixtyTwoModifierMeshToVolume",
   "program": "blender",
   "op": "object.modifier_add mesh_to_volume",
-  "statement": "Dino 8's scene document adds the Mesh to Volume modifier (type mesh_to_volume) to the active object when the object is of kind mesh: it is appended to the stack named Mesh to Volume (then Mesh to Volume.001, Mesh to Volume.002 and so on), can be moved to an index, disabled and enabled, and removed by name (the evaluated stack leaves out disabled ones), is refused on every other object kind or without an active object or in edit mode with a message naming the modifier, is one undo step with redo, and survives save and reload.",
+  "statement": "Dino 8's scene document adds the Mesh to Volume modifier (type mesh_to_volume) to the active object when the object is of kind mesh: it is appended to the stack named Mesh to Volume (then Mesh to Volume.001, Mesh to Volume.002 and so on), can be moved to an index, disabled and enabled, and removed by name (the evaluated stack leaves out disabled ones), is refused on every other object kind or without an active object or in edit mode (also in edit mode reached by loading a saved text) with a message naming the operator (the wrong-kind message also names the modifier), is one undo step with redo, and survives save and reload.",
   "corpus": "fam_censussixtytwo_tests.cpp: mesh_to_volume added to objects of every kind, repeated, moved, disabled, removed, refused, undone and redone, saved and reloaded",
   "tolerance": {
    "class": "EXACT",
@@ -1881,7 +1881,7 @@
   "test": "extra::FamCensusSixtyTwoModifierNodes",
   "program": "blender",
   "op": "object.modifier_add nodes",
-  "statement": "Dino 8's scene document adds the Nodes modifier (type nodes) to the active object when the object is of kind mesh, curve, curves, point_cloud, volume, grease_pencil: it is appended to the stack named Nodes (then Nodes.001, Nodes.002 and so on), can be moved to an index, disabled and enabled, and removed by name (the evaluated stack leaves out disabled ones), is refused on every other object kind or without an active object or in edit mode with a message naming the modifier, is one undo step with redo, and survives save and reload.",
+  "statement": "Dino 8's scene document adds the Nodes modifier (type nodes) to the active object when the object is of kind mesh, curve, curves, point_cloud, volume, grease_pencil: it is appended to the stack named Nodes (then Nodes.001, Nodes.002 and so on), can be moved to an index, disabled and enabled, and removed by name (the evaluated stack leaves out disabled ones), is refused on every other object kind or without an active object or in edit mode (also in edit mode reached by loading a saved text) with a message naming the operator (the wrong-kind message also names the modifier), is one undo step with redo, and survives save and reload.",
   "corpus": "fam_censussixtytwo_tests.cpp: nodes added to objects of every kind, repeated, moved, disabled, removed, refused, undone and redone, saved and reloaded",
   "tolerance": {
    "class": "EXACT",
@@ -1926,7 +1926,7 @@
   "test": "extra::FamCensusSixtyTwoModifierOcean",
   "program": "blender",
   "op": "object.modifier_add ocean",
-  "statement": "Dino 8's scene document adds the Ocean modifier (type ocean) to the active object when the object is of kind mesh: it is appended to the stack named Ocean (then Ocean.001, Ocean.002 and so on), can be moved to an index, disabled and enabled, and removed by name (the evaluated stack leaves out disabled ones), is refused on every other object kind or without an active object or in edit mode with a message naming the modifier, is one undo step with redo, and survives save and reload.",
+  "statement": "Dino 8's scene document adds the Ocean modifier (type ocean) to the active object when the object is of kind mesh: it is appended to the stack named Ocean (then Ocean.001, Ocean.002 and so on), can be moved to an index, disabled and enabled, and removed by name (the evaluated stack leaves out disabled ones), is refused on every other object kind or without an active object or in edit mode (also in edit mode reached by loading a saved text) with a message naming the operator (the wrong-kind message also names the modifier), is one undo step with redo, and survives save and reload.",
   "corpus": "fam_censussixtytwo_tests.cpp: ocean added to objects of every kind, repeated, moved, disabled, removed, refused, undone and redone, saved and reloaded",
   "tolerance": {
    "class": "EXACT",
@@ -1971,7 +1971,7 @@
   "test": "extra::FamCensusSixtyTwoModifierParticleInstance",
   "program": "blender",
   "op": "object.modifier_add particle_instance",
-  "statement": "Dino 8's scene document adds the ParticleInstance modifier (type particle_instance) to the active object when the object is of kind mesh: it is appended to the stack named ParticleInstance (then ParticleInstance.001, ParticleInstance.002 and so on), can be moved to an index, disabled and enabled, and removed by name (the evaluated stack leaves out disabled ones), is refused on every other object kind or without an active object or in edit mode with a message naming the modifier, is one undo step with redo, and survives save and reload.",
+  "statement": "Dino 8's scene document adds the ParticleInstance modifier (type particle_instance) to the active object when the object is of kind mesh: it is appended to the stack named ParticleInstance (then ParticleInstance.001, ParticleInstance.002 and so on), can be moved to an index, disabled and enabled, and removed by name (the evaluated stack leaves out disabled ones), is refused on every other object kind or without an active object or in edit mode (also in edit mode reached by loading a saved text) with a message naming the operator (the wrong-kind message also names the modifier), is one undo step with redo, and survives save and reload.",
   "corpus": "fam_censussixtytwo_tests.cpp: particle_instance added to objects of every kind, repeated, moved, disabled, removed, refused, undone and redone, saved and reloaded",
   "tolerance": {
    "class": "EXACT",
@@ -2016,7 +2016,7 @@
   "test": "extra::FamCensusSixtyTwoModifierParticleSystem",
   "program": "blender",
   "op": "object.modifier_add particle_system",
-  "statement": "Dino 8's scene document adds the ParticleSystem modifier (type particle_system) to the active object when the object is of kind mesh: it is appended to the stack named ParticleSystem (then ParticleSystem.001, ParticleSystem.002 and so on), can be moved to an index, disabled and enabled, and removed by name (the evaluated stack leaves out disabled ones), is refused on every other object kind or without an active object or in edit mode with a message naming the modifier, is one undo step with redo, and survives save and reload.",
+  "statement": "Dino 8's scene document adds the ParticleSystem modifier (type particle_system) to the active object when the object is of kind mesh: it is appended to the stack named ParticleSystem (then ParticleSystem.001, ParticleSystem.002 and so on), can be moved to an index, disabled and enabled, and removed by name (the evaluated stack leaves out disabled ones), is refused on every other object kind or without an active object or in edit mode (also in edit mode reached by loading a saved text) with a message naming the operator (the wrong-kind message also names the modifier), is one undo step with redo, and survives save and reload.",
   "corpus": "fam_censussixtytwo_tests.cpp: particle_system added to objects of every kind, repeated, moved, disabled, removed, refused, undone and redone, saved and reloaded",
   "tolerance": {
    "class": "EXACT",
@@ -2061,7 +2061,7 @@
   "test": "extra::FamCensusSixtyTwoModifierSoftBody",
   "program": "blender",
   "op": "object.modifier_add soft_body",
-  "statement": "Dino 8's scene document adds the Soft Body modifier (type soft_body) to the active object when the object is of kind mesh, curve, lattice: it is appended to the stack named Soft Body (then Soft Body.001, Soft Body.002 and so on), can be moved to an index, disabled and enabled, and removed by name (the evaluated stack leaves out disabled ones), is refused on every other object kind or without an active object or in edit mode with a message naming the modifier, is one undo step with redo, and survives save and reload.",
+  "statement": "Dino 8's scene document adds the Soft Body modifier (type soft_body) to the active object when the object is of kind mesh, curve, lattice: it is appended to the stack named Soft Body (then Soft Body.001, Soft Body.002 and so on), can be moved to an index, disabled and enabled, and removed by name (the evaluated stack leaves out disabled ones), is refused on every other object kind or without an active object or in edit mode (also in edit mode reached by loading a saved text) with a message naming the operator (the wrong-kind message also names the modifier), is one undo step with redo, and survives save and reload.",
   "corpus": "fam_censussixtytwo_tests.cpp: soft_body added to objects of every kind, repeated, moved, disabled, removed, refused, undone and redone, saved and reloaded",
   "tolerance": {
    "class": "EXACT",
@@ -2106,7 +2106,7 @@
   "test": "extra::FamCensusSixtyTwoModifierSurfaceDeform",
   "program": "blender",
   "op": "object.modifier_add surface_deform",
-  "statement": "Dino 8's scene document adds the SurfaceDeform modifier (type surface_deform) to the active object when the object is of kind mesh: it is appended to the stack named SurfaceDeform (then SurfaceDeform.001, SurfaceDeform.002 and so on), can be moved to an index, disabled and enabled, and removed by name (the evaluated stack leaves out disabled ones), is refused on every other object kind or without an active object or in edit mode with a message naming the modifier, is one undo step with redo, and survives save and reload.",
+  "statement": "Dino 8's scene document adds the SurfaceDeform modifier (type surface_deform) to the active object when the object is of kind mesh: it is appended to the stack named SurfaceDeform (then SurfaceDeform.001, SurfaceDeform.002 and so on), can be moved to an index, disabled and enabled, and removed by name (the evaluated stack leaves out disabled ones), is refused on every other object kind or without an active object or in edit mode (also in edit mode reached by loading a saved text) with a message naming the operator (the wrong-kind message also names the modifier), is one undo step with redo, and survives save and reload.",
   "corpus": "fam_censussixtytwo_tests.cpp: surface_deform added to objects of every kind, repeated, moved, disabled, removed, refused, undone and redone, saved and reloaded",
   "tolerance": {
    "class": "EXACT",
@@ -2151,7 +2151,7 @@
   "test": "extra::FamCensusSixtyTwoModifierSurface",
   "program": "blender",
   "op": "object.modifier_add surface",
-  "statement": "Dino 8's scene document adds the Surface modifier (type surface) to the active object when the object is of kind mesh: it is appended to the stack named Surface (then Surface.001, Surface.002 and so on), can be moved to an index, disabled and enabled, and removed by name (the evaluated stack leaves out disabled ones), is refused on every other object kind or without an active object or in edit mode with a message naming the modifier, is one undo step with redo, and survives save and reload.",
+  "statement": "Dino 8's scene document adds the Surface modifier (type surface) to the active object when the object is of kind mesh: it is appended to the stack named Surface (then Surface.001, Surface.002 and so on), can be moved to an index, disabled and enabled, and removed by name (the evaluated stack leaves out disabled ones), is refused on every other object kind or without an active object or in edit mode (also in edit mode reached by loading a saved text) with a message naming the operator (the wrong-kind message also names the modifier), is one undo step with redo, and survives save and reload.",
   "corpus": "fam_censussixtytwo_tests.cpp: surface added to objects of every kind, repeated, moved, disabled, removed, refused, undone and redone, saved and reloaded",
   "tolerance": {
    "class": "EXACT",
@@ -2196,7 +2196,7 @@
   "test": "extra::FamCensusSixtyTwoModifierVolumeDisplace",
   "program": "blender",
   "op": "object.modifier_add volume_displace",
-  "statement": "Dino 8's scene document adds the Volume Displace modifier (type volume_displace) to the active object when the object is of kind volume: it is appended to the stack named Volume Displace (then Volume Displace.001, Volume Displace.002 and so on), can be moved to an index, disabled and enabled, and removed by name (the evaluated stack leaves out disabled ones), is refused on every other object kind or without an active object or in edit mode with a message naming the modifier, is one undo step with redo, and survives save and reload.",
+  "statement": "Dino 8's scene document adds the Volume Displace modifier (type volume_displace) to the active object when the object is of kind volume: it is appended to the stack named Volume Displace (then Volume Displace.001, Volume Displace.002 and so on), can be moved to an index, disabled and enabled, and removed by name (the evaluated stack leaves out disabled ones), is refused on every other object kind or without an active object or in edit mode (also in edit mode reached by loading a saved text) with a message naming the operator (the wrong-kind message also names the modifier), is one undo step with redo, and survives save and reload.",
   "corpus": "fam_censussixtytwo_tests.cpp: volume_displace added to objects of every kind, repeated, moved, disabled, removed, refused, undone and redone, saved and reloaded",
   "tolerance": {
    "class": "EXACT",
@@ -2241,7 +2241,7 @@
   "test": "extra::FamCensusSixtyTwoModifierVolumeToMesh",
   "program": "blender",
   "op": "object.modifier_add volume_to_mesh",
-  "statement": "Dino 8's scene document adds the Volume to Mesh modifier (type volume_to_mesh) to the active object when the object is of kind volume: it is appended to the stack named Volume to Mesh (then Volume to Mesh.001, Volume to Mesh.002 and so on), can be moved to an index, disabled and enabled, and removed by name (the evaluated stack leaves out disabled ones), is refused on every other object kind or without an active object or in edit mode with a message naming the modifier, is one undo step with redo, and survives save and reload.",
+  "statement": "Dino 8's scene document adds the Volume to Mesh modifier (type volume_to_mesh) to the active object when the object is of kind volume: it is appended to the stack named Volume to Mesh (then Volume to Mesh.001, Volume to Mesh.002 and so on), can be moved to an index, disabled and enabled, and removed by name (the evaluated stack leaves out disabled ones), is refused on every other object kind or without an active object or in edit mode (also in edit mode reached by loading a saved text) with a message naming the operator (the wrong-kind message also names the modifier), is one undo step with redo, and survives save and reload.",
   "corpus": "fam_censussixtytwo_tests.cpp: volume_to_mesh added to objects of every kind, repeated, moved, disabled, removed, refused, undone and redone, saved and reloaded",
   "tolerance": {
    "class": "EXACT",
@@ -2290,7 +2290,7 @@
   "corpus": "fam_censussixtytwo_tests.cpp: object.delete run on scenes with several objects, collections and selections, refused, undone, redone, saved and reloaded",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "the saved document text, the messages and the undo and redo depths compared exactly after every step of every scenario; both sides of every boundary (kind in or out of the set, index at the end of the stack and one past it, first free name) are exercised"
+   "threshold": "the saved document text, the messages and the undo and redo depths compared exactly after every step of every scenario; both sides of these boundaries are exercised: nothing selected against something selected, object mode against edit mode, no argument against one argument, the active object among the deleted ones against not among them"
   },
   "clauses": [
    {
@@ -2327,7 +2327,7 @@
   "corpus": "fam_censussixtytwo_tests.cpp: collection.create run on scenes with several objects, collections and selections, refused, undone, redone, saved and reloaded",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "the saved document text, the messages and the undo and redo depths compared exactly after every step of every scenario; both sides of every boundary (kind in or out of the set, index at the end of the stack and one past it, first free name) are exercised"
+   "threshold": "the saved document text, the messages and the undo and redo depths compared exactly after every step of every scenario; both sides of these boundaries are exercised: no argument against one argument, the first free collection name against a name already in use"
   },
   "clauses": [
    {
@@ -2364,7 +2364,7 @@
   "corpus": "fam_censussixtytwo_tests.cpp: collection.objects_add_active run on scenes with several objects, collections and selections, refused, undone, redone, saved and reloaded",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "the saved document text, the messages and the undo and redo depths compared exactly after every step of every scenario; both sides of every boundary (kind in or out of the set, index at the end of the stack and one past it, first free name) are exercised"
+   "threshold": "the saved document text, the messages and the undo and redo depths compared exactly after every step of every scenario; both sides of these boundaries are exercised: no active object against one, nothing selected against something selected, a target collection the object already has against one it lacks (no undo step against one step)"
   },
   "clauses": [
    {
@@ -2401,7 +2401,7 @@
   "corpus": "fam_censussixtytwo_tests.cpp: collection.objects_remove run on scenes with several objects, collections and selections, refused, undone, redone, saved and reloaded",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "the saved document text, the messages and the undo and redo depths compared exactly after every step of every scenario; both sides of every boundary (kind in or out of the set, index at the end of the stack and one past it, first free name) are exercised"
+   "threshold": "the saved document text, the messages and the undo and redo depths compared exactly after every step of every scenario; both sides of these boundaries are exercised: no active object against one, a known collection against an unknown name, a collection the active object is in against one it is not in"
   },
   "clauses": [
    {
@@ -2438,7 +2438,7 @@
   "corpus": "fam_censussixtytwo_tests.cpp: collection.objects_remove_active run on scenes with several objects, collections and selections, refused, undone, redone, saved and reloaded",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "the saved document text, the messages and the undo and redo depths compared exactly after every step of every scenario; both sides of every boundary (kind in or out of the set, index at the end of the stack and one past it, first free name) are exercised"
+   "threshold": "the saved document text, the messages and the undo and redo depths compared exactly after every step of every scenario; both sides of these boundaries are exercised: nothing selected against something selected, a selected object in the active collection against none in it (one undo step against none)"
   },
   "clauses": [
    {
@@ -2475,7 +2475,7 @@
   "corpus": "fam_censussixtytwo_tests.cpp: collection.objects_remove_all run on scenes with several objects, collections and selections, refused, undone, redone, saved and reloaded",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "the saved document text, the messages and the undo and redo depths compared exactly after every step of every scenario; both sides of every boundary (kind in or out of the set, index at the end of the stack and one past it, first free name) are exercised"
+   "threshold": "the saved document text, the messages and the undo and redo depths compared exactly after every step of every scenario; both sides of these boundaries are exercised: nothing selected against something selected, a selected object with collections against one with none (one undo step against none)"
   },
   "clauses": [
    {
