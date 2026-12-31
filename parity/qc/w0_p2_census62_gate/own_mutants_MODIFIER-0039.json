@@ -1,0 +1,26 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 82,
+"original": "{\"gp_thickness\", \"Grease Pencil Thickness\", \"grease_pencil\"},",
+"mutated": "{\"gp_thickness~\", \"Grease Pencil Thickness\", \"grease_pencil\"},",
+"status": "killed",
+"literal": "\"gp_thickness\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 82,
+"original": "{\"gp_thickness\", \"Grease Pencil Thickness\", \"grease_pencil\"},",
+"mutated": "{\"gp_thickness\", \"Grease Pencil Thickness~\", \"grease_pencil\"},",
+"status": "killed",
+"literal": "\"Grease Pencil Thickness\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 82,
+"original": "{\"gp_thickness\", \"Grease Pencil Thickness\", \"grease_pencil\"},",
+"mutated": "{\"gp_thickness\", \"Grease Pencil Thickness\", \"grease_pencil~\"},",
+"status": "killed",
+"literal": "\"grease_pencil\""
+}
+]

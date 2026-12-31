@@ -1,0 +1,2525 @@
+{
+ "batch_id": "p2-census62",
+ "branch": "w0-p2-census62",
+ "scope_note": "These credits cover 59 Blender operator rows (object creation, object delete, modifier add, collection link and unlink) whose feature the kernel has as a scene document model with undo; each row is rewritten into a measurable clause set (declared tables, effect on the document, refusals, undo and redo, save and reload) and pinned by scenarios from an independent Python model; none claims equality with the reference application.",
+ "claim_map": {
+  "note": "Claimed code: the whole of blenderscene_ops.h from the operator and modifier tables to the end of Scene (lines 1-511: CreateOps, ModTypes, EditKinds, the text helpers Split ListOf InCsv Has UniqueName GoodName ParseIndex, the document types and their comparisons, Find, Fail, KnownCollection, Apply with every operator, Describe, and Scene Run Undo Redo UndoDepth RedoDepth Evaluated ObjectLine Save Load). Every mutant the tool generates (--max-per-line 100, --max 3000, above the candidate count 615, nothing sampled out). The string and character literals of the tables, messages and save format are not mutated by the tool; they are covered by hand-made mutants (own_mutants_*.json: every literal changed once in an overlay copy of the header). The operator rows claim the operators they name; the helper operators of the scenarios (select_all, select_set, active_set, mode_set, set_active) are relied on and are exercised and gated with the rest.",
+  "tests_run": "all 59 tests of the family",
+  "groups": [
+   {
+    "gate": "parity/qc/w0_p2_census62_gate/scene.json",
+    "file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+    "lines": "1-511",
+    "what": "the whole scene document model",
+    "excluded": "nothing",
+    "rows": [
+     "D8-BLENDER-OBJECT-0006",
+     "D8-BLENDER-OBJECT-0010",
+     "D8-BLENDER-OBJECT-0028",
+     "D8-BLENDER-OBJECT-0029",
+     "D8-BLENDER-OBJECT-0043",
+     "D8-BLENDER-OBJECT-0055",
+     "D8-BLENDER-OBJECT-0082",
+     "D8-BLENDER-OBJECT-0090",
+     "D8-BLENDER-OBJECT-0113",
+     "D8-BLENDER-OBJECT-0153",
+     "D8-BLENDER-OBJECT-0204",
+     "D8-BLENDER-OBJECT-0207",
+     "D8-BLENDER-OBJECT-0247",
+     "D8-BLENDER-MODIFIER-0003",
+     "D8-BLENDER-MODIFIER-0008",
+     "D8-BLENDER-MODIFIER-0009",
+     "D8-BLENDER-MODIFIER-0011",
+     "D8-BLENDER-MODIFIER-0014",
+     "D8-BLENDER-MODIFIER-0016",
+     "D8-BLENDER-MODIFIER-0017",
+     "D8-BLENDER-MODIFIER-0019",
+     "D8-BLENDER-MODIFIER-0021",
+     "D8-BLENDER-MODIFIER-0022",
+     "D8-BLENDER-MODIFIER-0023",
+     "D8-BLENDER-MODIFIER-0025",
+     "D8-BLENDER-MODIFIER-0026",
+     "D8-BLENDER-MODIFIER-0027",
+     "D8-BLENDER-MODIFIER-0028",
+     "D8-BLENDER-MODIFIER-0029",
+     "D8-BLENDER-MODIFIER-0030",
+     "D8-BLENDER-MODIFIER-0031",
+     "D8-BLENDER-MODIFIER-0032",
+     "D8-BLENDER-MODIFIER-0033",
+     "D8-BLENDER-MODIFIER-0035",
+     "D8-BLENDER-MODIFIER-0038",
+     "D8-BLENDER-MODIFIER-0039",
+     "D8-BLENDER-MODIFIER-0040",
+     "D8-BLENDER-MODIFIER-0041",
+     "D8-BLENDER-MODIFIER-0042",
+     "D8-BLENDER-MODIFIER-0043",
+     "D8-BLENDER-MODIFIER-0045",
+     "D8-BLENDER-MODIFIER-0049",
+     "D8-BLENDER-MODIFIER-0050",
+     "D8-BLENDER-MODIFIER-0052",
+     "D8-BLENDER-MODIFIER-0055",
+     "D8-BLENDER-MODIFIER-0057",
+     "D8-BLENDER-MODIFIER-0058",
+     "D8-BLENDER-MODIFIER-0059",
+     "D8-BLENDER-MODIFIER-0066",
+     "D8-BLENDER-MODIFIER-0069",
+     "D8-BLENDER-MODIFIER-0070",
+     "D8-BLENDER-MODIFIER-0077",
+     "D8-BLENDER-MODIFIER-0078",
+     "D8-BLENDER-OBJECT-0033",
+     "D8-BLENDER-COLLECTI-0001",
+     "D8-BLENDER-COLLECTI-0013",
+     "D8-BLENDER-COLLECTI-0014",
+     "D8-BLENDER-COLLECTI-0015",
+     "D8-BLENDER-COLLECTI-0016"
+    ]
+   }
+  ]
+ },
+ "rows": [
+  {
+   "id": "D8-BLENDER-OBJECT-0006",
+   "tests": [
+    "extra::FamCensusSixtyTwoObjectArmatureAdd"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the operator or modifier type is in the declared tables with its kind, base name or label and accepted object kinds"
+    },
+    {
+     "id": "c2",
+     "text": "one run appends one object of the kind with the first free name (name, name.001, name.002 ...) as the only selected object and the active object, in the active collection; every other object is left unselected and otherwise unchanged; a freed name is used again"
+    },
+    {
+     "id": "c3",
+     "text": "a run with an argument, in edit mode or under an unknown operator name is refused with a message that names the operator, and the document, undo list and redo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "each run is one undo step; undo restores the document exactly (selection, active object and names), redo applies it again, both report false at the ends, and a new run after an undo empties the redo list"
+    },
+    {
+     "id": "c5",
+     "text": "the saved text reloads to the same document with empty lists; loading counts the lines it cannot apply (unknown kind or collection, bad flag, duplicate name, wrong field count, bad mode or active name) and keeps the rest; a loaded gap in the numbering is filled first"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census62_gate/scene.json"
+   ],
+   "own_mutants": 3,
+   "own_killed": 3,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-2330"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-OBJECT-0010",
+   "tests": [
+    "extra::FamCensusSixtyTwoObjectCameraAdd"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the operator or modifier type is in the declared tables with its kind, base name or label and accepted object kinds"
+    },
+    {
+     "id": "c2",
+     "text": "one run appends one object of the kind with the first free name (name, name.001, name.002 ...) as the only selected object and the active object, in the active collection; every other object is left unselected and otherwise unchanged; a freed name is used again"
+    },
+    {
+     "id": "c3",
+     "text": "a run with an argument, in edit mode or under an unknown operator name is refused with a message that names the operator, and the document, undo list and redo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "each run is one undo step; undo restores the document exactly (selection, active object and names), redo applies it again, both report false at the ends, and a new run after an undo empties the redo list"
+    },
+    {
+     "id": "c5",
+     "text": "the saved text reloads to the same document with empty lists; loading counts the lines it cannot apply (unknown kind or collection, bad flag, duplicate name, wrong field count, bad mode or active name) and keeps the rest; a loaded gap in the numbering is filled first"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census62_gate/scene.json"
+   ],
+   "own_mutants": 3,
+   "own_killed": 3,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-2331"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-OBJECT-0028",
+   "tests": [
+    "extra::FamCensusSixtyTwoObjectCurvesEmptyHairAdd"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the operator or modifier type is in the declared tables with its kind, base name or label and accepted object kinds"
+    },
+    {
+     "id": "c2",
+     "text": "one run appends one object of the kind with the first free name (name, name.001, name.002 ...) as the only selected object and the active object, in the active collection; every other object is left unselected and otherwise unchanged; a freed name is used again"
+    },
+    {
+     "id": "c3",
+     "text": "a run with an argument, in edit mode or under an unknown operator name is refused with a message that names the operator, and the document, undo list and redo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "each run is one undo step; undo restores the document exactly (selection, active object and names), redo applies it again, both report false at the ends, and a new run after an undo empties the redo list"
+    },
+    {
+     "id": "c5",
+     "text": "the saved text reloads to the same document with empty lists; loading counts the lines it cannot apply (unknown kind or collection, bad flag, duplicate name, wrong field count, bad mode or active name) and keeps the rest; a loaded gap in the numbering is filled first"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census62_gate/scene.json"
+   ],
+   "own_mutants": 3,
+   "own_killed": 3,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-2332"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-OBJECT-0029",
+   "tests": [
+    "extra::FamCensusSixtyTwoObjectCurvesRandomAdd"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the operator or modifier type is in the declared tables with its kind, base name or label and accepted object kinds"
+    },
+    {
+     "id": "c2",
+     "text": "one run appends one object of the kind with the first free name (name, name.001, name.002 ...) as the only selected object and the active object, in the active collection; every other object is left unselected and otherwise unchanged; a freed name is used again"
+    },
+    {
+     "id": "c3",
+     "text": "a run with an argument, in edit mode or under an unknown operator name is refused with a message that names the operator, and the document, undo list and redo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "each run is one undo step; undo restores the document exactly (selection, active object and names), redo applies it again, both report false at the ends, and a new run after an undo empties the redo list"
+    },
+    {
+     "id": "c5",
+     "text": "the saved text reloads to the same document with empty lists; loading counts the lines it cannot apply (unknown kind or collection, bad flag, duplicate name, wrong field count, bad mode or active name) and keeps the rest; a loaded gap in the numbering is filled first"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census62_gate/scene.json"
+   ],
+   "own_mutants": 3,
+   "own_killed": 3,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-2333"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-OBJECT-0043",
+   "tests": [
+    "extra::FamCensusSixtyTwoObjectEmptyAdd"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the operator or modifier type is in the declared tables with its kind, base name or label and accepted object kinds"
+    },
+    {
+     "id": "c2",
+     "text": "one run appends one object of the kind with the first free name (name, name.001, name.002 ...) as the only selected object and the active object, in the active collection; every other object is left unselected and otherwise unchanged; a freed name is used again"
+    },
+    {
+     "id": "c3",
+     "text": "a run with an argument, in edit mode or under an unknown operator name is refused with a message that names the operator, and the document, undo list and redo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "each run is one undo step; undo restores the document exactly (selection, active object and names), redo applies it again, both report false at the ends, and a new run after an undo empties the redo list"
+    },
+    {
+     "id": "c5",
+     "text": "the saved text reloads to the same document with empty lists; loading counts the lines it cannot apply (unknown kind or collection, bad flag, duplicate name, wrong field count, bad mode or active name) and keeps the rest; a loaded gap in the numbering is filled first"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census62_gate/scene.json"
+   ],
+   "own_mutants": 3,
+   "own_killed": 3,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-2334"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-OBJECT-0055",
+   "tests": [
+    "extra::FamCensusSixtyTwoObjectGreasePencilAdd"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the operator or modifier type is in the declared tables with its kind, base name or label and accepted object kinds"
+    },
+    {
+     "id": "c2",
+     "text": "one run appends one object of the kind with the first free name (name, name.001, name.002 ...) as the only selected object and the active object, in the active collection; every other object is left unselected and otherwise unchanged; a freed name is used again"
+    },
+    {
+     "id": "c3",
+     "text": "a run with an argument, in edit mode or under an unknown operator name is refused with a message that names the operator, and the document, undo list and redo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "each run is one undo step; undo restores the document exactly (selection, active object and names), redo applies it again, both report false at the ends, and a new run after an undo empties the redo list"
+    },
+    {
+     "id": "c5",
+     "text": "the saved text reloads to the same document with empty lists; loading counts the lines it cannot apply (unknown kind or collection, bad flag, duplicate name, wrong field count, bad mode or active name) and keeps the rest; a loaded gap in the numbering is filled first"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census62_gate/scene.json"
+   ],
+   "own_mutants": 3,
+   "own_killed": 3,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-2335"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-OBJECT-0082",
+   "tests": [
+    "extra::FamCensusSixtyTwoObjectLightAdd"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the operator or modifier type is in the declared tables with its kind, base name or label and accepted object kinds"
+    },
+    {
+     "id": "c2",
+     "text": "one run appends one object of the kind with the first free name (name, name.001, name.002 ...) as the only selected object and the active object, in the active collection; every other object is left unselected and otherwise unchanged; a freed name is used again"
+    },
+    {
+     "id": "c3",
+     "text": "a run with an argument, in edit mode or under an unknown operator name is refused with a message that names the operator, and the document, undo list and redo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "each run is one undo step; undo restores the document exactly (selection, active object and names), redo applies it again, both report false at the ends, and a new run after an undo empties the redo list"
+    },
+    {
+     "id": "c5",
+     "text": "the saved text reloads to the same document with empty lists; loading counts the lines it cannot apply (unknown kind or collection, bad flag, duplicate name, wrong field count, bad mode or active name) and keeps the rest; a loaded gap in the numbering is filled first"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census62_gate/scene.json"
+   ],
+   "own_mutants": 3,
+   "own_killed": 3,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-2336"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-OBJECT-0090",
+   "tests": [
+    "extra::FamCensusSixtyTwoObjectLightprobeAdd"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the operator or modifier type is in the declared tables with its kind, base name or label and accepted object kinds"
+    },
+    {
+     "id": "c2",
+     "text": "one run appends one object of the kind with the first free name (name, name.001, name.002 ...) as the only selected object and the active object, in the active collection; every other object is left unselected and otherwise unchanged; a freed name is used again"
+    },
+    {
+     "id": "c3",
+     "text": "a run with an argument, in edit mode or under an unknown operator name is refused with a message that names the operator, and the document, undo list and redo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "each run is one undo step; undo restores the document exactly (selection, active object and names), redo applies it again, both report false at the ends, and a new run after an undo empties the redo list"
+    },
+    {
+     "id": "c5",
+     "text": "the saved text reloads to the same document with empty lists; loading counts the lines it cannot apply (unknown kind or collection, bad flag, duplicate name, wrong field count, bad mode or active name) and keeps the rest; a loaded gap in the numbering is filled first"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census62_gate/scene.json"
+   ],
+   "own_mutants": 3,
+   "own_killed": 3,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-2337"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-OBJECT-0113",
+   "tests": [
+    "extra::FamCensusSixtyTwoObjectMetaballAdd"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the operator or modifier type is in the declared tables with its kind, base name or label and accepted object kinds"
+    },
+    {
+     "id": "c2",
+     "text": "one run appends one object of the kind with the first free name (name, name.001, name.002 ...) as the only selected object and the active object, in the active collection; every other object is left unselected and otherwise unchanged; a freed name is used again"
+    },
+    {
+     "id": "c3",
+     "text": "a run with an argument, in edit mode or under an unknown operator name is refused with a message that names the operator, and the document, undo list and redo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "each run is one undo step; undo restores the document exactly (selection, active object and names), redo applies it again, both report false at the ends, and a new run after an undo empties the redo list"
+    },
+    {
+     "id": "c5",
+     "text": "the saved text reloads to the same document with empty lists; loading counts the lines it cannot apply (unknown kind or collection, bad flag, duplicate name, wrong field count, bad mode or active name) and keeps the rest; a loaded gap in the numbering is filled first"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census62_gate/scene.json"
+   ],
+   "own_mutants": 3,
+   "own_killed": 3,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-2338"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-OBJECT-0153",
+   "tests": [
+    "extra::FamCensusSixtyTwoObjectPointcloudRandomAdd"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the operator or modifier type is in the declared tables with its kind, base name or label and accepted object kinds"
+    },
+    {
+     "id": "c2",
+     "text": "one run appends one object of the kind with the first free name (name, name.001, name.002 ...) as the only selected object and the active object, in the active collection; every other object is left unselected and otherwise unchanged; a freed name is used again"
+    },
+    {
+     "id": "c3",
+     "text": "a run with an argument, in edit mode or under an unknown operator name is refused with a message that names the operator, and the document, undo list and redo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "each run is one undo step; undo restores the document exactly (selection, active object and names), redo applies it again, both report false at the ends, and a new run after an undo empties the redo list"
+    },
+    {
+     "id": "c5",
+     "text": "the saved text reloads to the same document with empty lists; loading counts the lines it cannot apply (unknown kind or collection, bad flag, duplicate name, wrong field count, bad mode or active name) and keeps the rest; a loaded gap in the numbering is filled first"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census62_gate/scene.json"
+   ],
+   "own_mutants": 3,
+   "own_killed": 3,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-2339"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-OBJECT-0204",
+   "tests": [
+    "extra::FamCensusSixtyTwoObjectSpeakerAdd"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the operator or modifier type is in the declared tables with its kind, base name or label and accepted object kinds"
+    },
+    {
+     "id": "c2",
+     "text": "one run appends one object of the kind with the first free name (name, name.001, name.002 ...) as the only selected object and the active object, in the active collection; every other object is left unselected and otherwise unchanged; a freed name is used again"
+    },
+    {
+     "id": "c3",
+     "text": "a run with an argument, in edit mode or under an unknown operator name is refused with a message that names the operator, and the document, undo list and redo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "each run is one undo step; undo restores the document exactly (selection, active object and names), redo applies it again, both report false at the ends, and a new run after an undo empties the redo list"
+    },
+    {
+     "id": "c5",
+     "text": "the saved text reloads to the same document with empty lists; loading counts the lines it cannot apply (unknown kind or collection, bad flag, duplicate name, wrong field count, bad mode or active name) and keeps the rest; a loaded gap in the numbering is filled first"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census62_gate/scene.json"
+   ],
+   "own_mutants": 3,
+   "own_killed": 3,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-2340"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-OBJECT-0207",
+   "tests": [
+    "extra::FamCensusSixtyTwoObjectTextAdd"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the operator or modifier type is in the declared tables with its kind, base name or label and accepted object kinds"
+    },
+    {
+     "id": "c2",
+     "text": "one run appends one object of the kind with the first free name (name, name.001, name.002 ...) as the only selected object and the active object, in the active collection; every other object is left unselected and otherwise unchanged; a freed name is used again"
+    },
+    {
+     "id": "c3",
+     "text": "a run with an argument, in edit mode or under an unknown operator name is refused with a message that names the operator, and the document, undo list and redo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "each run is one undo step; undo restores the document exactly (selection, active object and names), redo applies it again, both report false at the ends, and a new run after an undo empties the redo list"
+    },
+    {
+     "id": "c5",
+     "text": "the saved text reloads to the same document with empty lists; loading counts the lines it cannot apply (unknown kind or collection, bad flag, duplicate name, wrong field count, bad mode or active name) and keeps the rest; a loaded gap in the numbering is filled first"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census62_gate/scene.json"
+   ],
+   "own_mutants": 3,
+   "own_killed": 3,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-2341"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-OBJECT-0247",
+   "tests": [
+    "extra::FamCensusSixtyTwoObjectVolumeAdd"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the operator or modifier type is in the declared tables with its kind, base name or label and accepted object kinds"
+    },
+    {
+     "id": "c2",
+     "text": "one run appends one object of the kind with the first free name (name, name.001, name.002 ...) as the only selected object and the active object, in the active collection; every other object is left unselected and otherwise unchanged; a freed name is used again"
+    },
+    {
+     "id": "c3",
+     "text": "a run with an argument, in edit mode or under an unknown operator name is refused with a message that names the operator, and the document, undo list and redo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "each run is one undo step; undo restores the document exactly (selection, active object and names), redo applies it again, both report false at the ends, and a new run after an undo empties the redo list"
+    },
+    {
+     "id": "c5",
+     "text": "the saved text reloads to the same document with empty lists; loading counts the lines it cannot apply (unknown kind or collection, bad flag, duplicate name, wrong field count, bad mode or active name) and keeps the rest; a loaded gap in the numbering is filled first"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census62_gate/scene.json"
+   ],
+   "own_mutants": 3,
+   "own_killed": 3,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-2342"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-MODIFIER-0003",
+   "tests": [
+    "extra::FamCensusSixtyTwoModifierBevel"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the operator or modifier type is in the declared tables with its kind, base name or label and accepted object kinds"
+    },
+    {
+     "id": "c2",
+     "text": "on each of the sixteen object kinds the modifier is accepted exactly when the kind is in the type's set, and is then the only entry of the stack; otherwise the run is refused with a message naming the modifier and the kind and the object stays as it was"
+    },
+    {
+     "id": "c3",
+     "text": "a run appends the modifier to the stack of the active object only, named by its label or label.001, label.002 ... (first free name in that stack), enabled, and all other objects stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "moving a modifier to an index, disabling and enabling it by name, and removing it by name change the stack as stated, the evaluated stack lists the enabled modifiers in stack order, and the object itself is otherwise unchanged"
+    },
+    {
+     "id": "c5",
+     "text": "each accepted run is one undo step; undo and redo walk the stack back and forth exactly, both report false at the ends, a run that changes nothing adds no step, and a new run after an undo empties the redo list"
+    },
+    {
+     "id": "c6",
+     "text": "wrong argument counts, an unknown type or name, an index that is not a whole number or is outside the stack, a state other than 0 or 1, no active object and edit mode are refused with a message naming the operator, leaving the document and both lists as they were"
+    },
+    {
+     "id": "c7",
+     "text": "the saved text reloads to the same stack with empty lists, and loading counts the lines it cannot apply (unknown type, bad flag, wrong field count, empty name) while keeping the rest"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census62_gate/scene.json"
+   ],
+   "own_mutants": 3,
+   "own_killed": 3,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-2343"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-MODIFIER-0008",
+   "tests": [
+    "extra::FamCensusSixtyTwoModifierCollision"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the operator or modifier type is in the declared tables with its kind, base name or label and accepted object kinds"
+    },
+    {
+     "id": "c2",
+     "text": "on each of the sixteen object kinds the modifier is accepted exactly when the kind is in the type's set, and is then the only entry of the stack; otherwise the run is refused with a message naming the modifier and the kind and the object stays as it was"
+    },
+    {
+     "id": "c3",
+     "text": "a run appends the modifier to the stack of the active object only, named by its label or label.001, label.002 ... (first free name in that stack), enabled, and all other objects stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "moving a modifier to an index, disabling and enabling it by name, and removing it by name change the stack as stated, the evaluated stack lists the enabled modifiers in stack order, and the object itself is otherwise unchanged"
+    },
+    {
+     "id": "c5",
+     "text": "each accepted run is one undo step; undo and redo walk the stack back and forth exactly, both report false at the ends, a run that changes nothing adds no step, and a new run after an undo empties the redo list"
+    },
+    {
+     "id": "c6",
+     "text": "wrong argument counts, an unknown type or name, an index that is not a whole number or is outside the stack, a state other than 0 or 1, no active object and edit mode are refused with a message naming the operator, leaving the document and both lists as they were"
+    },
+    {
+     "id": "c7",
+     "text": "the saved text reloads to the same stack with empty lists, and loading counts the lines it cannot apply (unknown type, bad flag, wrong field count, empty name) while keeping the rest"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census62_gate/scene.json"
+   ],
+   "own_mutants": 3,
+   "own_killed": 3,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-2344"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-MODIFIER-0009",
+   "tests": [
+    "extra::FamCensusSixtyTwoModifierCorrectiveSmooth"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the operator or modifier type is in the declared tables with its kind, base name or label and accepted object kinds"
+    },
+    {
+     "id": "c2",
+     "text": "on each of the sixteen object kinds the modifier is accepted exactly when the kind is in the type's set, and is then the only entry of the stack; otherwise the run is refused with a message naming the modifier and the kind and the object stays as it was"
+    },
+    {
+     "id": "c3",
+     "text": "a run appends the modifier to the stack of the active object only, named by its label or label.001, label.002 ... (first free name in that stack), enabled, and all other objects stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "moving a modifier to an index, disabling and enabling it by name, and removing it by name change the stack as stated, the evaluated stack lists the enabled modifiers in stack order, and the object itself is otherwise unchanged"
+    },
+    {
+     "id": "c5",
+     "text": "each accepted run is one undo step; undo and redo walk the stack back and forth exactly, both report false at the ends, a run that changes nothing adds no step, and a new run after an undo empties the redo list"
+    },
+    {
+     "id": "c6",
+     "text": "wrong argument counts, an unknown type or name, an index that is not a whole number or is outside the stack, a state other than 0 or 1, no active object and edit mode are refused with a message naming the operator, leaving the document and both lists as they were"
+    },
+    {
+     "id": "c7",
+     "text": "the saved text reloads to the same stack with empty lists, and loading counts the lines it cannot apply (unknown type, bad flag, wrong field count, empty name) while keeping the rest"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census62_gate/scene.json"
+   ],
+   "own_mutants": 3,
+   "own_killed": 3,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-2345"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-MODIFIER-0011",
+   "tests": [
+    "extra::FamCensusSixtyTwoModifierDataTransfer"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the operator or modifier type is in the declared tables with its kind, base name or label and accepted object kinds"
+    },
+    {
+     "id": "c2",
+     "text": "on each of the sixteen object kinds the modifier is accepted exactly when the kind is in the type's set, and is then the only entry of the stack; otherwise the run is refused with a message naming the modifier and the kind and the object stays as it was"
+    },
+    {
+     "id": "c3",
+     "text": "a run appends the modifier to the stack of the active object only, named by its label or label.001, label.002 ... (first free name in that stack), enabled, and all other objects stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "moving a modifier to an index, disabling and enabling it by name, and removing it by name change the stack as stated, the evaluated stack lists the enabled modifiers in stack order, and the object itself is otherwise unchanged"
+    },
+    {
+     "id": "c5",
+     "text": "each accepted run is one undo step; undo and redo walk the stack back and forth exactly, both report false at the ends, a run that changes nothing adds no step, and a new run after an undo empties the redo list"
+    },
+    {
+     "id": "c6",
+     "text": "wrong argument counts, an unknown type or name, an index that is not a whole number or is outside the stack, a state other than 0 or 1, no active object and edit mode are refused with a message naming the operator, leaving the document and both lists as they were"
+    },
+    {
+     "id": "c7",
+     "text": "the saved text reloads to the same stack with empty lists, and loading counts the lines it cannot apply (unknown type, bad flag, wrong field count, empty name) while keeping the rest"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census62_gate/scene.json"
+   ],
+   "own_mutants": 3,
+   "own_killed": 3,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-2346"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-MODIFIER-0014",
+   "tests": [
+    "extra::FamCensusSixtyTwoModifierDynamicPaint"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the operator or modifier type is in the declared tables with its kind, base name or label and accepted object kinds"
+    },
+    {
+     "id": "c2",
+     "text": "on each of the sixteen object kinds the modifier is accepted exactly when the kind is in the type's set, and is then the only entry of the stack; otherwise the run is refused with a message naming the modifier and the kind and the object stays as it was"
+    },
+    {
+     "id": "c3",
+     "text": "a run appends the modifier to the stack of the active object only, named by its label or label.001, label.002 ... (first free name in that stack), enabled, and all other objects stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "moving a modifier to an index, disabling and enabling it by name, and removing it by name change the stack as stated, the evaluated stack lists the enabled modifiers in stack order, and the object itself is otherwise unchanged"
+    },
+    {
+     "id": "c5",
+     "text": "each accepted run is one undo step; undo and redo walk the stack back and forth exactly, both report false at the ends, a run that changes nothing adds no step, and a new run after an undo empties the redo list"
+    },
+    {
+     "id": "c6",
+     "text": "wrong argument counts, an unknown type or name, an index that is not a whole number or is outside the stack, a state other than 0 or 1, no active object and edit mode are refused with a message naming the operator, leaving the document and both lists as they were"
+    },
+    {
+     "id": "c7",
+     "text": "the saved text reloads to the same stack with empty lists, and loading counts the lines it cannot apply (unknown type, bad flag, wrong field count, empty name) while keeping the rest"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census62_gate/scene.json"
+   ],
+   "own_mutants": 3,
+   "own_killed": 3,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-2347"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-MODIFIER-0016",
+   "tests": [
+    "extra::FamCensusSixtyTwoModifierExplode"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the operator or modifier type is in the declared tables with its kind, base name or label and accepted object kinds"
+    },
+    {
+     "id": "c2",
+     "text": "on each of the sixteen object kinds the modifier is accepted exactly when the kind is in the type's set, and is then the only entry of the stack; otherwise the run is refused with a message naming the modifier and the kind and the object stays as it was"
+    },
+    {
+     "id": "c3",
+     "text": "a run appends the modifier to the stack of the active object only, named by its label or label.001, label.002 ... (first free name in that stack), enabled, and all other objects stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "moving a modifier to an index, disabling and enabling it by name, and removing it by name change the stack as stated, the evaluated stack lists the enabled modifiers in stack order, and the object itself is otherwise unchanged"
+    },
+    {
+     "id": "c5",
+     "text": "each accepted run is one undo step; undo and redo walk the stack back and forth exactly, both report false at the ends, a run that changes nothing adds no step, and a new run after an undo empties the redo list"
+    },
+    {
+     "id": "c6",
+     "text": "wrong argument counts, an unknown type or name, an index that is not a whole number or is outside the stack, a state other than 0 or 1, no active object and edit mode are refused with a message naming the operator, leaving the document and both lists as they were"
+    },
+    {
+     "id": "c7",
+     "text": "the saved text reloads to the same stack with empty lists, and loading counts the lines it cannot apply (unknown type, bad flag, wrong field count, empty name) while keeping the rest"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census62_gate/scene.json"
+   ],
+   "own_mutants": 3,
+   "own_killed": 3,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-2348"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-MODIFIER-0017",
+   "tests": [
+    "extra::FamCensusSixtyTwoModifierFluid"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the operator or modifier type is in the declared tables with its kind, base name or label and accepted object kinds"
+    },
+    {
+     "id": "c2",
+     "text": "on each of the sixteen object kinds the modifier is accepted exactly when the kind is in the type's set, and is then the only entry of the stack; otherwise the run is refused with a message naming the modifier and the kind and the object stays as it was"
+    },
+    {
+     "id": "c3",
+     "text": "a run appends the modifier to the stack of the active object only, named by its label or label.001, label.002 ... (first free name in that stack), enabled, and all other objects stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "moving a modifier to an index, disabling and enabling it by name, and removing it by name change the stack as stated, the evaluated stack lists the enabled modifiers in stack order, and the object itself is otherwise unchanged"
+    },
+    {
+     "id": "c5",
+     "text": "each accepted run is one undo step; undo and redo walk the stack back and forth exactly, both report false at the ends, a run that changes nothing adds no step, and a new run after an undo empties the redo list"
+    },
+    {
+     "id": "c6",
+     "text": "wrong argument counts, an unknown type or name, an index that is not a whole number or is outside the stack, a state other than 0 or 1, no active object and edit mode are refused with a message naming the operator, leaving the document and both lists as they were"
+    },
+    {
+     "id": "c7",
+     "text": "the saved text reloads to the same stack with empty lists, and loading counts the lines it cannot apply (unknown type, bad flag, wrong field count, empty name) while keeping the rest"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census62_gate/scene.json"
+   ],
+   "own_mutants": 3,
+   "own_killed": 3,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-2349"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-MODIFIER-0019",
+   "tests": [
+    "extra::FamCensusSixtyTwoModifierInstance"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the operator or modifier type is in the declared tables with its kind, base name or label and accepted object kinds"
+    },
+    {
+     "id": "c2",
+     "text": "on each of the sixteen object kinds the modifier is accepted exactly when the kind is in the type's set, and is then the only entry of the stack; otherwise the run is refused with a message naming the modifier and the kind and the object stays as it was"
+    },
+    {
+     "id": "c3",
+     "text": "a run appends the modifier to the stack of the active object only, named by its label or label.001, label.002 ... (first free name in that stack), enabled, and all other objects stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "moving a modifier to an index, disabling and enabling it by name, and removing it by name change the stack as stated, the evaluated stack lists the enabled modifiers in stack order, and the object itself is otherwise unchanged"
+    },
+    {
+     "id": "c5",
+     "text": "each accepted run is one undo step; undo and redo walk the stack back and forth exactly, both report false at the ends, a run that changes nothing adds no step, and a new run after an undo empties the redo list"
+    },
+    {
+     "id": "c6",
+     "text": "wrong argument counts, an unknown type or name, an index that is not a whole number or is outside the stack, a state other than 0 or 1, no active object and edit mode are refused with a message naming the operator, leaving the document and both lists as they were"
+    },
+    {
+     "id": "c7",
+     "text": "the saved text reloads to the same stack with empty lists, and loading counts the lines it cannot apply (unknown type, bad flag, wrong field count, empty name) while keeping the rest"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census62_gate/scene.json"
+   ],
+   "own_mutants": 3,
+   "own_killed": 3,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-2350"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-MODIFIER-0021",
+   "tests": [
+    "extra::FamCensusSixtyTwoModifierGpColor"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the operator or modifier type is in the declared tables with its kind, base name or label and accepted object kinds"
+    },
+    {
+     "id": "c2",
+     "text": "on each of the sixteen object kinds the modifier is accepted exactly when the kind is in the type's set, and is then the only entry of the stack; otherwise the run is refused with a message naming the modifier and the kind and the object stays as it was"
+    },
+    {
+     "id": "c3",
+     "text": "a run appends the modifier to the stack of the active object only, named by its label or label.001, label.002 ... (first free name in that stack), enabled, and all other objects stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "moving a modifier to an index, disabling and enabling it by name, and removing it by name change the stack as stated, the evaluated stack lists the enabled modifiers in stack order, and the object itself is otherwise unchanged"
+    },
+    {
+     "id": "c5",
+     "text": "each accepted run is one undo step; undo and redo walk the stack back and forth exactly, both report false at the ends, a run that changes nothing adds no step, and a new run after an undo empties the redo list"
+    },
+    {
+     "id": "c6",
+     "text": "wrong argument counts, an unknown type or name, an index that is not a whole number or is outside the stack, a state other than 0 or 1, no active object and edit mode are refused with a message naming the operator, leaving the document and both lists as they were"
+    },
+    {
+     "id": "c7",
+     "text": "the saved text reloads to the same stack with empty lists, and loading counts the lines it cannot apply (unknown type, bad flag, wrong field count, empty name) while keeping the rest"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census62_gate/scene.json"
+   ],
+   "own_mutants": 3,
+   "own_killed": 3,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-2351"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-MODIFIER-0022",
+   "tests": [
+    "extra::FamCensusSixtyTwoModifierGpDash"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the operator or modifier type is in the declared tables with its kind, base name or label and accepted object kinds"
+    },
+    {
+     "id": "c2",
+     "text": "on each of the sixteen object kinds the modifier is accepted exactly when the kind is in the type's set, and is then the only entry of the stack; otherwise the run is refused with a message naming the modifier and the kind and the object stays as it was"
+    },
+    {
+     "id": "c3",
+     "text": "a run appends the modifier to the stack of the active object only, named by its label or label.001, label.002 ... (first free name in that stack), enabled, and all other objects stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "moving a modifier to an index, disabling and enabling it by name, and removing it by name change the stack as stated, the evaluated stack lists the enabled modifiers in stack order, and the object itself is otherwise unchanged"
+    },
+    {
+     "id": "c5",
+     "text": "each accepted run is one undo step; undo and redo walk the stack back and forth exactly, both report false at the ends, a run that changes nothing adds no step, and a new run after an undo empties the redo list"
+    },
+    {
+     "id": "c6",
+     "text": "wrong argument counts, an unknown type or name, an index that is not a whole number or is outside the stack, a state other than 0 or 1, no active object and edit mode are refused with a message naming the operator, leaving the document and both lists as they were"
+    },
+    {
+     "id": "c7",
+     "text": "the saved text reloads to the same stack with empty lists, and loading counts the lines it cannot apply (unknown type, bad flag, wrong field count, empty name) while keeping the rest"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census62_gate/scene.json"
+   ],
+   "own_mutants": 3,
+   "own_killed": 3,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-2352"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-MODIFIER-0023",
+   "tests": [
+    "extra::FamCensusSixtyTwoModifierGpEnvelope"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the operator or modifier type is in the declared tables with its kind, base name or label and accepted object kinds"
+    },
+    {
+     "id": "c2",
+     "text": "on each of the sixteen object kinds the modifier is accepted exactly when the kind is in the type's set, and is then the only entry of the stack; otherwise the run is refused with a message naming the modifier and the kind and the object stays as it was"
+    },
+    {
+     "id": "c3",
+     "text": "a run appends the modifier to the stack of the active object only, named by its label or label.001, label.002 ... (first free name in that stack), enabled, and all other objects stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "moving a modifier to an index, disabling and enabling it by name, and removing it by name change the stack as stated, the evaluated stack lists the enabled modifiers in stack order, and the object itself is otherwise unchanged"
+    },
+    {
+     "id": "c5",
+     "text": "each accepted run is one undo step; undo and redo walk the stack back and forth exactly, both report false at the ends, a run that changes nothing adds no step, and a new run after an undo empties the redo list"
+    },
+    {
+     "id": "c6",
+     "text": "wrong argument counts, an unknown type or name, an index that is not a whole number or is outside the stack, a state other than 0 or 1, no active object and edit mode are refused with a message naming the operator, leaving the document and both lists as they were"
+    },
+    {
+     "id": "c7",
+     "text": "the saved text reloads to the same stack with empty lists, and loading counts the lines it cannot apply (unknown type, bad flag, wrong field count, empty name) while keeping the rest"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census62_gate/scene.json"
+   ],
+   "own_mutants": 3,
+   "own_killed": 3,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-2353"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-MODIFIER-0025",
+   "tests": [
+    "extra::FamCensusSixtyTwoModifierGpLattice"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the operator or modifier type is in the declared tables with its kind, base name or label and accepted object kinds"
+    },
+    {
+     "id": "c2",
+     "text": "on each of the sixteen object kinds the modifier is accepted exactly when the kind is in the type's set, and is then the only entry of the stack; otherwise the run is refused with a message naming the modifier and the kind and the object stays as it was"
+    },
+    {
+     "id": "c3",
+     "text": "a run appends the modifier to the stack of the active object only, named by its label or label.001, label.002 ... (first free name in that stack), enabled, and all other objects stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "moving a modifier to an index, disabling and enabling it by name, and removing it by name change the stack as stated, the evaluated stack lists the enabled modifiers in stack order, and the object itself is otherwise unchanged"
+    },
+    {
+     "id": "c5",
+     "text": "each accepted run is one undo step; undo and redo walk the stack back and forth exactly, both report false at the ends, a run that changes nothing adds no step, and a new run after an undo empties the redo list"
+    },
+    {
+     "id": "c6",
+     "text": "wrong argument counts, an unknown type or name, an index that is not a whole number or is outside the stack, a state other than 0 or 1, no active object and edit mode are refused with a message naming the operator, leaving the document and both lists as they were"
+    },
+    {
+     "id": "c7",
+     "text": "the saved text reloads to the same stack with empty lists, and loading counts the lines it cannot apply (unknown type, bad flag, wrong field count, empty name) while keeping the rest"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census62_gate/scene.json"
+   ],
+   "own_mutants": 3,
+   "own_killed": 3,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-2354"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-MODIFIER-0026",
+   "tests": [
+    "extra::FamCensusSixtyTwoModifierLength"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the operator or modifier type is in the declared tables with its kind, base name or label and accepted object kinds"
+    },
+    {
+     "id": "c2",
+     "text": "on each of the sixteen object kinds the modifier is accepted exactly when the kind is in the type's set, and is then the only entry of the stack; otherwise the run is refused with a message naming the modifier and the kind and the object stays as it was"
+    },
+    {
+     "id": "c3",
+     "text": "a run appends the modifier to the stack of the active object only, named by its label or label.001, label.002 ... (first free name in that stack), enabled, and all other objects stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "moving a modifier to an index, disabling and enabling it by name, and removing it by name change the stack as stated, the evaluated stack lists the enabled modifiers in stack order, and the object itself is otherwise unchanged"
+    },
+    {
+     "id": "c5",
+     "text": "each accepted run is one undo step; undo and redo walk the stack back and forth exactly, both report false at the ends, a run that changes nothing adds no step, and a new run after an undo empties the redo list"
+    },
+    {
+     "id": "c6",
+     "text": "wrong argument counts, an unknown type or name, an index that is not a whole number or is outside the stack, a state other than 0 or 1, no active object and edit mode are refused with a message naming the operator, leaving the document and both lists as they were"
+    },
+    {
+     "id": "c7",
+     "text": "the saved text reloads to the same stack with empty lists, and loading counts the lines it cannot apply (unknown type, bad flag, wrong field count, empty name) while keeping the rest"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census62_gate/scene.json"
+   ],
+   "own_mutants": 3,
+   "own_killed": 3,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-2355"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-MODIFIER-0027",
+   "tests": [
+    "extra::FamCensusSixtyTwoModifierLineArt"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the operator or modifier type is in the declared tables with its kind, base name or label and accepted object kinds"
+    },
+    {
+     "id": "c2",
+     "text": "on each of the sixteen object kinds the modifier is accepted exactly when the kind is in the type's set, and is then the only entry of the stack; otherwise the run is refused with a message naming the modifier and the kind and the object stays as it was"
+    },
+    {
+     "id": "c3",
+     "text": "a run appends the modifier to the stack of the active object only, named by its label or label.001, label.002 ... (first free name in that stack), enabled, and all other objects stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "moving a modifier to an index, disabling and enabling it by name, and removing it by name change the stack as stated, the evaluated stack lists the enabled modifiers in stack order, and the object itself is otherwise unchanged"
+    },
+    {
+     "id": "c5",
+     "text": "each accepted run is one undo step; undo and redo walk the stack back and forth exactly, both report false at the ends, a run that changes nothing adds no step, and a new run after an undo empties the redo list"
+    },
+    {
+     "id": "c6",
+     "text": "wrong argument counts, an unknown type or name, an index that is not a whole number or is outside the stack, a state other than 0 or 1, no active object and edit mode are refused with a message naming the operator, leaving the document and both lists as they were"
+    },
+    {
+     "id": "c7",
+     "text": "the saved text reloads to the same stack with empty lists, and loading counts the lines it cannot apply (unknown type, bad flag, wrong field count, empty name) while keeping the rest"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census62_gate/scene.json"
+   ],
+   "own_mutants": 3,
+   "own_killed": 3,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-2356"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-MODIFIER-0028",
+   "tests": [
+    "extra::FamCensusSixtyTwoModifierGpMirror"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the operator or modifier type is in the declared tables with its kind, base name or label and accepted object kinds"
+    },
+    {
+     "id": "c2",
+     "text": "on each of the sixteen object kinds the modifier is accepted exactly when the kind is in the type's set, and is then the only entry of the stack; otherwise the run is refused with a message naming the modifier and the kind and the object stays as it was"
+    },
+    {
+     "id": "c3",
+     "text": "a run appends the modifier to the stack of the active object only, named by its label or label.001, label.002 ... (first free name in that stack), enabled, and all other objects stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "moving a modifier to an index, disabling and enabling it by name, and removing it by name change the stack as stated, the evaluated stack lists the enabled modifiers in stack order, and the object itself is otherwise unchanged"
+    },
+    {
+     "id": "c5",
+     "text": "each accepted run is one undo step; undo and redo walk the stack back and forth exactly, both report false at the ends, a run that changes nothing adds no step, and a new run after an undo empties the redo list"
+    },
+    {
+     "id": "c6",
+     "text": "wrong argument counts, an unknown type or name, an index that is not a whole number or is outside the stack, a state other than 0 or 1, no active object and edit mode are refused with a message naming the operator, leaving the document and both lists as they were"
+    },
+    {
+     "id": "c7",
+     "text": "the saved text reloads to the same stack with empty lists, and loading counts the lines it cannot apply (unknown type, bad flag, wrong field count, empty name) while keeping the rest"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census62_gate/scene.json"
+   ],
+   "own_mutants": 3,
+   "own_killed": 3,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-2357"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-MODIFIER-0029",
+   "tests": [
+    "extra::FamCensusSixtyTwoModifierMultiply"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the operator or modifier type is in the declared tables with its kind, base name or label and accepted object kinds"
+    },
+    {
+     "id": "c2",
+     "text": "on each of the sixteen object kinds the modifier is accepted exactly when the kind is in the type's set, and is then the only entry of the stack; otherwise the run is refused with a message naming the modifier and the kind and the object stays as it was"
+    },
+    {
+     "id": "c3",
+     "text": "a run appends the modifier to the stack of the active object only, named by its label or label.001, label.002 ... (first free name in that stack), enabled, and all other objects stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "moving a modifier to an index, disabling and enabling it by name, and removing it by name change the stack as stated, the evaluated stack lists the enabled modifiers in stack order, and the object itself is otherwise unchanged"
+    },
+    {
+     "id": "c5",
+     "text": "each accepted run is one undo step; undo and redo walk the stack back and forth exactly, both report false at the ends, a run that changes nothing adds no step, and a new run after an undo empties the redo list"
+    },
+    {
+     "id": "c6",
+     "text": "wrong argument counts, an unknown type or name, an index that is not a whole number or is outside the stack, a state other than 0 or 1, no active object and edit mode are refused with a message naming the operator, leaving the document and both lists as they were"
+    },
+    {
+     "id": "c7",
+     "text": "the saved text reloads to the same stack with empty lists, and loading counts the lines it cannot apply (unknown type, bad flag, wrong field count, empty name) while keeping the rest"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census62_gate/scene.json"
+   ],
+   "own_mutants": 3,
+   "own_killed": 3,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-2358"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-MODIFIER-0030",
+   "tests": [
+    "extra::FamCensusSixtyTwoModifierGpNoise"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the operator or modifier type is in the declared tables with its kind, base name or label and accepted object kinds"
+    },
+    {
+     "id": "c2",
+     "text": "on each of the sixteen object kinds the modifier is accepted exactly when the kind is in the type's set, and is then the only entry of the stack; otherwise the run is refused with a message naming the modifier and the kind and the object stays as it was"
+    },
+    {
+     "id": "c3",
+     "text": "a run appends the modifier to the stack of the active object only, named by its label or label.001, label.002 ... (first free name in that stack), enabled, and all other objects stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "moving a modifier to an index, disabling and enabling it by name, and removing it by name change the stack as stated, the evaluated stack lists the enabled modifiers in stack order, and the object itself is otherwise unchanged"
+    },
+    {
+     "id": "c5",
+     "text": "each accepted run is one undo step; undo and redo walk the stack back and forth exactly, both report false at the ends, a run that changes nothing adds no step, and a new run after an undo empties the redo list"
+    },
+    {
+     "id": "c6",
+     "text": "wrong argument counts, an unknown type or name, an index that is not a whole number or is outside the stack, a state other than 0 or 1, no active object and edit mode are refused with a message naming the operator, leaving the document and both lists as they were"
+    },
+    {
+     "id": "c7",
+     "text": "the saved text reloads to the same stack with empty lists, and loading counts the lines it cannot apply (unknown type, bad flag, wrong field count, empty name) while keeping the rest"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census62_gate/scene.json"
+   ],
+   "own_mutants": 3,
+   "own_killed": 3,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-2359"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-MODIFIER-0031",
+   "tests": [
+    "extra::FamCensusSixtyTwoModifierGpOffset"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the operator or modifier type is in the declared tables with its kind, base name or label and accepted object kinds"
+    },
+    {
+     "id": "c2",
+     "text": "on each of the sixteen object kinds the modifier is accepted exactly when the kind is in the type's set, and is then the only entry of the stack; otherwise the run is refused with a message naming the modifier and the kind and the object stays as it was"
+    },
+    {
+     "id": "c3",
+     "text": "a run appends the modifier to the stack of the active object only, named by its label or label.001, label.002 ... (first free name in that stack), enabled, and all other objects stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "moving a modifier to an index, disabling and enabling it by name, and removing it by name change the stack as stated, the evaluated stack lists the enabled modifiers in stack order, and the object itself is otherwise unchanged"
+    },
+    {
+     "id": "c5",
+     "text": "each accepted run is one undo step; undo and redo walk the stack back and forth exactly, both report false at the ends, a run that changes nothing adds no step, and a new run after an undo empties the redo list"
+    },
+    {
+     "id": "c6",
+     "text": "wrong argument counts, an unknown type or name, an index that is not a whole number or is outside the stack, a state other than 0 or 1, no active object and edit mode are refused with a message naming the operator, leaving the document and both lists as they were"
+    },
+    {
+     "id": "c7",
+     "text": "the saved text reloads to the same stack with empty lists, and loading counts the lines it cannot apply (unknown type, bad flag, wrong field count, empty name) while keeping the rest"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census62_gate/scene.json"
+   ],
+   "own_mutants": 3,
+   "own_killed": 3,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-2360"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-MODIFIER-0032",
+   "tests": [
+    "extra::FamCensusSixtyTwoModifierGpOpacity"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the operator or modifier type is in the declared tables with its kind, base name or label and accepted object kinds"
+    },
+    {
+     "id": "c2",
+     "text": "on each of the sixteen object kinds the modifier is accepted exactly when the kind is in the type's set, and is then the only entry of the stack; otherwise the run is refused with a message naming the modifier and the kind and the object stays as it was"
+    },
+    {
+     "id": "c3",
+     "text": "a run appends the modifier to the stack of the active object only, named by its label or label.001, label.002 ... (first free name in that stack), enabled, and all other objects stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "moving a modifier to an index, disabling and enabling it by name, and removing it by name change the stack as stated, the evaluated stack lists the enabled modifiers in stack order, and the object itself is otherwise unchanged"
+    },
+    {
+     "id": "c5",
+     "text": "each accepted run is one undo step; undo and redo walk the stack back and forth exactly, both report false at the ends, a run that changes nothing adds no step, and a new run after an undo empties the redo list"
+    },
+    {
+     "id": "c6",
+     "text": "wrong argument counts, an unknown type or name, an index that is not a whole number or is outside the stack, a state other than 0 or 1, no active object and edit mode are refused with a message naming the operator, leaving the document and both lists as they were"
+    },
+    {
+     "id": "c7",
+     "text": "the saved text reloads to the same stack with empty lists, and loading counts the lines it cannot apply (unknown type, bad flag, wrong field count, empty name) while keeping the rest"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census62_gate/scene.json"
+   ],
+   "own_mutants": 3,
+   "own_killed": 3,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-2361"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-MODIFIER-0033",
+   "tests": [
+    "extra::FamCensusSixtyTwoModifierOutline"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the operator or modifier type is in the declared tables with its kind, base name or label and accepted object kinds"
+    },
+    {
+     "id": "c2",
+     "text": "on each of the sixteen object kinds the modifier is accepted exactly when the kind is in the type's set, and is then the only entry of the stack; otherwise the run is refused with a message naming the modifier and the kind and the object stays as it was"
+    },
+    {
+     "id": "c3",
+     "text": "a run appends the modifier to the stack of the active object only, named by its label or label.001, label.002 ... (first free name in that stack), enabled, and all other objects stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "moving a modifier to an index, disabling and enabling it by name, and removing it by name change the stack as stated, the evaluated stack lists the enabled modifiers in stack order, and the object itself is otherwise unchanged"
+    },
+    {
+     "id": "c5",
+     "text": "each accepted run is one undo step; undo and redo walk the stack back and forth exactly, both report false at the ends, a run that changes nothing adds no step, and a new run after an undo empties the redo list"
+    },
+    {
+     "id": "c6",
+     "text": "wrong argument counts, an unknown type or name, an index that is not a whole number or is outside the stack, a state other than 0 or 1, no active object and edit mode are refused with a message naming the operator, leaving the document and both lists as they were"
+    },
+    {
+     "id": "c7",
+     "text": "the saved text reloads to the same stack with empty lists, and loading counts the lines it cannot apply (unknown type, bad flag, wrong field count, empty name) while keeping the rest"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census62_gate/scene.json"
+   ],
+   "own_mutants": 3,
+   "own_killed": 3,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-2362"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-MODIFIER-0035",
+   "tests": [
+    "extra::FamCensusSixtyTwoModifierSimplify"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the operator or modifier type is in the declared tables with its kind, base name or label and accepted object kinds"
+    },
+    {
+     "id": "c2",
+     "text": "on each of the sixteen object kinds the modifier is accepted exactly when the kind is in the type's set, and is then the only entry of the stack; otherwise the run is refused with a message naming the modifier and the kind and the object stays as it was"
+    },
+    {
+     "id": "c3",
+     "text": "a run appends the modifier to the stack of the active object only, named by its label or label.001, label.002 ... (first free name in that stack), enabled, and all other objects stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "moving a modifier to an index, disabling and enabling it by name, and removing it by name change the stack as stated, the evaluated stack lists the enabled modifiers in stack order, and the object itself is otherwise unchanged"
+    },
+    {
+     "id": "c5",
+     "text": "each accepted run is one undo step; undo and redo walk the stack back and forth exactly, both report false at the ends, a run that changes nothing adds no step, and a new run after an undo empties the redo list"
+    },
+    {
+     "id": "c6",
+     "text": "wrong argument counts, an unknown type or name, an index that is not a whole number or is outside the stack, a state other than 0 or 1, no active object and edit mode are refused with a message naming the operator, leaving the document and both lists as they were"
+    },
+    {
+     "id": "c7",
+     "text": "the saved text reloads to the same stack with empty lists, and loading counts the lines it cannot apply (unknown type, bad flag, wrong field count, empty name) while keeping the rest"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census62_gate/scene.json"
+   ],
+   "own_mutants": 3,
+   "own_killed": 3,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-2363"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-MODIFIER-0038",
+   "tests": [
+    "extra::FamCensusSixtyTwoModifierGpTexture"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the operator or modifier type is in the declared tables with its kind, base name or label and accepted object kinds"
+    },
+    {
+     "id": "c2",
+     "text": "on each of the sixteen object kinds the modifier is accepted exactly when the kind is in the type's set, and is then the only entry of the stack; otherwise the run is refused with a message naming the modifier and the kind and the object stays as it was"
+    },
+    {
+     "id": "c3",
+     "text": "a run appends the modifier to the stack of the active object only, named by its label or label.001, label.002 ... (first free name in that stack), enabled, and all other objects stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "moving a modifier to an index, disabling and enabling it by name, and removing it by name change the stack as stated, the evaluated stack lists the enabled modifiers in stack order, and the object itself is otherwise unchanged"
+    },
+    {
+     "id": "c5",
+     "text": "each accepted run is one undo step; undo and redo walk the stack back and forth exactly, both report false at the ends, a run that changes nothing adds no step, and a new run after an undo empties the redo list"
+    },
+    {
+     "id": "c6",
+     "text": "wrong argument counts, an unknown type or name, an index that is not a whole number or is outside the stack, a state other than 0 or 1, no active object and edit mode are refused with a message naming the operator, leaving the document and both lists as they were"
+    },
+    {
+     "id": "c7",
+     "text": "the saved text reloads to the same stack with empty lists, and loading counts the lines it cannot apply (unknown type, bad flag, wrong field count, empty name) while keeping the rest"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census62_gate/scene.json"
+   ],
+   "own_mutants": 3,
+   "own_killed": 3,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-2364"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-MODIFIER-0039",
+   "tests": [
+    "extra::FamCensusSixtyTwoModifierGpThickness"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the operator or modifier type is in the declared tables with its kind, base name or label and accepted object kinds"
+    },
+    {
+     "id": "c2",
+     "text": "on each of the sixteen object kinds the modifier is accepted exactly when the kind is in the type's set, and is then the only entry of the stack; otherwise the run is refused with a message naming the modifier and the kind and the object stays as it was"
+    },
+    {
+     "id": "c3",
+     "text": "a run appends the modifier to the stack of the active object only, named by its label or label.001, label.002 ... (first free name in that stack), enabled, and all other objects stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "moving a modifier to an index, disabling and enabling it by name, and removing it by name change the stack as stated, the evaluated stack lists the enabled modifiers in stack order, and the object itself is otherwise unchanged"
+    },
+    {
+     "id": "c5",
+     "text": "each accepted run is one undo step; undo and redo walk the stack back and forth exactly, both report false at the ends, a run that changes nothing adds no step, and a new run after an undo empties the redo list"
+    },
+    {
+     "id": "c6",
+     "text": "wrong argument counts, an unknown type or name, an index that is not a whole number or is outside the stack, a state other than 0 or 1, no active object and edit mode are refused with a message naming the operator, leaving the document and both lists as they were"
+    },
+    {
+     "id": "c7",
+     "text": "the saved text reloads to the same stack with empty lists, and loading counts the lines it cannot apply (unknown type, bad flag, wrong field count, empty name) while keeping the rest"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census62_gate/scene.json"
+   ],
+   "own_mutants": 3,
+   "own_killed": 3,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-2365"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-MODIFIER-0040",
+   "tests": [
+    "extra::FamCensusSixtyTwoModifierGpTime"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the operator or modifier type is in the declared tables with its kind, base name or label and accepted object kinds"
+    },
+    {
+     "id": "c2",
+     "text": "on each of the sixteen object kinds the modifier is accepted exactly when the kind is in the type's set, and is then the only entry of the stack; otherwise the run is refused with a message naming the modifier and the kind and the object stays as it was"
+    },
+    {
+     "id": "c3",
+     "text": "a run appends the modifier to the stack of the active object only, named by its label or label.001, label.002 ... (first free name in that stack), enabled, and all other objects stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "moving a modifier to an index, disabling and enabling it by name, and removing it by name change the stack as stated, the evaluated stack lists the enabled modifiers in stack order, and the object itself is otherwise unchanged"
+    },
+    {
+     "id": "c5",
+     "text": "each accepted run is one undo step; undo and redo walk the stack back and forth exactly, both report false at the ends, a run that changes nothing adds no step, and a new run after an undo empties the redo list"
+    },
+    {
+     "id": "c6",
+     "text": "wrong argument counts, an unknown type or name, an index that is not a whole number or is outside the stack, a state other than 0 or 1, no active object and edit mode are refused with a message naming the operator, leaving the document and both lists as they were"
+    },
+    {
+     "id": "c7",
+     "text": "the saved text reloads to the same stack with empty lists, and loading counts the lines it cannot apply (unknown type, bad flag, wrong field count, empty name) while keeping the rest"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census62_gate/scene.json"
+   ],
+   "own_mutants": 3,
+   "own_killed": 3,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-2366"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-MODIFIER-0041",
+   "tests": [
+    "extra::FamCensusSixtyTwoModifierGpTint"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the operator or modifier type is in the declared tables with its kind, base name or label and accepted object kinds"
+    },
+    {
+     "id": "c2",
+     "text": "on each of the sixteen object kinds the modifier is accepted exactly when the kind is in the type's set, and is then the only entry of the stack; otherwise the run is refused with a message naming the modifier and the kind and the object stays as it was"
+    },
+    {
+     "id": "c3",
+     "text": "a run appends the modifier to the stack of the active object only, named by its label or label.001, label.002 ... (first free name in that stack), enabled, and all other objects stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "moving a modifier to an index, disabling and enabling it by name, and removing it by name change the stack as stated, the evaluated stack lists the enabled modifiers in stack order, and the object itself is otherwise unchanged"
+    },
+    {
+     "id": "c5",
+     "text": "each accepted run is one undo step; undo and redo walk the stack back and forth exactly, both report false at the ends, a run that changes nothing adds no step, and a new run after an undo empties the redo list"
+    },
+    {
+     "id": "c6",
+     "text": "wrong argument counts, an unknown type or name, an index that is not a whole number or is outside the stack, a state other than 0 or 1, no active object and edit mode are refused with a message naming the operator, leaving the document and both lists as they were"
+    },
+    {
+     "id": "c7",
+     "text": "the saved text reloads to the same stack with empty lists, and loading counts the lines it cannot apply (unknown type, bad flag, wrong field count, empty name) while keeping the rest"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census62_gate/scene.json"
+   ],
+   "own_mutants": 3,
+   "own_killed": 3,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-2367"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-MODIFIER-0042",
+   "tests": [
+    "extra::FamCensusSixtyTwoModifierWeightAngle"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the operator or modifier type is in the declared tables with its kind, base name or label and accepted object kinds"
+    },
+    {
+     "id": "c2",
+     "text": "on each of the sixteen object kinds the modifier is accepted exactly when the kind is in the type's set, and is then the only entry of the stack; otherwise the run is refused with a message naming the modifier and the kind and the object stays as it was"
+    },
+    {
+     "id": "c3",
+     "text": "a run appends the modifier to the stack of the active object only, named by its label or label.001, label.002 ... (first free name in that stack), enabled, and all other objects stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "moving a modifier to an index, disabling and enabling it by name, and removing it by name change the stack as stated, the evaluated stack lists the enabled modifiers in stack order, and the object itself is otherwise unchanged"
+    },
+    {
+     "id": "c5",
+     "text": "each accepted run is one undo step; undo and redo walk the stack back and forth exactly, both report false at the ends, a run that changes nothing adds no step, and a new run after an undo empties the redo list"
+    },
+    {
+     "id": "c6",
+     "text": "wrong argument counts, an unknown type or name, an index that is not a whole number or is outside the stack, a state other than 0 or 1, no active object and edit mode are refused with a message naming the operator, leaving the document and both lists as they were"
+    },
+    {
+     "id": "c7",
+     "text": "the saved text reloads to the same stack with empty lists, and loading counts the lines it cannot apply (unknown type, bad flag, wrong field count, empty name) while keeping the rest"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census62_gate/scene.json"
+   ],
+   "own_mutants": 3,
+   "own_killed": 3,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-2368"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-MODIFIER-0043",
+   "tests": [
+    "extra::FamCensusSixtyTwoModifierWeightProximity"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the operator or modifier type is in the declared tables with its kind, base name or label and accepted object kinds"
+    },
+    {
+     "id": "c2",
+     "text": "on each of the sixteen object kinds the modifier is accepted exactly when the kind is in the type's set, and is then the only entry of the stack; otherwise the run is refused with a message naming the modifier and the kind and the object stays as it was"
+    },
+    {
+     "id": "c3",
+     "text": "a run appends the modifier to the stack of the active object only, named by its label or label.001, label.002 ... (first free name in that stack), enabled, and all other objects stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "moving a modifier to an index, disabling and enabling it by name, and removing it by name change the stack as stated, the evaluated stack lists the enabled modifiers in stack order, and the object itself is otherwise unchanged"
+    },
+    {
+     "id": "c5",
+     "text": "each accepted run is one undo step; undo and redo walk the stack back and forth exactly, both report false at the ends, a run that changes nothing adds no step, and a new run after an undo empties the redo list"
+    },
+    {
+     "id": "c6",
+     "text": "wrong argument counts, an unknown type or name, an index that is not a whole number or is outside the stack, a state other than 0 or 1, no active object and edit mode are refused with a message naming the operator, leaving the document and both lists as they were"
+    },
+    {
+     "id": "c7",
+     "text": "the saved text reloads to the same stack with empty lists, and loading counts the lines it cannot apply (unknown type, bad flag, wrong field count, empty name) while keeping the rest"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census62_gate/scene.json"
+   ],
+   "own_mutants": 3,
+   "own_killed": 3,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-2369"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-MODIFIER-0045",
+   "tests": [
+    "extra::FamCensusSixtyTwoModifierLaplacianDeform"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the operator or modifier type is in the declared tables with its kind, base name or label and accepted object kinds"
+    },
+    {
+     "id": "c2",
+     "text": "on each of the sixteen object kinds the modifier is accepted exactly when the kind is in the type's set, and is then the only entry of the stack; otherwise the run is refused with a message naming the modifier and the kind and the object stays as it was"
+    },
+    {
+     "id": "c3",
+     "text": "a run appends the modifier to the stack of the active object only, named by its label or label.001, label.002 ... (first free name in that stack), enabled, and all other objects stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "moving a modifier to an index, disabling and enabling it by name, and removing it by name change the stack as stated, the evaluated stack lists the enabled modifiers in stack order, and the object itself is otherwise unchanged"
+    },
+    {
+     "id": "c5",
+     "text": "each accepted run is one undo step; undo and redo walk the stack back and forth exactly, both report false at the ends, a run that changes nothing adds no step, and a new run after an undo empties the redo list"
+    },
+    {
+     "id": "c6",
+     "text": "wrong argument counts, an unknown type or name, an index that is not a whole number or is outside the stack, a state other than 0 or 1, no active object and edit mode are refused with a message naming the operator, leaving the document and both lists as they were"
+    },
+    {
+     "id": "c7",
+     "text": "the saved text reloads to the same stack with empty lists, and loading counts the lines it cannot apply (unknown type, bad flag, wrong field count, empty name) while keeping the rest"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census62_gate/scene.json"
+   ],
+   "own_mutants": 3,
+   "own_killed": 3,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-2370"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-MODIFIER-0049",
+   "tests": [
+    "extra::FamCensusSixtyTwoModifierCache"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the operator or modifier type is in the declared tables with its kind, base name or label and accepted object kinds"
+    },
+    {
+     "id": "c2",
+     "text": "on each of the sixteen object kinds the modifier is accepted exactly when the kind is in the type's set, and is then the only entry of the stack; otherwise the run is refused with a message naming the modifier and the kind and the object stays as it was"
+    },
+    {
+     "id": "c3",
+     "text": "a run appends the modifier to the stack of the active object only, named by its label or label.001, label.002 ... (first free name in that stack), enabled, and all other objects stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "moving a modifier to an index, disabling and enabling it by name, and removing it by name change the stack as stated, the evaluated stack lists the enabled modifiers in stack order, and the object itself is otherwise unchanged"
+    },
+    {
+     "id": "c5",
+     "text": "each accepted run is one undo step; undo and redo walk the stack back and forth exactly, both report false at the ends, a run that changes nothing adds no step, and a new run after an undo empties the redo list"
+    },
+    {
+     "id": "c6",
+     "text": "wrong argument counts, an unknown type or name, an index that is not a whole number or is outside the stack, a state other than 0 or 1, no active object and edit mode are refused with a message naming the operator, leaving the document and both lists as they were"
+    },
+    {
+     "id": "c7",
+     "text": "the saved text reloads to the same stack with empty lists, and loading counts the lines it cannot apply (unknown type, bad flag, wrong field count, empty name) while keeping the rest"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census62_gate/scene.json"
+   ],
+   "own_mutants": 3,
+   "own_killed": 3,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-2371"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-MODIFIER-0050",
+   "tests": [
+    "extra::FamCensusSixtyTwoModifierMeshDeform"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the operator or modifier type is in the declared tables with its kind, base name or label and accepted object kinds"
+    },
+    {
+     "id": "c2",
+     "text": "on each of the sixteen object kinds the modifier is accepted exactly when the kind is in the type's set, and is then the only entry of the stack; otherwise the run is refused with a message naming the modifier and the kind and the object stays as it was"
+    },
+    {
+     "id": "c3",
+     "text": "a run appends the modifier to the stack of the active object only, named by its label or label.001, label.002 ... (first free name in that stack), enabled, and all other objects stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "moving a modifier to an index, disabling and enabling it by name, and removing it by name change the stack as stated, the evaluated stack lists the enabled modifiers in stack order, and the object itself is otherwise unchanged"
+    },
+    {
+     "id": "c5",
+     "text": "each accepted run is one undo step; undo and redo walk the stack back and forth exactly, both report false at the ends, a run that changes nothing adds no step, and a new run after an undo empties the redo list"
+    },
+    {
+     "id": "c6",
+     "text": "wrong argument counts, an unknown type or name, an index that is not a whole number or is outside the stack, a state other than 0 or 1, no active object and edit mode are refused with a message naming the operator, leaving the document and both lists as they were"
+    },
+    {
+     "id": "c7",
+     "text": "the saved text reloads to the same stack with empty lists, and loading counts the lines it cannot apply (unknown type, bad flag, wrong field count, empty name) while keeping the rest"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census62_gate/scene.json"
+   ],
+   "own_mutants": 3,
+   "own_killed": 3,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-2372"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-MODIFIER-0052",
+   "tests": [
+    "extra::FamCensusSixtyTwoModifierMeshToVolume"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the operator or modifier type is in the declared tables with its kind, base name or label and accepted object kinds"
+    },
+    {
+     "id": "c2",
+     "text": "on each of the sixteen object kinds the modifier is accepted exactly when the kind is in the type's set, and is then the only entry of the stack; otherwise the run is refused with a message naming the modifier and the kind and the object stays as it was"
+    },
+    {
+     "id": "c3",
+     "text": "a run appends the modifier to the stack of the active object only, named by its label or label.001, label.002 ... (first free name in that stack), enabled, and all other objects stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "moving a modifier to an index, disabling and enabling it by name, and removing it by name change the stack as stated, the evaluated stack lists the enabled modifiers in stack order, and the object itself is otherwise unchanged"
+    },
+    {
+     "id": "c5",
+     "text": "each accepted run is one undo step; undo and redo walk the stack back and forth exactly, both report false at the ends, a run that changes nothing adds no step, and a new run after an undo empties the redo list"
+    },
+    {
+     "id": "c6",
+     "text": "wrong argument counts, an unknown type or name, an index that is not a whole number or is outside the stack, a state other than 0 or 1, no active object and edit mode are refused with a message naming the operator, leaving the document and both lists as they were"
+    },
+    {
+     "id": "c7",
+     "text": "the saved text reloads to the same stack with empty lists, and loading counts the lines it cannot apply (unknown type, bad flag, wrong field count, empty name) while keeping the rest"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census62_gate/scene.json"
+   ],
+   "own_mutants": 3,
+   "own_killed": 3,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-2373"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-MODIFIER-0055",
+   "tests": [
+    "extra::FamCensusSixtyTwoModifierNodes"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the operator or modifier type is in the declared tables with its kind, base name or label and accepted object kinds"
+    },
+    {
+     "id": "c2",
+     "text": "on each of the sixteen object kinds the modifier is accepted exactly when the kind is in the type's set, and is then the only entry of the stack; otherwise the run is refused with a message naming the modifier and the kind and the object stays as it was"
+    },
+    {
+     "id": "c3",
+     "text": "a run appends the modifier to the stack of the active object only, named by its label or label.001, label.002 ... (first free name in that stack), enabled, and all other objects stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "moving a modifier to an index, disabling and enabling it by name, and removing it by name change the stack as stated, the evaluated stack lists the enabled modifiers in stack order, and the object itself is otherwise unchanged"
+    },
+    {
+     "id": "c5",
+     "text": "each accepted run is one undo step; undo and redo walk the stack back and forth exactly, both report false at the ends, a run that changes nothing adds no step, and a new run after an undo empties the redo list"
+    },
+    {
+     "id": "c6",
+     "text": "wrong argument counts, an unknown type or name, an index that is not a whole number or is outside the stack, a state other than 0 or 1, no active object and edit mode are refused with a message naming the operator, leaving the document and both lists as they were"
+    },
+    {
+     "id": "c7",
+     "text": "the saved text reloads to the same stack with empty lists, and loading counts the lines it cannot apply (unknown type, bad flag, wrong field count, empty name) while keeping the rest"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census62_gate/scene.json"
+   ],
+   "own_mutants": 3,
+   "own_killed": 3,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-2374"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-MODIFIER-0057",
+   "tests": [
+    "extra::FamCensusSixtyTwoModifierOcean"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the operator or modifier type is in the declared tables with its kind, base name or label and accepted object kinds"
+    },
+    {
+     "id": "c2",
+     "text": "on each of the sixteen object kinds the modifier is accepted exactly when the kind is in the type's set, and is then the only entry of the stack; otherwise the run is refused with a message naming the modifier and the kind and the object stays as it was"
+    },
+    {
+     "id": "c3",
+     "text": "a run appends the modifier to the stack of the active object only, named by its label or label.001, label.002 ... (first free name in that stack), enabled, and all other objects stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "moving a modifier to an index, disabling and enabling it by name, and removing it by name change the stack as stated, the evaluated stack lists the enabled modifiers in stack order, and the object itself is otherwise unchanged"
+    },
+    {
+     "id": "c5",
+     "text": "each accepted run is one undo step; undo and redo walk the stack back and forth exactly, both report false at the ends, a run that changes nothing adds no step, and a new run after an undo empties the redo list"
+    },
+    {
+     "id": "c6",
+     "text": "wrong argument counts, an unknown type or name, an index that is not a whole number or is outside the stack, a state other than 0 or 1, no active object and edit mode are refused with a message naming the operator, leaving the document and both lists as they were"
+    },
+    {
+     "id": "c7",
+     "text": "the saved text reloads to the same stack with empty lists, and loading counts the lines it cannot apply (unknown type, bad flag, wrong field count, empty name) while keeping the rest"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census62_gate/scene.json"
+   ],
+   "own_mutants": 3,
+   "own_killed": 3,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-2375"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-MODIFIER-0058",
+   "tests": [
+    "extra::FamCensusSixtyTwoModifierParticleInstance"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the operator or modifier type is in the declared tables with its kind, base name or label and accepted object kinds"
+    },
+    {
+     "id": "c2",
+     "text": "on each of the sixteen object kinds the modifier is accepted exactly when the kind is in the type's set, and is then the only entry of the stack; otherwise the run is refused with a message naming the modifier and the kind and the object stays as it was"
+    },
+    {
+     "id": "c3",
+     "text": "a run appends the modifier to the stack of the active object only, named by its label or label.001, label.002 ... (first free name in that stack), enabled, and all other objects stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "moving a modifier to an index, disabling and enabling it by name, and removing it by name change the stack as stated, the evaluated stack lists the enabled modifiers in stack order, and the object itself is otherwise unchanged"
+    },
+    {
+     "id": "c5",
+     "text": "each accepted run is one undo step; undo and redo walk the stack back and forth exactly, both report false at the ends, a run that changes nothing adds no step, and a new run after an undo empties the redo list"
+    },
+    {
+     "id": "c6",
+     "text": "wrong argument counts, an unknown type or name, an index that is not a whole number or is outside the stack, a state other than 0 or 1, no active object and edit mode are refused with a message naming the operator, leaving the document and both lists as they were"
+    },
+    {
+     "id": "c7",
+     "text": "the saved text reloads to the same stack with empty lists, and loading counts the lines it cannot apply (unknown type, bad flag, wrong field count, empty name) while keeping the rest"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census62_gate/scene.json"
+   ],
+   "own_mutants": 3,
+   "own_killed": 3,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-2376"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-MODIFIER-0059",
+   "tests": [
+    "extra::FamCensusSixtyTwoModifierParticleSystem"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the operator or modifier type is in the declared tables with its kind, base name or label and accepted object kinds"
+    },
+    {
+     "id": "c2",
+     "text": "on each of the sixteen object kinds the modifier is accepted exactly when the kind is in the type's set, and is then the only entry of the stack; otherwise the run is refused with a message naming the modifier and the kind and the object stays as it was"
+    },
+    {
+     "id": "c3",
+     "text": "a run appends the modifier to the stack of the active object only, named by its label or label.001, label.002 ... (first free name in that stack), enabled, and all other objects stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "moving a modifier to an index, disabling and enabling it by name, and removing it by name change the stack as stated, the evaluated stack lists the enabled modifiers in stack order, and the object itself is otherwise unchanged"
+    },
+    {
+     "id": "c5",
+     "text": "each accepted run is one undo step; undo and redo walk the stack back and forth exactly, both report false at the ends, a run that changes nothing adds no step, and a new run after an undo empties the redo list"
+    },
+    {
+     "id": "c6",
+     "text": "wrong argument counts, an unknown type or name, an index that is not a whole number or is outside the stack, a state other than 0 or 1, no active object and edit mode are refused with a message naming the operator, leaving the document and both lists as they were"
+    },
+    {
+     "id": "c7",
+     "text": "the saved text reloads to the same stack with empty lists, and loading counts the lines it cannot apply (unknown type, bad flag, wrong field count, empty name) while keeping the rest"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census62_gate/scene.json"
+   ],
+   "own_mutants": 3,
+   "own_killed": 3,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-2377"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-MODIFIER-0066",
+   "tests": [
+    "extra::FamCensusSixtyTwoModifierSoftBody"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the operator or modifier type is in the declared tables with its kind, base name or label and accepted object kinds"
+    },
+    {
+     "id": "c2",
+     "text": "on each of the sixteen object kinds the modifier is accepted exactly when the kind is in the type's set, and is then the only entry of the stack; otherwise the run is refused with a message naming the modifier and the kind and the object stays as it was"
+    },
+    {
+     "id": "c3",
+     "text": "a run appends the modifier to the stack of the active object only, named by its label or label.001, label.002 ... (first free name in that stack), enabled, and all other objects stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "moving a modifier to an index, disabling and enabling it by name, and removing it by name change the stack as stated, the evaluated stack lists the enabled modifiers in stack order, and the object itself is otherwise unchanged"
+    },
+    {
+     "id": "c5",
+     "text": "each accepted run is one undo step; undo and redo walk the stack back and forth exactly, both report false at the ends, a run that changes nothing adds no step, and a new run after an undo empties the redo list"
+    },
+    {
+     "id": "c6",
+     "text": "wrong argument counts, an unknown type or name, an index that is not a whole number or is outside the stack, a state other than 0 or 1, no active object and edit mode are refused with a message naming the operator, leaving the document and both lists as they were"
+    },
+    {
+     "id": "c7",
+     "text": "the saved text reloads to the same stack with empty lists, and loading counts the lines it cannot apply (unknown type, bad flag, wrong field count, empty name) while keeping the rest"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census62_gate/scene.json"
+   ],
+   "own_mutants": 3,
+   "own_killed": 3,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-2378"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-MODIFIER-0069",
+   "tests": [
+    "extra::FamCensusSixtyTwoModifierSurfaceDeform"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the operator or modifier type is in the declared tables with its kind, base name or label and accepted object kinds"
+    },
+    {
+     "id": "c2",
+     "text": "on each of the sixteen object kinds the modifier is accepted exactly when the kind is in the type's set, and is then the only entry of the stack; otherwise the run is refused with a message naming the modifier and the kind and the object stays as it was"
+    },
+    {
+     "id": "c3",
+     "text": "a run appends the modifier to the stack of the active object only, named by its label or label.001, label.002 ... (first free name in that stack), enabled, and all other objects stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "moving a modifier to an index, disabling and enabling it by name, and removing it by name change the stack as stated, the evaluated stack lists the enabled modifiers in stack order, and the object itself is otherwise unchanged"
+    },
+    {
+     "id": "c5",
+     "text": "each accepted run is one undo step; undo and redo walk the stack back and forth exactly, both report false at the ends, a run that changes nothing adds no step, and a new run after an undo empties the redo list"
+    },
+    {
+     "id": "c6",
+     "text": "wrong argument counts, an unknown type or name, an index that is not a whole number or is outside the stack, a state other than 0 or 1, no active object and edit mode are refused with a message naming the operator, leaving the document and both lists as they were"
+    },
+    {
+     "id": "c7",
+     "text": "the saved text reloads to the same stack with empty lists, and loading counts the lines it cannot apply (unknown type, bad flag, wrong field count, empty name) while keeping the rest"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census62_gate/scene.json"
+   ],
+   "own_mutants": 3,
+   "own_killed": 3,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-2379"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-MODIFIER-0070",
+   "tests": [
+    "extra::FamCensusSixtyTwoModifierSurface"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the operator or modifier type is in the declared tables with its kind, base name or label and accepted object kinds"
+    },
+    {
+     "id": "c2",
+     "text": "on each of the sixteen object kinds the modifier is accepted exactly when the kind is in the type's set, and is then the only entry of the stack; otherwise the run is refused with a message naming the modifier and the kind and the object stays as it was"
+    },
+    {
+     "id": "c3",
+     "text": "a run appends the modifier to the stack of the active object only, named by its label or label.001, label.002 ... (first free name in that stack), enabled, and all other objects stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "moving a modifier to an index, disabling and enabling it by name, and removing it by name change the stack as stated, the evaluated stack lists the enabled modifiers in stack order, and the object itself is otherwise unchanged"
+    },
+    {
+     "id": "c5",
+     "text": "each accepted run is one undo step; undo and redo walk the stack back and forth exactly, both report false at the ends, a run that changes nothing adds no step, and a new run after an undo empties the redo list"
+    },
+    {
+     "id": "c6",
+     "text": "wrong argument counts, an unknown type or name, an index that is not a whole number or is outside the stack, a state other than 0 or 1, no active object and edit mode are refused with a message naming the operator, leaving the document and both lists as they were"
+    },
+    {
+     "id": "c7",
+     "text": "the saved text reloads to the same stack with empty lists, and loading counts the lines it cannot apply (unknown type, bad flag, wrong field count, empty name) while keeping the rest"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census62_gate/scene.json"
+   ],
+   "own_mutants": 6,
+   "own_killed": 6,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-2380"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-MODIFIER-0077",
+   "tests": [
+    "extra::FamCensusSixtyTwoModifierVolumeDisplace"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the operator or modifier type is in the declared tables with its kind, base name or label and accepted object kinds"
+    },
+    {
+     "id": "c2",
+     "text": "on each of the sixteen object kinds the modifier is accepted exactly when the kind is in the type's set, and is then the only entry of the stack; otherwise the run is refused with a message naming the modifier and the kind and the object stays as it was"
+    },
+    {
+     "id": "c3",
+     "text": "a run appends the modifier to the stack of the active object only, named by its label or label.001, label.002 ... (first free name in that stack), enabled, and all other objects stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "moving a modifier to an index, disabling and enabling it by name, and removing it by name change the stack as stated, the evaluated stack lists the enabled modifiers in stack order, and the object itself is otherwise unchanged"
+    },
+    {
+     "id": "c5",
+     "text": "each accepted run is one undo step; undo and redo walk the stack back and forth exactly, both report false at the ends, a run that changes nothing adds no step, and a new run after an undo empties the redo list"
+    },
+    {
+     "id": "c6",
+     "text": "wrong argument counts, an unknown type or name, an index that is not a whole number or is outside the stack, a state other than 0 or 1, no active object and edit mode are refused with a message naming the operator, leaving the document and both lists as they were"
+    },
+    {
+     "id": "c7",
+     "text": "the saved text reloads to the same stack with empty lists, and loading counts the lines it cannot apply (unknown type, bad flag, wrong field count, empty name) while keeping the rest"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census62_gate/scene.json"
+   ],
+   "own_mutants": 3,
+   "own_killed": 3,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-2381"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-MODIFIER-0078",
+   "tests": [
+    "extra::FamCensusSixtyTwoModifierVolumeToMesh"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the operator or modifier type is in the declared tables with its kind, base name or label and accepted object kinds"
+    },
+    {
+     "id": "c2",
+     "text": "on each of the sixteen object kinds the modifier is accepted exactly when the kind is in the type's set, and is then the only entry of the stack; otherwise the run is refused with a message naming the modifier and the kind and the object stays as it was"
+    },
+    {
+     "id": "c3",
+     "text": "a run appends the modifier to the stack of the active object only, named by its label or label.001, label.002 ... (first free name in that stack), enabled, and all other objects stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "moving a modifier to an index, disabling and enabling it by name, and removing it by name change the stack as stated, the evaluated stack lists the enabled modifiers in stack order, and the object itself is otherwise unchanged"
+    },
+    {
+     "id": "c5",
+     "text": "each accepted run is one undo step; undo and redo walk the stack back and forth exactly, both report false at the ends, a run that changes nothing adds no step, and a new run after an undo empties the redo list"
+    },
+    {
+     "id": "c6",
+     "text": "wrong argument counts, an unknown type or name, an index that is not a whole number or is outside the stack, a state other than 0 or 1, no active object and edit mode are refused with a message naming the operator, leaving the document and both lists as they were"
+    },
+    {
+     "id": "c7",
+     "text": "the saved text reloads to the same stack with empty lists, and loading counts the lines it cannot apply (unknown type, bad flag, wrong field count, empty name) while keeping the rest"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census62_gate/scene.json"
+   ],
+   "own_mutants": 3,
+   "own_killed": 3,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-2382"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-OBJECT-0033",
+   "tests": [
+    "extra::FamCensusSixtyTwoObjectDelete"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the operator or modifier type is in the declared tables with its kind, base name or label and accepted object kinds"
+    },
+    {
+     "id": "c2",
+     "text": "the operator changes the document exactly as stated, for the selections, active object and collections of the scenarios, and leaves every other object, flag and collection as it was"
+    },
+    {
+     "id": "c3",
+     "text": "an argument, a missing precondition (nothing selected, no active object, unknown collection, edit mode) is refused with a message naming the operator, and the document, undo list and redo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "each effective run is one undo step; undo and redo restore the document exactly, both report false at the ends, a run that changes nothing adds no step, and a new run after an undo empties the redo list"
+    },
+    {
+     "id": "c5",
+     "text": "the saved text reloads to the same document with empty lists, loading counts the lines it cannot apply, and the operator works on the reloaded document"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census62_gate/scene.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-2383"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-COLLECTI-0001",
+   "tests": [
+    "extra::FamCensusSixtyTwoCollectionCreate"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the operator or modifier type is in the declared tables with its kind, base name or label and accepted object kinds"
+    },
+    {
+     "id": "c2",
+     "text": "the operator changes the document exactly as stated, for the selections, active object and collections of the scenarios, and leaves every other object, flag and collection as it was"
+    },
+    {
+     "id": "c3",
+     "text": "an argument, a missing precondition (nothing selected, no active object, unknown collection, edit mode) is refused with a message naming the operator, and the document, undo list and redo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "each effective run is one undo step; undo and redo restore the document exactly, both report false at the ends, a run that changes nothing adds no step, and a new run after an undo empties the redo list"
+    },
+    {
+     "id": "c5",
+     "text": "the saved text reloads to the same document with empty lists, loading counts the lines it cannot apply, and the operator works on the reloaded document"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census62_gate/scene.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-2384"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-COLLECTI-0013",
+   "tests": [
+    "extra::FamCensusSixtyTwoCollectionObjectsAddActive"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the operator or modifier type is in the declared tables with its kind, base name or label and accepted object kinds"
+    },
+    {
+     "id": "c2",
+     "text": "the operator changes the document exactly as stated, for the selections, active object and collections of the scenarios, and leaves every other object, flag and collection as it was"
+    },
+    {
+     "id": "c3",
+     "text": "an argument, a missing precondition (nothing selected, no active object, unknown collection, edit mode) is refused with a message naming the operator, and the document, undo list and redo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "each effective run is one undo step; undo and redo restore the document exactly, both report false at the ends, a run that changes nothing adds no step, and a new run after an undo empties the redo list"
+    },
+    {
+     "id": "c5",
+     "text": "the saved text reloads to the same document with empty lists, loading counts the lines it cannot apply, and the operator works on the reloaded document"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census62_gate/scene.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-2385"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-COLLECTI-0014",
+   "tests": [
+    "extra::FamCensusSixtyTwoCollectionObjectsRemove"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the operator or modifier type is in the declared tables with its kind, base name or label and accepted object kinds"
+    },
+    {
+     "id": "c2",
+     "text": "the operator changes the document exactly as stated, for the selections, active object and collections of the scenarios, and leaves every other object, flag and collection as it was"
+    },
+    {
+     "id": "c3",
+     "text": "an argument, a missing precondition (nothing selected, no active object, unknown collection, edit mode) is refused with a message naming the operator, and the document, undo list and redo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "each effective run is one undo step; undo and redo restore the document exactly, both report false at the ends, a run that changes nothing adds no step, and a new run after an undo empties the redo list"
+    },
+    {
+     "id": "c5",
+     "text": "the saved text reloads to the same document with empty lists, loading counts the lines it cannot apply, and the operator works on the reloaded document"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census62_gate/scene.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-2386"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-COLLECTI-0015",
+   "tests": [
+    "extra::FamCensusSixtyTwoCollectionObjectsRemoveActive"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the operator or modifier type is in the declared tables with its kind, base name or label and accepted object kinds"
+    },
+    {
+     "id": "c2",
+     "text": "the operator changes the document exactly as stated, for the selections, active object and collections of the scenarios, and leaves every other object, flag and collection as it was"
+    },
+    {
+     "id": "c3",
+     "text": "an argument, a missing precondition (nothing selected, no active object, unknown collection, edit mode) is refused with a message naming the operator, and the document, undo list and redo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "each effective run is one undo step; undo and redo restore the document exactly, both report false at the ends, a run that changes nothing adds no step, and a new run after an undo empties the redo list"
+    },
+    {
+     "id": "c5",
+     "text": "the saved text reloads to the same document with empty lists, loading counts the lines it cannot apply, and the operator works on the reloaded document"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census62_gate/scene.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-2387"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-COLLECTI-0016",
+   "tests": [
+    "extra::FamCensusSixtyTwoCollectionObjectsRemoveAll"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the operator or modifier type is in the declared tables with its kind, base name or label and accepted object kinds"
+    },
+    {
+     "id": "c2",
+     "text": "the operator changes the document exactly as stated, for the selections, active object and collections of the scenarios, and leaves every other object, flag and collection as it was"
+    },
+    {
+     "id": "c3",
+     "text": "an argument, a missing precondition (nothing selected, no active object, unknown collection, edit mode) is refused with a message naming the operator, and the document, undo list and redo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "each effective run is one undo step; undo and redo restore the document exactly, both report false at the ends, a run that changes nothing adds no step, and a new run after an undo empties the redo list"
+    },
+    {
+     "id": "c5",
+     "text": "the saved text reloads to the same document with empty lists, loading counts the lines it cannot apply, and the operator works on the reloaded document"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census62_gate/scene.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-2388"
+   ]
+  }
+ ]
+}

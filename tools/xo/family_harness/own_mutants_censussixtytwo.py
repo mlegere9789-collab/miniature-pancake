@@ -81,7 +81,7 @@ def main():
                 per_row[r_["id"]].append(rec)
     json.dump(shared, open(os.path.join(outdir, "own_mutants_all_literals.json"), "w"), indent=0)
     for rid, recs in per_row.items():
-        json.dump(recs, open(os.path.join(outdir, "own_mutants_%s.json" % rid.split("-")[-1]), "w"), indent=0)
+        json.dump(recs, open(os.path.join(outdir, "own_mutants_%s.json" % rid.replace("D8-BLENDER-", "")), "w"), indent=0)
     print("literal mutants %d, killed %d" % (len(shared), sum(1 for x in shared if x["status"] == "killed")))
 
 

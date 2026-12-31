@@ -45,7 +45,7 @@ own = {}
 for spec in a.own_mutants:
     rid, path = spec.split("=", 1)
     recs = json.load(open(path, encoding="utf-8"))
-    dest = "parity/qc/w0_p2_census62_gate/own_mutants_%s.json" % rid.split("-")[-1]
+    dest = "parity/qc/w0_p2_census62_gate/own_mutants_%s.json" % rid.replace("D8-BLENDER-", "")
     shutil.copyfile(path, os.path.join(ROOT, dest))
     own[rid] = (len(recs), sum(1 for r in recs if r["status"].startswith("killed")))
 gate_data = {}
