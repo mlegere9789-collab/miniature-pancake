@@ -67,7 +67,7 @@ inline std::vector<Spec> BuildRegistry() {
       ms::MkSwitch("move.constrain", false),
       ms::MkSwitch("move.disjoin", false),
       ms::MkSwitch("copy.multiple", false),
-      ms::MkSwitch("measure.chain", false),
+      ms::MkText("parameter.group", "", 64, true),
       ms::MkSwitch("curtain.auto_embed", false),
       ms::MkSwitch("curtain.adjust_mullion_size", true),
       ms::MkSwitch("framing.snap_3d", false),

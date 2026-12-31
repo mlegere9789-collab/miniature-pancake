@@ -78,7 +78,7 @@ SPEC = [
     ("0873", "move.constrain", "b", False, None),
     ("0874", "move.disjoin", "b", False, None),
     ("0876", "copy.multiple", "b", False, None),
-    ("0899", "measure.chain", "b", False, None),
+    ("1204", "parameter.group", "t", "", (64, True)),
     ("0138", "curtain.auto_embed", "b", False, None),
     ("0139", "curtain.adjust_mullion_size", "b", True, None),
     ("0162", "framing.snap_3d", "b", False, None),

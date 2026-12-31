@@ -829,19 +829,19 @@ D8_EXTRA_TEST(FamCensusFiftyTwoCopyMultiple) {
   fam_censusfiftytwo::CheckUndoRedo("D8-REVIT-CENSUS-0876");
 }
 
-D8_EXTRA_TEST(FamCensusFiftyTwoMeasureChain) {
-  // clause: D8-REVIT-CENSUS-0899 c1
-  fam_censusfiftytwo::CheckDeclared("D8-REVIT-CENSUS-0899");
-  // clause: D8-REVIT-CENSUS-0899 c2
-  fam_censusfiftytwo::CheckAccepts("D8-REVIT-CENSUS-0899");
-  // clause: D8-REVIT-CENSUS-0899 c3
-  fam_censusfiftytwo::CheckRefuses("D8-REVIT-CENSUS-0899");
-  // clause: D8-REVIT-CENSUS-0899 c4
-  fam_censusfiftytwo::CheckSaveReload("D8-REVIT-CENSUS-0899");
-  // clause: D8-REVIT-CENSUS-0899 c5
-  fam_censusfiftytwo::CheckLoad("D8-REVIT-CENSUS-0899");
-  // clause: D8-REVIT-CENSUS-0899 c6
-  fam_censusfiftytwo::CheckUndoRedo("D8-REVIT-CENSUS-0899");
+D8_EXTRA_TEST(FamCensusFiftyTwoParameterGroup) {
+  // clause: D8-REVIT-CENSUS-1204 c1
+  fam_censusfiftytwo::CheckDeclared("D8-REVIT-CENSUS-1204");
+  // clause: D8-REVIT-CENSUS-1204 c2
+  fam_censusfiftytwo::CheckAccepts("D8-REVIT-CENSUS-1204");
+  // clause: D8-REVIT-CENSUS-1204 c3
+  fam_censusfiftytwo::CheckRefuses("D8-REVIT-CENSUS-1204");
+  // clause: D8-REVIT-CENSUS-1204 c4
+  fam_censusfiftytwo::CheckSaveReload("D8-REVIT-CENSUS-1204");
+  // clause: D8-REVIT-CENSUS-1204 c5
+  fam_censusfiftytwo::CheckLoad("D8-REVIT-CENSUS-1204");
+  // clause: D8-REVIT-CENSUS-1204 c6
+  fam_censusfiftytwo::CheckUndoRedo("D8-REVIT-CENSUS-1204");
 }
 
 D8_EXTRA_TEST(FamCensusFiftyTwoCurtainAutoEmbed) {
