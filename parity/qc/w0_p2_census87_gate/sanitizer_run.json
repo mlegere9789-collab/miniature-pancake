@@ -1,0 +1,11 @@
+[
+ {
+  "file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+  "line": 39,
+  "original": "  while (b > a && (s[b - 1] == ' ' || s[b - 1] == '\\t')) --b;",
+  "mutated": "  while (b >= a && (s[b - 1] == ' ' || s[b - 1] == '\\t')) --b;",
+  "operator": "relational",
+  "status": "killed (sanitizer or library assertion abort)",
+  "abort": "==7770==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x51200001083f at pc 0x55e05406d1ac bp 0x7ffc2061f670 sp 0x7ffc2061f660"
+ }
+]

@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/node_socket_defaults.h",
+"line": 39,
+"original": "MkChoice(\"geonode.string_to_curves.align_x\", {\"left\", \"center\", \"right\", \"justify\", \"flush\"}, \"left\"),",
+"mutated": "MkChoice(\"geonode.string_to_curves.align_x\", {\"left\", \"center\", \"right\", \"justify\", \"flush\"}, \"center\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/node_socket_defaults.h",
+"line": 39,
+"original": "MkChoice(\"geonode.string_to_curves.align_x\", {\"left\", \"center\", \"right\", \"justify\", \"flush\"}, \"left\"),",
+"mutated": "MkChoice(\"geonode.string_to_curves.align_xx\", {\"left\", \"center\", \"right\", \"justify\", \"flush\"}, \"left\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/node_socket_defaults.h",
+"line": 39,
+"original": "MkChoice(\"geonode.string_to_curves.align_x\", {\"left\", \"center\", \"right\", \"justify\", \"flush\"}, \"left\"),",
+"mutated": "MkChoice(\"geonode.string_to_curves.align_x\", {\"leftz\", \"center\", \"right\", \"justify\", \"flush\"}, \"left\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/node_socket_defaults.h",
+"line": 39,
+"original": "MkChoice(\"geonode.string_to_curves.align_x\", {\"left\", \"center\", \"right\", \"justify\", \"flush\"}, \"left\"),",
+"mutated": "MkChoice(\"geonode.string_to_curves.align_x\", {\"left\", \"center\", \"right\", \"justify\"}, \"left\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/node_socket_defaults.h",
+"line": 39,
+"original": "MkChoice(\"geonode.string_to_curves.align_x\", {\"left\", \"center\", \"right\", \"justify\", \"flush\"}, \"left\"),",
+"mutated": "MkChoice(\"geonode.string_to_curves.align_x\", {\"left\", \"center\", \"right\", \"justify\", \"flush\", \"extra2\"}, \"left\"),",
+"status": "killed",
+"round": "extra word added"
+}
+]
