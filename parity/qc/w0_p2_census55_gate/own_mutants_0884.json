@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_property_table.h",
+"line": 72,
+"original": "ms::MkSwitch(\"layer.use_surfaces\", true),",
+"mutated": "ms::MkSwitch(\"layer.use_surfaces\", false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_property_table.h",
+"line": 72,
+"original": "ms::MkSwitch(\"layer.use_surfaces\", true),",
+"mutated": "ms::MkSwitch(\"layer.use_surfacesx\", true),",
+"status": "killed",
+"round": "key renamed"
+}
+]

@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_property_table.h",
+"line": 84,
+"original": "ms::MkSwitch(\"material.screen_space_refraction\", false),",
+"mutated": "ms::MkSwitch(\"material.screen_space_refraction\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_property_table.h",
+"line": 84,
+"original": "ms::MkSwitch(\"material.screen_space_refraction\", false),",
+"mutated": "ms::MkSwitch(\"material.screen_space_refractionx\", false),",
+"status": "killed",
+"round": "key renamed"
+}
+]

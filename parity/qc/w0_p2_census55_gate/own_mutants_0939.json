@@ -1,0 +1,34 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_property_table.h",
+"line": 76,
+"original": "ms::MkChoice(\"scene.audio_distance_model\", {\"none\", \"inverse\", \"linear\", \"exponential\"}, \"inverse\"),",
+"mutated": "ms::MkChoice(\"scene.audio_distance_model\", {\"none\", \"inverse\", \"linear\", \"exponential\"}, \"none\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_property_table.h",
+"line": 76,
+"original": "ms::MkChoice(\"scene.audio_distance_model\", {\"none\", \"inverse\", \"linear\", \"exponential\"}, \"inverse\"),",
+"mutated": "ms::MkChoice(\"scene.audio_distance_modelx\", {\"none\", \"inverse\", \"linear\", \"exponential\"}, \"inverse\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_property_table.h",
+"line": 76,
+"original": "ms::MkChoice(\"scene.audio_distance_model\", {\"none\", \"inverse\", \"linear\", \"exponential\"}, \"inverse\"),",
+"mutated": "ms::MkChoice(\"scene.audio_distance_model\", {\"nonez\", \"inverse\", \"linear\", \"exponential\"}, \"inverse\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_property_table.h",
+"line": 76,
+"original": "ms::MkChoice(\"scene.audio_distance_model\", {\"none\", \"inverse\", \"linear\", \"exponential\"}, \"inverse\"),",
+"mutated": "ms::MkChoice(\"scene.audio_distance_model\", {\"none\", \"inverse\", \"linear\"}, \"inverse\"),",
+"status": "killed",
+"round": "last word dropped"
+}
+]

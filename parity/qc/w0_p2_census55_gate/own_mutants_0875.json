@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_property_table.h",
+"line": 68,
+"original": "ms::MkSwitch(\"output.use_compositing\", true),",
+"mutated": "ms::MkSwitch(\"output.use_compositing\", false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_property_table.h",
+"line": 68,
+"original": "ms::MkSwitch(\"output.use_compositing\", true),",
+"mutated": "ms::MkSwitch(\"output.use_compositingx\", true),",
+"status": "killed",
+"round": "key renamed"
+}
+]

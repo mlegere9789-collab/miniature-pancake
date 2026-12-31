@@ -1,0 +1,34 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_property_table.h",
+"line": 83,
+"original": "ms::MkChoice(\"material.blend_mode\", {\"opaque\", \"clip\", \"hashed\", \"blend\"}, \"opaque\"),",
+"mutated": "ms::MkChoice(\"material.blend_mode\", {\"opaque\", \"clip\", \"hashed\", \"blend\"}, \"clip\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_property_table.h",
+"line": 83,
+"original": "ms::MkChoice(\"material.blend_mode\", {\"opaque\", \"clip\", \"hashed\", \"blend\"}, \"opaque\"),",
+"mutated": "ms::MkChoice(\"material.blend_modex\", {\"opaque\", \"clip\", \"hashed\", \"blend\"}, \"opaque\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_property_table.h",
+"line": 83,
+"original": "ms::MkChoice(\"material.blend_mode\", {\"opaque\", \"clip\", \"hashed\", \"blend\"}, \"opaque\"),",
+"mutated": "ms::MkChoice(\"material.blend_mode\", {\"opaquez\", \"clip\", \"hashed\", \"blend\"}, \"opaque\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_property_table.h",
+"line": 83,
+"original": "ms::MkChoice(\"material.blend_mode\", {\"opaque\", \"clip\", \"hashed\", \"blend\"}, \"opaque\"),",
+"mutated": "ms::MkChoice(\"material.blend_mode\", {\"opaque\", \"clip\", \"hashed\"}, \"opaque\"),",
+"status": "killed",
+"round": "last word dropped"
+}
+]

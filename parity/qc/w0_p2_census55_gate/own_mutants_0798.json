@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_property_table.h",
+"line": 48,
+"original": "ms::MkSwitch(\"render.sampling_denoise\", true),",
+"mutated": "ms::MkSwitch(\"render.sampling_denoise\", false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_property_table.h",
+"line": 48,
+"original": "ms::MkSwitch(\"render.sampling_denoise\", true),",
+"mutated": "ms::MkSwitch(\"render.sampling_denoisex\", true),",
+"status": "killed",
+"round": "key renamed"
+}
+]

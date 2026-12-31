@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_property_table.h",
+"line": 56,
+"original": "ms::MkSwitch(\"output.save_as_render\", false),",
+"mutated": "ms::MkSwitch(\"output.save_as_render\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_property_table.h",
+"line": 56,
+"original": "ms::MkSwitch(\"output.save_as_render\", false),",
+"mutated": "ms::MkSwitch(\"output.save_as_renderx\", false),",
+"status": "killed",
+"round": "key renamed"
+}
+]

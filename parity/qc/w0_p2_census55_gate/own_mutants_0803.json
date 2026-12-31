@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_property_table.h",
+"line": 53,
+"original": "ms::MkSwitch(\"render.probe_planar\", false),",
+"mutated": "ms::MkSwitch(\"render.probe_planar\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_property_table.h",
+"line": 53,
+"original": "ms::MkSwitch(\"render.probe_planar\", false),",
+"mutated": "ms::MkSwitch(\"render.probe_planarx\", false),",
+"status": "killed",
+"round": "key renamed"
+}
+]

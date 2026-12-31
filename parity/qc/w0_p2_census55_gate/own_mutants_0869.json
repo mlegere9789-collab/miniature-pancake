@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_property_table.h",
+"line": 66,
+"original": "ms::MkSwitch(\"output.stamp_scene\", true),",
+"mutated": "ms::MkSwitch(\"output.stamp_scene\", false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_property_table.h",
+"line": 66,
+"original": "ms::MkSwitch(\"output.stamp_scene\", true),",
+"mutated": "ms::MkSwitch(\"output.stamp_scenex\", true),",
+"status": "killed",
+"round": "key renamed"
+}
+]

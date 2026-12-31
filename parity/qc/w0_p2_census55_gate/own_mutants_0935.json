@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_property_table.h",
+"line": 74,
+"original": "ms::MkSwitch(\"scene.use_gravity\", true),",
+"mutated": "ms::MkSwitch(\"scene.use_gravity\", false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_property_table.h",
+"line": 74,
+"original": "ms::MkSwitch(\"scene.use_gravity\", true),",
+"mutated": "ms::MkSwitch(\"scene.use_gravityx\", true),",
+"status": "killed",
+"round": "key renamed"
+}
+]

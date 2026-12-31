@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_property_table.h",
+"line": 69,
+"original": "ms::MkSwitch(\"layer.use_for_rendering\", true),",
+"mutated": "ms::MkSwitch(\"layer.use_for_rendering\", false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_property_table.h",
+"line": 69,
+"original": "ms::MkSwitch(\"layer.use_for_rendering\", true),",
+"mutated": "ms::MkSwitch(\"layer.use_for_renderingx\", true),",
+"status": "killed",
+"round": "key renamed"
+}
+]

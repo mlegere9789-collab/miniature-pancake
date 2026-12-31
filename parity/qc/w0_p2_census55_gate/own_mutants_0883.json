@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_property_table.h",
+"line": 71,
+"original": "ms::MkSwitch(\"layer.use_environment\", true),",
+"mutated": "ms::MkSwitch(\"layer.use_environment\", false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_property_table.h",
+"line": 71,
+"original": "ms::MkSwitch(\"layer.use_environment\", true),",
+"mutated": "ms::MkSwitch(\"layer.use_environmentx\", true),",
+"status": "killed",
+"round": "key renamed"
+}
+]

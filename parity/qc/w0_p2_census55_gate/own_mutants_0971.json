@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_property_table.h",
+"line": 80,
+"original": "ms::MkSwitch(\"object.show_in_viewport\", true),",
+"mutated": "ms::MkSwitch(\"object.show_in_viewport\", false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_property_table.h",
+"line": 80,
+"original": "ms::MkSwitch(\"object.show_in_viewport\", true),",
+"mutated": "ms::MkSwitch(\"object.show_in_viewportx\", true),",
+"status": "killed",
+"round": "key renamed"
+}
+]

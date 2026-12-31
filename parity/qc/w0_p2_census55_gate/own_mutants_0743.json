@@ -1,0 +1,34 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_property_table.h",
+"line": 32,
+"original": "ms::MkChoice(\"render.bake_kind\", {\"combined\", \"diffuse\", \"glossy\", \"normal\", \"emit\", \"shadow\", \"ao\", \"uv\"}, \"combined\"),",
+"mutated": "ms::MkChoice(\"render.bake_kind\", {\"combined\", \"diffuse\", \"glossy\", \"normal\", \"emit\", \"shadow\", \"ao\", \"uv\"}, \"diffuse\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_property_table.h",
+"line": 32,
+"original": "ms::MkChoice(\"render.bake_kind\", {\"combined\", \"diffuse\", \"glossy\", \"normal\", \"emit\", \"shadow\", \"ao\", \"uv\"}, \"combined\"),",
+"mutated": "ms::MkChoice(\"render.bake_kindx\", {\"combined\", \"diffuse\", \"glossy\", \"normal\", \"emit\", \"shadow\", \"ao\", \"uv\"}, \"combined\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_property_table.h",
+"line": 32,
+"original": "ms::MkChoice(\"render.bake_kind\", {\"combined\", \"diffuse\", \"glossy\", \"normal\", \"emit\", \"shadow\", \"ao\", \"uv\"}, \"combined\"),",
+"mutated": "ms::MkChoice(\"render.bake_kind\", {\"combinedz\", \"diffuse\", \"glossy\", \"normal\", \"emit\", \"shadow\", \"ao\", \"uv\"}, \"combined\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_property_table.h",
+"line": 32,
+"original": "ms::MkChoice(\"render.bake_kind\", {\"combined\", \"diffuse\", \"glossy\", \"normal\", \"emit\", \"shadow\", \"ao\", \"uv\"}, \"combined\"),",
+"mutated": "ms::MkChoice(\"render.bake_kind\", {\"combined\", \"diffuse\", \"glossy\", \"normal\", \"emit\", \"shadow\", \"ao\"}, \"combined\"),",
+"status": "killed",
+"round": "last word dropped"
+}
+]

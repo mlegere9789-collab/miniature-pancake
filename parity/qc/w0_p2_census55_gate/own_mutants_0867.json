@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_property_table.h",
+"line": 65,
+"original": "ms::MkSwitch(\"output.stamp_camera\", true),",
+"mutated": "ms::MkSwitch(\"output.stamp_camera\", false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_property_table.h",
+"line": 65,
+"original": "ms::MkSwitch(\"output.stamp_camera\", true),",
+"mutated": "ms::MkSwitch(\"output.stamp_camerax\", true),",
+"status": "killed",
+"round": "key renamed"
+}
+]

@@ -1,0 +1,50 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_property_table.h",
+"line": 45,
+"original": "ms::MkWhole(\"render.motion_blur_steps\", 1, 1, 64),",
+"mutated": "ms::MkWhole(\"render.motion_blur_steps\", 2, 1, 64),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_property_table.h",
+"line": 45,
+"original": "ms::MkWhole(\"render.motion_blur_steps\", 1, 1, 64),",
+"mutated": "ms::MkWhole(\"render.motion_blur_stepsx\", 1, 1, 64),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_property_table.h",
+"line": 45,
+"original": "ms::MkWhole(\"render.motion_blur_steps\", 1, 1, 64),",
+"mutated": "ms::MkWhole(\"render.motion_blur_steps\", 1, 2, 64),",
+"status": "killed",
+"round": "lower bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_property_table.h",
+"line": 45,
+"original": "ms::MkWhole(\"render.motion_blur_steps\", 1, 1, 64),",
+"mutated": "ms::MkWhole(\"render.motion_blur_steps\", 1, 0, 64),",
+"status": "killed",
+"round": "lower bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_property_table.h",
+"line": 45,
+"original": "ms::MkWhole(\"render.motion_blur_steps\", 1, 1, 64),",
+"mutated": "ms::MkWhole(\"render.motion_blur_steps\", 1, 1, 65),",
+"status": "killed",
+"round": "upper bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_property_table.h",
+"line": 45,
+"original": "ms::MkWhole(\"render.motion_blur_steps\", 1, 1, 64),",
+"mutated": "ms::MkWhole(\"render.motion_blur_steps\", 1, 1, 63),",
+"status": "killed",
+"round": "upper bound lowered"
+}
+]

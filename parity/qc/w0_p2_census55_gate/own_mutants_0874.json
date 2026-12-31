@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_property_table.h",
+"line": 67,
+"original": "ms::MkSwitch(\"output.stamp_burn\", false),",
+"mutated": "ms::MkSwitch(\"output.stamp_burn\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_property_table.h",
+"line": 67,
+"original": "ms::MkSwitch(\"output.stamp_burn\", false),",
+"mutated": "ms::MkSwitch(\"output.stamp_burnx\", false),",
+"status": "killed",
+"round": "key renamed"
+}
+]

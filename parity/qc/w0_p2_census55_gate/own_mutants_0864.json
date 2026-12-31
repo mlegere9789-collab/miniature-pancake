@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_property_table.h",
+"line": 62,
+"original": "ms::MkSwitch(\"output.stamp_frame_range\", false),",
+"mutated": "ms::MkSwitch(\"output.stamp_frame_range\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_property_table.h",
+"line": 62,
+"original": "ms::MkSwitch(\"output.stamp_frame_range\", false),",
+"mutated": "ms::MkSwitch(\"output.stamp_frame_rangex\", false),",
+"status": "killed",
+"round": "key renamed"
+}
+]

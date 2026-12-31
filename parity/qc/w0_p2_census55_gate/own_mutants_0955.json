@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_property_table.h",
+"line": 77,
+"original": "ms::MkSwitch(\"world.use_nodes\", true),",
+"mutated": "ms::MkSwitch(\"world.use_nodes\", false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_property_table.h",
+"line": 77,
+"original": "ms::MkSwitch(\"world.use_nodes\", true),",
+"mutated": "ms::MkSwitch(\"world.use_nodesx\", true),",
+"status": "killed",
+"round": "key renamed"
+}
+]

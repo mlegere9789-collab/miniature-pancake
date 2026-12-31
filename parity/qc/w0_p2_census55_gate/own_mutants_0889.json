@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_property_table.h",
+"line": 73,
+"original": "ms::MkSwitch(\"layer.pass_combined\", true),",
+"mutated": "ms::MkSwitch(\"layer.pass_combined\", false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_property_table.h",
+"line": 73,
+"original": "ms::MkSwitch(\"layer.pass_combined\", true),",
+"mutated": "ms::MkSwitch(\"layer.pass_combinedx\", true),",
+"status": "killed",
+"round": "key renamed"
+}
+]

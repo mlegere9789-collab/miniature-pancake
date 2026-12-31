@@ -1,0 +1,34 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_property_table.h",
+"line": 34,
+"original": "ms::MkChoice(\"render.bake_normal_swizzle\", {\"xyz\", \"xzy\", \"yxz\", \"yzx\", \"zxy\", \"zyx\"}, \"xyz\"),",
+"mutated": "ms::MkChoice(\"render.bake_normal_swizzle\", {\"xyz\", \"xzy\", \"yxz\", \"yzx\", \"zxy\", \"zyx\"}, \"xzy\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_property_table.h",
+"line": 34,
+"original": "ms::MkChoice(\"render.bake_normal_swizzle\", {\"xyz\", \"xzy\", \"yxz\", \"yzx\", \"zxy\", \"zyx\"}, \"xyz\"),",
+"mutated": "ms::MkChoice(\"render.bake_normal_swizzlex\", {\"xyz\", \"xzy\", \"yxz\", \"yzx\", \"zxy\", \"zyx\"}, \"xyz\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_property_table.h",
+"line": 34,
+"original": "ms::MkChoice(\"render.bake_normal_swizzle\", {\"xyz\", \"xzy\", \"yxz\", \"yzx\", \"zxy\", \"zyx\"}, \"xyz\"),",
+"mutated": "ms::MkChoice(\"render.bake_normal_swizzle\", {\"xyzz\", \"xzy\", \"yxz\", \"yzx\", \"zxy\", \"zyx\"}, \"xyz\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_property_table.h",
+"line": 34,
+"original": "ms::MkChoice(\"render.bake_normal_swizzle\", {\"xyz\", \"xzy\", \"yxz\", \"yzx\", \"zxy\", \"zyx\"}, \"xyz\"),",
+"mutated": "ms::MkChoice(\"render.bake_normal_swizzle\", {\"xyz\", \"xzy\", \"yxz\", \"yzx\", \"zxy\"}, \"xyz\"),",
+"status": "killed",
+"round": "last word dropped"
+}
+]

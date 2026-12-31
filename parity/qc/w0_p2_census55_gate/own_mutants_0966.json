@@ -1,0 +1,50 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_property_table.h",
+"line": 79,
+"original": "ms::MkWhole(\"object.pass_index\", 0, 0, 32767),",
+"mutated": "ms::MkWhole(\"object.pass_index\", 1, 0, 32767),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_property_table.h",
+"line": 79,
+"original": "ms::MkWhole(\"object.pass_index\", 0, 0, 32767),",
+"mutated": "ms::MkWhole(\"object.pass_indexx\", 0, 0, 32767),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_property_table.h",
+"line": 79,
+"original": "ms::MkWhole(\"object.pass_index\", 0, 0, 32767),",
+"mutated": "ms::MkWhole(\"object.pass_index\", 0, 1, 32767),",
+"status": "killed",
+"round": "lower bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_property_table.h",
+"line": 79,
+"original": "ms::MkWhole(\"object.pass_index\", 0, 0, 32767),",
+"mutated": "ms::MkWhole(\"object.pass_index\", 0, -1, 32767),",
+"status": "killed",
+"round": "lower bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_property_table.h",
+"line": 79,
+"original": "ms::MkWhole(\"object.pass_index\", 0, 0, 32767),",
+"mutated": "ms::MkWhole(\"object.pass_index\", 0, 0, 32768),",
+"status": "killed",
+"round": "upper bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_property_table.h",
+"line": 79,
+"original": "ms::MkWhole(\"object.pass_index\", 0, 0, 32767),",
+"mutated": "ms::MkWhole(\"object.pass_index\", 0, 0, 32766),",
+"status": "killed",
+"round": "upper bound lowered"
+}
+]

@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_property_table.h",
+"line": 31,
+"original": "ms::MkSwitch(\"render.compact_acceleration\", false),",
+"mutated": "ms::MkSwitch(\"render.compact_acceleration\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_property_table.h",
+"line": 31,
+"original": "ms::MkSwitch(\"render.compact_acceleration\", false),",
+"mutated": "ms::MkSwitch(\"render.compact_accelerationx\", false),",
+"status": "killed",
+"round": "key renamed"
+}
+]

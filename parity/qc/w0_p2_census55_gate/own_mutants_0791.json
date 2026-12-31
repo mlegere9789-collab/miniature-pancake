@@ -1,0 +1,50 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_property_table.h",
+"line": 44,
+"original": "ms::MkWhole(\"render.motion_blur_max_pixels\", 32, 0, 2048),",
+"mutated": "ms::MkWhole(\"render.motion_blur_max_pixels\", 33, 0, 2048),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_property_table.h",
+"line": 44,
+"original": "ms::MkWhole(\"render.motion_blur_max_pixels\", 32, 0, 2048),",
+"mutated": "ms::MkWhole(\"render.motion_blur_max_pixelsx\", 32, 0, 2048),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_property_table.h",
+"line": 44,
+"original": "ms::MkWhole(\"render.motion_blur_max_pixels\", 32, 0, 2048),",
+"mutated": "ms::MkWhole(\"render.motion_blur_max_pixels\", 32, 1, 2048),",
+"status": "killed",
+"round": "lower bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_property_table.h",
+"line": 44,
+"original": "ms::MkWhole(\"render.motion_blur_max_pixels\", 32, 0, 2048),",
+"mutated": "ms::MkWhole(\"render.motion_blur_max_pixels\", 32, -1, 2048),",
+"status": "killed",
+"round": "lower bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_property_table.h",
+"line": 44,
+"original": "ms::MkWhole(\"render.motion_blur_max_pixels\", 32, 0, 2048),",
+"mutated": "ms::MkWhole(\"render.motion_blur_max_pixels\", 32, 0, 2049),",
+"status": "killed",
+"round": "upper bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_property_table.h",
+"line": 44,
+"original": "ms::MkWhole(\"render.motion_blur_max_pixels\", 32, 0, 2048),",
+"mutated": "ms::MkWhole(\"render.motion_blur_max_pixels\", 32, 0, 2047),",
+"status": "killed",
+"round": "upper bound lowered"
+}
+]

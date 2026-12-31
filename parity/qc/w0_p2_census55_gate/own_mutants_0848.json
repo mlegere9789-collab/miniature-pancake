@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_property_table.h",
+"line": 59,
+"original": "ms::MkSwitch(\"output.overwrite\", true),",
+"mutated": "ms::MkSwitch(\"output.overwrite\", false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_property_table.h",
+"line": 59,
+"original": "ms::MkSwitch(\"output.overwrite\", true),",
+"mutated": "ms::MkSwitch(\"output.overwritex\", true),",
+"status": "killed",
+"round": "key renamed"
+}
+]

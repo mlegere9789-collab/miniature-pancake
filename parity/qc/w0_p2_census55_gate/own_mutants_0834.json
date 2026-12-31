@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_property_table.h",
+"line": 55,
+"original": "ms::MkSwitch(\"output.crop_to_region\", false),",
+"mutated": "ms::MkSwitch(\"output.crop_to_region\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_property_table.h",
+"line": 55,
+"original": "ms::MkSwitch(\"output.crop_to_region\", false),",
+"mutated": "ms::MkSwitch(\"output.crop_to_regionx\", false),",
+"status": "killed",
+"round": "key renamed"
+}
+]
