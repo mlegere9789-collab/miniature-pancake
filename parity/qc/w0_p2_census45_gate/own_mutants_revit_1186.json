@@ -1,0 +1,1 @@
+[{"status": "killed (tests failed)", "desc": "FormatReal string literal %.9g -> %.10g (own mutant: the tool does not generate string-literal mutations)"}, {"status": "killed (tests failed)", "desc": "FormatReal string literal %.9g -> %.8g (own mutant)"}]

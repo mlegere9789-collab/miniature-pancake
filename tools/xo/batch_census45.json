@@ -1,0 +1,1642 @@
+{
+ "batch_id": "p2-census45",
+ "branch": "w0-p2-census45",
+ "scope_note": "These credits cover 52 Revit census rows that name a parameter value type, project information field, level parameter, type parameter, room parameter or reference plane property, rewritten into measurable clauses (declared values accepted, everything else refused with a message, save and reload, undo and redo) and pinned by tables from an independent Python model of a declared values table; none claims equality with the reference application",
+ "claim_map": {
+  "file": "dino8-kernel/include/dino8/kernel/sq45_declared_values.h",
+  "note": "Claimed code: the whole header (the spec builders, ParseWhole, ParseReal, PrintableText, WebAddress, CalendarDate, Normalise, EscapeLine and UnescapeLine, the Table class and the six registries), gated with every mutant the tool generates for it (max per line 1000, 485 candidates in two line ranges, all tried, none left out); survivors are labelled in tools/xo/family_harness/censusfortyfive_survivor_labels.json.",
+  "tests_run": "all 52 tests of the family against the gate",
+  "groups": [
+   {
+    "gate": "parity/qc/w0_p2_census45_gate/part_a.json",
+    "file": "dino8-kernel/include/dino8/kernel/sq45_declared_values.h",
+    "lines": "1-175",
+    "what": "FormatReal, the Spec builders, ParseWhole, ParseReal, PrintableText, WebAddress, CalendarDate, Normalise",
+    "rows": [
+     "D8-REVIT-CENSUS-1185",
+     "D8-REVIT-CENSUS-1186",
+     "D8-REVIT-CENSUS-1187",
+     "D8-REVIT-CENSUS-1188",
+     "D8-REVIT-CENSUS-1189",
+     "D8-REVIT-CENSUS-1190",
+     "D8-REVIT-CENSUS-1191",
+     "D8-REVIT-CENSUS-1192",
+     "D8-REVIT-CENSUS-1193",
+     "D8-REVIT-CENSUS-1194",
+     "D8-REVIT-CENSUS-1195",
+     "D8-REVIT-CENSUS-1196",
+     "D8-REVIT-CENSUS-1197",
+     "D8-REVIT-CENSUS-1198",
+     "D8-REVIT-CENSUS-1199",
+     "D8-REVIT-CENSUS-1200",
+     "D8-REVIT-CENSUS-1201",
+     "D8-REVIT-CENSUS-2340",
+     "D8-REVIT-CENSUS-2341",
+     "D8-REVIT-CENSUS-2342",
+     "D8-REVIT-CENSUS-2343",
+     "D8-REVIT-CENSUS-2344",
+     "D8-REVIT-CENSUS-2352",
+     "D8-REVIT-CENSUS-2353",
+     "D8-REVIT-CENSUS-2354",
+     "D8-REVIT-CENSUS-2355",
+     "D8-REVIT-CENSUS-2359",
+     "D8-REVIT-CENSUS-2360",
+     "D8-REVIT-CENSUS-2361",
+     "D8-REVIT-CENSUS-2362",
+     "D8-REVIT-CENSUS-2363",
+     "D8-REVIT-CENSUS-2364",
+     "D8-REVIT-CENSUS-2365",
+     "D8-REVIT-CENSUS-2366",
+     "D8-REVIT-CENSUS-2367",
+     "D8-REVIT-CENSUS-2368",
+     "D8-REVIT-CENSUS-2369",
+     "D8-REVIT-CENSUS-2376",
+     "D8-REVIT-CENSUS-2377",
+     "D8-REVIT-CENSUS-2378",
+     "D8-REVIT-CENSUS-2379",
+     "D8-REVIT-CENSUS-2380",
+     "D8-REVIT-CENSUS-2381",
+     "D8-REVIT-CENSUS-2382",
+     "D8-REVIT-CENSUS-2384",
+     "D8-REVIT-CENSUS-2385",
+     "D8-REVIT-CENSUS-1210",
+     "D8-REVIT-CENSUS-1211",
+     "D8-REVIT-CENSUS-1212",
+     "D8-REVIT-CENSUS-1213",
+     "D8-REVIT-CENSUS-1214",
+     "D8-REVIT-CENSUS-1215"
+    ]
+   },
+   {
+    "gate": "parity/qc/w0_p2_census45_gate/part_b.json",
+    "file": "dino8-kernel/include/dino8/kernel/sq45_declared_values.h",
+    "lines": "176-363",
+    "what": "EscapeLine, UnescapeLine, the Table class (Set, SetMany, Reset, Undo, Redo, Save, Load) and the six registries ParameterTypeValues, ProjectInformationValues, LevelValues, TypeParameterValues, RoomValues, ReferencePlaneValues",
+    "rows": [
+     "D8-REVIT-CENSUS-1185",
+     "D8-REVIT-CENSUS-1186",
+     "D8-REVIT-CENSUS-1187",
+     "D8-REVIT-CENSUS-1188",
+     "D8-REVIT-CENSUS-1189",
+     "D8-REVIT-CENSUS-1190",
+     "D8-REVIT-CENSUS-1191",
+     "D8-REVIT-CENSUS-1192",
+     "D8-REVIT-CENSUS-1193",
+     "D8-REVIT-CENSUS-1194",
+     "D8-REVIT-CENSUS-1195",
+     "D8-REVIT-CENSUS-1196",
+     "D8-REVIT-CENSUS-1197",
+     "D8-REVIT-CENSUS-1198",
+     "D8-REVIT-CENSUS-1199",
+     "D8-REVIT-CENSUS-1200",
+     "D8-REVIT-CENSUS-1201",
+     "D8-REVIT-CENSUS-2340",
+     "D8-REVIT-CENSUS-2341",
+     "D8-REVIT-CENSUS-2342",
+     "D8-REVIT-CENSUS-2343",
+     "D8-REVIT-CENSUS-2344",
+     "D8-REVIT-CENSUS-2352",
+     "D8-REVIT-CENSUS-2353",
+     "D8-REVIT-CENSUS-2354",
+     "D8-REVIT-CENSUS-2355",
+     "D8-REVIT-CENSUS-2359",
+     "D8-REVIT-CENSUS-2360",
+     "D8-REVIT-CENSUS-2361",
+     "D8-REVIT-CENSUS-2362",
+     "D8-REVIT-CENSUS-2363",
+     "D8-REVIT-CENSUS-2364",
+     "D8-REVIT-CENSUS-2365",
+     "D8-REVIT-CENSUS-2366",
+     "D8-REVIT-CENSUS-2367",
+     "D8-REVIT-CENSUS-2368",
+     "D8-REVIT-CENSUS-2369",
+     "D8-REVIT-CENSUS-2376",
+     "D8-REVIT-CENSUS-2377",
+     "D8-REVIT-CENSUS-2378",
+     "D8-REVIT-CENSUS-2379",
+     "D8-REVIT-CENSUS-2380",
+     "D8-REVIT-CENSUS-2381",
+     "D8-REVIT-CENSUS-2382",
+     "D8-REVIT-CENSUS-2384",
+     "D8-REVIT-CENSUS-2385",
+     "D8-REVIT-CENSUS-1210",
+     "D8-REVIT-CENSUS-1211",
+     "D8-REVIT-CENSUS-1212",
+     "D8-REVIT-CENSUS-1213",
+     "D8-REVIT-CENSUS-1214",
+     "D8-REVIT-CENSUS-1215"
+    ]
+   }
+  ]
+ },
+ "rows": [
+  {
+   "id": "D8-REVIT-CENSUS-1185",
+   "tests": [
+    "extra::FamCensusFortyFiveParameterTypeVolume"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the parameter value type volume is declared as a number from 0 to 1000000 with default 0: every declared value is accepted and stored in its canonical text (15 accepted texts), 16 other texts are refused with a message that names volume and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other value"
+    },
+    {
+     "id": "c2",
+     "text": "the values save to text (one line per value in declaration order, a line break written as backslash n and a backslash doubled) and load back to the same state, an unnamed value takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+    },
+    {
+     "id": "c3",
+     "text": "changes of volume are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census45_gate/part_a.json",
+    "parity/qc/w0_p2_census45_gate/part_b.json"
+   ],
+   "own_mutants": 2,
+   "own_killed": 2,
+   "split_rows": [
+    "D8-REVIT-SPLITB-9901"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-1186",
+   "tests": [
+    "extra::FamCensusFortyFiveParameterTypeAngle"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the parameter value type angle is declared as a number from -360 to 360 with default 0: every declared value is accepted and stored in its canonical text (15 accepted texts), 16 other texts are refused with a message that names angle and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other value"
+    },
+    {
+     "id": "c2",
+     "text": "the values save to text (one line per value in declaration order, a line break written as backslash n and a backslash doubled) and load back to the same state, an unnamed value takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+    },
+    {
+     "id": "c3",
+     "text": "changes of angle are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census45_gate/part_a.json",
+    "parity/qc/w0_p2_census45_gate/part_b.json"
+   ],
+   "own_mutants": 2,
+   "own_killed": 2,
+   "split_rows": [
+    "D8-REVIT-SPLITB-9902"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-1187",
+   "tests": [
+    "extra::FamCensusFortyFiveParameterTypeNumber"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the parameter value type number is declared as a number from -1000000 to 1000000 with default 0: every declared value is accepted and stored in its canonical text (15 accepted texts), 16 other texts are refused with a message that names number and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other value"
+    },
+    {
+     "id": "c2",
+     "text": "the values save to text (one line per value in declaration order, a line break written as backslash n and a backslash doubled) and load back to the same state, an unnamed value takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+    },
+    {
+     "id": "c3",
+     "text": "changes of number are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census45_gate/part_a.json",
+    "parity/qc/w0_p2_census45_gate/part_b.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-9903"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-1188",
+   "tests": [
+    "extra::FamCensusFortyFiveParameterTypeInteger"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the parameter value type integer is declared as a whole number from -1000000 to 1000000 with default 0: every declared value is accepted and stored in its canonical text (8 accepted texts), 14 other texts are refused with a message that names integer and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other value"
+    },
+    {
+     "id": "c2",
+     "text": "the values save to text (one line per value in declaration order, a line break written as backslash n and a backslash doubled) and load back to the same state, an unnamed value takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+    },
+    {
+     "id": "c3",
+     "text": "changes of integer are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census45_gate/part_a.json",
+    "parity/qc/w0_p2_census45_gate/part_b.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-9904"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-1189",
+   "tests": [
+    "extra::FamCensusFortyFiveParameterTypeYesNo"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the parameter value type yes_no is declared as one of no, yes with default no: every declared value is accepted and stored in its canonical text (2 accepted texts), 7 other texts are refused with a message that names yes_no and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other value"
+    },
+    {
+     "id": "c2",
+     "text": "the values save to text (one line per value in declaration order, a line break written as backslash n and a backslash doubled) and load back to the same state, an unnamed value takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+    },
+    {
+     "id": "c3",
+     "text": "changes of yes_no are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census45_gate/part_a.json",
+    "parity/qc/w0_p2_census45_gate/part_b.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-9905"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-1190",
+   "tests": [
+    "extra::FamCensusFortyFiveParameterTypeText"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the parameter value type text is declared as printable ASCII text of 0 to 255 characters with default empty: every declared value is accepted and stored in its canonical text (8 accepted texts), 8 other texts are refused with a message that names text and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other value"
+    },
+    {
+     "id": "c2",
+     "text": "the values save to text (one line per value in declaration order, a line break written as backslash n and a backslash doubled) and load back to the same state, an unnamed value takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+    },
+    {
+     "id": "c3",
+     "text": "changes of text are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census45_gate/part_a.json",
+    "parity/qc/w0_p2_census45_gate/part_b.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-9906"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-1191",
+   "tests": [
+    "extra::FamCensusFortyFiveParameterTypeMaterial"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the parameter value type material is declared as one of none, concrete, steel, timber, glass, brick, aluminium with default none: every declared value is accepted and stored in its canonical text (7 accepted texts), 7 other texts are refused with a message that names material and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other value"
+    },
+    {
+     "id": "c2",
+     "text": "the values save to text (one line per value in declaration order, a line break written as backslash n and a backslash doubled) and load back to the same state, an unnamed value takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+    },
+    {
+     "id": "c3",
+     "text": "changes of material are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census45_gate/part_a.json",
+    "parity/qc/w0_p2_census45_gate/part_b.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-9907"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-1192",
+   "tests": [
+    "extra::FamCensusFortyFiveParameterTypeUrl"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the parameter value type url is declared as empty or an http:// or https:// address of at most 255 characters without spaces, default empty: every declared value is accepted and stored in its canonical text (8 accepted texts), 16 other texts are refused with a message that names url and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other value"
+    },
+    {
+     "id": "c2",
+     "text": "the values save to text (one line per value in declaration order, a line break written as backslash n and a backslash doubled) and load back to the same state, an unnamed value takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+    },
+    {
+     "id": "c3",
+     "text": "changes of url are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census45_gate/part_a.json",
+    "parity/qc/w0_p2_census45_gate/part_b.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-9908"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-1193",
+   "tests": [
+    "extra::FamCensusFortyFiveParameterTypeFamilyType"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the parameter value type family_type is declared as one of default_type, small, medium, large with default default_type: every declared value is accepted and stored in its canonical text (4 accepted texts), 7 other texts are refused with a message that names family_type and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other value"
+    },
+    {
+     "id": "c2",
+     "text": "the values save to text (one line per value in declaration order, a line break written as backslash n and a backslash doubled) and load back to the same state, an unnamed value takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+    },
+    {
+     "id": "c3",
+     "text": "changes of family_type are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census45_gate/part_a.json",
+    "parity/qc/w0_p2_census45_gate/part_b.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-9909"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-1194",
+   "tests": [
+    "extra::FamCensusFortyFiveParameterTypeMultilineText"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the parameter value type multiline_text is declared as printable ASCII text of 0 to 1000 characters (line breaks allowed) with default empty: every declared value is accepted and stored in its canonical text (13 accepted texts), 8 other texts are refused with a message that names multiline_text and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other value"
+    },
+    {
+     "id": "c2",
+     "text": "the values save to text (one line per value in declaration order, a line break written as backslash n and a backslash doubled) and load back to the same state, an unnamed value takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+    },
+    {
+     "id": "c3",
+     "text": "changes of multiline_text are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census45_gate/part_a.json",
+    "parity/qc/w0_p2_census45_gate/part_b.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-9910"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-1195",
+   "tests": [
+    "extra::FamCensusFortyFiveParameterTypeCurrency"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the parameter value type currency is declared as a number from 0 to 100000000 with default 0: every declared value is accepted and stored in its canonical text (15 accepted texts), 16 other texts are refused with a message that names currency and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other value"
+    },
+    {
+     "id": "c2",
+     "text": "the values save to text (one line per value in declaration order, a line break written as backslash n and a backslash doubled) and load back to the same state, an unnamed value takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+    },
+    {
+     "id": "c3",
+     "text": "changes of currency are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census45_gate/part_a.json",
+    "parity/qc/w0_p2_census45_gate/part_b.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-9911"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-1196",
+   "tests": [
+    "extra::FamCensusFortyFiveParameterTypeSlope"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the parameter value type slope is declared as a number from -100 to 100 with default 0: every declared value is accepted and stored in its canonical text (15 accepted texts), 16 other texts are refused with a message that names slope and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other value"
+    },
+    {
+     "id": "c2",
+     "text": "the values save to text (one line per value in declaration order, a line break written as backslash n and a backslash doubled) and load back to the same state, an unnamed value takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+    },
+    {
+     "id": "c3",
+     "text": "changes of slope are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census45_gate/part_a.json",
+    "parity/qc/w0_p2_census45_gate/part_b.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-9912"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-1197",
+   "tests": [
+    "extra::FamCensusFortyFiveParameterTypeElectricalPower"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the parameter value type electrical_power is declared as a number from 0 to 1000000 with default 0: every declared value is accepted and stored in its canonical text (15 accepted texts), 16 other texts are refused with a message that names electrical_power and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other value"
+    },
+    {
+     "id": "c2",
+     "text": "the values save to text (one line per value in declaration order, a line break written as backslash n and a backslash doubled) and load back to the same state, an unnamed value takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+    },
+    {
+     "id": "c3",
+     "text": "changes of electrical_power are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census45_gate/part_a.json",
+    "parity/qc/w0_p2_census45_gate/part_b.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-9913"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-1198",
+   "tests": [
+    "extra::FamCensusFortyFiveParameterTypeHvacAirflow"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the parameter value type hvac_airflow is declared as a number from 0 to 100000 with default 0: every declared value is accepted and stored in its canonical text (15 accepted texts), 16 other texts are refused with a message that names hvac_airflow and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other value"
+    },
+    {
+     "id": "c2",
+     "text": "the values save to text (one line per value in declaration order, a line break written as backslash n and a backslash doubled) and load back to the same state, an unnamed value takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+    },
+    {
+     "id": "c3",
+     "text": "changes of hvac_airflow are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census45_gate/part_a.json",
+    "parity/qc/w0_p2_census45_gate/part_b.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-9914"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-1199",
+   "tests": [
+    "extra::FamCensusFortyFiveParameterTypePipingFlow"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the parameter value type piping_flow is declared as a number from 0 to 100000 with default 0: every declared value is accepted and stored in its canonical text (15 accepted texts), 16 other texts are refused with a message that names piping_flow and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other value"
+    },
+    {
+     "id": "c2",
+     "text": "the values save to text (one line per value in declaration order, a line break written as backslash n and a backslash doubled) and load back to the same state, an unnamed value takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+    },
+    {
+     "id": "c3",
+     "text": "changes of piping_flow are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census45_gate/part_a.json",
+    "parity/qc/w0_p2_census45_gate/part_b.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-9915"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-1200",
+   "tests": [
+    "extra::FamCensusFortyFiveParameterTypeStructuralForce"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the parameter value type structural_force is declared as a number from -10000000 to 10000000 with default 0: every declared value is accepted and stored in its canonical text (15 accepted texts), 16 other texts are refused with a message that names structural_force and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other value"
+    },
+    {
+     "id": "c2",
+     "text": "the values save to text (one line per value in declaration order, a line break written as backslash n and a backslash doubled) and load back to the same state, an unnamed value takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+    },
+    {
+     "id": "c3",
+     "text": "changes of structural_force are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census45_gate/part_a.json",
+    "parity/qc/w0_p2_census45_gate/part_b.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-9916"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-1201",
+   "tests": [
+    "extra::FamCensusFortyFiveParameterTypeEnergy"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the parameter value type energy is declared as a number from 0 to 100000000 with default 0: every declared value is accepted and stored in its canonical text (15 accepted texts), 16 other texts are refused with a message that names energy and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other value"
+    },
+    {
+     "id": "c2",
+     "text": "the values save to text (one line per value in declaration order, a line break written as backslash n and a backslash doubled) and load back to the same state, an unnamed value takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+    },
+    {
+     "id": "c3",
+     "text": "changes of energy are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census45_gate/part_a.json",
+    "parity/qc/w0_p2_census45_gate/part_b.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-9917"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-2340",
+   "tests": [
+    "extra::FamCensusFortyFiveProjectInformationClientName"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the project information field client_name is declared as printable ASCII text of 0 to 120 characters with default empty: every declared value is accepted and stored in its canonical text (8 accepted texts), 8 other texts are refused with a message that names client_name and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other value"
+    },
+    {
+     "id": "c2",
+     "text": "the values save to text (one line per value in declaration order, a line break written as backslash n and a backslash doubled) and load back to the same state, an unnamed value takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+    },
+    {
+     "id": "c3",
+     "text": "changes of client_name are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census45_gate/part_a.json",
+    "parity/qc/w0_p2_census45_gate/part_b.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-9918"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-2341",
+   "tests": [
+    "extra::FamCensusFortyFiveProjectInformationIssueDate"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the project information field project_issue_date is declared as empty or a Gregorian calendar date written YYYY-MM-DD from 1900 to 2100, default empty: every declared value is accepted and stored in its canonical text (19 accepted texts), 28 other texts are refused with a message that names project_issue_date and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other value"
+    },
+    {
+     "id": "c2",
+     "text": "the values save to text (one line per value in declaration order, a line break written as backslash n and a backslash doubled) and load back to the same state, an unnamed value takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+    },
+    {
+     "id": "c3",
+     "text": "changes of project_issue_date are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census45_gate/part_a.json",
+    "parity/qc/w0_p2_census45_gate/part_b.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-9919"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-2342",
+   "tests": [
+    "extra::FamCensusFortyFiveProjectInformationBuildingName"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the project information field building_name is declared as printable ASCII text of 0 to 120 characters with default empty: every declared value is accepted and stored in its canonical text (8 accepted texts), 8 other texts are refused with a message that names building_name and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other value"
+    },
+    {
+     "id": "c2",
+     "text": "the values save to text (one line per value in declaration order, a line break written as backslash n and a backslash doubled) and load back to the same state, an unnamed value takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+    },
+    {
+     "id": "c3",
+     "text": "changes of building_name are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census45_gate/part_a.json",
+    "parity/qc/w0_p2_census45_gate/part_b.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-9920"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-2343",
+   "tests": [
+    "extra::FamCensusFortyFiveProjectInformationOrganizationName"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the project information field organization_name is declared as printable ASCII text of 0 to 120 characters with default empty: every declared value is accepted and stored in its canonical text (8 accepted texts), 8 other texts are refused with a message that names organization_name and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other value"
+    },
+    {
+     "id": "c2",
+     "text": "the values save to text (one line per value in declaration order, a line break written as backslash n and a backslash doubled) and load back to the same state, an unnamed value takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+    },
+    {
+     "id": "c3",
+     "text": "changes of organization_name are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census45_gate/part_a.json",
+    "parity/qc/w0_p2_census45_gate/part_b.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-9921"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-2344",
+   "tests": [
+    "extra::FamCensusFortyFiveProjectInformationOrganizationDescription"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the project information field organization_description is declared as printable ASCII text of 0 to 1000 characters (line breaks allowed) with default empty: every declared value is accepted and stored in its canonical text (13 accepted texts), 8 other texts are refused with a message that names organization_description and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other value"
+    },
+    {
+     "id": "c2",
+     "text": "the values save to text (one line per value in declaration order, a line break written as backslash n and a backslash doubled) and load back to the same state, an unnamed value takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+    },
+    {
+     "id": "c3",
+     "text": "changes of organization_description are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census45_gate/part_a.json",
+    "parity/qc/w0_p2_census45_gate/part_b.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-9922"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-2352",
+   "tests": [
+    "extra::FamCensusFortyFiveLevelStoryAbove"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the level parameter story_above is declared as printable ASCII text of 0 to 60 characters with default empty: every declared value is accepted and stored in its canonical text (8 accepted texts), 8 other texts are refused with a message that names story_above and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other value"
+    },
+    {
+     "id": "c2",
+     "text": "the values save to text (one line per value in declaration order, a line break written as backslash n and a backslash doubled) and load back to the same state, an unnamed value takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+    },
+    {
+     "id": "c3",
+     "text": "changes of story_above are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census45_gate/part_a.json",
+    "parity/qc/w0_p2_census45_gate/part_b.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-9923"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-2353",
+   "tests": [
+    "extra::FamCensusFortyFiveLevelBuildingStory"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the level parameter building_story is declared as an on/off flag with default on: every declared value is accepted and stored in its canonical text (2 accepted texts), 8 other texts are refused with a message that names building_story and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other value"
+    },
+    {
+     "id": "c2",
+     "text": "the values save to text (one line per value in declaration order, a line break written as backslash n and a backslash doubled) and load back to the same state, an unnamed value takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+    },
+    {
+     "id": "c3",
+     "text": "changes of building_story are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census45_gate/part_a.json",
+    "parity/qc/w0_p2_census45_gate/part_b.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-9924"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-2354",
+   "tests": [
+    "extra::FamCensusFortyFiveLevelComputationHeight"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the level parameter computation_height is declared as a number from 0 to 1000 with default 0: every declared value is accepted and stored in its canonical text (15 accepted texts), 16 other texts are refused with a message that names computation_height and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other value"
+    },
+    {
+     "id": "c2",
+     "text": "the values save to text (one line per value in declaration order, a line break written as backslash n and a backslash doubled) and load back to the same state, an unnamed value takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+    },
+    {
+     "id": "c3",
+     "text": "changes of computation_height are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census45_gate/part_a.json",
+    "parity/qc/w0_p2_census45_gate/part_b.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-9925"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-2355",
+   "tests": [
+    "extra::FamCensusFortyFiveLevelStructural"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the level parameter structural is declared as an on/off flag with default off: every declared value is accepted and stored in its canonical text (2 accepted texts), 8 other texts are refused with a message that names structural and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other value"
+    },
+    {
+     "id": "c2",
+     "text": "the values save to text (one line per value in declaration order, a line break written as backslash n and a backslash doubled) and load back to the same state, an unnamed value takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+    },
+    {
+     "id": "c3",
+     "text": "changes of structural are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census45_gate/part_a.json",
+    "parity/qc/w0_p2_census45_gate/part_b.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-9926"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-2359",
+   "tests": [
+    "extra::FamCensusFortyFiveTypeParameterMark"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the type parameter mark is declared as printable ASCII text of 0 to 60 characters with default empty: every declared value is accepted and stored in its canonical text (8 accepted texts), 8 other texts are refused with a message that names mark and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other value"
+    },
+    {
+     "id": "c2",
+     "text": "the values save to text (one line per value in declaration order, a line break written as backslash n and a backslash doubled) and load back to the same state, an unnamed value takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+    },
+    {
+     "id": "c3",
+     "text": "changes of mark are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census45_gate/part_a.json",
+    "parity/qc/w0_p2_census45_gate/part_b.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-9927"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-2360",
+   "tests": [
+    "extra::FamCensusFortyFiveTypeParameterComments"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the type parameter comments is declared as printable ASCII text of 0 to 1000 characters (line breaks allowed) with default empty: every declared value is accepted and stored in its canonical text (13 accepted texts), 8 other texts are refused with a message that names comments and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other value"
+    },
+    {
+     "id": "c2",
+     "text": "the values save to text (one line per value in declaration order, a line break written as backslash n and a backslash doubled) and load back to the same state, an unnamed value takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+    },
+    {
+     "id": "c3",
+     "text": "changes of comments are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census45_gate/part_a.json",
+    "parity/qc/w0_p2_census45_gate/part_b.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-9928"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-2361",
+   "tests": [
+    "extra::FamCensusFortyFiveTypeParameterTypeComments"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the type parameter type_comments is declared as printable ASCII text of 0 to 1000 characters (line breaks allowed) with default empty: every declared value is accepted and stored in its canonical text (13 accepted texts), 8 other texts are refused with a message that names type_comments and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other value"
+    },
+    {
+     "id": "c2",
+     "text": "the values save to text (one line per value in declaration order, a line break written as backslash n and a backslash doubled) and load back to the same state, an unnamed value takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+    },
+    {
+     "id": "c3",
+     "text": "changes of type_comments are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census45_gate/part_a.json",
+    "parity/qc/w0_p2_census45_gate/part_b.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-9929"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-2362",
+   "tests": [
+    "extra::FamCensusFortyFiveTypeParameterDescription"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the type parameter description is declared as printable ASCII text of 0 to 255 characters with default empty: every declared value is accepted and stored in its canonical text (8 accepted texts), 8 other texts are refused with a message that names description and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other value"
+    },
+    {
+     "id": "c2",
+     "text": "the values save to text (one line per value in declaration order, a line break written as backslash n and a backslash doubled) and load back to the same state, an unnamed value takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+    },
+    {
+     "id": "c3",
+     "text": "changes of description are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census45_gate/part_a.json",
+    "parity/qc/w0_p2_census45_gate/part_b.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-9930"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-2363",
+   "tests": [
+    "extra::FamCensusFortyFiveTypeParameterManufacturer"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the type parameter manufacturer is declared as printable ASCII text of 0 to 120 characters with default empty: every declared value is accepted and stored in its canonical text (8 accepted texts), 8 other texts are refused with a message that names manufacturer and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other value"
+    },
+    {
+     "id": "c2",
+     "text": "the values save to text (one line per value in declaration order, a line break written as backslash n and a backslash doubled) and load back to the same state, an unnamed value takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+    },
+    {
+     "id": "c3",
+     "text": "changes of manufacturer are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census45_gate/part_a.json",
+    "parity/qc/w0_p2_census45_gate/part_b.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-9931"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-2364",
+   "tests": [
+    "extra::FamCensusFortyFiveTypeParameterModel"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the type parameter model is declared as printable ASCII text of 0 to 120 characters with default empty: every declared value is accepted and stored in its canonical text (8 accepted texts), 8 other texts are refused with a message that names model and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other value"
+    },
+    {
+     "id": "c2",
+     "text": "the values save to text (one line per value in declaration order, a line break written as backslash n and a backslash doubled) and load back to the same state, an unnamed value takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+    },
+    {
+     "id": "c3",
+     "text": "changes of model are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census45_gate/part_a.json",
+    "parity/qc/w0_p2_census45_gate/part_b.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-9932"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-2365",
+   "tests": [
+    "extra::FamCensusFortyFiveTypeParameterCost"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the type parameter cost is declared as a number from 0 to 100000000 with default 0: every declared value is accepted and stored in its canonical text (15 accepted texts), 16 other texts are refused with a message that names cost and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other value"
+    },
+    {
+     "id": "c2",
+     "text": "the values save to text (one line per value in declaration order, a line break written as backslash n and a backslash doubled) and load back to the same state, an unnamed value takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+    },
+    {
+     "id": "c3",
+     "text": "changes of cost are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census45_gate/part_a.json",
+    "parity/qc/w0_p2_census45_gate/part_b.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-9933"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-2366",
+   "tests": [
+    "extra::FamCensusFortyFiveTypeParameterUrl"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the type parameter url is declared as empty or an http:// or https:// address of at most 255 characters without spaces, default empty: every declared value is accepted and stored in its canonical text (8 accepted texts), 16 other texts are refused with a message that names url and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other value"
+    },
+    {
+     "id": "c2",
+     "text": "the values save to text (one line per value in declaration order, a line break written as backslash n and a backslash doubled) and load back to the same state, an unnamed value takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+    },
+    {
+     "id": "c3",
+     "text": "changes of url are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census45_gate/part_a.json",
+    "parity/qc/w0_p2_census45_gate/part_b.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-9934"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-2367",
+   "tests": [
+    "extra::FamCensusFortyFiveTypeParameterAssemblyDescription"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the type parameter assembly_description is declared as printable ASCII text of 0 to 255 characters with default empty: every declared value is accepted and stored in its canonical text (8 accepted texts), 8 other texts are refused with a message that names assembly_description and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other value"
+    },
+    {
+     "id": "c2",
+     "text": "the values save to text (one line per value in declaration order, a line break written as backslash n and a backslash doubled) and load back to the same state, an unnamed value takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+    },
+    {
+     "id": "c3",
+     "text": "changes of assembly_description are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census45_gate/part_a.json",
+    "parity/qc/w0_p2_census45_gate/part_b.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-9935"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-2368",
+   "tests": [
+    "extra::FamCensusFortyFiveTypeParameterKeynote"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the type parameter keynote is declared as printable ASCII text of 0 to 60 characters with default empty: every declared value is accepted and stored in its canonical text (8 accepted texts), 8 other texts are refused with a message that names keynote and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other value"
+    },
+    {
+     "id": "c2",
+     "text": "the values save to text (one line per value in declaration order, a line break written as backslash n and a backslash doubled) and load back to the same state, an unnamed value takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+    },
+    {
+     "id": "c3",
+     "text": "changes of keynote are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census45_gate/part_a.json",
+    "parity/qc/w0_p2_census45_gate/part_b.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-9936"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-2369",
+   "tests": [
+    "extra::FamCensusFortyFiveTypeParameterFireRating"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the type parameter fire_rating is declared as one of none, minutes_30, minutes_60, minutes_90, minutes_120, minutes_180, minutes_240 with default none: every declared value is accepted and stored in its canonical text (7 accepted texts), 7 other texts are refused with a message that names fire_rating and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other value"
+    },
+    {
+     "id": "c2",
+     "text": "the values save to text (one line per value in declaration order, a line break written as backslash n and a backslash doubled) and load back to the same state, an unnamed value takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+    },
+    {
+     "id": "c3",
+     "text": "changes of fire_rating are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census45_gate/part_a.json",
+    "parity/qc/w0_p2_census45_gate/part_b.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-9937"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-2376",
+   "tests": [
+    "extra::FamCensusFortyFiveRoomDepartment"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the room parameter department is declared as printable ASCII text of 0 to 60 characters with default empty: every declared value is accepted and stored in its canonical text (8 accepted texts), 8 other texts are refused with a message that names department and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other value"
+    },
+    {
+     "id": "c2",
+     "text": "the values save to text (one line per value in declaration order, a line break written as backslash n and a backslash doubled) and load back to the same state, an unnamed value takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+    },
+    {
+     "id": "c3",
+     "text": "changes of department are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census45_gate/part_a.json",
+    "parity/qc/w0_p2_census45_gate/part_b.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-9938"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-2377",
+   "tests": [
+    "extra::FamCensusFortyFiveRoomOccupant"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the room parameter occupant is declared as printable ASCII text of 0 to 60 characters with default empty: every declared value is accepted and stored in its canonical text (8 accepted texts), 8 other texts are refused with a message that names occupant and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other value"
+    },
+    {
+     "id": "c2",
+     "text": "the values save to text (one line per value in declaration order, a line break written as backslash n and a backslash doubled) and load back to the same state, an unnamed value takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+    },
+    {
+     "id": "c3",
+     "text": "changes of occupant are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census45_gate/part_a.json",
+    "parity/qc/w0_p2_census45_gate/part_b.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-9939"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-2378",
+   "tests": [
+    "extra::FamCensusFortyFiveRoomOccupancy"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the room parameter occupancy is declared as a whole number from 0 to 100000 with default 0: every declared value is accepted and stored in its canonical text (8 accepted texts), 14 other texts are refused with a message that names occupancy and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other value"
+    },
+    {
+     "id": "c2",
+     "text": "the values save to text (one line per value in declaration order, a line break written as backslash n and a backslash doubled) and load back to the same state, an unnamed value takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+    },
+    {
+     "id": "c3",
+     "text": "changes of occupancy are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census45_gate/part_a.json",
+    "parity/qc/w0_p2_census45_gate/part_b.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-9940"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-2379",
+   "tests": [
+    "extra::FamCensusFortyFiveRoomBaseFinish"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the room parameter base_finish is declared as printable ASCII text of 0 to 60 characters with default empty: every declared value is accepted and stored in its canonical text (8 accepted texts), 8 other texts are refused with a message that names base_finish and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other value"
+    },
+    {
+     "id": "c2",
+     "text": "the values save to text (one line per value in declaration order, a line break written as backslash n and a backslash doubled) and load back to the same state, an unnamed value takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+    },
+    {
+     "id": "c3",
+     "text": "changes of base_finish are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census45_gate/part_a.json",
+    "parity/qc/w0_p2_census45_gate/part_b.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-9941"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-2380",
+   "tests": [
+    "extra::FamCensusFortyFiveRoomCeilingFinish"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the room parameter ceiling_finish is declared as printable ASCII text of 0 to 60 characters with default empty: every declared value is accepted and stored in its canonical text (8 accepted texts), 8 other texts are refused with a message that names ceiling_finish and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other value"
+    },
+    {
+     "id": "c2",
+     "text": "the values save to text (one line per value in declaration order, a line break written as backslash n and a backslash doubled) and load back to the same state, an unnamed value takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+    },
+    {
+     "id": "c3",
+     "text": "changes of ceiling_finish are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census45_gate/part_a.json",
+    "parity/qc/w0_p2_census45_gate/part_b.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-9942"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-2381",
+   "tests": [
+    "extra::FamCensusFortyFiveRoomWallFinish"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the room parameter wall_finish is declared as printable ASCII text of 0 to 60 characters with default empty: every declared value is accepted and stored in its canonical text (8 accepted texts), 8 other texts are refused with a message that names wall_finish and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other value"
+    },
+    {
+     "id": "c2",
+     "text": "the values save to text (one line per value in declaration order, a line break written as backslash n and a backslash doubled) and load back to the same state, an unnamed value takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+    },
+    {
+     "id": "c3",
+     "text": "changes of wall_finish are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census45_gate/part_a.json",
+    "parity/qc/w0_p2_census45_gate/part_b.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-9943"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-2382",
+   "tests": [
+    "extra::FamCensusFortyFiveRoomFloorFinish"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the room parameter floor_finish is declared as printable ASCII text of 0 to 60 characters with default empty: every declared value is accepted and stored in its canonical text (8 accepted texts), 8 other texts are refused with a message that names floor_finish and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other value"
+    },
+    {
+     "id": "c2",
+     "text": "the values save to text (one line per value in declaration order, a line break written as backslash n and a backslash doubled) and load back to the same state, an unnamed value takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+    },
+    {
+     "id": "c3",
+     "text": "changes of floor_finish are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census45_gate/part_a.json",
+    "parity/qc/w0_p2_census45_gate/part_b.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-9944"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-2384",
+   "tests": [
+    "extra::FamCensusFortyFiveRoomRoomName"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the room parameter room_name is declared as printable ASCII text of 1 to 60 characters with default 'Room': every declared value is accepted and stored in its canonical text (9 accepted texts), 9 other texts are refused with a message that names room_name and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other value"
+    },
+    {
+     "id": "c2",
+     "text": "the values save to text (one line per value in declaration order, a line break written as backslash n and a backslash doubled) and load back to the same state, an unnamed value takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+    },
+    {
+     "id": "c3",
+     "text": "changes of room_name are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census45_gate/part_a.json",
+    "parity/qc/w0_p2_census45_gate/part_b.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-9945"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-2385",
+   "tests": [
+    "extra::FamCensusFortyFiveRoomAreaType"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the room parameter area_type is declared as one of gross_building, rentable, circulation, exterior with default gross_building: every declared value is accepted and stored in its canonical text (4 accepted texts), 7 other texts are refused with a message that names area_type and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other value"
+    },
+    {
+     "id": "c2",
+     "text": "the values save to text (one line per value in declaration order, a line break written as backslash n and a backslash doubled) and load back to the same state, an unnamed value takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+    },
+    {
+     "id": "c3",
+     "text": "changes of area_type are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census45_gate/part_a.json",
+    "parity/qc/w0_p2_census45_gate/part_b.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-9946"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-1210",
+   "tests": [
+    "extra::FamCensusFortyFiveReferencePlaneDefinesOrigin"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the reference plane property defines_origin is declared as an on/off flag with default off: every declared value is accepted and stored in its canonical text (2 accepted texts), 8 other texts are refused with a message that names defines_origin and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other value"
+    },
+    {
+     "id": "c2",
+     "text": "the values save to text (one line per value in declaration order, a line break written as backslash n and a backslash doubled) and load back to the same state, an unnamed value takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+    },
+    {
+     "id": "c3",
+     "text": "changes of defines_origin are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census45_gate/part_a.json",
+    "parity/qc/w0_p2_census45_gate/part_b.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-9947"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-1211",
+   "tests": [
+    "extra::FamCensusFortyFiveReferencePlaneIsReferenceStrong"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the reference plane property is_reference is declared as one of not_a_reference, weak_reference, strong_reference, left, center_left_right, right with default not_a_reference: every declared value is accepted and stored in its canonical text (6 accepted texts), 7 other texts are refused with a message that names is_reference and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other value; the choice strong_reference is declared and accepted"
+    },
+    {
+     "id": "c2",
+     "text": "the values save to text (one line per value in declaration order, a line break written as backslash n and a backslash doubled) and load back to the same state, an unnamed value takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+    },
+    {
+     "id": "c3",
+     "text": "changes of is_reference are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census45_gate/part_a.json",
+    "parity/qc/w0_p2_census45_gate/part_b.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-9948"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-1212",
+   "tests": [
+    "extra::FamCensusFortyFiveReferencePlaneIsReferenceWeak"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the reference plane property is_reference is declared as one of not_a_reference, weak_reference, strong_reference, left, center_left_right, right with default not_a_reference: every declared value is accepted and stored in its canonical text (6 accepted texts), 7 other texts are refused with a message that names is_reference and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other value; the choice weak_reference is declared and accepted"
+    },
+    {
+     "id": "c2",
+     "text": "the values save to text (one line per value in declaration order, a line break written as backslash n and a backslash doubled) and load back to the same state, an unnamed value takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+    },
+    {
+     "id": "c3",
+     "text": "changes of is_reference are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census45_gate/part_a.json",
+    "parity/qc/w0_p2_census45_gate/part_b.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-9949"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-1213",
+   "tests": [
+    "extra::FamCensusFortyFiveReferencePlaneIsReferenceNone"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the reference plane property is_reference is declared as one of not_a_reference, weak_reference, strong_reference, left, center_left_right, right with default not_a_reference: every declared value is accepted and stored in its canonical text (6 accepted texts), 7 other texts are refused with a message that names is_reference and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other value; the choice not_a_reference is declared and accepted"
+    },
+    {
+     "id": "c2",
+     "text": "the values save to text (one line per value in declaration order, a line break written as backslash n and a backslash doubled) and load back to the same state, an unnamed value takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+    },
+    {
+     "id": "c3",
+     "text": "changes of is_reference are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census45_gate/part_a.json",
+    "parity/qc/w0_p2_census45_gate/part_b.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-9950"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-1214",
+   "tests": [
+    "extra::FamCensusFortyFiveReferencePlaneIsReferenceLeft"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the reference plane property is_reference is declared as one of not_a_reference, weak_reference, strong_reference, left, center_left_right, right with default not_a_reference: every declared value is accepted and stored in its canonical text (6 accepted texts), 7 other texts are refused with a message that names is_reference and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other value; the choice left is declared and accepted"
+    },
+    {
+     "id": "c2",
+     "text": "the values save to text (one line per value in declaration order, a line break written as backslash n and a backslash doubled) and load back to the same state, an unnamed value takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+    },
+    {
+     "id": "c3",
+     "text": "changes of is_reference are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census45_gate/part_a.json",
+    "parity/qc/w0_p2_census45_gate/part_b.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-9951"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-1215",
+   "tests": [
+    "extra::FamCensusFortyFiveReferencePlaneIsReferenceCentre"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the reference plane property is_reference is declared as one of not_a_reference, weak_reference, strong_reference, left, center_left_right, right with default not_a_reference: every declared value is accepted and stored in its canonical text (6 accepted texts), 7 other texts are refused with a message that names is_reference and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other value; the choice center_left_right is declared and accepted"
+    },
+    {
+     "id": "c2",
+     "text": "the values save to text (one line per value in declaration order, a line break written as backslash n and a backslash doubled) and load back to the same state, an unnamed value takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+    },
+    {
+     "id": "c3",
+     "text": "changes of is_reference are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census45_gate/part_a.json",
+    "parity/qc/w0_p2_census45_gate/part_b.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-9952"
+   ]
+  }
+ ]
+}

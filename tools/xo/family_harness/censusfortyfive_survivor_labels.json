@@ -1,0 +1,245 @@
+[
+ {
+  "gate": "part_a",
+  "file": "dino8-kernel/include/dino8/kernel/sq45_declared_values.h",
+  "line": 45,
+  "operator": "literal-int",
+  "mutation": "0 -> 1",
+  "label": "equivalent",
+  "reason": "the spec builders fill every field of the record; lo, hi and multiline are read by Normalise only for the kinds that use them (Count and Real: lo and hi; Text: lo, hi and multiline; Url: hi), so a different value in a field the kind never reads changes no answer (Flag reads none of them)"
+ },
+ {
+  "gate": "part_a",
+  "file": "dino8-kernel/include/dino8/kernel/sq45_declared_values.h",
+  "line": 45,
+  "operator": "bool-literal",
+  "mutation": "false -> true",
+  "label": "equivalent",
+  "reason": "the spec builders fill every field of the record; lo, hi and multiline are read by Normalise only for the kinds that use them (Count and Real: lo and hi; Text: lo, hi and multiline; Url: hi), so a different value in a field the kind never reads changes no answer (Flag reads none of them)"
+ },
+ {
+  "gate": "part_a",
+  "file": "dino8-kernel/include/dino8/kernel/sq45_declared_values.h",
+  "line": 45,
+  "operator": "literal-int",
+  "mutation": "0 -> 1",
+  "label": "equivalent",
+  "reason": "the spec builders fill every field of the record; lo, hi and multiline are read by Normalise only for the kinds that use them (Count and Real: lo and hi; Text: lo, hi and multiline; Url: hi), so a different value in a field the kind never reads changes no answer (Flag reads none of them)"
+ },
+ {
+  "gate": "part_a",
+  "file": "dino8-kernel/include/dino8/kernel/sq45_declared_values.h",
+  "line": 47,
+  "operator": "bool-literal",
+  "mutation": "false -> true",
+  "label": "equivalent",
+  "reason": "the spec builders fill every field of the record; lo, hi and multiline are read by Normalise only for the kinds that use them (Count and Real: lo and hi; Text: lo, hi and multiline; Url: hi), so a different value in a field the kind never reads changes no answer (Count never reads multiline)"
+ },
+ {
+  "gate": "part_a",
+  "file": "dino8-kernel/include/dino8/kernel/sq45_declared_values.h",
+  "line": 49,
+  "operator": "bool-literal",
+  "mutation": "false -> true",
+  "label": "equivalent",
+  "reason": "the spec builders fill every field of the record; lo, hi and multiline are read by Normalise only for the kinds that use them (Count and Real: lo and hi; Text: lo, hi and multiline; Url: hi), so a different value in a field the kind never reads changes no answer (Real never reads multiline)"
+ },
+ {
+  "gate": "part_a",
+  "file": "dino8-kernel/include/dino8/kernel/sq45_declared_values.h",
+  "line": 51,
+  "operator": "bool-literal",
+  "mutation": "false -> true",
+  "label": "equivalent",
+  "reason": "the spec builders fill every field of the record; lo, hi and multiline are read by Normalise only for the kinds that use them (Count and Real: lo and hi; Text: lo, hi and multiline; Url: hi), so a different value in a field the kind never reads changes no answer (Choice reads none of them)"
+ },
+ {
+  "gate": "part_a",
+  "file": "dino8-kernel/include/dino8/kernel/sq45_declared_values.h",
+  "line": 51,
+  "operator": "literal-int",
+  "mutation": "0 -> 1",
+  "label": "equivalent",
+  "reason": "the spec builders fill every field of the record; lo, hi and multiline are read by Normalise only for the kinds that use them (Count and Real: lo and hi; Text: lo, hi and multiline; Url: hi), so a different value in a field the kind never reads changes no answer (Choice reads none of them)"
+ },
+ {
+  "gate": "part_a",
+  "file": "dino8-kernel/include/dino8/kernel/sq45_declared_values.h",
+  "line": 51,
+  "operator": "literal-int",
+  "mutation": "0 -> 1",
+  "label": "equivalent",
+  "reason": "the spec builders fill every field of the record; lo, hi and multiline are read by Normalise only for the kinds that use them (Count and Real: lo and hi; Text: lo, hi and multiline; Url: hi), so a different value in a field the kind never reads changes no answer (Choice reads none of them)"
+ },
+ {
+  "gate": "part_a",
+  "file": "dino8-kernel/include/dino8/kernel/sq45_declared_values.h",
+  "line": 56,
+  "operator": "bool-literal",
+  "mutation": "false -> true",
+  "label": "equivalent",
+  "reason": "the spec builders fill every field of the record; lo, hi and multiline are read by Normalise only for the kinds that use them (Count and Real: lo and hi; Text: lo, hi and multiline; Url: hi), so a different value in a field the kind never reads changes no answer (Url never reads lo or multiline)"
+ },
+ {
+  "gate": "part_a",
+  "file": "dino8-kernel/include/dino8/kernel/sq45_declared_values.h",
+  "line": 56,
+  "operator": "literal-int",
+  "mutation": "0 -> 1",
+  "label": "equivalent",
+  "reason": "the spec builders fill every field of the record; lo, hi and multiline are read by Normalise only for the kinds that use them (Count and Real: lo and hi; Text: lo, hi and multiline; Url: hi), so a different value in a field the kind never reads changes no answer (Url never reads lo or multiline)"
+ },
+ {
+  "gate": "part_a",
+  "file": "dino8-kernel/include/dino8/kernel/sq45_declared_values.h",
+  "line": 57,
+  "operator": "bool-literal",
+  "mutation": "false -> true",
+  "label": "equivalent",
+  "reason": "the spec builders fill every field of the record; lo, hi and multiline are read by Normalise only for the kinds that use them (Count and Real: lo and hi; Text: lo, hi and multiline; Url: hi), so a different value in a field the kind never reads changes no answer (Date reads none of them)"
+ },
+ {
+  "gate": "part_a",
+  "file": "dino8-kernel/include/dino8/kernel/sq45_declared_values.h",
+  "line": 57,
+  "operator": "literal-int",
+  "mutation": "0 -> 1",
+  "label": "equivalent",
+  "reason": "the spec builders fill every field of the record; lo, hi and multiline are read by Normalise only for the kinds that use them (Count and Real: lo and hi; Text: lo, hi and multiline; Url: hi), so a different value in a field the kind never reads changes no answer (Date reads none of them)"
+ },
+ {
+  "gate": "part_a",
+  "file": "dino8-kernel/include/dino8/kernel/sq45_declared_values.h",
+  "line": 57,
+  "operator": "literal-int",
+  "mutation": "0 -> 1",
+  "label": "equivalent",
+  "reason": "the spec builders fill every field of the record; lo, hi and multiline are read by Normalise only for the kinds that use them (Count and Real: lo and hi; Text: lo, hi and multiline; Url: hi), so a different value in a field the kind never reads changes no answer (Date reads none of them)"
+ },
+ {
+  "gate": "part_a",
+  "file": "dino8-kernel/include/dino8/kernel/sq45_declared_values.h",
+  "line": 106,
+  "operator": "literal-int",
+  "mutation": "0 -> 1",
+  "label": "equivalent",
+  "reason": "CalendarDate: starting the digit check at index 1 leaves index 0 unchecked; a non-digit at index 0 makes atoi of the four year characters at most 999 (leading blanks and a sign are skipped, three digits at most), which the year range check below refuses at 1900, so the answer is the same"
+ },
+ {
+  "gate": "part_a",
+  "file": "dino8-kernel/include/dino8/kernel/sq45_declared_values.h",
+  "line": 108,
+  "operator": "unary-minus",
+  "mutation": "insert unary minus before 4",
+  "label": "equivalent",
+  "reason": "CalendarDate: atoi stops at the first non-digit, and the pattern check before it guarantees a dash at index 4, so a longer or negative-length substr (the whole text, 'YYYY-' or 'YYYY-MM-DD') gives the same year"
+ },
+ {
+  "gate": "part_a",
+  "file": "dino8-kernel/include/dino8/kernel/sq45_declared_values.h",
+  "line": 108,
+  "operator": "literal-int",
+  "mutation": "4 -> 5",
+  "label": "equivalent",
+  "reason": "CalendarDate: atoi stops at the first non-digit, and the pattern check before it guarantees a dash at index 4, so a longer or negative-length substr (the whole text, 'YYYY-' or 'YYYY-MM-DD') gives the same year"
+ },
+ {
+  "gate": "part_a",
+  "file": "dino8-kernel/include/dino8/kernel/sq45_declared_values.h",
+  "line": 109,
+  "operator": "literal-int",
+  "mutation": "2 -> 3",
+  "label": "equivalent",
+  "reason": "CalendarDate: atoi stops at the first non-digit, and the pattern check guarantees a dash at index 7, so a longer substr from index 5 (three characters, or the rest of the text) gives the same month"
+ },
+ {
+  "gate": "part_a",
+  "file": "dino8-kernel/include/dino8/kernel/sq45_declared_values.h",
+  "line": 109,
+  "operator": "unary-minus",
+  "mutation": "insert unary minus before 2",
+  "label": "equivalent",
+  "reason": "CalendarDate: atoi stops at the first non-digit, and the pattern check guarantees a dash at index 7, so a longer substr from index 5 (three characters, or the rest of the text) gives the same month"
+ },
+ {
+  "gate": "part_a",
+  "file": "dino8-kernel/include/dino8/kernel/sq45_declared_values.h",
+  "line": 110,
+  "operator": "unary-minus",
+  "mutation": "insert unary minus before 2",
+  "label": "equivalent",
+  "reason": "CalendarDate: the text has exactly 10 characters, so a substr of three characters from index 8 or of the rest is clamped to the same two characters"
+ },
+ {
+  "gate": "part_a",
+  "file": "dino8-kernel/include/dino8/kernel/sq45_declared_values.h",
+  "line": 110,
+  "operator": "literal-int",
+  "mutation": "2 -> 3",
+  "label": "equivalent",
+  "reason": "CalendarDate: the text has exactly 10 characters, so a substr of three characters from index 8 or of the rest is clamped to the same two characters"
+ },
+ {
+  "gate": "part_a",
+  "file": "dino8-kernel/include/dino8/kernel/sq45_declared_values.h",
+  "line": 112,
+  "operator": "unary-minus",
+  "mutation": "insert unary minus before 4",
+  "label": "equivalent",
+  "reason": "CalendarDate: in C++ the remainder takes the sign of the dividend, so year % -4 equals year % 4 (likewise 100 and 400), and the result is only compared with 0"
+ },
+ {
+  "gate": "part_a",
+  "file": "dino8-kernel/include/dino8/kernel/sq45_declared_values.h",
+  "line": 112,
+  "operator": "unary-minus",
+  "mutation": "insert unary minus before 400",
+  "label": "equivalent",
+  "reason": "CalendarDate: in C++ the remainder takes the sign of the dividend, so year % -4 equals year % 4 (likewise 100 and 400), and the result is only compared with 0"
+ },
+ {
+  "gate": "part_a",
+  "file": "dino8-kernel/include/dino8/kernel/sq45_declared_values.h",
+  "line": 112,
+  "operator": "unary-minus",
+  "mutation": "insert unary minus before 100",
+  "label": "equivalent",
+  "reason": "CalendarDate: in C++ the remainder takes the sign of the dividend, so year % -4 equals year % 4 (likewise 100 and 400), and the result is only compared with 0"
+ },
+ {
+  "gate": "part_a",
+  "file": "dino8-kernel/include/dino8/kernel/sq45_declared_values.h",
+  "line": 126,
+  "operator": "literal-int",
+  "mutation": "0 -> 1",
+  "label": "equivalent",
+  "reason": "Normalise, Count branch: v is only read after ParseWhole returned true, and ParseWhole assigns *out on every path that returns true, so the initial value is never observed"
+ },
+ {
+  "gate": "part_a",
+  "file": "dino8-kernel/include/dino8/kernel/sq45_declared_values.h",
+  "line": 130,
+  "operator": "literal-int",
+  "mutation": "0 -> 1",
+  "label": "equivalent",
+  "reason": "Normalise, Real branch: v is only read after ParseReal returned true, and ParseReal assigns *out on every path that returns true, so the initial value is never observed"
+ },
+ {
+  "gate": "part_a",
+  "file": "dino8-kernel/include/dino8/kernel/sq45_declared_values.h",
+  "line": 167,
+  "operator": "relational",
+  "mutation": ">= -> >",
+  "label": "equivalent",
+  "reason": "UnescapeLine: when the backslash is the last character, k + 1 equals v.size(); the mutant then reads v[v.size()], which std::string defines as the terminating zero character, and that is neither a backslash nor n, so the function still returns false (the same holds for the 1 -> 0 form, where the loop condition makes k < v.size() and the next read is the terminating zero or a following character already covered by the escape check)"
+ },
+ {
+  "gate": "part_a",
+  "file": "dino8-kernel/include/dino8/kernel/sq45_declared_values.h",
+  "line": 167,
+  "operator": "literal-int",
+  "mutation": "1 -> 0",
+  "label": "equivalent",
+  "reason": "UnescapeLine: when the backslash is the last character, k + 1 equals v.size(); the mutant then reads v[v.size()], which std::string defines as the terminating zero character, and that is neither a backslash nor n, so the function still returns false (the same holds for the 1 -> 0 form, where the loop condition makes k < v.size() and the next read is the terminating zero or a following character already covered by the escape check)"
+ }
+]
