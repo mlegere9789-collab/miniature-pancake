@@ -1,7 +1,7 @@
 [
  {
   "id": "D8-REVIT-CENSUS-0015",
-  "split_id": "D8-REVIT-SPLITB-2211",
+  "split_id": "D8-REVIT-SPLITB-6830",
   "test": "extra::FamCensusSixtyOneCreateGroup",
   "program": "revit",
   "op": "the command Create Group of the element document",
@@ -30,11 +30,11 @@
    }
   ],
   "rest": "what groups do in the application (editing, nesting, ungrouping, types and properties of a group)",
-  "notes": "P2 census61 2026-12-31: test extra::FamCensusSixtyOneCreateGroup in dino8-kernel/tests/extra/fam_censussixtyone_tests.cpp, tables from tools/xo/family_harness/gen_censussixtyone.py (oracle: censussixtyone_model.py, a separately written Python model of the element kinds, the transforms by quaternion and reflection matrix and frame matrices, closed-form measures and an undo journal; traces compare the whole document after every script line); clauses c1, c2, c3, c4 all asserted; narrowed to the command Create Group of the element document, remainder in open row D8-REVIT-SPLITB-2211"
+  "notes": "P2 census61 2026-12-31: test extra::FamCensusSixtyOneCreateGroup in dino8-kernel/tests/extra/fam_censussixtyone_tests.cpp, tables from tools/xo/family_harness/gen_censussixtyone.py (oracle: censussixtyone_model.py, a separately written Python model of the element kinds, the transforms by quaternion and reflection matrix and frame matrices, closed-form measures and an undo journal; traces compare the whole document after every script line); clauses c1, c2, c3, c4 all asserted; narrowed to the command Create Group of the element document, remainder in open row D8-REVIT-SPLITB-6830"
  },
  {
   "id": "D8-REVIT-CENSUS-0520",
-  "split_id": "D8-REVIT-SPLITB-2212",
+  "split_id": "D8-REVIT-SPLITB-6831",
   "test": "extra::FamCensusSixtyOneRotateTrueNorth",
   "program": "revit",
   "op": "the command Rotate True North of the element document",
@@ -63,11 +63,11 @@
    }
   ],
   "rest": "how the reference application defines true north and the survey point, its angle display and its project location dialog",
-  "notes": "P2 census61 2026-12-31: test extra::FamCensusSixtyOneRotateTrueNorth in dino8-kernel/tests/extra/fam_censussixtyone_tests.cpp, tables from tools/xo/family_harness/gen_censussixtyone.py (oracle: censussixtyone_model.py, a separately written Python model of the element kinds, the transforms by quaternion and reflection matrix and frame matrices, closed-form measures and an undo journal; traces compare the whole document after every script line); clauses c1, c2, c3, c4 all asserted; narrowed to the command Rotate True North of the element document, remainder in open row D8-REVIT-SPLITB-2212"
+  "notes": "P2 census61 2026-12-31: test extra::FamCensusSixtyOneRotateTrueNorth in dino8-kernel/tests/extra/fam_censussixtyone_tests.cpp, tables from tools/xo/family_harness/gen_censussixtyone.py (oracle: censussixtyone_model.py, a separately written Python model of the element kinds, the transforms by quaternion and reflection matrix and frame matrices, closed-form measures and an undo journal; traces compare the whole document after every script line); clauses c1, c2, c3, c4 all asserted; narrowed to the command Rotate True North of the element document, remainder in open row D8-REVIT-SPLITB-6831"
  },
  {
   "id": "D8-REVIT-CENSUS-0521",
-  "split_id": "D8-REVIT-SPLITB-2213",
+  "split_id": "D8-REVIT-SPLITB-6832",
   "test": "extra::FamCensusSixtyOneRotateProjectNorth",
   "program": "revit",
   "op": "the command Rotate Project North of the element document",
@@ -96,11 +96,11 @@
    }
   ],
   "rest": "how the reference application defines project north, its effect on views and annotations and its own dialogs",
-  "notes": "P2 census61 2026-12-31: test extra::FamCensusSixtyOneRotateProjectNorth in dino8-kernel/tests/extra/fam_censussixtyone_tests.cpp, tables from tools/xo/family_harness/gen_censussixtyone.py (oracle: censussixtyone_model.py, a separately written Python model of the element kinds, the transforms by quaternion and reflection matrix and frame matrices, closed-form measures and an undo journal; traces compare the whole document after every script line); clauses c1, c2, c3, c4 all asserted; narrowed to the command Rotate Project North of the element document, remainder in open row D8-REVIT-SPLITB-2213"
+  "notes": "P2 census61 2026-12-31: test extra::FamCensusSixtyOneRotateProjectNorth in dino8-kernel/tests/extra/fam_censussixtyone_tests.cpp, tables from tools/xo/family_harness/gen_censussixtyone.py (oracle: censussixtyone_model.py, a separately written Python model of the element kinds, the transforms by quaternion and reflection matrix and frame matrices, closed-form measures and an undo journal; traces compare the whole document after every script line); clauses c1, c2, c3, c4 all asserted; narrowed to the command Rotate Project North of the element document, remainder in open row D8-REVIT-SPLITB-6832"
  },
  {
   "id": "D8-REVIT-CENSUS-0529",
-  "split_id": "D8-REVIT-SPLITB-2214",
+  "split_id": "D8-REVIT-SPLITB-6833",
   "test": "extra::FamCensusSixtyOneRelocateProject",
   "program": "revit",
   "op": "the command Relocate Project of the element document",
@@ -129,11 +129,11 @@
    }
   ],
   "rest": "how the reference application relocates a project relative to a survey point and shared coordinates, and its own dialogs",
-  "notes": "P2 census61 2026-12-31: test extra::FamCensusSixtyOneRelocateProject in dino8-kernel/tests/extra/fam_censussixtyone_tests.cpp, tables from tools/xo/family_harness/gen_censussixtyone.py (oracle: censussixtyone_model.py, a separately written Python model of the element kinds, the transforms by quaternion and reflection matrix and frame matrices, closed-form measures and an undo journal; traces compare the whole document after every script line); clauses c1, c2, c3, c4 all asserted; narrowed to the command Relocate Project of the element document, remainder in open row D8-REVIT-SPLITB-2214"
+  "notes": "P2 census61 2026-12-31: test extra::FamCensusSixtyOneRelocateProject in dino8-kernel/tests/extra/fam_censussixtyone_tests.cpp, tables from tools/xo/family_harness/gen_censussixtyone.py (oracle: censussixtyone_model.py, a separately written Python model of the element kinds, the transforms by quaternion and reflection matrix and frame matrices, closed-form measures and an undo journal; traces compare the whole document after every script line); clauses c1, c2, c3, c4 all asserted; narrowed to the command Relocate Project of the element document, remainder in open row D8-REVIT-SPLITB-6833"
  },
  {
   "id": "D8-REVIT-CENSUS-0533",
-  "split_id": "D8-REVIT-SPLITB-2215",
+  "split_id": "D8-REVIT-SPLITB-6834",
   "test": "extra::FamCensusSixtyOnePinProjectBasePoint",
   "program": "revit",
   "op": "the command Pin Project Base Point of the element document",
@@ -162,11 +162,11 @@
    }
   ],
   "rest": "how the reference application pins its base and survey points, the shared coordinates they define and its own warnings",
-  "notes": "P2 census61 2026-12-31: test extra::FamCensusSixtyOnePinProjectBasePoint in dino8-kernel/tests/extra/fam_censussixtyone_tests.cpp, tables from tools/xo/family_harness/gen_censussixtyone.py (oracle: censussixtyone_model.py, a separately written Python model of the element kinds, the transforms by quaternion and reflection matrix and frame matrices, closed-form measures and an undo journal; traces compare the whole document after every script line); clauses c1, c2, c3, c4 all asserted; narrowed to the command Pin Project Base Point of the element document, remainder in open row D8-REVIT-SPLITB-2215"
+  "notes": "P2 census61 2026-12-31: test extra::FamCensusSixtyOnePinProjectBasePoint in dino8-kernel/tests/extra/fam_censussixtyone_tests.cpp, tables from tools/xo/family_harness/gen_censussixtyone.py (oracle: censussixtyone_model.py, a separately written Python model of the element kinds, the transforms by quaternion and reflection matrix and frame matrices, closed-form measures and an undo journal; traces compare the whole document after every script line); clauses c1, c2, c3, c4 all asserted; narrowed to the command Pin Project Base Point of the element document, remainder in open row D8-REVIT-SPLITB-6834"
  },
  {
   "id": "D8-REVIT-CENSUS-0803",
-  "split_id": "D8-REVIT-SPLITB-2216",
+  "split_id": "D8-REVIT-SPLITB-6835",
   "test": "extra::FamCensusSixtyOneDisplaceElements",
   "program": "revit",
   "op": "the command Displace Elements of the element document",
@@ -195,11 +195,11 @@
    }
   ],
   "rest": "what the Displace Elements tool does in the application (displacement sets, path lines, view dependence and its UI)",
-  "notes": "P2 census61 2026-12-31: test extra::FamCensusSixtyOneDisplaceElements in dino8-kernel/tests/extra/fam_censussixtyone_tests.cpp, tables from tools/xo/family_harness/gen_censussixtyone.py (oracle: censussixtyone_model.py, a separately written Python model of the element kinds, the transforms by quaternion and reflection matrix and frame matrices, closed-form measures and an undo journal; traces compare the whole document after every script line); clauses c1, c2, c3, c4 all asserted; narrowed to the command Displace Elements of the element document, remainder in open row D8-REVIT-SPLITB-2216"
+  "notes": "P2 census61 2026-12-31: test extra::FamCensusSixtyOneDisplaceElements in dino8-kernel/tests/extra/fam_censussixtyone_tests.cpp, tables from tools/xo/family_harness/gen_censussixtyone.py (oracle: censussixtyone_model.py, a separately written Python model of the element kinds, the transforms by quaternion and reflection matrix and frame matrices, closed-form measures and an undo journal; traces compare the whole document after every script line); clauses c1, c2, c3, c4 all asserted; narrowed to the command Displace Elements of the element document, remainder in open row D8-REVIT-SPLITB-6835"
  },
  {
   "id": "D8-REVIT-CENSUS-0855",
-  "split_id": "D8-REVIT-SPLITB-2217",
+  "split_id": "D8-REVIT-SPLITB-6836",
   "test": "extra::FamCensusSixtyOneCopyToClipboard",
   "program": "revit",
   "op": "the command Copy to Clipboard of the element document",
@@ -228,11 +228,11 @@
    }
   ],
   "rest": "the reference application's own clipboard format, cross-document pasting and the Windows clipboard",
-  "notes": "P2 census61 2026-12-31: test extra::FamCensusSixtyOneCopyToClipboard in dino8-kernel/tests/extra/fam_censussixtyone_tests.cpp, tables from tools/xo/family_harness/gen_censussixtyone.py (oracle: censussixtyone_model.py, a separately written Python model of the element kinds, the transforms by quaternion and reflection matrix and frame matrices, closed-form measures and an undo journal; traces compare the whole document after every script line); clauses c1, c2, c3, c4 all asserted; narrowed to the command Copy to Clipboard of the element document, remainder in open row D8-REVIT-SPLITB-2217"
+  "notes": "P2 census61 2026-12-31: test extra::FamCensusSixtyOneCopyToClipboard in dino8-kernel/tests/extra/fam_censussixtyone_tests.cpp, tables from tools/xo/family_harness/gen_censussixtyone.py (oracle: censussixtyone_model.py, a separately written Python model of the element kinds, the transforms by quaternion and reflection matrix and frame matrices, closed-form measures and an undo journal; traces compare the whole document after every script line); clauses c1, c2, c3, c4 all asserted; narrowed to the command Copy to Clipboard of the element document, remainder in open row D8-REVIT-SPLITB-6836"
  },
  {
   "id": "D8-REVIT-CENSUS-0860",
-  "split_id": "D8-REVIT-SPLITB-2218",
+  "split_id": "D8-REVIT-SPLITB-6837",
   "test": "extra::FamCensusSixtyOnePasteAlignedSamePlace",
   "program": "revit",
   "op": "the command Paste Aligned: Same Place of the element document",
@@ -261,11 +261,11 @@
    }
   ],
   "rest": "the reference application's own paste placement, view relations and its Paste Aligned dialog",
-  "notes": "P2 census61 2026-12-31: test extra::FamCensusSixtyOnePasteAlignedSamePlace in dino8-kernel/tests/extra/fam_censussixtyone_tests.cpp, tables from tools/xo/family_harness/gen_censussixtyone.py (oracle: censussixtyone_model.py, a separately written Python model of the element kinds, the transforms by quaternion and reflection matrix and frame matrices, closed-form measures and an undo journal; traces compare the whole document after every script line); clauses c1, c2, c3, c4 all asserted; narrowed to the command Paste Aligned: Same Place of the element document, remainder in open row D8-REVIT-SPLITB-2218"
+  "notes": "P2 census61 2026-12-31: test extra::FamCensusSixtyOnePasteAlignedSamePlace in dino8-kernel/tests/extra/fam_censussixtyone_tests.cpp, tables from tools/xo/family_harness/gen_censussixtyone.py (oracle: censussixtyone_model.py, a separately written Python model of the element kinds, the transforms by quaternion and reflection matrix and frame matrices, closed-form measures and an undo journal; traces compare the whole document after every script line); clauses c1, c2, c3, c4 all asserted; narrowed to the command Paste Aligned: Same Place of the element document, remainder in open row D8-REVIT-SPLITB-6837"
  },
  {
   "id": "D8-REVIT-CENSUS-0861",
-  "split_id": "D8-REVIT-SPLITB-2219",
+  "split_id": "D8-REVIT-SPLITB-6838",
   "test": "extra::FamCensusSixtyOnePasteAlignedSamePickedPlace",
   "program": "revit",
   "op": "the command Paste Aligned: Same Picked Place of the element document",
@@ -294,11 +294,11 @@
    }
   ],
   "rest": "the reference application's own picked-place semantics and view-dependent alignment",
-  "notes": "P2 census61 2026-12-31: test extra::FamCensusSixtyOnePasteAlignedSamePickedPlace in dino8-kernel/tests/extra/fam_censussixtyone_tests.cpp, tables from tools/xo/family_harness/gen_censussixtyone.py (oracle: censussixtyone_model.py, a separately written Python model of the element kinds, the transforms by quaternion and reflection matrix and frame matrices, closed-form measures and an undo journal; traces compare the whole document after every script line); clauses c1, c2, c3, c4 all asserted; narrowed to the command Paste Aligned: Same Picked Place of the element document, remainder in open row D8-REVIT-SPLITB-2219"
+  "notes": "P2 census61 2026-12-31: test extra::FamCensusSixtyOnePasteAlignedSamePickedPlace in dino8-kernel/tests/extra/fam_censussixtyone_tests.cpp, tables from tools/xo/family_harness/gen_censussixtyone.py (oracle: censussixtyone_model.py, a separately written Python model of the element kinds, the transforms by quaternion and reflection matrix and frame matrices, closed-form measures and an undo journal; traces compare the whole document after every script line); clauses c1, c2, c3, c4 all asserted; narrowed to the command Paste Aligned: Same Picked Place of the element document, remainder in open row D8-REVIT-SPLITB-6838"
  },
  {
   "id": "D8-REVIT-CENSUS-0863",
-  "split_id": "D8-REVIT-SPLITB-2220",
+  "split_id": "D8-REVIT-SPLITB-6839",
   "test": "extra::FamCensusSixtyOneAlign",
   "program": "revit",
   "op": "the command Align of the element document",
@@ -323,11 +323,11 @@
    }
   ],
   "rest": "the reference application's own alignment of walls, faces and references, and its lock option",
-  "notes": "P2 census61 2026-12-31: test extra::FamCensusSixtyOneAlign in dino8-kernel/tests/extra/fam_censussixtyone_tests.cpp, tables from tools/xo/family_harness/gen_censussixtyone.py (oracle: censussixtyone_model.py, a separately written Python model of the element kinds, the transforms by quaternion and reflection matrix and frame matrices, closed-form measures and an undo journal; traces compare the whole document after every script line); clauses c1, c2, c3 all asserted; narrowed to the command Align of the element document, remainder in open row D8-REVIT-SPLITB-2220"
+  "notes": "P2 census61 2026-12-31: test extra::FamCensusSixtyOneAlign in dino8-kernel/tests/extra/fam_censussixtyone_tests.cpp, tables from tools/xo/family_harness/gen_censussixtyone.py (oracle: censussixtyone_model.py, a separately written Python model of the element kinds, the transforms by quaternion and reflection matrix and frame matrices, closed-form measures and an undo journal; traces compare the whole document after every script line); clauses c1, c2, c3 all asserted; narrowed to the command Align of the element document, remainder in open row D8-REVIT-SPLITB-6839"
  },
  {
   "id": "D8-REVIT-CENSUS-0864",
-  "split_id": "D8-REVIT-SPLITB-2221",
+  "split_id": "D8-REVIT-SPLITB-6840",
   "test": "extra::FamCensusSixtyOneAlignMultiple",
   "program": "revit",
   "op": "the option Multiple Alignment of Align",
@@ -352,11 +352,11 @@
    }
   ],
   "rest": "the reference application's own multiple alignment and prefer-face options",
-  "notes": "P2 census61 2026-12-31: test extra::FamCensusSixtyOneAlignMultiple in dino8-kernel/tests/extra/fam_censussixtyone_tests.cpp, tables from tools/xo/family_harness/gen_censussixtyone.py (oracle: censussixtyone_model.py, a separately written Python model of the element kinds, the transforms by quaternion and reflection matrix and frame matrices, closed-form measures and an undo journal; traces compare the whole document after every script line); clauses c1, c2, c3 all asserted; narrowed to the option Multiple Alignment of Align, remainder in open row D8-REVIT-SPLITB-2221"
+  "notes": "P2 census61 2026-12-31: test extra::FamCensusSixtyOneAlignMultiple in dino8-kernel/tests/extra/fam_censussixtyone_tests.cpp, tables from tools/xo/family_harness/gen_censussixtyone.py (oracle: censussixtyone_model.py, a separately written Python model of the element kinds, the transforms by quaternion and reflection matrix and frame matrices, closed-form measures and an undo journal; traces compare the whole document after every script line); clauses c1, c2, c3 all asserted; narrowed to the option Multiple Alignment of Align, remainder in open row D8-REVIT-SPLITB-6840"
  },
  {
   "id": "D8-REVIT-CENSUS-0866",
-  "split_id": "D8-REVIT-SPLITB-2222",
+  "split_id": "D8-REVIT-SPLITB-6841",
   "test": "extra::FamCensusSixtyOneOffset",
   "program": "revit",
   "op": "the command Offset of the element document",
@@ -385,11 +385,11 @@
    }
   ],
   "rest": "what the Offset tool does in the application (walls, chains, graphical mode, numeric field and the options bar), and the reference application's own results",
-  "notes": "P2 census61 2026-12-31: test extra::FamCensusSixtyOneOffset in dino8-kernel/tests/extra/fam_censussixtyone_tests.cpp, tables from tools/xo/family_harness/gen_censussixtyone.py (oracle: censussixtyone_model.py, a separately written Python model of the element kinds, the transforms by quaternion and reflection matrix and frame matrices, closed-form measures and an undo journal; traces compare the whole document after every script line); clauses c1, c2, c3, c4 all asserted; narrowed to the command Offset of the element document, remainder in open row D8-REVIT-SPLITB-2222"
+  "notes": "P2 census61 2026-12-31: test extra::FamCensusSixtyOneOffset in dino8-kernel/tests/extra/fam_censussixtyone_tests.cpp, tables from tools/xo/family_harness/gen_censussixtyone.py (oracle: censussixtyone_model.py, a separately written Python model of the element kinds, the transforms by quaternion and reflection matrix and frame matrices, closed-form measures and an undo journal; traces compare the whole document after every script line); clauses c1, c2, c3, c4 all asserted; narrowed to the command Offset of the element document, remainder in open row D8-REVIT-SPLITB-6841"
  },
  {
   "id": "D8-REVIT-CENSUS-0867",
-  "split_id": "D8-REVIT-SPLITB-2223",
+  "split_id": "D8-REVIT-SPLITB-6842",
   "test": "extra::FamCensusSixtyOneOffsetGraphical",
   "program": "revit",
   "op": "the mode Offset: Graphical of the element document",
@@ -414,11 +414,11 @@
    }
   ],
   "rest": "the reference application's own graphical offset interaction and the numeric entry field",
-  "notes": "P2 census61 2026-12-31: test extra::FamCensusSixtyOneOffsetGraphical in dino8-kernel/tests/extra/fam_censussixtyone_tests.cpp, tables from tools/xo/family_harness/gen_censussixtyone.py (oracle: censussixtyone_model.py, a separately written Python model of the element kinds, the transforms by quaternion and reflection matrix and frame matrices, closed-form measures and an undo journal; traces compare the whole document after every script line); clauses c1, c2, c3 all asserted; narrowed to the mode Offset: Graphical of the element document, remainder in open row D8-REVIT-SPLITB-2223"
+  "notes": "P2 census61 2026-12-31: test extra::FamCensusSixtyOneOffsetGraphical in dino8-kernel/tests/extra/fam_censussixtyone_tests.cpp, tables from tools/xo/family_harness/gen_censussixtyone.py (oracle: censussixtyone_model.py, a separately written Python model of the element kinds, the transforms by quaternion and reflection matrix and frame matrices, closed-form measures and an undo journal; traces compare the whole document after every script line); clauses c1, c2, c3 all asserted; narrowed to the mode Offset: Graphical of the element document, remainder in open row D8-REVIT-SPLITB-6842"
  },
  {
   "id": "D8-REVIT-CENSUS-0872",
-  "split_id": "D8-REVIT-SPLITB-2224",
+  "split_id": "D8-REVIT-SPLITB-6843",
   "test": "extra::FamCensusSixtyOneMove",
   "program": "revit",
   "op": "the command Move of the element document",
@@ -447,11 +447,11 @@
    }
   ],
   "rest": "what the Move tool does in the application (its UI, constraints, joins, hosted elements and the reference application's own results)",
-  "notes": "P2 census61 2026-12-31: test extra::FamCensusSixtyOneMove in dino8-kernel/tests/extra/fam_censussixtyone_tests.cpp, tables from tools/xo/family_harness/gen_censussixtyone.py (oracle: censussixtyone_model.py, a separately written Python model of the element kinds, the transforms by quaternion and reflection matrix and frame matrices, closed-form measures and an undo journal; traces compare the whole document after every script line); clauses c1, c2, c3, c4 all asserted; narrowed to the command Move of the element document, remainder in open row D8-REVIT-SPLITB-2224"
+  "notes": "P2 census61 2026-12-31: test extra::FamCensusSixtyOneMove in dino8-kernel/tests/extra/fam_censussixtyone_tests.cpp, tables from tools/xo/family_harness/gen_censussixtyone.py (oracle: censussixtyone_model.py, a separately written Python model of the element kinds, the transforms by quaternion and reflection matrix and frame matrices, closed-form measures and an undo journal; traces compare the whole document after every script line); clauses c1, c2, c3, c4 all asserted; narrowed to the command Move of the element document, remainder in open row D8-REVIT-SPLITB-6843"
  },
  {
   "id": "D8-REVIT-CENSUS-0875",
-  "split_id": "D8-REVIT-SPLITB-2225",
+  "split_id": "D8-REVIT-SPLITB-6844",
   "test": "extra::FamCensusSixtyOneCopy",
   "program": "revit",
   "op": "the command Copy of the element document",
@@ -480,11 +480,11 @@
    }
   ],
   "rest": "what the Copy tool does in the application (its UI, the multiple option, hosted elements and the reference application's own results)",
-  "notes": "P2 census61 2026-12-31: test extra::FamCensusSixtyOneCopy in dino8-kernel/tests/extra/fam_censussixtyone_tests.cpp, tables from tools/xo/family_harness/gen_censussixtyone.py (oracle: censussixtyone_model.py, a separately written Python model of the element kinds, the transforms by quaternion and reflection matrix and frame matrices, closed-form measures and an undo journal; traces compare the whole document after every script line); clauses c1, c2, c3, c4 all asserted; narrowed to the command Copy of the element document, remainder in open row D8-REVIT-SPLITB-2225"
+  "notes": "P2 census61 2026-12-31: test extra::FamCensusSixtyOneCopy in dino8-kernel/tests/extra/fam_censussixtyone_tests.cpp, tables from tools/xo/family_harness/gen_censussixtyone.py (oracle: censussixtyone_model.py, a separately written Python model of the element kinds, the transforms by quaternion and reflection matrix and frame matrices, closed-form measures and an undo journal; traces compare the whole document after every script line); clauses c1, c2, c3, c4 all asserted; narrowed to the command Copy of the element document, remainder in open row D8-REVIT-SPLITB-6844"
  },
  {
   "id": "D8-REVIT-CENSUS-0884",
-  "split_id": "D8-REVIT-SPLITB-2226",
+  "split_id": "D8-REVIT-SPLITB-6845",
   "test": "extra::FamCensusSixtyOneArrayGroupAndAssociate",
   "program": "revit",
   "op": "the Group and Associate option of Array",
@@ -517,11 +517,11 @@
    }
   ],
   "rest": "the reference application's own group, association and numbering behaviour of arrays",
-  "notes": "P2 census61 2026-12-31: test extra::FamCensusSixtyOneArrayGroupAndAssociate in dino8-kernel/tests/extra/fam_censussixtyone_tests.cpp, tables from tools/xo/family_harness/gen_censussixtyone.py (oracle: censussixtyone_model.py, a separately written Python model of the element kinds, the transforms by quaternion and reflection matrix and frame matrices, closed-form measures and an undo journal; traces compare the whole document after every script line); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the Group and Associate option of Array, remainder in open row D8-REVIT-SPLITB-2226"
+  "notes": "P2 census61 2026-12-31: test extra::FamCensusSixtyOneArrayGroupAndAssociate in dino8-kernel/tests/extra/fam_censussixtyone_tests.cpp, tables from tools/xo/family_harness/gen_censussixtyone.py (oracle: censussixtyone_model.py, a separately written Python model of the element kinds, the transforms by quaternion and reflection matrix and frame matrices, closed-form measures and an undo journal; traces compare the whole document after every script line); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the Group and Associate option of Array, remainder in open row D8-REVIT-SPLITB-6845"
  },
  {
   "id": "D8-REVIT-CENSUS-0889",
-  "split_id": "D8-REVIT-SPLITB-2227",
+  "split_id": "D8-REVIT-SPLITB-6846",
   "test": "extra::FamCensusSixtyOneArrayConstrain",
   "program": "revit",
   "op": "the Constrain option of Array",
@@ -546,11 +546,11 @@
    }
   ],
   "rest": "the reference application's own constraint behaviour on arrays and the options bar",
-  "notes": "P2 census61 2026-12-31: test extra::FamCensusSixtyOneArrayConstrain in dino8-kernel/tests/extra/fam_censussixtyone_tests.cpp, tables from tools/xo/family_harness/gen_censussixtyone.py (oracle: censussixtyone_model.py, a separately written Python model of the element kinds, the transforms by quaternion and reflection matrix and frame matrices, closed-form measures and an undo journal; traces compare the whole document after every script line); clauses c1, c2, c3 all asserted; narrowed to the Constrain option of Array, remainder in open row D8-REVIT-SPLITB-2227"
+  "notes": "P2 census61 2026-12-31: test extra::FamCensusSixtyOneArrayConstrain in dino8-kernel/tests/extra/fam_censussixtyone_tests.cpp, tables from tools/xo/family_harness/gen_censussixtyone.py (oracle: censussixtyone_model.py, a separately written Python model of the element kinds, the transforms by quaternion and reflection matrix and frame matrices, closed-form measures and an undo journal; traces compare the whole document after every script line); clauses c1, c2, c3 all asserted; narrowed to the Constrain option of Array, remainder in open row D8-REVIT-SPLITB-6846"
  },
  {
   "id": "D8-REVIT-CENSUS-0891",
-  "split_id": "D8-REVIT-SPLITB-2228",
+  "split_id": "D8-REVIT-SPLITB-6847",
   "test": "extra::FamCensusSixtyOneScaleGraphical",
   "program": "revit",
   "op": "the mode Scale: Graphical of the element document",
@@ -575,11 +575,11 @@
    }
   ],
   "rest": "the reference application's own graphical scale interaction (pick order, view scaling), and the scaling of host and type parameters",
-  "notes": "P2 census61 2026-12-31: test extra::FamCensusSixtyOneScaleGraphical in dino8-kernel/tests/extra/fam_censussixtyone_tests.cpp, tables from tools/xo/family_harness/gen_censussixtyone.py (oracle: censussixtyone_model.py, a separately written Python model of the element kinds, the transforms by quaternion and reflection matrix and frame matrices, closed-form measures and an undo journal; traces compare the whole document after every script line); clauses c1, c2, c3 all asserted; narrowed to the mode Scale: Graphical of the element document, remainder in open row D8-REVIT-SPLITB-2228"
+  "notes": "P2 census61 2026-12-31: test extra::FamCensusSixtyOneScaleGraphical in dino8-kernel/tests/extra/fam_censussixtyone_tests.cpp, tables from tools/xo/family_harness/gen_censussixtyone.py (oracle: censussixtyone_model.py, a separately written Python model of the element kinds, the transforms by quaternion and reflection matrix and frame matrices, closed-form measures and an undo journal; traces compare the whole document after every script line); clauses c1, c2, c3 all asserted; narrowed to the mode Scale: Graphical of the element document, remainder in open row D8-REVIT-SPLITB-6847"
  },
  {
   "id": "D8-REVIT-CENSUS-0893",
-  "split_id": "D8-REVIT-SPLITB-2229",
+  "split_id": "D8-REVIT-SPLITB-6848",
   "test": "extra::FamCensusSixtyOnePin",
   "program": "revit",
   "op": "the command Pin of the element document",
@@ -604,11 +604,11 @@
    }
   ],
   "rest": "the reference application's own pin symbol, its warnings and the elements it pins automatically",
-  "notes": "P2 census61 2026-12-31: test extra::FamCensusSixtyOnePin in dino8-kernel/tests/extra/fam_censussixtyone_tests.cpp, tables from tools/xo/family_harness/gen_censussixtyone.py (oracle: censussixtyone_model.py, a separately written Python model of the element kinds, the transforms by quaternion and reflection matrix and frame matrices, closed-form measures and an undo journal; traces compare the whole document after every script line); clauses c1, c2, c3 all asserted; narrowed to the command Pin of the element document, remainder in open row D8-REVIT-SPLITB-2229"
+  "notes": "P2 census61 2026-12-31: test extra::FamCensusSixtyOnePin in dino8-kernel/tests/extra/fam_censussixtyone_tests.cpp, tables from tools/xo/family_harness/gen_censussixtyone.py (oracle: censussixtyone_model.py, a separately written Python model of the element kinds, the transforms by quaternion and reflection matrix and frame matrices, closed-form measures and an undo journal; traces compare the whole document after every script line); clauses c1, c2, c3 all asserted; narrowed to the command Pin of the element document, remainder in open row D8-REVIT-SPLITB-6848"
  },
  {
   "id": "D8-REVIT-CENSUS-0894",
-  "split_id": "D8-REVIT-SPLITB-2230",
+  "split_id": "D8-REVIT-SPLITB-6849",
   "test": "extra::FamCensusSixtyOneUnpin",
   "program": "revit",
   "op": "the command Unpin of the element document",
@@ -633,11 +633,11 @@
    }
   ],
   "rest": "the reference application's own unpin warnings and its behaviour for elements pinned by other commands",
-  "notes": "P2 census61 2026-12-31: test extra::FamCensusSixtyOneUnpin in dino8-kernel/tests/extra/fam_censussixtyone_tests.cpp, tables from tools/xo/family_harness/gen_censussixtyone.py (oracle: censussixtyone_model.py, a separately written Python model of the element kinds, the transforms by quaternion and reflection matrix and frame matrices, closed-form measures and an undo journal; traces compare the whole document after every script line); clauses c1, c2, c3 all asserted; narrowed to the command Unpin of the element document, remainder in open row D8-REVIT-SPLITB-2230"
+  "notes": "P2 census61 2026-12-31: test extra::FamCensusSixtyOneUnpin in dino8-kernel/tests/extra/fam_censussixtyone_tests.cpp, tables from tools/xo/family_harness/gen_censussixtyone.py (oracle: censussixtyone_model.py, a separately written Python model of the element kinds, the transforms by quaternion and reflection matrix and frame matrices, closed-form measures and an undo journal; traces compare the whole document after every script line); clauses c1, c2, c3 all asserted; narrowed to the command Unpin of the element document, remainder in open row D8-REVIT-SPLITB-6849"
  },
  {
   "id": "D8-REVIT-CENSUS-0895",
-  "split_id": "D8-REVIT-SPLITB-2231",
+  "split_id": "D8-REVIT-SPLITB-6850",
   "test": "extra::FamCensusSixtyOneDelete",
   "program": "revit",
   "op": "the command Delete of the element document",
@@ -666,11 +666,11 @@
    }
   ],
   "rest": "what the Delete command does in the application (dependents, hosted elements, warnings and the clipboard), and the reference application's own results",
-  "notes": "P2 census61 2026-12-31: test extra::FamCensusSixtyOneDelete in dino8-kernel/tests/extra/fam_censussixtyone_tests.cpp, tables from tools/xo/family_harness/gen_censussixtyone.py (oracle: censussixtyone_model.py, a separately written Python model of the element kinds, the transforms by quaternion and reflection matrix and frame matrices, closed-form measures and an undo journal; traces compare the whole document after every script line); clauses c1, c2, c3, c4 all asserted; narrowed to the command Delete of the element document, remainder in open row D8-REVIT-SPLITB-2231"
+  "notes": "P2 census61 2026-12-31: test extra::FamCensusSixtyOneDelete in dino8-kernel/tests/extra/fam_censussixtyone_tests.cpp, tables from tools/xo/family_harness/gen_censussixtyone.py (oracle: censussixtyone_model.py, a separately written Python model of the element kinds, the transforms by quaternion and reflection matrix and frame matrices, closed-form measures and an undo journal; traces compare the whole document after every script line); clauses c1, c2, c3, c4 all asserted; narrowed to the command Delete of the element document, remainder in open row D8-REVIT-SPLITB-6850"
  },
  {
   "id": "D8-REVIT-CENSUS-0919",
-  "split_id": "D8-REVIT-SPLITB-2232",
+  "split_id": "D8-REVIT-SPLITB-6851",
   "test": "extra::FamCensusSixtyOneConstrain",
   "program": "revit",
   "op": "the Constrain option of Move, Copy and Array",
@@ -699,11 +699,11 @@
    }
   ],
   "rest": "the reference application's own constraint behaviour (orthogonal to the view or to element axes), the cursor feedback and the option's key shortcuts",
-  "notes": "P2 census61 2026-12-31: test extra::FamCensusSixtyOneConstrain in dino8-kernel/tests/extra/fam_censussixtyone_tests.cpp, tables from tools/xo/family_harness/gen_censussixtyone.py (oracle: censussixtyone_model.py, a separately written Python model of the element kinds, the transforms by quaternion and reflection matrix and frame matrices, closed-form measures and an undo journal; traces compare the whole document after every script line); clauses c1, c2, c3, c4 all asserted; narrowed to the Constrain option of Move, Copy and Array, remainder in open row D8-REVIT-SPLITB-2232"
+  "notes": "P2 census61 2026-12-31: test extra::FamCensusSixtyOneConstrain in dino8-kernel/tests/extra/fam_censussixtyone_tests.cpp, tables from tools/xo/family_harness/gen_censussixtyone.py (oracle: censussixtyone_model.py, a separately written Python model of the element kinds, the transforms by quaternion and reflection matrix and frame matrices, closed-form measures and an undo journal; traces compare the whole document after every script line); clauses c1, c2, c3, c4 all asserted; narrowed to the Constrain option of Move, Copy and Array, remainder in open row D8-REVIT-SPLITB-6851"
  },
  {
   "id": "D8-REVIT-CENSUS-0921",
-  "split_id": "D8-REVIT-SPLITB-2233",
+  "split_id": "D8-REVIT-SPLITB-6852",
   "test": "extra::FamCensusSixtyOneMultiple",
   "program": "revit",
   "op": "the Multiple option of Copy",
@@ -728,11 +728,11 @@
    }
   ],
   "rest": "the reference application's own dialog, preview and limits of the Multiple option",
-  "notes": "P2 census61 2026-12-31: test extra::FamCensusSixtyOneMultiple in dino8-kernel/tests/extra/fam_censussixtyone_tests.cpp, tables from tools/xo/family_harness/gen_censussixtyone.py (oracle: censussixtyone_model.py, a separately written Python model of the element kinds, the transforms by quaternion and reflection matrix and frame matrices, closed-form measures and an undo journal; traces compare the whole document after every script line); clauses c1, c2, c3 all asserted; narrowed to the Multiple option of Copy, remainder in open row D8-REVIT-SPLITB-2233"
+  "notes": "P2 census61 2026-12-31: test extra::FamCensusSixtyOneMultiple in dino8-kernel/tests/extra/fam_censussixtyone_tests.cpp, tables from tools/xo/family_harness/gen_censussixtyone.py (oracle: censussixtyone_model.py, a separately written Python model of the element kinds, the transforms by quaternion and reflection matrix and frame matrices, closed-form measures and an undo journal; traces compare the whole document after every script line); clauses c1, c2, c3 all asserted; narrowed to the Multiple option of Copy, remainder in open row D8-REVIT-SPLITB-6852"
  },
  {
   "id": "D8-REVIT-CENSUS-1544",
-  "split_id": "D8-REVIT-SPLITB-2234",
+  "split_id": "D8-REVIT-SPLITB-6853",
   "test": "extra::FamCensusSixtyOnePointByCartesianCoordinates",
   "program": "revit",
   "op": "the element kind point of the element document (arguments at)",
@@ -769,11 +769,11 @@
    }
   ],
   "rest": "what Point.ByCartesianCoordinates does in the application (its own geometry, host rules, family types and parameters), the reference application's own argument checks and results, and its own file format",
-  "notes": "P2 census61 2026-12-31: test extra::FamCensusSixtyOnePointByCartesianCoordinates in dino8-kernel/tests/extra/fam_censussixtyone_tests.cpp, tables from tools/xo/family_harness/gen_censussixtyone.py (oracle: censussixtyone_model.py, a separately written Python model of the element kinds, the transforms by quaternion and reflection matrix and frame matrices, closed-form measures and an undo journal; traces compare the whole document after every script line); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the element kind point of the element document (arguments at), remainder in open row D8-REVIT-SPLITB-2234"
+  "notes": "P2 census61 2026-12-31: test extra::FamCensusSixtyOnePointByCartesianCoordinates in dino8-kernel/tests/extra/fam_censussixtyone_tests.cpp, tables from tools/xo/family_harness/gen_censussixtyone.py (oracle: censussixtyone_model.py, a separately written Python model of the element kinds, the transforms by quaternion and reflection matrix and frame matrices, closed-form measures and an undo journal; traces compare the whole document after every script line); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the element kind point of the element document (arguments at), remainder in open row D8-REVIT-SPLITB-6853"
  },
  {
   "id": "D8-REVIT-CENSUS-1554",
-  "split_id": "D8-REVIT-SPLITB-2235",
+  "split_id": "D8-REVIT-SPLITB-6854",
   "test": "extra::FamCensusSixtyOneLineByStartPointEndPoint",
   "program": "revit",
   "op": "the element kind line of the element document (arguments a, b)",
@@ -810,11 +810,11 @@
    }
   ],
   "rest": "what Line.ByStartPointEndPoint does in the application (its own geometry, host rules, family types and parameters), the reference application's own argument checks and results, and its own file format",
-  "notes": "P2 census61 2026-12-31: test extra::FamCensusSixtyOneLineByStartPointEndPoint in dino8-kernel/tests/extra/fam_censussixtyone_tests.cpp, tables from tools/xo/family_harness/gen_censussixtyone.py (oracle: censussixtyone_model.py, a separately written Python model of the element kinds, the transforms by quaternion and reflection matrix and frame matrices, closed-form measures and an undo journal; traces compare the whole document after every script line); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the element kind line of the element document (arguments a, b), remainder in open row D8-REVIT-SPLITB-2235"
+  "notes": "P2 census61 2026-12-31: test extra::FamCensusSixtyOneLineByStartPointEndPoint in dino8-kernel/tests/extra/fam_censussixtyone_tests.cpp, tables from tools/xo/family_harness/gen_censussixtyone.py (oracle: censussixtyone_model.py, a separately written Python model of the element kinds, the transforms by quaternion and reflection matrix and frame matrices, closed-form measures and an undo journal; traces compare the whole document after every script line); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the element kind line of the element document (arguments a, b), remainder in open row D8-REVIT-SPLITB-6854"
  },
  {
   "id": "D8-REVIT-CENSUS-1561",
-  "split_id": "D8-REVIT-SPLITB-2236",
+  "split_id": "D8-REVIT-SPLITB-6855",
   "test": "extra::FamCensusSixtyOneArcByCenterPointRadiusAngle",
   "program": "revit",
   "op": "the element kind arc_sweep of the element document (arguments centre, radius, start, sweep)",
@@ -851,11 +851,11 @@
    }
   ],
   "rest": "what Arc.ByCenterPointRadiusAngle does in the application (its own geometry, host rules, family types and parameters), the reference application's own argument checks and results, and its own file format",
-  "notes": "P2 census61 2026-12-31: test extra::FamCensusSixtyOneArcByCenterPointRadiusAngle in dino8-kernel/tests/extra/fam_censussixtyone_tests.cpp, tables from tools/xo/family_harness/gen_censussixtyone.py (oracle: censussixtyone_model.py, a separately written Python model of the element kinds, the transforms by quaternion and reflection matrix and frame matrices, closed-form measures and an undo journal; traces compare the whole document after every script line); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the element kind arc_sweep of the element document (arguments centre, radius, start, sweep), remainder in open row D8-REVIT-SPLITB-2236"
+  "notes": "P2 census61 2026-12-31: test extra::FamCensusSixtyOneArcByCenterPointRadiusAngle in dino8-kernel/tests/extra/fam_censussixtyone_tests.cpp, tables from tools/xo/family_harness/gen_censussixtyone.py (oracle: censussixtyone_model.py, a separately written Python model of the element kinds, the transforms by quaternion and reflection matrix and frame matrices, closed-form measures and an undo journal; traces compare the whole document after every script line); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the element kind arc_sweep of the element document (arguments centre, radius, start, sweep), remainder in open row D8-REVIT-SPLITB-6855"
  },
  {
   "id": "D8-REVIT-CENSUS-1564",
-  "split_id": "D8-REVIT-SPLITB-2237",
+  "split_id": "D8-REVIT-SPLITB-6856",
   "test": "extra::FamCensusSixtyOneCircleByCenterPointRadius",
   "program": "revit",
   "op": "the element kind circle of the element document (arguments centre, radius)",
@@ -892,11 +892,11 @@
    }
   ],
   "rest": "what Circle.ByCenterPointRadius does in the application (its own geometry, host rules, family types and parameters), the reference application's own argument checks and results, and its own file format",
-  "notes": "P2 census61 2026-12-31: test extra::FamCensusSixtyOneCircleByCenterPointRadius in dino8-kernel/tests/extra/fam_censussixtyone_tests.cpp, tables from tools/xo/family_harness/gen_censussixtyone.py (oracle: censussixtyone_model.py, a separately written Python model of the element kinds, the transforms by quaternion and reflection matrix and frame matrices, closed-form measures and an undo journal; traces compare the whole document after every script line); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the element kind circle of the element document (arguments centre, radius), remainder in open row D8-REVIT-SPLITB-2237"
+  "notes": "P2 census61 2026-12-31: test extra::FamCensusSixtyOneCircleByCenterPointRadius in dino8-kernel/tests/extra/fam_censussixtyone_tests.cpp, tables from tools/xo/family_harness/gen_censussixtyone.py (oracle: censussixtyone_model.py, a separately written Python model of the element kinds, the transforms by quaternion and reflection matrix and frame matrices, closed-form measures and an undo journal; traces compare the whole document after every script line); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the element kind circle of the element document (arguments centre, radius), remainder in open row D8-REVIT-SPLITB-6856"
  },
  {
   "id": "D8-REVIT-CENSUS-1566",
-  "split_id": "D8-REVIT-SPLITB-2238",
+  "split_id": "D8-REVIT-SPLITB-6857",
   "test": "extra::FamCensusSixtyOneCircleByThreePoints",
   "program": "revit",
   "op": "the element kind circle_three of the element document (arguments a, b, c)",
@@ -933,11 +933,11 @@
    }
   ],
   "rest": "what Circle.ByThreePoints does in the application (its own geometry, host rules, family types and parameters), the reference application's own argument checks and results, and its own file format",
-  "notes": "P2 census61 2026-12-31: test extra::FamCensusSixtyOneCircleByThreePoints in dino8-kernel/tests/extra/fam_censussixtyone_tests.cpp, tables from tools/xo/family_harness/gen_censussixtyone.py (oracle: censussixtyone_model.py, a separately written Python model of the element kinds, the transforms by quaternion and reflection matrix and frame matrices, closed-form measures and an undo journal; traces compare the whole document after every script line); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the element kind circle_three of the element document (arguments a, b, c), remainder in open row D8-REVIT-SPLITB-2238"
+  "notes": "P2 census61 2026-12-31: test extra::FamCensusSixtyOneCircleByThreePoints in dino8-kernel/tests/extra/fam_censussixtyone_tests.cpp, tables from tools/xo/family_harness/gen_censussixtyone.py (oracle: censussixtyone_model.py, a separately written Python model of the element kinds, the transforms by quaternion and reflection matrix and frame matrices, closed-form measures and an undo journal; traces compare the whole document after every script line); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the element kind circle_three of the element document (arguments a, b, c), remainder in open row D8-REVIT-SPLITB-6857"
  },
  {
   "id": "D8-REVIT-CENSUS-1575",
-  "split_id": "D8-REVIT-SPLITB-2239",
+  "split_id": "D8-REVIT-SPLITB-6858",
   "test": "extra::FamCensusSixtyOnePolyCurveByPoints",
   "program": "revit",
   "op": "the element kind polycurve of the element document (arguments points)",
@@ -974,11 +974,11 @@
    }
   ],
   "rest": "what PolyCurve.ByPoints does in the application (its own geometry, host rules, family types and parameters), the reference application's own argument checks and results, and its own file format",
-  "notes": "P2 census61 2026-12-31: test extra::FamCensusSixtyOnePolyCurveByPoints in dino8-kernel/tests/extra/fam_censussixtyone_tests.cpp, tables from tools/xo/family_harness/gen_censussixtyone.py (oracle: censussixtyone_model.py, a separately written Python model of the element kinds, the transforms by quaternion and reflection matrix and frame matrices, closed-form measures and an undo journal; traces compare the whole document after every script line); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the element kind polycurve of the element document (arguments points), remainder in open row D8-REVIT-SPLITB-2239"
+  "notes": "P2 census61 2026-12-31: test extra::FamCensusSixtyOnePolyCurveByPoints in dino8-kernel/tests/extra/fam_censussixtyone_tests.cpp, tables from tools/xo/family_harness/gen_censussixtyone.py (oracle: censussixtyone_model.py, a separately written Python model of the element kinds, the transforms by quaternion and reflection matrix and frame matrices, closed-form measures and an undo journal; traces compare the whole document after every script line); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the element kind polycurve of the element document (arguments points), remainder in open row D8-REVIT-SPLITB-6858"
  },
  {
   "id": "D8-REVIT-CENSUS-1580",
-  "split_id": "D8-REVIT-SPLITB-2240",
+  "split_id": "D8-REVIT-SPLITB-6859",
   "test": "extra::FamCensusSixtyOnePolygonRegularPolygon",
   "program": "revit",
   "op": "the element kind polygon_regular of the element document (arguments centre, radius, count)",
@@ -1015,11 +1015,11 @@
    }
   ],
   "rest": "what Polygon.RegularPolygon does in the application (its own geometry, host rules, family types and parameters), the reference application's own argument checks and results, and its own file format",
-  "notes": "P2 census61 2026-12-31: test extra::FamCensusSixtyOnePolygonRegularPolygon in dino8-kernel/tests/extra/fam_censussixtyone_tests.cpp, tables from tools/xo/family_harness/gen_censussixtyone.py (oracle: censussixtyone_model.py, a separately written Python model of the element kinds, the transforms by quaternion and reflection matrix and frame matrices, closed-form measures and an undo journal; traces compare the whole document after every script line); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the element kind polygon_regular of the element document (arguments centre, radius, count), remainder in open row D8-REVIT-SPLITB-2240"
+  "notes": "P2 census61 2026-12-31: test extra::FamCensusSixtyOnePolygonRegularPolygon in dino8-kernel/tests/extra/fam_censussixtyone_tests.cpp, tables from tools/xo/family_harness/gen_censussixtyone.py (oracle: censussixtyone_model.py, a separately written Python model of the element kinds, the transforms by quaternion and reflection matrix and frame matrices, closed-form measures and an undo journal; traces compare the whole document after every script line); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the element kind polygon_regular of the element document (arguments centre, radius, count), remainder in open row D8-REVIT-SPLITB-6859"
  },
  {
   "id": "D8-REVIT-CENSUS-1582",
-  "split_id": "D8-REVIT-SPLITB-2241",
+  "split_id": "D8-REVIT-SPLITB-6860",
   "test": "extra::FamCensusSixtyOneRectangleByCornerPoints",
   "program": "revit",
   "op": "the element kind rectangle of the element document (arguments a, b)",
@@ -1056,11 +1056,11 @@
    }
   ],
   "rest": "what Rectangle.ByCornerPoints does in the application (its own geometry, host rules, family types and parameters), the reference application's own argument checks and results, and its own file format",
-  "notes": "P2 census61 2026-12-31: test extra::FamCensusSixtyOneRectangleByCornerPoints in dino8-kernel/tests/extra/fam_censussixtyone_tests.cpp, tables from tools/xo/family_harness/gen_censussixtyone.py (oracle: censussixtyone_model.py, a separately written Python model of the element kinds, the transforms by quaternion and reflection matrix and frame matrices, closed-form measures and an undo journal; traces compare the whole document after every script line); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the element kind rectangle of the element document (arguments a, b), remainder in open row D8-REVIT-SPLITB-2241"
+  "notes": "P2 census61 2026-12-31: test extra::FamCensusSixtyOneRectangleByCornerPoints in dino8-kernel/tests/extra/fam_censussixtyone_tests.cpp, tables from tools/xo/family_harness/gen_censussixtyone.py (oracle: censussixtyone_model.py, a separately written Python model of the element kinds, the transforms by quaternion and reflection matrix and frame matrices, closed-form measures and an undo journal; traces compare the whole document after every script line); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the element kind rectangle of the element document (arguments a, b), remainder in open row D8-REVIT-SPLITB-6860"
  },
  {
   "id": "D8-REVIT-CENSUS-1642",
-  "split_id": "D8-REVIT-SPLITB-2242",
+  "split_id": "D8-REVIT-SPLITB-6861",
   "test": "extra::FamCensusSixtyOneCuboidByLengths",
   "program": "revit",
   "op": "the element kind cuboid of the element document (arguments origin, lx, ly, lz)",
@@ -1097,11 +1097,11 @@
    }
   ],
   "rest": "what Cuboid.ByLengths does in the application (its own geometry, host rules, family types and parameters), the reference application's own argument checks and results, and its own file format",
-  "notes": "P2 census61 2026-12-31: test extra::FamCensusSixtyOneCuboidByLengths in dino8-kernel/tests/extra/fam_censussixtyone_tests.cpp, tables from tools/xo/family_harness/gen_censussixtyone.py (oracle: censussixtyone_model.py, a separately written Python model of the element kinds, the transforms by quaternion and reflection matrix and frame matrices, closed-form measures and an undo journal; traces compare the whole document after every script line); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the element kind cuboid of the element document (arguments origin, lx, ly, lz), remainder in open row D8-REVIT-SPLITB-2242"
+  "notes": "P2 census61 2026-12-31: test extra::FamCensusSixtyOneCuboidByLengths in dino8-kernel/tests/extra/fam_censussixtyone_tests.cpp, tables from tools/xo/family_harness/gen_censussixtyone.py (oracle: censussixtyone_model.py, a separately written Python model of the element kinds, the transforms by quaternion and reflection matrix and frame matrices, closed-form measures and an undo journal; traces compare the whole document after every script line); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the element kind cuboid of the element document (arguments origin, lx, ly, lz), remainder in open row D8-REVIT-SPLITB-6861"
  },
  {
   "id": "D8-REVIT-CENSUS-1643",
-  "split_id": "D8-REVIT-SPLITB-2243",
+  "split_id": "D8-REVIT-SPLITB-6862",
   "test": "extra::FamCensusSixtyOneCuboidByCorners",
   "program": "revit",
   "op": "the element kind cuboid_corners of the element document (arguments a, b)",
@@ -1138,11 +1138,11 @@
    }
   ],
   "rest": "what Cuboid.ByCorners does in the application (its own geometry, host rules, family types and parameters), the reference application's own argument checks and results, and its own file format",
-  "notes": "P2 census61 2026-12-31: test extra::FamCensusSixtyOneCuboidByCorners in dino8-kernel/tests/extra/fam_censussixtyone_tests.cpp, tables from tools/xo/family_harness/gen_censussixtyone.py (oracle: censussixtyone_model.py, a separately written Python model of the element kinds, the transforms by quaternion and reflection matrix and frame matrices, closed-form measures and an undo journal; traces compare the whole document after every script line); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the element kind cuboid_corners of the element document (arguments a, b), remainder in open row D8-REVIT-SPLITB-2243"
+  "notes": "P2 census61 2026-12-31: test extra::FamCensusSixtyOneCuboidByCorners in dino8-kernel/tests/extra/fam_censussixtyone_tests.cpp, tables from tools/xo/family_harness/gen_censussixtyone.py (oracle: censussixtyone_model.py, a separately written Python model of the element kinds, the transforms by quaternion and reflection matrix and frame matrices, closed-form measures and an undo journal; traces compare the whole document after every script line); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the element kind cuboid_corners of the element document (arguments a, b), remainder in open row D8-REVIT-SPLITB-6862"
  },
  {
   "id": "D8-REVIT-CENSUS-1644",
-  "split_id": "D8-REVIT-SPLITB-2244",
+  "split_id": "D8-REVIT-SPLITB-6863",
   "test": "extra::FamCensusSixtyOneCylinderByRadiusHeight",
   "program": "revit",
   "op": "the element kind cylinder of the element document (arguments base, radius, height)",
@@ -1179,11 +1179,11 @@
    }
   ],
   "rest": "what Cylinder.ByRadiusHeight does in the application (its own geometry, host rules, family types and parameters), the reference application's own argument checks and results, and its own file format",
-  "notes": "P2 census61 2026-12-31: test extra::FamCensusSixtyOneCylinderByRadiusHeight in dino8-kernel/tests/extra/fam_censussixtyone_tests.cpp, tables from tools/xo/family_harness/gen_censussixtyone.py (oracle: censussixtyone_model.py, a separately written Python model of the element kinds, the transforms by quaternion and reflection matrix and frame matrices, closed-form measures and an undo journal; traces compare the whole document after every script line); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the element kind cylinder of the element document (arguments base, radius, height), remainder in open row D8-REVIT-SPLITB-2244"
+  "notes": "P2 census61 2026-12-31: test extra::FamCensusSixtyOneCylinderByRadiusHeight in dino8-kernel/tests/extra/fam_censussixtyone_tests.cpp, tables from tools/xo/family_harness/gen_censussixtyone.py (oracle: censussixtyone_model.py, a separately written Python model of the element kinds, the transforms by quaternion and reflection matrix and frame matrices, closed-form measures and an undo journal; traces compare the whole document after every script line); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the element kind cylinder of the element document (arguments base, radius, height), remainder in open row D8-REVIT-SPLITB-6863"
  },
  {
   "id": "D8-REVIT-CENSUS-1648",
-  "split_id": "D8-REVIT-SPLITB-2245",
+  "split_id": "D8-REVIT-SPLITB-6864",
   "test": "extra::FamCensusSixtyOneSphereByCenterPointRadius",
   "program": "revit",
   "op": "the element kind sphere of the element document (arguments centre, radius)",
@@ -1220,11 +1220,11 @@
    }
   ],
   "rest": "what Sphere.ByCenterPointRadius does in the application (its own geometry, host rules, family types and parameters), the reference application's own argument checks and results, and its own file format",
-  "notes": "P2 census61 2026-12-31: test extra::FamCensusSixtyOneSphereByCenterPointRadius in dino8-kernel/tests/extra/fam_censussixtyone_tests.cpp, tables from tools/xo/family_harness/gen_censussixtyone.py (oracle: censussixtyone_model.py, a separately written Python model of the element kinds, the transforms by quaternion and reflection matrix and frame matrices, closed-form measures and an undo journal; traces compare the whole document after every script line); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the element kind sphere of the element document (arguments centre, radius), remainder in open row D8-REVIT-SPLITB-2245"
+  "notes": "P2 census61 2026-12-31: test extra::FamCensusSixtyOneSphereByCenterPointRadius in dino8-kernel/tests/extra/fam_censussixtyone_tests.cpp, tables from tools/xo/family_harness/gen_censussixtyone.py (oracle: censussixtyone_model.py, a separately written Python model of the element kinds, the transforms by quaternion and reflection matrix and frame matrices, closed-form measures and an undo journal; traces compare the whole document after every script line); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the element kind sphere of the element document (arguments centre, radius), remainder in open row D8-REVIT-SPLITB-6864"
  },
  {
   "id": "D8-REVIT-CENSUS-1649",
-  "split_id": "D8-REVIT-SPLITB-2246",
+  "split_id": "D8-REVIT-SPLITB-6865",
   "test": "extra::FamCensusSixtyOneGeometryTranslate",
   "program": "revit",
   "op": "the command Geometry.Translate on the element document",
@@ -1249,11 +1249,11 @@
    }
   ],
   "rest": "what the Geometry.Translate node does in the application (types of geometry it accepts, its input lists and its outputs)",
-  "notes": "P2 census61 2026-12-31: test extra::FamCensusSixtyOneGeometryTranslate in dino8-kernel/tests/extra/fam_censussixtyone_tests.cpp, tables from tools/xo/family_harness/gen_censussixtyone.py (oracle: censussixtyone_model.py, a separately written Python model of the element kinds, the transforms by quaternion and reflection matrix and frame matrices, closed-form measures and an undo journal; traces compare the whole document after every script line); clauses c1, c2, c3 all asserted; narrowed to the command Geometry.Translate on the element document, remainder in open row D8-REVIT-SPLITB-2246"
+  "notes": "P2 census61 2026-12-31: test extra::FamCensusSixtyOneGeometryTranslate in dino8-kernel/tests/extra/fam_censussixtyone_tests.cpp, tables from tools/xo/family_harness/gen_censussixtyone.py (oracle: censussixtyone_model.py, a separately written Python model of the element kinds, the transforms by quaternion and reflection matrix and frame matrices, closed-form measures and an undo journal; traces compare the whole document after every script line); clauses c1, c2, c3 all asserted; narrowed to the command Geometry.Translate on the element document, remainder in open row D8-REVIT-SPLITB-6865"
  },
  {
   "id": "D8-REVIT-CENSUS-1650",
-  "split_id": "D8-REVIT-SPLITB-2247",
+  "split_id": "D8-REVIT-SPLITB-6866",
   "test": "extra::FamCensusSixtyOneGeometryRotate",
   "program": "revit",
   "op": "the command Geometry.Rotate on the element document",
@@ -1282,11 +1282,11 @@
    }
   ],
   "rest": "what the Geometry.Rotate node does in the application (its input conventions and the geometry types it accepts)",
-  "notes": "P2 census61 2026-12-31: test extra::FamCensusSixtyOneGeometryRotate in dino8-kernel/tests/extra/fam_censussixtyone_tests.cpp, tables from tools/xo/family_harness/gen_censussixtyone.py (oracle: censussixtyone_model.py, a separately written Python model of the element kinds, the transforms by quaternion and reflection matrix and frame matrices, closed-form measures and an undo journal; traces compare the whole document after every script line); clauses c1, c2, c3, c4 all asserted; narrowed to the command Geometry.Rotate on the element document, remainder in open row D8-REVIT-SPLITB-2247"
+  "notes": "P2 census61 2026-12-31: test extra::FamCensusSixtyOneGeometryRotate in dino8-kernel/tests/extra/fam_censussixtyone_tests.cpp, tables from tools/xo/family_harness/gen_censussixtyone.py (oracle: censussixtyone_model.py, a separately written Python model of the element kinds, the transforms by quaternion and reflection matrix and frame matrices, closed-form measures and an undo journal; traces compare the whole document after every script line); clauses c1, c2, c3, c4 all asserted; narrowed to the command Geometry.Rotate on the element document, remainder in open row D8-REVIT-SPLITB-6866"
  },
  {
   "id": "D8-REVIT-CENSUS-1651",
-  "split_id": "D8-REVIT-SPLITB-2248",
+  "split_id": "D8-REVIT-SPLITB-6867",
   "test": "extra::FamCensusSixtyOneGeometryScale",
   "program": "revit",
   "op": "the command Geometry.Scale on the element document",
@@ -1315,11 +1315,11 @@
    }
   ],
   "rest": "what the Geometry.Scale node does in the application (non-uniform scaling, scaling of solids and surfaces, the node's own types)",
-  "notes": "P2 census61 2026-12-31: test extra::FamCensusSixtyOneGeometryScale in dino8-kernel/tests/extra/fam_censussixtyone_tests.cpp, tables from tools/xo/family_harness/gen_censussixtyone.py (oracle: censussixtyone_model.py, a separately written Python model of the element kinds, the transforms by quaternion and reflection matrix and frame matrices, closed-form measures and an undo journal; traces compare the whole document after every script line); clauses c1, c2, c3, c4 all asserted; narrowed to the command Geometry.Scale on the element document, remainder in open row D8-REVIT-SPLITB-2248"
+  "notes": "P2 census61 2026-12-31: test extra::FamCensusSixtyOneGeometryScale in dino8-kernel/tests/extra/fam_censussixtyone_tests.cpp, tables from tools/xo/family_harness/gen_censussixtyone.py (oracle: censussixtyone_model.py, a separately written Python model of the element kinds, the transforms by quaternion and reflection matrix and frame matrices, closed-form measures and an undo journal; traces compare the whole document after every script line); clauses c1, c2, c3, c4 all asserted; narrowed to the command Geometry.Scale on the element document, remainder in open row D8-REVIT-SPLITB-6867"
  },
  {
   "id": "D8-REVIT-CENSUS-1652",
-  "split_id": "D8-REVIT-SPLITB-2249",
+  "split_id": "D8-REVIT-SPLITB-6868",
   "test": "extra::FamCensusSixtyOneGeometryMirror",
   "program": "revit",
   "op": "the command Geometry.Mirror on the element document",
@@ -1344,11 +1344,11 @@
    }
   ],
   "rest": "what the Geometry.Mirror node does in the application (plane types, orientation of mirrored solids)",
-  "notes": "P2 census61 2026-12-31: test extra::FamCensusSixtyOneGeometryMirror in dino8-kernel/tests/extra/fam_censussixtyone_tests.cpp, tables from tools/xo/family_harness/gen_censussixtyone.py (oracle: censussixtyone_model.py, a separately written Python model of the element kinds, the transforms by quaternion and reflection matrix and frame matrices, closed-form measures and an undo journal; traces compare the whole document after every script line); clauses c1, c2, c3 all asserted; narrowed to the command Geometry.Mirror on the element document, remainder in open row D8-REVIT-SPLITB-2249"
+  "notes": "P2 census61 2026-12-31: test extra::FamCensusSixtyOneGeometryMirror in dino8-kernel/tests/extra/fam_censussixtyone_tests.cpp, tables from tools/xo/family_harness/gen_censussixtyone.py (oracle: censussixtyone_model.py, a separately written Python model of the element kinds, the transforms by quaternion and reflection matrix and frame matrices, closed-form measures and an undo journal; traces compare the whole document after every script line); clauses c1, c2, c3 all asserted; narrowed to the command Geometry.Mirror on the element document, remainder in open row D8-REVIT-SPLITB-6868"
  },
  {
   "id": "D8-REVIT-CENSUS-1653",
-  "split_id": "D8-REVIT-SPLITB-2250",
+  "split_id": "D8-REVIT-SPLITB-6869",
   "test": "extra::FamCensusSixtyOneGeometryTransform",
   "program": "revit",
   "op": "the command Geometry.Transform on the element document",
@@ -1373,11 +1373,11 @@
    }
   ],
   "rest": "what the Geometry.Transform node does in the application (its coordinate system type, handedness and non-orthogonal systems)",
-  "notes": "P2 census61 2026-12-31: test extra::FamCensusSixtyOneGeometryTransform in dino8-kernel/tests/extra/fam_censussixtyone_tests.cpp, tables from tools/xo/family_harness/gen_censussixtyone.py (oracle: censussixtyone_model.py, a separately written Python model of the element kinds, the transforms by quaternion and reflection matrix and frame matrices, closed-form measures and an undo journal; traces compare the whole document after every script line); clauses c1, c2, c3 all asserted; narrowed to the command Geometry.Transform on the element document, remainder in open row D8-REVIT-SPLITB-2250"
+  "notes": "P2 census61 2026-12-31: test extra::FamCensusSixtyOneGeometryTransform in dino8-kernel/tests/extra/fam_censussixtyone_tests.cpp, tables from tools/xo/family_harness/gen_censussixtyone.py (oracle: censussixtyone_model.py, a separately written Python model of the element kinds, the transforms by quaternion and reflection matrix and frame matrices, closed-form measures and an undo journal; traces compare the whole document after every script line); clauses c1, c2, c3 all asserted; narrowed to the command Geometry.Transform on the element document, remainder in open row D8-REVIT-SPLITB-6869"
  },
  {
   "id": "D8-REVIT-CENSUS-1666",
-  "split_id": "D8-REVIT-SPLITB-2251",
+  "split_id": "D8-REVIT-SPLITB-6870",
   "test": "extra::FamCensusSixtyOneVectorByCoordinates",
   "program": "revit",
   "op": "the element kind vector_xyz of the element document (arguments x, y, z)",
@@ -1410,11 +1410,11 @@
    }
   ],
   "rest": "what Vector.ByCoordinates does in the application (its own geometry, host rules, family types and parameters), the reference application's own argument checks and results, and its own file format",
-  "notes": "P2 census61 2026-12-31: test extra::FamCensusSixtyOneVectorByCoordinates in dino8-kernel/tests/extra/fam_censussixtyone_tests.cpp, tables from tools/xo/family_harness/gen_censussixtyone.py (oracle: censussixtyone_model.py, a separately written Python model of the element kinds, the transforms by quaternion and reflection matrix and frame matrices, closed-form measures and an undo journal; traces compare the whole document after every script line); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the element kind vector_xyz of the element document (arguments x, y, z), remainder in open row D8-REVIT-SPLITB-2251"
+  "notes": "P2 census61 2026-12-31: test extra::FamCensusSixtyOneVectorByCoordinates in dino8-kernel/tests/extra/fam_censussixtyone_tests.cpp, tables from tools/xo/family_harness/gen_censussixtyone.py (oracle: censussixtyone_model.py, a separately written Python model of the element kinds, the transforms by quaternion and reflection matrix and frame matrices, closed-form measures and an undo journal; traces compare the whole document after every script line); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the element kind vector_xyz of the element document (arguments x, y, z), remainder in open row D8-REVIT-SPLITB-6870"
  },
  {
   "id": "D8-REVIT-CENSUS-1667",
-  "split_id": "D8-REVIT-SPLITB-2252",
+  "split_id": "D8-REVIT-SPLITB-6871",
   "test": "extra::FamCensusSixtyOneVectorByTwoPoints",
   "program": "revit",
   "op": "the element kind vector_two of the element document (arguments a, b)",
@@ -1451,11 +1451,11 @@
    }
   ],
   "rest": "what Vector.ByTwoPoints does in the application (its own geometry, host rules, family types and parameters), the reference application's own argument checks and results, and its own file format",
-  "notes": "P2 census61 2026-12-31: test extra::FamCensusSixtyOneVectorByTwoPoints in dino8-kernel/tests/extra/fam_censussixtyone_tests.cpp, tables from tools/xo/family_harness/gen_censussixtyone.py (oracle: censussixtyone_model.py, a separately written Python model of the element kinds, the transforms by quaternion and reflection matrix and frame matrices, closed-form measures and an undo journal; traces compare the whole document after every script line); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the element kind vector_two of the element document (arguments a, b), remainder in open row D8-REVIT-SPLITB-2252"
+  "notes": "P2 census61 2026-12-31: test extra::FamCensusSixtyOneVectorByTwoPoints in dino8-kernel/tests/extra/fam_censussixtyone_tests.cpp, tables from tools/xo/family_harness/gen_censussixtyone.py (oracle: censussixtyone_model.py, a separately written Python model of the element kinds, the transforms by quaternion and reflection matrix and frame matrices, closed-form measures and an undo journal; traces compare the whole document after every script line); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the element kind vector_two of the element document (arguments a, b), remainder in open row D8-REVIT-SPLITB-6871"
  },
  {
   "id": "D8-REVIT-CENSUS-1695",
-  "split_id": "D8-REVIT-SPLITB-2253",
+  "split_id": "D8-REVIT-SPLITB-6872",
   "test": "extra::FamCensusSixtyOneBoundingBoxByCorners",
   "program": "revit",
   "op": "the element kind bbox of the element document (arguments a, b)",
@@ -1492,11 +1492,11 @@
    }
   ],
   "rest": "what BoundingBox.ByCorners does in the application (its own geometry, host rules, family types and parameters), the reference application's own argument checks and results, and its own file format",
-  "notes": "P2 census61 2026-12-31: test extra::FamCensusSixtyOneBoundingBoxByCorners in dino8-kernel/tests/extra/fam_censussixtyone_tests.cpp, tables from tools/xo/family_harness/gen_censussixtyone.py (oracle: censussixtyone_model.py, a separately written Python model of the element kinds, the transforms by quaternion and reflection matrix and frame matrices, closed-form measures and an undo journal; traces compare the whole document after every script line); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the element kind bbox of the element document (arguments a, b), remainder in open row D8-REVIT-SPLITB-2253"
+  "notes": "P2 census61 2026-12-31: test extra::FamCensusSixtyOneBoundingBoxByCorners in dino8-kernel/tests/extra/fam_censussixtyone_tests.cpp, tables from tools/xo/family_harness/gen_censussixtyone.py (oracle: censussixtyone_model.py, a separately written Python model of the element kinds, the transforms by quaternion and reflection matrix and frame matrices, closed-form measures and an undo journal; traces compare the whole document after every script line); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the element kind bbox of the element document (arguments a, b), remainder in open row D8-REVIT-SPLITB-6872"
  },
  {
   "id": "D8-REVIT-CENSUS-1699",
-  "split_id": "D8-REVIT-SPLITB-2254",
+  "split_id": "D8-REVIT-SPLITB-6873",
   "test": "extra::FamCensusSixtyOneUVByCoordinates",
   "program": "revit",
   "op": "the element kind uv of the element document (arguments u, v)",
@@ -1529,11 +1529,11 @@
    }
   ],
   "rest": "what UV.ByCoordinates does in the application (its own geometry, host rules, family types and parameters), the reference application's own argument checks and results, and its own file format",
-  "notes": "P2 census61 2026-12-31: test extra::FamCensusSixtyOneUVByCoordinates in dino8-kernel/tests/extra/fam_censussixtyone_tests.cpp, tables from tools/xo/family_harness/gen_censussixtyone.py (oracle: censussixtyone_model.py, a separately written Python model of the element kinds, the transforms by quaternion and reflection matrix and frame matrices, closed-form measures and an undo journal; traces compare the whole document after every script line); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the element kind uv of the element document (arguments u, v), remainder in open row D8-REVIT-SPLITB-2254"
+  "notes": "P2 census61 2026-12-31: test extra::FamCensusSixtyOneUVByCoordinates in dino8-kernel/tests/extra/fam_censussixtyone_tests.cpp, tables from tools/xo/family_harness/gen_censussixtyone.py (oracle: censussixtyone_model.py, a separately written Python model of the element kinds, the transforms by quaternion and reflection matrix and frame matrices, closed-form measures and an undo journal; traces compare the whole document after every script line); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the element kind uv of the element document (arguments u, v), remainder in open row D8-REVIT-SPLITB-6873"
  },
  {
   "id": "D8-REVIT-CENSUS-1723",
-  "split_id": "D8-REVIT-SPLITB-2255",
+  "split_id": "D8-REVIT-SPLITB-6874",
   "test": "extra::FamCensusSixtyOneColorByARGB",
   "program": "revit",
   "op": "the element kind color_argb of the element document (arguments a, r, g, b)",
@@ -1566,11 +1566,11 @@
    }
   ],
   "rest": "what Color.ByARGB does in the application (its own geometry, host rules, family types and parameters), the reference application's own argument checks and results, and its own file format",
-  "notes": "P2 census61 2026-12-31: test extra::FamCensusSixtyOneColorByARGB in dino8-kernel/tests/extra/fam_censussixtyone_tests.cpp, tables from tools/xo/family_harness/gen_censussixtyone.py (oracle: censussixtyone_model.py, a separately written Python model of the element kinds, the transforms by quaternion and reflection matrix and frame matrices, closed-form measures and an undo journal; traces compare the whole document after every script line); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the element kind color_argb of the element document (arguments a, r, g, b), remainder in open row D8-REVIT-SPLITB-2255"
+  "notes": "P2 census61 2026-12-31: test extra::FamCensusSixtyOneColorByARGB in dino8-kernel/tests/extra/fam_censussixtyone_tests.cpp, tables from tools/xo/family_harness/gen_censussixtyone.py (oracle: censussixtyone_model.py, a separately written Python model of the element kinds, the transforms by quaternion and reflection matrix and frame matrices, closed-form measures and an undo journal; traces compare the whole document after every script line); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the element kind color_argb of the element document (arguments a, r, g, b), remainder in open row D8-REVIT-SPLITB-6874"
  },
  {
   "id": "D8-REVIT-CENSUS-1786",
-  "split_id": "D8-REVIT-SPLITB-2256",
+  "split_id": "D8-REVIT-SPLITB-6875",
   "test": "extra::FamCensusSixtyOneWallByCurveAndHeight",
   "program": "revit",
   "op": "the element kind wall_height of the element document (arguments a, b, height)",
@@ -1607,11 +1607,11 @@
    }
   ],
   "rest": "what Wall.ByCurveAndHeight does in the application (its own geometry, host rules, family types and parameters), the reference application's own argument checks and results, and its own file format",
-  "notes": "P2 census61 2026-12-31: test extra::FamCensusSixtyOneWallByCurveAndHeight in dino8-kernel/tests/extra/fam_censussixtyone_tests.cpp, tables from tools/xo/family_harness/gen_censussixtyone.py (oracle: censussixtyone_model.py, a separately written Python model of the element kinds, the transforms by quaternion and reflection matrix and frame matrices, closed-form measures and an undo journal; traces compare the whole document after every script line); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the element kind wall_height of the element document (arguments a, b, height), remainder in open row D8-REVIT-SPLITB-2256"
+  "notes": "P2 census61 2026-12-31: test extra::FamCensusSixtyOneWallByCurveAndHeight in dino8-kernel/tests/extra/fam_censussixtyone_tests.cpp, tables from tools/xo/family_harness/gen_censussixtyone.py (oracle: censussixtyone_model.py, a separately written Python model of the element kinds, the transforms by quaternion and reflection matrix and frame matrices, closed-form measures and an undo journal; traces compare the whole document after every script line); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the element kind wall_height of the element document (arguments a, b, height), remainder in open row D8-REVIT-SPLITB-6875"
  },
  {
   "id": "D8-REVIT-CENSUS-1787",
-  "split_id": "D8-REVIT-SPLITB-2257",
+  "split_id": "D8-REVIT-SPLITB-6876",
   "test": "extra::FamCensusSixtyOneWallByCurveAndLevels",
   "program": "revit",
   "op": "the element kind wall_levels of the element document (arguments a, b, base, top)",
@@ -1648,11 +1648,11 @@
    }
   ],
   "rest": "what Wall.ByCurveAndLevels does in the application (its own geometry, host rules, family types and parameters), the reference application's own argument checks and results, and its own file format",
-  "notes": "P2 census61 2026-12-31: test extra::FamCensusSixtyOneWallByCurveAndLevels in dino8-kernel/tests/extra/fam_censussixtyone_tests.cpp, tables from tools/xo/family_harness/gen_censussixtyone.py (oracle: censussixtyone_model.py, a separately written Python model of the element kinds, the transforms by quaternion and reflection matrix and frame matrices, closed-form measures and an undo journal; traces compare the whole document after every script line); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the element kind wall_levels of the element document (arguments a, b, base, top), remainder in open row D8-REVIT-SPLITB-2257"
+  "notes": "P2 census61 2026-12-31: test extra::FamCensusSixtyOneWallByCurveAndLevels in dino8-kernel/tests/extra/fam_censussixtyone_tests.cpp, tables from tools/xo/family_harness/gen_censussixtyone.py (oracle: censussixtyone_model.py, a separately written Python model of the element kinds, the transforms by quaternion and reflection matrix and frame matrices, closed-form measures and an undo journal; traces compare the whole document after every script line); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the element kind wall_levels of the element document (arguments a, b, base, top), remainder in open row D8-REVIT-SPLITB-6876"
  },
  {
   "id": "D8-REVIT-CENSUS-1788",
-  "split_id": "D8-REVIT-SPLITB-2258",
+  "split_id": "D8-REVIT-SPLITB-6877",
   "test": "extra::FamCensusSixtyOneFloorByOutlineTypeAndLevel",
   "program": "revit",
   "op": "the element kind floor_outline of the element document (arguments outline, thickness)",
@@ -1689,11 +1689,11 @@
    }
   ],
   "rest": "what Floor.ByOutlineTypeAndLevel does in the application (its own geometry, host rules, family types and parameters), the reference application's own argument checks and results, and its own file format",
-  "notes": "P2 census61 2026-12-31: test extra::FamCensusSixtyOneFloorByOutlineTypeAndLevel in dino8-kernel/tests/extra/fam_censussixtyone_tests.cpp, tables from tools/xo/family_harness/gen_censussixtyone.py (oracle: censussixtyone_model.py, a separately written Python model of the element kinds, the transforms by quaternion and reflection matrix and frame matrices, closed-form measures and an undo journal; traces compare the whole document after every script line); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the element kind floor_outline of the element document (arguments outline, thickness), remainder in open row D8-REVIT-SPLITB-2258"
+  "notes": "P2 census61 2026-12-31: test extra::FamCensusSixtyOneFloorByOutlineTypeAndLevel in dino8-kernel/tests/extra/fam_censussixtyone_tests.cpp, tables from tools/xo/family_harness/gen_censussixtyone.py (oracle: censussixtyone_model.py, a separately written Python model of the element kinds, the transforms by quaternion and reflection matrix and frame matrices, closed-form measures and an undo journal; traces compare the whole document after every script line); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the element kind floor_outline of the element document (arguments outline, thickness), remainder in open row D8-REVIT-SPLITB-6877"
  },
  {
   "id": "D8-REVIT-CENSUS-1789",
-  "split_id": "D8-REVIT-SPLITB-2259",
+  "split_id": "D8-REVIT-SPLITB-6878",
   "test": "extra::FamCensusSixtyOneLevelByElevation",
   "program": "revit",
   "op": "the element kind level of the element document (arguments elevation)",
@@ -1726,11 +1726,11 @@
    }
   ],
   "rest": "what Level.ByElevation does in the application (its own geometry, host rules, family types and parameters), the reference application's own argument checks and results, and its own file format",
-  "notes": "P2 census61 2026-12-31: test extra::FamCensusSixtyOneLevelByElevation in dino8-kernel/tests/extra/fam_censussixtyone_tests.cpp, tables from tools/xo/family_harness/gen_censussixtyone.py (oracle: censussixtyone_model.py, a separately written Python model of the element kinds, the transforms by quaternion and reflection matrix and frame matrices, closed-form measures and an undo journal; traces compare the whole document after every script line); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the element kind level of the element document (arguments elevation), remainder in open row D8-REVIT-SPLITB-2259"
+  "notes": "P2 census61 2026-12-31: test extra::FamCensusSixtyOneLevelByElevation in dino8-kernel/tests/extra/fam_censussixtyone_tests.cpp, tables from tools/xo/family_harness/gen_censussixtyone.py (oracle: censussixtyone_model.py, a separately written Python model of the element kinds, the transforms by quaternion and reflection matrix and frame matrices, closed-form measures and an undo journal; traces compare the whole document after every script line); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the element kind level of the element document (arguments elevation), remainder in open row D8-REVIT-SPLITB-6878"
  },
  {
   "id": "D8-REVIT-CENSUS-1790",
-  "split_id": "D8-REVIT-SPLITB-2260",
+  "split_id": "D8-REVIT-SPLITB-6879",
   "test": "extra::FamCensusSixtyOneLevelByElevationAndName",
   "program": "revit",
   "op": "the element kind level_named of the element document (arguments elevation, name)",
@@ -1763,11 +1763,11 @@
    }
   ],
   "rest": "what Level.ByElevationAndName does in the application (its own geometry, host rules, family types and parameters), the reference application's own argument checks and results, and its own file format",
-  "notes": "P2 census61 2026-12-31: test extra::FamCensusSixtyOneLevelByElevationAndName in dino8-kernel/tests/extra/fam_censussixtyone_tests.cpp, tables from tools/xo/family_harness/gen_censussixtyone.py (oracle: censussixtyone_model.py, a separately written Python model of the element kinds, the transforms by quaternion and reflection matrix and frame matrices, closed-form measures and an undo journal; traces compare the whole document after every script line); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the element kind level_named of the element document (arguments elevation, name), remainder in open row D8-REVIT-SPLITB-2260"
+  "notes": "P2 census61 2026-12-31: test extra::FamCensusSixtyOneLevelByElevationAndName in dino8-kernel/tests/extra/fam_censussixtyone_tests.cpp, tables from tools/xo/family_harness/gen_censussixtyone.py (oracle: censussixtyone_model.py, a separately written Python model of the element kinds, the transforms by quaternion and reflection matrix and frame matrices, closed-form measures and an undo journal; traces compare the whole document after every script line); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the element kind level_named of the element document (arguments elevation, name), remainder in open row D8-REVIT-SPLITB-6879"
  },
  {
   "id": "D8-REVIT-CENSUS-1791",
-  "split_id": "D8-REVIT-SPLITB-2261",
+  "split_id": "D8-REVIT-SPLITB-6880",
   "test": "extra::FamCensusSixtyOneGridByLine",
   "program": "revit",
   "op": "the element kind grid_line of the element document (arguments a, b)",
@@ -1804,11 +1804,11 @@
    }
   ],
   "rest": "what Grid.ByLine does in the application (its own geometry, host rules, family types and parameters), the reference application's own argument checks and results, and its own file format",
-  "notes": "P2 census61 2026-12-31: test extra::FamCensusSixtyOneGridByLine in dino8-kernel/tests/extra/fam_censussixtyone_tests.cpp, tables from tools/xo/family_harness/gen_censussixtyone.py (oracle: censussixtyone_model.py, a separately written Python model of the element kinds, the transforms by quaternion and reflection matrix and frame matrices, closed-form measures and an undo journal; traces compare the whole document after every script line); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the element kind grid_line of the element document (arguments a, b), remainder in open row D8-REVIT-SPLITB-2261"
+  "notes": "P2 census61 2026-12-31: test extra::FamCensusSixtyOneGridByLine in dino8-kernel/tests/extra/fam_censussixtyone_tests.cpp, tables from tools/xo/family_harness/gen_censussixtyone.py (oracle: censussixtyone_model.py, a separately written Python model of the element kinds, the transforms by quaternion and reflection matrix and frame matrices, closed-form measures and an undo journal; traces compare the whole document after every script line); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the element kind grid_line of the element document (arguments a, b), remainder in open row D8-REVIT-SPLITB-6880"
  },
  {
   "id": "D8-REVIT-CENSUS-1792",
-  "split_id": "D8-REVIT-SPLITB-2262",
+  "split_id": "D8-REVIT-SPLITB-6881",
   "test": "extra::FamCensusSixtyOneGridByStartPointEndPoint",
   "program": "revit",
   "op": "the element kind grid_plan of the element document (arguments a, b)",
@@ -1845,11 +1845,11 @@
    }
   ],
   "rest": "what Grid.ByStartPointEndPoint does in the application (its own geometry, host rules, family types and parameters), the reference application's own argument checks and results, and its own file format",
-  "notes": "P2 census61 2026-12-31: test extra::FamCensusSixtyOneGridByStartPointEndPoint in dino8-kernel/tests/extra/fam_censussixtyone_tests.cpp, tables from tools/xo/family_harness/gen_censussixtyone.py (oracle: censussixtyone_model.py, a separately written Python model of the element kinds, the transforms by quaternion and reflection matrix and frame matrices, closed-form measures and an undo journal; traces compare the whole document after every script line); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the element kind grid_plan of the element document (arguments a, b), remainder in open row D8-REVIT-SPLITB-2262"
+  "notes": "P2 census61 2026-12-31: test extra::FamCensusSixtyOneGridByStartPointEndPoint in dino8-kernel/tests/extra/fam_censussixtyone_tests.cpp, tables from tools/xo/family_harness/gen_censussixtyone.py (oracle: censussixtyone_model.py, a separately written Python model of the element kinds, the transforms by quaternion and reflection matrix and frame matrices, closed-form measures and an undo journal; traces compare the whole document after every script line); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the element kind grid_plan of the element document (arguments a, b), remainder in open row D8-REVIT-SPLITB-6881"
  },
  {
   "id": "D8-REVIT-CENSUS-1793",
-  "split_id": "D8-REVIT-SPLITB-2263",
+  "split_id": "D8-REVIT-SPLITB-6882",
   "test": "extra::FamCensusSixtyOneModelCurveByCurve",
   "program": "revit",
   "op": "the element kind model_curve of the element document (arguments a, b)",
@@ -1886,11 +1886,11 @@
    }
   ],
   "rest": "what ModelCurve.ByCurve does in the application (its own geometry, host rules, family types and parameters), the reference application's own argument checks and results, and its own file format",
-  "notes": "P2 census61 2026-12-31: test extra::FamCensusSixtyOneModelCurveByCurve in dino8-kernel/tests/extra/fam_censussixtyone_tests.cpp, tables from tools/xo/family_harness/gen_censussixtyone.py (oracle: censussixtyone_model.py, a separately written Python model of the element kinds, the transforms by quaternion and reflection matrix and frame matrices, closed-form measures and an undo journal; traces compare the whole document after every script line); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the element kind model_curve of the element document (arguments a, b), remainder in open row D8-REVIT-SPLITB-2263"
+  "notes": "P2 census61 2026-12-31: test extra::FamCensusSixtyOneModelCurveByCurve in dino8-kernel/tests/extra/fam_censussixtyone_tests.cpp, tables from tools/xo/family_harness/gen_censussixtyone.py (oracle: censussixtyone_model.py, a separately written Python model of the element kinds, the transforms by quaternion and reflection matrix and frame matrices, closed-form measures and an undo journal; traces compare the whole document after every script line); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the element kind model_curve of the element document (arguments a, b), remainder in open row D8-REVIT-SPLITB-6882"
  },
  {
   "id": "D8-REVIT-CENSUS-1804",
-  "split_id": "D8-REVIT-SPLITB-2264",
+  "split_id": "D8-REVIT-SPLITB-6883",
   "test": "extra::FamCensusSixtyOneStructuralFramingBeamByCurve",
   "program": "revit",
   "op": "the element kind beam of the element document (arguments a, b)",
@@ -1927,11 +1927,11 @@
    }
   ],
   "rest": "what StructuralFraming.BeamByCurve does in the application (its own geometry, host rules, family types and parameters), the reference application's own argument checks and results, and its own file format",
-  "notes": "P2 census61 2026-12-31: test extra::FamCensusSixtyOneStructuralFramingBeamByCurve in dino8-kernel/tests/extra/fam_censussixtyone_tests.cpp, tables from tools/xo/family_harness/gen_censussixtyone.py (oracle: censussixtyone_model.py, a separately written Python model of the element kinds, the transforms by quaternion and reflection matrix and frame matrices, closed-form measures and an undo journal; traces compare the whole document after every script line); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the element kind beam of the element document (arguments a, b), remainder in open row D8-REVIT-SPLITB-2264"
+  "notes": "P2 census61 2026-12-31: test extra::FamCensusSixtyOneStructuralFramingBeamByCurve in dino8-kernel/tests/extra/fam_censussixtyone_tests.cpp, tables from tools/xo/family_harness/gen_censussixtyone.py (oracle: censussixtyone_model.py, a separately written Python model of the element kinds, the transforms by quaternion and reflection matrix and frame matrices, closed-form measures and an undo journal; traces compare the whole document after every script line); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the element kind beam of the element document (arguments a, b), remainder in open row D8-REVIT-SPLITB-6883"
  },
  {
   "id": "D8-REVIT-CENSUS-1805",
-  "split_id": "D8-REVIT-SPLITB-2265",
+  "split_id": "D8-REVIT-SPLITB-6884",
   "test": "extra::FamCensusSixtyOneStructuralFramingBraceByCurve",
   "program": "revit",
   "op": "the element kind brace of the element document (arguments a, b)",
@@ -1968,11 +1968,11 @@
    }
   ],
   "rest": "what StructuralFraming.BraceByCurve does in the application (its own geometry, host rules, family types and parameters), the reference application's own argument checks and results, and its own file format",
-  "notes": "P2 census61 2026-12-31: test extra::FamCensusSixtyOneStructuralFramingBraceByCurve in dino8-kernel/tests/extra/fam_censussixtyone_tests.cpp, tables from tools/xo/family_harness/gen_censussixtyone.py (oracle: censussixtyone_model.py, a separately written Python model of the element kinds, the transforms by quaternion and reflection matrix and frame matrices, closed-form measures and an undo journal; traces compare the whole document after every script line); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the element kind brace of the element document (arguments a, b), remainder in open row D8-REVIT-SPLITB-2265"
+  "notes": "P2 census61 2026-12-31: test extra::FamCensusSixtyOneStructuralFramingBraceByCurve in dino8-kernel/tests/extra/fam_censussixtyone_tests.cpp, tables from tools/xo/family_harness/gen_censussixtyone.py (oracle: censussixtyone_model.py, a separately written Python model of the element kinds, the transforms by quaternion and reflection matrix and frame matrices, closed-form measures and an undo journal; traces compare the whole document after every script line); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the element kind brace of the element document (arguments a, b), remainder in open row D8-REVIT-SPLITB-6884"
  },
  {
   "id": "D8-REVIT-CENSUS-1806",
-  "split_id": "D8-REVIT-SPLITB-2266",
+  "split_id": "D8-REVIT-SPLITB-6885",
   "test": "extra::FamCensusSixtyOneStructuralFramingColumnByCurve",
   "program": "revit",
   "op": "the element kind column of the element document (arguments a, b)",
@@ -2009,11 +2009,11 @@
    }
   ],
   "rest": "what StructuralFraming.ColumnByCurve does in the application (its own geometry, host rules, family types and parameters), the reference application's own argument checks and results, and its own file format",
-  "notes": "P2 census61 2026-12-31: test extra::FamCensusSixtyOneStructuralFramingColumnByCurve in dino8-kernel/tests/extra/fam_censussixtyone_tests.cpp, tables from tools/xo/family_harness/gen_censussixtyone.py (oracle: censussixtyone_model.py, a separately written Python model of the element kinds, the transforms by quaternion and reflection matrix and frame matrices, closed-form measures and an undo journal; traces compare the whole document after every script line); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the element kind column of the element document (arguments a, b), remainder in open row D8-REVIT-SPLITB-2266"
+  "notes": "P2 census61 2026-12-31: test extra::FamCensusSixtyOneStructuralFramingColumnByCurve in dino8-kernel/tests/extra/fam_censussixtyone_tests.cpp, tables from tools/xo/family_harness/gen_censussixtyone.py (oracle: censussixtyone_model.py, a separately written Python model of the element kinds, the transforms by quaternion and reflection matrix and frame matrices, closed-form measures and an undo journal; traces compare the whole document after every script line); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the element kind column of the element document (arguments a, b), remainder in open row D8-REVIT-SPLITB-6885"
  },
  {
   "id": "D8-REVIT-CENSUS-2065",
-  "split_id": "D8-REVIT-SPLITB-2267",
+  "split_id": "D8-REVIT-SPLITB-6886",
   "test": "extra::FamCensusSixtyOneElementTransformUtils",
   "program": "revit",
   "op": "the transform utilities of the element document",
@@ -2038,6 +2038,6 @@
    }
   ],
   "rest": "what the transform utilities of the application's programming interface do (their types, transactions, hosted-element and join behaviour)",
-  "notes": "P2 census61 2026-12-31: test extra::FamCensusSixtyOneElementTransformUtils in dino8-kernel/tests/extra/fam_censussixtyone_tests.cpp, tables from tools/xo/family_harness/gen_censussixtyone.py (oracle: censussixtyone_model.py, a separately written Python model of the element kinds, the transforms by quaternion and reflection matrix and frame matrices, closed-form measures and an undo journal; traces compare the whole document after every script line); clauses c1, c2, c3 all asserted; narrowed to the transform utilities of the element document, remainder in open row D8-REVIT-SPLITB-2267"
+  "notes": "P2 census61 2026-12-31: test extra::FamCensusSixtyOneElementTransformUtils in dino8-kernel/tests/extra/fam_censussixtyone_tests.cpp, tables from tools/xo/family_harness/gen_censussixtyone.py (oracle: censussixtyone_model.py, a separately written Python model of the element kinds, the transforms by quaternion and reflection matrix and frame matrices, closed-form measures and an undo journal; traces compare the whole document after every script line); clauses c1, c2, c3 all asserted; narrowed to the transform utilities of the element document, remainder in open row D8-REVIT-SPLITB-6886"
  }
 ]

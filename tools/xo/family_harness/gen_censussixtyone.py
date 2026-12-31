@@ -24,7 +24,7 @@ import censussixtyone_model as M  # noqa: E402
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", ".."))
 BASE_REF = "origin/claude/pdf-audit-i2bvwm"
-SPLIT0 = 2211
+SPLIT0 = 6830
 PROG = "revit"
 
 
