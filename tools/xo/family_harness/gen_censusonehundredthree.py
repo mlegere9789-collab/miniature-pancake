@@ -472,6 +472,14 @@ with_cases("D8-ARCHICAD-CENSUS-0154", [S("window_new 0 -50 100 -50 -10 -50"), S(
                                        S("window_new 0 -50 -100 -50 -110 -50"), S("window_new 0 -50 -100 -50 10 -50"), S("window_new -50 0 -50 -100 -50 10"), S("window_new -50 0 -50 -100 -50 -110")])
 
 
+OBL1 = "poly_new 0 0 10 0 14 4 0 4"
+OBL2 = "poly_new 0 0 4 0 4 14 0 10"
+with_cases("D8-ARCHICAD-CENSUS-0600", [S("poly_new " + " ".join(str(100000 * sg if q == j else (0 if q % 2 else (0, 10, 5)[q // 2])) for q in range(6))) for j in range(6) for sg in (1, -1)] +
+            [S("poly_new " + " ".join(str(100000 if q == j else 0 if q < 2 else (q + 1)) for q in range(24))) for j in (22, 23, 12, 13)] + [S("poly_new 99999 -99999 -99999 99999 0 0"), S("poly_new 99999 99999 -99999 99999 0 -99999")])
+with_cases("D8-ARCHICAD-CENSUS-0115", [S("mesh_new 1 2 3 4 5 6"), S("mesh_new 1 2 3 4 5 6 7 8"), S(MESH5, "mesh_delete_points 1 1 2 3", "mesh_delete_points 1 4")])
+with_cases("D8-ARCHICAD-CENSUS-0605", [S(OBL1, "chamfer 1 %d 1" % i) for i in (1, 2, 3, 4)] + [S(OBL2, "chamfer 1 %d 1" % i) for i in (1, 2, 3, 4)] + [S("poly_new 0 0 4 0 4 4 0 4 -4 8", "chamfer 1 1 1")])
+
+
 # ------------------------------------------------------------------------------------------------------------------------------ run the oracle
 def run_case(lines):
     m = O.Model()

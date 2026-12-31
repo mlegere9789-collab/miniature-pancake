@@ -7,7 +7,7 @@
   "statement": "Dino 8 keeps the Delete Node (Pet Palette > Polygon) feature as the command delete_node of its geometry edit model: it removes node i of polygon p (the edge that joins its neighbours is straight), refused for a polygon with 3 nodes, a node or polygon that does not exist, or when the area would be zero or negative; it answers the new doubled area, in one undo step; it takes only the declared arguments and refuses every other call with a message that starts with the command name, leaving the document and the undo list as they were.",
   "split_id": "D8-ARCHICAD-SPLITB-2411",
   "rest": "oblique-edge intersections, curved-edge fitting and the reference program's polygon repair",
-  "corpus": "fam_censusonehundredthree_tests.cpp: 268 scripted calls of the model command delete_node and its setup (accepted, refused, undone, redone) replayed against the independent model's texts",
+  "corpus": "fam_censusonehundredthree_tests.cpp: 286 scripted calls of the model command delete_node and its setup (accepted, refused, undone, redone) replayed against the independent model's texts",
   "tolerance": {
    "class": "EXACT",
    "threshold": "document texts, refusal messages and depths compared exactly"
@@ -94,7 +94,7 @@
   "statement": "Dino 8 keeps the Polygon Corner Chamfer (Pet Palette > Polygon) feature as the command chamfer of its geometry edit model: it cuts a right-angle corner (node i of polygon p, both edges horizontal or vertical and straight) by the distance d along both edges, replacing the node by two, refused unless 0 < d < both edge lengths, for any other node, for a twelfth node being exceeded, or a missing node or polygon; it answers the new doubled area (a convex corner loses d squared), in one undo step; it takes only the declared arguments and refuses every other call with a message that starts with the command name, leaving the document and the undo list as they were.",
   "split_id": "D8-ARCHICAD-SPLITB-2414",
   "rest": "chamfers of oblique corners, rounded corners and the reference program's preview",
-  "corpus": "fam_censusonehundredthree_tests.cpp: 279 scripted calls of the model command chamfer and its setup (accepted, refused, undone, redone) replayed against the independent model's texts",
+  "corpus": "fam_censusonehundredthree_tests.cpp: 297 scripted calls of the model command chamfer and its setup (accepted, refused, undone, redone) replayed against the independent model's texts",
   "tolerance": {
    "class": "EXACT",
    "threshold": "document texts, refusal messages and depths compared exactly"
@@ -297,7 +297,7 @@
   "statement": "Dino 8 keeps the Delete Mesh Points (Mesh Tool) feature as the command mesh_delete_points of its geometry edit model: it removes the listed points (numbered from 1, a number named twice counts once) from mesh h, refused when a point number is outside the mesh, a number is malformed, no point is listed, the mesh is missing, or fewer than 3 points would remain; it answers the points left and the sum of their heights, in one undo step; it takes only the declared arguments and refuses every other call with a message that starts with the command name, leaving the document and the undo list as they were.",
   "split_id": "D8-ARCHICAD-SPLITB-2421",
   "rest": "the triangulation of the remaining points, hole filling and the reference program's mesh editing preview",
-  "corpus": "fam_censusonehundredthree_tests.cpp: 205 scripted calls of the model command mesh_delete_points and its setup (accepted, refused, undone, redone) replayed against the independent model's texts",
+  "corpus": "fam_censusonehundredthree_tests.cpp: 210 scripted calls of the model command mesh_delete_points and its setup (accepted, refused, undone, redone) replayed against the independent model's texts",
   "tolerance": {
    "class": "EXACT",
    "threshold": "document texts, refusal messages and depths compared exactly"
