@@ -1,0 +1,1328 @@
+[
+ {
+  "id": "D8-AUTOCAD-CENSUS-0196",
+  "split_id": "D8-AUTOCAD-SPLITB-9101",
+  "test": "extra::FamCensusThirtySevenN3DDWFPREC",
+  "program": "autocad",
+  "setting": "3DDWFPREC",
+  "op": "the registry setting 3DDWFPREC",
+  "statement": "In the kernel's system-variable registry (cad2d_sysvars.h) the 3DDWFPREC setting (precision level of three-dimensional published output) exists as a whole number from 1 to 4 with default 1; setting it accepts exactly that domain (by text or by number) and refuses a value out of range or not of the type with a distinct error, leaving the value as it was; it belongs to the session, so it is not written to the drawing text and a reload leaves it alone",
+  "corpus": "fam_censusthirtyseven_tests.cpp with data/fam_censusthirtyseven_data.h (gen_censusthirtyseven.py): 8 accepted-value cases, 14 refused-value cases, defaults in both unit systems and the drawing-text round trip of 3DDWFPREC; expected values from a Python oracle with its own copy of the setting table",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "result codes, canonical value text, drawing-text lines and defaults equal exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting exists with the declared type and the imperial and metric defaults, and an unknown name next to it is reported as unknown"
+   },
+   {
+    "id": "c2",
+    "text": "every declared value, at and just inside each bound, is accepted by text and by number and read back in its canonical form"
+   },
+   {
+    "id": "c3",
+    "text": "values outside the declared range are refused as out of range and text that is not a value of the type as of the wrong type, the value staying as it was"
+   },
+   {
+    "id": "c4",
+    "text": "the drawing text does not hold the setting and a reload gives the setting as it was, a reload leaves it alone"
+   }
+  ],
+  "rest": "the reference application's own definition and effect of the setting (what the interface does with it), the exact set of values it takes, undo and redo of a change, and equality of its behaviour with the reference application's",
+  "notes": "P2 census37 2026-12-30: narrowed to the registry setting 3DDWFPREC of cad2d_sysvars.h; the reference application's own behaviour stays in D8-AUTOCAD-SPLITB-9101."
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0233",
+  "split_id": "D8-AUTOCAD-SPLITB-9103",
+  "test": "extra::FamCensusThirtySevenCenterltscale",
+  "program": "autocad",
+  "setting": "CENTERLTSCALE",
+  "op": "the registry setting CENTERLTSCALE",
+  "statement": "In the kernel's system-variable registry (cad2d_sysvars.h) the CENTERLTSCALE setting (linetype scale of centre lines) exists as a real number above 0 with default 1; setting it accepts exactly that domain (by text or by number) and refuses a value out of range or not of the type with a distinct error, leaving the value as it was; it is written to the drawing text and a reload restores it (a reload of text without it restores the default)",
+  "corpus": "fam_censusthirtyseven_tests.cpp with data/fam_censusthirtyseven_data.h (gen_censusthirtyseven.py): 10 accepted-value cases, 13 refused-value cases, defaults in both unit systems and the drawing-text round trip of CENTERLTSCALE; expected values from a Python oracle with its own copy of the setting table",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "result codes, canonical value text, drawing-text lines and defaults equal exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting exists with the declared type and the imperial and metric defaults, and an unknown name next to it is reported as unknown"
+   },
+   {
+    "id": "c2",
+    "text": "every declared value, at and just inside each bound, is accepted by text and by number and read back in its canonical form"
+   },
+   {
+    "id": "c3",
+    "text": "values outside the declared range are refused as out of range and text that is not a value of the type as of the wrong type, the value staying as it was"
+   },
+   {
+    "id": "c4",
+    "text": "the drawing text holds the value and a reload gives the stored value back, and a reload without it restores the default"
+   }
+  ],
+  "rest": "the reference application's own definition and effect of the setting (what the interface does with it), the exact set of values it takes, undo and redo of a change, and equality of its behaviour with the reference application's",
+  "notes": "P2 census37 2026-12-30: narrowed to the registry setting CENTERLTSCALE of cad2d_sysvars.h; the reference application's own behaviour stays in D8-AUTOCAD-SPLITB-9103."
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0253",
+  "split_id": "D8-AUTOCAD-SPLITB-9104",
+  "test": "extra::FamCensusThirtySevenCoords",
+  "program": "autocad",
+  "setting": "COORDS",
+  "op": "the registry setting COORDS",
+  "statement": "In the kernel's system-variable registry (cad2d_sysvars.h) the COORDS setting (style of the coordinate readout on the status bar) exists as a whole number from 0 to 2 with default 1; setting it accepts exactly that domain (by text or by number) and refuses a value out of range or not of the type with a distinct error, leaving the value as it was; it belongs to the session, so it is not written to the drawing text and a reload leaves it alone",
+  "corpus": "fam_censusthirtyseven_tests.cpp with data/fam_censusthirtyseven_data.h (gen_censusthirtyseven.py): 8 accepted-value cases, 14 refused-value cases, defaults in both unit systems and the drawing-text round trip of COORDS; expected values from a Python oracle with its own copy of the setting table",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "result codes, canonical value text, drawing-text lines and defaults equal exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting exists with the declared type and the imperial and metric defaults, and an unknown name next to it is reported as unknown"
+   },
+   {
+    "id": "c2",
+    "text": "every declared value, at and just inside each bound, is accepted by text and by number and read back in its canonical form"
+   },
+   {
+    "id": "c3",
+    "text": "values outside the declared range are refused as out of range and text that is not a value of the type as of the wrong type, the value staying as it was"
+   },
+   {
+    "id": "c4",
+    "text": "the drawing text does not hold the setting and a reload gives the setting as it was, a reload leaves it alone"
+   }
+  ],
+  "rest": "the reference application's own definition and effect of the setting (what the interface does with it), the exact set of values it takes, undo and redo of a change, and equality of its behaviour with the reference application's",
+  "notes": "P2 census37 2026-12-30: narrowed to the registry setting COORDS of cad2d_sysvars.h; the reference application's own behaviour stays in D8-AUTOCAD-SPLITB-9104."
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0269",
+  "split_id": "D8-AUTOCAD-SPLITB-9105",
+  "test": "extra::FamCensusThirtySevenDiastat",
+  "program": "autocad",
+  "setting": "DIASTAT",
+  "op": "the registry setting DIASTAT",
+  "statement": "In the kernel's system-variable registry (cad2d_sysvars.h) the DIASTAT setting (how the last dialog was closed (0 cancelled, 1 confirmed), reported by the application) exists as a whole number from 0 to 1 with default 1; the user cannot set it (a text or number setting is refused as read-only) while the application's own update takes the declared values; it belongs to the session, so it is not written to the drawing text and a reload leaves it alone",
+  "corpus": "fam_censusthirtyseven_tests.cpp with data/fam_censusthirtyseven_data.h (gen_censusthirtyseven.py): 9 accepted-value cases, 11 refused-value cases, defaults in both unit systems and the drawing-text round trip of DIASTAT; expected values from a Python oracle with its own copy of the setting table",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "result codes, canonical value text, drawing-text lines and defaults equal exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting exists with the declared type and the imperial and metric defaults, and an unknown name next to it is reported as unknown"
+   },
+   {
+    "id": "c2",
+    "text": "the application's own update takes every declared value and the text and number setting is refused as read-only"
+   },
+   {
+    "id": "c3",
+    "text": "values outside the declared range are refused as out of range and text that is not a value of the type as of the wrong type, the value staying as it was"
+   },
+   {
+    "id": "c4",
+    "text": "the drawing text does not hold the setting and a reload gives the stored value back (the application's own value is not restored by a reload)"
+   }
+  ],
+  "rest": "the reference application's own definition and effect of the setting (what the interface does with it), the exact set of values it takes, undo and redo of a change, and equality of its behaviour with the reference application's",
+  "notes": "P2 census37 2026-12-30: narrowed to the registry setting DIASTAT of cad2d_sysvars.h; the reference application's own behaviour stays in D8-AUTOCAD-SPLITB-9105."
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0300",
+  "split_id": "D8-AUTOCAD-SPLITB-9107",
+  "test": "extra::FamCensusThirtySevenDimltex1",
+  "program": "autocad",
+  "setting": "DIMLTEX1",
+  "op": "the registry setting DIMLTEX1",
+  "statement": "In the kernel's system-variable registry (cad2d_sysvars.h) the DIMLTEX1 setting (linetype of the first extension line) exists as a linetype name (1 to 31 letters, digits, underscore, dollar sign or hyphen, stored in upper case) with default BYBLOCK; setting it by text accepts exactly that rule and refuses text that breaks it as out of range, a number setting of it is refused as the wrong type, and a refusal leaves the value as it was; it is written to the drawing text and a reload restores it (a reload of text without it restores the default)",
+  "corpus": "fam_censusthirtyseven_tests.cpp with data/fam_censusthirtyseven_data.h (gen_censusthirtyseven.py): 12 accepted-value cases, 22 refused-value cases, defaults in both unit systems and the drawing-text round trip of DIMLTEX1; expected values from a Python oracle with its own copy of the setting table",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "result codes, canonical value text, drawing-text lines and defaults equal exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting exists with the declared type and the imperial and metric defaults, and an unknown name next to it is reported as unknown"
+   },
+   {
+    "id": "c2",
+    "text": "every value of the rule is accepted by text and read back in its canonical form"
+   },
+   {
+    "id": "c3",
+    "text": "text that breaks the rule is refused as out of range and a number setting of the text setting as the wrong type, the value staying as it was"
+   },
+   {
+    "id": "c4",
+    "text": "the drawing text holds the value and a reload gives the stored value back, and a reload without it restores the default"
+   }
+  ],
+  "rest": "the reference application's own definition and effect of the setting (what the interface does with it), the exact set of values it takes, undo and redo of a change, and equality of its behaviour with the reference application's",
+  "notes": "P2 census37 2026-12-30: narrowed to the registry setting DIMLTEX1 of cad2d_sysvars.h; the reference application's own behaviour stays in D8-AUTOCAD-SPLITB-9107."
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0301",
+  "split_id": "D8-AUTOCAD-SPLITB-9108",
+  "test": "extra::FamCensusThirtySevenDimltex2",
+  "program": "autocad",
+  "setting": "DIMLTEX2",
+  "op": "the registry setting DIMLTEX2",
+  "statement": "In the kernel's system-variable registry (cad2d_sysvars.h) the DIMLTEX2 setting (linetype of the second extension line) exists as a linetype name (1 to 31 letters, digits, underscore, dollar sign or hyphen, stored in upper case) with default BYBLOCK; setting it by text accepts exactly that rule and refuses text that breaks it as out of range, a number setting of it is refused as the wrong type, and a refusal leaves the value as it was; it is written to the drawing text and a reload restores it (a reload of text without it restores the default)",
+  "corpus": "fam_censusthirtyseven_tests.cpp with data/fam_censusthirtyseven_data.h (gen_censusthirtyseven.py): 12 accepted-value cases, 22 refused-value cases, defaults in both unit systems and the drawing-text round trip of DIMLTEX2; expected values from a Python oracle with its own copy of the setting table",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "result codes, canonical value text, drawing-text lines and defaults equal exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting exists with the declared type and the imperial and metric defaults, and an unknown name next to it is reported as unknown"
+   },
+   {
+    "id": "c2",
+    "text": "every value of the rule is accepted by text and read back in its canonical form"
+   },
+   {
+    "id": "c3",
+    "text": "text that breaks the rule is refused as out of range and a number setting of the text setting as the wrong type, the value staying as it was"
+   },
+   {
+    "id": "c4",
+    "text": "the drawing text holds the value and a reload gives the stored value back, and a reload without it restores the default"
+   }
+  ],
+  "rest": "the reference application's own definition and effect of the setting (what the interface does with it), the exact set of values it takes, undo and redo of a change, and equality of its behaviour with the reference application's",
+  "notes": "P2 census37 2026-12-30: narrowed to the registry setting DIMLTEX2 of cad2d_sysvars.h; the reference application's own behaviour stays in D8-AUTOCAD-SPLITB-9108."
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0302",
+  "split_id": "D8-AUTOCAD-SPLITB-9109",
+  "test": "extra::FamCensusThirtySevenDimltype",
+  "program": "autocad",
+  "setting": "DIMLTYPE",
+  "op": "the registry setting DIMLTYPE",
+  "statement": "In the kernel's system-variable registry (cad2d_sysvars.h) the DIMLTYPE setting (linetype of the dimension line) exists as a linetype name (1 to 31 letters, digits, underscore, dollar sign or hyphen, stored in upper case) with default BYBLOCK; setting it by text accepts exactly that rule and refuses text that breaks it as out of range, a number setting of it is refused as the wrong type, and a refusal leaves the value as it was; it is written to the drawing text and a reload restores it (a reload of text without it restores the default)",
+  "corpus": "fam_censusthirtyseven_tests.cpp with data/fam_censusthirtyseven_data.h (gen_censusthirtyseven.py): 12 accepted-value cases, 22 refused-value cases, defaults in both unit systems and the drawing-text round trip of DIMLTYPE; expected values from a Python oracle with its own copy of the setting table",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "result codes, canonical value text, drawing-text lines and defaults equal exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting exists with the declared type and the imperial and metric defaults, and an unknown name next to it is reported as unknown"
+   },
+   {
+    "id": "c2",
+    "text": "every value of the rule is accepted by text and read back in its canonical form"
+   },
+   {
+    "id": "c3",
+    "text": "text that breaks the rule is refused as out of range and a number setting of the text setting as the wrong type, the value staying as it was"
+   },
+   {
+    "id": "c4",
+    "text": "the drawing text holds the value and a reload gives the stored value back, and a reload without it restores the default"
+   }
+  ],
+  "rest": "the reference application's own definition and effect of the setting (what the interface does with it), the exact set of values it takes, undo and redo of a change, and equality of its behaviour with the reference application's",
+  "notes": "P2 census37 2026-12-30: narrowed to the registry setting DIMLTYPE of cad2d_sysvars.h; the reference application's own behaviour stays in D8-AUTOCAD-SPLITB-9109."
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0345",
+  "split_id": "D8-AUTOCAD-SPLITB-9110",
+  "test": "extra::FamCensusThirtySevenExportmodelspace",
+  "program": "autocad",
+  "setting": "EXPORTMODELSPACE",
+  "op": "the registry setting EXPORTMODELSPACE",
+  "statement": "In the kernel's system-variable registry (cad2d_sysvars.h) the EXPORTMODELSPACE setting (which part of model space is exported to document formats) exists as a whole number from 0 to 2 with default 0; setting it accepts exactly that domain (by text or by number) and refuses a value out of range or not of the type with a distinct error, leaving the value as it was; it belongs to the session, so it is not written to the drawing text and a reload leaves it alone",
+  "corpus": "fam_censusthirtyseven_tests.cpp with data/fam_censusthirtyseven_data.h (gen_censusthirtyseven.py): 8 accepted-value cases, 14 refused-value cases, defaults in both unit systems and the drawing-text round trip of EXPORTMODELSPACE; expected values from a Python oracle with its own copy of the setting table",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "result codes, canonical value text, drawing-text lines and defaults equal exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting exists with the declared type and the imperial and metric defaults, and an unknown name next to it is reported as unknown"
+   },
+   {
+    "id": "c2",
+    "text": "every declared value, at and just inside each bound, is accepted by text and by number and read back in its canonical form"
+   },
+   {
+    "id": "c3",
+    "text": "values outside the declared range are refused as out of range and text that is not a value of the type as of the wrong type, the value staying as it was"
+   },
+   {
+    "id": "c4",
+    "text": "the drawing text does not hold the setting and a reload gives the setting as it was, a reload leaves it alone"
+   }
+  ],
+  "rest": "the reference application's own definition and effect of the setting (what the interface does with it), the exact set of values it takes, undo and redo of a change, and equality of its behaviour with the reference application's",
+  "notes": "P2 census37 2026-12-30: narrowed to the registry setting EXPORTMODELSPACE of cad2d_sysvars.h; the reference application's own behaviour stays in D8-AUTOCAD-SPLITB-9110."
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0368",
+  "split_id": "D8-AUTOCAD-SPLITB-9111",
+  "test": "extra::FamCensusThirtySevenGfclr1",
+  "program": "autocad",
+  "setting": "GFCLR1",
+  "op": "the registry setting GFCLR1",
+  "statement": "In the kernel's system-variable registry (cad2d_sysvars.h) the GFCLR1 setting (first gradient colour as red,green,blue) exists as a true colour of three whole numbers 0 to 255 stored as red,green,blue with default 0,0,255; setting it by text accepts exactly that rule and refuses text that breaks it as out of range, a number setting of it is refused as the wrong type, and a refusal leaves the value as it was; it is written to the drawing text and a reload restores it (a reload of text without it restores the default)",
+  "corpus": "fam_censusthirtyseven_tests.cpp with data/fam_censusthirtyseven_data.h (gen_censusthirtyseven.py): 12 accepted-value cases, 19 refused-value cases, defaults in both unit systems and the drawing-text round trip of GFCLR1; expected values from a Python oracle with its own copy of the setting table",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "result codes, canonical value text, drawing-text lines and defaults equal exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting exists with the declared type and the imperial and metric defaults, and an unknown name next to it is reported as unknown"
+   },
+   {
+    "id": "c2",
+    "text": "every value of the rule is accepted by text and read back in its canonical form"
+   },
+   {
+    "id": "c3",
+    "text": "text that breaks the rule is refused as out of range and a number setting of the text setting as the wrong type, the value staying as it was"
+   },
+   {
+    "id": "c4",
+    "text": "the drawing text holds the value and a reload gives the stored value back, and a reload without it restores the default"
+   }
+  ],
+  "rest": "the reference application's own definition and effect of the setting (what the interface does with it), the exact set of values it takes, undo and redo of a change, and equality of its behaviour with the reference application's",
+  "notes": "P2 census37 2026-12-30: narrowed to the registry setting GFCLR1 of cad2d_sysvars.h; the reference application's own behaviour stays in D8-AUTOCAD-SPLITB-9111."
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0369",
+  "split_id": "D8-AUTOCAD-SPLITB-9112",
+  "test": "extra::FamCensusThirtySevenGfclr2",
+  "program": "autocad",
+  "setting": "GFCLR2",
+  "op": "the registry setting GFCLR2",
+  "statement": "In the kernel's system-variable registry (cad2d_sysvars.h) the GFCLR2 setting (second gradient colour as red,green,blue) exists as a true colour of three whole numbers 0 to 255 stored as red,green,blue with default 255,255,255; setting it by text accepts exactly that rule and refuses text that breaks it as out of range, a number setting of it is refused as the wrong type, and a refusal leaves the value as it was; it is written to the drawing text and a reload restores it (a reload of text without it restores the default)",
+  "corpus": "fam_censusthirtyseven_tests.cpp with data/fam_censusthirtyseven_data.h (gen_censusthirtyseven.py): 12 accepted-value cases, 19 refused-value cases, defaults in both unit systems and the drawing-text round trip of GFCLR2; expected values from a Python oracle with its own copy of the setting table",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "result codes, canonical value text, drawing-text lines and defaults equal exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting exists with the declared type and the imperial and metric defaults, and an unknown name next to it is reported as unknown"
+   },
+   {
+    "id": "c2",
+    "text": "every value of the rule is accepted by text and read back in its canonical form"
+   },
+   {
+    "id": "c3",
+    "text": "text that breaks the rule is refused as out of range and a number setting of the text setting as the wrong type, the value staying as it was"
+   },
+   {
+    "id": "c4",
+    "text": "the drawing text holds the value and a reload gives the stored value back, and a reload without it restores the default"
+   }
+  ],
+  "rest": "the reference application's own definition and effect of the setting (what the interface does with it), the exact set of values it takes, undo and redo of a change, and equality of its behaviour with the reference application's",
+  "notes": "P2 census37 2026-12-30: narrowed to the registry setting GFCLR2 of cad2d_sysvars.h; the reference application's own behaviour stays in D8-AUTOCAD-SPLITB-9112."
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0370",
+  "split_id": "D8-AUTOCAD-SPLITB-9113",
+  "test": "extra::FamCensusThirtySevenGfclrlum",
+  "program": "autocad",
+  "setting": "GFCLRLUM",
+  "op": "the registry setting GFCLRLUM",
+  "statement": "In the kernel's system-variable registry (cad2d_sysvars.h) the GFCLRLUM setting (tint or shade value of a one-colour gradient, from 0 to 1) exists as a real number from 0 to 1 with default 0.5; setting it accepts exactly that domain (by text or by number) and refuses a value out of range or not of the type with a distinct error, leaving the value as it was; it is written to the drawing text and a reload restores it (a reload of text without it restores the default)",
+  "corpus": "fam_censusthirtyseven_tests.cpp with data/fam_censusthirtyseven_data.h (gen_censusthirtyseven.py): 8 accepted-value cases, 13 refused-value cases, defaults in both unit systems and the drawing-text round trip of GFCLRLUM; expected values from a Python oracle with its own copy of the setting table",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "result codes, canonical value text, drawing-text lines and defaults equal exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting exists with the declared type and the imperial and metric defaults, and an unknown name next to it is reported as unknown"
+   },
+   {
+    "id": "c2",
+    "text": "every declared value, at and just inside each bound, is accepted by text and by number and read back in its canonical form"
+   },
+   {
+    "id": "c3",
+    "text": "values outside the declared range are refused as out of range and text that is not a value of the type as of the wrong type, the value staying as it was"
+   },
+   {
+    "id": "c4",
+    "text": "the drawing text holds the value and a reload gives the stored value back, and a reload without it restores the default"
+   }
+  ],
+  "rest": "the reference application's own definition and effect of the setting (what the interface does with it), the exact set of values it takes, undo and redo of a change, and equality of its behaviour with the reference application's",
+  "notes": "P2 census37 2026-12-30: narrowed to the registry setting GFCLRLUM of cad2d_sysvars.h; the reference application's own behaviour stays in D8-AUTOCAD-SPLITB-9113."
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0371",
+  "split_id": "D8-AUTOCAD-SPLITB-9114",
+  "test": "extra::FamCensusThirtySevenGfclrstate",
+  "program": "autocad",
+  "setting": "GFCLRSTATE",
+  "op": "the registry setting GFCLRSTATE",
+  "statement": "In the kernel's system-variable registry (cad2d_sysvars.h) the GFCLRSTATE setting (whether a gradient has one colour (0) or two (1)) exists as a whole number from 0 to 1 with default 0; setting it accepts exactly that domain (by text or by number) and refuses a value out of range or not of the type with a distinct error, leaving the value as it was; it is written to the drawing text and a reload restores it (a reload of text without it restores the default)",
+  "corpus": "fam_censusthirtyseven_tests.cpp with data/fam_censusthirtyseven_data.h (gen_censusthirtyseven.py): 8 accepted-value cases, 14 refused-value cases, defaults in both unit systems and the drawing-text round trip of GFCLRSTATE; expected values from a Python oracle with its own copy of the setting table",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "result codes, canonical value text, drawing-text lines and defaults equal exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting exists with the declared type and the imperial and metric defaults, and an unknown name next to it is reported as unknown"
+   },
+   {
+    "id": "c2",
+    "text": "every declared value, at and just inside each bound, is accepted by text and by number and read back in its canonical form"
+   },
+   {
+    "id": "c3",
+    "text": "values outside the declared range are refused as out of range and text that is not a value of the type as of the wrong type, the value staying as it was"
+   },
+   {
+    "id": "c4",
+    "text": "the drawing text holds the value and a reload gives the stored value back, and a reload without it restores the default"
+   }
+  ],
+  "rest": "the reference application's own definition and effect of the setting (what the interface does with it), the exact set of values it takes, undo and redo of a change, and equality of its behaviour with the reference application's",
+  "notes": "P2 census37 2026-12-30: narrowed to the registry setting GFCLRSTATE of cad2d_sysvars.h; the reference application's own behaviour stays in D8-AUTOCAD-SPLITB-9114."
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0372",
+  "split_id": "D8-AUTOCAD-SPLITB-9115",
+  "test": "extra::FamCensusThirtySevenGfshift",
+  "program": "autocad",
+  "setting": "GFSHIFT",
+  "op": "the registry setting GFSHIFT",
+  "statement": "In the kernel's system-variable registry (cad2d_sysvars.h) the GFSHIFT setting (whether a gradient is centred (0) or shifted (1)) exists as a whole number from 0 to 1 with default 0; setting it accepts exactly that domain (by text or by number) and refuses a value out of range or not of the type with a distinct error, leaving the value as it was; it is written to the drawing text and a reload restores it (a reload of text without it restores the default)",
+  "corpus": "fam_censusthirtyseven_tests.cpp with data/fam_censusthirtyseven_data.h (gen_censusthirtyseven.py): 8 accepted-value cases, 14 refused-value cases, defaults in both unit systems and the drawing-text round trip of GFSHIFT; expected values from a Python oracle with its own copy of the setting table",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "result codes, canonical value text, drawing-text lines and defaults equal exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting exists with the declared type and the imperial and metric defaults, and an unknown name next to it is reported as unknown"
+   },
+   {
+    "id": "c2",
+    "text": "every declared value, at and just inside each bound, is accepted by text and by number and read back in its canonical form"
+   },
+   {
+    "id": "c3",
+    "text": "values outside the declared range are refused as out of range and text that is not a value of the type as of the wrong type, the value staying as it was"
+   },
+   {
+    "id": "c4",
+    "text": "the drawing text holds the value and a reload gives the stored value back, and a reload without it restores the default"
+   }
+  ],
+  "rest": "the reference application's own definition and effect of the setting (what the interface does with it), the exact set of values it takes, undo and redo of a change, and equality of its behaviour with the reference application's",
+  "notes": "P2 census37 2026-12-30: narrowed to the registry setting GFSHIFT of cad2d_sysvars.h; the reference application's own behaviour stays in D8-AUTOCAD-SPLITB-9115."
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0395",
+  "split_id": "D8-AUTOCAD-SPLITB-9118",
+  "test": "extra::FamCensusThirtySevenHpislanddetectionmode",
+  "program": "autocad",
+  "setting": "HPISLANDDETECTIONMODE",
+  "op": "the registry setting HPISLANDDETECTIONMODE",
+  "statement": "In the kernel's system-variable registry (cad2d_sysvars.h) the HPISLANDDETECTIONMODE setting (how islands inside a hatch boundary are treated) exists as a whole number from 0 to 2 with default 1; setting it accepts exactly that domain (by text or by number) and refuses a value out of range or not of the type with a distinct error, leaving the value as it was; it is written to the drawing text and a reload restores it (a reload of text without it restores the default)",
+  "corpus": "fam_censusthirtyseven_tests.cpp with data/fam_censusthirtyseven_data.h (gen_censusthirtyseven.py): 8 accepted-value cases, 14 refused-value cases, defaults in both unit systems and the drawing-text round trip of HPISLANDDETECTIONMODE; expected values from a Python oracle with its own copy of the setting table",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "result codes, canonical value text, drawing-text lines and defaults equal exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting exists with the declared type and the imperial and metric defaults, and an unknown name next to it is reported as unknown"
+   },
+   {
+    "id": "c2",
+    "text": "every declared value, at and just inside each bound, is accepted by text and by number and read back in its canonical form"
+   },
+   {
+    "id": "c3",
+    "text": "values outside the declared range are refused as out of range and text that is not a value of the type as of the wrong type, the value staying as it was"
+   },
+   {
+    "id": "c4",
+    "text": "the drawing text holds the value and a reload gives the stored value back, and a reload without it restores the default"
+   }
+  ],
+  "rest": "the reference application's own definition and effect of the setting (what the interface does with it), the exact set of values it takes, undo and redo of a change, and equality of its behaviour with the reference application's",
+  "notes": "P2 census37 2026-12-30: narrowed to the registry setting HPISLANDDETECTIONMODE of cad2d_sysvars.h; the reference application's own behaviour stays in D8-AUTOCAD-SPLITB-9118."
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0397",
+  "split_id": "D8-AUTOCAD-SPLITB-9119",
+  "test": "extra::FamCensusThirtySevenHporiginmode",
+  "program": "autocad",
+  "setting": "HPORIGINMODE",
+  "op": "the registry setting HPORIGINMODE",
+  "statement": "In the kernel's system-variable registry (cad2d_sysvars.h) the HPORIGINMODE setting (how the origin of a new hatch is chosen) exists as a whole number from 0 to 4 with default 0; setting it accepts exactly that domain (by text or by number) and refuses a value out of range or not of the type with a distinct error, leaving the value as it was; it is written to the drawing text and a reload restores it (a reload of text without it restores the default)",
+  "corpus": "fam_censusthirtyseven_tests.cpp with data/fam_censusthirtyseven_data.h (gen_censusthirtyseven.py): 8 accepted-value cases, 14 refused-value cases, defaults in both unit systems and the drawing-text round trip of HPORIGINMODE; expected values from a Python oracle with its own copy of the setting table",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "result codes, canonical value text, drawing-text lines and defaults equal exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting exists with the declared type and the imperial and metric defaults, and an unknown name next to it is reported as unknown"
+   },
+   {
+    "id": "c2",
+    "text": "every declared value, at and just inside each bound, is accepted by text and by number and read back in its canonical form"
+   },
+   {
+    "id": "c3",
+    "text": "values outside the declared range are refused as out of range and text that is not a value of the type as of the wrong type, the value staying as it was"
+   },
+   {
+    "id": "c4",
+    "text": "the drawing text holds the value and a reload gives the stored value back, and a reload without it restores the default"
+   }
+  ],
+  "rest": "the reference application's own definition and effect of the setting (what the interface does with it), the exact set of values it takes, undo and redo of a change, and equality of its behaviour with the reference application's",
+  "notes": "P2 census37 2026-12-30: narrowed to the registry setting HPORIGINMODE of cad2d_sysvars.h; the reference application's own behaviour stays in D8-AUTOCAD-SPLITB-9119."
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0414",
+  "split_id": "D8-AUTOCAD-SPLITB-9121",
+  "test": "extra::FamCensusThirtySevenLayerdlgmode",
+  "program": "autocad",
+  "setting": "LAYERDLGMODE",
+  "op": "the registry setting LAYERDLGMODE",
+  "statement": "In the kernel's system-variable registry (cad2d_sysvars.h) the LAYERDLGMODE setting (whether the layer manager opens as a dialog (0) or a palette (1)) exists as a whole number from 0 to 1 with default 1; setting it accepts exactly that domain (by text or by number) and refuses a value out of range or not of the type with a distinct error, leaving the value as it was; it belongs to the session, so it is not written to the drawing text and a reload leaves it alone",
+  "corpus": "fam_censusthirtyseven_tests.cpp with data/fam_censusthirtyseven_data.h (gen_censusthirtyseven.py): 8 accepted-value cases, 14 refused-value cases, defaults in both unit systems and the drawing-text round trip of LAYERDLGMODE; expected values from a Python oracle with its own copy of the setting table",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "result codes, canonical value text, drawing-text lines and defaults equal exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting exists with the declared type and the imperial and metric defaults, and an unknown name next to it is reported as unknown"
+   },
+   {
+    "id": "c2",
+    "text": "every declared value, at and just inside each bound, is accepted by text and by number and read back in its canonical form"
+   },
+   {
+    "id": "c3",
+    "text": "values outside the declared range are refused as out of range and text that is not a value of the type as of the wrong type, the value staying as it was"
+   },
+   {
+    "id": "c4",
+    "text": "the drawing text does not hold the setting and a reload gives the setting as it was, a reload leaves it alone"
+   }
+  ],
+  "rest": "the reference application's own definition and effect of the setting (what the interface does with it), the exact set of values it takes, undo and redo of a change, and equality of its behaviour with the reference application's",
+  "notes": "P2 census37 2026-12-30: narrowed to the registry setting LAYERDLGMODE of cad2d_sysvars.h; the reference application's own behaviour stays in D8-AUTOCAD-SPLITB-9121."
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0423",
+  "split_id": "D8-AUTOCAD-SPLITB-9122",
+  "test": "extra::FamCensusThirtySevenLockui",
+  "program": "autocad",
+  "setting": "LOCKUI",
+  "op": "the registry setting LOCKUI",
+  "statement": "In the kernel's system-variable registry (cad2d_sysvars.h) the LOCKUI setting (which interface parts (as a bit code of 4 bits) are locked in place) exists as a whole number from 0 to 15 with default 0; setting it accepts exactly that domain (by text or by number) and refuses a value out of range or not of the type with a distinct error, leaving the value as it was; it belongs to the session, so it is not written to the drawing text and a reload leaves it alone",
+  "corpus": "fam_censusthirtyseven_tests.cpp with data/fam_censusthirtyseven_data.h (gen_censusthirtyseven.py): 8 accepted-value cases, 14 refused-value cases, defaults in both unit systems and the drawing-text round trip of LOCKUI; expected values from a Python oracle with its own copy of the setting table",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "result codes, canonical value text, drawing-text lines and defaults equal exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting exists with the declared type and the imperial and metric defaults, and an unknown name next to it is reported as unknown"
+   },
+   {
+    "id": "c2",
+    "text": "every declared value, at and just inside each bound, is accepted by text and by number and read back in its canonical form"
+   },
+   {
+    "id": "c3",
+    "text": "values outside the declared range are refused as out of range and text that is not a value of the type as of the wrong type, the value staying as it was"
+   },
+   {
+    "id": "c4",
+    "text": "the drawing text does not hold the setting and a reload gives the setting as it was, a reload leaves it alone"
+   }
+  ],
+  "rest": "the reference application's own definition and effect of the setting (what the interface does with it), the exact set of values it takes, undo and redo of a change, and equality of its behaviour with the reference application's",
+  "notes": "P2 census37 2026-12-30: narrowed to the registry setting LOCKUI of cad2d_sysvars.h; the reference application's own behaviour stays in D8-AUTOCAD-SPLITB-9122."
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0435",
+  "split_id": "D8-AUTOCAD-SPLITB-9123",
+  "test": "extra::FamCensusThirtySevenLtgapselection",
+  "program": "autocad",
+  "setting": "LTGAPSELECTION",
+  "op": "the registry setting LTGAPSELECTION",
+  "statement": "In the kernel's system-variable registry (cad2d_sysvars.h) the LTGAPSELECTION setting (whether the gaps of a dashed linetype can be picked) exists as a whole number from 0 to 1 with default 0; setting it accepts exactly that domain (by text or by number) and refuses a value out of range or not of the type with a distinct error, leaving the value as it was; it is written to the drawing text and a reload restores it (a reload of text without it restores the default)",
+  "corpus": "fam_censusthirtyseven_tests.cpp with data/fam_censusthirtyseven_data.h (gen_censusthirtyseven.py): 8 accepted-value cases, 14 refused-value cases, defaults in both unit systems and the drawing-text round trip of LTGAPSELECTION; expected values from a Python oracle with its own copy of the setting table",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "result codes, canonical value text, drawing-text lines and defaults equal exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting exists with the declared type and the imperial and metric defaults, and an unknown name next to it is reported as unknown"
+   },
+   {
+    "id": "c2",
+    "text": "every declared value, at and just inside each bound, is accepted by text and by number and read back in its canonical form"
+   },
+   {
+    "id": "c3",
+    "text": "values outside the declared range are refused as out of range and text that is not a value of the type as of the wrong type, the value staying as it was"
+   },
+   {
+    "id": "c4",
+    "text": "the drawing text holds the value and a reload gives the stored value back, and a reload without it restores the default"
+   }
+  ],
+  "rest": "the reference application's own definition and effect of the setting (what the interface does with it), the exact set of values it takes, undo and redo of a change, and equality of its behaviour with the reference application's",
+  "notes": "P2 census37 2026-12-30: narrowed to the registry setting LTGAPSELECTION of cad2d_sysvars.h; the reference application's own behaviour stays in D8-AUTOCAD-SPLITB-9123."
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0442",
+  "split_id": "D8-AUTOCAD-SPLITB-9124",
+  "test": "extra::FamCensusThirtySevenMirrhatch",
+  "program": "autocad",
+  "setting": "MIRRHATCH",
+  "op": "the registry setting MIRRHATCH",
+  "statement": "In the kernel's system-variable registry (cad2d_sysvars.h) the MIRRHATCH setting (whether mirroring an object also reflects its hatch pattern) exists as a whole number from 0 to 1 with default 1; setting it accepts exactly that domain (by text or by number) and refuses a value out of range or not of the type with a distinct error, leaving the value as it was; it is written to the drawing text and a reload restores it (a reload of text without it restores the default)",
+  "corpus": "fam_censusthirtyseven_tests.cpp with data/fam_censusthirtyseven_data.h (gen_censusthirtyseven.py): 8 accepted-value cases, 14 refused-value cases, defaults in both unit systems and the drawing-text round trip of MIRRHATCH; expected values from a Python oracle with its own copy of the setting table",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "result codes, canonical value text, drawing-text lines and defaults equal exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting exists with the declared type and the imperial and metric defaults, and an unknown name next to it is reported as unknown"
+   },
+   {
+    "id": "c2",
+    "text": "every declared value, at and just inside each bound, is accepted by text and by number and read back in its canonical form"
+   },
+   {
+    "id": "c3",
+    "text": "values outside the declared range are refused as out of range and text that is not a value of the type as of the wrong type, the value staying as it was"
+   },
+   {
+    "id": "c4",
+    "text": "the drawing text holds the value and a reload gives the stored value back, and a reload without it restores the default"
+   }
+  ],
+  "rest": "the reference application's own definition and effect of the setting (what the interface does with it), the exact set of values it takes, undo and redo of a change, and equality of its behaviour with the reference application's",
+  "notes": "P2 census37 2026-12-30: narrowed to the registry setting MIRRHATCH of cad2d_sysvars.h; the reference application's own behaviour stays in D8-AUTOCAD-SPLITB-9124."
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0464",
+  "split_id": "D8-AUTOCAD-SPLITB-9126",
+  "test": "extra::FamCensusThirtySevenObscuredltype",
+  "program": "autocad",
+  "setting": "OBSCUREDLTYPE",
+  "op": "the registry setting OBSCUREDLTYPE",
+  "statement": "In the kernel's system-variable registry (cad2d_sysvars.h) the OBSCUREDLTYPE setting (linetype of obscured lines) exists as a linetype name (1 to 31 letters, digits, underscore, dollar sign or hyphen, stored in upper case) with default HIDDEN; setting it by text accepts exactly that rule and refuses text that breaks it as out of range, a number setting of it is refused as the wrong type, and a refusal leaves the value as it was; it is written to the drawing text and a reload restores it (a reload of text without it restores the default)",
+  "corpus": "fam_censusthirtyseven_tests.cpp with data/fam_censusthirtyseven_data.h (gen_censusthirtyseven.py): 12 accepted-value cases, 22 refused-value cases, defaults in both unit systems and the drawing-text round trip of OBSCUREDLTYPE; expected values from a Python oracle with its own copy of the setting table",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "result codes, canonical value text, drawing-text lines and defaults equal exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting exists with the declared type and the imperial and metric defaults, and an unknown name next to it is reported as unknown"
+   },
+   {
+    "id": "c2",
+    "text": "every value of the rule is accepted by text and read back in its canonical form"
+   },
+   {
+    "id": "c3",
+    "text": "text that breaks the rule is refused as out of range and a number setting of the text setting as the wrong type, the value staying as it was"
+   },
+   {
+    "id": "c4",
+    "text": "the drawing text holds the value and a reload gives the stored value back, and a reload without it restores the default"
+   }
+  ],
+  "rest": "the reference application's own definition and effect of the setting (what the interface does with it), the exact set of values it takes, undo and redo of a change, and equality of its behaviour with the reference application's",
+  "notes": "P2 census37 2026-12-30: narrowed to the registry setting OBSCUREDLTYPE of cad2d_sysvars.h; the reference application's own behaviour stays in D8-AUTOCAD-SPLITB-9126."
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0468",
+  "split_id": "D8-AUTOCAD-SPLITB-9127",
+  "test": "extra::FamCensusThirtySevenOpmstate",
+  "program": "autocad",
+  "setting": "OPMSTATE",
+  "op": "the registry setting OPMSTATE",
+  "statement": "In the kernel's system-variable registry (cad2d_sysvars.h) the OPMSTATE setting (whether the properties palette is open, reported by the application) exists as a whole number from 0 to 1 with default 0; the user cannot set it (a text or number setting is refused as read-only) while the application's own update takes the declared values; it belongs to the session, so it is not written to the drawing text and a reload leaves it alone",
+  "corpus": "fam_censusthirtyseven_tests.cpp with data/fam_censusthirtyseven_data.h (gen_censusthirtyseven.py): 9 accepted-value cases, 11 refused-value cases, defaults in both unit systems and the drawing-text round trip of OPMSTATE; expected values from a Python oracle with its own copy of the setting table",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "result codes, canonical value text, drawing-text lines and defaults equal exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting exists with the declared type and the imperial and metric defaults, and an unknown name next to it is reported as unknown"
+   },
+   {
+    "id": "c2",
+    "text": "the application's own update takes every declared value and the text and number setting is refused as read-only"
+   },
+   {
+    "id": "c3",
+    "text": "values outside the declared range are refused as out of range and text that is not a value of the type as of the wrong type, the value staying as it was"
+   },
+   {
+    "id": "c4",
+    "text": "the drawing text does not hold the setting and a reload gives the stored value back (the application's own value is not restored by a reload)"
+   }
+  ],
+  "rest": "the reference application's own definition and effect of the setting (what the interface does with it), the exact set of values it takes, undo and redo of a change, and equality of its behaviour with the reference application's",
+  "notes": "P2 census37 2026-12-30: narrowed to the registry setting OPMSTATE of cad2d_sysvars.h; the reference application's own behaviour stays in D8-AUTOCAD-SPLITB-9127."
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0469",
+  "split_id": "D8-AUTOCAD-SPLITB-9128",
+  "test": "extra::FamCensusThirtySevenOsnaphatch",
+  "program": "autocad",
+  "setting": "OSNAPHATCH",
+  "op": "the registry setting OSNAPHATCH",
+  "statement": "In the kernel's system-variable registry (cad2d_sysvars.h) the OSNAPHATCH setting (whether object snap also works on hatch objects) exists as a whole number from 0 to 1 with default 0; setting it accepts exactly that domain (by text or by number) and refuses a value out of range or not of the type with a distinct error, leaving the value as it was; it belongs to the session, so it is not written to the drawing text and a reload leaves it alone",
+  "corpus": "fam_censusthirtyseven_tests.cpp with data/fam_censusthirtyseven_data.h (gen_censusthirtyseven.py): 8 accepted-value cases, 14 refused-value cases, defaults in both unit systems and the drawing-text round trip of OSNAPHATCH; expected values from a Python oracle with its own copy of the setting table",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "result codes, canonical value text, drawing-text lines and defaults equal exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting exists with the declared type and the imperial and metric defaults, and an unknown name next to it is reported as unknown"
+   },
+   {
+    "id": "c2",
+    "text": "every declared value, at and just inside each bound, is accepted by text and by number and read back in its canonical form"
+   },
+   {
+    "id": "c3",
+    "text": "values outside the declared range are refused as out of range and text that is not a value of the type as of the wrong type, the value staying as it was"
+   },
+   {
+    "id": "c4",
+    "text": "the drawing text does not hold the setting and a reload gives the setting as it was, a reload leaves it alone"
+   }
+  ],
+  "rest": "the reference application's own definition and effect of the setting (what the interface does with it), the exact set of values it takes, undo and redo of a change, and equality of its behaviour with the reference application's",
+  "notes": "P2 census37 2026-12-30: narrowed to the registry setting OSNAPHATCH of cad2d_sysvars.h; the reference application's own behaviour stays in D8-AUTOCAD-SPLITB-9128."
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0476",
+  "split_id": "D8-AUTOCAD-SPLITB-9130",
+  "test": "extra::FamCensusThirtySevenPdfshx",
+  "program": "autocad",
+  "setting": "PDFSHX",
+  "op": "the registry setting PDFSHX",
+  "statement": "In the kernel's system-variable registry (cad2d_sysvars.h) the PDFSHX setting (whether stroked text is stored as comments in a PDF export) exists as a whole number from 0 to 1 with default 0; setting it accepts exactly that domain (by text or by number) and refuses a value out of range or not of the type with a distinct error, leaving the value as it was; it belongs to the session, so it is not written to the drawing text and a reload leaves it alone",
+  "corpus": "fam_censusthirtyseven_tests.cpp with data/fam_censusthirtyseven_data.h (gen_censusthirtyseven.py): 8 accepted-value cases, 14 refused-value cases, defaults in both unit systems and the drawing-text round trip of PDFSHX; expected values from a Python oracle with its own copy of the setting table",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "result codes, canonical value text, drawing-text lines and defaults equal exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting exists with the declared type and the imperial and metric defaults, and an unknown name next to it is reported as unknown"
+   },
+   {
+    "id": "c2",
+    "text": "every declared value, at and just inside each bound, is accepted by text and by number and read back in its canonical form"
+   },
+   {
+    "id": "c3",
+    "text": "values outside the declared range are refused as out of range and text that is not a value of the type as of the wrong type, the value staying as it was"
+   },
+   {
+    "id": "c4",
+    "text": "the drawing text does not hold the setting and a reload gives the setting as it was, a reload leaves it alone"
+   }
+  ],
+  "rest": "the reference application's own definition and effect of the setting (what the interface does with it), the exact set of values it takes, undo and redo of a change, and equality of its behaviour with the reference application's",
+  "notes": "P2 census37 2026-12-30: narrowed to the registry setting PDFSHX of cad2d_sysvars.h; the reference application's own behaviour stays in D8-AUTOCAD-SPLITB-9130."
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0481",
+  "split_id": "D8-AUTOCAD-SPLITB-9131",
+  "test": "extra::FamCensusThirtySevenPlotlegacy",
+  "program": "autocad",
+  "setting": "PLOTLEGACY",
+  "op": "the registry setting PLOTLEGACY",
+  "statement": "In the kernel's system-variable registry (cad2d_sysvars.h) the PLOTLEGACY setting (whether the older plot dialog is used) exists as a whole number from 0 to 1 with default 0; setting it accepts exactly that domain (by text or by number) and refuses a value out of range or not of the type with a distinct error, leaving the value as it was; it belongs to the session, so it is not written to the drawing text and a reload leaves it alone",
+  "corpus": "fam_censusthirtyseven_tests.cpp with data/fam_censusthirtyseven_data.h (gen_censusthirtyseven.py): 8 accepted-value cases, 14 refused-value cases, defaults in both unit systems and the drawing-text round trip of PLOTLEGACY; expected values from a Python oracle with its own copy of the setting table",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "result codes, canonical value text, drawing-text lines and defaults equal exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting exists with the declared type and the imperial and metric defaults, and an unknown name next to it is reported as unknown"
+   },
+   {
+    "id": "c2",
+    "text": "every declared value, at and just inside each bound, is accepted by text and by number and read back in its canonical form"
+   },
+   {
+    "id": "c3",
+    "text": "values outside the declared range are refused as out of range and text that is not a value of the type as of the wrong type, the value staying as it was"
+   },
+   {
+    "id": "c4",
+    "text": "the drawing text does not hold the setting and a reload gives the setting as it was, a reload leaves it alone"
+   }
+  ],
+  "rest": "the reference application's own definition and effect of the setting (what the interface does with it), the exact set of values it takes, undo and redo of a change, and equality of its behaviour with the reference application's",
+  "notes": "P2 census37 2026-12-30: narrowed to the registry setting PLOTLEGACY of cad2d_sysvars.h; the reference application's own behaviour stays in D8-AUTOCAD-SPLITB-9131."
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0483",
+  "split_id": "D8-AUTOCAD-SPLITB-9132",
+  "test": "extra::FamCensusThirtySevenPlquiet",
+  "program": "autocad",
+  "setting": "PLQUIET",
+  "op": "the registry setting PLQUIET",
+  "statement": "In the kernel's system-variable registry (cad2d_sysvars.h) the PLQUIET setting (whether plot dialogs are suppressed in scripts) exists as a whole number from 0 to 1 with default 0; setting it accepts exactly that domain (by text or by number) and refuses a value out of range or not of the type with a distinct error, leaving the value as it was; it belongs to the session, so it is not written to the drawing text and a reload leaves it alone",
+  "corpus": "fam_censusthirtyseven_tests.cpp with data/fam_censusthirtyseven_data.h (gen_censusthirtyseven.py): 8 accepted-value cases, 14 refused-value cases, defaults in both unit systems and the drawing-text round trip of PLQUIET; expected values from a Python oracle with its own copy of the setting table",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "result codes, canonical value text, drawing-text lines and defaults equal exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting exists with the declared type and the imperial and metric defaults, and an unknown name next to it is reported as unknown"
+   },
+   {
+    "id": "c2",
+    "text": "every declared value, at and just inside each bound, is accepted by text and by number and read back in its canonical form"
+   },
+   {
+    "id": "c3",
+    "text": "values outside the declared range are refused as out of range and text that is not a value of the type as of the wrong type, the value staying as it was"
+   },
+   {
+    "id": "c4",
+    "text": "the drawing text does not hold the setting and a reload gives the setting as it was, a reload leaves it alone"
+   }
+  ],
+  "rest": "the reference application's own definition and effect of the setting (what the interface does with it), the exact set of values it takes, undo and redo of a change, and equality of its behaviour with the reference application's",
+  "notes": "P2 census37 2026-12-30: narrowed to the registry setting PLQUIET of cad2d_sysvars.h; the reference application's own behaviour stays in D8-AUTOCAD-SPLITB-9132."
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0488",
+  "split_id": "D8-AUTOCAD-SPLITB-9133",
+  "test": "extra::FamCensusThirtySevenPopups",
+  "program": "autocad",
+  "setting": "POPUPS",
+  "op": "the registry setting POPUPS",
+  "statement": "In the kernel's system-variable registry (cad2d_sysvars.h) the POPUPS setting (whether the display driver supports dialogs, reported by the application) exists as a whole number from 0 to 1 with default 1; the user cannot set it (a text or number setting is refused as read-only) while the application's own update takes the declared values; it belongs to the session, so it is not written to the drawing text and a reload leaves it alone",
+  "corpus": "fam_censusthirtyseven_tests.cpp with data/fam_censusthirtyseven_data.h (gen_censusthirtyseven.py): 9 accepted-value cases, 11 refused-value cases, defaults in both unit systems and the drawing-text round trip of POPUPS; expected values from a Python oracle with its own copy of the setting table",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "result codes, canonical value text, drawing-text lines and defaults equal exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting exists with the declared type and the imperial and metric defaults, and an unknown name next to it is reported as unknown"
+   },
+   {
+    "id": "c2",
+    "text": "the application's own update takes every declared value and the text and number setting is refused as read-only"
+   },
+   {
+    "id": "c3",
+    "text": "values outside the declared range are refused as out of range and text that is not a value of the type as of the wrong type, the value staying as it was"
+   },
+   {
+    "id": "c4",
+    "text": "the drawing text does not hold the setting and a reload gives the stored value back (the application's own value is not restored by a reload)"
+   }
+  ],
+  "rest": "the reference application's own definition and effect of the setting (what the interface does with it), the exact set of values it takes, undo and redo of a change, and equality of its behaviour with the reference application's",
+  "notes": "P2 census37 2026-12-30: narrowed to the registry setting POPUPS of cad2d_sysvars.h; the reference application's own behaviour stays in D8-AUTOCAD-SPLITB-9133."
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0492",
+  "split_id": "D8-AUTOCAD-SPLITB-9134",
+  "test": "extra::FamCensusThirtySevenPropobjlimit",
+  "program": "autocad",
+  "setting": "PROPOBJLIMIT",
+  "op": "the registry setting PROPOBJLIMIT",
+  "statement": "In the kernel's system-variable registry (cad2d_sysvars.h) the PROPOBJLIMIT setting (the most objects the properties palette will show) exists as a whole number from 0 to 32767 with default 25000; setting it accepts exactly that domain (by text or by number) and refuses a value out of range or not of the type with a distinct error, leaving the value as it was; it belongs to the session, so it is not written to the drawing text and a reload leaves it alone",
+  "corpus": "fam_censusthirtyseven_tests.cpp with data/fam_censusthirtyseven_data.h (gen_censusthirtyseven.py): 8 accepted-value cases, 14 refused-value cases, defaults in both unit systems and the drawing-text round trip of PROPOBJLIMIT; expected values from a Python oracle with its own copy of the setting table",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "result codes, canonical value text, drawing-text lines and defaults equal exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting exists with the declared type and the imperial and metric defaults, and an unknown name next to it is reported as unknown"
+   },
+   {
+    "id": "c2",
+    "text": "every declared value, at and just inside each bound, is accepted by text and by number and read back in its canonical form"
+   },
+   {
+    "id": "c3",
+    "text": "values outside the declared range are refused as out of range and text that is not a value of the type as of the wrong type, the value staying as it was"
+   },
+   {
+    "id": "c4",
+    "text": "the drawing text does not hold the setting and a reload gives the setting as it was, a reload leaves it alone"
+   }
+  ],
+  "rest": "the reference application's own definition and effect of the setting (what the interface does with it), the exact set of values it takes, undo and redo of a change, and equality of its behaviour with the reference application's",
+  "notes": "P2 census37 2026-12-30: narrowed to the registry setting PROPOBJLIMIT of cad2d_sysvars.h; the reference application's own behaviour stays in D8-AUTOCAD-SPLITB-9134."
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0510",
+  "split_id": "D8-AUTOCAD-SPLITB-9135",
+  "test": "extra::FamCensusThirtySevenRibboncontextselect",
+  "program": "autocad",
+  "setting": "RIBBONCONTEXTSELECT",
+  "op": "the registry setting RIBBONCONTEXTSELECT",
+  "statement": "In the kernel's system-variable registry (cad2d_sysvars.h) the RIBBONCONTEXTSELECT setting (how contextual ribbon tabs appear on selection) exists as a whole number from 0 to 2 with default 0; setting it accepts exactly that domain (by text or by number) and refuses a value out of range or not of the type with a distinct error, leaving the value as it was; it belongs to the session, so it is not written to the drawing text and a reload leaves it alone",
+  "corpus": "fam_censusthirtyseven_tests.cpp with data/fam_censusthirtyseven_data.h (gen_censusthirtyseven.py): 8 accepted-value cases, 14 refused-value cases, defaults in both unit systems and the drawing-text round trip of RIBBONCONTEXTSELECT; expected values from a Python oracle with its own copy of the setting table",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "result codes, canonical value text, drawing-text lines and defaults equal exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting exists with the declared type and the imperial and metric defaults, and an unknown name next to it is reported as unknown"
+   },
+   {
+    "id": "c2",
+    "text": "every declared value, at and just inside each bound, is accepted by text and by number and read back in its canonical form"
+   },
+   {
+    "id": "c3",
+    "text": "values outside the declared range are refused as out of range and text that is not a value of the type as of the wrong type, the value staying as it was"
+   },
+   {
+    "id": "c4",
+    "text": "the drawing text does not hold the setting and a reload gives the setting as it was, a reload leaves it alone"
+   }
+  ],
+  "rest": "the reference application's own definition and effect of the setting (what the interface does with it), the exact set of values it takes, undo and redo of a change, and equality of its behaviour with the reference application's",
+  "notes": "P2 census37 2026-12-30: narrowed to the registry setting RIBBONCONTEXTSELECT of cad2d_sysvars.h; the reference application's own behaviour stays in D8-AUTOCAD-SPLITB-9135."
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0512",
+  "split_id": "D8-AUTOCAD-SPLITB-9137",
+  "test": "extra::FamCensusThirtySevenRibbonselectmode",
+  "program": "autocad",
+  "setting": "RIBBONSELECTMODE",
+  "op": "the registry setting RIBBONSELECTMODE",
+  "statement": "In the kernel's system-variable registry (cad2d_sysvars.h) the RIBBONSELECTMODE setting (whether the ribbon stays on its tab after a selection) exists as a whole number from 0 to 1 with default 0; setting it accepts exactly that domain (by text or by number) and refuses a value out of range or not of the type with a distinct error, leaving the value as it was; it belongs to the session, so it is not written to the drawing text and a reload leaves it alone",
+  "corpus": "fam_censusthirtyseven_tests.cpp with data/fam_censusthirtyseven_data.h (gen_censusthirtyseven.py): 8 accepted-value cases, 14 refused-value cases, defaults in both unit systems and the drawing-text round trip of RIBBONSELECTMODE; expected values from a Python oracle with its own copy of the setting table",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "result codes, canonical value text, drawing-text lines and defaults equal exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting exists with the declared type and the imperial and metric defaults, and an unknown name next to it is reported as unknown"
+   },
+   {
+    "id": "c2",
+    "text": "every declared value, at and just inside each bound, is accepted by text and by number and read back in its canonical form"
+   },
+   {
+    "id": "c3",
+    "text": "values outside the declared range are refused as out of range and text that is not a value of the type as of the wrong type, the value staying as it was"
+   },
+   {
+    "id": "c4",
+    "text": "the drawing text does not hold the setting and a reload gives the setting as it was, a reload leaves it alone"
+   }
+  ],
+  "rest": "the reference application's own definition and effect of the setting (what the interface does with it), the exact set of values it takes, undo and redo of a change, and equality of its behaviour with the reference application's",
+  "notes": "P2 census37 2026-12-30: narrowed to the registry setting RIBBONSELECTMODE of cad2d_sysvars.h; the reference application's own behaviour stays in D8-AUTOCAD-SPLITB-9137."
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0513",
+  "split_id": "D8-AUTOCAD-SPLITB-9138",
+  "test": "extra::FamCensusThirtySevenRibbonstate",
+  "program": "autocad",
+  "setting": "RIBBONSTATE",
+  "op": "the registry setting RIBBONSTATE",
+  "statement": "In the kernel's system-variable registry (cad2d_sysvars.h) the RIBBONSTATE setting (whether the ribbon is open, reported by the application) exists as a whole number from 0 to 1 with default 0; the user cannot set it (a text or number setting is refused as read-only) while the application's own update takes the declared values; it belongs to the session, so it is not written to the drawing text and a reload leaves it alone",
+  "corpus": "fam_censusthirtyseven_tests.cpp with data/fam_censusthirtyseven_data.h (gen_censusthirtyseven.py): 9 accepted-value cases, 11 refused-value cases, defaults in both unit systems and the drawing-text round trip of RIBBONSTATE; expected values from a Python oracle with its own copy of the setting table",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "result codes, canonical value text, drawing-text lines and defaults equal exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting exists with the declared type and the imperial and metric defaults, and an unknown name next to it is reported as unknown"
+   },
+   {
+    "id": "c2",
+    "text": "the application's own update takes every declared value and the text and number setting is refused as read-only"
+   },
+   {
+    "id": "c3",
+    "text": "values outside the declared range are refused as out of range and text that is not a value of the type as of the wrong type, the value staying as it was"
+   },
+   {
+    "id": "c4",
+    "text": "the drawing text does not hold the setting and a reload gives the stored value back (the application's own value is not restored by a reload)"
+   }
+  ],
+  "rest": "the reference application's own definition and effect of the setting (what the interface does with it), the exact set of values it takes, undo and redo of a change, and equality of its behaviour with the reference application's",
+  "notes": "P2 census37 2026-12-30: narrowed to the registry setting RIBBONSTATE of cad2d_sysvars.h; the reference application's own behaviour stays in D8-AUTOCAD-SPLITB-9138."
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0531",
+  "split_id": "D8-AUTOCAD-SPLITB-9139",
+  "test": "extra::FamCensusThirtySevenShowpagesetupfornewlayouts",
+  "program": "autocad",
+  "setting": "SHOWPAGESETUPFORNEWLAYOUTS",
+  "op": "the registry setting SHOWPAGESETUPFORNEWLAYOUTS",
+  "statement": "In the kernel's system-variable registry (cad2d_sysvars.h) the SHOWPAGESETUPFORNEWLAYOUTS setting (whether the page setup dialog opens for a new layout) exists as a whole number from 0 to 1 with default 0; setting it accepts exactly that domain (by text or by number) and refuses a value out of range or not of the type with a distinct error, leaving the value as it was; it is written to the drawing text and a reload restores it (a reload of text without it restores the default)",
+  "corpus": "fam_censusthirtyseven_tests.cpp with data/fam_censusthirtyseven_data.h (gen_censusthirtyseven.py): 8 accepted-value cases, 14 refused-value cases, defaults in both unit systems and the drawing-text round trip of SHOWPAGESETUPFORNEWLAYOUTS; expected values from a Python oracle with its own copy of the setting table",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "result codes, canonical value text, drawing-text lines and defaults equal exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting exists with the declared type and the imperial and metric defaults, and an unknown name next to it is reported as unknown"
+   },
+   {
+    "id": "c2",
+    "text": "every declared value, at and just inside each bound, is accepted by text and by number and read back in its canonical form"
+   },
+   {
+    "id": "c3",
+    "text": "values outside the declared range are refused as out of range and text that is not a value of the type as of the wrong type, the value staying as it was"
+   },
+   {
+    "id": "c4",
+    "text": "the drawing text holds the value and a reload gives the stored value back, and a reload without it restores the default"
+   }
+  ],
+  "rest": "the reference application's own definition and effect of the setting (what the interface does with it), the exact set of values it takes, undo and redo of a change, and equality of its behaviour with the reference application's",
+  "notes": "P2 census37 2026-12-30: narrowed to the registry setting SHOWPAGESETUPFORNEWLAYOUTS of cad2d_sysvars.h; the reference application's own behaviour stays in D8-AUTOCAD-SPLITB-9139."
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0543",
+  "split_id": "D8-AUTOCAD-SPLITB-9140",
+  "test": "extra::FamCensusThirtySevenSplinetype",
+  "program": "autocad",
+  "setting": "SPLINETYPE",
+  "op": "the registry setting SPLINETYPE",
+  "statement": "In the kernel's system-variable registry (cad2d_sysvars.h) the SPLINETYPE setting (kind of curve a polyline edit makes from a spline fit (0 quadratic, 1 cubic)) exists as a whole number from 0 to 1 with default 1; setting it accepts exactly that domain (by text or by number) and refuses a value out of range or not of the type with a distinct error, leaving the value as it was; it is written to the drawing text and a reload restores it (a reload of text without it restores the default)",
+  "corpus": "fam_censusthirtyseven_tests.cpp with data/fam_censusthirtyseven_data.h (gen_censusthirtyseven.py): 8 accepted-value cases, 14 refused-value cases, defaults in both unit systems and the drawing-text round trip of SPLINETYPE; expected values from a Python oracle with its own copy of the setting table",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "result codes, canonical value text, drawing-text lines and defaults equal exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting exists with the declared type and the imperial and metric defaults, and an unknown name next to it is reported as unknown"
+   },
+   {
+    "id": "c2",
+    "text": "every declared value, at and just inside each bound, is accepted by text and by number and read back in its canonical form"
+   },
+   {
+    "id": "c3",
+    "text": "values outside the declared range are refused as out of range and text that is not a value of the type as of the wrong type, the value staying as it was"
+   },
+   {
+    "id": "c4",
+    "text": "the drawing text holds the value and a reload gives the stored value back, and a reload without it restores the default"
+   }
+  ],
+  "rest": "the reference application's own definition and effect of the setting (what the interface does with it), the exact set of values it takes, undo and redo of a change, and equality of its behaviour with the reference application's",
+  "notes": "P2 census37 2026-12-30: narrowed to the registry setting SPLINETYPE of cad2d_sysvars.h; the reference application's own behaviour stays in D8-AUTOCAD-SPLITB-9140."
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0552",
+  "split_id": "D8-AUTOCAD-SPLITB-9141",
+  "test": "extra::FamCensusThirtySevenStepsize",
+  "program": "autocad",
+  "setting": "STEPSIZE",
+  "op": "the registry setting STEPSIZE",
+  "statement": "In the kernel's system-variable registry (cad2d_sysvars.h) the STEPSIZE setting (step length in walk mode) exists as a real number above 0 with default 1 in imperial and 25 in metric drawings; setting it accepts exactly that domain (by text or by number) and refuses a value out of range or not of the type with a distinct error, leaving the value as it was; it belongs to the session, so it is not written to the drawing text and a reload leaves it alone",
+  "corpus": "fam_censusthirtyseven_tests.cpp with data/fam_censusthirtyseven_data.h (gen_censusthirtyseven.py): 10 accepted-value cases, 13 refused-value cases, defaults in both unit systems and the drawing-text round trip of STEPSIZE; expected values from a Python oracle with its own copy of the setting table",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "result codes, canonical value text, drawing-text lines and defaults equal exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting exists with the declared type and the imperial and metric defaults, and an unknown name next to it is reported as unknown"
+   },
+   {
+    "id": "c2",
+    "text": "every declared value, at and just inside each bound, is accepted by text and by number and read back in its canonical form"
+   },
+   {
+    "id": "c3",
+    "text": "values outside the declared range are refused as out of range and text that is not a value of the type as of the wrong type, the value staying as it was"
+   },
+   {
+    "id": "c4",
+    "text": "the drawing text does not hold the setting and a reload gives the setting as it was, a reload leaves it alone"
+   }
+  ],
+  "rest": "the reference application's own definition and effect of the setting (what the interface does with it), the exact set of values it takes, undo and redo of a change, and equality of its behaviour with the reference application's",
+  "notes": "P2 census37 2026-12-30: narrowed to the registry setting STEPSIZE of cad2d_sysvars.h; the reference application's own behaviour stays in D8-AUTOCAD-SPLITB-9141."
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0553",
+  "split_id": "D8-AUTOCAD-SPLITB-9142",
+  "test": "extra::FamCensusThirtySevenStepspersec",
+  "program": "autocad",
+  "setting": "STEPSPERSEC",
+  "op": "the registry setting STEPSPERSEC",
+  "statement": "In the kernel's system-variable registry (cad2d_sysvars.h) the STEPSPERSEC setting (steps per second in walk mode, above 0 and up to 30) exists as a real number above 0 and at most 30 with default 2; setting it accepts exactly that domain (by text or by number) and refuses a value out of range or not of the type with a distinct error, leaving the value as it was; it belongs to the session, so it is not written to the drawing text and a reload leaves it alone",
+  "corpus": "fam_censusthirtyseven_tests.cpp with data/fam_censusthirtyseven_data.h (gen_censusthirtyseven.py): 9 accepted-value cases, 15 refused-value cases, defaults in both unit systems and the drawing-text round trip of STEPSPERSEC; expected values from a Python oracle with its own copy of the setting table",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "result codes, canonical value text, drawing-text lines and defaults equal exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting exists with the declared type and the imperial and metric defaults, and an unknown name next to it is reported as unknown"
+   },
+   {
+    "id": "c2",
+    "text": "every declared value, at and just inside each bound, is accepted by text and by number and read back in its canonical form"
+   },
+   {
+    "id": "c3",
+    "text": "values outside the declared range are refused as out of range and text that is not a value of the type as of the wrong type, the value staying as it was"
+   },
+   {
+    "id": "c4",
+    "text": "the drawing text does not hold the setting and a reload gives the setting as it was, a reload leaves it alone"
+   }
+  ],
+  "rest": "the reference application's own definition and effect of the setting (what the interface does with it), the exact set of values it takes, undo and redo of a change, and equality of its behaviour with the reference application's",
+  "notes": "P2 census37 2026-12-30: narrowed to the registry setting STEPSPERSEC of cad2d_sysvars.h; the reference application's own behaviour stays in D8-AUTOCAD-SPLITB-9142."
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0557",
+  "split_id": "D8-AUTOCAD-SPLITB-9143",
+  "test": "extra::FamCensusThirtySevenTbcustomize",
+  "program": "autocad",
+  "setting": "TBCUSTOMIZE",
+  "op": "the registry setting TBCUSTOMIZE",
+  "statement": "In the kernel's system-variable registry (cad2d_sysvars.h) the TBCUSTOMIZE setting (whether toolbars can be rearranged by dragging) exists as a whole number from 0 to 1 with default 1; setting it accepts exactly that domain (by text or by number) and refuses a value out of range or not of the type with a distinct error, leaving the value as it was; it belongs to the session, so it is not written to the drawing text and a reload leaves it alone",
+  "corpus": "fam_censusthirtyseven_tests.cpp with data/fam_censusthirtyseven_data.h (gen_censusthirtyseven.py): 8 accepted-value cases, 14 refused-value cases, defaults in both unit systems and the drawing-text round trip of TBCUSTOMIZE; expected values from a Python oracle with its own copy of the setting table",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "result codes, canonical value text, drawing-text lines and defaults equal exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting exists with the declared type and the imperial and metric defaults, and an unknown name next to it is reported as unknown"
+   },
+   {
+    "id": "c2",
+    "text": "every declared value, at and just inside each bound, is accepted by text and by number and read back in its canonical form"
+   },
+   {
+    "id": "c3",
+    "text": "values outside the declared range are refused as out of range and text that is not a value of the type as of the wrong type, the value staying as it was"
+   },
+   {
+    "id": "c4",
+    "text": "the drawing text does not hold the setting and a reload gives the setting as it was, a reload leaves it alone"
+   }
+  ],
+  "rest": "the reference application's own definition and effect of the setting (what the interface does with it), the exact set of values it takes, undo and redo of a change, and equality of its behaviour with the reference application's",
+  "notes": "P2 census37 2026-12-30: narrowed to the registry setting TBCUSTOMIZE of cad2d_sysvars.h; the reference application's own behaviour stays in D8-AUTOCAD-SPLITB-9143."
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0569",
+  "split_id": "D8-AUTOCAD-SPLITB-9144",
+  "test": "extra::FamCensusThirtySevenTpstate",
+  "program": "autocad",
+  "setting": "TPSTATE",
+  "op": "the registry setting TPSTATE",
+  "statement": "In the kernel's system-variable registry (cad2d_sysvars.h) the TPSTATE setting (whether the tool palettes window is open, reported by the application) exists as a whole number from 0 to 1 with default 0; the user cannot set it (a text or number setting is refused as read-only) while the application's own update takes the declared values; it belongs to the session, so it is not written to the drawing text and a reload leaves it alone",
+  "corpus": "fam_censusthirtyseven_tests.cpp with data/fam_censusthirtyseven_data.h (gen_censusthirtyseven.py): 9 accepted-value cases, 11 refused-value cases, defaults in both unit systems and the drawing-text round trip of TPSTATE; expected values from a Python oracle with its own copy of the setting table",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "result codes, canonical value text, drawing-text lines and defaults equal exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting exists with the declared type and the imperial and metric defaults, and an unknown name next to it is reported as unknown"
+   },
+   {
+    "id": "c2",
+    "text": "the application's own update takes every declared value and the text and number setting is refused as read-only"
+   },
+   {
+    "id": "c3",
+    "text": "values outside the declared range are refused as out of range and text that is not a value of the type as of the wrong type, the value staying as it was"
+   },
+   {
+    "id": "c4",
+    "text": "the drawing text does not hold the setting and a reload gives the stored value back (the application's own value is not restored by a reload)"
+   }
+  ],
+  "rest": "the reference application's own definition and effect of the setting (what the interface does with it), the exact set of values it takes, undo and redo of a change, and equality of its behaviour with the reference application's",
+  "notes": "P2 census37 2026-12-30: narrowed to the registry setting TPSTATE of cad2d_sysvars.h; the reference application's own behaviour stays in D8-AUTOCAD-SPLITB-9144."
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0610",
+  "split_id": "D8-AUTOCAD-SPLITB-9145",
+  "test": "extra::FamCensusThirtySevenVsintersectionltype",
+  "program": "autocad",
+  "setting": "VSINTERSECTIONLTYPE",
+  "op": "the registry setting VSINTERSECTIONLTYPE",
+  "statement": "In the kernel's system-variable registry (cad2d_sysvars.h) the VSINTERSECTIONLTYPE setting (linetype of intersection edges of a flattened view) exists as a linetype name (1 to 31 letters, digits, underscore, dollar sign or hyphen, stored in upper case) with default CONTINUOUS; setting it by text accepts exactly that rule and refuses text that breaks it as out of range, a number setting of it is refused as the wrong type, and a refusal leaves the value as it was; it is written to the drawing text and a reload restores it (a reload of text without it restores the default)",
+  "corpus": "fam_censusthirtyseven_tests.cpp with data/fam_censusthirtyseven_data.h (gen_censusthirtyseven.py): 12 accepted-value cases, 22 refused-value cases, defaults in both unit systems and the drawing-text round trip of VSINTERSECTIONLTYPE; expected values from a Python oracle with its own copy of the setting table",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "result codes, canonical value text, drawing-text lines and defaults equal exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting exists with the declared type and the imperial and metric defaults, and an unknown name next to it is reported as unknown"
+   },
+   {
+    "id": "c2",
+    "text": "every value of the rule is accepted by text and read back in its canonical form"
+   },
+   {
+    "id": "c3",
+    "text": "text that breaks the rule is refused as out of range and a number setting of the text setting as the wrong type, the value staying as it was"
+   },
+   {
+    "id": "c4",
+    "text": "the drawing text holds the value and a reload gives the stored value back, and a reload without it restores the default"
+   }
+  ],
+  "rest": "the reference application's own definition and effect of the setting (what the interface does with it), the exact set of values it takes, undo and redo of a change, and equality of its behaviour with the reference application's",
+  "notes": "P2 census37 2026-12-30: narrowed to the registry setting VSINTERSECTIONLTYPE of cad2d_sysvars.h; the reference application's own behaviour stays in D8-AUTOCAD-SPLITB-9145."
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0619",
+  "split_id": "D8-AUTOCAD-SPLITB-9146",
+  "test": "extra::FamCensusThirtySevenVsobscuredltype",
+  "program": "autocad",
+  "setting": "VSOBSCUREDLTYPE",
+  "op": "the registry setting VSOBSCUREDLTYPE",
+  "statement": "In the kernel's system-variable registry (cad2d_sysvars.h) the VSOBSCUREDLTYPE setting (linetype of obscured edges of a flattened view) exists as a linetype name (1 to 31 letters, digits, underscore, dollar sign or hyphen, stored in upper case) with default HIDDEN; setting it by text accepts exactly that rule and refuses text that breaks it as out of range, a number setting of it is refused as the wrong type, and a refusal leaves the value as it was; it is written to the drawing text and a reload restores it (a reload of text without it restores the default)",
+  "corpus": "fam_censusthirtyseven_tests.cpp with data/fam_censusthirtyseven_data.h (gen_censusthirtyseven.py): 12 accepted-value cases, 22 refused-value cases, defaults in both unit systems and the drawing-text round trip of VSOBSCUREDLTYPE; expected values from a Python oracle with its own copy of the setting table",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "result codes, canonical value text, drawing-text lines and defaults equal exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting exists with the declared type and the imperial and metric defaults, and an unknown name next to it is reported as unknown"
+   },
+   {
+    "id": "c2",
+    "text": "every value of the rule is accepted by text and read back in its canonical form"
+   },
+   {
+    "id": "c3",
+    "text": "text that breaks the rule is refused as out of range and a number setting of the text setting as the wrong type, the value staying as it was"
+   },
+   {
+    "id": "c4",
+    "text": "the drawing text holds the value and a reload gives the stored value back, and a reload without it restores the default"
+   }
+  ],
+  "rest": "the reference application's own definition and effect of the setting (what the interface does with it), the exact set of values it takes, undo and redo of a change, and equality of its behaviour with the reference application's",
+  "notes": "P2 census37 2026-12-30: narrowed to the registry setting VSOBSCUREDLTYPE of cad2d_sysvars.h; the reference application's own behaviour stays in D8-AUTOCAD-SPLITB-9146."
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0635",
+  "split_id": "D8-AUTOCAD-SPLITB-9147",
+  "test": "extra::FamCensusThirtySevenWsautosave",
+  "program": "autocad",
+  "setting": "WSAUTOSAVE",
+  "op": "the registry setting WSAUTOSAVE",
+  "statement": "In the kernel's system-variable registry (cad2d_sysvars.h) the WSAUTOSAVE setting (whether workspace changes are saved automatically) exists as a whole number from 0 to 1 with default 0; setting it accepts exactly that domain (by text or by number) and refuses a value out of range or not of the type with a distinct error, leaving the value as it was; it belongs to the session, so it is not written to the drawing text and a reload leaves it alone",
+  "corpus": "fam_censusthirtyseven_tests.cpp with data/fam_censusthirtyseven_data.h (gen_censusthirtyseven.py): 8 accepted-value cases, 14 refused-value cases, defaults in both unit systems and the drawing-text round trip of WSAUTOSAVE; expected values from a Python oracle with its own copy of the setting table",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "result codes, canonical value text, drawing-text lines and defaults equal exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting exists with the declared type and the imperial and metric defaults, and an unknown name next to it is reported as unknown"
+   },
+   {
+    "id": "c2",
+    "text": "every declared value, at and just inside each bound, is accepted by text and by number and read back in its canonical form"
+   },
+   {
+    "id": "c3",
+    "text": "values outside the declared range are refused as out of range and text that is not a value of the type as of the wrong type, the value staying as it was"
+   },
+   {
+    "id": "c4",
+    "text": "the drawing text does not hold the setting and a reload gives the setting as it was, a reload leaves it alone"
+   }
+  ],
+  "rest": "the reference application's own definition and effect of the setting (what the interface does with it), the exact set of values it takes, undo and redo of a change, and equality of its behaviour with the reference application's",
+  "notes": "P2 census37 2026-12-30: narrowed to the registry setting WSAUTOSAVE of cad2d_sysvars.h; the reference application's own behaviour stays in D8-AUTOCAD-SPLITB-9147."
+ }
+]
