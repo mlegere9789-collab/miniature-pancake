@@ -1,0 +1,82 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/mep_analysis_settings_census93.h",
+"line": 83,
+"original": "ms::MkReal(\"space.area_per_person_m2\", 10, 0.5, 100, false),",
+"mutated": "ms::MkReal(\"space.area_per_person_m2\", 10.5, 0.5, 100, false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/mep_analysis_settings_census93.h",
+"line": 83,
+"original": "ms::MkReal(\"space.area_per_person_m2\", 10, 0.5, 100, false),",
+"mutated": "ms::MkReal(\"space.area_per_person_m2x\", 10, 0.5, 100, false),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/mep_analysis_settings_census93.h",
+"line": 83,
+"original": "ms::MkReal(\"space.area_per_person_m2\", 10, 0.5, 100, false),",
+"mutated": "ms::MkReal(\"space.area_per_person_m2\", 10, 0.501, 100, false),",
+"status": "killed",
+"round": "lower bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/mep_analysis_settings_census93.h",
+"line": 83,
+"original": "ms::MkReal(\"space.area_per_person_m2\", 10, 0.5, 100, false),",
+"mutated": "ms::MkReal(\"space.area_per_person_m2\", 10, 0.499, 100, false),",
+"status": "killed",
+"round": "lower bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/mep_analysis_settings_census93.h",
+"line": 83,
+"original": "ms::MkReal(\"space.area_per_person_m2\", 10, 0.5, 100, false),",
+"mutated": "ms::MkReal(\"space.area_per_person_m2\", 10, 0.5, 100.1, false),",
+"status": "killed",
+"round": "upper bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/mep_analysis_settings_census93.h",
+"line": 83,
+"original": "ms::MkReal(\"space.area_per_person_m2\", 10, 0.5, 100, false),",
+"mutated": "ms::MkReal(\"space.area_per_person_m2\", 10, 0.5, 99.9, false),",
+"status": "killed",
+"round": "upper bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/mep_analysis_settings_census93.h",
+"line": 83,
+"original": "ms::MkReal(\"space.area_per_person_m2\", 10, 0.5, 100, false),",
+"mutated": "ms::MkReal(\"space.area_per_person_m2\", 10, 0.5, 100, true),",
+"status": "killed",
+"round": "exclusive bound flag flipped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+"line": 77,
+"original": "std::snprintf(b, sizeof b, \"%.10g\", v);",
+"mutated": "std::snprintf(b, sizeof b, \"%.11g\", v);",
+"status": "killed",
+"round": "real text precision raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+"line": 77,
+"original": "std::snprintf(b, sizeof b, \"%.10g\", v);",
+"mutated": "std::snprintf(b, sizeof b, \"%.9g\", v);",
+"status": "killed",
+"round": "real text precision lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+"line": 77,
+"original": "std::snprintf(b, sizeof b, \"%.10g\", v);",
+"mutated": "std::snprintf(b, sizeof b, \"%.17g\", v);",
+"status": "killed",
+"round": "real text precision raised far"
+}
+]

@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/mep_analysis_settings_census93.h",
+"line": 46,
+"original": "ms::MkChoice(\"structural.material_kind\", {\"steel\", \"concrete\", \"timber\", \"aluminium\", \"precast\", \"other\"}, \"concrete\"),",
+"mutated": "ms::MkChoice(\"structural.material_kind\", {\"steel\", \"concrete\", \"timber\", \"aluminium\", \"precast\", \"other\"}, \"steel\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/mep_analysis_settings_census93.h",
+"line": 46,
+"original": "ms::MkChoice(\"structural.material_kind\", {\"steel\", \"concrete\", \"timber\", \"aluminium\", \"precast\", \"other\"}, \"concrete\"),",
+"mutated": "ms::MkChoice(\"structural.material_kindx\", {\"steel\", \"concrete\", \"timber\", \"aluminium\", \"precast\", \"other\"}, \"concrete\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/mep_analysis_settings_census93.h",
+"line": 46,
+"original": "ms::MkChoice(\"structural.material_kind\", {\"steel\", \"concrete\", \"timber\", \"aluminium\", \"precast\", \"other\"}, \"concrete\"),",
+"mutated": "ms::MkChoice(\"structural.material_kind\", {\"steelz\", \"concrete\", \"timber\", \"aluminium\", \"precast\", \"other\"}, \"concrete\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/mep_analysis_settings_census93.h",
+"line": 46,
+"original": "ms::MkChoice(\"structural.material_kind\", {\"steel\", \"concrete\", \"timber\", \"aluminium\", \"precast\", \"other\"}, \"concrete\"),",
+"mutated": "ms::MkChoice(\"structural.material_kind\", {\"steel\", \"concrete\", \"timber\", \"aluminium\", \"precast\"}, \"concrete\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/mep_analysis_settings_census93.h",
+"line": 46,
+"original": "ms::MkChoice(\"structural.material_kind\", {\"steel\", \"concrete\", \"timber\", \"aluminium\", \"precast\", \"other\"}, \"concrete\"),",
+"mutated": "ms::MkChoice(\"structural.material_kind\", {\"steel\", \"concrete\", \"timber\", \"aluminium\", \"precast\", \"other\", \"zz\"}, \"concrete\"),",
+"status": "killed",
+"round": "word added"
+}
+]

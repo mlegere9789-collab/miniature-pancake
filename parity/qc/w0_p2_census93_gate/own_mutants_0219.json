@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/mep_analysis_settings_census93.h",
+"line": 62,
+"original": "ms::MkChoice(\"duct.type_shape\", {\"rectangular\", \"round\", \"oval\"}, \"rectangular\"),",
+"mutated": "ms::MkChoice(\"duct.type_shape\", {\"rectangular\", \"round\", \"oval\"}, \"round\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/mep_analysis_settings_census93.h",
+"line": 62,
+"original": "ms::MkChoice(\"duct.type_shape\", {\"rectangular\", \"round\", \"oval\"}, \"rectangular\"),",
+"mutated": "ms::MkChoice(\"duct.type_shapex\", {\"rectangular\", \"round\", \"oval\"}, \"rectangular\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/mep_analysis_settings_census93.h",
+"line": 62,
+"original": "ms::MkChoice(\"duct.type_shape\", {\"rectangular\", \"round\", \"oval\"}, \"rectangular\"),",
+"mutated": "ms::MkChoice(\"duct.type_shape\", {\"rectangularz\", \"round\", \"oval\"}, \"rectangular\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/mep_analysis_settings_census93.h",
+"line": 62,
+"original": "ms::MkChoice(\"duct.type_shape\", {\"rectangular\", \"round\", \"oval\"}, \"rectangular\"),",
+"mutated": "ms::MkChoice(\"duct.type_shape\", {\"rectangular\", \"round\"}, \"rectangular\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/mep_analysis_settings_census93.h",
+"line": 62,
+"original": "ms::MkChoice(\"duct.type_shape\", {\"rectangular\", \"round\", \"oval\"}, \"rectangular\"),",
+"mutated": "ms::MkChoice(\"duct.type_shape\", {\"rectangular\", \"round\", \"oval\", \"zz\"}, \"rectangular\"),",
+"status": "killed",
+"round": "word added"
+}
+]

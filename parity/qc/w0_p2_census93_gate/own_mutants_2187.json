@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/mep_analysis_settings_census93.h",
+"line": 52,
+"original": "ms::MkChoice(\"connector.flow_direction\", {\"in\", \"out\", \"bidirectional\"}, \"bidirectional\"),",
+"mutated": "ms::MkChoice(\"connector.flow_direction\", {\"in\", \"out\", \"bidirectional\"}, \"in\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/mep_analysis_settings_census93.h",
+"line": 52,
+"original": "ms::MkChoice(\"connector.flow_direction\", {\"in\", \"out\", \"bidirectional\"}, \"bidirectional\"),",
+"mutated": "ms::MkChoice(\"connector.flow_directionx\", {\"in\", \"out\", \"bidirectional\"}, \"bidirectional\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/mep_analysis_settings_census93.h",
+"line": 52,
+"original": "ms::MkChoice(\"connector.flow_direction\", {\"in\", \"out\", \"bidirectional\"}, \"bidirectional\"),",
+"mutated": "ms::MkChoice(\"connector.flow_direction\", {\"inz\", \"out\", \"bidirectional\"}, \"bidirectional\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/mep_analysis_settings_census93.h",
+"line": 52,
+"original": "ms::MkChoice(\"connector.flow_direction\", {\"in\", \"out\", \"bidirectional\"}, \"bidirectional\"),",
+"mutated": "ms::MkChoice(\"connector.flow_direction\", {\"out\", \"bidirectional\"}, \"bidirectional\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/mep_analysis_settings_census93.h",
+"line": 52,
+"original": "ms::MkChoice(\"connector.flow_direction\", {\"in\", \"out\", \"bidirectional\"}, \"bidirectional\"),",
+"mutated": "ms::MkChoice(\"connector.flow_direction\", {\"in\", \"out\", \"bidirectional\", \"zz\"}, \"bidirectional\"),",
+"status": "killed",
+"round": "word added"
+}
+]

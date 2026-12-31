@@ -1,0 +1,50 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/mep_analysis_settings_census93.h",
+"line": 63,
+"original": "ms::MkWhole(\"routing.preferred_elbow_angle\", 45, 1, 90),",
+"mutated": "ms::MkWhole(\"routing.preferred_elbow_angle\", 46, 1, 90),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/mep_analysis_settings_census93.h",
+"line": 63,
+"original": "ms::MkWhole(\"routing.preferred_elbow_angle\", 45, 1, 90),",
+"mutated": "ms::MkWhole(\"routing.preferred_elbow_anglex\", 45, 1, 90),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/mep_analysis_settings_census93.h",
+"line": 63,
+"original": "ms::MkWhole(\"routing.preferred_elbow_angle\", 45, 1, 90),",
+"mutated": "ms::MkWhole(\"routing.preferred_elbow_angle\", 45, 2, 90),",
+"status": "killed",
+"round": "lower bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/mep_analysis_settings_census93.h",
+"line": 63,
+"original": "ms::MkWhole(\"routing.preferred_elbow_angle\", 45, 1, 90),",
+"mutated": "ms::MkWhole(\"routing.preferred_elbow_angle\", 45, 0, 90),",
+"status": "killed",
+"round": "lower bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/mep_analysis_settings_census93.h",
+"line": 63,
+"original": "ms::MkWhole(\"routing.preferred_elbow_angle\", 45, 1, 90),",
+"mutated": "ms::MkWhole(\"routing.preferred_elbow_angle\", 45, 1, 91),",
+"status": "killed",
+"round": "upper bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/mep_analysis_settings_census93.h",
+"line": 63,
+"original": "ms::MkWhole(\"routing.preferred_elbow_angle\", 45, 1, 90),",
+"mutated": "ms::MkWhole(\"routing.preferred_elbow_angle\", 45, 1, 89),",
+"status": "killed",
+"round": "upper bound lowered"
+}
+]
