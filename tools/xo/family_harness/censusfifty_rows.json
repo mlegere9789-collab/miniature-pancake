@@ -660,8 +660,8 @@
   "split_id": "D8-BLENDER-SPLITB-1417",
   "test": "extra::FamCensusFiftyCyclesVolumeStepRateRender",
   "program": "blender",
-  "op": "the model setting cycles.volume_step_rate_render as a decimal number above 0 up to 100, default 1",
-  "statement": "Dino 8 keeps the Cycles Volume Step Rate Render setting (step size scale for render) as the model setting cycles.volume_step_rate_render, a decimal number above 0 up to 100, default 1: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "op": "the model setting cycles.volume_step_rate_render as a decimal number from 0.01 up to 100, default 1",
+  "statement": "Dino 8 keeps the Cycles Volume Step Rate Render setting (step size scale for render) as the model setting cycles.volume_step_rate_render, a decimal number from 0.01 up to 100, default 1: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
   "corpus": "fam_censusfifty_tests.cpp: cycles.volume_step_rate_render offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
@@ -694,7 +694,7 @@
    }
   ],
   "rest": "what the setting does in the application (step size scale for render), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census50 2026-12-31: test extra::FamCensusFiftyCyclesVolumeStepRateRender in dino8-kernel/tests/extra/fam_censusfifty_tests.cpp, tables from tools/xo/family_harness/gen_censusfifty.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting cycles.volume_step_rate_render as a decimal number above 0 up to 100, default 1, remainder in open row D8-BLENDER-SPLITB-1417"
+  "notes": "P2 census50 2026-12-31: test extra::FamCensusFiftyCyclesVolumeStepRateRender in dino8-kernel/tests/extra/fam_censusfifty_tests.cpp, tables from tools/xo/family_harness/gen_censusfifty.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting cycles.volume_step_rate_render as a decimal number from 0.01 up to 100, default 1, remainder in open row D8-BLENDER-SPLITB-1417"
  },
  {
   "id": "D8-BLENDER-CENSUS-0709",
@@ -2382,8 +2382,8 @@
   "split_id": "D8-BLENDER-SPLITB-1459",
   "test": "extra::FamCensusFiftyPathsFonts",
   "program": "blender",
-  "op": "the model setting paths.fonts as text of at most 260 bytes with blanks around it removed, no control characters, an empty text is accepted, default \"\"",
-  "statement": "Dino 8 keeps the Pref Paths Fonts setting (folder for fonts) as the model setting paths.fonts, text of at most 260 bytes with blanks around it removed, no control characters, an empty text is accepted, default \"\": it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "op": "the model setting paths.fonts as text of at most 260 bytes with blanks around it removed, no control characters, an empty text is refused, default \"fonts\"",
+  "statement": "Dino 8 keeps the Pref Paths Fonts setting (folder for fonts) as the model setting paths.fonts, text of at most 260 bytes with blanks around it removed, no control characters, an empty text is refused, default \"fonts\": it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
   "corpus": "fam_censusfifty_tests.cpp: paths.fonts offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
@@ -2416,7 +2416,7 @@
    }
   ],
   "rest": "what the setting does in the application (folder for fonts), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census50 2026-12-31: test extra::FamCensusFiftyPathsFonts in dino8-kernel/tests/extra/fam_censusfifty_tests.cpp, tables from tools/xo/family_harness/gen_censusfifty.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting paths.fonts as text of at most 260 bytes with blanks around it removed, no control characters, an empty text is accepted, default \"\", remainder in open row D8-BLENDER-SPLITB-1459"
+  "notes": "P2 census50 2026-12-31: test extra::FamCensusFiftyPathsFonts in dino8-kernel/tests/extra/fam_censusfifty_tests.cpp, tables from tools/xo/family_harness/gen_censusfifty.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting paths.fonts as text of at most 260 bytes with blanks around it removed, no control characters, an empty text is refused, default \"fonts\", remainder in open row D8-BLENDER-SPLITB-1459"
  },
  {
   "id": "D8-BLENDER-CENSUS-1198",

@@ -40,7 +40,7 @@ SPEC = [
     ("0700", "cycles.refractive_caustics", "b", False, None),
     ("0701", "cycles.fast_gi", "b", False, None),
     ("0703", "cycles.ao_bounces", "i", 1, (0, 1024)),
-    ("0704", "cycles.volume_step_rate_render", "r", 1.0, (0.0, 100.0, True)),
+    ("0704", "cycles.volume_step_rate_render", "r", 1.0, (0.01, 100.0, False)),
     ("0709", "simplify.viewport_max_subdivision", "i", 6, (0, 12)),
     ("0713", "simplify.viewport_normals", "b", False, None),
     ("0714", "simplify.render_max_subdivision", "i", 6, (0, 12)),
@@ -82,7 +82,7 @@ SPEC = [
     ("0853", "output.quality", "i", 90, (0, 100)),
     ("0987", "object.display_color", "k", "#808080", None),
     ("1043", "material.display_color", "k", "#CCCCCC", None),
-    ("1197", "paths.fonts", "t", "", (260, True)),
+    ("1197", "paths.fonts", "t", "fonts", (260, False)),
     ("1198", "paths.textures", "t", "", (260, True)),
 ]
 TOKEN = {}
@@ -191,7 +191,7 @@ def offers(spec):
     elif kind == "c":
         for w in par:
             cands += [w, w.upper(), "  " + w.capitalize() + " ", w + "x", w[:-1] if len(w) > 1 else w + "0", w + " " + w, "x" + w]
-        cands += ["", "other", " ", "-1", "9"]
+        cands += ["", "other", " ", "-1", "9", "zz"]
     elif kind == "i":
         lo, hi = par
         mid = (lo + hi) // 2
