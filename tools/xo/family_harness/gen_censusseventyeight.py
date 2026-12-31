@@ -36,13 +36,24 @@ def spec(key, kind, lo=0.0, hi=0.0, lo_excl=False, hi_excl=False, choices="", de
     SPEC[key] = (kind, float(lo), float(hi), lo_excl, hi_excl, choices, default)
 
 
+PROPERTYTABS = ["display", "material", "decals", "texture-mapping", "details", "page-layout"]
+OPTIONPAGES = ["intellipoint", "tablet", "touch", "annotation-style", "rendering"]
+PARAMMENU = ["set-one-point", "set-multiple-points", "manage-collection", "clear-values", "extract-parameter"]
+PREFPAGES = ["developer"]
+GROUPS = [("propertytab", PROPERTYTABS), ("optionpage", OPTIONPAGES), ("parammenu", PARAMMENU), ("prefpage", PREFPAGES)]
+for _g, _items in GROUPS:
+    for _w in _items:
+        spec("%s.%s.visible" % (_g, _w), BOOL, default="on")
+
+
+
 spec("layer.filter.match", CHOICE, choices="contains|prefix|exact", default="contains")
 spec("layer.sublayer.max-depth", INT, 1, 32, default="8")
 spec("layer.detail.color-override", BOOL, default="off")
 spec("layer.detail.linetype-override", BOOL, default="off")
-spec("layer.detail.print-width", REAL, 0, 100, default="0")
+spec("layer.detail.print-width", REAL, 0, 100, False, True, default="0")
 spec("layer.detail.print-color-override", BOOL, default="off")
-spec("layer.new.visible", BOOL, default="on")
+spec("layer.new.shown", BOOL, default="on")
 spec("layer.current.index", INT, 0, 9999, default="0")
 spec("print.output-type", CHOICE, choices="vector|raster", default="vector")
 spec("print.output-color", CHOICE, choices="display|print|black-white", default="display")
@@ -56,16 +67,6 @@ for _k in ("right-drag-rotate", "shift-right-drag-pan", "ctrl-right-drag-zoom"):
     spec("mouse." + _k, BOOL, default="on")
 spec("mouse.wheel-zoom-step", REAL, 1, 10, True, False, default="1.2")
 spec("keys.nudge-step", REAL, 0, 1000, True, False, default="1")
-
-PROPERTYTABS = ["display", "material", "decals", "texture-mapping", "details", "page-layout"]
-OPTIONPAGES = ["intellipoint", "tablet", "touch", "annotation-style", "rendering"]
-PARAMMENU = ["set-one-point", "set-multiple-points", "manage-collection", "clear-values", "extract-parameter"]
-PREFPAGES = ["developer"]
-GROUPS = [("propertytab", PROPERTYTABS), ("optionpage", OPTIONPAGES), ("parammenu", PARAMMENU), ("prefpage", PREFPAGES)]
-for _g, _items in GROUPS:
-    for _w in _items:
-        spec("%s.%s.visible" % (_g, _w), BOOL, default="on")
-
 
 def group_members(group):
     return [k for k in SPEC if k.startswith(group + ".")]
@@ -84,7 +85,7 @@ SETTING_ROWS = [
     ("rhino", "0081", "LayerDetailLinetypeOverride", ["layer.detail.linetype-override"], ""),
     ("rhino", "0082", "LayerDetailPrintWidth", ["layer.detail.print-width"], ""),
     ("rhino", "0083", "LayerDetailPrintColorOverride", ["layer.detail.print-color-override"], ""),
-    ("rhino", "0585", "LayerNewVisible", ["layer.new.visible"], ""),
+    ("rhino", "0585", "LayerNewVisible", ["layer.new.shown"], ""),
     ("rhino", "0586", "LayerCurrentIndex", ["layer.current.index"], ""),
     ("rhino", "0118", "InputRecordHistory", ["input.record-history"], ""),
     ("rhino", "0120", "InputSpaceIsEnter", ["input.space-is-enter"], ""),
@@ -212,6 +213,7 @@ def samples(key):
         add_valid("%09d" % (a + 1 if a + 1 <= b else a), str(a + 1 if a + 1 <= b else a))
         if a <= 0 <= b:
             add_valid("-0", "0")
+            add_valid("-000000000", "0")
         invalid += [str(a - 1), str(b + 1), "", "-", "+1", "1.0", "1e2", " 1", "1 ", "0x1", "1234567890", "abc"]
         # a ten-digit text whose value lies inside the range: refused by the digit limit alone (a limit of 10 would accept it)
         pv = a + 1 if a + 1 <= b else a
@@ -356,7 +358,8 @@ def num_cases(effect):
                 out.append(("%s last %s direction %s pointer %s" % (on, last, dr, ptr), on, list(last) + list(dr) + list(ptr), want))
     elif effect == "ortho":
         vs = [(0.0, 0.0, 5.0, 3.0), (0.0, 0.0, 3.0, 5.0), (0.0, 0.0, 4.0, 4.0), (0.0, 0.0, -4.0, 4.0), (1.0, 2.0, 1.0, 2.0), (1.0, 2.0, -6.0, 2.5), (1.0, 2.0, 1.5, -9.0),
-              (-2.0, -2.0, -2.0, 7.0), (3.0, 3.0, 3.0000001, 3.0)]
+              (-2.0, -2.0, -2.0, 7.0), (3.0, 3.0, 3.0000001, 3.0), (10.0, 0.0, 11.0, 5.0), (-10.0, 0.0, -11.0, -5.0), (0.0, 0.0, 0.3, 0.5),
+              (0.0, 0.0, 0.5, 0.3), (0.0, 0.0, -0.3, -0.5), (0.0, 0.0, 0.0, 0.0), (0.0, 0.0, 0.0, -0.5), (4.0, 4.0, 4.0, 5.5)]
         for on in ("on", "off"):
             for lx, ly, x, y in vs:
                 if on == "off":
@@ -369,7 +372,7 @@ def num_cases(effect):
     elif effect in ("window", "crossing"):
         win = (0.0, 0.0, 10.0, 10.0)
         objs = [(2.0, 2.0, 4.0, 4.0), (0.0, 0.0, 10.0, 10.0), (-1.0, 2.0, 5.0, 4.0), (10.0, 10.0, 12.0, 12.0), (10.0 + 1e-9, 3.0, 12.0, 4.0), (-5.0, -5.0, 15.0, 15.0),
-                (4.0, 4.0, 2.0, 2.0), (11.0, 0.0, 12.0, 10.0), (0.0, -2.0, 10.0, -1e-9), (3.0, 3.0, 3.0, 3.0), (-1e-9, 1.0, 5.0, 2.0), (9.0, 9.0, 10.0 + 1e-9, 10.0)]
+                (4.0, 4.0, 2.0, 2.0), (11.0, 0.0, 12.0, 10.0), (-2.0, 3.0, 0.0, 4.0), (-2.0, 3.0, -1e-9, 4.0), (3.0, -2.0, 4.0, 0.0), (3.0, -2.0, 4.0, -1e-9), (3.0, 10.0, 4.0, 12.0), (3.0, 10.0 + 1e-9, 4.0, 12.0), (0.0, -2.0, 10.0, -1e-9), (3.0, 3.0, 3.0, 3.0), (-1e-9, 1.0, 5.0, 2.0), (9.0, 9.0, 10.0 + 1e-9, 10.0)]
         wins = [win, (10.0, 10.0, 0.0, 0.0), (10.0, 0.0, 0.0, 10.0)]
         for on in ("on", "off"):
             for w in wins:
@@ -397,7 +400,7 @@ def num_cases(effect):
 def match_cases():
     out = []
     pairs = [("Walls", "wall"), ("Walls", "all"), ("Walls", "Wal"), ("Walls", "walls"), ("Walls", "alls"), ("Walls", "wallsx"), ("Walls", ""), ("", ""), ("", "a"),
-             ("A-WALL-01", "wall"), ("A-WALL-01", "a-"), ("A-WALL-01", "-01"), ("a", "A"), ("Floor Plan", "R P"), ("Floor Plan", "floor plan"), ("abc", "abcd")]
+             ("A-WALL-01", "wall"), ("A-WALL-01", "a-"), ("A-WALL-01", "-01"), ("a", "A"), ("Zone", "zone"), ("ZZ", "zz"), ("zz", "ZZ"), ("Az", "AZ"), ("@A", "@a"), ("[z", "{z"), ("Floor Plan", "R P"), ("Floor Plan", "floor plan"), ("abc", "abcd")]
     for mode in ("contains", "prefix", "exact"):
         for name, pat in pairs:
             n, p = name.lower(), pat.lower()
@@ -517,17 +520,17 @@ EFFECT_TEXT = {
     "sublayer": ("a child layer may be added under a parent layer of depth d (a top-level layer has depth 1) exactly when d+1 does not exceed the stored limit",
                  "the yes or no answer for stored limits 1, 2, 8, 31 and 32 and parent depths on both sides of the limit (limit-1, limit, limit+1) and far above it"),
     "typed": ("with the switch on, three typed numbers are offsets from the last point, so the point is last plus typed; with it off they are the point itself",
-              "the point for the switch on and off, three last points and three typed triples including zero and negative offsets"),
+              "the point for the switch on and off, last points and typed triples including zero and negative offsets"),
     "distance": ("with the switch on, the pointer point is replaced by the point at the typed distance from the last point along the line toward the pointer (last + distance * (pointer - last) / length), a pointer on the last point gives the last point, a negative distance goes the opposite way; with it off the pointer point is kept",
-                 "the point for the switch on and off, six last and pointer pairs with distances 10, 2.5, 0.5, 9, -5 and 0, including a pointer on the last point"),
+                 "the point for the switch on and off, last and pointer pairs with distances 10, 2.5, 0.5, 9, -5 and 0, including a pointer on the last point"),
     "direction": ("with the switch on, the pointer point is projected onto the line through the last point along the given direction (last + direction * ((pointer - last) . direction) / (direction . direction)), a zero direction keeps the pointer point; with it off the pointer point is kept",
-                  "the point for the switch on and off, six last, direction and pointer triples including a zero direction, a pointer on the line and a pointer off the line"),
+                  "the point for the switch on and off, last, direction and pointer triples including a zero direction, a pointer on the line and a pointer off the line"),
     "ortho": ("with the switch on, only the larger of the two displacement components from the last point is kept (the x component when both have the same size); with it off the pointer point is kept",
-              "the point for the switch on and off, nine pointer positions including equal-size displacements, negative displacements, no displacement and a displacement larger by 1e-7"),
+              "the point for the switch on and off, pointer positions including equal-size displacements, negative displacements, displacements below 1, no displacement and a displacement larger by 1e-7"),
     "window": ("with the switch on, a window picks an object box that lies inside the window rectangle with touching edges counted as inside, corner order of both boxes being free; with it off nothing is picked",
-               "the pick result for the switch on and off, three corner orders of one window and twelve object boxes (inside, equal, partly outside, far outside, outside by 1e-9, reversed corners, a single point)"),
+               "the pick result for the switch on and off, three corner orders of one window and many object boxes (inside, equal, partly outside, far outside, outside by 1e-9, reversed corners, a single point)"),
     "crossing": ("with the switch on, a crossing picks an object box that shares at least one point with the window rectangle (touching counts), corner order of both boxes being free; with it off nothing is picked",
-                 "the pick result for the switch on and off, three corner orders of one window and twelve object boxes (inside, equal, partly outside, far outside, outside by 1e-9 on either side, reversed corners, a single point)"),
+                 "the pick result for the switch on and off, three corner orders of one window and many object boxes (inside, equal, partly outside, far outside, outside by 1e-9 on either side, reversed corners, a single point)"),
     "wheel": ("the view scale after n wheel notches (a negative n zooms the other way) is the stored step raised to the power n",
               "step^n for six stored steps (1.2, 2, 10, 1.0000001, 1.5, 3.25) and notch counts -3 to 12 including 0"),
     "nudge": ("a coordinate moved by n key nudges (a negative n moves the other way) is the coordinate plus the stored step times n",
@@ -654,6 +657,11 @@ def emit_data(rows, keycases):
         for label, t_, ins, want in num_cases(eff):
             L.append("    {%s, %s, {%s}, {%s}}," % (cstr(label), cstr(t_), ", ".join(dbl(x) for x in ins), ", ".join(dbl(x) for x in want)))
         L += ["};", ""]
+    L.append("inline const std::vector<ParseCase> k_parse = {")
+    for t_ in ("0", "7", "-7", "123456789", "-123456789", "1234567890", "-1234567890", "", "-", "+5", "1.5", "12a", "-0", "000000001", "0000000001", "-000000000"):
+        ok = re.fullmatch(r"-?[0-9]{1,9}", t_) is not None
+        L.append("    {%s, %s, %dL}," % (cstr(t_), str(ok).lower(), int(t_) if ok else 0))
+    L += ["};", ""]
     L.append("inline const std::vector<MatchCase> k_filter = {")
     for label, t_, name, pat, want in match_cases():
         L.append("    {%s, %s, %s, %s, %s}," % (cstr(label), cstr(t_), cstr(name), cstr(pat), str(want).lower()))
@@ -677,7 +685,7 @@ EFFECT_CALL = {
     "typed": "+[](const std::string& st, const std::vector<double>& in) { const %s::Vec3 r = %s::TypedPoint(st == \"on\", {in[0], in[1], in[2]}, {in[3], in[4], in[5]}); return std::vector<double>{r.x, r.y, r.z}; }" % (K, K),
     "distance": "+[](const std::string& st, const std::vector<double>& in) { const %s::Vec3 r = %s::DistancePoint(st == \"on\", {in[0], in[1], in[2]}, {in[3], in[4], in[5]}, in[6]); return std::vector<double>{r.x, r.y, r.z}; }" % (K, K),
     "direction": "+[](const std::string& st, const std::vector<double>& in) { const %s::Vec3 r = %s::DirectionPoint(st == \"on\", {in[0], in[1], in[2]}, {in[3], in[4], in[5]}, {in[6], in[7], in[8]}); return std::vector<double>{r.x, r.y, r.z}; }" % (K, K),
-    "ortho": "+[](const std::string& st, const std::vector<double>& in) { const %s::Vec3 r = %s::OrthoPoint(st == \"on\", in[0], in[1], in[2], in[3]); return std::vector<double>{r.x, r.y}; }" % (K, K),
+    "ortho": "+[](const std::string& st, const std::vector<double>& in) { const %s::Vec2 r = %s::OrthoPoint(st == \"on\", in[0], in[1], in[2], in[3]); return std::vector<double>{r.x, r.y}; }" % (K, K),
     "window": "+[](const std::string& st, const std::vector<double>& in) { return std::vector<double>{%s::WindowPicks(st == \"on\", {in[0], in[1], in[2], in[3]}, {in[4], in[5], in[6], in[7]}) ? 1.0 : 0.0}; }" % K,
     "crossing": "+[](const std::string& st, const std::vector<double>& in) { return std::vector<double>{%s::CrossingPicks(st == \"on\", {in[0], in[1], in[2], in[3]}, {in[4], in[5], in[6], in[7]}) ? 1.0 : 0.0}; }" % K,
     "wheel": "+[](const std::string& st, const std::vector<double>& in) { return std::vector<double>{%s::WheelZoomScale(std::strtod(st.c_str(), nullptr), in[0])}; }" % K,
@@ -703,6 +711,8 @@ def emit_tests(rows):
         if r["kind"] == "setting":
             for cl, fn in std:
                 call(cl, [fn % cstr(r["keys"][0])])
+            if r["id"].endswith("-0586"):
+                call("c3", ["CheckParse(R, %sk_parse);" % F])
             if r["effects"]:
                 e = r["effects"][0]
                 key = cstr(EFFECT_KEY[e])

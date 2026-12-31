@@ -8,7 +8,7 @@
   "program": "rhino",
   "op": "the typed settings model of option_settings_census78.h",
   "statement": "Dino 8 keeps the Layer filter setting (search and filter in layer panel) as the entry layer.filter.match of its settings model: one of the words contains, prefix, exact, default contains; it accepts exactly the declared values and stores them in a canonical text, refuses every other value with a message that names the entry and leaves the stored value, the saved text and the history unchanged, writes it into the saved settings text so that a reload gives the same value, and restores it by undo and redo; the text grammar below is this model's own choice, pinned by the tests, and is no statement about any other program: for layer.filter.match only the exact lower-case words are read; closed form (for the stored value of layer.filter.match): a typed filter text is matched against a layer name with the stored mode word: contains (the text occurs anywhere in the name), prefix (the name starts with it) or exact (the name equals it), upper and lower case letters count the same, an empty filter text matches every name and an unknown mode word matches none.",
-  "corpus": "fam_censusseventyeight_tests.cpp with data/fam_censusseventyeight_data.h (gen_censusseventyeight.py): for layer.filter.match 3 accepted and 8 refused inputs: the 3 words of the entry and the near misses (upper case, trailing or leading space, shortened or extended spelling, empty, unknown word, two words joined); saved-text round trips, bad-text refusals and undo/redo scripts; effect table filter with 48 cases",
+  "corpus": "fam_censusseventyeight_tests.cpp with data/fam_censusseventyeight_data.h (gen_censusseventyeight.py): for layer.filter.match 3 accepted and 8 refused inputs: the 3 words of the entry and the near misses (upper case, trailing or leading space, shortened or extended spelling, empty, unknown word, two words joined); saved-text round trips, bad-text refusals and undo/redo scripts; effect table filter with 66 cases",
   "tolerance": {
    "class": "TOLERANCE",
    "threshold": "stored texts, counts, history depths, messages' leading entry name and refusals equal exactly; closed-form effects within a relative 1e-12 (absolute 1e-15 near zero)"
@@ -171,8 +171,8 @@
   "test": "extra::FamCensusSeventyEightLayerDetailPrintWidth",
   "program": "rhino",
   "op": "the typed settings model of option_settings_census78.h",
-  "statement": "Dino 8 keeps the Layer print width in detail setting (override layer print width in detail) as the entry layer.detail.print-width of its settings model: a decimal number from 0 to 100, default 0; it accepts exactly the declared values and stores them in a canonical text, refuses every other value with a message that names the entry and leaves the stored value, the saved text and the history unchanged, writes it into the saved settings text so that a reload gives the same value, and restores it by undo and redo; the text grammar below is this model's own choice, pinned by the tests, and is no statement about any other program: for layer.detail.print-width digits with an optional plus or minus sign, a decimal point and an exponent letter, lower case e or upper case E, are accepted (so 1e2 and 1E2 are read as 100), a space, a comma, nan, inf, a hexadecimal form or a value that overflows is refused, and the stored text is the value written with 15 significant digits.",
-  "corpus": "fam_censusseventyeight_tests.cpp with data/fam_censusseventyeight_data.h (gen_censusseventyeight.py): for layer.detail.print-width 15 accepted and 16 refused inputs: the range edges and values just inside and outside them, 17-digit texts, exponent and plus-sign forms and wrong shapes; saved-text round trips, bad-text refusals and undo/redo scripts",
+  "statement": "Dino 8 keeps the Layer print width in detail setting (override layer print width in detail) as the entry layer.detail.print-width of its settings model: a decimal number from 0 and below 100, default 0; it accepts exactly the declared values and stores them in a canonical text, refuses every other value with a message that names the entry and leaves the stored value, the saved text and the history unchanged, writes it into the saved settings text so that a reload gives the same value, and restores it by undo and redo; the text grammar below is this model's own choice, pinned by the tests, and is no statement about any other program: for layer.detail.print-width digits with an optional plus or minus sign, a decimal point and an exponent letter, lower case e or upper case E, are accepted (so 1e2 and 1E2 are read as 100), a space, a comma, nan, inf, a hexadecimal form or a value that overflows is refused, and the stored text is the value written with 15 significant digits.",
+  "corpus": "fam_censusseventyeight_tests.cpp with data/fam_censusseventyeight_data.h (gen_censusseventyeight.py): for layer.detail.print-width 14 accepted and 17 refused inputs: the range edges and values just inside and outside them, 17-digit texts, exponent and plus-sign forms and wrong shapes; saved-text round trips, bad-text refusals and undo/redo scripts",
   "tolerance": {
    "class": "TOLERANCE",
    "threshold": "stored texts, counts, history depths, messages' leading entry name and refusals equal exactly; closed-form effects within a relative 1e-12 (absolute 1e-15 near zero)"
@@ -249,8 +249,8 @@
   "test": "extra::FamCensusSeventyEightLayerNewVisible",
   "program": "rhino",
   "op": "the typed settings model of option_settings_census78.h",
-  "statement": "Dino 8 keeps the Layer visibility setting (layer shown or hidden) as the entry layer.new.visible of its settings model: the word on or the word off, default on; it accepts exactly the declared values and stores them in a canonical text, refuses every other value with a message that names the entry and leaves the stored value, the saved text and the history unchanged, writes it into the saved settings text so that a reload gives the same value, and restores it by undo and redo; the text grammar below is this model's own choice, pinned by the tests, and is no statement about any other program: for layer.new.visible only the two lower-case words are read.",
-  "corpus": "fam_censusseventyeight_tests.cpp with data/fam_censusseventyeight_data.h (gen_censusseventyeight.py): for layer.new.visible 2 accepted and 9 refused inputs: the two words on and off and the 9 refused spellings On, ON, true, 1, empty, on with a trailing space, yes, off,on, 0; saved-text round trips, bad-text refusals and undo/redo scripts",
+  "statement": "Dino 8 keeps the Layer visibility setting (layer shown or hidden) as the entry layer.new.shown of its settings model: the word on or the word off, default on; it accepts exactly the declared values and stores them in a canonical text, refuses every other value with a message that names the entry and leaves the stored value, the saved text and the history unchanged, writes it into the saved settings text so that a reload gives the same value, and restores it by undo and redo; the text grammar below is this model's own choice, pinned by the tests, and is no statement about any other program: for layer.new.shown only the two lower-case words are read.",
+  "corpus": "fam_censusseventyeight_tests.cpp with data/fam_censusseventyeight_data.h (gen_censusseventyeight.py): for layer.new.shown 2 accepted and 9 refused inputs: the two words on and off and the 9 refused spellings On, ON, true, 1, empty, on with a trailing space, yes, off,on, 0; saved-text round trips, bad-text refusals and undo/redo scripts",
   "tolerance": {
    "class": "TOLERANCE",
    "threshold": "stored texts, counts, history depths, messages' leading entry name and refusals equal exactly; closed-form effects within a relative 1e-12 (absolute 1e-15 near zero)"
@@ -289,7 +289,7 @@
   "program": "rhino",
   "op": "the typed settings model of option_settings_census78.h",
   "statement": "Dino 8 keeps the Layer current setting (layer where new objects are created) as the entry layer.current.index of its settings model: a whole number from 0 to 9999, default 0; it accepts exactly the declared values and stores them in a canonical text, refuses every other value with a message that names the entry and leaves the stored value, the saved text and the history unchanged, writes it into the saved settings text so that a reload gives the same value, and restores it by undo and redo; the text grammar below is this model's own choice, pinned by the tests, and is no statement about any other program: for layer.current.index a minus sign is allowed, a plus sign is not, leading zeros are accepted but at most 9 digits are read (so a text of ten digits such as 0000000005 is refused although its value is in range), and no space, point or exponent is allowed.",
-  "corpus": "fam_censusseventyeight_tests.cpp with data/fam_censusseventyeight_data.h (gen_censusseventyeight.py): for layer.current.index 7 accepted and 14 refused inputs: the range edges and the values just inside and outside them, leading-zero and 9-digit and 10-digit texts and wrong shapes; saved-text round trips, bad-text refusals and undo/redo scripts",
+  "corpus": "fam_censusseventyeight_tests.cpp with data/fam_censusseventyeight_data.h (gen_censusseventyeight.py): for layer.current.index 8 accepted and 14 refused inputs: the range edges and the values just inside and outside them, leading-zero and 9-digit and 10-digit texts and wrong shapes; saved-text round trips, bad-text refusals and undo/redo scripts",
   "tolerance": {
    "class": "TOLERANCE",
    "threshold": "stored texts, counts, history depths, messages' leading entry name and refusals equal exactly; closed-form effects within a relative 1e-12 (absolute 1e-15 near zero)"
@@ -707,7 +707,7 @@
    },
    {
     "id": "c6",
-    "text": "the point for the switch on and off, three last points and three typed triples including zero and negative offsets"
+    "text": "the point for the switch on and off, last points and typed triples including zero and negative offsets"
    }
   ],
   "rest": "whether the reference application stores, names, ranges and defaults this setting the same way; its settings page, its effect in the running application, its command-line option and the exact message wording",
@@ -750,7 +750,7 @@
    },
    {
     "id": "c6",
-    "text": "the point for the switch on and off, six last and pointer pairs with distances 10, 2.5, 0.5, 9, -5 and 0, including a pointer on the last point"
+    "text": "the point for the switch on and off, last and pointer pairs with distances 10, 2.5, 0.5, 9, -5 and 0, including a pointer on the last point"
    }
   ],
   "rest": "whether the reference application stores, names, ranges and defaults this setting the same way; its settings page, its effect in the running application, its command-line option and the exact message wording",
@@ -793,7 +793,7 @@
    },
    {
     "id": "c6",
-    "text": "the point for the switch on and off, six last, direction and pointer triples including a zero direction, a pointer on the line and a pointer off the line"
+    "text": "the point for the switch on and off, last, direction and pointer triples including a zero direction, a pointer on the line and a pointer off the line"
    }
   ],
   "rest": "whether the reference application stores, names, ranges and defaults this setting the same way; its settings page, its effect in the running application, its command-line option and the exact message wording",
@@ -808,7 +808,7 @@
   "program": "rhino",
   "op": "the typed settings model of option_settings_census78.h",
   "statement": "Dino 8 keeps the Shift key ortho setting (hold shift to constrain) as the entry gesture.shift-ortho of its settings model: the word on or the word off, default on; it accepts exactly the declared values and stores them in a canonical text, refuses every other value with a message that names the entry and leaves the stored value, the saved text and the history unchanged, writes it into the saved settings text so that a reload gives the same value, and restores it by undo and redo; the text grammar below is this model's own choice, pinned by the tests, and is no statement about any other program: for gesture.shift-ortho only the two lower-case words are read; closed form (for the stored value of gesture.shift-ortho): with the switch on, only the larger of the two displacement components from the last point is kept (the x component when both have the same size); with it off the pointer point is kept.",
-  "corpus": "fam_censusseventyeight_tests.cpp with data/fam_censusseventyeight_data.h (gen_censusseventyeight.py): for gesture.shift-ortho 2 accepted and 9 refused inputs: the two words on and off and the 9 refused spellings On, ON, true, 1, empty, on with a trailing space, yes, off,on, 0; saved-text round trips, bad-text refusals and undo/redo scripts; effect table ortho with 18 cases",
+  "corpus": "fam_censusseventyeight_tests.cpp with data/fam_censusseventyeight_data.h (gen_censusseventyeight.py): for gesture.shift-ortho 2 accepted and 9 refused inputs: the two words on and off and the 9 refused spellings On, ON, true, 1, empty, on with a trailing space, yes, off,on, 0; saved-text round trips, bad-text refusals and undo/redo scripts; effect table ortho with 34 cases",
   "tolerance": {
    "class": "TOLERANCE",
    "threshold": "stored texts, counts, history depths, messages' leading entry name and refusals equal exactly; closed-form effects within a relative 1e-12 (absolute 1e-15 near zero)"
@@ -836,7 +836,7 @@
    },
    {
     "id": "c6",
-    "text": "the point for the switch on and off, nine pointer positions including equal-size displacements, negative displacements, no displacement and a displacement larger by 1e-7"
+    "text": "the point for the switch on and off, pointer positions including equal-size displacements, negative displacements, displacements below 1, no displacement and a displacement larger by 1e-7"
    }
   ],
   "rest": "whether the reference application stores, names, ranges and defaults this setting the same way; its settings page, its effect in the running application, its command-line option and the exact message wording",
@@ -1046,7 +1046,7 @@
   "program": "rhino",
   "op": "the typed settings model of option_settings_census78.h",
   "statement": "Dino 8 keeps the Drag window select setting (window selection by dragging right) as the entry gesture.window-select of its settings model: the word on or the word off, default on; it accepts exactly the declared values and stores them in a canonical text, refuses every other value with a message that names the entry and leaves the stored value, the saved text and the history unchanged, writes it into the saved settings text so that a reload gives the same value, and restores it by undo and redo; the text grammar below is this model's own choice, pinned by the tests, and is no statement about any other program: for gesture.window-select only the two lower-case words are read; closed form (for the stored value of gesture.window-select): with the switch on, a window picks an object box that lies inside the window rectangle with touching edges counted as inside, corner order of both boxes being free; with it off nothing is picked.",
-  "corpus": "fam_censusseventyeight_tests.cpp with data/fam_censusseventyeight_data.h (gen_censusseventyeight.py): for gesture.window-select 2 accepted and 9 refused inputs: the two words on and off and the 9 refused spellings On, ON, true, 1, empty, on with a trailing space, yes, off,on, 0; saved-text round trips, bad-text refusals and undo/redo scripts; effect table window with 72 cases",
+  "corpus": "fam_censusseventyeight_tests.cpp with data/fam_censusseventyeight_data.h (gen_censusseventyeight.py): for gesture.window-select 2 accepted and 9 refused inputs: the two words on and off and the 9 refused spellings On, ON, true, 1, empty, on with a trailing space, yes, off,on, 0; saved-text round trips, bad-text refusals and undo/redo scripts; effect table window with 108 cases",
   "tolerance": {
    "class": "TOLERANCE",
    "threshold": "stored texts, counts, history depths, messages' leading entry name and refusals equal exactly; closed-form effects within a relative 1e-12 (absolute 1e-15 near zero)"
@@ -1074,7 +1074,7 @@
    },
    {
     "id": "c6",
-    "text": "the pick result for the switch on and off, three corner orders of one window and twelve object boxes (inside, equal, partly outside, far outside, outside by 1e-9, reversed corners, a single point)"
+    "text": "the pick result for the switch on and off, three corner orders of one window and many object boxes (inside, equal, partly outside, far outside, outside by 1e-9, reversed corners, a single point)"
    }
   ],
   "rest": "whether the reference application stores, names, ranges and defaults this setting the same way; its settings page, its effect in the running application, its command-line option and the exact message wording",
@@ -1089,7 +1089,7 @@
   "program": "rhino",
   "op": "the typed settings model of option_settings_census78.h",
   "statement": "Dino 8 keeps the Drag crossing select setting (crossing selection by dragging left) as the entry gesture.crossing-select of its settings model: the word on or the word off, default on; it accepts exactly the declared values and stores them in a canonical text, refuses every other value with a message that names the entry and leaves the stored value, the saved text and the history unchanged, writes it into the saved settings text so that a reload gives the same value, and restores it by undo and redo; the text grammar below is this model's own choice, pinned by the tests, and is no statement about any other program: for gesture.crossing-select only the two lower-case words are read; closed form (for the stored value of gesture.crossing-select): with the switch on, a crossing picks an object box that shares at least one point with the window rectangle (touching counts), corner order of both boxes being free; with it off nothing is picked.",
-  "corpus": "fam_censusseventyeight_tests.cpp with data/fam_censusseventyeight_data.h (gen_censusseventyeight.py): for gesture.crossing-select 2 accepted and 9 refused inputs: the two words on and off and the 9 refused spellings On, ON, true, 1, empty, on with a trailing space, yes, off,on, 0; saved-text round trips, bad-text refusals and undo/redo scripts; effect table crossing with 72 cases",
+  "corpus": "fam_censusseventyeight_tests.cpp with data/fam_censusseventyeight_data.h (gen_censusseventyeight.py): for gesture.crossing-select 2 accepted and 9 refused inputs: the two words on and off and the 9 refused spellings On, ON, true, 1, empty, on with a trailing space, yes, off,on, 0; saved-text round trips, bad-text refusals and undo/redo scripts; effect table crossing with 108 cases",
   "tolerance": {
    "class": "TOLERANCE",
    "threshold": "stored texts, counts, history depths, messages' leading entry name and refusals equal exactly; closed-form effects within a relative 1e-12 (absolute 1e-15 near zero)"
@@ -1117,7 +1117,7 @@
    },
    {
     "id": "c6",
-    "text": "the pick result for the switch on and off, three corner orders of one window and twelve object boxes (inside, equal, partly outside, far outside, outside by 1e-9 on either side, reversed corners, a single point)"
+    "text": "the pick result for the switch on and off, three corner orders of one window and many object boxes (inside, equal, partly outside, far outside, outside by 1e-9 on either side, reversed corners, a single point)"
    }
   ],
   "rest": "whether the reference application stores, names, ranges and defaults this setting the same way; its settings page, its effect in the running application, its command-line option and the exact message wording",

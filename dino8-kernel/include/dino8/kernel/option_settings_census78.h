@@ -15,6 +15,7 @@
 //  * Save writes one `key=value` line per setting in table order. Load starts from the defaults, accepts blank lines, refuses a line without
 //    `=`, an unknown key and an invalid value, and then leaves its target unchanged.
 
+#include <algorithm>
 #include <cmath>
 #include <cstddef>
 #include <cstdio>
@@ -38,13 +39,30 @@ struct Spec {
 };
 
 inline const Spec kSpecs[] = {
+    {"propertytab.display.visible", Kind::Bool, 0, 0, false, false, "", "on"},
+    {"propertytab.material.visible", Kind::Bool, 0, 0, false, false, "", "on"},
+    {"propertytab.decals.visible", Kind::Bool, 0, 0, false, false, "", "on"},
+    {"propertytab.texture-mapping.visible", Kind::Bool, 0, 0, false, false, "", "on"},
+    {"propertytab.details.visible", Kind::Bool, 0, 0, false, false, "", "on"},
+    {"propertytab.page-layout.visible", Kind::Bool, 0, 0, false, false, "", "on"},
+    {"optionpage.intellipoint.visible", Kind::Bool, 0, 0, false, false, "", "on"},
+    {"optionpage.tablet.visible", Kind::Bool, 0, 0, false, false, "", "on"},
+    {"optionpage.touch.visible", Kind::Bool, 0, 0, false, false, "", "on"},
+    {"optionpage.annotation-style.visible", Kind::Bool, 0, 0, false, false, "", "on"},
+    {"optionpage.rendering.visible", Kind::Bool, 0, 0, false, false, "", "on"},
+    {"parammenu.set-one-point.visible", Kind::Bool, 0, 0, false, false, "", "on"},
+    {"parammenu.set-multiple-points.visible", Kind::Bool, 0, 0, false, false, "", "on"},
+    {"parammenu.manage-collection.visible", Kind::Bool, 0, 0, false, false, "", "on"},
+    {"parammenu.clear-values.visible", Kind::Bool, 0, 0, false, false, "", "on"},
+    {"parammenu.extract-parameter.visible", Kind::Bool, 0, 0, false, false, "", "on"},
+    {"prefpage.developer.visible", Kind::Bool, 0, 0, false, false, "", "on"},
     {"layer.filter.match", Kind::Choice, 0, 0, false, false, "contains|prefix|exact", "contains"},
     {"layer.sublayer.max-depth", Kind::Int, 1, 32, false, false, "", "8"},
     {"layer.detail.color-override", Kind::Bool, 0, 0, false, false, "", "off"},
     {"layer.detail.linetype-override", Kind::Bool, 0, 0, false, false, "", "off"},
-    {"layer.detail.print-width", Kind::Real, 0, 100, false, false, "", "0"},
+    {"layer.detail.print-width", Kind::Real, 0, 100, false, true, "", "0"},
     {"layer.detail.print-color-override", Kind::Bool, 0, 0, false, false, "", "off"},
-    {"layer.new.visible", Kind::Bool, 0, 0, false, false, "", "on"},
+    {"layer.new.shown", Kind::Bool, 0, 0, false, false, "", "on"},
     {"layer.current.index", Kind::Int, 0, 9999, false, false, "", "0"},
     {"print.output-type", Kind::Choice, 0, 0, false, false, "vector|raster", "vector"},
     {"print.output-color", Kind::Choice, 0, 0, false, false, "display|print|black-white", "display"},
@@ -74,23 +92,6 @@ inline const Spec kSpecs[] = {
     {"mouse.ctrl-right-drag-zoom", Kind::Bool, 0, 0, false, false, "", "on"},
     {"mouse.wheel-zoom-step", Kind::Real, 1, 10, true, false, "", "1.2"},
     {"keys.nudge-step", Kind::Real, 0, 1000, true, false, "", "1"},
-    {"propertytab.display.visible", Kind::Bool, 0, 0, false, false, "", "on"},
-    {"propertytab.material.visible", Kind::Bool, 0, 0, false, false, "", "on"},
-    {"propertytab.decals.visible", Kind::Bool, 0, 0, false, false, "", "on"},
-    {"propertytab.texture-mapping.visible", Kind::Bool, 0, 0, false, false, "", "on"},
-    {"propertytab.details.visible", Kind::Bool, 0, 0, false, false, "", "on"},
-    {"propertytab.page-layout.visible", Kind::Bool, 0, 0, false, false, "", "on"},
-    {"optionpage.intellipoint.visible", Kind::Bool, 0, 0, false, false, "", "on"},
-    {"optionpage.tablet.visible", Kind::Bool, 0, 0, false, false, "", "on"},
-    {"optionpage.touch.visible", Kind::Bool, 0, 0, false, false, "", "on"},
-    {"optionpage.annotation-style.visible", Kind::Bool, 0, 0, false, false, "", "on"},
-    {"optionpage.rendering.visible", Kind::Bool, 0, 0, false, false, "", "on"},
-    {"parammenu.set-one-point.visible", Kind::Bool, 0, 0, false, false, "", "on"},
-    {"parammenu.set-multiple-points.visible", Kind::Bool, 0, 0, false, false, "", "on"},
-    {"parammenu.manage-collection.visible", Kind::Bool, 0, 0, false, false, "", "on"},
-    {"parammenu.clear-values.visible", Kind::Bool, 0, 0, false, false, "", "on"},
-    {"parammenu.extract-parameter.visible", Kind::Bool, 0, 0, false, false, "", "on"},
-    {"prefpage.developer.visible", Kind::Bool, 0, 0, false, false, "", "on"},
 };
 inline constexpr std::size_t kSpecCount = sizeof(kSpecs) / sizeof(kSpecs[0]);
 
@@ -308,6 +309,9 @@ inline bool CanAddSublayer(long parent_depth, long max_depth) { return parent_de
 struct Vec3 {
   double x, y, z;
 };
+struct Vec2 {
+  double x, y;
+};
 
 // A typed point: with the relative switch on the three numbers are offsets from the last point, with it off they are the point itself.
 inline Vec3 TypedPoint(bool relative, const Vec3& last, const Vec3& typed) {
@@ -337,13 +341,13 @@ inline Vec3 DirectionPoint(bool on, const Vec3& last, const Vec3& direction, con
 }
 
 // Orthogonal constraint in the plane: with the switch on only the larger of the two displacement components from the last point is kept (the x
-// component when they are equal in size); with it off the pointer point is kept. Returns x in [0] and y in [1].
-inline Vec3 OrthoPoint(bool on, double last_x, double last_y, double x, double y) {
-  if (!on) return {x, y, 0};
+// component when they are equal in size); with it off the pointer point is kept.
+inline Vec2 OrthoPoint(bool on, double last_x, double last_y, double x, double y) {
+  if (!on) return {x, y};
   const double dx = x - last_x, dy = y - last_y;
   const double ax = dx < 0 ? -dx : dx, ay = dy < 0 ? -dy : dy;
-  if (ax >= ay) return {x, last_y, 0};
-  return {last_x, y, 0};
+  if (ax >= ay) return {x, last_y};
+  return {last_x, y};
 }
 
 // Window and crossing picks of an object box (x0, y0, x1, y1 in any corner order) by a rectangle given the same way. A window picks an object whose
@@ -352,7 +356,7 @@ inline Vec3 OrthoPoint(bool on, double last_x, double last_y, double x, double y
 struct Rect {
   double x0, y0, x1, y1;
 };
-inline Rect Ordered(const Rect& r) { return {r.x0 < r.x1 ? r.x0 : r.x1, r.y0 < r.y1 ? r.y0 : r.y1, r.x0 < r.x1 ? r.x1 : r.x0, r.y0 < r.y1 ? r.y1 : r.y0}; }
+inline Rect Ordered(const Rect& r) { return {std::min(r.x0, r.x1), std::min(r.y0, r.y1), std::max(r.x0, r.x1), std::max(r.y0, r.y1)}; }
 inline bool WindowPicks(bool on, const Rect& window, const Rect& object) {
   const Rect w = Ordered(window), o = Ordered(object);
   return on && o.x0 >= w.x0 && o.x1 <= w.x1 && o.y0 >= w.y0 && o.y1 <= w.y1;

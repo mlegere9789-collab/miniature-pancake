@@ -88,15 +88,15 @@ D8_EXTRA_TEST(FamCensusSeventyEightLayerDetailPrintColorOverride) {
 
 D8_EXTRA_TEST(FamCensusSeventyEightLayerNewVisible) {
   // clause: D8-RHINO-CENSUS-0585 c1
-  fam_censusseventyeight::CheckSpec("D8-RHINO-CENSUS-0585", fam_censusseventyeight::k_keys, fam_censusseventyeight::k_spec_count, "layer.new.visible");
+  fam_censusseventyeight::CheckSpec("D8-RHINO-CENSUS-0585", fam_censusseventyeight::k_keys, fam_censusseventyeight::k_spec_count, "layer.new.shown");
   // clause: D8-RHINO-CENSUS-0585 c2
-  fam_censusseventyeight::CheckAccept("D8-RHINO-CENSUS-0585", fam_censusseventyeight::k_keys, "layer.new.visible");
+  fam_censusseventyeight::CheckAccept("D8-RHINO-CENSUS-0585", fam_censusseventyeight::k_keys, "layer.new.shown");
   // clause: D8-RHINO-CENSUS-0585 c3
-  fam_censusseventyeight::CheckReject("D8-RHINO-CENSUS-0585", fam_censusseventyeight::k_keys, "layer.new.visible");
+  fam_censusseventyeight::CheckReject("D8-RHINO-CENSUS-0585", fam_censusseventyeight::k_keys, "layer.new.shown");
   // clause: D8-RHINO-CENSUS-0585 c4
-  fam_censusseventyeight::CheckRoundTrip("D8-RHINO-CENSUS-0585", fam_censusseventyeight::k_keys, "layer.new.visible");
+  fam_censusseventyeight::CheckRoundTrip("D8-RHINO-CENSUS-0585", fam_censusseventyeight::k_keys, "layer.new.shown");
   // clause: D8-RHINO-CENSUS-0585 c5
-  fam_censusseventyeight::CheckUndo("D8-RHINO-CENSUS-0585", fam_censusseventyeight::k_keys, "layer.new.visible");
+  fam_censusseventyeight::CheckUndo("D8-RHINO-CENSUS-0585", fam_censusseventyeight::k_keys, "layer.new.shown");
 }
 
 D8_EXTRA_TEST(FamCensusSeventyEightLayerCurrentIndex) {
@@ -110,6 +110,8 @@ D8_EXTRA_TEST(FamCensusSeventyEightLayerCurrentIndex) {
   fam_censusseventyeight::CheckRoundTrip("D8-RHINO-CENSUS-0586", fam_censusseventyeight::k_keys, "layer.current.index");
   // clause: D8-RHINO-CENSUS-0586 c5
   fam_censusseventyeight::CheckUndo("D8-RHINO-CENSUS-0586", fam_censusseventyeight::k_keys, "layer.current.index");
+  // clause: D8-RHINO-CENSUS-0586 c3
+  fam_censusseventyeight::CheckParse("D8-RHINO-CENSUS-0586", fam_censusseventyeight::k_parse);
 }
 
 D8_EXTRA_TEST(FamCensusSeventyEightInputRecordHistory) {
@@ -286,7 +288,7 @@ D8_EXTRA_TEST(FamCensusSeventyEightGestureShiftOrtho) {
   // clause: D8-RHINO-CENSUS-0131 c5
   fam_censusseventyeight::CheckUndo("D8-RHINO-CENSUS-0131", fam_censusseventyeight::k_keys, "gesture.shift-ortho");
   // clause: D8-RHINO-CENSUS-0131 c6
-  fam_censusseventyeight::CheckNum("D8-RHINO-CENSUS-0131", "gesture.shift-ortho", fam_censusseventyeight::k_ortho, +[](const std::string& st, const std::vector<double>& in) { const dino8::kernel::optionsettings78::Vec3 r = dino8::kernel::optionsettings78::OrthoPoint(st == "on", in[0], in[1], in[2], in[3]); return std::vector<double>{r.x, r.y}; });
+  fam_censusseventyeight::CheckNum("D8-RHINO-CENSUS-0131", "gesture.shift-ortho", fam_censusseventyeight::k_ortho, +[](const std::string& st, const std::vector<double>& in) { const dino8::kernel::optionsettings78::Vec2 r = dino8::kernel::optionsettings78::OrthoPoint(st == "on", in[0], in[1], in[2], in[3]); return std::vector<double>{r.x, r.y}; });
 }
 
 D8_EXTRA_TEST(FamCensusSeventyEightGestureCtrlElevator) {
