@@ -579,7 +579,8 @@ def short_cases(idx, chord, cmd):
     full = Table().save()
     lc = ["", full, full + "\n\n# note\n", "%s=%s\n" % (chord, cmd), "%s = %s \r\n%s=%s\n" % (var[1], cmd, alt, other), "%s=%s\n%s=%s\n" % (chord, cmd, var[1], other), "%s=%s\n%s=%s\n" % (chord, cmd, var[1], cmd),
           "%s %s\n" % (chord, cmd), "%s=nothing\n" % chord, "Ctrl+Ctrl+V=%s\n" % cmd, "=%s\n" % cmd, "%s=\n" % chord, "# %s=%s\n" % (chord, cmd), "%s=%s" % (alt, cmd), "x\n%s=%s\ny\n" % (alt, cmd),
-          "%s=%s\n%s=%s\n" % (alt, other, chord, cmd), "\t%s\t=\t%s\t\n" % (altvar[-1].strip(), cmd), "%s=%s\n%s=%s\n%s=%s\n" % (alt, cmd, chord, other, alt, other)]
+          "%s=%s\n%s=%s\n" % (alt, other, chord, cmd), "\t%s\t=\t%s\t\n" % (altvar[-1].strip(), cmd), "%s=%s\n%s=%s\n%s=%s\n" % (alt, cmd, chord, other, alt, other),
+          "%s=%s\nx" % (alt, cmd), "x", "%s=%s\n%s=%s\n%s=%s\n" % (chord, cmd, chord, other, alt, cmd)]
     d["loads"] = []
     for text in lc:
         tt = Table()
@@ -604,7 +605,7 @@ def table_cases():
     # i: import
     texts = ["", Table().save(), "Alt+Shift+Q=orbit\nCtrl+Alt+F12=zoom_extents\n", "Alt+Shift+Q=orbit\nshift+alt+q=orbit\n", "Alt+Shift+Q=orbit\nshift+alt+q=zoom_extents\n", "F9=snap_mode_toggle\nF9=snap_mode_toggle\nF9=undo\n",
              "# header\n\n  F9 = snap_mode_toggle  \r\nCtrl+Z=undo\r\n", "F9 snap_mode_toggle\n", "F9=\n", "=undo\n", "F99=undo\n", "F9=Undo\n", "F9=undo\nnonsense\n\nCtrl+Alt+Shift+F1=help\n", "F9=undo", "\n\n\n", "# F9=undo\n",
-             "Ctrl+Ctrl+Z=undo\nCtrl+Z=undo\n", "F1=help\nF2=help\nF3=help\n"]
+             "Ctrl+Ctrl+Z=undo\nCtrl+Z=undo\n", "F1=help\nF2=help\nF3=help\n", "F9=snap_mode_toggle\nF9=undo\nCtrl+Z=undo\n", "Ctrl+Z=undo\nx", "x", "Ctrl+Z=undo\ny"]
     loads = []
     for tx in texts:
         t = Table()
