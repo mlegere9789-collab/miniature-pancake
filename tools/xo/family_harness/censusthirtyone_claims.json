@@ -1,6 +1,6 @@
 {
  "file": "dino8-kernel/include/dino8/kernel/editor_operators.h",
- "note": "Claimed code: everything in dino8-kernel/include/dino8/kernel/editor_operators.h from struct Item to the end of the file except the declarations of the operator kinds and the specification struct (lines 177-218, which hold no behaviour); gated with every mutant the tool generates (max per line 12); no claimed line is excluded; the survivors are labelled in tools/xo/family_harness/censusthirtyone_survivor_labels.json.",
+ "note": "Claimed code: everything in dino8-kernel/include/dino8/kernel/editor_operators.h from struct Item to the end of the file except the declarations of the operator kinds and the specification struct (lines 177-218, which hold no behaviour); gated with every mutant the tool generates (max per line 40, above the largest per-line mutant count, so no candidate mutant is dropped); no claimed line is excluded; the survivors are labelled in tools/xo/family_harness/censusthirtyone_survivor_labels.json.",
  "tests_run": "all 60 tests of the family against every group",
  "groups": [
   {
