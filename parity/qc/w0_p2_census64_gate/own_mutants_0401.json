@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_autocad_table.h",
+"line": 42,
+"original": "MkSwitch(\"var.impliedface\", false),",
+"mutated": "MkSwitch(\"var.impliedface\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_autocad_table.h",
+"line": 42,
+"original": "MkSwitch(\"var.impliedface\", false),",
+"mutated": "MkSwitch(\"var.impliedfacex\", false),",
+"status": "killed",
+"round": "key renamed"
+}
+]

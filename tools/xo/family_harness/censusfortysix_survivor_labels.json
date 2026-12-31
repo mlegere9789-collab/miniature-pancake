@@ -1,0 +1,38 @@
+[
+ {
+  "gate": "whole",
+  "file": "dino8-kernel/include/dino8/kernel/cad2d_census46_values.h",
+  "line": 94,
+  "operator": "literal-int",
+  "mutation": "0 -> 1",
+  "label": "equivalent",
+  "reason": "Normalise, Count branch: v is only read after ParseWhole returned true, and ParseWhole assigns *out on every path that returns true, so the initial value is never observed"
+ },
+ {
+  "gate": "whole",
+  "file": "dino8-kernel/include/dino8/kernel/cad2d_census46_values.h",
+  "line": 98,
+  "operator": "literal-int",
+  "mutation": "0 -> 1",
+  "label": "equivalent",
+  "reason": "Normalise, Real branch: v is only read after ParseReal returned true, and ParseReal assigns *out on every path that returns true, so the initial value is never observed"
+ },
+ {
+  "gate": "whole",
+  "file": "dino8-kernel/include/dino8/kernel/cad2d_census46_values.h",
+  "line": 128,
+  "operator": "relational",
+  "mutation": ">= -> >",
+  "label": "equivalent",
+  "reason": "UnescapeLine: when the backslash is the last character, k + 1 equals v.size(); std::string defines v[v.size()] as the terminating zero character, which is not a backslash, so the function returns false whichever way the first comparison is made (k + 1 > size is false at equality and the read yields the terminating zero; k + 0 >= size is false for k < size and the same read follows)"
+ },
+ {
+  "gate": "whole",
+  "file": "dino8-kernel/include/dino8/kernel/cad2d_census46_values.h",
+  "line": 128,
+  "operator": "literal-int",
+  "mutation": "1 -> 0",
+  "label": "equivalent",
+  "reason": "UnescapeLine: when the backslash is the last character, k + 1 equals v.size(); std::string defines v[v.size()] as the terminating zero character, which is not a backslash, so the function returns false whichever way the first comparison is made (k + 1 > size is false at equality and the read yields the terminating zero; k + 0 >= size is false for k < size and the same read follows)"
+ }
+]

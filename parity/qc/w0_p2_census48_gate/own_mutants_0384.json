@@ -1,0 +1,34 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_more.h",
+"line": 43,
+"original": "ms::MkChoice(\"style.watermark_position\", {\"center\", \"top_left\", \"top_right\", \"bottom_left\", \"bottom_right\"}, \"center\"),",
+"mutated": "ms::MkChoice(\"style.watermark_position\", {\"center\", \"top_left\", \"top_right\", \"bottom_left\", \"bottom_right\"}, \"top_left\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_more.h",
+"line": 43,
+"original": "ms::MkChoice(\"style.watermark_position\", {\"center\", \"top_left\", \"top_right\", \"bottom_left\", \"bottom_right\"}, \"center\"),",
+"mutated": "ms::MkChoice(\"style.watermark_positionx\", {\"center\", \"top_left\", \"top_right\", \"bottom_left\", \"bottom_right\"}, \"center\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_more.h",
+"line": 43,
+"original": "ms::MkChoice(\"style.watermark_position\", {\"center\", \"top_left\", \"top_right\", \"bottom_left\", \"bottom_right\"}, \"center\"),",
+"mutated": "ms::MkChoice(\"style.watermark_position\", {\"centerz\", \"top_left\", \"top_right\", \"bottom_left\", \"bottom_right\"}, \"center\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_more.h",
+"line": 43,
+"original": "ms::MkChoice(\"style.watermark_position\", {\"center\", \"top_left\", \"top_right\", \"bottom_left\", \"bottom_right\"}, \"center\"),",
+"mutated": "ms::MkChoice(\"style.watermark_position\", {\"center\", \"top_left\", \"top_right\", \"bottom_left\"}, \"center\"),",
+"status": "killed",
+"round": "last word dropped"
+}
+]

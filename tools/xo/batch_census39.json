@@ -1,0 +1,854 @@
+{
+ "batch_id": "p2-census39",
+ "branch": "w0-p2-census39",
+ "scope_note": "These credits cover 17 Rhino procedural-texture census rows and 11 Grasshopper graph-mapper census rows, each rewritten into a measurable clause set (closed-form values, accepted names, refusals with a message) and pinned by tables from independent Python oracles (the published improved noise and hash finaliser, closed forms, the quadratic formula); none claims equality with the reference application output.",
+ "claim_map": {
+  "file": "two headers, see the groups",
+  "note": "Claimed code: every function of the two new headers, gated with every mutant the tool generates (max per line 12) over the whole file; no claimed line is excluded; the survivors are labelled in tools/xo/family_harness/censusthirtynine_survivor_labels.json. The improved noise (outscape_sq26_noise.h) is relied on and credited elsewhere.",
+  "tests_run": "all 28 tests of the family against both groups",
+  "groups": [
+   {
+    "gate": "parity/qc/w0_p2_census39_gate/tex.json",
+    "file": "dino8-kernel/include/dino8/kernel/census39_textures.h",
+    "lines": "17-256",
+    "what": "AddColours, ExposeColour, HashMix32, CellNoise, ClampCell, CellOf, NoiseTexture, GraniteColour, ClampOctaves, FbmValue, TurbulenceValue, PerlinMarbleValue, WavesValue, WaveWarp, WoodValue, GradientModeName, ParseGradientMode, GradientPosition, GradientColour, GridValue, MaskColour, PerturbUv, ProjectionName, ParseProjection, ProjectPoint, ResampleUv, SampleBitmap",
+    "rows": [
+     "D8-RHINO-CENSUS-0501",
+     "D8-RHINO-CENSUS-0504",
+     "D8-RHINO-CENSUS-0512",
+     "D8-RHINO-CENSUS-0506",
+     "D8-RHINO-CENSUS-0505",
+     "D8-RHINO-CENSUS-0519",
+     "D8-RHINO-CENSUS-0513",
+     "D8-RHINO-CENSUS-0520",
+     "D8-RHINO-CENSUS-0521",
+     "D8-RHINO-CENSUS-0522",
+     "D8-RHINO-CENSUS-0507",
+     "D8-RHINO-CENSUS-0508",
+     "D8-RHINO-CENSUS-0510",
+     "D8-RHINO-CENSUS-0514",
+     "D8-RHINO-CENSUS-0515",
+     "D8-RHINO-CENSUS-0516",
+     "D8-RHINO-CENSUS-0517"
+    ]
+   },
+   {
+    "gate": "parity/qc/w0_p2_census39_gate/map.json",
+    "file": "dino8-kernel/include/dino8/kernel/census39_mappers.h",
+    "lines": "14-145",
+    "what": "MapperName, ParseMapperKind, MapperParameterCount, detail::SolveParameter, EvalMapper",
+    "rows": [
+     "D8-GH-CENSUS-0243",
+     "D8-GH-CENSUS-0244",
+     "D8-GH-CENSUS-0245",
+     "D8-GH-CENSUS-0246",
+     "D8-GH-CENSUS-0247",
+     "D8-GH-CENSUS-0248",
+     "D8-GH-CENSUS-0249",
+     "D8-GH-CENSUS-0250",
+     "D8-GH-CENSUS-0251",
+     "D8-GH-CENSUS-0252",
+     "D8-GH-CENSUS-0253"
+    ]
+   }
+  ]
+ },
+ "rows": [
+  {
+   "id": "D8-RHINO-CENSUS-0501",
+   "tests": [
+    "extra::FamCensusThirtyNineProceduralAdd"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the plain sum of two colours (0.1 0.2 0.3 and 0.4 0.5 0.6), of a colour with black and with a negative colour"
+    },
+    {
+     "id": "c2",
+     "text": "the limit: sums above 1 become 1 per channel, a sum of exactly 1 stays, a sum just below 1 and a negative sum are unchanged"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census39_gate/tex.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-RHINO-SPLITB-9301"
+   ]
+  },
+  {
+   "id": "D8-RHINO-CENSUS-0504",
+   "tests": [
+    "extra::FamCensusThirtyNineProceduralExposure"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "stops 0, 1, -1, 2, -3 and 0.5 on the colour 0.2 0.4 0.8"
+    },
+    {
+     "id": "c2",
+     "text": "black stays black, a colour above 1 is not clipped, and stops that are not a number leave the colour as it is"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census39_gate/tex.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-RHINO-SPLITB-9302"
+   ]
+  },
+  {
+   "id": "D8-RHINO-CENSUS-0512",
+   "tests": [
+    "extra::FamCensusThirtyNineProceduralNoise"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the value of fixed cells (0 0 0, 1 0 0, 0 1 0, 0 0 1, 5 -7 12, a large cell 123456789) with seeds 0, 1 and 4000000000, equal to the hash chain"
+    },
+    {
+     "id": "c2",
+     "text": "negative cell numbers are taken modulo 2^32: cell -1 gives the same value as cell 4294967295, and cell 2^32 + 3 the value of cell 3"
+    },
+    {
+     "id": "c3",
+     "text": "the texture is constant over a cell and changes between cells: points inside cell 2 1 0 at scale 4, the cell border and the cell next to it"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census39_gate/tex.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-RHINO-SPLITB-9303"
+   ]
+  },
+  {
+   "id": "D8-RHINO-CENSUS-0506",
+   "tests": [
+    "extra::FamCensusThirtyNineProceduralGranite"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "a scatter of 24 points at scale 3 with density 0.5 and seed 11, where the speck cells and the base cells both occur"
+    },
+    {
+     "id": "c2",
+     "text": "density 0 gives the base colour and density 1 and above the speck colour everywhere on 6 points; density just above and just below the value of one cell"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census39_gate/tex.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-RHINO-SPLITB-9304"
+   ]
+  },
+  {
+   "id": "D8-RHINO-CENSUS-0505",
+   "tests": [
+    "extra::FamCensusThirtyNineProceduralFbm"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "one octave equals the improved noise: 12 scattered points with 1 octave"
+    },
+    {
+     "id": "c2",
+     "text": "four octaves with lacunarity 2 and gain 0.5, three octaves with lacunarity 3 and gain 0.7, over 12 scattered points"
+    },
+    {
+     "id": "c3",
+     "text": "the octave limit: 0 and -3 octaves count as 1, 16 and 40 octaves give the 16-octave sum, 15 gives a smaller sum"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census39_gate/tex.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-RHINO-SPLITB-9305"
+   ]
+  },
+  {
+   "id": "D8-RHINO-CENSUS-0519",
+   "tests": [
+    "extra::FamCensusThirtyNineProceduralTurbulence"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "one, two, four and eight octaves over 6 scattered points each"
+    },
+    {
+     "id": "c2",
+     "text": "the octave limit: 0 and -2 count as 1, 16 and 30 give the 16-octave sum"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census39_gate/tex.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-RHINO-SPLITB-9306"
+   ]
+  },
+  {
+   "id": "D8-RHINO-CENSUS-0513",
+   "tests": [
+    "extra::FamCensusThirtyNineProceduralPerlinMarble"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "strength 0 gives straight bands: x = 0 gives 1/2, x = 0.25/f gives 1, x = 0.75/f gives 0 for frequency 2, whatever y and z are"
+    },
+    {
+     "id": "c2",
+     "text": "strength 0.5 and 2 over 10 scattered points with 4 octaves, and strength 1 with 1 and 8 octaves"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census39_gate/tex.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-RHINO-SPLITB-9307"
+   ]
+  },
+  {
+   "id": "D8-RHINO-CENSUS-0520",
+   "tests": [
+    "extra::FamCensusThirtyNineProceduralWaves"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "at the centre the value is 1/2 sin of the phase only: phase 0, 0.5 pi and 1 at centre (0.5, 0.5)"
+    },
+    {
+     "id": "c2",
+     "text": "points at distance 0.1, 0.25, 0.3 and 0.45 from the centre in different directions with frequency 2.5 and 4 and phases 0 and 0.7"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census39_gate/tex.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-RHINO-SPLITB-9308"
+   ]
+  },
+  {
+   "id": "D8-RHINO-CENSUS-0521",
+   "tests": [
+    "extra::FamCensusThirtyNineProceduralWaveWarper"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "amplitude 0 returns the point; amplitude 0.05 with frequency 3 and phases 0, 0.5 and 2 on four points"
+    },
+    {
+     "id": "c2",
+     "text": "negative amplitude and frequency, and u and v that differ so that the two coordinates must use each other"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census39_gate/tex.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-RHINO-SPLITB-9309"
+   ]
+  },
+  {
+   "id": "D8-RHINO-CENSUS-0522",
+   "tests": [
+    "extra::FamCensusThirtyNineProceduralWood"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "strength 0: the value depends only on the distance from the axis, at (0.3, any, 0.4) with ring scale 2 and at five other points"
+    },
+    {
+     "id": "c2",
+     "text": "strength 0.4 and 1.5 over 8 scattered points with ring scale 3.7"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census39_gate/tex.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-RHINO-SPLITB-9310"
+   ]
+  },
+  {
+   "id": "D8-RHINO-CENSUS-0507",
+   "tests": [
+    "extra::FamCensusThirtyNineProceduralGradient"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the four modes at three points between red-brown (0.8 0.2 0.1) and blue (0.1 0.3 0.9), including a point outside the unit square that is limited"
+    },
+    {
+     "id": "c2",
+     "text": "the ends of the ramp: radial at the centre gives the first colour, at the corner (0 0) distance 0.7071 gives the second colour (limited), diagonal at (1 1) the second, u at 0 the first"
+    },
+    {
+     "id": "c3",
+     "text": "the four mode names are accepted and the mode that was read has the name that was typed; near misses are refused (capital letter, trailing space, abbreviation, empty, longer text)"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census39_gate/tex.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-RHINO-SPLITB-9311"
+   ]
+  },
+  {
+   "id": "D8-RHINO-CENSUS-0508",
+   "tests": [
+    "extra::FamCensusThirtyNineProceduralGrid"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "4 by 4 cells with line width 0.5: on a border (u = 0.5), half a width after a border (exactly on the line, u = 0.5625) and just beyond (not on the line, u = 0.56251), likewise half a width before the next border"
+    },
+    {
+     "id": "c2",
+     "text": "different counts per direction (2 by 5 cells), a count below 1 counted as 1, negative coordinates and a period of 1"
+    },
+    {
+     "id": "c3",
+     "text": "line width 0 leaves only the points exactly on a border, width 1 and above makes the whole square a line, a negative width counts as 0"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census39_gate/tex.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-RHINO-SPLITB-9312"
+   ]
+  },
+  {
+   "id": "D8-RHINO-CENSUS-0510",
+   "tests": [
+    "extra::FamCensusThirtyNineProceduralMask"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "mask above, equal to and below the threshold 0.5, without invert"
+    },
+    {
+     "id": "c2",
+     "text": "the invert option swaps the two cases, including the equal case and a mask that is not a number"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census39_gate/tex.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-RHINO-SPLITB-9313"
+   ]
+  },
+  {
+   "id": "D8-RHINO-CENSUS-0514",
+   "tests": [
+    "extra::FamCensusThirtyNineProceduralPerturbing"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "amplitude 0 returns the point; amplitudes 0.1 and -0.2 with frequency 3.3 over 8 scattered points"
+    },
+    {
+     "id": "c2",
+     "text": "the two coordinates use different noise slices; frequency 0 reads the noise at the origin of each slice, and frequency 7.9"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census39_gate/tex.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-RHINO-SPLITB-9314"
+   ]
+  },
+  {
+   "id": "D8-RHINO-CENSUS-0515",
+   "tests": [
+    "extra::FamCensusThirtyNineProceduralProjectionChanger"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the three planar projections of the point (0.3, -0.7, 1.9) and of (-2, 5, 0.25)"
+    },
+    {
+     "id": "c2",
+     "text": "cylindrical at the four axis directions and at two further points, with a negative z"
+    },
+    {
+     "id": "c3",
+     "text": "spherical at the poles, the equator and three further points, and the origin gives the centre of the unit square"
+    },
+    {
+     "id": "c4",
+     "text": "the five mapping names are accepted and the mapping that was read has the name that was typed; near misses are refused (capital, wrong separator, missing axis, empty, a longer name)"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census39_gate/tex.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-RHINO-SPLITB-9315"
+   ]
+  },
+  {
+   "id": "D8-RHINO-CENSUS-0516",
+   "tests": [
+    "extra::FamCensusThirtyNineProceduralResample"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "scales 2 and 0.5 with offsets 0.1 and -0.2 in wrap mode over 6 scattered points, and a scale of 1 with no offset on points inside the unit square"
+    },
+    {
+     "id": "c2",
+     "text": "wrap at the integers: a result of exactly 1 becomes 0, of exactly -1 becomes 0, of -0.25 becomes 0.75, of 2.75 becomes 0.75"
+    },
+    {
+     "id": "c3",
+     "text": "limit mode: values below 0 become 0, above 1 become 1, inside stay, and exactly 0 and 1 stay"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census39_gate/tex.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-RHINO-SPLITB-9316"
+   ]
+  },
+  {
+   "id": "D8-RHINO-CENSUS-0517",
+   "tests": [
+    "extra::FamCensusThirtyNineProceduralSimpleBitmap"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the centres of the six texels of a 3 by 2 bitmap, and the lower edges of texels (u = 1/3 starts column 1, v = 1/2 starts row 1)"
+    },
+    {
+     "id": "c2",
+     "text": "limit mode takes the first texel below 0 and the last above 1, wrap mode repeats with period 1 also for negative coordinates and takes u = 1 as column 0"
+    },
+    {
+     "id": "c3",
+     "text": "an empty bitmap, one with five texels instead of six, and ones with a width or a height of 0 read black"
+    },
+    {
+     "id": "c4",
+     "text": "a bitmap of one texel is valid and is read everywhere, wrapped or limited"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census39_gate/tex.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-RHINO-SPLITB-9317"
+   ]
+  },
+  {
+   "id": "D8-GH-CENSUS-0243",
+   "tests": [
+    "extra::FamCensusThirtyNineGraphMapperBezier"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the straight curve (control points on the diagonal 1/3, 1/3 and 2/3, 2/3) gives y = x, and an S-curve and an ease-in curve at six x values each"
+    },
+    {
+     "id": "c2",
+     "text": "x outside 0 .. 1 is limited, the curve may leave 0 .. 1 in y, control x of exactly 0 and 1 are accepted"
+    },
+    {
+     "id": "c3",
+     "text": "refusals: a control x below 0 or above 1, and 3 or 5 numbers instead of 4 (with a message)"
+    },
+    {
+     "id": "cP",
+     "text": "the eleven type names are accepted and the type that was read has the name that was typed; near misses (lower case, joined words, trailing space, empty, other names) are refused with a message that names the text"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census39_gate/map.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-GH-SPLITB-9301"
+   ]
+  },
+  {
+   "id": "D8-GH-CENSUS-0244",
+   "tests": [
+    "extra::FamCensusThirtyNineGraphMapperConic"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "weight 1 (a parabola arc), 3 (flatter towards the control point) and 0.4 with the control point (0.3, 0.8) at six x values each"
+    },
+    {
+     "id": "c2",
+     "text": "a control point on the diagonal with weight 1 gives y = x; x outside 0 .. 1 is limited; control x of exactly 0 and 1 are accepted; the control point of a line (0.5, 0.5) at weight 2"
+    },
+    {
+     "id": "c3",
+     "text": "refusals: control x below 0 and above 1, weight 0 and negative, two and four numbers"
+    },
+    {
+     "id": "cP",
+     "text": "the eleven type names are accepted and the type that was read has the name that was typed; near misses (lower case, joined words, trailing space, empty, other names) are refused with a message that names the text"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census39_gate/map.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-GH-SPLITB-9302"
+   ]
+  },
+  {
+   "id": "D8-GH-CENSUS-0245",
+   "tests": [
+    "extra::FamCensusThirtyNineGraphMapperGaussian"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "height 1 at centre 0.5 with sigma 0.2 at six x values, height 2.5 at centre 0.3 with sigma 0.1 and 0.7, and height -1"
+    },
+    {
+     "id": "c2",
+     "text": "the peak at the centre equals the height, and the value one sigma away is height times exp(-1/2)"
+    },
+    {
+     "id": "c3",
+     "text": "refusals: sigma 0 and negative, two and four numbers"
+    },
+    {
+     "id": "cP",
+     "text": "the eleven type names are accepted and the type that was read has the name that was typed; near misses (lower case, joined words, trailing space, empty, other names) are refused with a message that names the text"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census39_gate/map.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-GH-SPLITB-9303"
+   ]
+  },
+  {
+   "id": "D8-GH-CENSUS-0246",
+   "tests": [
+    "extra::FamCensusThirtyNineGraphMapperLinear"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "slope 1 offset 0 gives y = x; slopes 2, -0.5 and 0 with offsets 0.25, 1 and 0.7 at six x values"
+    },
+    {
+     "id": "c2",
+     "text": "x outside 0 .. 1 is not limited: -2 and 4.5"
+    },
+    {
+     "id": "c3",
+     "text": "refusals: one and three numbers"
+    },
+    {
+     "id": "cP",
+     "text": "the eleven type names are accepted and the type that was read has the name that was typed; near misses (lower case, joined words, trailing space, empty, other names) are refused with a message that names the text"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census39_gate/map.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-GH-SPLITB-9304"
+   ]
+  },
+  {
+   "id": "D8-GH-CENSUS-0247",
+   "tests": [
+    "extra::FamCensusThirtyNineGraphMapperParabola"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "a = 1, centre 0, d 0 gives x squared; a = -4, centre 0.5, d 1 (an arch) and a = 2, centre 0.3, d -0.5 at six x values"
+    },
+    {
+     "id": "c2",
+     "text": "a = 0 gives the constant d; x outside 0 .. 1 is not limited"
+    },
+    {
+     "id": "c3",
+     "text": "refusals: two and four numbers"
+    },
+    {
+     "id": "cP",
+     "text": "the eleven type names are accepted and the type that was read has the name that was typed; near misses (lower case, joined words, trailing space, empty, other names) are refused with a message that names the text"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census39_gate/map.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-GH-SPLITB-9305"
+   ]
+  },
+  {
+   "id": "D8-GH-CENSUS-0248",
+   "tests": [
+    "extra::FamCensusThirtyNineGraphMapperPerlin"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "frequency 3 shift 0, frequency 7.3 shift 1.9 and frequency 1 shift 0.4 over 12 x values from -2 to 4"
+    },
+    {
+     "id": "c2",
+     "text": "frequency 0 gives the constant noise at the shift, and an integer argument gives exactly 1/2 (the noise is 0 at lattice points)"
+    },
+    {
+     "id": "c3",
+     "text": "refusals: one and three numbers"
+    },
+    {
+     "id": "cP",
+     "text": "the eleven type names are accepted and the type that was read has the name that was typed; near misses (lower case, joined words, trailing space, empty, other names) are refused with a message that names the text"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census39_gate/map.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-GH-SPLITB-9306"
+   ]
+  },
+  {
+   "id": "D8-GH-CENSUS-0249",
+   "tests": [
+    "extra::FamCensusThirtyNineGraphMapperPower"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "exponents 2, 0.5, 3.3 and 1 at six x values"
+    },
+    {
+     "id": "c2",
+     "text": "a negative x reads as 0 (0 for a positive exponent, 1 for exponent 0), exponent 0 gives 1, a negative exponent, and x above 1"
+    },
+    {
+     "id": "c3",
+     "text": "refusals: no numbers and two numbers"
+    },
+    {
+     "id": "cP",
+     "text": "the eleven type names are accepted and the type that was read has the name that was typed; near misses (lower case, joined words, trailing space, empty, other names) are refused with a message that names the text"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census39_gate/map.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-GH-SPLITB-9307"
+   ]
+  },
+  {
+   "id": "D8-GH-CENSUS-0250",
+   "tests": [
+    "extra::FamCensusThirtyNineGraphMapperSinc"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "amplitude 1, frequency 4, centre 0.5 at six x values; amplitude 2.5, frequency 1.7, centre 0.2 at four x values"
+    },
+    {
+     "id": "c2",
+     "text": "at the centre the value is the amplitude; zeros of the sine at u = pi: x = centre + 1/frequency give 0; frequency 0 gives the amplitude everywhere; a negative amplitude"
+    },
+    {
+     "id": "c3",
+     "text": "refusals: two and four numbers"
+    },
+    {
+     "id": "cP",
+     "text": "the eleven type names are accepted and the type that was read has the name that was typed; near misses (lower case, joined words, trailing space, empty, other names) are refused with a message that names the text"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census39_gate/map.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-GH-SPLITB-9308"
+   ]
+  },
+  {
+   "id": "D8-GH-CENSUS-0251",
+   "tests": [
+    "extra::FamCensusThirtyNineGraphMapperSine"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "amplitude 0.5, frequency 1, phase 0, offset 0.5 at six x values; amplitude 2, frequency 3.5, phase 0.8, offset -0.3 at six x values"
+    },
+    {
+     "id": "c2",
+     "text": "each of the four numbers matters: change of phase, of offset, of amplitude sign and of frequency at one x"
+    },
+    {
+     "id": "c3",
+     "text": "refusals: three and five numbers"
+    },
+    {
+     "id": "cP",
+     "text": "the eleven type names are accepted and the type that was read has the name that was typed; near misses (lower case, joined words, trailing space, empty, other names) are refused with a message that names the text"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census39_gate/map.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-GH-SPLITB-9309"
+   ]
+  },
+  {
+   "id": "D8-GH-CENSUS-0252",
+   "tests": [
+    "extra::FamCensusThirtyNineGraphMapperSineSummation"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "one wave equals the plain sine without offset; two waves (1, 1, 0 and 0.5, 3, 0.4) and three waves (1, 1, 0, 0.5, 3, 0.4 and -0.8, 5.5, 1.2) at six x values"
+    },
+    {
+     "id": "c2",
+     "text": "the order of the three numbers per wave is amplitude, frequency, phase: a wave with amplitude 2, frequency 1 and phase 0.25 differs from the same numbers in another order"
+    },
+    {
+     "id": "c3",
+     "text": "refusals: no numbers, one, two, four and five numbers"
+    },
+    {
+     "id": "cP",
+     "text": "the eleven type names are accepted and the type that was read has the name that was typed; near misses (lower case, joined words, trailing space, empty, other names) are refused with a message that names the text"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census39_gate/map.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-GH-SPLITB-9310"
+   ]
+  },
+  {
+   "id": "D8-GH-CENSUS-0253",
+   "tests": [
+    "extra::FamCensusThirtyNineGraphMapperSquareRoot"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "six x values from 0 to 1, x above 1 and a larger x"
+    },
+    {
+     "id": "c2",
+     "text": "negative x reads as 0"
+    },
+    {
+     "id": "c3",
+     "text": "refusals: one number given, two numbers given"
+    },
+    {
+     "id": "cP",
+     "text": "the eleven type names are accepted and the type that was read has the name that was typed; near misses (lower case, joined words, trailing space, empty, other names) are refused with a message that names the text"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census39_gate/map.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-GH-SPLITB-9311"
+   ]
+  }
+ ]
+}

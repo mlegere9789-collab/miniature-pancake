@@ -1,0 +1,333 @@
+{
+ "note": "Survivors of the mutgate2 runs at the branch tip (seed 6107). Every survivor is either provably equivalent (proof given), outside what the rows claim (reason given), or an out-of-range loop bound that is undefined behaviour and was killed in a sanitizer run (AddressSanitizer, abort = kill). Nothing is excluded from the gated ranges; counts per label are taken from the gate files.",
+ "gate_groups": {
+  "ws": {
+   "tried": 838,
+   "killed": 795,
+   "survived": 36,
+   "compile_failed": 7,
+   "kill_rate": 0.9567,
+   "seed": "6107"
+  },
+  "es": {
+   "tried": 562,
+   "killed": 554,
+   "survived": 7,
+   "compile_failed": 1,
+   "kill_rate": 0.9875,
+   "seed": "6107"
+  },
+  "ps": {
+   "tried": 451,
+   "killed": 436,
+   "survived": 15,
+   "compile_failed": 0,
+   "kill_rate": 0.9667,
+   "seed": "6107"
+  }
+ },
+ "sanitizer_runs": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/collab_session_model.h",
+   "line": 48,
+   "original": "  while (b > a && (s[b - 1] == ' ' || s[b - 1] == '\\t')) --b;",
+   "mutated": "  while (b >= a && (s[b - 1] == ' ' || s[b - 1] == '\\t')) --b;",
+   "operator": "relational",
+   "status": "killed (library assertion abort, -D_GLIBCXX_ASSERTIONS)",
+   "abort": "ok: D8-FORMA-CENSUS-0024 [c4 fuzze00 step 39] movev|6|1|-3|abc gives 'element 6 is not in the p/usr/include/c++/13/bits/basic_string.h:1238: std::__cxx11::basic_string<_CharT, _Traits, _Alloc>::const_reference std::__cxx11::basic_string<_CharT, _Traits, _Alloc>::operator[](size_type) const [with _Ch",
+   "group": "ws",
+   "method": "the mutated file compiled with -fsanitize=address and linked with the family tests; the out-of-range read is inside an uninstrumented library call, so the run adds -D_GLIBCXX_ASSERTIONS and the vector index check aborts"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/collab_session_model.h",
+   "line": 1099,
+   "original": "    for (size_t i = 0; i < hubs_.size(); ++i)",
+   "mutated": "    for (size_t i = 0; i <= hubs_.size(); ++i)",
+   "operator": "relational",
+   "status": "killed (library assertion abort, -D_GLIBCXX_ASSERTIONS)",
+   "abort": "ok: D8-REVIT-CENSUS-0587 [c4 fuzzp00 step 0] addhub|H gives 'H', got 'H'/usr/include/c++/13/bits/stl_vector.h:1128: std::vector<_Tp, _Alloc>::reference std::vector<_Tp, _Alloc>::operator[](size_type) [with _Tp = std::__cxx11::basic_string<char>; _Alloc = std::allocator<std::__cxx11::basic_string<cha",
+   "group": "ps",
+   "method": "the mutated file compiled with -fsanitize=address and linked with the family tests; the out-of-range read is inside an uninstrumented library call, so the run adds -D_GLIBCXX_ASSERTIONS and the vector index check aborts"
+  }
+ ],
+ "equivalent": [
+  {
+   "file": "collab_session_model.h",
+   "line": 41,
+   "mutants": 1,
+   "reason": "Cat helper: the value written after the comma in the initializer list is only a sequencing device, its value (0 or 1) is never read"
+  },
+  {
+   "file": "collab_session_model.h",
+   "line": 47,
+   "mutants": 2,
+   "reason": "TrimBlanks leading-blank loop: with 'a <= b' the extra step reads s[b], the terminating NUL of a std::string, which is not a blank, so the loop stops as before; with 'a + 1 < b' the loop stops one blank early only when the one remaining position is a blank that is also the last character, and the trailing-blank loop that follows removes it, so the returned text is the same"
+  },
+  {
+   "file": "collab_session_model.h",
+   "line": 105,
+   "mutants": 1,
+   "reason": "ParseReal digit and point loops: with 'i <= size' the extra read is s[size()], the terminating NUL of a std::string (a valid read of a const string), which is neither a digit nor a point, so every condition is false there exactly as when the bound stops the loop"
+  },
+  {
+   "file": "collab_session_model.h",
+   "line": 106,
+   "mutants": 1,
+   "reason": "ParseReal digit and point loops: with 'i <= size' the extra read is s[size()], the terminating NUL of a std::string (a valid read of a const string), which is neither a digit nor a point, so every condition is false there exactly as when the bound stops the loop"
+  },
+  {
+   "file": "collab_session_model.h",
+   "line": 108,
+   "mutants": 1,
+   "reason": "ParseReal digit and point loops: with 'i <= size' the extra read is s[size()], the terminating NUL of a std::string (a valid read of a const string), which is neither a digit nor a point, so every condition is false there exactly as when the bound stops the loop"
+  },
+  {
+   "file": "collab_session_model.h",
+   "line": 170,
+   "mutants": 1,
+   "reason": "Enable: 'm' is assigned on every path that reaches its use (the two branches that accept a mode; the other path returns), so its initial value is never read"
+  },
+  {
+   "file": "collab_session_model.h",
+   "line": 189,
+   "mutants": 2,
+   "reason": "SaveAsCentral: the mode value 2 stands for network; the value is only compared with 0 and with 1 (cloud) afterwards and written out as 'cloud' or 'network', so 3 and -2 behave as 2"
+  },
+  {
+   "file": "collab_session_model.h",
+   "line": 201,
+   "mutants": 2,
+   "reason": "SaveAsCentral resets each element's last-change revision; the value is only compared with a local copy's base revision, which is at least 1, so 0 and -1 behave as 1 (and 2 does not occur here: the mutant on this line with the value 2 is killed)"
+  },
+  {
+   "file": "collab_session_model.h",
+   "line": 444,
+   "mutants": 1,
+   "reason": "Detach: the new model's mode and revision are set to 0 and 1, which are also the member initialisers of the class, so deleting the assignment changes nothing"
+  },
+  {
+   "file": "collab_session_model.h",
+   "line": 445,
+   "mutants": 1,
+   "reason": "Detach: the new model's mode and revision are set to 0 and 1, which are also the member initialisers of the class, so deleting the assignment changes nothing"
+  },
+  {
+   "file": "collab_session_model.h",
+   "line": 451,
+   "mutants": 4,
+   "reason": "Detach: the revision stored in each element of a stand-alone model is never observable: every way back to a started model goes through SaveAsCentral (which resets it to 1) or Enable (which clears the elements)"
+  },
+  {
+   "file": "collab_session_model.h",
+   "line": 534,
+   "mutants": 1,
+   "reason": "A reminder interval is 0 or at least 15 (only the declared values are accepted), so 'interval > 1' and 'interval > 0' agree for every reachable value"
+  },
+  {
+   "file": "collab_session_model.h",
+   "line": 535,
+   "mutants": 1,
+   "reason": "A reminder interval is 0 or at least 15 (only the declared values are accepted), so 'interval > 1' and 'interval > 0' agree for every reachable value"
+  },
+  {
+   "file": "collab_session_model.h",
+   "line": 561,
+   "mutants": 2,
+   "reason": "owners display: an owner is always a user with a local copy (ownership comes only from make-editable and grant, both of which need one), so 'owner empty' and 'no local copy' agree; the colour index is non-negative, where 'x % -6' equals 'x % 6' in C++"
+  },
+  {
+   "file": "collab_session_model.h",
+   "line": 566,
+   "mutants": 1,
+   "reason": "worksets display: the index of a workset the element belongs to is non-negative, where 'x % -6' equals 'x % 6' in C++"
+  },
+  {
+   "file": "collab_session_model.h",
+   "line": 593,
+   "mutants": 1,
+   "reason": "Reset: the cleared member is overwritten or unreachable afterwards: the active index is restored or fresh; snapshots above revision 1 are rewritten when the revision reaches them (a restore needs revision < current); the last-viewed set is only read when has_last_ is true and is then set whole by CloseFile"
+  },
+  {
+   "file": "collab_session_model.h",
+   "line": 597,
+   "mutants": 1,
+   "reason": "Reset: the cleared member is overwritten or unreachable afterwards: the active index is restored or fresh; snapshots above revision 1 are rewritten when the revision reaches them (a restore needs revision < current); the last-viewed set is only read when has_last_ is true and is then set whole by CloseFile"
+  },
+  {
+   "file": "collab_session_model.h",
+   "line": 601,
+   "mutants": 1,
+   "reason": "Reset: the cleared member is overwritten or unreachable afterwards: the active index is restored or fresh; snapshots above revision 1 are rewritten when the revision reaches them (a restore needs revision < current); the last-viewed set is only read when has_last_ is true and is then set whole by CloseFile"
+  },
+  {
+   "file": "collab_session_model.h",
+   "line": 612,
+   "mutants": 1,
+   "reason": "find helpers: the value -1 is only tested with '< 0' or '>= 0', so -2 behaves as -1"
+  },
+  {
+   "file": "collab_session_model.h",
+   "line": 617,
+   "mutants": 1,
+   "reason": "find helpers: the value -1 is only tested with '< 0' or '>= 0', so -2 behaves as -1"
+  },
+  {
+   "file": "collab_session_model.h",
+   "line": 623,
+   "mutants": 1,
+   "reason": "find helpers: the value -1 is only tested with '< 0' or '>= 0', so -2 behaves as -1"
+  },
+  {
+   "file": "collab_session_model.h",
+   "line": 627,
+   "mutants": 1,
+   "reason": "find helpers: the value -1 is only tested with '< 0' or '>= 0', so -2 behaves as -1"
+  },
+  {
+   "file": "collab_session_model.h",
+   "line": 632,
+   "mutants": 1,
+   "reason": "find helpers: the value -1 is only tested with '< 0' or '>= 0', so -2 behaves as -1"
+  },
+  {
+   "file": "collab_session_model.h",
+   "line": 766,
+   "mutants": 1,
+   "reason": "SetAttr: 'floors' is assigned by ParseWhole on the only path that uses it, so its initial value is never read"
+  },
+  {
+   "file": "collab_session_model.h",
+   "line": 865,
+   "mutants": 1,
+   "reason": "Delete: the loop leaves at the matching element, which always exists (the selection holds only elements of the proposal), so the extra iteration at i == size is never reached"
+  },
+  {
+   "file": "collab_session_model.h",
+   "line": 868,
+   "mutants": 1,
+   "reason": "Delete: element numbers are unique inside a proposal, so after the erase no later element matches and continuing instead of leaving the loop changes nothing"
+  },
+  {
+   "file": "collab_session_model.h",
+   "line": 947,
+   "mutants": 1,
+   "reason": "Dimension: for the bare text 'cm' or 'mm' the mutant strips the unit and then fails on the empty number with the same message ('... is not a length') that the original gives for the whole text"
+  },
+  {
+   "file": "collab_session_model.h",
+   "line": 1011,
+   "mutants": 1,
+   "reason": "Area: the absolute value of the shoelace sum is taken, so walking the polygon backwards (i - 1) or subtracting instead of adding only changes its sign"
+  },
+  {
+   "file": "collab_session_model.h",
+   "line": 1046,
+   "mutants": 1,
+   "reason": "'return {}' for a pointer is nullptr, the value the original returns"
+  },
+  {
+   "file": "collab_session_model.h",
+   "line": 1051,
+   "mutants": 1,
+   "reason": "'return {}' for a pointer is nullptr, the value the original returns"
+  },
+  {
+   "file": "collab_session_model.h",
+   "line": 1098,
+   "mutants": 1,
+   "reason": "CreateProject: 'hi' is only tested with '< 0', so -2 behaves as -1"
+  },
+  {
+   "file": "collab_session_model.h",
+   "line": 1137,
+   "mutants": 1,
+   "reason": "ProjectInfo: the initial value of the number is never read (it is set by ParseRef on success, and on failure the first operand of the '||' already decides)"
+  },
+  {
+   "file": "collab_session_model.h",
+   "line": 1138,
+   "mutants": 1,
+   "reason": "ProjectInfo: with the number initialised to 0 (never a project number) an unparsable text gives 'unknown' under '&&' as well as under '||'"
+  },
+  {
+   "file": "collab_session_model.h",
+   "line": 1156,
+   "mutants": 1,
+   "reason": "'return {}' for a std::string is the empty text, the value the original returns"
+  },
+  {
+   "file": "collab_session_model.h",
+   "line": 1160,
+   "mutants": 2,
+   "reason": "sort comparators: the compared field is tested for inequality first, so '>' or '<' versus '>=' or '<=' differ only for equal keys, which never reach that branch; the tie-break fields (a site name unique in a project, a unique number) are never equal for two different sites, and std::sort does not compare an element with itself"
+  },
+  {
+   "file": "collab_session_model.h",
+   "line": 1219,
+   "mutants": 1,
+   "reason": "'return {}' for a std::string is the empty text, the value the original returns"
+  },
+  {
+   "file": "collab_session_model.h",
+   "line": 1223,
+   "mutants": 2,
+   "reason": "sort comparators: the compared field is tested for inequality first, so '>' or '<' versus '>=' or '<=' differ only for equal keys, which never reach that branch; the tie-break fields (a site name unique in a project, a unique number) are never equal for two different sites, and std::sort does not compare an element with itself"
+  },
+  {
+   "file": "collab_session_model.h",
+   "line": 1373,
+   "mutants": 1,
+   "reason": "Shown: the depth argument is only used for the depth-annotated listing (plain = false); with plain = true it is ignored"
+  },
+  {
+   "file": "collab_session_model.h",
+   "line": 1406,
+   "mutants": 1,
+   "reason": "ParseRef: for a text of one character the mutant goes on to ParseWhole of the empty rest, which fails, and for an empty text it returns false at once, so both results equal the original's"
+  },
+  {
+   "file": "collab_session_model.h",
+   "line": 1431,
+   "mutants": 1,
+   "reason": "'return {}' for a pointer is nullptr, the value the original returns"
+  },
+  {
+   "file": "collab_session_model.h",
+   "line": 1434,
+   "mutants": 1,
+   "reason": "'return {}' for a pointer is nullptr, the value the original returns"
+  },
+  {
+   "file": "collab_session_model.h",
+   "line": 1456,
+   "mutants": 1,
+   "reason": "'return {}' for a pointer is nullptr, the value the original returns"
+  }
+ ],
+ "outside_claim": [
+  {
+   "file": "collab_session_model.h",
+   "line": 477,
+   "mutants": 2,
+   "reason": "Open: the specify and last-viewed options are the subject of rows another batch holds (D8-REVIT-CENSUS-0569 and 0571 are edited on origin/w0-p2-census70), so this batch does not claim them; the random scripts run them against the oracle but do not pin this line"
+  },
+  {
+   "file": "collab_session_model.h",
+   "line": 479,
+   "mutants": 1,
+   "reason": "Open: the specify and last-viewed options are the subject of rows another batch holds (D8-REVIT-CENSUS-0569 and 0571 are edited on origin/w0-p2-census70), so this batch does not claim them; the random scripts run them against the oracle but do not pin this line"
+  },
+  {
+   "file": "collab_session_model.h",
+   "line": 486,
+   "mutants": 1,
+   "reason": "Open: the specify and last-viewed options are the subject of rows another batch holds (D8-REVIT-CENSUS-0569 and 0571 are edited on origin/w0-p2-census70), so this batch does not claim them; the random scripts run them against the oracle but do not pin this line"
+  },
+  {
+   "file": "collab_session_model.h",
+   "line": 508,
+   "mutants": 1,
+   "reason": "Open: the specify and last-viewed options are the subject of rows another batch holds (D8-REVIT-CENSUS-0569 and 0571 are edited on origin/w0-p2-census70), so this batch does not claim them; the random scripts run them against the oracle but do not pin this line"
+  }
+ ]
+}

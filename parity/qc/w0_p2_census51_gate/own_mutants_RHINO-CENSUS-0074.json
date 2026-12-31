@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/canvas_settings_census51.h",
+"line": 32,
+"original": "MkSwitch(\"render.channels\", false),",
+"mutated": "MkSwitch(\"render.channels\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/canvas_settings_census51.h",
+"line": 32,
+"original": "MkSwitch(\"render.channels\", false),",
+"mutated": "MkSwitch(\"render.channelsx\", false),",
+"status": "killed",
+"round": "key renamed"
+}
+]

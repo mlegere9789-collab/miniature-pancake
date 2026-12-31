@@ -1,0 +1,34 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/canvas_settings_census51.h",
+"line": 27,
+"original": "MkChoice(\"canvas.preview_mode\", {\"off\", \"wireframe\", \"shaded\"}, \"shaded\"),",
+"mutated": "MkChoice(\"canvas.preview_mode\", {\"off\", \"wireframe\", \"shaded\"}, \"off\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/canvas_settings_census51.h",
+"line": 27,
+"original": "MkChoice(\"canvas.preview_mode\", {\"off\", \"wireframe\", \"shaded\"}, \"shaded\"),",
+"mutated": "MkChoice(\"canvas.preview_modex\", {\"off\", \"wireframe\", \"shaded\"}, \"shaded\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/canvas_settings_census51.h",
+"line": 27,
+"original": "MkChoice(\"canvas.preview_mode\", {\"off\", \"wireframe\", \"shaded\"}, \"shaded\"),",
+"mutated": "MkChoice(\"canvas.preview_mode\", {\"offz\", \"wireframe\", \"shaded\"}, \"shaded\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/canvas_settings_census51.h",
+"line": 27,
+"original": "MkChoice(\"canvas.preview_mode\", {\"off\", \"wireframe\", \"shaded\"}, \"shaded\"),",
+"mutated": "MkChoice(\"canvas.preview_mode\", {\"wireframe\", \"shaded\"}, \"shaded\"),",
+"status": "killed",
+"round": "last word dropped"
+}
+]

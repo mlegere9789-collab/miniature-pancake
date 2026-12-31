@@ -1,0 +1,50 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_autocad_table.h",
+"line": 72,
+"original": "MkWhole(\"var.mtextfixed\", 2, 0, 2),",
+"mutated": "MkWhole(\"var.mtextfixed\", 3, 0, 2),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_autocad_table.h",
+"line": 72,
+"original": "MkWhole(\"var.mtextfixed\", 2, 0, 2),",
+"mutated": "MkWhole(\"var.mtextfixedx\", 2, 0, 2),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_autocad_table.h",
+"line": 72,
+"original": "MkWhole(\"var.mtextfixed\", 2, 0, 2),",
+"mutated": "MkWhole(\"var.mtextfixed\", 2, 1, 2),",
+"status": "killed",
+"round": "lower bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_autocad_table.h",
+"line": 72,
+"original": "MkWhole(\"var.mtextfixed\", 2, 0, 2),",
+"mutated": "MkWhole(\"var.mtextfixed\", 2, -1, 2),",
+"status": "killed",
+"round": "lower bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_autocad_table.h",
+"line": 72,
+"original": "MkWhole(\"var.mtextfixed\", 2, 0, 2),",
+"mutated": "MkWhole(\"var.mtextfixed\", 2, 0, 3),",
+"status": "killed",
+"round": "upper bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_autocad_table.h",
+"line": 72,
+"original": "MkWhole(\"var.mtextfixed\", 2, 0, 2),",
+"mutated": "MkWhole(\"var.mtextfixed\", 2, 0, 1),",
+"status": "killed",
+"round": "upper bound lowered"
+}
+]

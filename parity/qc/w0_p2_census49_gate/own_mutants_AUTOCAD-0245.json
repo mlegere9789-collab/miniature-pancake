@@ -1,0 +1,34 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/option_settings_table.h",
+"line": 64,
+"original": "MkChoice(\"autocad.cmljust\", {\"top\", \"middle\", \"bottom\"}, \"top\"),",
+"mutated": "MkChoice(\"autocad.cmljust\", {\"top\", \"middle\", \"bottom\"}, \"middle\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/option_settings_table.h",
+"line": 64,
+"original": "MkChoice(\"autocad.cmljust\", {\"top\", \"middle\", \"bottom\"}, \"top\"),",
+"mutated": "MkChoice(\"autocad.cmljustx\", {\"top\", \"middle\", \"bottom\"}, \"top\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/option_settings_table.h",
+"line": 64,
+"original": "MkChoice(\"autocad.cmljust\", {\"top\", \"middle\", \"bottom\"}, \"top\"),",
+"mutated": "MkChoice(\"autocad.cmljust\", {\"topz\", \"middle\", \"bottom\"}, \"top\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/option_settings_table.h",
+"line": 64,
+"original": "MkChoice(\"autocad.cmljust\", {\"top\", \"middle\", \"bottom\"}, \"top\"),",
+"mutated": "MkChoice(\"autocad.cmljust\", {\"top\", \"middle\"}, \"top\"),",
+"status": "killed",
+"round": "last word dropped"
+}
+]

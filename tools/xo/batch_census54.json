@@ -1,0 +1,1743 @@
+{
+ "batch_id": "p2-census54",
+ "branch": "w0-p2-census54",
+ "scope_note": "These credits cover 45 SketchUp and Archicad command rows with a document-state effect (create, delete, move, select, clipboard, hide, lock, group, tags, scenes, stories, pages, undo and redo) and 14 Archicad transformation-script rows; each is rewritten into a measurable clause set (accepted calls and the resulting document text, refusals with their message, undo and redo depths and round trip, closed-form point images for the transformation steps) and pinned by tables from an independent Python model; none claims equality with the reference applications; the reference applications' own behaviour stays in the open remainder rows.",
+ "claim_map": {
+  "file": "dino8-kernel/include/dino8/kernel/document_commands.h; dino8-kernel/include/dino8/kernel/transform_stack.h",
+  "note": "Claimed code: both new headers in full, every mutant the tool generates (--max-per-line 100, --max 6000, above the candidate counts, nothing sampled out): document_commands.h lines 1-705 (the document model: names, whole-number and id parsing, the command dispatcher, every command, undo and redo, the text dump) for the 45 document rows, and transform_stack.h lines 1-141 (matrix composition, number parsing, the script commands, the step stack and the point image) for the 14 script rows. Gate runs at the branch tip, seeds 5442 (transform_stack.h) and 5441 (document_commands.h); 94 and 13 mutants did not compile and are not counted.",
+  "tests_run": "all 59 tests of the family",
+  "groups": [
+   {
+    "gate": "parity/qc/w0_p2_census54_gate/doc.json",
+    "file": "dino8-kernel/include/dino8/kernel/document_commands.h",
+    "lines": "1-705",
+    "what": "the whole document command model",
+    "excluded": "nothing",
+    "rows": [
+     "D8-ARCHICAD-CENSUS-0542",
+     "D8-ARCHICAD-CENSUS-0543",
+     "D8-ARCHICAD-CENSUS-0544",
+     "D8-ARCHICAD-CENSUS-0545",
+     "D8-ARCHICAD-CENSUS-0016",
+     "D8-ARCHICAD-CENSUS-0548",
+     "D8-ARCHICAD-CENSUS-0549",
+     "D8-ARCHICAD-CENSUS-0017",
+     "D8-ARCHICAD-CENSUS-0550",
+     "D8-ARCHICAD-CENSUS-0574",
+     "D8-ARCHICAD-CENSUS-0019",
+     "D8-ARCHICAD-CENSUS-0577",
+     "D8-ARCHICAD-CENSUS-0584",
+     "D8-ARCHICAD-CENSUS-0021",
+     "D8-ARCHICAD-CENSUS-0023",
+     "D8-ARCHICAD-CENSUS-0022",
+     "D8-ARCHICAD-CENSUS-0020",
+     "D8-SKETCHUP-CENSUS-0649",
+     "D8-SKETCHUP-CENSUS-0023",
+     "D8-SKETCHUP-CENSUS-0515",
+     "D8-SKETCHUP-CENSUS-0101",
+     "D8-SKETCHUP-CENSUS-0648",
+     "D8-SKETCHUP-CENSUS-0020",
+     "D8-SKETCHUP-CENSUS-0021",
+     "D8-SKETCHUP-CENSUS-0022",
+     "D8-SKETCHUP-CENSUS-0024",
+     "D8-SKETCHUP-CENSUS-0026",
+     "D8-SKETCHUP-CENSUS-0027",
+     "D8-SKETCHUP-CENSUS-0028",
+     "D8-SKETCHUP-CENSUS-0410",
+     "D8-SKETCHUP-CENSUS-0414",
+     "D8-SKETCHUP-CENSUS-0413",
+     "D8-SKETCHUP-CENSUS-0037",
+     "D8-SKETCHUP-CENSUS-0394",
+     "D8-SKETCHUP-CENSUS-0395",
+     "D8-SKETCHUP-CENSUS-0396",
+     "D8-SKETCHUP-CENSUS-0038",
+     "D8-SKETCHUP-CENSUS-0039",
+     "D8-SKETCHUP-CENSUS-0537",
+     "D8-SKETCHUP-CENSUS-0538",
+     "D8-SKETCHUP-CENSUS-0539",
+     "D8-SKETCHUP-CENSUS-0540",
+     "D8-SKETCHUP-CENSUS-0541",
+     "D8-SKETCHUP-CENSUS-0513",
+     "D8-SKETCHUP-CENSUS-0514"
+    ]
+   },
+   {
+    "gate": "parity/qc/w0_p2_census54_gate/xf.json",
+    "file": "dino8-kernel/include/dino8/kernel/transform_stack.h",
+    "lines": "1-141",
+    "what": "the whole transformation script stack",
+    "excluded": "nothing",
+    "rows": [
+     "D8-ARCHICAD-CENSUS-0400",
+     "D8-ARCHICAD-CENSUS-0401",
+     "D8-ARCHICAD-CENSUS-0402",
+     "D8-ARCHICAD-CENSUS-0403",
+     "D8-ARCHICAD-CENSUS-0404",
+     "D8-ARCHICAD-CENSUS-0405",
+     "D8-ARCHICAD-CENSUS-0406",
+     "D8-ARCHICAD-CENSUS-0407",
+     "D8-ARCHICAD-CENSUS-0408",
+     "D8-ARCHICAD-CENSUS-0409",
+     "D8-ARCHICAD-CENSUS-0410",
+     "D8-ARCHICAD-CENSUS-0411",
+     "D8-ARCHICAD-CENSUS-0412",
+     "D8-ARCHICAD-CENSUS-0413"
+    ]
+   }
+  ]
+ },
+ "rows": [
+  {
+   "id": "D8-ARCHICAD-CENSUS-0542",
+   "tests": [
+    "extra::FamCensusFiftyFourArchicadCreateColumns"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every scripted call that the declared grammar accepts succeeds and leaves the document exactly as the independent model's text says (entities with kind, tag, position, hidden, locked and group, selection, clipboard count, tags, scenes, stories with their elevations, pages)"
+    },
+    {
+     "id": "c2",
+     "text": "every other scripted call is refused with exactly the model's message (it starts with the command name), and the document text and the two depths stay as they were"
+    },
+    {
+     "id": "c3",
+     "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census54_gate/doc.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-ARCHICAD-SPLITB-7901"
+   ]
+  },
+  {
+   "id": "D8-ARCHICAD-CENSUS-0543",
+   "tests": [
+    "extra::FamCensusFiftyFourArchicadCreateSlabs"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every scripted call that the declared grammar accepts succeeds and leaves the document exactly as the independent model's text says (entities with kind, tag, position, hidden, locked and group, selection, clipboard count, tags, scenes, stories with their elevations, pages)"
+    },
+    {
+     "id": "c2",
+     "text": "every other scripted call is refused with exactly the model's message (it starts with the command name), and the document text and the two depths stay as they were"
+    },
+    {
+     "id": "c3",
+     "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census54_gate/doc.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-ARCHICAD-SPLITB-7902"
+   ]
+  },
+  {
+   "id": "D8-ARCHICAD-CENSUS-0544",
+   "tests": [
+    "extra::FamCensusFiftyFourArchicadCreateZones"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every scripted call that the declared grammar accepts succeeds and leaves the document exactly as the independent model's text says (entities with kind, tag, position, hidden, locked and group, selection, clipboard count, tags, scenes, stories with their elevations, pages)"
+    },
+    {
+     "id": "c2",
+     "text": "every other scripted call is refused with exactly the model's message (it starts with the command name), and the document text and the two depths stay as they were"
+    },
+    {
+     "id": "c3",
+     "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census54_gate/doc.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-ARCHICAD-SPLITB-7903"
+   ]
+  },
+  {
+   "id": "D8-ARCHICAD-CENSUS-0545",
+   "tests": [
+    "extra::FamCensusFiftyFourArchicadCreateMeshes"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every scripted call that the declared grammar accepts succeeds and leaves the document exactly as the independent model's text says (entities with kind, tag, position, hidden, locked and group, selection, clipboard count, tags, scenes, stories with their elevations, pages)"
+    },
+    {
+     "id": "c2",
+     "text": "every other scripted call is refused with exactly the model's message (it starts with the command name), and the document text and the two depths stay as they were"
+    },
+    {
+     "id": "c3",
+     "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census54_gate/doc.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-ARCHICAD-SPLITB-7904"
+   ]
+  },
+  {
+   "id": "D8-ARCHICAD-CENSUS-0016",
+   "tests": [
+    "extra::FamCensusFiftyFourArchicadClear"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every scripted call that the declared grammar accepts succeeds and leaves the document exactly as the independent model's text says (entities with kind, tag, position, hidden, locked and group, selection, clipboard count, tags, scenes, stories with their elevations, pages)"
+    },
+    {
+     "id": "c2",
+     "text": "every other scripted call is refused with exactly the model's message (it starts with the command name), and the document text and the two depths stay as they were"
+    },
+    {
+     "id": "c3",
+     "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census54_gate/doc.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-ARCHICAD-SPLITB-7905"
+   ]
+  },
+  {
+   "id": "D8-ARCHICAD-CENSUS-0548",
+   "tests": [
+    "extra::FamCensusFiftyFourArchicadDeleteElements"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every scripted call that the declared grammar accepts succeeds and leaves the document exactly as the independent model's text says (entities with kind, tag, position, hidden, locked and group, selection, clipboard count, tags, scenes, stories with their elevations, pages)"
+    },
+    {
+     "id": "c2",
+     "text": "every other scripted call is refused with exactly the model's message (it starts with the command name), and the document text and the two depths stay as they were"
+    },
+    {
+     "id": "c3",
+     "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census54_gate/doc.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-ARCHICAD-SPLITB-7906"
+   ]
+  },
+  {
+   "id": "D8-ARCHICAD-CENSUS-0549",
+   "tests": [
+    "extra::FamCensusFiftyFourArchicadMoveElements"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every scripted call that the declared grammar accepts succeeds and leaves the document exactly as the independent model's text says (entities with kind, tag, position, hidden, locked and group, selection, clipboard count, tags, scenes, stories with their elevations, pages)"
+    },
+    {
+     "id": "c2",
+     "text": "every other scripted call is refused with exactly the model's message (it starts with the command name), and the document text and the two depths stay as they were"
+    },
+    {
+     "id": "c3",
+     "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census54_gate/doc.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-ARCHICAD-SPLITB-7907"
+   ]
+  },
+  {
+   "id": "D8-ARCHICAD-CENSUS-0017",
+   "tests": [
+    "extra::FamCensusFiftyFourArchicadSelectAll"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every scripted call that the declared grammar accepts succeeds and leaves the document exactly as the independent model's text says (entities with kind, tag, position, hidden, locked and group, selection, clipboard count, tags, scenes, stories with their elevations, pages)"
+    },
+    {
+     "id": "c2",
+     "text": "every other scripted call is refused with exactly the model's message (it starts with the command name), and the document text and the two depths stay as they were"
+    },
+    {
+     "id": "c3",
+     "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census54_gate/doc.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-ARCHICAD-SPLITB-7908"
+   ]
+  },
+  {
+   "id": "D8-ARCHICAD-CENSUS-0550",
+   "tests": [
+    "extra::FamCensusFiftyFourArchicadChangeSelection"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every scripted call that the declared grammar accepts succeeds and leaves the document exactly as the independent model's text says (entities with kind, tag, position, hidden, locked and group, selection, clipboard count, tags, scenes, stories with their elevations, pages)"
+    },
+    {
+     "id": "c2",
+     "text": "every other scripted call is refused with exactly the model's message (it starts with the command name), and the document text and the two depths stay as they were"
+    },
+    {
+     "id": "c3",
+     "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census54_gate/doc.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-ARCHICAD-SPLITB-7909"
+   ]
+  },
+  {
+   "id": "D8-ARCHICAD-CENSUS-0574",
+   "tests": [
+    "extra::FamCensusFiftyFourArchicadElementSelect"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every scripted call that the declared grammar accepts succeeds and leaves the document exactly as the independent model's text says (entities with kind, tag, position, hidden, locked and group, selection, clipboard count, tags, scenes, stories with their elevations, pages)"
+    },
+    {
+     "id": "c2",
+     "text": "every other scripted call is refused with exactly the model's message (it starts with the command name), and the document text and the two depths stay as they were"
+    },
+    {
+     "id": "c3",
+     "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census54_gate/doc.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-ARCHICAD-SPLITB-7910"
+   ]
+  },
+  {
+   "id": "D8-ARCHICAD-CENSUS-0019",
+   "tests": [
+    "extra::FamCensusFiftyFourArchicadUngroup"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every scripted call that the declared grammar accepts succeeds and leaves the document exactly as the independent model's text says (entities with kind, tag, position, hidden, locked and group, selection, clipboard count, tags, scenes, stories with their elevations, pages)"
+    },
+    {
+     "id": "c2",
+     "text": "every other scripted call is refused with exactly the model's message (it starts with the command name), and the document text and the two depths stay as they were"
+    },
+    {
+     "id": "c3",
+     "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census54_gate/doc.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-ARCHICAD-SPLITB-7911"
+   ]
+  },
+  {
+   "id": "D8-ARCHICAD-CENSUS-0577",
+   "tests": [
+    "extra::FamCensusFiftyFourArchicadElementTool"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every scripted call that the declared grammar accepts succeeds and leaves the document exactly as the independent model's text says (entities with kind, tag, position, hidden, locked and group, selection, clipboard count, tags, scenes, stories with their elevations, pages)"
+    },
+    {
+     "id": "c2",
+     "text": "every other scripted call is refused with exactly the model's message (it starts with the command name), and the document text and the two depths stay as they were"
+    },
+    {
+     "id": "c3",
+     "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census54_gate/doc.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-ARCHICAD-SPLITB-7912"
+   ]
+  },
+  {
+   "id": "D8-ARCHICAD-CENSUS-0584",
+   "tests": [
+    "extra::FamCensusFiftyFourArchicadUndoableCommand"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every scripted call that the declared grammar accepts succeeds and leaves the document exactly as the independent model's text says (entities with kind, tag, position, hidden, locked and group, selection, clipboard count, tags, scenes, stories with their elevations, pages)"
+    },
+    {
+     "id": "c2",
+     "text": "every other scripted call is refused with exactly the model's message (it starts with the command name), and the document text and the two depths stay as they were"
+    },
+    {
+     "id": "c3",
+     "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census54_gate/doc.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-ARCHICAD-SPLITB-7913"
+   ]
+  },
+  {
+   "id": "D8-ARCHICAD-CENSUS-0021",
+   "tests": [
+    "extra::FamCensusFiftyFourArchicadCreateStory"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every scripted call that the declared grammar accepts succeeds and leaves the document exactly as the independent model's text says (entities with kind, tag, position, hidden, locked and group, selection, clipboard count, tags, scenes, stories with their elevations, pages)"
+    },
+    {
+     "id": "c2",
+     "text": "every other scripted call is refused with exactly the model's message (it starts with the command name), and the document text and the two depths stay as they were"
+    },
+    {
+     "id": "c3",
+     "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census54_gate/doc.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-ARCHICAD-SPLITB-7914"
+   ]
+  },
+  {
+   "id": "D8-ARCHICAD-CENSUS-0023",
+   "tests": [
+    "extra::FamCensusFiftyFourArchicadInsertStory"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every scripted call that the declared grammar accepts succeeds and leaves the document exactly as the independent model's text says (entities with kind, tag, position, hidden, locked and group, selection, clipboard count, tags, scenes, stories with their elevations, pages)"
+    },
+    {
+     "id": "c2",
+     "text": "every other scripted call is refused with exactly the model's message (it starts with the command name), and the document text and the two depths stay as they were"
+    },
+    {
+     "id": "c3",
+     "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census54_gate/doc.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-ARCHICAD-SPLITB-7915"
+   ]
+  },
+  {
+   "id": "D8-ARCHICAD-CENSUS-0022",
+   "tests": [
+    "extra::FamCensusFiftyFourArchicadDeleteStory"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every scripted call that the declared grammar accepts succeeds and leaves the document exactly as the independent model's text says (entities with kind, tag, position, hidden, locked and group, selection, clipboard count, tags, scenes, stories with their elevations, pages)"
+    },
+    {
+     "id": "c2",
+     "text": "every other scripted call is refused with exactly the model's message (it starts with the command name), and the document text and the two depths stay as they were"
+    },
+    {
+     "id": "c3",
+     "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census54_gate/doc.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-ARCHICAD-SPLITB-7916"
+   ]
+  },
+  {
+   "id": "D8-ARCHICAD-CENSUS-0020",
+   "tests": [
+    "extra::FamCensusFiftyFourArchicadGoToStory"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every scripted call that the declared grammar accepts succeeds and leaves the document exactly as the independent model's text says (entities with kind, tag, position, hidden, locked and group, selection, clipboard count, tags, scenes, stories with their elevations, pages)"
+    },
+    {
+     "id": "c2",
+     "text": "every other scripted call is refused with exactly the model's message (it starts with the command name), and the document text and the two depths stay as they were"
+    },
+    {
+     "id": "c3",
+     "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census54_gate/doc.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-ARCHICAD-SPLITB-7917"
+   ]
+  },
+  {
+   "id": "D8-SKETCHUP-CENSUS-0649",
+   "tests": [
+    "extra::FamCensusFiftyFourSketchupDelete"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every scripted call that the declared grammar accepts succeeds and leaves the document exactly as the independent model's text says (entities with kind, tag, position, hidden, locked and group, selection, clipboard count, tags, scenes, stories with their elevations, pages)"
+    },
+    {
+     "id": "c2",
+     "text": "every other scripted call is refused with exactly the model's message (it starts with the command name), and the document text and the two depths stay as they were"
+    },
+    {
+     "id": "c3",
+     "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census54_gate/doc.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-SKETCHUP-SPLITB-7918"
+   ]
+  },
+  {
+   "id": "D8-SKETCHUP-CENSUS-0023",
+   "tests": [
+    "extra::FamCensusFiftyFourSketchupSelectNone"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every scripted call that the declared grammar accepts succeeds and leaves the document exactly as the independent model's text says (entities with kind, tag, position, hidden, locked and group, selection, clipboard count, tags, scenes, stories with their elevations, pages)"
+    },
+    {
+     "id": "c2",
+     "text": "every other scripted call is refused with exactly the model's message (it starts with the command name), and the document text and the two depths stay as they were"
+    },
+    {
+     "id": "c3",
+     "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census54_gate/doc.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-SKETCHUP-SPLITB-7919"
+   ]
+  },
+  {
+   "id": "D8-SKETCHUP-CENSUS-0515",
+   "tests": [
+    "extra::FamCensusFiftyFourSketchupSelectAllUnlocked"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every scripted call that the declared grammar accepts succeeds and leaves the document exactly as the independent model's text says (entities with kind, tag, position, hidden, locked and group, selection, clipboard count, tags, scenes, stories with their elevations, pages)"
+    },
+    {
+     "id": "c2",
+     "text": "every other scripted call is refused with exactly the model's message (it starts with the command name), and the document text and the two depths stay as they were"
+    },
+    {
+     "id": "c3",
+     "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census54_gate/doc.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-SKETCHUP-SPLITB-7920"
+   ]
+  },
+  {
+   "id": "D8-SKETCHUP-CENSUS-0101",
+   "tests": [
+    "extra::FamCensusFiftyFourSketchupSelectSameTag"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every scripted call that the declared grammar accepts succeeds and leaves the document exactly as the independent model's text says (entities with kind, tag, position, hidden, locked and group, selection, clipboard count, tags, scenes, stories with their elevations, pages)"
+    },
+    {
+     "id": "c2",
+     "text": "every other scripted call is refused with exactly the model's message (it starts with the command name), and the document text and the two depths stay as they were"
+    },
+    {
+     "id": "c3",
+     "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census54_gate/doc.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-SKETCHUP-SPLITB-7921"
+   ]
+  },
+  {
+   "id": "D8-SKETCHUP-CENSUS-0648",
+   "tests": [
+    "extra::FamCensusFiftyFourSketchupCopy"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every scripted call that the declared grammar accepts succeeds and leaves the document exactly as the independent model's text says (entities with kind, tag, position, hidden, locked and group, selection, clipboard count, tags, scenes, stories with their elevations, pages)"
+    },
+    {
+     "id": "c2",
+     "text": "every other scripted call is refused with exactly the model's message (it starts with the command name), and the document text and the two depths stay as they were"
+    },
+    {
+     "id": "c3",
+     "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census54_gate/doc.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-SKETCHUP-SPLITB-7922"
+   ]
+  },
+  {
+   "id": "D8-SKETCHUP-CENSUS-0020",
+   "tests": [
+    "extra::FamCensusFiftyFourSketchupCut"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every scripted call that the declared grammar accepts succeeds and leaves the document exactly as the independent model's text says (entities with kind, tag, position, hidden, locked and group, selection, clipboard count, tags, scenes, stories with their elevations, pages)"
+    },
+    {
+     "id": "c2",
+     "text": "every other scripted call is refused with exactly the model's message (it starts with the command name), and the document text and the two depths stay as they were"
+    },
+    {
+     "id": "c3",
+     "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census54_gate/doc.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-SKETCHUP-SPLITB-7923"
+   ]
+  },
+  {
+   "id": "D8-SKETCHUP-CENSUS-0021",
+   "tests": [
+    "extra::FamCensusFiftyFourSketchupPaste"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every scripted call that the declared grammar accepts succeeds and leaves the document exactly as the independent model's text says (entities with kind, tag, position, hidden, locked and group, selection, clipboard count, tags, scenes, stories with their elevations, pages)"
+    },
+    {
+     "id": "c2",
+     "text": "every other scripted call is refused with exactly the model's message (it starts with the command name), and the document text and the two depths stay as they were"
+    },
+    {
+     "id": "c3",
+     "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census54_gate/doc.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-SKETCHUP-SPLITB-7924"
+   ]
+  },
+  {
+   "id": "D8-SKETCHUP-CENSUS-0022",
+   "tests": [
+    "extra::FamCensusFiftyFourSketchupPasteInPlace"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every scripted call that the declared grammar accepts succeeds and leaves the document exactly as the independent model's text says (entities with kind, tag, position, hidden, locked and group, selection, clipboard count, tags, scenes, stories with their elevations, pages)"
+    },
+    {
+     "id": "c2",
+     "text": "every other scripted call is refused with exactly the model's message (it starts with the command name), and the document text and the two depths stay as they were"
+    },
+    {
+     "id": "c3",
+     "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census54_gate/doc.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-SKETCHUP-SPLITB-7925"
+   ]
+  },
+  {
+   "id": "D8-SKETCHUP-CENSUS-0024",
+   "tests": [
+    "extra::FamCensusFiftyFourSketchupUnhideSelected"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every scripted call that the declared grammar accepts succeeds and leaves the document exactly as the independent model's text says (entities with kind, tag, position, hidden, locked and group, selection, clipboard count, tags, scenes, stories with their elevations, pages)"
+    },
+    {
+     "id": "c2",
+     "text": "every other scripted call is refused with exactly the model's message (it starts with the command name), and the document text and the two depths stay as they were"
+    },
+    {
+     "id": "c3",
+     "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census54_gate/doc.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-SKETCHUP-SPLITB-7926"
+   ]
+  },
+  {
+   "id": "D8-SKETCHUP-CENSUS-0026",
+   "tests": [
+    "extra::FamCensusFiftyFourSketchupUnhideAll"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every scripted call that the declared grammar accepts succeeds and leaves the document exactly as the independent model's text says (entities with kind, tag, position, hidden, locked and group, selection, clipboard count, tags, scenes, stories with their elevations, pages)"
+    },
+    {
+     "id": "c2",
+     "text": "every other scripted call is refused with exactly the model's message (it starts with the command name), and the document text and the two depths stay as they were"
+    },
+    {
+     "id": "c3",
+     "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census54_gate/doc.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-SKETCHUP-SPLITB-7927"
+   ]
+  },
+  {
+   "id": "D8-SKETCHUP-CENSUS-0027",
+   "tests": [
+    "extra::FamCensusFiftyFourSketchupUnlockSelected"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every scripted call that the declared grammar accepts succeeds and leaves the document exactly as the independent model's text says (entities with kind, tag, position, hidden, locked and group, selection, clipboard count, tags, scenes, stories with their elevations, pages)"
+    },
+    {
+     "id": "c2",
+     "text": "every other scripted call is refused with exactly the model's message (it starts with the command name), and the document text and the two depths stay as they were"
+    },
+    {
+     "id": "c3",
+     "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census54_gate/doc.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-SKETCHUP-SPLITB-7928"
+   ]
+  },
+  {
+   "id": "D8-SKETCHUP-CENSUS-0028",
+   "tests": [
+    "extra::FamCensusFiftyFourSketchupUnlockAll"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every scripted call that the declared grammar accepts succeeds and leaves the document exactly as the independent model's text says (entities with kind, tag, position, hidden, locked and group, selection, clipboard count, tags, scenes, stories with their elevations, pages)"
+    },
+    {
+     "id": "c2",
+     "text": "every other scripted call is refused with exactly the model's message (it starts with the command name), and the document text and the two depths stay as they were"
+    },
+    {
+     "id": "c3",
+     "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census54_gate/doc.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-SKETCHUP-SPLITB-7929"
+   ]
+  },
+  {
+   "id": "D8-SKETCHUP-CENSUS-0410",
+   "tests": [
+    "extra::FamCensusFiftyFourSketchupAddTag"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every scripted call that the declared grammar accepts succeeds and leaves the document exactly as the independent model's text says (entities with kind, tag, position, hidden, locked and group, selection, clipboard count, tags, scenes, stories with their elevations, pages)"
+    },
+    {
+     "id": "c2",
+     "text": "every other scripted call is refused with exactly the model's message (it starts with the command name), and the document text and the two depths stay as they were"
+    },
+    {
+     "id": "c3",
+     "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census54_gate/doc.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-SKETCHUP-SPLITB-7930"
+   ]
+  },
+  {
+   "id": "D8-SKETCHUP-CENSUS-0414",
+   "tests": [
+    "extra::FamCensusFiftyFourSketchupDeleteTag"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every scripted call that the declared grammar accepts succeeds and leaves the document exactly as the independent model's text says (entities with kind, tag, position, hidden, locked and group, selection, clipboard count, tags, scenes, stories with their elevations, pages)"
+    },
+    {
+     "id": "c2",
+     "text": "every other scripted call is refused with exactly the model's message (it starts with the command name), and the document text and the two depths stay as they were"
+    },
+    {
+     "id": "c3",
+     "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census54_gate/doc.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-SKETCHUP-SPLITB-7931"
+   ]
+  },
+  {
+   "id": "D8-SKETCHUP-CENSUS-0413",
+   "tests": [
+    "extra::FamCensusFiftyFourSketchupPurgeUnusedTags"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every scripted call that the declared grammar accepts succeeds and leaves the document exactly as the independent model's text says (entities with kind, tag, position, hidden, locked and group, selection, clipboard count, tags, scenes, stories with their elevations, pages)"
+    },
+    {
+     "id": "c2",
+     "text": "every other scripted call is refused with exactly the model's message (it starts with the command name), and the document text and the two depths stay as they were"
+    },
+    {
+     "id": "c3",
+     "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census54_gate/doc.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-SKETCHUP-SPLITB-7932"
+   ]
+  },
+  {
+   "id": "D8-SKETCHUP-CENSUS-0037",
+   "tests": [
+    "extra::FamCensusFiftyFourSketchupDeleteScene"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every scripted call that the declared grammar accepts succeeds and leaves the document exactly as the independent model's text says (entities with kind, tag, position, hidden, locked and group, selection, clipboard count, tags, scenes, stories with their elevations, pages)"
+    },
+    {
+     "id": "c2",
+     "text": "every other scripted call is refused with exactly the model's message (it starts with the command name), and the document text and the two depths stay as they were"
+    },
+    {
+     "id": "c3",
+     "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census54_gate/doc.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-SKETCHUP-SPLITB-7933"
+   ]
+  },
+  {
+   "id": "D8-SKETCHUP-CENSUS-0394",
+   "tests": [
+    "extra::FamCensusFiftyFourSketchupRemoveScene"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every scripted call that the declared grammar accepts succeeds and leaves the document exactly as the independent model's text says (entities with kind, tag, position, hidden, locked and group, selection, clipboard count, tags, scenes, stories with their elevations, pages)"
+    },
+    {
+     "id": "c2",
+     "text": "every other scripted call is refused with exactly the model's message (it starts with the command name), and the document text and the two depths stay as they were"
+    },
+    {
+     "id": "c3",
+     "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census54_gate/doc.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-SKETCHUP-SPLITB-7934"
+   ]
+  },
+  {
+   "id": "D8-SKETCHUP-CENSUS-0395",
+   "tests": [
+    "extra::FamCensusFiftyFourSketchupMoveSceneUp"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every scripted call that the declared grammar accepts succeeds and leaves the document exactly as the independent model's text says (entities with kind, tag, position, hidden, locked and group, selection, clipboard count, tags, scenes, stories with their elevations, pages)"
+    },
+    {
+     "id": "c2",
+     "text": "every other scripted call is refused with exactly the model's message (it starts with the command name), and the document text and the two depths stay as they were"
+    },
+    {
+     "id": "c3",
+     "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census54_gate/doc.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-SKETCHUP-SPLITB-7935"
+   ]
+  },
+  {
+   "id": "D8-SKETCHUP-CENSUS-0396",
+   "tests": [
+    "extra::FamCensusFiftyFourSketchupMoveSceneDown"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every scripted call that the declared grammar accepts succeeds and leaves the document exactly as the independent model's text says (entities with kind, tag, position, hidden, locked and group, selection, clipboard count, tags, scenes, stories with their elevations, pages)"
+    },
+    {
+     "id": "c2",
+     "text": "every other scripted call is refused with exactly the model's message (it starts with the command name), and the document text and the two depths stay as they were"
+    },
+    {
+     "id": "c3",
+     "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census54_gate/doc.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-SKETCHUP-SPLITB-7936"
+   ]
+  },
+  {
+   "id": "D8-SKETCHUP-CENSUS-0038",
+   "tests": [
+    "extra::FamCensusFiftyFourSketchupPreviousScene"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every scripted call that the declared grammar accepts succeeds and leaves the document exactly as the independent model's text says (entities with kind, tag, position, hidden, locked and group, selection, clipboard count, tags, scenes, stories with their elevations, pages)"
+    },
+    {
+     "id": "c2",
+     "text": "every other scripted call is refused with exactly the model's message (it starts with the command name), and the document text and the two depths stay as they were"
+    },
+    {
+     "id": "c3",
+     "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census54_gate/doc.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-SKETCHUP-SPLITB-7937"
+   ]
+  },
+  {
+   "id": "D8-SKETCHUP-CENSUS-0039",
+   "tests": [
+    "extra::FamCensusFiftyFourSketchupNextScene"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every scripted call that the declared grammar accepts succeeds and leaves the document exactly as the independent model's text says (entities with kind, tag, position, hidden, locked and group, selection, clipboard count, tags, scenes, stories with their elevations, pages)"
+    },
+    {
+     "id": "c2",
+     "text": "every other scripted call is refused with exactly the model's message (it starts with the command name), and the document text and the two depths stay as they were"
+    },
+    {
+     "id": "c3",
+     "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census54_gate/doc.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-SKETCHUP-SPLITB-7938"
+   ]
+  },
+  {
+   "id": "D8-SKETCHUP-CENSUS-0537",
+   "tests": [
+    "extra::FamCensusFiftyFourSketchupAddPage"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every scripted call that the declared grammar accepts succeeds and leaves the document exactly as the independent model's text says (entities with kind, tag, position, hidden, locked and group, selection, clipboard count, tags, scenes, stories with their elevations, pages)"
+    },
+    {
+     "id": "c2",
+     "text": "every other scripted call is refused with exactly the model's message (it starts with the command name), and the document text and the two depths stay as they were"
+    },
+    {
+     "id": "c3",
+     "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census54_gate/doc.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-SKETCHUP-SPLITB-7939"
+   ]
+  },
+  {
+   "id": "D8-SKETCHUP-CENSUS-0538",
+   "tests": [
+    "extra::FamCensusFiftyFourSketchupDeletePage"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every scripted call that the declared grammar accepts succeeds and leaves the document exactly as the independent model's text says (entities with kind, tag, position, hidden, locked and group, selection, clipboard count, tags, scenes, stories with their elevations, pages)"
+    },
+    {
+     "id": "c2",
+     "text": "every other scripted call is refused with exactly the model's message (it starts with the command name), and the document text and the two depths stay as they were"
+    },
+    {
+     "id": "c3",
+     "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census54_gate/doc.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-SKETCHUP-SPLITB-7940"
+   ]
+  },
+  {
+   "id": "D8-SKETCHUP-CENSUS-0539",
+   "tests": [
+    "extra::FamCensusFiftyFourSketchupDuplicatePage"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every scripted call that the declared grammar accepts succeeds and leaves the document exactly as the independent model's text says (entities with kind, tag, position, hidden, locked and group, selection, clipboard count, tags, scenes, stories with their elevations, pages)"
+    },
+    {
+     "id": "c2",
+     "text": "every other scripted call is refused with exactly the model's message (it starts with the command name), and the document text and the two depths stay as they were"
+    },
+    {
+     "id": "c3",
+     "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census54_gate/doc.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-SKETCHUP-SPLITB-7941"
+   ]
+  },
+  {
+   "id": "D8-SKETCHUP-CENSUS-0540",
+   "tests": [
+    "extra::FamCensusFiftyFourSketchupNextPage"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every scripted call that the declared grammar accepts succeeds and leaves the document exactly as the independent model's text says (entities with kind, tag, position, hidden, locked and group, selection, clipboard count, tags, scenes, stories with their elevations, pages)"
+    },
+    {
+     "id": "c2",
+     "text": "every other scripted call is refused with exactly the model's message (it starts with the command name), and the document text and the two depths stay as they were"
+    },
+    {
+     "id": "c3",
+     "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census54_gate/doc.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-SKETCHUP-SPLITB-7942"
+   ]
+  },
+  {
+   "id": "D8-SKETCHUP-CENSUS-0541",
+   "tests": [
+    "extra::FamCensusFiftyFourSketchupPreviousPage"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every scripted call that the declared grammar accepts succeeds and leaves the document exactly as the independent model's text says (entities with kind, tag, position, hidden, locked and group, selection, clipboard count, tags, scenes, stories with their elevations, pages)"
+    },
+    {
+     "id": "c2",
+     "text": "every other scripted call is refused with exactly the model's message (it starts with the command name), and the document text and the two depths stay as they were"
+    },
+    {
+     "id": "c3",
+     "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census54_gate/doc.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-SKETCHUP-SPLITB-7943"
+   ]
+  },
+  {
+   "id": "D8-SKETCHUP-CENSUS-0513",
+   "tests": [
+    "extra::FamCensusFiftyFourSketchupUndo"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every scripted call that the declared grammar accepts succeeds and leaves the document exactly as the independent model's text says (entities with kind, tag, position, hidden, locked and group, selection, clipboard count, tags, scenes, stories with their elevations, pages)"
+    },
+    {
+     "id": "c2",
+     "text": "every other scripted call is refused with exactly the model's message (it starts with the command name), and the document text and the two depths stay as they were"
+    },
+    {
+     "id": "c3",
+     "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census54_gate/doc.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-SKETCHUP-SPLITB-7944"
+   ]
+  },
+  {
+   "id": "D8-SKETCHUP-CENSUS-0514",
+   "tests": [
+    "extra::FamCensusFiftyFourSketchupRedo"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every scripted call that the declared grammar accepts succeeds and leaves the document exactly as the independent model's text says (entities with kind, tag, position, hidden, locked and group, selection, clipboard count, tags, scenes, stories with their elevations, pages)"
+    },
+    {
+     "id": "c2",
+     "text": "every other scripted call is refused with exactly the model's message (it starts with the command name), and the document text and the two depths stay as they were"
+    },
+    {
+     "id": "c3",
+     "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census54_gate/doc.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-SKETCHUP-SPLITB-7945"
+   ]
+  },
+  {
+   "id": "D8-ARCHICAD-CENSUS-0400",
+   "tests": [
+    "extra::FamCensusFiftyFourGdlAddX"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every accepted line is answered ok and the point images of three probe points after the script equal the independent model's within 1e-9 relative (a 0.1 percent error in any term is far outside)"
+    },
+    {
+     "id": "c2",
+     "text": "every refused line is answered with exactly the model's message (it starts with the command name) and the number of active steps stays as it was"
+    },
+    {
+     "id": "c3",
+     "text": "after every line the number of active steps (Count) equals the model's, and the newest step acts on a point first (both orders of two unlike steps are listed)"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census54_gate/xf.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-ARCHICAD-SPLITB-7946"
+   ]
+  },
+  {
+   "id": "D8-ARCHICAD-CENSUS-0401",
+   "tests": [
+    "extra::FamCensusFiftyFourGdlAddY"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every accepted line is answered ok and the point images of three probe points after the script equal the independent model's within 1e-9 relative (a 0.1 percent error in any term is far outside)"
+    },
+    {
+     "id": "c2",
+     "text": "every refused line is answered with exactly the model's message (it starts with the command name) and the number of active steps stays as it was"
+    },
+    {
+     "id": "c3",
+     "text": "after every line the number of active steps (Count) equals the model's, and the newest step acts on a point first (both orders of two unlike steps are listed)"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census54_gate/xf.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-ARCHICAD-SPLITB-7947"
+   ]
+  },
+  {
+   "id": "D8-ARCHICAD-CENSUS-0402",
+   "tests": [
+    "extra::FamCensusFiftyFourGdlAddZ"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every accepted line is answered ok and the point images of three probe points after the script equal the independent model's within 1e-9 relative (a 0.1 percent error in any term is far outside)"
+    },
+    {
+     "id": "c2",
+     "text": "every refused line is answered with exactly the model's message (it starts with the command name) and the number of active steps stays as it was"
+    },
+    {
+     "id": "c3",
+     "text": "after every line the number of active steps (Count) equals the model's, and the newest step acts on a point first (both orders of two unlike steps are listed)"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census54_gate/xf.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-ARCHICAD-SPLITB-7948"
+   ]
+  },
+  {
+   "id": "D8-ARCHICAD-CENSUS-0403",
+   "tests": [
+    "extra::FamCensusFiftyFourGdlAdd2"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every accepted line is answered ok and the point images of three probe points after the script equal the independent model's within 1e-9 relative (a 0.1 percent error in any term is far outside)"
+    },
+    {
+     "id": "c2",
+     "text": "every refused line is answered with exactly the model's message (it starts with the command name) and the number of active steps stays as it was"
+    },
+    {
+     "id": "c3",
+     "text": "after every line the number of active steps (Count) equals the model's, and the newest step acts on a point first (both orders of two unlike steps are listed)"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census54_gate/xf.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-ARCHICAD-SPLITB-7949"
+   ]
+  },
+  {
+   "id": "D8-ARCHICAD-CENSUS-0404",
+   "tests": [
+    "extra::FamCensusFiftyFourGdlMulX"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every accepted line is answered ok and the point images of three probe points after the script equal the independent model's within 1e-9 relative (a 0.1 percent error in any term is far outside)"
+    },
+    {
+     "id": "c2",
+     "text": "every refused line is answered with exactly the model's message (it starts with the command name) and the number of active steps stays as it was"
+    },
+    {
+     "id": "c3",
+     "text": "after every line the number of active steps (Count) equals the model's, and the newest step acts on a point first (both orders of two unlike steps are listed)"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census54_gate/xf.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-ARCHICAD-SPLITB-7950"
+   ]
+  },
+  {
+   "id": "D8-ARCHICAD-CENSUS-0405",
+   "tests": [
+    "extra::FamCensusFiftyFourGdlMulY"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every accepted line is answered ok and the point images of three probe points after the script equal the independent model's within 1e-9 relative (a 0.1 percent error in any term is far outside)"
+    },
+    {
+     "id": "c2",
+     "text": "every refused line is answered with exactly the model's message (it starts with the command name) and the number of active steps stays as it was"
+    },
+    {
+     "id": "c3",
+     "text": "after every line the number of active steps (Count) equals the model's, and the newest step acts on a point first (both orders of two unlike steps are listed)"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census54_gate/xf.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-ARCHICAD-SPLITB-7951"
+   ]
+  },
+  {
+   "id": "D8-ARCHICAD-CENSUS-0406",
+   "tests": [
+    "extra::FamCensusFiftyFourGdlMulZ"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every accepted line is answered ok and the point images of three probe points after the script equal the independent model's within 1e-9 relative (a 0.1 percent error in any term is far outside)"
+    },
+    {
+     "id": "c2",
+     "text": "every refused line is answered with exactly the model's message (it starts with the command name) and the number of active steps stays as it was"
+    },
+    {
+     "id": "c3",
+     "text": "after every line the number of active steps (Count) equals the model's, and the newest step acts on a point first (both orders of two unlike steps are listed)"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census54_gate/xf.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-ARCHICAD-SPLITB-7952"
+   ]
+  },
+  {
+   "id": "D8-ARCHICAD-CENSUS-0407",
+   "tests": [
+    "extra::FamCensusFiftyFourGdlMul2"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every accepted line is answered ok and the point images of three probe points after the script equal the independent model's within 1e-9 relative (a 0.1 percent error in any term is far outside)"
+    },
+    {
+     "id": "c2",
+     "text": "every refused line is answered with exactly the model's message (it starts with the command name) and the number of active steps stays as it was"
+    },
+    {
+     "id": "c3",
+     "text": "after every line the number of active steps (Count) equals the model's, and the newest step acts on a point first (both orders of two unlike steps are listed)"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census54_gate/xf.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-ARCHICAD-SPLITB-7953"
+   ]
+  },
+  {
+   "id": "D8-ARCHICAD-CENSUS-0408",
+   "tests": [
+    "extra::FamCensusFiftyFourGdlRotX"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every accepted line is answered ok and the point images of three probe points after the script equal the independent model's within 1e-9 relative (a 0.1 percent error in any term is far outside)"
+    },
+    {
+     "id": "c2",
+     "text": "every refused line is answered with exactly the model's message (it starts with the command name) and the number of active steps stays as it was"
+    },
+    {
+     "id": "c3",
+     "text": "after every line the number of active steps (Count) equals the model's, and the newest step acts on a point first (both orders of two unlike steps are listed)"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census54_gate/xf.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-ARCHICAD-SPLITB-7954"
+   ]
+  },
+  {
+   "id": "D8-ARCHICAD-CENSUS-0409",
+   "tests": [
+    "extra::FamCensusFiftyFourGdlRotY"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every accepted line is answered ok and the point images of three probe points after the script equal the independent model's within 1e-9 relative (a 0.1 percent error in any term is far outside)"
+    },
+    {
+     "id": "c2",
+     "text": "every refused line is answered with exactly the model's message (it starts with the command name) and the number of active steps stays as it was"
+    },
+    {
+     "id": "c3",
+     "text": "after every line the number of active steps (Count) equals the model's, and the newest step acts on a point first (both orders of two unlike steps are listed)"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census54_gate/xf.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-ARCHICAD-SPLITB-7955"
+   ]
+  },
+  {
+   "id": "D8-ARCHICAD-CENSUS-0410",
+   "tests": [
+    "extra::FamCensusFiftyFourGdlRotZ"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every accepted line is answered ok and the point images of three probe points after the script equal the independent model's within 1e-9 relative (a 0.1 percent error in any term is far outside)"
+    },
+    {
+     "id": "c2",
+     "text": "every refused line is answered with exactly the model's message (it starts with the command name) and the number of active steps stays as it was"
+    },
+    {
+     "id": "c3",
+     "text": "after every line the number of active steps (Count) equals the model's, and the newest step acts on a point first (both orders of two unlike steps are listed)"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census54_gate/xf.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-ARCHICAD-SPLITB-7956"
+   ]
+  },
+  {
+   "id": "D8-ARCHICAD-CENSUS-0411",
+   "tests": [
+    "extra::FamCensusFiftyFourGdlRot2"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every accepted line is answered ok and the point images of three probe points after the script equal the independent model's within 1e-9 relative (a 0.1 percent error in any term is far outside)"
+    },
+    {
+     "id": "c2",
+     "text": "every refused line is answered with exactly the model's message (it starts with the command name) and the number of active steps stays as it was"
+    },
+    {
+     "id": "c3",
+     "text": "after every line the number of active steps (Count) equals the model's, and the newest step acts on a point first (both orders of two unlike steps are listed)"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census54_gate/xf.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-ARCHICAD-SPLITB-7957"
+   ]
+  },
+  {
+   "id": "D8-ARCHICAD-CENSUS-0412",
+   "tests": [
+    "extra::FamCensusFiftyFourGdlXform"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every accepted line is answered ok and the point images of three probe points after the script equal the independent model's within 1e-9 relative (a 0.1 percent error in any term is far outside)"
+    },
+    {
+     "id": "c2",
+     "text": "every refused line is answered with exactly the model's message (it starts with the command name) and the number of active steps stays as it was"
+    },
+    {
+     "id": "c3",
+     "text": "after every line the number of active steps (Count) equals the model's, and the newest step acts on a point first (both orders of two unlike steps are listed)"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census54_gate/xf.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-ARCHICAD-SPLITB-7958"
+   ]
+  },
+  {
+   "id": "D8-ARCHICAD-CENSUS-0413",
+   "tests": [
+    "extra::FamCensusFiftyFourGdlNtr"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every accepted line is answered ok and the point images of three probe points after the script equal the independent model's within 1e-9 relative (a 0.1 percent error in any term is far outside)"
+    },
+    {
+     "id": "c2",
+     "text": "every refused line is answered with exactly the model's message (it starts with the command name) and the number of active steps stays as it was"
+    },
+    {
+     "id": "c3",
+     "text": "after every line the number of active steps (Count) equals the model's, and the newest step acts on a point first (both orders of two unlike steps are listed)"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census54_gate/xf.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-ARCHICAD-SPLITB-7959"
+   ]
+  }
+ ]
+}

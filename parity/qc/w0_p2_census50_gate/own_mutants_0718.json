@@ -1,0 +1,26 @@
+[
+ {
+  "file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+  "line": 73,
+  "original": "ms::MkSwitch(\"simplify.distance_culling\", false),",
+  "mutated": "ms::MkSwitch(\"simplify.distance_cullingx\", false),",
+  "status": "killed",
+  "round": "key renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+  "line": 73,
+  "original": "ms::MkSwitch(\"simplify.distance_culling\", false),",
+  "mutated": "ms::MkSwitch(\"implify.distance_culling\", false),",
+  "status": "killed",
+  "round": "key shortened"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+  "line": 73,
+  "original": "ms::MkSwitch(\"simplify.distance_culling\", false),",
+  "mutated": "ms::MkSwitch(\"simplify.distance_culling\", true),",
+  "status": "killed",
+  "round": "default flipped"
+ }
+]

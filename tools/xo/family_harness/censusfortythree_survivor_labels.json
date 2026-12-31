@@ -1,0 +1,152 @@
+[
+ {
+  "gate": "settings",
+  "file": "dino8-kernel/include/dino8/kernel/option_settings_census43.h",
+  "line": 142,
+  "operator": "literal-int",
+  "mutation": "0 -> 1",
+  "mutated": "long v = 1;",
+  "label": "equivalent",
+  "reason": "the initial value of v is never read: ParseInt writes v whenever it returns true and the && chain does not read v when it returns false"
+ },
+ {
+  "gate": "settings",
+  "file": "dino8-kernel/include/dino8/kernel/option_settings_census43.h",
+  "line": 152,
+  "operator": "literal-int",
+  "mutation": "0 -> 1",
+  "mutated": "double v = 1;",
+  "label": "equivalent",
+  "reason": "the initial value of v is never read: ParseReal writes v whenever it returns true and the && chain does not read v when it returns false"
+ },
+ {
+  "gate": "settings",
+  "file": "dino8-kernel/include/dino8/kernel/option_settings_census43.h",
+  "line": 175,
+  "operator": "literal-int",
+  "mutation": "0 -> 1",
+  "mutated": "double v = 1;",
+  "label": "equivalent",
+  "reason": "the initial value of v is never read: ParseReal writes v whenever it returns true and the || chain stops before any read when it returns false"
+ },
+ {
+  "gate": "settings",
+  "file": "dino8-kernel/include/dino8/kernel/option_settings_census43.h",
+  "line": 208,
+  "operator": "literal-int",
+  "mutation": "2 -> 1",
+  "mutated": "ok = parts.size() >= 1 && parts.size() <= 16 && parts.size() % 2 == 0 && detail::Joined(parts, sp, canon);",
+  "label": "equivalent",
+  "reason": "a list from Split has at least one part and the test % 2 == 0 follows, so size >= 1 and even means size >= 2"
+ },
+ {
+  "gate": "settings",
+  "file": "dino8-kernel/include/dino8/kernel/option_settings_census43.h",
+  "line": 208,
+  "operator": "literal-int",
+  "mutation": "16 -> 17",
+  "mutated": "ok = parts.size() >= 2 && parts.size() <= 17 && parts.size() % 2 == 0 && detail::Joined(parts, sp, canon);",
+  "label": "equivalent",
+  "reason": "17 is odd and the test % 2 == 0 follows, so <= 17 and <= 16 accept the same even sizes"
+ },
+ {
+  "gate": "settings",
+  "file": "dino8-kernel/include/dino8/kernel/option_settings_census43.h",
+  "line": 226,
+  "operator": "relational",
+  "mutation": "< -> <=",
+  "mutated": "for (std::size_t i = 0; i <= kSpecCount; ++i) values_.push_back(kSpecs[i].def);",
+  "label": "UB (aborts under AddressSanitizer)",
+  "reason": "UB survivor: reads kSpecs[kSpecCount], one past the table; aborts under AddressSanitizer (SEGV in strlen on the garbage default pointer), see asan_survivors.txt"
+ },
+ {
+  "gate": "settings",
+  "file": "dino8-kernel/include/dino8/kernel/option_settings_census43.h",
+  "line": 278,
+  "operator": "delete-statement",
+  "mutation": "delete statement",
+  "mutated": ";",
+  "label": "equivalent",
+  "reason": "the redo history of the freshly built local copy is empty at that point: only Set was called on it and Set clears redo, Undo was never called"
+ },
+ {
+  "gate": "settings",
+  "file": "dino8-kernel/include/dino8/kernel/option_settings_census43.h",
+  "line": 312,
+  "operator": "return-default",
+  "mutation": "return <expr> -> return {}",
+  "mutated": "if (precision < 0 || precision > 8) return {};",
+  "label": "equivalent",
+  "reason": "return {} builds the same empty std::string as return \"\""
+ },
+ {
+  "gate": "settings",
+  "file": "dino8-kernel/include/dino8/kernel/option_settings_census43.h",
+  "line": 318,
+  "operator": "return-default",
+  "mutation": "return <expr> -> return {}",
+  "mutated": "if (mode != \"fractional\" && mode != \"feet-inches\") return {};",
+  "label": "equivalent",
+  "reason": "return {} builds the same empty std::string as return \"\""
+ },
+ {
+  "gate": "settings",
+  "file": "dino8-kernel/include/dino8/kernel/option_settings_census43.h",
+  "line": 321,
+  "operator": "relational",
+  "mutation": "< -> <=",
+  "mutated": "const std::string sign = (inches <= 0 && units > 0) ? \"-\" : \"\";",
+  "label": "equivalent",
+  "reason": "inches == 0 gives units == 0 and the sign is only written when units > 0, so < and <= give the same text"
+ },
+ {
+  "gate": "settings",
+  "file": "dino8-kernel/include/dino8/kernel/option_settings_census43.h",
+  "line": 326,
+  "operator": "unary-minus",
+  "mutation": "insert unary minus before 2",
+  "mutated": "while (n > 0 && n % -2 == 0) {",
+  "label": "equivalent",
+  "reason": "in C++ the sign of n % -2 follows n and its magnitude equals n % 2, so the test == 0 is the same"
+ },
+ {
+  "gate": "settings",
+  "file": "dino8-kernel/include/dino8/kernel/option_settings_census43.h",
+  "line": 326,
+  "operator": "literal-int",
+  "mutation": "0 -> 1",
+  "mutated": "while (n > 1 && n % 2 == 0) {",
+  "label": "equivalent",
+  "reason": "n == 1 gives 1 % 2 == 1, so the loop body is not entered for n == 1 either way"
+ },
+ {
+  "gate": "settings",
+  "file": "dino8-kernel/include/dino8/kernel/option_settings_census43.h",
+  "line": 337,
+  "operator": "unary-minus",
+  "mutation": "insert unary minus before 12",
+  "mutated": "whole = whole % -12;",
+  "label": "equivalent",
+  "reason": "whole is not negative and in C++ a % -b equals a % b for a >= 0"
+ },
+ {
+  "gate": "settings",
+  "file": "dino8-kernel/include/dino8/kernel/option_settings_census43.h",
+  "line": 347,
+  "operator": "unary-minus",
+  "mutation": "insert unary minus before 180.0",
+  "mutated": "inline double AngleX(double degrees) { return std::cos(degrees * kPi / -180.0); }",
+  "label": "equivalent",
+  "reason": "cos is an even function and negating the argument exactly gives the same double"
+ },
+ {
+  "gate": "settings",
+  "file": "dino8-kernel/include/dino8/kernel/option_settings_census43.h",
+  "line": 350,
+  "operator": "unary-minus",
+  "mutation": "insert unary minus before 180.0",
+  "mutated": "inline double CompassY(double degrees) { return std::cos(degrees * kPi / -180.0); }",
+  "label": "equivalent",
+  "reason": "cos is an even function and negating the argument exactly gives the same double"
+ }
+]

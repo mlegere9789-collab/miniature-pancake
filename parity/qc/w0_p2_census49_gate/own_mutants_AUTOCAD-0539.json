@@ -1,0 +1,34 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/option_settings_table.h",
+"line": 66,
+"original": "MkChoice(\"autocad.snaptype\", {\"grid\", \"polar\"}, \"grid\"),",
+"mutated": "MkChoice(\"autocad.snaptype\", {\"grid\", \"polar\"}, \"polar\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/option_settings_table.h",
+"line": 66,
+"original": "MkChoice(\"autocad.snaptype\", {\"grid\", \"polar\"}, \"grid\"),",
+"mutated": "MkChoice(\"autocad.snaptypex\", {\"grid\", \"polar\"}, \"grid\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/option_settings_table.h",
+"line": 66,
+"original": "MkChoice(\"autocad.snaptype\", {\"grid\", \"polar\"}, \"grid\"),",
+"mutated": "MkChoice(\"autocad.snaptype\", {\"gridz\", \"polar\"}, \"grid\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/option_settings_table.h",
+"line": 66,
+"original": "MkChoice(\"autocad.snaptype\", {\"grid\", \"polar\"}, \"grid\"),",
+"mutated": "MkChoice(\"autocad.snaptype\", {\"grid\"}, \"grid\"),",
+"status": "killed",
+"round": "last word dropped"
+}
+]

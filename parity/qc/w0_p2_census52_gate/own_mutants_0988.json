@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_settings_table.h",
+"line": 31,
+"original": "ms::MkChoice(\"ui.tooltip_level\", {\"normal\", \"minimal\", \"high\", \"none\"}, \"normal\"),",
+"mutated": "ms::MkChoice(\"ui.tooltip_level\", {\"normal\", \"minimal\", \"high\", \"none\"}, \"minimal\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_settings_table.h",
+"line": 31,
+"original": "ms::MkChoice(\"ui.tooltip_level\", {\"normal\", \"minimal\", \"high\", \"none\"}, \"normal\"),",
+"mutated": "ms::MkChoice(\"ui.tooltip_levelx\", {\"normal\", \"minimal\", \"high\", \"none\"}, \"normal\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_settings_table.h",
+"line": 31,
+"original": "ms::MkChoice(\"ui.tooltip_level\", {\"normal\", \"minimal\", \"high\", \"none\"}, \"normal\"),",
+"mutated": "ms::MkChoice(\"ui.tooltip_level\", {\"normalz\", \"minimal\", \"high\", \"none\"}, \"normal\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_settings_table.h",
+"line": 31,
+"original": "ms::MkChoice(\"ui.tooltip_level\", {\"normal\", \"minimal\", \"high\", \"none\"}, \"normal\"),",
+"mutated": "ms::MkChoice(\"ui.tooltip_level\", {\"normal\", \"minimal\", \"high\"}, \"normal\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_settings_table.h",
+"line": 31,
+"original": "ms::MkChoice(\"ui.tooltip_level\", {\"normal\", \"minimal\", \"high\", \"none\"}, \"normal\"),",
+"mutated": "ms::MkChoice(\"ui.tooltip_level\", {\"normal\", \"minimal\", \"high\", \"none\", \"zz\"}, \"normal\"),",
+"status": "killed",
+"round": "word added"
+}
+]

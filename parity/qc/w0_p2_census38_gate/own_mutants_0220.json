@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+"line": 125,
+"original": "MkText(\"model.description\", \"\", 1024, true),",
+"mutated": "MkText(\"model.description\", \"X\", 1024, true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+"line": 125,
+"original": "MkText(\"model.description\", \"\", 1024, true),",
+"mutated": "MkText(\"model.descriptionx\", \"\", 1024, true),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+"line": 125,
+"original": "MkText(\"model.description\", \"\", 1024, true),",
+"mutated": "MkText(\"model.description\", \"\", 1025, true),",
+"status": "killed",
+"round": "text length limit raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+"line": 125,
+"original": "MkText(\"model.description\", \"\", 1024, true),",
+"mutated": "MkText(\"model.description\", \"\", 1023, true),",
+"status": "killed",
+"round": "text length limit lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+"line": 125,
+"original": "MkText(\"model.description\", \"\", 1024, true),",
+"mutated": "MkText(\"model.description\", \"\", 1024, false),",
+"status": "killed",
+"round": "empty text flag flipped"
+}
+]

@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_more.h",
+"line": 48,
+"original": "ms::MkSwitch(\"shadow.display\", false),",
+"mutated": "ms::MkSwitch(\"shadow.display\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_more.h",
+"line": 48,
+"original": "ms::MkSwitch(\"shadow.display\", false),",
+"mutated": "ms::MkSwitch(\"shadow.displayx\", false),",
+"status": "killed",
+"round": "key renamed"
+}
+]

@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_options_table.h",
+"line": 72,
+"original": "ms::MkSwitch(\"element.use_fill_origin\", false),",
+"mutated": "ms::MkSwitch(\"element.use_fill_origin\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_options_table.h",
+"line": 72,
+"original": "ms::MkSwitch(\"element.use_fill_origin\", false),",
+"mutated": "ms::MkSwitch(\"element.use_fill_originx\", false),",
+"status": "killed",
+"round": "key renamed"
+}
+]

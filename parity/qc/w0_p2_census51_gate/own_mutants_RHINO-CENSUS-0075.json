@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/canvas_settings_census51.h",
+"line": 33,
+"original": "MkSwitch(\"render.denoiser\", true),",
+"mutated": "MkSwitch(\"render.denoiser\", false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/canvas_settings_census51.h",
+"line": 33,
+"original": "MkSwitch(\"render.denoiser\", true),",
+"mutated": "MkSwitch(\"render.denoiserx\", true),",
+"status": "killed",
+"round": "key renamed"
+}
+]

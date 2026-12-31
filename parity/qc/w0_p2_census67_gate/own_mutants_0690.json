@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_tool_options.h",
+"line": 68,
+"original": "MkSwitch(\"window.show_marker\", true),",
+"mutated": "MkSwitch(\"window.show_marker\", false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_tool_options.h",
+"line": 68,
+"original": "MkSwitch(\"window.show_marker\", true),",
+"mutated": "MkSwitch(\"window.show_markerx\", true),",
+"status": "killed",
+"round": "key renamed"
+}
+]

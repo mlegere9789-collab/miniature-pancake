@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_more.h",
+"line": 33,
+"original": "ms::MkText(\"prefs.default_template\", \"Simple\", 128, false),",
+"mutated": "ms::MkText(\"prefs.default_template\", \"SimpleX\", 128, false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_more.h",
+"line": 33,
+"original": "ms::MkText(\"prefs.default_template\", \"Simple\", 128, false),",
+"mutated": "ms::MkText(\"prefs.default_templatex\", \"Simple\", 128, false),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_more.h",
+"line": 33,
+"original": "ms::MkText(\"prefs.default_template\", \"Simple\", 128, false),",
+"mutated": "ms::MkText(\"prefs.default_template\", \"Simple\", 129, false),",
+"status": "killed",
+"round": "text length limit raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_more.h",
+"line": 33,
+"original": "ms::MkText(\"prefs.default_template\", \"Simple\", 128, false),",
+"mutated": "ms::MkText(\"prefs.default_template\", \"Simple\", 127, false),",
+"status": "killed",
+"round": "text length limit lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_more.h",
+"line": 33,
+"original": "ms::MkText(\"prefs.default_template\", \"Simple\", 128, false),",
+"mutated": "ms::MkText(\"prefs.default_template\", \"Simple\", 128, true),",
+"status": "killed",
+"round": "empty text flag flipped"
+}
+]

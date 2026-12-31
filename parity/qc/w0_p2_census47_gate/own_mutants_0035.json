@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_options_table.h",
+"line": 27,
+"original": "ms::MkSwitch(\"grid.visible\", true),",
+"mutated": "ms::MkSwitch(\"grid.visible\", false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_options_table.h",
+"line": 27,
+"original": "ms::MkSwitch(\"grid.visible\", true),",
+"mutated": "ms::MkSwitch(\"grid.visiblex\", true),",
+"status": "killed",
+"round": "key renamed"
+}
+]

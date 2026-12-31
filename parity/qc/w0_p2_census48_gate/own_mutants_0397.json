@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_more.h",
+"line": 44,
+"original": "ms::MkText(\"scene.name\", \"Scene\", 64, false),",
+"mutated": "ms::MkText(\"scene.name\", \"SceneX\", 64, false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_more.h",
+"line": 44,
+"original": "ms::MkText(\"scene.name\", \"Scene\", 64, false),",
+"mutated": "ms::MkText(\"scene.namex\", \"Scene\", 64, false),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_more.h",
+"line": 44,
+"original": "ms::MkText(\"scene.name\", \"Scene\", 64, false),",
+"mutated": "ms::MkText(\"scene.name\", \"Scene\", 65, false),",
+"status": "killed",
+"round": "text length limit raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_more.h",
+"line": 44,
+"original": "ms::MkText(\"scene.name\", \"Scene\", 64, false),",
+"mutated": "ms::MkText(\"scene.name\", \"Scene\", 63, false),",
+"status": "killed",
+"round": "text length limit lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_more.h",
+"line": 44,
+"original": "ms::MkText(\"scene.name\", \"Scene\", 64, false),",
+"mutated": "ms::MkText(\"scene.name\", \"Scene\", 64, true),",
+"status": "killed",
+"round": "empty text flag flipped"
+}
+]

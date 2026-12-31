@@ -1,0 +1,34 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_autocad_table.h",
+"line": 59,
+"original": "MkChoice(\"var.layoutregenctl\", {\"cache\", \"regen_each_switch\", \"regen_all\"}, \"cache\"),",
+"mutated": "MkChoice(\"var.layoutregenctl\", {\"cache\", \"regen_each_switch\", \"regen_all\"}, \"regen_each_switch\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_autocad_table.h",
+"line": 59,
+"original": "MkChoice(\"var.layoutregenctl\", {\"cache\", \"regen_each_switch\", \"regen_all\"}, \"cache\"),",
+"mutated": "MkChoice(\"var.layoutregenctlx\", {\"cache\", \"regen_each_switch\", \"regen_all\"}, \"cache\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_autocad_table.h",
+"line": 59,
+"original": "MkChoice(\"var.layoutregenctl\", {\"cache\", \"regen_each_switch\", \"regen_all\"}, \"cache\"),",
+"mutated": "MkChoice(\"var.layoutregenctl\", {\"cachez\", \"regen_each_switch\", \"regen_all\"}, \"cache\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_autocad_table.h",
+"line": 59,
+"original": "MkChoice(\"var.layoutregenctl\", {\"cache\", \"regen_each_switch\", \"regen_all\"}, \"cache\"),",
+"mutated": "MkChoice(\"var.layoutregenctl\", {\"cache\", \"regen_each_switch\"}, \"cache\"),",
+"status": "killed",
+"round": "last word dropped"
+}
+]

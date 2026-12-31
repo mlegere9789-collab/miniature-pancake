@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_tool_options.h",
+"line": 67,
+"original": "MkText(\"find.criterion_story\", \"\", 32, true),",
+"mutated": "MkText(\"find.criterion_story\", \"X\", 32, true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_tool_options.h",
+"line": 67,
+"original": "MkText(\"find.criterion_story\", \"\", 32, true),",
+"mutated": "MkText(\"find.criterion_storyx\", \"\", 32, true),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_tool_options.h",
+"line": 67,
+"original": "MkText(\"find.criterion_story\", \"\", 32, true),",
+"mutated": "MkText(\"find.criterion_story\", \"\", 33, true),",
+"status": "killed",
+"round": "text length limit raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_tool_options.h",
+"line": 67,
+"original": "MkText(\"find.criterion_story\", \"\", 32, true),",
+"mutated": "MkText(\"find.criterion_story\", \"\", 31, true),",
+"status": "killed",
+"round": "text length limit lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_tool_options.h",
+"line": 67,
+"original": "MkText(\"find.criterion_story\", \"\", 32, true),",
+"mutated": "MkText(\"find.criterion_story\", \"\", 32, false),",
+"status": "killed",
+"round": "empty text flag flipped"
+}
+]

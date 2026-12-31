@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_settings_table.h",
+"line": 37,
+"original": "ms::MkChoice(\"text.background\", {\"opaque\", \"transparent\"}, \"opaque\"),",
+"mutated": "ms::MkChoice(\"text.background\", {\"opaque\", \"transparent\"}, \"transparent\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_settings_table.h",
+"line": 37,
+"original": "ms::MkChoice(\"text.background\", {\"opaque\", \"transparent\"}, \"opaque\"),",
+"mutated": "ms::MkChoice(\"text.backgroundx\", {\"opaque\", \"transparent\"}, \"opaque\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_settings_table.h",
+"line": 37,
+"original": "ms::MkChoice(\"text.background\", {\"opaque\", \"transparent\"}, \"opaque\"),",
+"mutated": "ms::MkChoice(\"text.background\", {\"opaquez\", \"transparent\"}, \"opaque\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_settings_table.h",
+"line": 37,
+"original": "ms::MkChoice(\"text.background\", {\"opaque\", \"transparent\"}, \"opaque\"),",
+"mutated": "ms::MkChoice(\"text.background\", {\"opaque\"}, \"opaque\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_settings_table.h",
+"line": 37,
+"original": "ms::MkChoice(\"text.background\", {\"opaque\", \"transparent\"}, \"opaque\"),",
+"mutated": "ms::MkChoice(\"text.background\", {\"opaque\", \"transparent\", \"zz\"}, \"opaque\"),",
+"status": "killed",
+"round": "word added"
+}
+]

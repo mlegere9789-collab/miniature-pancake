@@ -1,0 +1,55 @@
+{
+ "file": "dino8-kernel/include/dino8/kernel/canvas_settings_census51.h",
+ "note": "Claimed code: all of canvas_settings_census51.h from the declared settings table (line 22) to the end of Store (line 134), and the part of model_settings_table.h that the table and the store use for switch, word and colour settings: TrimBlanks and Lower (lines 36-46), MkSwitch and MkChoice (lines 48-63), MkColour (lines 92-98), and Canonical for the switch and word kinds (lines 192-208) and the colour kind (lines 246-256). The whole number, real number and text kinds of that header, its AllDigits and RealText helpers and its sketch registry and Model class are not claimed and are not run by these tests. Every mutant the tool generates (--max-per-line 100, --max 3000 above the candidate count, nothing sampled out), seeds 5401 and 5402 at the branch code tip, run with a clean worktree. Only lines executed by the tests get a mutant. The initialiser lines of the table are also covered by 36 own mutants (tools/xo/family_harness/own_mutants_censusfiftyone.py: default, key and first or last word, for every setting at once). Survivors are labelled in censusfiftyone_survivor_labels.json; one undefined-behaviour survivor (line 39 of model_settings_table.h) is killed by a library assertion abort (-D_GLIBCXX_ASSERTIONS together with -fsanitize=address,undefined; the sanitizers alone do not abort on it).",
+ "tests_run": "all 15 tests of the family",
+ "groups": [
+  {
+   "gate": "parity/qc/w0_p2_census51_gate/canvas51.json",
+   "file": "dino8-kernel/include/dino8/kernel/canvas_settings_census51.h",
+   "lines": "22-134",
+   "what": "declared settings table, registry lookup, Store (Set, Undo, Redo, Save, Load)",
+   "excluded": "nothing",
+   "rows": [
+    "D8-GH-CENSUS-0071",
+    "D8-GH-CENSUS-0072",
+    "D8-GH-CENSUS-0073",
+    "D8-GH-CENSUS-0074",
+    "D8-GH-CENSUS-0075",
+    "D8-GH-CENSUS-0076",
+    "D8-GH-CENSUS-0077",
+    "D8-GH-CENSUS-0078",
+    "D8-RHINO-CENSUS-0068",
+    "D8-RHINO-CENSUS-0069",
+    "D8-RHINO-CENSUS-0074",
+    "D8-RHINO-CENSUS-0075",
+    "D8-RHINO-CENSUS-0523",
+    "D8-RHINO-CENSUS-0524",
+    "D8-RHINO-CENSUS-0525"
+   ]
+  },
+  {
+   "gate": "parity/qc/w0_p2_census51_gate/settings38.json",
+   "file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+   "lines": "36-46,48-63,92-98,192-208,246-256",
+   "what": "shared helpers, builders and the Canonical checker (switch, word and colour kinds) the table relies on",
+   "excluded": "nothing in the listed ranges; the whole number, real number and text kinds, AllDigits, RealText, the sketch registry and the Model class of that header are not used by these rows",
+   "rows": [
+    "D8-GH-CENSUS-0071",
+    "D8-GH-CENSUS-0072",
+    "D8-GH-CENSUS-0073",
+    "D8-GH-CENSUS-0074",
+    "D8-GH-CENSUS-0075",
+    "D8-GH-CENSUS-0076",
+    "D8-GH-CENSUS-0077",
+    "D8-GH-CENSUS-0078",
+    "D8-RHINO-CENSUS-0068",
+    "D8-RHINO-CENSUS-0069",
+    "D8-RHINO-CENSUS-0074",
+    "D8-RHINO-CENSUS-0075",
+    "D8-RHINO-CENSUS-0523",
+    "D8-RHINO-CENSUS-0524",
+    "D8-RHINO-CENSUS-0525"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,34 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_tool_options.h",
+"line": 59,
+"original": "MkChoice(\"view3d.projection\", {\"perspective\", \"parallel\", \"isometric\", \"military\"}, \"perspective\"),",
+"mutated": "MkChoice(\"view3d.projection\", {\"perspective\", \"parallel\", \"isometric\", \"military\"}, \"parallel\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_tool_options.h",
+"line": 59,
+"original": "MkChoice(\"view3d.projection\", {\"perspective\", \"parallel\", \"isometric\", \"military\"}, \"perspective\"),",
+"mutated": "MkChoice(\"view3d.projectionx\", {\"perspective\", \"parallel\", \"isometric\", \"military\"}, \"perspective\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_tool_options.h",
+"line": 59,
+"original": "MkChoice(\"view3d.projection\", {\"perspective\", \"parallel\", \"isometric\", \"military\"}, \"perspective\"),",
+"mutated": "MkChoice(\"view3d.projection\", {\"perspectivez\", \"parallel\", \"isometric\", \"military\"}, \"perspective\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_tool_options.h",
+"line": 59,
+"original": "MkChoice(\"view3d.projection\", {\"perspective\", \"parallel\", \"isometric\", \"military\"}, \"perspective\"),",
+"mutated": "MkChoice(\"view3d.projection\", {\"perspective\", \"parallel\", \"isometric\"}, \"perspective\"),",
+"status": "killed",
+"round": "last word dropped"
+}
+]

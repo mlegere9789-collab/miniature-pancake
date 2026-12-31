@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/acad_settings_table.h",
+"line": 49,
+"original": "MkSwitch(\"acad.publishallsheets\", false),",
+"mutated": "MkSwitch(\"acad.publishallsheets\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/acad_settings_table.h",
+"line": 49,
+"original": "MkSwitch(\"acad.publishallsheets\", false),",
+"mutated": "MkSwitch(\"acad.publishallsheetsx\", false),",
+"status": "killed",
+"round": "key renamed"
+}
+]

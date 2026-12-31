@@ -1,0 +1,34 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_tool_options.h",
+"line": 48,
+"original": "MkChoice(\"text.width_mode\", {\"auto\", \"fixed\"}, \"auto\"),",
+"mutated": "MkChoice(\"text.width_mode\", {\"auto\", \"fixed\"}, \"fixed\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_tool_options.h",
+"line": 48,
+"original": "MkChoice(\"text.width_mode\", {\"auto\", \"fixed\"}, \"auto\"),",
+"mutated": "MkChoice(\"text.width_modex\", {\"auto\", \"fixed\"}, \"auto\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_tool_options.h",
+"line": 48,
+"original": "MkChoice(\"text.width_mode\", {\"auto\", \"fixed\"}, \"auto\"),",
+"mutated": "MkChoice(\"text.width_mode\", {\"autoz\", \"fixed\"}, \"auto\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_tool_options.h",
+"line": 48,
+"original": "MkChoice(\"text.width_mode\", {\"auto\", \"fixed\"}, \"auto\"),",
+"mutated": "MkChoice(\"text.width_mode\", {\"auto\"}, \"auto\"),",
+"status": "killed",
+"round": "last word dropped"
+}
+]

@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+"line": 165,
+"original": "MkColour(\"style.section_active_color\", \"#FFFF00\"),",
+"mutated": "MkColour(\"style.section_active_color\", \"#0FFF00\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+"line": 165,
+"original": "MkColour(\"style.section_active_color\", \"#FFFF00\"),",
+"mutated": "MkColour(\"style.section_active_colorx\", \"#FFFF00\"),",
+"status": "killed",
+"round": "key renamed"
+}
+]

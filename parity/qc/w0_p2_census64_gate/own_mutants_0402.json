@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_autocad_table.h",
+"line": 85,
+"original": "MkText(\"var.inetlocation\", \"\", 256, true),",
+"mutated": "MkText(\"var.inetlocation\", \"X\", 256, true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_autocad_table.h",
+"line": 85,
+"original": "MkText(\"var.inetlocation\", \"\", 256, true),",
+"mutated": "MkText(\"var.inetlocationx\", \"\", 256, true),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_autocad_table.h",
+"line": 85,
+"original": "MkText(\"var.inetlocation\", \"\", 256, true),",
+"mutated": "MkText(\"var.inetlocation\", \"\", 257, true),",
+"status": "killed",
+"round": "text length limit raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_autocad_table.h",
+"line": 85,
+"original": "MkText(\"var.inetlocation\", \"\", 256, true),",
+"mutated": "MkText(\"var.inetlocation\", \"\", 255, true),",
+"status": "killed",
+"round": "text length limit lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_autocad_table.h",
+"line": 85,
+"original": "MkText(\"var.inetlocation\", \"\", 256, true),",
+"mutated": "MkText(\"var.inetlocation\", \"\", 256, false),",
+"status": "killed",
+"round": "empty text flag flipped"
+}
+]

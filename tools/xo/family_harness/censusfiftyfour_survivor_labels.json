@@ -1,0 +1,56 @@
+[
+ {
+  "file": "document_commands.h",
+  "line": 76,
+  "kind": "equivalent",
+  "reason": "ParseInt first sets the output to 0; every caller reads that value only after ParseInt returned true (the value was then set by atoll), or never reads it on a refusal, and the callers start it with {} anyway, so deleting the line or changing 0 to 1 changes nothing that can be seen"
+ },
+ {
+  "file": "document_commands.h",
+  "line": 203,
+  "kind": "equivalent",
+  "reason": "Find returns nullptr when no entity has the id; 'return {}' for a pointer result is the null pointer too, so the mutant is the same function"
+ },
+ {
+  "file": "document_commands.h",
+  "line": 216,
+  "kind": "equivalent",
+  "reason": "FindName returns -1 for 'not found'; every caller only compares the result with 0 (< 0 or >= 0), so -2 behaves exactly like -1"
+ },
+ {
+  "file": "document_commands.h",
+  "line": 221,
+  "kind": "equivalent",
+  "reason": "FindStoryName returns the index of the match; its only uses compare the result with 0 (>= 0 means exists), so returning 0 for a match at another index is the same answer"
+ },
+ {
+  "file": "document_commands.h",
+  "line": 222,
+  "kind": "equivalent",
+  "reason": "FindStoryName returns -1 for 'not found'; every caller only tests >= 0, so -2 behaves exactly like -1"
+ },
+ {
+  "file": "document_commands.h",
+  "line": 299,
+  "kind": "equivalent",
+  "reason": "create: the size test 'w.size() < 4' with 4 changed to 3 only differs for a word count of 3 (command and two numbers); (3 - 1) % 3 is 2, not 0, so the second half of the same condition refuses it with the same message"
+ },
+ {
+  "file": "document_commands.h",
+  "line": 306,
+  "kind": "equivalent",
+  "reason": "create loop: v.size() is a multiple of 3 (checked above) and i steps by 3, so for every i the loop reaches, i < n and i + 1 < n are both true (i <= n - 3); dropping the last iteration cannot happen"
+ },
+ {
+  "file": "document_commands.h",
+  "line": 458,
+  "kind": "equivalent",
+  "reason": "paste: the tag lookup result 0 is the entry Untagged; the line then sets the tag to the text Untagged, which is the spelling the entry already has, so '< 0' with '<= 0' or '< 1' gives the same tag in every case"
+ },
+ {
+  "file": "transform_stack.h",
+  "line": 128,
+  "kind": "equivalent",
+  "reason": "array bounds in a function parameter list (double in[3], double out[3]) are ignored by the compiler (the parameter is a pointer), so changing 3 to 2 or 4 changes no generated code"
+ }
+]

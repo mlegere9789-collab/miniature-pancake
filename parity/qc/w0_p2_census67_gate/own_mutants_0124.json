@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_tool_options.h",
+"line": 35,
+"original": "MkSwitch(\"stair.show_walking_line\", true),",
+"mutated": "MkSwitch(\"stair.show_walking_line\", false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_tool_options.h",
+"line": 35,
+"original": "MkSwitch(\"stair.show_walking_line\", true),",
+"mutated": "MkSwitch(\"stair.show_walking_linex\", true),",
+"status": "killed",
+"round": "key renamed"
+}
+]

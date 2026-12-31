@@ -1,0 +1,26 @@
+[
+ {
+  "file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+  "line": 34,
+  "original": "ms::MkSwitch(\"cycles.light_tree\", true),",
+  "mutated": "ms::MkSwitch(\"cycles.light_treex\", true),",
+  "status": "killed",
+  "round": "key renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+  "line": 34,
+  "original": "ms::MkSwitch(\"cycles.light_tree\", true),",
+  "mutated": "ms::MkSwitch(\"ycles.light_tree\", true),",
+  "status": "killed",
+  "round": "key shortened"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+  "line": 34,
+  "original": "ms::MkSwitch(\"cycles.light_tree\", true),",
+  "mutated": "ms::MkSwitch(\"cycles.light_tree\", false),",
+  "status": "killed",
+  "round": "default flipped"
+ }
+]

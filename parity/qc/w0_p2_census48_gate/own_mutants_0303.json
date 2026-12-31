@@ -1,0 +1,50 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_more.h",
+"line": 37,
+"original": "ms::MkWhole(\"material.opacity_percent\", 100, 0, 100),",
+"mutated": "ms::MkWhole(\"material.opacity_percent\", 101, 0, 100),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_more.h",
+"line": 37,
+"original": "ms::MkWhole(\"material.opacity_percent\", 100, 0, 100),",
+"mutated": "ms::MkWhole(\"material.opacity_percentx\", 100, 0, 100),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_more.h",
+"line": 37,
+"original": "ms::MkWhole(\"material.opacity_percent\", 100, 0, 100),",
+"mutated": "ms::MkWhole(\"material.opacity_percent\", 100, 1, 100),",
+"status": "killed",
+"round": "lower bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_more.h",
+"line": 37,
+"original": "ms::MkWhole(\"material.opacity_percent\", 100, 0, 100),",
+"mutated": "ms::MkWhole(\"material.opacity_percent\", 100, -1, 100),",
+"status": "killed",
+"round": "lower bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_more.h",
+"line": 37,
+"original": "ms::MkWhole(\"material.opacity_percent\", 100, 0, 100),",
+"mutated": "ms::MkWhole(\"material.opacity_percent\", 100, 0, 101),",
+"status": "killed",
+"round": "upper bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_more.h",
+"line": 37,
+"original": "ms::MkWhole(\"material.opacity_percent\", 100, 0, 100),",
+"mutated": "ms::MkWhole(\"material.opacity_percent\", 100, 0, 99),",
+"status": "killed",
+"round": "upper bound lowered"
+}
+]

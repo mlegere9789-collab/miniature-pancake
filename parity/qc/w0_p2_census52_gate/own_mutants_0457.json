@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_settings_table.h",
+"line": 49,
+"original": "ms::MkText(\"text.font\", \"Sans\", 64, false),",
+"mutated": "ms::MkText(\"text.font\", \"SansX\", 64, false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_settings_table.h",
+"line": 49,
+"original": "ms::MkText(\"text.font\", \"Sans\", 64, false),",
+"mutated": "ms::MkText(\"text.fontx\", \"Sans\", 64, false),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_settings_table.h",
+"line": 49,
+"original": "ms::MkText(\"text.font\", \"Sans\", 64, false),",
+"mutated": "ms::MkText(\"text.font\", \"Sans\", 65, false),",
+"status": "killed",
+"round": "text length limit raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_settings_table.h",
+"line": 49,
+"original": "ms::MkText(\"text.font\", \"Sans\", 64, false),",
+"mutated": "ms::MkText(\"text.font\", \"Sans\", 63, false),",
+"status": "killed",
+"round": "text length limit lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_settings_table.h",
+"line": 49,
+"original": "ms::MkText(\"text.font\", \"Sans\", 64, false),",
+"mutated": "ms::MkText(\"text.font\", \"Sans\", 64, true),",
+"status": "killed",
+"round": "empty text flag flipped"
+}
+]

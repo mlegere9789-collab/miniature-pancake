@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+"line": 117,
+"original": "MkSwitch(\"entity.hidden\", false),",
+"mutated": "MkSwitch(\"entity.hidden\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+"line": 117,
+"original": "MkSwitch(\"entity.hidden\", false),",
+"mutated": "MkSwitch(\"entity.hiddenx\", false),",
+"status": "killed",
+"round": "key renamed"
+}
+]

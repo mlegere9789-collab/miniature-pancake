@@ -1,0 +1,26 @@
+[
+ {
+  "file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+  "line": 46,
+  "original": "ms::MkSwitch(\"eevee.film_transparent\", false),",
+  "mutated": "ms::MkSwitch(\"eevee.film_transparentx\", false),",
+  "status": "killed",
+  "round": "key renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+  "line": 46,
+  "original": "ms::MkSwitch(\"eevee.film_transparent\", false),",
+  "mutated": "ms::MkSwitch(\"evee.film_transparent\", false),",
+  "status": "killed",
+  "round": "key shortened"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+  "line": 46,
+  "original": "ms::MkSwitch(\"eevee.film_transparent\", false),",
+  "mutated": "ms::MkSwitch(\"eevee.film_transparent\", true),",
+  "status": "killed",
+  "round": "default flipped"
+ }
+]

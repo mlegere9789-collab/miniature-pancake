@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+"line": 123,
+"original": "MkSwitch(\"model.scene_transitions\", true),",
+"mutated": "MkSwitch(\"model.scene_transitions\", false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+"line": 123,
+"original": "MkSwitch(\"model.scene_transitions\", true),",
+"mutated": "MkSwitch(\"model.scene_transitionsx\", true),",
+"status": "killed",
+"round": "key renamed"
+}
+]

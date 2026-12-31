@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_settings_table.h",
+"line": 67,
+"original": "ms::MkSwitch(\"move.constrain\", false),",
+"mutated": "ms::MkSwitch(\"move.constrain\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_settings_table.h",
+"line": 67,
+"original": "ms::MkSwitch(\"move.constrain\", false),",
+"mutated": "ms::MkSwitch(\"move.constrainx\", false),",
+"status": "killed",
+"round": "key renamed"
+}
+]
