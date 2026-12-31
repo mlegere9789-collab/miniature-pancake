@@ -35,6 +35,30 @@
   "file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
   "line": 79,
   "original": "ms::MkChoice(\"workbench.render_aa_samples\", {\"0\", \"2\", \"4\", \"8\", \"16\", \"32\"}, \"8\"),",
+  "mutated": "ms::MkChoice(\"workbench.render_aa_samples\", {\"0\", \"2\", \"4\", \"8\", \"16\", \"32\", \"1\"}, \"8\"),",
+  "status": "killed",
+  "round": "neighbour word added: 1"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+  "line": 79,
+  "original": "ms::MkChoice(\"workbench.render_aa_samples\", {\"0\", \"2\", \"4\", \"8\", \"16\", \"32\"}, \"8\"),",
+  "mutated": "ms::MkChoice(\"workbench.render_aa_samples\", {\"0\", \"2\", \"4\", \"8\", \"16\", \"32\", \"3\"}, \"8\"),",
+  "status": "killed",
+  "round": "neighbour word added: 3"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+  "line": 79,
+  "original": "ms::MkChoice(\"workbench.render_aa_samples\", {\"0\", \"2\", \"4\", \"8\", \"16\", \"32\"}, \"8\"),",
+  "mutated": "ms::MkChoice(\"workbench.render_aa_samples\", {\"0\", \"2\", \"4\", \"8\", \"16\", \"32\", \"64\"}, \"8\"),",
+  "status": "killed",
+  "round": "neighbour word added: 64"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+  "line": 79,
+  "original": "ms::MkChoice(\"workbench.render_aa_samples\", {\"0\", \"2\", \"4\", \"8\", \"16\", \"32\"}, \"8\"),",
   "mutated": "ms::MkChoice(\"workbench.render_aa_samples\", {\"0x\", \"2\", \"4\", \"8\", \"16\", \"32\"}, \"8\"),",
   "status": "killed",
   "round": "first word renamed"

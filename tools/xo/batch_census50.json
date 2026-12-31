@@ -4,7 +4,7 @@
  "scope_note": "These credits cover 60 Blender census settings rows (render, output, view layer, object, material and preference settings) whose feature the kernel has as a typed settings table; each row is rewritten into a measurable clause set (declared kind and default, accepted and refused texts, save and reload, load counting, undo and redo) and pinned by tables from an independent Python model; none claims equality with the reference application.",
  "claim_map": {
   "file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
-  "note": "Claimed code: the scene settings table header (BuildRegistry, Registry, FindSpec and the Model class: Has/Get/Number/Set/Undo/Redo/UndoDepth/RedoDepth/Save/Load/Reset), lines 20-179 of scene_settings_table.h; and the relied-on parts of model_settings_table.h that it reuses (TrimBlanks, Lower, the Mk builders, RealText at lines 36-110, AllDigits and Canonical for all six kinds at lines 184-267; the unused SketchUp registry and Model of that file are not claimed). Every mutant the tool generates (--max-per-line 100, --max 3000, above the candidate count, nothing sampled out), at the branch tip f0d689168, seed 7243. The Mk builder calls in BuildRegistry (keys, defaults, bounds, words, limits) are additionally covered by 257 hand-made mutants (own_mutants_*.json; key renamed and shortened, defaults flipped or changed, words dropped, added or renamed, every numeric argument changed, text limits and empty rule changed), all killed.",
+  "note": "Claimed code: the scene settings table header (BuildRegistry, Registry, FindSpec and the Model class: Has/Get/Number/Set/Undo/Redo/UndoDepth/RedoDepth/Save/Load/Reset), lines 20-179 of scene_settings_table.h; and the relied-on parts of model_settings_table.h that it reuses (TrimBlanks, Lower, the Mk builders, RealText at lines 36-110, AllDigits and Canonical for all six kinds at lines 184-267; the unused SketchUp registry and Model of that file are not claimed). Every mutant the tool generates (--max-per-line 100, --max 3000, above the candidate count, nothing sampled out), at the branch tip dd30cfce3, seed 9151. The Mk builder calls in BuildRegistry (keys, defaults, bounds, words, limits) are additionally covered by 286 hand-made mutants (own_mutants_*.json; key renamed and shortened, defaults flipped or changed, words dropped, added (a never-declared word and every neighbour word past both ends of the list), or renamed, every numeric argument changed, text limits and empty rule changed), text-character limit edges (0x20 to 0x1f and 0x21, an extra refused ~, DEL accepted) and Load splitting at the last equals sign; all killed.",
   "tests_run": "all 60 tests of the family (filter FamCensusFifty)",
   "groups": [
    {
@@ -347,8 +347,8 @@
     "parity/qc/w0_p2_census50_gate/scene.json",
     "parity/qc/w0_p2_census50_gate/table.json"
    ],
-   "own_mutants": 6,
-   "own_killed": 6,
+   "own_mutants": 9,
+   "own_killed": 9,
    "split_rows": [
     "D8-BLENDER-SPLITB-1405"
    ]
@@ -1044,8 +1044,8 @@
     "parity/qc/w0_p2_census50_gate/scene.json",
     "parity/qc/w0_p2_census50_gate/table.json"
    ],
-   "own_mutants": 6,
-   "own_killed": 6,
+   "own_mutants": 9,
+   "own_killed": 9,
    "split_rows": [
     "D8-BLENDER-SPLITB-1422"
    ]
@@ -1331,8 +1331,8 @@
     "parity/qc/w0_p2_census50_gate/scene.json",
     "parity/qc/w0_p2_census50_gate/table.json"
    ],
-   "own_mutants": 6,
-   "own_killed": 6,
+   "own_mutants": 9,
+   "own_killed": 9,
    "split_rows": [
     "D8-BLENDER-SPLITB-1429"
    ]
@@ -1536,8 +1536,8 @@
     "parity/qc/w0_p2_census50_gate/scene.json",
     "parity/qc/w0_p2_census50_gate/table.json"
    ],
-   "own_mutants": 6,
-   "own_killed": 6,
+   "own_mutants": 9,
+   "own_killed": 9,
    "split_rows": [
     "D8-BLENDER-SPLITB-1434"
    ]
@@ -1659,8 +1659,8 @@
     "parity/qc/w0_p2_census50_gate/scene.json",
     "parity/qc/w0_p2_census50_gate/table.json"
    ],
-   "own_mutants": 6,
-   "own_killed": 6,
+   "own_mutants": 9,
+   "own_killed": 9,
    "split_rows": [
     "D8-BLENDER-SPLITB-1437"
    ]
@@ -2315,8 +2315,8 @@
     "parity/qc/w0_p2_census50_gate/scene.json",
     "parity/qc/w0_p2_census50_gate/table.json"
    ],
-   "own_mutants": 6,
-   "own_killed": 6,
+   "own_mutants": 9,
+   "own_killed": 9,
    "split_rows": [
     "D8-BLENDER-SPLITB-1453"
    ]
@@ -2397,8 +2397,8 @@
     "parity/qc/w0_p2_census50_gate/scene.json",
     "parity/qc/w0_p2_census50_gate/table.json"
    ],
-   "own_mutants": 6,
-   "own_killed": 6,
+   "own_mutants": 12,
+   "own_killed": 12,
    "split_rows": [
     "D8-BLENDER-SPLITB-1455"
    ]
@@ -2561,8 +2561,8 @@
     "parity/qc/w0_p2_census50_gate/scene.json",
     "parity/qc/w0_p2_census50_gate/table.json"
    ],
-   "own_mutants": 4,
-   "own_killed": 4,
+   "own_mutants": 9,
+   "own_killed": 9,
    "split_rows": [
     "D8-BLENDER-SPLITB-1459"
    ]
@@ -2602,8 +2602,8 @@
     "parity/qc/w0_p2_census50_gate/scene.json",
     "parity/qc/w0_p2_census50_gate/table.json"
    ],
-   "own_mutants": 5,
-   "own_killed": 5,
+   "own_mutants": 10,
+   "own_killed": 10,
    "split_rows": [
     "D8-BLENDER-SPLITB-1460"
    ]

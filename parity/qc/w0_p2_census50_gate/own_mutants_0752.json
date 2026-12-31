@@ -35,6 +35,30 @@
   "file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
   "line": 24,
   "original": "ms::MkChoice(\"bake.normal_space\", {\"tangent\", \"object\"}, \"tangent\"),",
+  "mutated": "ms::MkChoice(\"bake.normal_space\", {\"tangent\", \"object\", \"world\"}, \"tangent\"),",
+  "status": "killed",
+  "round": "neighbour word added: world"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+  "line": 24,
+  "original": "ms::MkChoice(\"bake.normal_space\", {\"tangent\", \"object\"}, \"tangent\"),",
+  "mutated": "ms::MkChoice(\"bake.normal_space\", {\"tangent\", \"object\", \"local\"}, \"tangent\"),",
+  "status": "killed",
+  "round": "neighbour word added: local"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+  "line": 24,
+  "original": "ms::MkChoice(\"bake.normal_space\", {\"tangent\", \"object\"}, \"tangent\"),",
+  "mutated": "ms::MkChoice(\"bake.normal_space\", {\"tangent\", \"object\", \"tangents\"}, \"tangent\"),",
+  "status": "killed",
+  "round": "neighbour word added: tangents"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+  "line": 24,
+  "original": "ms::MkChoice(\"bake.normal_space\", {\"tangent\", \"object\"}, \"tangent\"),",
   "mutated": "ms::MkChoice(\"bake.normal_space\", {\"tangentx\", \"object\"}, \"tangent\"),",
   "status": "killed",
   "round": "first word renamed"

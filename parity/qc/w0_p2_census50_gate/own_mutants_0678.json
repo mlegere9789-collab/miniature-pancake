@@ -35,6 +35,30 @@
   "file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
   "line": 32,
   "original": "ms::MkChoice(\"cycles.denoising_prefilter\", {\"none\", \"fast\", \"accurate\"}, \"accurate\"),",
+  "mutated": "ms::MkChoice(\"cycles.denoising_prefilter\", {\"none\", \"fast\", \"accurate\", \"slow\"}, \"accurate\"),",
+  "status": "killed",
+  "round": "neighbour word added: slow"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+  "line": 32,
+  "original": "ms::MkChoice(\"cycles.denoising_prefilter\", {\"none\", \"fast\", \"accurate\"}, \"accurate\"),",
+  "mutated": "ms::MkChoice(\"cycles.denoising_prefilter\", {\"none\", \"fast\", \"accurate\", \"best\"}, \"accurate\"),",
+  "status": "killed",
+  "round": "neighbour word added: best"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+  "line": 32,
+  "original": "ms::MkChoice(\"cycles.denoising_prefilter\", {\"none\", \"fast\", \"accurate\"}, \"accurate\"),",
+  "mutated": "ms::MkChoice(\"cycles.denoising_prefilter\", {\"none\", \"fast\", \"accurate\", \"accurately\"}, \"accurate\"),",
+  "status": "killed",
+  "round": "neighbour word added: accurately"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+  "line": 32,
+  "original": "ms::MkChoice(\"cycles.denoising_prefilter\", {\"none\", \"fast\", \"accurate\"}, \"accurate\"),",
   "mutated": "ms::MkChoice(\"cycles.denoising_prefilter\", {\"nonex\", \"fast\", \"accurate\"}, \"accurate\"),",
   "status": "killed",
   "round": "first word renamed"

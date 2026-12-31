@@ -35,6 +35,30 @@
   "file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
   "line": 62,
   "original": "ms::MkChoice(\"motion_blur.rolling_shutter\", {\"none\", \"top\"}, \"none\"),",
+  "mutated": "ms::MkChoice(\"motion_blur.rolling_shutter\", {\"none\", \"top\", \"bottom\"}, \"none\"),",
+  "status": "killed",
+  "round": "neighbour word added: bottom"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+  "line": 62,
+  "original": "ms::MkChoice(\"motion_blur.rolling_shutter\", {\"none\", \"top\"}, \"none\"),",
+  "mutated": "ms::MkChoice(\"motion_blur.rolling_shutter\", {\"none\", \"top\", \"left\"}, \"none\"),",
+  "status": "killed",
+  "round": "neighbour word added: left"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+  "line": 62,
+  "original": "ms::MkChoice(\"motion_blur.rolling_shutter\", {\"none\", \"top\"}, \"none\"),",
+  "mutated": "ms::MkChoice(\"motion_blur.rolling_shutter\", {\"none\", \"top\", \"global\"}, \"none\"),",
+  "status": "killed",
+  "round": "neighbour word added: global"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+  "line": 62,
+  "original": "ms::MkChoice(\"motion_blur.rolling_shutter\", {\"none\", \"top\"}, \"none\"),",
   "mutated": "ms::MkChoice(\"motion_blur.rolling_shutter\", {\"nonex\", \"top\"}, \"none\"),",
   "status": "killed",
   "round": "first word renamed"

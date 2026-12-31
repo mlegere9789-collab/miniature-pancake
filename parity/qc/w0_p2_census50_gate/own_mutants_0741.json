@@ -35,6 +35,30 @@
   "file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
   "line": 72,
   "original": "ms::MkChoice(\"performance.viewport_pixel_size\", {\"auto\", \"1\", \"2\", \"4\", \"8\"}, \"auto\"),",
+  "mutated": "ms::MkChoice(\"performance.viewport_pixel_size\", {\"auto\", \"1\", \"2\", \"4\", \"8\", \"0\"}, \"auto\"),",
+  "status": "killed",
+  "round": "neighbour word added: 0"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+  "line": 72,
+  "original": "ms::MkChoice(\"performance.viewport_pixel_size\", {\"auto\", \"1\", \"2\", \"4\", \"8\"}, \"auto\"),",
+  "mutated": "ms::MkChoice(\"performance.viewport_pixel_size\", {\"auto\", \"1\", \"2\", \"4\", \"8\", \"3\"}, \"auto\"),",
+  "status": "killed",
+  "round": "neighbour word added: 3"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+  "line": 72,
+  "original": "ms::MkChoice(\"performance.viewport_pixel_size\", {\"auto\", \"1\", \"2\", \"4\", \"8\"}, \"auto\"),",
+  "mutated": "ms::MkChoice(\"performance.viewport_pixel_size\", {\"auto\", \"1\", \"2\", \"4\", \"8\", \"16\"}, \"auto\"),",
+  "status": "killed",
+  "round": "neighbour word added: 16"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+  "line": 72,
+  "original": "ms::MkChoice(\"performance.viewport_pixel_size\", {\"auto\", \"1\", \"2\", \"4\", \"8\"}, \"auto\"),",
   "mutated": "ms::MkChoice(\"performance.viewport_pixel_size\", {\"autox\", \"1\", \"2\", \"4\", \"8\"}, \"auto\"),",
   "status": "killed",
   "round": "first word renamed"
