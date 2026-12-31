@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/render_quality_settings_census90.h",
+"line": 73,
+"original": "MkSwitch(\"render.eevee.legacy_indirect_lighting\", false),",
+"mutated": "MkSwitch(\"render.eevee.legacy_indirect_lighting\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_quality_settings_census90.h",
+"line": 73,
+"original": "MkSwitch(\"render.eevee.legacy_indirect_lighting\", false),",
+"mutated": "MkSwitch(\"render.eevee.legacy_indirect_lightingx\", false),",
+"status": "killed",
+"round": "key renamed"
+}
+]

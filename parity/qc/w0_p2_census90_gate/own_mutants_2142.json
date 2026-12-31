@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/render_quality_settings_census90.h",
+"line": 44,
+"original": "MkSwitch(\"render.sampling.adaptive\", true),",
+"mutated": "MkSwitch(\"render.sampling.adaptive\", false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_quality_settings_census90.h",
+"line": 44,
+"original": "MkSwitch(\"render.sampling.adaptive\", true),",
+"mutated": "MkSwitch(\"render.sampling.adaptivex\", true),",
+"status": "killed",
+"round": "key renamed"
+}
+]

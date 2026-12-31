@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/render_quality_settings_census90.h",
+"line": 72,
+"original": "MkSwitch(\"render.eevee.legacy_soft_shadows\", false),",
+"mutated": "MkSwitch(\"render.eevee.legacy_soft_shadows\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_quality_settings_census90.h",
+"line": 72,
+"original": "MkSwitch(\"render.eevee.legacy_soft_shadows\", false),",
+"mutated": "MkSwitch(\"render.eevee.legacy_soft_shadowsx\", false),",
+"status": "killed",
+"round": "key renamed"
+}
+]

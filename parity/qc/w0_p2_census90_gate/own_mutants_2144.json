@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/render_quality_settings_census90.h",
+"line": 46,
+"original": "MkSwitch(\"render.persistent_data\", false),",
+"mutated": "MkSwitch(\"render.persistent_data\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_quality_settings_census90.h",
+"line": 46,
+"original": "MkSwitch(\"render.persistent_data\", false),",
+"mutated": "MkSwitch(\"render.persistent_datax\", false),",
+"status": "killed",
+"round": "key renamed"
+}
+]

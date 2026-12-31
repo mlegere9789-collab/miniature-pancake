@@ -1,0 +1,58 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/render_quality_settings_census90.h",
+"line": 47,
+"original": "MkChoice(\"render.subsurface.method\", {\"random_walk\", \"burley\"}, \"random_walk\"),",
+"mutated": "MkChoice(\"render.subsurface.method\", {\"random_walk\", \"burley\"}, \"burley\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_quality_settings_census90.h",
+"line": 47,
+"original": "MkChoice(\"render.subsurface.method\", {\"random_walk\", \"burley\"}, \"random_walk\"),",
+"mutated": "MkChoice(\"render.subsurface.methodx\", {\"random_walk\", \"burley\"}, \"random_walk\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_quality_settings_census90.h",
+"line": 47,
+"original": "MkChoice(\"render.subsurface.method\", {\"random_walk\", \"burley\"}, \"random_walk\"),",
+"mutated": "MkChoice(\"render.subsurface.method\", {\"random_walkz\", \"burley\"}, \"random_walk\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_quality_settings_census90.h",
+"line": 47,
+"original": "MkChoice(\"render.subsurface.method\", {\"random_walk\", \"burley\"}, \"random_walk\"),",
+"mutated": "MkChoice(\"render.subsurface.method\", {\"random_walk\"}, \"random_walk\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_quality_settings_census90.h",
+"line": 47,
+"original": "MkChoice(\"render.subsurface.method\", {\"random_walk\", \"burley\"}, \"random_walk\"),",
+"mutated": "MkChoice(\"render.subsurface.method\", {\"random_walk\", \"burley\", \"auto\"}, \"random_walk\"),",
+"status": "killed",
+"round": "extra word appended"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_quality_settings_census90.h",
+"line": 47,
+"original": "MkChoice(\"render.subsurface.method\", {\"random_walk\", \"burley\"}, \"random_walk\"),",
+"mutated": "MkChoice(\"render.subsurface.method\", {\"none\", \"random_walk\", \"burley\"}, \"random_walk\"),",
+"status": "killed",
+"round": "extra word prepended"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_quality_settings_census90.h",
+"line": 47,
+"original": "MkChoice(\"render.subsurface.method\", {\"random_walk\", \"burley\"}, \"random_walk\"),",
+"mutated": "MkChoice(\"render.subsurface.method\", {\"burley\", \"random_walk\"}, \"random_walk\"),",
+"status": "killed",
+"round": "first and last word swapped"
+}
+]

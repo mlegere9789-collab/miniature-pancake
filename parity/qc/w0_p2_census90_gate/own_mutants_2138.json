@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/render_quality_settings_census90.h",
+"line": 41,
+"original": "MkSwitch(\"render.indirect_only\", false),",
+"mutated": "MkSwitch(\"render.indirect_only\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_quality_settings_census90.h",
+"line": 41,
+"original": "MkSwitch(\"render.indirect_only\", false),",
+"mutated": "MkSwitch(\"render.indirect_onlyx\", false),",
+"status": "killed",
+"round": "key renamed"
+}
+]
