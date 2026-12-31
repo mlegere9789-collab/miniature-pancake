@@ -61,7 +61,7 @@ def item_script(kind, name, buttons):
         s += [step(ADD, "zz_new", -1), step(ADD, "zz_new", -1), step(ADD, "", -1), step(ADD, "a,b", -1), step(ADD, "a=b", -1),
               step(ADD, " pad", -1), step(ADD, "pad ", -1), step(ADD, "q" * 33, -1), step(ADD, q32, 0),
               step(ADD, "zz_p", n + 3), step(ADD, "zz_p", -2), step(ADD, "zz_p", n + 2), step(ADD, "zz_p", n + 1),
-              step(ADD, "zz_r", 1), step(UNDO), step(UNDO), step(REDO),
+              step(ADD, "zz_r", 1), step(UNDO), step(UNDO), step(REDO), step(REM, q32), step(UNDO), step(REDO), step(UNDO),
               step(REM, first), step(REM, "absent"), step(REM, first), step(REM, last),
               step(MOV, "", 0, 3), step(MOV, "", -1, 0), step(MOV, "", 0, n + 5), step(MOV, "", 2, 2), step(MOV, "", 1, 0),
               step(MOV, "", 0, 100), step(MOV, "", 100, 0),
@@ -82,7 +82,7 @@ def item_script(kind, name, buttons):
 
 
 def min_script(which):
-    s = []
+    s = [step(VIS, "off"), step(ADD, "x", -1), step(REM, "x"), step(MOV, "", 0, 1)]
     if which == "cycle":
         s += [step(CYC)] * 5 + [step(UNDO)] * 3 + [step(REDO), step(UNDO), step(UNDO), step(UNDO), step(UNDO), step(UNDO), step(UNDO), step(REDO)]
         s += [step(MIN, "tabs"), step(CYC), step(CYC), step(CYC), step(CYC)]
