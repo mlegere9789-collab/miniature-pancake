@@ -1,0 +1,50 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/render_visual_settings.h",
+"line": 48,
+"original": "MkWhole(\"render.image_exposure_stops\", 0, -10, 10),",
+"mutated": "MkWhole(\"render.image_exposure_stops\", 1, -10, 10),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_visual_settings.h",
+"line": 48,
+"original": "MkWhole(\"render.image_exposure_stops\", 0, -10, 10),",
+"mutated": "MkWhole(\"render.image_exposure_stopsx\", 0, -10, 10),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_visual_settings.h",
+"line": 48,
+"original": "MkWhole(\"render.image_exposure_stops\", 0, -10, 10),",
+"mutated": "MkWhole(\"render.image_exposure_stops\", 0, -9, 10),",
+"status": "killed",
+"round": "lower bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_visual_settings.h",
+"line": 48,
+"original": "MkWhole(\"render.image_exposure_stops\", 0, -10, 10),",
+"mutated": "MkWhole(\"render.image_exposure_stops\", 0, -11, 10),",
+"status": "killed",
+"round": "lower bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_visual_settings.h",
+"line": 48,
+"original": "MkWhole(\"render.image_exposure_stops\", 0, -10, 10),",
+"mutated": "MkWhole(\"render.image_exposure_stops\", 0, -10, 11),",
+"status": "killed",
+"round": "upper bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_visual_settings.h",
+"line": 48,
+"original": "MkWhole(\"render.image_exposure_stops\", 0, -10, 10),",
+"mutated": "MkWhole(\"render.image_exposure_stops\", 0, -10, 9),",
+"status": "killed",
+"round": "upper bound lowered"
+}
+]

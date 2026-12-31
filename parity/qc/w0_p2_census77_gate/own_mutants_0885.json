@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/render_visual_settings.h",
+"line": 63,
+"original": "MkSwitch(\"view_layer.use_hair\", true),",
+"mutated": "MkSwitch(\"view_layer.use_hair\", false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_visual_settings.h",
+"line": 63,
+"original": "MkSwitch(\"view_layer.use_hair\", true),",
+"mutated": "MkSwitch(\"view_layer.use_hairx\", true),",
+"status": "killed",
+"round": "key renamed"
+}
+]

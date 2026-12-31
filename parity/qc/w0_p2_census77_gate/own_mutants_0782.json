@@ -1,0 +1,34 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/render_visual_settings.h",
+"line": 38,
+"original": "MkChoice(\"eevee.volume_distribution\", {\"exponential\", \"linear\"}, \"exponential\"),",
+"mutated": "MkChoice(\"eevee.volume_distribution\", {\"exponential\", \"linear\"}, \"linear\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_visual_settings.h",
+"line": 38,
+"original": "MkChoice(\"eevee.volume_distribution\", {\"exponential\", \"linear\"}, \"exponential\"),",
+"mutated": "MkChoice(\"eevee.volume_distributionx\", {\"exponential\", \"linear\"}, \"exponential\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_visual_settings.h",
+"line": 38,
+"original": "MkChoice(\"eevee.volume_distribution\", {\"exponential\", \"linear\"}, \"exponential\"),",
+"mutated": "MkChoice(\"eevee.volume_distribution\", {\"exponentialz\", \"linear\"}, \"exponential\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_visual_settings.h",
+"line": 38,
+"original": "MkChoice(\"eevee.volume_distribution\", {\"exponential\", \"linear\"}, \"exponential\"),",
+"mutated": "MkChoice(\"eevee.volume_distribution\", {\"exponential\"}, \"exponential\"),",
+"status": "killed",
+"round": "last word dropped"
+}
+]

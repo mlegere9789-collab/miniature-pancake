@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/render_visual_settings.h",
+"line": 58,
+"original": "MkSwitch(\"view.sun_path_visible\", false),",
+"mutated": "MkSwitch(\"view.sun_path_visible\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_visual_settings.h",
+"line": 58,
+"original": "MkSwitch(\"view.sun_path_visible\", false),",
+"mutated": "MkSwitch(\"view.sun_path_visiblex\", false),",
+"status": "killed",
+"round": "key renamed"
+}
+]

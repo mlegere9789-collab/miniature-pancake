@@ -1,0 +1,34 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/render_visual_settings.h",
+"line": 24,
+"original": "MkChoice(\"acad.vslightingquality\", {\"coarse\", \"normal\", \"fine\"}, \"normal\"),",
+"mutated": "MkChoice(\"acad.vslightingquality\", {\"coarse\", \"normal\", \"fine\"}, \"coarse\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_visual_settings.h",
+"line": 24,
+"original": "MkChoice(\"acad.vslightingquality\", {\"coarse\", \"normal\", \"fine\"}, \"normal\"),",
+"mutated": "MkChoice(\"acad.vslightingqualityx\", {\"coarse\", \"normal\", \"fine\"}, \"normal\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_visual_settings.h",
+"line": 24,
+"original": "MkChoice(\"acad.vslightingquality\", {\"coarse\", \"normal\", \"fine\"}, \"normal\"),",
+"mutated": "MkChoice(\"acad.vslightingquality\", {\"coarsez\", \"normal\", \"fine\"}, \"normal\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_visual_settings.h",
+"line": 24,
+"original": "MkChoice(\"acad.vslightingquality\", {\"coarse\", \"normal\", \"fine\"}, \"normal\"),",
+"mutated": "MkChoice(\"acad.vslightingquality\", {\"coarse\", \"normal\"}, \"normal\"),",
+"status": "killed",
+"round": "last word dropped"
+}
+]
