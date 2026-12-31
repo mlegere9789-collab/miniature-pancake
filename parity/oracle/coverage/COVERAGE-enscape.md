@@ -1,27 +1,20 @@
-# Coverage: Enscape 4.18.0.1529 (generated 2026-12-30)
+# Coverage: Enscape 4.18.0.1529 inside Rhino 8 (updated 2026-12-30, session 3)
 
-**0 of 263 cases observed.** Enscape has no public API; the kit exports images through the normal export and measures statistics. It is blocked on answers only the owner can give (OBSERVER_START.md section 1): whether the Enscape licence covers the Rhino plug-in on this computer, the GPU model and driver, whether the Observer may click through Enscape's export dialog, and the name of the export command. Nothing was run and no image was made.
+**Audit status: started, not finished.** Enscape runs in its own window beside Rhino. It was started with Rhino's own Enscape command and driven by screen automation (no public scripting exists).
 
-Facts gathered without asking: GPUs are an NVIDIA GeForce RTX 5090 Laptop GPU (driver 32.0.15.7705) and an AMD Radeon 890M iGPU (driver 32.0.13050.18). Rhino lists 11 Enscape commands (Start, About, Feedback, Material Editor, Material Library, Asset Library Browser, General Settings, Uploads Manager, User Area, camera sync toggle, live updates toggle); none exports an image, so image export goes through Enscape's own render window, which has no public scripting. The kit also needs per-scene settings (sun date and time, exposure, light intensity, photometric file) entered in that window by hand, so this family cannot be run unattended whatever the permissions.
+## Rhino commands (11 of 11 listed; 1 run)
+Rhino lists 11 Enscape commands. `EnscapeStartCommand` was run and works (opens the Enscape window and a welcome dialog). The other 10 (About, Feedback, Material Editor, Material Library, Asset Library Browser, General Settings, Uploads Manager, User Area, camera sync toggle, live updates toggle) were NOT run individually.
 
-| family | cases |
-|---|---|
-| bloom | 5 |
-| camera_fov | 28 |
-| camera_ortho | 4 |
-| colour_bleeding | 3 |
-| corner_occlusion | 1 |
-| exposure_ramp | 7 |
-| fresnel_angle | 20 |
-| light_inverse_square | 28 |
-| material_albedo | 9 |
-| material_emissive | 6 |
-| material_glass_ior | 15 |
-| material_metallic | 5 |
-| material_roughness | 6 |
-| photometric_plane | 16 |
-| shadow_penumbra | 16 |
-| sky_sun | 75 |
-| spot_cone | 6 |
-| vignette | 3 |
-| white_furnace | 10 |
+## Enscape window toolbar (26 icons)
+| icons | what was seen | status |
+|---|---|---|
+| 1 to 8 | each opens its own side panel: Home/Help, Collaborative Annotation, BIM Information (empty: Rhino has no BIM data), View Management (empty list), Light Management (0 lights), Asset Library, Site Context (empty), Video Editor (needs two keyframes) | opened and read |
+| 9 to 26 | by the first pass: some open a sign-in-required notice (they need a Chaos account: owner's credentials, not entered), one saves an image to a file dialog (screenshot export works without sign-in), one starts a panorama export, one opens a save dialog for a standalone executable, one is an Envision upsell, two are drop-down menus | partly seen; not all identified one by one |
+| Visual settings (atmosphere, exposure, render style) | not reached: a save dialog left open by the standalone-export button kept blocking the later clicks in two sweeps | NOT observed |
+
+## The 263-case kit
+0 of 263 run. It needs the visual-settings panel (sun, exposure, light) which was not reached, plus image export (the screenshot export works) and the statistics analyser.
+
+## Blockers recorded
+* Features gated by a Chaos sign-in: owner only.
+* The standalone-export button opens a modal file dialog that must be cancelled through its own Cancel button (Escape does not close it); the driver `rhino/rh.py` has `cancel_dialogs()` for it, but the toolbar-position map for icons 9 to 26 still needs correcting.
