@@ -25,11 +25,11 @@
    },
    {
     "id": "c5",
-    "text": "a saved document loads and saves back identically, and 92 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
+    "text": "a saved document loads and saves back identically, and 94 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
    }
   ],
-  "cases": 104,
-  "corpus": "tables of 104 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
+  "cases": 106,
+  "corpus": "tables of 106 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
   "tolerance": {
    "class": "BEHAVIOURAL",
    "threshold": "documents compared byte for byte (numbers print with 10 significant digits); messages compared exactly"
@@ -63,11 +63,11 @@
    },
    {
     "id": "c5",
-    "text": "a saved document loads and saves back identically, and 92 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
+    "text": "a saved document loads and saves back identically, and 94 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
    }
   ],
-  "cases": 104,
-  "corpus": "tables of 104 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
+  "cases": 106,
+  "corpus": "tables of 106 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
   "tolerance": {
    "class": "BEHAVIOURAL",
    "threshold": "documents compared byte for byte (numbers print with 10 significant digits); messages compared exactly"
@@ -101,11 +101,11 @@
    },
    {
     "id": "c5",
-    "text": "a saved document loads and saves back identically, and 92 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
+    "text": "a saved document loads and saves back identically, and 94 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
    }
   ],
-  "cases": 104,
-  "corpus": "tables of 104 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
+  "cases": 106,
+  "corpus": "tables of 106 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
   "tolerance": {
    "class": "BEHAVIOURAL",
    "threshold": "documents compared byte for byte (numbers print with 10 significant digits); messages compared exactly"
@@ -139,11 +139,11 @@
    },
    {
     "id": "c5",
-    "text": "a saved document loads and saves back identically, and 92 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
+    "text": "a saved document loads and saves back identically, and 94 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
    }
   ],
-  "cases": 104,
-  "corpus": "tables of 104 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
+  "cases": 106,
+  "corpus": "tables of 106 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
   "tolerance": {
    "class": "BEHAVIOURAL",
    "threshold": "documents compared byte for byte (numbers print with 10 significant digits); messages compared exactly"
@@ -177,11 +177,11 @@
    },
    {
     "id": "c5",
-    "text": "a saved document loads and saves back identically, and 92 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
+    "text": "a saved document loads and saves back identically, and 94 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
    }
   ],
-  "cases": 104,
-  "corpus": "tables of 104 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
+  "cases": 106,
+  "corpus": "tables of 106 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
   "tolerance": {
    "class": "BEHAVIOURAL",
    "threshold": "documents compared byte for byte (numbers print with 10 significant digits); messages compared exactly"
@@ -215,11 +215,11 @@
    },
    {
     "id": "c5",
-    "text": "a saved document loads and saves back identically, and 92 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
+    "text": "a saved document loads and saves back identically, and 94 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
    }
   ],
-  "cases": 104,
-  "corpus": "tables of 104 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
+  "cases": 106,
+  "corpus": "tables of 106 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
   "tolerance": {
    "class": "BEHAVIOURAL",
    "threshold": "documents compared byte for byte (numbers print with 10 significant digits); messages compared exactly"
@@ -253,11 +253,11 @@
    },
    {
     "id": "c5",
-    "text": "a saved document loads and saves back identically, and 92 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
+    "text": "a saved document loads and saves back identically, and 94 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
    }
   ],
-  "cases": 104,
-  "corpus": "tables of 104 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
+  "cases": 106,
+  "corpus": "tables of 106 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
   "tolerance": {
    "class": "BEHAVIOURAL",
    "threshold": "documents compared byte for byte (numbers print with 10 significant digits); messages compared exactly"
@@ -291,11 +291,11 @@
    },
    {
     "id": "c5",
-    "text": "a saved document loads and saves back identically, and 92 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
+    "text": "a saved document loads and saves back identically, and 94 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
    }
   ],
-  "cases": 104,
-  "corpus": "tables of 104 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
+  "cases": 106,
+  "corpus": "tables of 106 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
   "tolerance": {
    "class": "BEHAVIOURAL",
    "threshold": "documents compared byte for byte (numbers print with 10 significant digits); messages compared exactly"
@@ -329,11 +329,11 @@
    },
    {
     "id": "c5",
-    "text": "a saved document loads and saves back identically, and 92 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
+    "text": "a saved document loads and saves back identically, and 94 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
    }
   ],
-  "cases": 104,
-  "corpus": "tables of 104 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
+  "cases": 106,
+  "corpus": "tables of 106 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
   "tolerance": {
    "class": "BEHAVIOURAL",
    "threshold": "documents compared byte for byte (numbers print with 10 significant digits); messages compared exactly"
@@ -367,11 +367,11 @@
    },
    {
     "id": "c5",
-    "text": "a saved document loads and saves back identically, and 92 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
+    "text": "a saved document loads and saves back identically, and 94 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
    }
   ],
-  "cases": 104,
-  "corpus": "tables of 104 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
+  "cases": 106,
+  "corpus": "tables of 106 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
   "tolerance": {
    "class": "BEHAVIOURAL",
    "threshold": "documents compared byte for byte (numbers print with 10 significant digits); messages compared exactly"
@@ -405,11 +405,11 @@
    },
    {
     "id": "c5",
-    "text": "a saved document loads and saves back identically, and 92 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
+    "text": "a saved document loads and saves back identically, and 94 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
    }
   ],
-  "cases": 103,
-  "corpus": "tables of 103 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
+  "cases": 105,
+  "corpus": "tables of 105 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
   "tolerance": {
    "class": "BEHAVIOURAL",
    "threshold": "documents compared byte for byte (numbers print with 10 significant digits); messages compared exactly"
@@ -443,11 +443,11 @@
    },
    {
     "id": "c5",
-    "text": "a saved document loads and saves back identically, and 92 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
+    "text": "a saved document loads and saves back identically, and 94 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
    }
   ],
-  "cases": 104,
-  "corpus": "tables of 104 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
+  "cases": 106,
+  "corpus": "tables of 106 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
   "tolerance": {
    "class": "BEHAVIOURAL",
    "threshold": "documents compared byte for byte (numbers print with 10 significant digits); messages compared exactly"
@@ -481,11 +481,11 @@
    },
    {
     "id": "c5",
-    "text": "a saved document loads and saves back identically, and 92 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
+    "text": "a saved document loads and saves back identically, and 94 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
    }
   ],
-  "cases": 104,
-  "corpus": "tables of 104 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
+  "cases": 106,
+  "corpus": "tables of 106 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
   "tolerance": {
    "class": "BEHAVIOURAL",
    "threshold": "documents compared byte for byte (numbers print with 10 significant digits); messages compared exactly"
@@ -519,11 +519,11 @@
    },
    {
     "id": "c5",
-    "text": "a saved document loads and saves back identically, and 92 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
+    "text": "a saved document loads and saves back identically, and 94 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
    }
   ],
-  "cases": 110,
-  "corpus": "tables of 110 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
+  "cases": 112,
+  "corpus": "tables of 112 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
   "tolerance": {
    "class": "BEHAVIOURAL",
    "threshold": "documents compared byte for byte (numbers print with 10 significant digits); messages compared exactly"
@@ -557,11 +557,11 @@
    },
    {
     "id": "c5",
-    "text": "a saved document loads and saves back identically, and 92 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
+    "text": "a saved document loads and saves back identically, and 94 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
    }
   ],
-  "cases": 110,
-  "corpus": "tables of 110 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
+  "cases": 112,
+  "corpus": "tables of 112 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
   "tolerance": {
    "class": "BEHAVIOURAL",
    "threshold": "documents compared byte for byte (numbers print with 10 significant digits); messages compared exactly"
@@ -595,11 +595,11 @@
    },
    {
     "id": "c5",
-    "text": "a saved document loads and saves back identically, and 92 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
+    "text": "a saved document loads and saves back identically, and 94 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
    }
   ],
-  "cases": 110,
-  "corpus": "tables of 110 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
+  "cases": 112,
+  "corpus": "tables of 112 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
   "tolerance": {
    "class": "BEHAVIOURAL",
    "threshold": "documents compared byte for byte (numbers print with 10 significant digits); messages compared exactly"
@@ -633,11 +633,11 @@
    },
    {
     "id": "c5",
-    "text": "a saved document loads and saves back identically, and 92 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
+    "text": "a saved document loads and saves back identically, and 94 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
    }
   ],
-  "cases": 110,
-  "corpus": "tables of 110 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
+  "cases": 112,
+  "corpus": "tables of 112 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
   "tolerance": {
    "class": "BEHAVIOURAL",
    "threshold": "documents compared byte for byte (numbers print with 10 significant digits); messages compared exactly"
@@ -667,11 +667,11 @@
    },
    {
     "id": "c4",
-    "text": "a saved document loads and saves back identically, and 92 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
+    "text": "a saved document loads and saves back identically, and 94 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
    }
   ],
-  "cases": 106,
-  "corpus": "tables of 106 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 4 clauses",
+  "cases": 108,
+  "corpus": "tables of 108 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 4 clauses",
   "tolerance": {
    "class": "BEHAVIOURAL",
    "threshold": "documents compared byte for byte (numbers print with 10 significant digits); messages compared exactly"
@@ -701,11 +701,11 @@
    },
    {
     "id": "c4",
-    "text": "a saved document loads and saves back identically, and 92 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
+    "text": "a saved document loads and saves back identically, and 94 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
    }
   ],
-  "cases": 106,
-  "corpus": "tables of 106 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 4 clauses",
+  "cases": 108,
+  "corpus": "tables of 108 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 4 clauses",
   "tolerance": {
    "class": "BEHAVIOURAL",
    "threshold": "documents compared byte for byte (numbers print with 10 significant digits); messages compared exactly"
@@ -735,11 +735,11 @@
    },
    {
     "id": "c4",
-    "text": "a saved document loads and saves back identically, and 92 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
+    "text": "a saved document loads and saves back identically, and 94 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
    }
   ],
-  "cases": 106,
-  "corpus": "tables of 106 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 4 clauses",
+  "cases": 108,
+  "corpus": "tables of 108 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 4 clauses",
   "tolerance": {
    "class": "BEHAVIOURAL",
    "threshold": "documents compared byte for byte (numbers print with 10 significant digits); messages compared exactly"
@@ -769,11 +769,11 @@
    },
    {
     "id": "c4",
-    "text": "a saved document loads and saves back identically, and 92 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
+    "text": "a saved document loads and saves back identically, and 94 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
    }
   ],
-  "cases": 106,
-  "corpus": "tables of 106 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 4 clauses",
+  "cases": 108,
+  "corpus": "tables of 108 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 4 clauses",
   "tolerance": {
    "class": "BEHAVIOURAL",
    "threshold": "documents compared byte for byte (numbers print with 10 significant digits); messages compared exactly"
@@ -803,11 +803,11 @@
    },
    {
     "id": "c4",
-    "text": "a saved document loads and saves back identically, and 92 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
+    "text": "a saved document loads and saves back identically, and 94 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
    }
   ],
-  "cases": 106,
-  "corpus": "tables of 106 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 4 clauses",
+  "cases": 108,
+  "corpus": "tables of 108 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 4 clauses",
   "tolerance": {
    "class": "BEHAVIOURAL",
    "threshold": "documents compared byte for byte (numbers print with 10 significant digits); messages compared exactly"
@@ -837,11 +837,11 @@
    },
    {
     "id": "c4",
-    "text": "a saved document loads and saves back identically, and 92 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
+    "text": "a saved document loads and saves back identically, and 94 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
    }
   ],
-  "cases": 106,
-  "corpus": "tables of 106 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 4 clauses",
+  "cases": 108,
+  "corpus": "tables of 108 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 4 clauses",
   "tolerance": {
    "class": "BEHAVIOURAL",
    "threshold": "documents compared byte for byte (numbers print with 10 significant digits); messages compared exactly"
@@ -875,11 +875,11 @@
    },
    {
     "id": "c5",
-    "text": "a saved document loads and saves back identically, and 92 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
+    "text": "a saved document loads and saves back identically, and 94 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
    }
   ],
-  "cases": 102,
-  "corpus": "tables of 102 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
+  "cases": 104,
+  "corpus": "tables of 104 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
   "tolerance": {
    "class": "BEHAVIOURAL",
    "threshold": "documents compared byte for byte (numbers print with 10 significant digits); messages compared exactly"
@@ -913,11 +913,11 @@
    },
    {
     "id": "c5",
-    "text": "a saved document loads and saves back identically, and 92 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
+    "text": "a saved document loads and saves back identically, and 94 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
    }
   ],
-  "cases": 102,
-  "corpus": "tables of 102 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
+  "cases": 104,
+  "corpus": "tables of 104 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
   "tolerance": {
    "class": "BEHAVIOURAL",
    "threshold": "documents compared byte for byte (numbers print with 10 significant digits); messages compared exactly"
@@ -951,11 +951,11 @@
    },
    {
     "id": "c5",
-    "text": "a saved document loads and saves back identically, and 92 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
+    "text": "a saved document loads and saves back identically, and 94 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
    }
   ],
-  "cases": 102,
-  "corpus": "tables of 102 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
+  "cases": 104,
+  "corpus": "tables of 104 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
   "tolerance": {
    "class": "BEHAVIOURAL",
    "threshold": "documents compared byte for byte (numbers print with 10 significant digits); messages compared exactly"
@@ -989,11 +989,11 @@
    },
    {
     "id": "c5",
-    "text": "a saved document loads and saves back identically, and 92 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
+    "text": "a saved document loads and saves back identically, and 94 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
    }
   ],
-  "cases": 112,
-  "corpus": "tables of 112 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
+  "cases": 114,
+  "corpus": "tables of 114 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
   "tolerance": {
    "class": "BEHAVIOURAL",
    "threshold": "documents compared byte for byte (numbers print with 10 significant digits); messages compared exactly"
@@ -1027,11 +1027,11 @@
    },
    {
     "id": "c5",
-    "text": "a saved document loads and saves back identically, and 92 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
+    "text": "a saved document loads and saves back identically, and 94 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
    }
   ],
-  "cases": 112,
-  "corpus": "tables of 112 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
+  "cases": 114,
+  "corpus": "tables of 114 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
   "tolerance": {
    "class": "BEHAVIOURAL",
    "threshold": "documents compared byte for byte (numbers print with 10 significant digits); messages compared exactly"
@@ -1065,11 +1065,11 @@
    },
    {
     "id": "c5",
-    "text": "a saved document loads and saves back identically, and 92 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
+    "text": "a saved document loads and saves back identically, and 94 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
    }
   ],
-  "cases": 102,
-  "corpus": "tables of 102 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
+  "cases": 104,
+  "corpus": "tables of 104 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
   "tolerance": {
    "class": "BEHAVIOURAL",
    "threshold": "documents compared byte for byte (numbers print with 10 significant digits); messages compared exactly"
@@ -1103,11 +1103,11 @@
    },
    {
     "id": "c5",
-    "text": "a saved document loads and saves back identically, and 92 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
+    "text": "a saved document loads and saves back identically, and 94 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
    }
   ],
-  "cases": 103,
-  "corpus": "tables of 103 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
+  "cases": 105,
+  "corpus": "tables of 105 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
   "tolerance": {
    "class": "BEHAVIOURAL",
    "threshold": "documents compared byte for byte (numbers print with 10 significant digits); messages compared exactly"
@@ -1141,11 +1141,11 @@
    },
    {
     "id": "c5",
-    "text": "a saved document loads and saves back identically, and 92 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
+    "text": "a saved document loads and saves back identically, and 94 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
    }
   ],
-  "cases": 103,
-  "corpus": "tables of 103 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
+  "cases": 105,
+  "corpus": "tables of 105 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
   "tolerance": {
    "class": "BEHAVIOURAL",
    "threshold": "documents compared byte for byte (numbers print with 10 significant digits); messages compared exactly"
@@ -1171,7 +1171,7 @@
    },
    {
     "id": "c3",
-    "text": "13 refused calls (a number with a digit separator; a number with a leading space; a number with a trailing space; absent collection: missing x0; absent collection: missing y0; infinite corner; missing x0; missing x1; missing y0; missing y1; not a number; not-a-number corner; unknown mode): the exact message, the document unchanged and no undo step recorded"
+    "text": "17 refused calls (a number with a digit separator; a number with a leading space; a number with a trailing space; absent collection: missing x0; absent collection: missing y0; infinite corner; missing x0; missing x1; missing y0; missing y1; not a number; not-a-number corner; unknown mode ''; unknown mode 'ADD'; unknown mode 'SET '; unknown mode 'extend'; unknown mode 'subtract'): the exact message, the document unchanged and no undo step recorded"
    },
    {
     "id": "c4",
@@ -1179,11 +1179,11 @@
    },
    {
     "id": "c5",
-    "text": "a saved document loads and saves back identically, and 92 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
+    "text": "a saved document loads and saves back identically, and 94 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
    }
   ],
-  "cases": 120,
-  "corpus": "tables of 120 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
+  "cases": 126,
+  "corpus": "tables of 126 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
   "tolerance": {
    "class": "BEHAVIOURAL",
    "threshold": "documents compared byte for byte (numbers print with 10 significant digits); messages compared exactly"
@@ -1209,7 +1209,7 @@
    },
    {
     "id": "c3",
-    "text": "13 refused calls (a number with a digit separator; a number with a leading space; a number with a trailing space; absent collection: missing x0; absent collection: missing y0; infinite corner; missing x0; missing x1; missing y0; missing y1; not a number; not-a-number corner; unknown mode): the exact message, the document unchanged and no undo step recorded"
+    "text": "17 refused calls (a number with a digit separator; a number with a leading space; a number with a trailing space; absent collection: missing x0; absent collection: missing y0; infinite corner; missing x0; missing x1; missing y0; missing y1; not a number; not-a-number corner; unknown mode ''; unknown mode 'ADD'; unknown mode 'SET '; unknown mode 'extend'; unknown mode 'subtract'): the exact message, the document unchanged and no undo step recorded"
    },
    {
     "id": "c4",
@@ -1217,11 +1217,11 @@
    },
    {
     "id": "c5",
-    "text": "a saved document loads and saves back identically, and 92 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
+    "text": "a saved document loads and saves back identically, and 94 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
    }
   ],
-  "cases": 120,
-  "corpus": "tables of 120 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
+  "cases": 126,
+  "corpus": "tables of 126 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
   "tolerance": {
    "class": "BEHAVIOURAL",
    "threshold": "documents compared byte for byte (numbers print with 10 significant digits); messages compared exactly"
@@ -1247,7 +1247,7 @@
    },
    {
     "id": "c3",
-    "text": "13 refused calls (a number with a digit separator; a number with a leading space; a number with a trailing space; absent collection: missing x0; absent collection: missing y0; infinite corner; missing x0; missing x1; missing y0; missing y1; not a number; not-a-number corner; unknown mode): the exact message, the document unchanged and no undo step recorded"
+    "text": "17 refused calls (a number with a digit separator; a number with a leading space; a number with a trailing space; absent collection: missing x0; absent collection: missing y0; infinite corner; missing x0; missing x1; missing y0; missing y1; not a number; not-a-number corner; unknown mode ''; unknown mode 'ADD'; unknown mode 'SET '; unknown mode 'extend'; unknown mode 'subtract'): the exact message, the document unchanged and no undo step recorded"
    },
    {
     "id": "c4",
@@ -1255,11 +1255,11 @@
    },
    {
     "id": "c5",
-    "text": "a saved document loads and saves back identically, and 92 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
+    "text": "a saved document loads and saves back identically, and 94 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
    }
   ],
-  "cases": 120,
-  "corpus": "tables of 120 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
+  "cases": 126,
+  "corpus": "tables of 126 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
   "tolerance": {
    "class": "BEHAVIOURAL",
    "threshold": "documents compared byte for byte (numbers print with 10 significant digits); messages compared exactly"
@@ -1285,7 +1285,7 @@
    },
    {
     "id": "c3",
-    "text": "14 refused calls (absent collection: radius 0; absent collection: radius nan; missing cx; missing cy; missing r; radius -0.5; radius -1; radius 0; radius 1_0; radius 5_; radius inf; radius nan; radius x; unknown mode): the exact message, the document unchanged and no undo step recorded"
+    "text": "18 refused calls (absent collection: radius 0; absent collection: radius nan; missing cx; missing cy; missing r; radius -0.5; radius -1; radius 0; radius 1_0; radius 5_; radius inf; radius nan; radius x; unknown mode ''; unknown mode 'ADD'; unknown mode 'SET '; unknown mode 'extend'; unknown mode 'subtract'): the exact message, the document unchanged and no undo step recorded"
    },
    {
     "id": "c4",
@@ -1293,11 +1293,11 @@
    },
    {
     "id": "c5",
-    "text": "a saved document loads and saves back identically, and 92 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
+    "text": "a saved document loads and saves back identically, and 94 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
    }
   ],
-  "cases": 117,
-  "corpus": "tables of 117 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
+  "cases": 123,
+  "corpus": "tables of 123 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
   "tolerance": {
    "class": "BEHAVIOURAL",
    "threshold": "documents compared byte for byte (numbers print with 10 significant digits); messages compared exactly"
@@ -1323,7 +1323,7 @@
    },
    {
     "id": "c3",
-    "text": "14 refused calls (absent collection: radius 0; absent collection: radius nan; missing cx; missing cy; missing r; radius -0.5; radius -1; radius 0; radius 1_0; radius 5_; radius inf; radius nan; radius x; unknown mode): the exact message, the document unchanged and no undo step recorded"
+    "text": "18 refused calls (absent collection: radius 0; absent collection: radius nan; missing cx; missing cy; missing r; radius -0.5; radius -1; radius 0; radius 1_0; radius 5_; radius inf; radius nan; radius x; unknown mode ''; unknown mode 'ADD'; unknown mode 'SET '; unknown mode 'extend'; unknown mode 'subtract'): the exact message, the document unchanged and no undo step recorded"
    },
    {
     "id": "c4",
@@ -1331,11 +1331,11 @@
    },
    {
     "id": "c5",
-    "text": "a saved document loads and saves back identically, and 92 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
+    "text": "a saved document loads and saves back identically, and 94 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
    }
   ],
-  "cases": 117,
-  "corpus": "tables of 117 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
+  "cases": 123,
+  "corpus": "tables of 123 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
   "tolerance": {
    "class": "BEHAVIOURAL",
    "threshold": "documents compared byte for byte (numbers print with 10 significant digits); messages compared exactly"
@@ -1361,7 +1361,7 @@
    },
    {
     "id": "c3",
-    "text": "11 refused calls (absent collection: refused: a point with one number; absent collection: refused: two points; points missing; refused: a bad number; refused: a point with one number; refused: a point with three numbers; refused: an empty point; refused: an infinite number; refused: empty text; refused: two points; unknown mode): the exact message, the document unchanged and no undo step recorded"
+    "text": "15 refused calls (absent collection: refused: a point with one number; absent collection: refused: two points; points missing; refused: a bad number; refused: a point with one number; refused: a point with three numbers; refused: an empty point; refused: an infinite number; refused: empty text; refused: two points; unknown mode ''; unknown mode 'ADD'; unknown mode 'SET '; unknown mode 'extend'; unknown mode 'subtract'): the exact message, the document unchanged and no undo step recorded"
    },
    {
     "id": "c4",
@@ -1369,11 +1369,11 @@
    },
    {
     "id": "c5",
-    "text": "a saved document loads and saves back identically, and 92 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
+    "text": "a saved document loads and saves back identically, and 94 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
    }
   ],
-  "cases": 116,
-  "corpus": "tables of 116 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
+  "cases": 122,
+  "corpus": "tables of 122 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
   "tolerance": {
    "class": "BEHAVIOURAL",
    "threshold": "documents compared byte for byte (numbers print with 10 significant digits); messages compared exactly"
@@ -1399,7 +1399,7 @@
    },
    {
     "id": "c3",
-    "text": "11 refused calls (absent collection: refused: a point with one number; absent collection: refused: two points; points missing; refused: a bad number; refused: a point with one number; refused: a point with three numbers; refused: an empty point; refused: an infinite number; refused: empty text; refused: two points; unknown mode): the exact message, the document unchanged and no undo step recorded"
+    "text": "15 refused calls (absent collection: refused: a point with one number; absent collection: refused: two points; points missing; refused: a bad number; refused: a point with one number; refused: a point with three numbers; refused: an empty point; refused: an infinite number; refused: empty text; refused: two points; unknown mode ''; unknown mode 'ADD'; unknown mode 'SET '; unknown mode 'extend'; unknown mode 'subtract'): the exact message, the document unchanged and no undo step recorded"
    },
    {
     "id": "c4",
@@ -1407,11 +1407,11 @@
    },
    {
     "id": "c5",
-    "text": "a saved document loads and saves back identically, and 92 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
+    "text": "a saved document loads and saves back identically, and 94 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
    }
   ],
-  "cases": 116,
-  "corpus": "tables of 116 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
+  "cases": 122,
+  "corpus": "tables of 122 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
   "tolerance": {
    "class": "BEHAVIOURAL",
    "threshold": "documents compared byte for byte (numbers print with 10 significant digits); messages compared exactly"
@@ -1445,11 +1445,11 @@
    },
    {
     "id": "c5",
-    "text": "a saved document loads and saves back identically, and 92 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
+    "text": "a saved document loads and saves back identically, and 94 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
    }
   ],
-  "cases": 103,
-  "corpus": "tables of 103 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
+  "cases": 105,
+  "corpus": "tables of 105 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
   "tolerance": {
    "class": "BEHAVIOURAL",
    "threshold": "documents compared byte for byte (numbers print with 10 significant digits); messages compared exactly"
@@ -1483,11 +1483,11 @@
    },
    {
     "id": "c5",
-    "text": "a saved document loads and saves back identically, and 92 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
+    "text": "a saved document loads and saves back identically, and 94 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
    }
   ],
-  "cases": 102,
-  "corpus": "tables of 102 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
+  "cases": 104,
+  "corpus": "tables of 104 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
   "tolerance": {
    "class": "BEHAVIOURAL",
    "threshold": "documents compared byte for byte (numbers print with 10 significant digits); messages compared exactly"
@@ -1521,11 +1521,11 @@
    },
    {
     "id": "c5",
-    "text": "a saved document loads and saves back identically, and 92 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
+    "text": "a saved document loads and saves back identically, and 94 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
    }
   ],
-  "cases": 103,
-  "corpus": "tables of 103 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
+  "cases": 105,
+  "corpus": "tables of 105 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
   "tolerance": {
    "class": "BEHAVIOURAL",
    "threshold": "documents compared byte for byte (numbers print with 10 significant digits); messages compared exactly"
@@ -1559,11 +1559,11 @@
    },
    {
     "id": "c5",
-    "text": "a saved document loads and saves back identically, and 92 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
+    "text": "a saved document loads and saves back identically, and 94 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
    }
   ],
-  "cases": 103,
-  "corpus": "tables of 103 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
+  "cases": 105,
+  "corpus": "tables of 105 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
   "tolerance": {
    "class": "BEHAVIOURAL",
    "threshold": "documents compared byte for byte (numbers print with 10 significant digits); messages compared exactly"
@@ -1597,11 +1597,11 @@
    },
    {
     "id": "c5",
-    "text": "a saved document loads and saves back identically, and 92 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
+    "text": "a saved document loads and saves back identically, and 94 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
    }
   ],
-  "cases": 103,
-  "corpus": "tables of 103 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
+  "cases": 105,
+  "corpus": "tables of 105 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
   "tolerance": {
    "class": "BEHAVIOURAL",
    "threshold": "documents compared byte for byte (numbers print with 10 significant digits); messages compared exactly"
@@ -1627,7 +1627,7 @@
    },
    {
     "id": "c3",
-    "text": "11 refused calls (absent collection: bad kind '16'; absent collection: bad name ''; bad kind ''; bad kind '-1'; bad kind '1.5'; bad kind '16'; bad kind 'x'; bad name ''; bad name 'a b'; bad name 'a=b'; bad name 'tab\\tname'): the exact message, the document unchanged and no undo step recorded"
+    "text": "13 refused calls (absent collection: bad kind '16'; absent collection: bad name ''; bad kind ''; bad kind '-1'; bad kind '1.5'; bad kind '16'; bad kind 'x'; bad name ''; bad name '\\n'; bad name 'a b'; bad name 'a=b'; bad name 'line\\nbreak'; bad name 'tab\\tname'): the exact message, the document unchanged and no undo step recorded"
    },
    {
     "id": "c4",
@@ -1635,11 +1635,11 @@
    },
    {
     "id": "c5",
-    "text": "a saved document loads and saves back identically, and 92 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
+    "text": "a saved document loads and saves back identically, and 94 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
    }
   ],
-  "cases": 118,
-  "corpus": "tables of 118 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
+  "cases": 122,
+  "corpus": "tables of 122 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
   "tolerance": {
    "class": "BEHAVIOURAL",
    "threshold": "documents compared byte for byte (numbers print with 10 significant digits); messages compared exactly"
@@ -1665,7 +1665,7 @@
    },
    {
     "id": "c3",
-    "text": "11 refused calls (absent collection: bad kind '16'; absent collection: bad name ''; bad kind ''; bad kind '-1'; bad kind '1.5'; bad kind '16'; bad kind 'x'; bad name ''; bad name 'a b'; bad name 'a=b'; bad name 'tab\\tname'): the exact message, the document unchanged and no undo step recorded"
+    "text": "13 refused calls (absent collection: bad kind '16'; absent collection: bad name ''; bad kind ''; bad kind '-1'; bad kind '1.5'; bad kind '16'; bad kind 'x'; bad name ''; bad name '\\n'; bad name 'a b'; bad name 'a=b'; bad name 'line\\nbreak'; bad name 'tab\\tname'): the exact message, the document unchanged and no undo step recorded"
    },
    {
     "id": "c4",
@@ -1673,11 +1673,11 @@
    },
    {
     "id": "c5",
-    "text": "a saved document loads and saves back identically, and 92 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
+    "text": "a saved document loads and saves back identically, and 94 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
    }
   ],
-  "cases": 118,
-  "corpus": "tables of 118 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
+  "cases": 122,
+  "corpus": "tables of 122 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
   "tolerance": {
    "class": "BEHAVIOURAL",
    "threshold": "documents compared byte for byte (numbers print with 10 significant digits); messages compared exactly"
@@ -1703,7 +1703,7 @@
    },
    {
     "id": "c3",
-    "text": "11 refused calls (absent collection: bad kind '16'; absent collection: bad name ''; bad kind ''; bad kind '-1'; bad kind '1.5'; bad kind '16'; bad kind 'x'; bad name ''; bad name 'a b'; bad name 'a=b'; bad name 'tab\\tname'): the exact message, the document unchanged and no undo step recorded"
+    "text": "13 refused calls (absent collection: bad kind '16'; absent collection: bad name ''; bad kind ''; bad kind '-1'; bad kind '1.5'; bad kind '16'; bad kind 'x'; bad name ''; bad name '\\n'; bad name 'a b'; bad name 'a=b'; bad name 'line\\nbreak'; bad name 'tab\\tname'): the exact message, the document unchanged and no undo step recorded"
    },
    {
     "id": "c4",
@@ -1711,11 +1711,11 @@
    },
    {
     "id": "c5",
-    "text": "a saved document loads and saves back identically, and 92 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
+    "text": "a saved document loads and saves back identically, and 94 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
    }
   ],
-  "cases": 118,
-  "corpus": "tables of 118 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
+  "cases": 122,
+  "corpus": "tables of 122 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
   "tolerance": {
    "class": "BEHAVIOURAL",
    "threshold": "documents compared byte for byte (numbers print with 10 significant digits); messages compared exactly"
@@ -1741,7 +1741,7 @@
    },
    {
     "id": "c3",
-    "text": "11 refused calls (absent collection: bad kind '16'; absent collection: bad name ''; bad kind ''; bad kind '-1'; bad kind '1.5'; bad kind '16'; bad kind 'x'; bad name ''; bad name 'a b'; bad name 'a=b'; bad name 'tab\\tname'): the exact message, the document unchanged and no undo step recorded"
+    "text": "13 refused calls (absent collection: bad kind '16'; absent collection: bad name ''; bad kind ''; bad kind '-1'; bad kind '1.5'; bad kind '16'; bad kind 'x'; bad name ''; bad name '\\n'; bad name 'a b'; bad name 'a=b'; bad name 'line\\nbreak'; bad name 'tab\\tname'): the exact message, the document unchanged and no undo step recorded"
    },
    {
     "id": "c4",
@@ -1749,11 +1749,11 @@
    },
    {
     "id": "c5",
-    "text": "a saved document loads and saves back identically, and 92 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
+    "text": "a saved document loads and saves back identically, and 94 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
    }
   ],
-  "cases": 118,
-  "corpus": "tables of 118 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
+  "cases": 122,
+  "corpus": "tables of 122 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
   "tolerance": {
    "class": "BEHAVIOURAL",
    "threshold": "documents compared byte for byte (numbers print with 10 significant digits); messages compared exactly"
@@ -1779,7 +1779,7 @@
    },
    {
     "id": "c3",
-    "text": "11 refused calls (absent collection: bad kind '16'; absent collection: bad name ''; bad kind ''; bad kind '-1'; bad kind '1.5'; bad kind '16'; bad kind 'x'; bad name ''; bad name 'a b'; bad name 'a=b'; bad name 'tab\\tname'): the exact message, the document unchanged and no undo step recorded"
+    "text": "13 refused calls (absent collection: bad kind '16'; absent collection: bad name ''; bad kind ''; bad kind '-1'; bad kind '1.5'; bad kind '16'; bad kind 'x'; bad name ''; bad name '\\n'; bad name 'a b'; bad name 'a=b'; bad name 'line\\nbreak'; bad name 'tab\\tname'): the exact message, the document unchanged and no undo step recorded"
    },
    {
     "id": "c4",
@@ -1787,11 +1787,11 @@
    },
    {
     "id": "c5",
-    "text": "a saved document loads and saves back identically, and 92 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
+    "text": "a saved document loads and saves back identically, and 94 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
    }
   ],
-  "cases": 118,
-  "corpus": "tables of 118 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
+  "cases": 122,
+  "corpus": "tables of 122 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
   "tolerance": {
    "class": "BEHAVIOURAL",
    "threshold": "documents compared byte for byte (numbers print with 10 significant digits); messages compared exactly"
@@ -1825,11 +1825,11 @@
    },
    {
     "id": "c5",
-    "text": "a saved document loads and saves back identically, and 92 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
+    "text": "a saved document loads and saves back identically, and 94 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
    }
   ],
-  "cases": 103,
-  "corpus": "tables of 103 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
+  "cases": 105,
+  "corpus": "tables of 105 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
   "tolerance": {
    "class": "BEHAVIOURAL",
    "threshold": "documents compared byte for byte (numbers print with 10 significant digits); messages compared exactly"
@@ -1863,11 +1863,11 @@
    },
    {
     "id": "c5",
-    "text": "a saved document loads and saves back identically, and 92 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
+    "text": "a saved document loads and saves back identically, and 94 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
    }
   ],
-  "cases": 103,
-  "corpus": "tables of 103 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
+  "cases": 105,
+  "corpus": "tables of 105 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
   "tolerance": {
    "class": "BEHAVIOURAL",
    "threshold": "documents compared byte for byte (numbers print with 10 significant digits); messages compared exactly"
@@ -1901,11 +1901,11 @@
    },
    {
     "id": "c5",
-    "text": "a saved document loads and saves back identically, and 92 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
+    "text": "a saved document loads and saves back identically, and 94 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
    }
   ],
-  "cases": 103,
-  "corpus": "tables of 103 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
+  "cases": 105,
+  "corpus": "tables of 105 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
   "tolerance": {
    "class": "BEHAVIOURAL",
    "threshold": "documents compared byte for byte (numbers print with 10 significant digits); messages compared exactly"
@@ -1939,11 +1939,11 @@
    },
    {
     "id": "c5",
-    "text": "a saved document loads and saves back identically, and 92 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
+    "text": "a saved document loads and saves back identically, and 94 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
    }
   ],
-  "cases": 111,
-  "corpus": "tables of 111 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
+  "cases": 113,
+  "corpus": "tables of 113 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
   "tolerance": {
    "class": "BEHAVIOURAL",
    "threshold": "documents compared byte for byte (numbers print with 10 significant digits); messages compared exactly"
@@ -1977,11 +1977,11 @@
    },
    {
     "id": "c5",
-    "text": "a saved document loads and saves back identically, and 92 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
+    "text": "a saved document loads and saves back identically, and 94 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
    }
   ],
-  "cases": 111,
-  "corpus": "tables of 111 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
+  "cases": 113,
+  "corpus": "tables of 113 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
   "tolerance": {
    "class": "BEHAVIOURAL",
    "threshold": "documents compared byte for byte (numbers print with 10 significant digits); messages compared exactly"
@@ -2015,11 +2015,11 @@
    },
    {
     "id": "c5",
-    "text": "a saved document loads and saves back identically, and 92 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
+    "text": "a saved document loads and saves back identically, and 94 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
    }
   ],
-  "cases": 104,
-  "corpus": "tables of 104 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
+  "cases": 106,
+  "corpus": "tables of 106 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
   "tolerance": {
    "class": "BEHAVIOURAL",
    "threshold": "documents compared byte for byte (numbers print with 10 significant digits); messages compared exactly"
@@ -2053,11 +2053,11 @@
    },
    {
     "id": "c5",
-    "text": "a saved document loads and saves back identically, and 92 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
+    "text": "a saved document loads and saves back identically, and 94 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
    }
   ],
-  "cases": 113,
-  "corpus": "tables of 113 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
+  "cases": 115,
+  "corpus": "tables of 115 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
   "tolerance": {
    "class": "BEHAVIOURAL",
    "threshold": "documents compared byte for byte (numbers print with 10 significant digits); messages compared exactly"
@@ -2091,11 +2091,11 @@
    },
    {
     "id": "c5",
-    "text": "a saved document loads and saves back identically, and 92 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
+    "text": "a saved document loads and saves back identically, and 94 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
    }
   ],
-  "cases": 110,
-  "corpus": "tables of 110 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
+  "cases": 112,
+  "corpus": "tables of 112 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
   "tolerance": {
    "class": "BEHAVIOURAL",
    "threshold": "documents compared byte for byte (numbers print with 10 significant digits); messages compared exactly"
@@ -2129,11 +2129,11 @@
    },
    {
     "id": "c5",
-    "text": "a saved document loads and saves back identically, and 92 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
+    "text": "a saved document loads and saves back identically, and 94 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
    }
   ],
-  "cases": 126,
-  "corpus": "tables of 126 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
+  "cases": 128,
+  "corpus": "tables of 128 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
   "tolerance": {
    "class": "BEHAVIOURAL",
    "threshold": "documents compared byte for byte (numbers print with 10 significant digits); messages compared exactly"
@@ -2167,11 +2167,11 @@
    },
    {
     "id": "c5",
-    "text": "a saved document loads and saves back identically, and 92 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
+    "text": "a saved document loads and saves back identically, and 94 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
    }
   ],
-  "cases": 111,
-  "corpus": "tables of 111 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
+  "cases": 113,
+  "corpus": "tables of 113 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
   "tolerance": {
    "class": "BEHAVIOURAL",
    "threshold": "documents compared byte for byte (numbers print with 10 significant digits); messages compared exactly"
@@ -2205,11 +2205,11 @@
    },
    {
     "id": "c5",
-    "text": "a saved document loads and saves back identically, and 92 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
+    "text": "a saved document loads and saves back identically, and 94 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
    }
   ],
-  "cases": 131,
-  "corpus": "tables of 131 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
+  "cases": 133,
+  "corpus": "tables of 133 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
   "tolerance": {
    "class": "BEHAVIOURAL",
    "threshold": "documents compared byte for byte (numbers print with 10 significant digits); messages compared exactly"
@@ -2243,11 +2243,11 @@
    },
    {
     "id": "c5",
-    "text": "a saved document loads and saves back identically, and 92 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
+    "text": "a saved document loads and saves back identically, and 94 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
    }
   ],
-  "cases": 103,
-  "corpus": "tables of 103 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
+  "cases": 105,
+  "corpus": "tables of 105 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
   "tolerance": {
    "class": "BEHAVIOURAL",
    "threshold": "documents compared byte for byte (numbers print with 10 significant digits); messages compared exactly"

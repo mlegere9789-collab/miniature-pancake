@@ -337,6 +337,8 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
      {'e', "item tag = -1000000", " tag=8", " tag=-1000000", ""},
      {'r', "collection line repeated", "collection strips active=3 next=7\n", "collection strips active=3 next=7\ncollection strips active=3 next=7\n", "bad collection name"},
      {'r', "collection line with an extra word", "collection strips active=3 next=7", "collection strips active=3 next=7 extra", "unknown line"},
+     {'r', "collection active keyword misspelt", "active=3", "actv=3", "unknown line"},
+     {'r', "collection next keyword misspelt", "next=7", "nxt=7", "unknown line"},
      {'r', "collection words swapped", " active=3 next=7", " next=7 active=3", "unknown line"},
      {'r', "collection line with a double space", "collection strips", "collection  strips", "unknown line"},
      {'r', "collection name with an equals sign", "collection strips", "collection a=b", "bad collection name"},
@@ -679,6 +681,8 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
      {'e', "item tag = -1000000", " tag=7", " tag=-1000000", ""},
      {'r', "collection line repeated", "collection strips active=3 next=7\n", "collection strips active=3 next=7\ncollection strips active=3 next=7\n", "bad collection name"},
      {'r', "collection line with an extra word", "collection strips active=3 next=7", "collection strips active=3 next=7 extra", "unknown line"},
+     {'r', "collection active keyword misspelt", "active=3", "actv=3", "unknown line"},
+     {'r', "collection next keyword misspelt", "next=7", "nxt=7", "unknown line"},
      {'r', "collection words swapped", " active=3 next=7", " next=7 active=3", "unknown line"},
      {'r', "collection line with a double space", "collection strips", "collection  strips", "unknown line"},
      {'r', "collection name with an equals sign", "collection strips", "collection a=b", "bad collection name"},
@@ -1023,6 +1027,8 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
      {'e', "item tag = -1000000", " tag=9", " tag=-1000000", ""},
      {'r', "collection line repeated", "collection strips active=3 next=7\n", "collection strips active=3 next=7\ncollection strips active=3 next=7\n", "bad collection name"},
      {'r', "collection line with an extra word", "collection strips active=3 next=7", "collection strips active=3 next=7 extra", "unknown line"},
+     {'r', "collection active keyword misspelt", "active=3", "actv=3", "unknown line"},
+     {'r', "collection next keyword misspelt", "next=7", "nxt=7", "unknown line"},
      {'r', "collection words swapped", " active=3 next=7", " next=7 active=3", "unknown line"},
      {'r', "collection line with a double space", "collection strips", "collection  strips", "unknown line"},
      {'r', "collection name with an equals sign", "collection strips", "collection a=b", "bad collection name"},
@@ -1367,6 +1373,8 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
      {'e', "item tag = -1000000", " tag=3", " tag=-1000000", ""},
      {'r', "collection line repeated", "collection layers active=3 next=7\n", "collection layers active=3 next=7\ncollection layers active=3 next=7\n", "bad collection name"},
      {'r', "collection line with an extra word", "collection layers active=3 next=7", "collection layers active=3 next=7 extra", "unknown line"},
+     {'r', "collection active keyword misspelt", "active=3", "actv=3", "unknown line"},
+     {'r', "collection next keyword misspelt", "next=7", "nxt=7", "unknown line"},
      {'r', "collection words swapped", " active=3 next=7", " next=7 active=3", "unknown line"},
      {'r', "collection line with a double space", "collection layers", "collection  layers", "unknown line"},
      {'r', "collection name with an equals sign", "collection layers", "collection a=b", "bad collection name"},
@@ -1729,6 +1737,8 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
      {'e', "item tag = -1000000", " tag=9", " tag=-1000000", ""},
      {'r', "collection line repeated", "collection layers active=3 next=7\n", "collection layers active=3 next=7\ncollection layers active=3 next=7\n", "bad collection name"},
      {'r', "collection line with an extra word", "collection layers active=3 next=7", "collection layers active=3 next=7 extra", "unknown line"},
+     {'r', "collection active keyword misspelt", "active=3", "actv=3", "unknown line"},
+     {'r', "collection next keyword misspelt", "next=7", "nxt=7", "unknown line"},
      {'r', "collection words swapped", " active=3 next=7", " next=7 active=3", "unknown line"},
      {'r', "collection line with a double space", "collection layers", "collection  layers", "unknown line"},
      {'r', "collection name with an equals sign", "collection layers", "collection a=b", "bad collection name"},
@@ -2091,6 +2101,8 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
      {'e', "item tag = -1000000", " tag=1", " tag=-1000000", ""},
      {'r', "collection line repeated", "collection layers active=3 next=7\n", "collection layers active=3 next=7\ncollection layers active=3 next=7\n", "bad collection name"},
      {'r', "collection line with an extra word", "collection layers active=3 next=7", "collection layers active=3 next=7 extra", "unknown line"},
+     {'r', "collection active keyword misspelt", "active=3", "actv=3", "unknown line"},
+     {'r', "collection next keyword misspelt", "next=7", "nxt=7", "unknown line"},
      {'r', "collection words swapped", " active=3 next=7", " next=7 active=3", "unknown line"},
      {'r', "collection line with a double space", "collection layers", "collection  layers", "unknown line"},
      {'r', "collection name with an equals sign", "collection layers", "collection a=b", "bad collection name"},
@@ -2434,6 +2446,8 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
      {'e', "item tag = -1000000", " tag=3", " tag=-1000000", ""},
      {'r', "collection line repeated", "collection layers active=3 next=7\n", "collection layers active=3 next=7\ncollection layers active=3 next=7\n", "bad collection name"},
      {'r', "collection line with an extra word", "collection layers active=3 next=7", "collection layers active=3 next=7 extra", "unknown line"},
+     {'r', "collection active keyword misspelt", "active=3", "actv=3", "unknown line"},
+     {'r', "collection next keyword misspelt", "next=7", "nxt=7", "unknown line"},
      {'r', "collection words swapped", " active=3 next=7", " next=7 active=3", "unknown line"},
      {'r', "collection line with a double space", "collection layers", "collection  layers", "unknown line"},
      {'r', "collection name with an equals sign", "collection layers", "collection a=b", "bad collection name"},
@@ -2774,6 +2788,8 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
      {'e', "item tag = -1000000", " tag=7", " tag=-1000000", ""},
      {'r', "collection line repeated", "collection materials active=3 next=7\n", "collection materials active=3 next=7\ncollection materials active=3 next=7\n", "bad collection name"},
      {'r', "collection line with an extra word", "collection materials active=3 next=7", "collection materials active=3 next=7 extra", "unknown line"},
+     {'r', "collection active keyword misspelt", "active=3", "actv=3", "unknown line"},
+     {'r', "collection next keyword misspelt", "next=7", "nxt=7", "unknown line"},
      {'r', "collection words swapped", " active=3 next=7", " next=7 active=3", "unknown line"},
      {'r', "collection line with a double space", "collection materials", "collection  materials", "unknown line"},
      {'r', "collection name with an equals sign", "collection materials", "collection a=b", "bad collection name"},
@@ -3136,6 +3152,8 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
      {'e', "item tag = -1000000", " tag=7", " tag=-1000000", ""},
      {'r', "collection line repeated", "collection materials active=3 next=7\n", "collection materials active=3 next=7\ncollection materials active=3 next=7\n", "bad collection name"},
      {'r', "collection line with an extra word", "collection materials active=3 next=7", "collection materials active=3 next=7 extra", "unknown line"},
+     {'r', "collection active keyword misspelt", "active=3", "actv=3", "unknown line"},
+     {'r', "collection next keyword misspelt", "next=7", "nxt=7", "unknown line"},
      {'r', "collection words swapped", " active=3 next=7", " next=7 active=3", "unknown line"},
      {'r', "collection line with a double space", "collection materials", "collection  materials", "unknown line"},
      {'r', "collection name with an equals sign", "collection materials", "collection a=b", "bad collection name"},
@@ -3481,6 +3499,8 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
      {'e', "item tag = -1000000", " tag=2", " tag=-1000000", ""},
      {'r', "collection line repeated", "collection materials active=3 next=7\n", "collection materials active=3 next=7\ncollection materials active=3 next=7\n", "bad collection name"},
      {'r', "collection line with an extra word", "collection materials active=3 next=7", "collection materials active=3 next=7 extra", "unknown line"},
+     {'r', "collection active keyword misspelt", "active=3", "actv=3", "unknown line"},
+     {'r', "collection next keyword misspelt", "next=7", "nxt=7", "unknown line"},
      {'r', "collection words swapped", " active=3 next=7", " next=7 active=3", "unknown line"},
      {'r', "collection line with a double space", "collection materials", "collection  materials", "unknown line"},
      {'r', "collection name with an equals sign", "collection materials", "collection a=b", "bad collection name"},
@@ -3796,6 +3816,8 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
      {'e', "item tag = -1000000", " tag=7", " tag=-1000000", ""},
      {'r', "collection line repeated", "collection tracks active=3 next=7\n", "collection tracks active=3 next=7\ncollection tracks active=3 next=7\n", "bad collection name"},
      {'r', "collection line with an extra word", "collection tracks active=3 next=7", "collection tracks active=3 next=7 extra", "unknown line"},
+     {'r', "collection active keyword misspelt", "active=3", "actv=3", "unknown line"},
+     {'r', "collection next keyword misspelt", "next=7", "nxt=7", "unknown line"},
      {'r', "collection words swapped", " active=3 next=7", " next=7 active=3", "unknown line"},
      {'r', "collection line with a double space", "collection tracks", "collection  tracks", "unknown line"},
      {'r', "collection name with an equals sign", "collection tracks", "collection a=b", "bad collection name"},
@@ -4140,6 +4162,8 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
      {'e', "item tag = -1000000", " tag=2", " tag=-1000000", ""},
      {'r', "collection line repeated", "collection splines active=3 next=7\n", "collection splines active=3 next=7\ncollection splines active=3 next=7\n", "bad collection name"},
      {'r', "collection line with an extra word", "collection splines active=3 next=7", "collection splines active=3 next=7 extra", "unknown line"},
+     {'r', "collection active keyword misspelt", "active=3", "actv=3", "unknown line"},
+     {'r', "collection next keyword misspelt", "next=7", "nxt=7", "unknown line"},
      {'r', "collection words swapped", " active=3 next=7", " next=7 active=3", "unknown line"},
      {'r', "collection line with a double space", "collection splines", "collection  splines", "unknown line"},
      {'r', "collection name with an equals sign", "collection splines", "collection a=b", "bad collection name"},
@@ -4502,6 +4526,8 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
      {'e', "item tag = -1000000", " tag=8", " tag=-1000000", ""},
      {'r', "collection line repeated", "collection splines active=3 next=7\n", "collection splines active=3 next=7\ncollection splines active=3 next=7\n", "bad collection name"},
      {'r', "collection line with an extra word", "collection splines active=3 next=7", "collection splines active=3 next=7 extra", "unknown line"},
+     {'r', "collection active keyword misspelt", "active=3", "actv=3", "unknown line"},
+     {'r', "collection next keyword misspelt", "next=7", "nxt=7", "unknown line"},
      {'r', "collection words swapped", " active=3 next=7", " next=7 active=3", "unknown line"},
      {'r', "collection line with a double space", "collection splines", "collection  splines", "unknown line"},
      {'r', "collection name with an equals sign", "collection splines", "collection a=b", "bad collection name"},
@@ -4995,6 +5021,8 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
      {'e', "item tag = -1000000", " tag=1", " tag=-1000000", ""},
      {'r', "collection line repeated", "collection strips active=0 next=6\n", "collection strips active=0 next=6\ncollection strips active=0 next=6\n", "bad collection name"},
      {'r', "collection line with an extra word", "collection strips active=0 next=6", "collection strips active=0 next=6 extra", "unknown line"},
+     {'r', "collection active keyword misspelt", "active=0", "actv=0", "unknown line"},
+     {'r', "collection next keyword misspelt", "next=6", "nxt=6", "unknown line"},
      {'r', "collection words swapped", " active=0 next=6", " next=6 active=0", "unknown line"},
      {'r', "collection line with a double space", "collection strips", "collection  strips", "unknown line"},
      {'r', "collection name with an equals sign", "collection strips", "collection a=b", "bad collection name"},
@@ -5488,6 +5516,8 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
      {'e', "item tag = -1000000", " tag=3", " tag=-1000000", ""},
      {'r', "collection line repeated", "collection strokes active=0 next=6\n", "collection strokes active=0 next=6\ncollection strokes active=0 next=6\n", "bad collection name"},
      {'r', "collection line with an extra word", "collection strokes active=0 next=6", "collection strokes active=0 next=6 extra", "unknown line"},
+     {'r', "collection active keyword misspelt", "active=0", "actv=0", "unknown line"},
+     {'r', "collection next keyword misspelt", "next=6", "nxt=6", "unknown line"},
      {'r', "collection words swapped", " active=0 next=6", " next=6 active=0", "unknown line"},
      {'r', "collection line with a double space", "collection strokes", "collection  strokes", "unknown line"},
      {'r', "collection name with an equals sign", "collection strokes", "collection a=b", "bad collection name"},
@@ -5981,6 +6011,8 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
      {'e', "item tag = -1000000", " tag=1", " tag=-1000000", ""},
      {'r', "collection line repeated", "collection tracks active=0 next=6\n", "collection tracks active=0 next=6\ncollection tracks active=0 next=6\n", "bad collection name"},
      {'r', "collection line with an extra word", "collection tracks active=0 next=6", "collection tracks active=0 next=6 extra", "unknown line"},
+     {'r', "collection active keyword misspelt", "active=0", "actv=0", "unknown line"},
+     {'r', "collection next keyword misspelt", "next=6", "nxt=6", "unknown line"},
      {'r', "collection words swapped", " active=0 next=6", " next=6 active=0", "unknown line"},
      {'r', "collection line with a double space", "collection tracks", "collection  tracks", "unknown line"},
      {'r', "collection name with an equals sign", "collection tracks", "collection a=b", "bad collection name"},
@@ -6474,6 +6506,8 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
      {'e', "item tag = -1000000", " tag=8", " tag=-1000000", ""},
      {'r', "collection line repeated", "collection points active=0 next=6\n", "collection points active=0 next=6\ncollection points active=0 next=6\n", "bad collection name"},
      {'r', "collection line with an extra word", "collection points active=0 next=6", "collection points active=0 next=6 extra", "unknown line"},
+     {'r', "collection active keyword misspelt", "active=0", "actv=0", "unknown line"},
+     {'r', "collection next keyword misspelt", "next=6", "nxt=6", "unknown line"},
      {'r', "collection words swapped", " active=0 next=6", " next=6 active=0", "unknown line"},
      {'r', "collection line with a double space", "collection points", "collection  points", "unknown line"},
      {'r', "collection name with an equals sign", "collection points", "collection a=b", "bad collection name"},
@@ -6917,6 +6951,8 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
      {'e', "item tag = -1000000", " tag=0", " tag=-1000000", ""},
      {'r', "collection line repeated", "collection strips active=0 next=8\n", "collection strips active=0 next=8\ncollection strips active=0 next=8\n", "bad collection name"},
      {'r', "collection line with an extra word", "collection strips active=0 next=8", "collection strips active=0 next=8 extra", "unknown line"},
+     {'r', "collection active keyword misspelt", "active=0", "actv=0", "unknown line"},
+     {'r', "collection next keyword misspelt", "next=8", "nxt=8", "unknown line"},
      {'r', "collection words swapped", " active=0 next=8", " next=8 active=0", "unknown line"},
      {'r', "collection line with a double space", "collection strips", "collection  strips", "unknown line"},
      {'r', "collection name with an equals sign", "collection strips", "collection a=b", "bad collection name"},
@@ -7360,6 +7396,8 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
      {'e', "item tag = -1000000", " tag=5", " tag=-1000000", ""},
      {'r', "collection line repeated", "collection strips active=0 next=8\n", "collection strips active=0 next=8\ncollection strips active=0 next=8\n", "bad collection name"},
      {'r', "collection line with an extra word", "collection strips active=0 next=8", "collection strips active=0 next=8 extra", "unknown line"},
+     {'r', "collection active keyword misspelt", "active=0", "actv=0", "unknown line"},
+     {'r', "collection next keyword misspelt", "next=8", "nxt=8", "unknown line"},
      {'r', "collection words swapped", " active=0 next=8", " next=8 active=0", "unknown line"},
      {'r', "collection line with a double space", "collection strips", "collection  strips", "unknown line"},
      {'r', "collection name with an equals sign", "collection strips", "collection a=b", "bad collection name"},
@@ -7803,6 +7841,8 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
      {'e', "item tag = -1000000", " tag=2", " tag=-1000000", ""},
      {'r', "collection line repeated", "collection strokes active=0 next=8\n", "collection strokes active=0 next=8\ncollection strokes active=0 next=8\n", "bad collection name"},
      {'r', "collection line with an extra word", "collection strokes active=0 next=8", "collection strokes active=0 next=8 extra", "unknown line"},
+     {'r', "collection active keyword misspelt", "active=0", "actv=0", "unknown line"},
+     {'r', "collection next keyword misspelt", "next=8", "nxt=8", "unknown line"},
      {'r', "collection words swapped", " active=0 next=8", " next=8 active=0", "unknown line"},
      {'r', "collection line with a double space", "collection strokes", "collection  strokes", "unknown line"},
      {'r', "collection name with an equals sign", "collection strokes", "collection a=b", "bad collection name"},
@@ -8246,6 +8286,8 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
      {'e', "item tag = -1000000", " tag=2", " tag=-1000000", ""},
      {'r', "collection line repeated", "collection strokes active=0 next=8\n", "collection strokes active=0 next=8\ncollection strokes active=0 next=8\n", "bad collection name"},
      {'r', "collection line with an extra word", "collection strokes active=0 next=8", "collection strokes active=0 next=8 extra", "unknown line"},
+     {'r', "collection active keyword misspelt", "active=0", "actv=0", "unknown line"},
+     {'r', "collection next keyword misspelt", "next=8", "nxt=8", "unknown line"},
      {'r', "collection words swapped", " active=0 next=8", " next=8 active=0", "unknown line"},
      {'r', "collection line with a double space", "collection strokes", "collection  strokes", "unknown line"},
      {'r', "collection name with an equals sign", "collection strokes", "collection a=b", "bad collection name"},
@@ -8689,6 +8731,8 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
      {'e', "item tag = -1000000", " tag=0", " tag=-1000000", ""},
      {'r', "collection line repeated", "collection points active=0 next=8\n", "collection points active=0 next=8\ncollection points active=0 next=8\n", "bad collection name"},
      {'r', "collection line with an extra word", "collection points active=0 next=8", "collection points active=0 next=8 extra", "unknown line"},
+     {'r', "collection active keyword misspelt", "active=0", "actv=0", "unknown line"},
+     {'r', "collection next keyword misspelt", "next=8", "nxt=8", "unknown line"},
      {'r', "collection words swapped", " active=0 next=8", " next=8 active=0", "unknown line"},
      {'r', "collection line with a double space", "collection points", "collection  points", "unknown line"},
      {'r', "collection name with an equals sign", "collection points", "collection a=b", "bad collection name"},
@@ -9132,6 +9176,8 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
      {'e', "item tag = -1000000", " tag=0", " tag=-1000000", ""},
      {'r', "collection line repeated", "collection points active=0 next=8\n", "collection points active=0 next=8\ncollection points active=0 next=8\n", "bad collection name"},
      {'r', "collection line with an extra word", "collection points active=0 next=8", "collection points active=0 next=8 extra", "unknown line"},
+     {'r', "collection active keyword misspelt", "active=0", "actv=0", "unknown line"},
+     {'r', "collection next keyword misspelt", "next=8", "nxt=8", "unknown line"},
      {'r', "collection words swapped", " active=0 next=8", " next=8 active=0", "unknown line"},
      {'r', "collection line with a double space", "collection points", "collection  points", "unknown line"},
      {'r', "collection name with an equals sign", "collection points", "collection a=b", "bad collection name"},
@@ -9462,6 +9508,8 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
      {'e', "item tag = -1000000", " tag=0", " tag=-1000000", ""},
      {'r', "collection line repeated", "collection strips active=1 next=7\n", "collection strips active=1 next=7\ncollection strips active=1 next=7\n", "bad collection name"},
      {'r', "collection line with an extra word", "collection strips active=1 next=7", "collection strips active=1 next=7 extra", "unknown line"},
+     {'r', "collection active keyword misspelt", "active=1", "actv=1", "unknown line"},
+     {'r', "collection next keyword misspelt", "next=7", "nxt=7", "unknown line"},
      {'r', "collection words swapped", " active=1 next=7", " next=7 active=1", "unknown line"},
      {'r', "collection line with a double space", "collection strips", "collection  strips", "unknown line"},
      {'r', "collection name with an equals sign", "collection strips", "collection a=b", "bad collection name"},
@@ -9810,6 +9858,8 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
      {'e', "item tag = -1000000", " tag=0", " tag=-1000000", ""},
      {'r', "collection line repeated", "collection strips active=1 next=7\n", "collection strips active=1 next=7\ncollection strips active=1 next=7\n", "bad collection name"},
      {'r', "collection line with an extra word", "collection strips active=1 next=7", "collection strips active=1 next=7 extra", "unknown line"},
+     {'r', "collection active keyword misspelt", "active=1", "actv=1", "unknown line"},
+     {'r', "collection next keyword misspelt", "next=7", "nxt=7", "unknown line"},
      {'r', "collection words swapped", " active=1 next=7", " next=7 active=1", "unknown line"},
      {'r', "collection line with a double space", "collection strips", "collection  strips", "unknown line"},
      {'r', "collection name with an equals sign", "collection strips", "collection a=b", "bad collection name"},
@@ -10158,6 +10208,8 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
      {'e', "item tag = -1000000", " tag=0", " tag=-1000000", ""},
      {'r', "collection line repeated", "collection tracks active=1 next=7\n", "collection tracks active=1 next=7\ncollection tracks active=1 next=7\n", "bad collection name"},
      {'r', "collection line with an extra word", "collection tracks active=1 next=7", "collection tracks active=1 next=7 extra", "unknown line"},
+     {'r', "collection active keyword misspelt", "active=1", "actv=1", "unknown line"},
+     {'r', "collection next keyword misspelt", "next=7", "nxt=7", "unknown line"},
      {'r', "collection words swapped", " active=1 next=7", " next=7 active=1", "unknown line"},
      {'r', "collection line with a double space", "collection tracks", "collection  tracks", "unknown line"},
      {'r', "collection name with an equals sign", "collection tracks", "collection a=b", "bad collection name"},
@@ -10688,6 +10740,8 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
      {'e', "item tag = -1000000", " tag=6", " tag=-1000000", ""},
      {'r', "collection line repeated", "collection strips active=0 next=7\n", "collection strips active=0 next=7\ncollection strips active=0 next=7\n", "bad collection name"},
      {'r', "collection line with an extra word", "collection strips active=0 next=7", "collection strips active=0 next=7 extra", "unknown line"},
+     {'r', "collection active keyword misspelt", "active=0", "actv=0", "unknown line"},
+     {'r', "collection next keyword misspelt", "next=7", "nxt=7", "unknown line"},
      {'r', "collection words swapped", " active=0 next=7", " next=7 active=0", "unknown line"},
      {'r', "collection line with a double space", "collection strips", "collection  strips", "unknown line"},
      {'r', "collection name with an equals sign", "collection strips", "collection a=b", "bad collection name"},
@@ -11218,6 +11272,8 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
      {'e', "item tag = -1000000", " tag=5", " tag=-1000000", ""},
      {'r', "collection line repeated", "collection strokes active=0 next=7\n", "collection strokes active=0 next=7\ncollection strokes active=0 next=7\n", "bad collection name"},
      {'r', "collection line with an extra word", "collection strokes active=0 next=7", "collection strokes active=0 next=7 extra", "unknown line"},
+     {'r', "collection active keyword misspelt", "active=0", "actv=0", "unknown line"},
+     {'r', "collection next keyword misspelt", "next=7", "nxt=7", "unknown line"},
      {'r', "collection words swapped", " active=0 next=7", " next=7 active=0", "unknown line"},
      {'r', "collection line with a double space", "collection strokes", "collection  strokes", "unknown line"},
      {'r', "collection name with an equals sign", "collection strokes", "collection a=b", "bad collection name"},
@@ -11548,6 +11604,8 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
      {'e', "item tag = -1000000", " tag=0", " tag=-1000000", ""},
      {'r', "collection line repeated", "collection strokes active=1 next=7\n", "collection strokes active=1 next=7\ncollection strokes active=1 next=7\n", "bad collection name"},
      {'r', "collection line with an extra word", "collection strokes active=1 next=7", "collection strokes active=1 next=7 extra", "unknown line"},
+     {'r', "collection active keyword misspelt", "active=1", "actv=1", "unknown line"},
+     {'r', "collection next keyword misspelt", "next=7", "nxt=7", "unknown line"},
      {'r', "collection words swapped", " active=1 next=7", " next=7 active=1", "unknown line"},
      {'r', "collection line with a double space", "collection strokes", "collection  strokes", "unknown line"},
      {'r', "collection name with an equals sign", "collection strokes", "collection a=b", "bad collection name"},
@@ -11884,6 +11942,8 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
      {'e', "item tag = -1000000", " tag=2", " tag=-1000000", ""},
      {'r', "collection line repeated", "collection strokes active=0 next=8\n", "collection strokes active=0 next=8\ncollection strokes active=0 next=8\n", "bad collection name"},
      {'r', "collection line with an extra word", "collection strokes active=0 next=8", "collection strokes active=0 next=8 extra", "unknown line"},
+     {'r', "collection active keyword misspelt", "active=0", "actv=0", "unknown line"},
+     {'r', "collection next keyword misspelt", "next=8", "nxt=8", "unknown line"},
      {'r', "collection words swapped", " active=0 next=8", " next=8 active=0", "unknown line"},
      {'r', "collection line with a double space", "collection strokes", "collection  strokes", "unknown line"},
      {'r', "collection name with an equals sign", "collection strokes", "collection a=b", "bad collection name"},
@@ -12232,6 +12292,8 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
      {'e', "item tag = -1000000", " tag=4", " tag=-1000000", ""},
      {'r', "collection line repeated", "collection strokes active=0 next=9\n", "collection strokes active=0 next=9\ncollection strokes active=0 next=9\n", "bad collection name"},
      {'r', "collection line with an extra word", "collection strokes active=0 next=9", "collection strokes active=0 next=9 extra", "unknown line"},
+     {'r', "collection active keyword misspelt", "active=0", "actv=0", "unknown line"},
+     {'r', "collection next keyword misspelt", "next=9", "nxt=9", "unknown line"},
      {'r', "collection words swapped", " active=0 next=9", " next=9 active=0", "unknown line"},
      {'r', "collection line with a double space", "collection strokes", "collection  strokes", "unknown line"},
      {'r', "collection name with an equals sign", "collection strokes", "collection a=b", "bad collection name"},
@@ -13049,26 +13111,138 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
      "",
      "argument y1 must be a finite number",
      nullptr},
-    {"unknown mode", "strips.select_box", {{"mode", "ADD"}, {"x0", "1"}, {"x1", "4"}, {"y0", "2"}, {"y1", "5"}},
+    {"unknown mode 'ADD'", "strips.select_box", {{"mode", "ADD"}, {"x0", "1"}, {"x1", "4"}, {"y0", "2"}, {"y1", "5"}},
      R"DOC(dino8-editor-document 1
 setting keep=7
 collection strips active=0 next=18
-item id=1 name=B1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=3 a=0 b=0
+item id=1 name=B1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=3 a=0 b=0
 item id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=3 a=0 b=0
-item id=3 name=B3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=3 a=0 b=0
+item id=3 name=B3 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=3 a=0 b=0
 item id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=3 a=0 b=0
 item id=5 name=B5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=2 a=0 b=0
-item id=6 name=B6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1.5 a=0 b=0
+item id=6 name=B6 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1.5 a=0 b=0
 item id=7 name=B7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5 a=0 b=0
-item id=8 name=B8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5.5 a=0 b=0
+item id=8 name=B8 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5.5 a=0 b=0
 item id=9 name=B9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=3.5 a=0 b=0
-item id=10 name=B10 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.0001 y=3 a=0 b=0
-item id=11 name=B11 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.9999 y=3 a=0 b=0
-item id=12 name=B12 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5.0001 a=0 b=0
-item id=13 name=B13 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1.9999 a=0 b=0
+item id=10 name=B10 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.0001 y=3 a=0 b=0
+item id=11 name=B11 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.9999 y=3 a=0 b=0
+item id=12 name=B12 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5.0001 a=0 b=0
+item id=13 name=B13 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1.9999 a=0 b=0
 item id=14 name=B14 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=3.9999 y=3 a=0 b=0
 item id=15 name=B15 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1.0001 y=3 a=0 b=0
-item id=16 name=B16 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4.9999 a=0 b=0
+item id=16 name=B16 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4.9999 a=0 b=0
+item id=17 name=B17 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=2.0001 a=0 b=0
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
+)DOC",
+     "",
+     "unknown mode",
+     nullptr},
+    {"unknown mode ''", "strips.select_box", {{"mode", ""}, {"x0", "1"}, {"x1", "4"}, {"y0", "2"}, {"y1", "5"}},
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection strips active=0 next=18
+item id=1 name=B1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=3 a=0 b=0
+item id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=3 a=0 b=0
+item id=3 name=B3 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=3 a=0 b=0
+item id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=3 a=0 b=0
+item id=5 name=B5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=2 a=0 b=0
+item id=6 name=B6 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1.5 a=0 b=0
+item id=7 name=B7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5 a=0 b=0
+item id=8 name=B8 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5.5 a=0 b=0
+item id=9 name=B9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=3.5 a=0 b=0
+item id=10 name=B10 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.0001 y=3 a=0 b=0
+item id=11 name=B11 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.9999 y=3 a=0 b=0
+item id=12 name=B12 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5.0001 a=0 b=0
+item id=13 name=B13 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1.9999 a=0 b=0
+item id=14 name=B14 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=3.9999 y=3 a=0 b=0
+item id=15 name=B15 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1.0001 y=3 a=0 b=0
+item id=16 name=B16 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4.9999 a=0 b=0
+item id=17 name=B17 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=2.0001 a=0 b=0
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
+)DOC",
+     "",
+     "unknown mode",
+     nullptr},
+    {"unknown mode 'extend'", "strips.select_box", {{"mode", "extend"}, {"x0", "1"}, {"x1", "4"}, {"y0", "2"}, {"y1", "5"}},
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection strips active=0 next=18
+item id=1 name=B1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=3 a=0 b=0
+item id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=3 a=0 b=0
+item id=3 name=B3 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=3 a=0 b=0
+item id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=3 a=0 b=0
+item id=5 name=B5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=2 a=0 b=0
+item id=6 name=B6 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1.5 a=0 b=0
+item id=7 name=B7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5 a=0 b=0
+item id=8 name=B8 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5.5 a=0 b=0
+item id=9 name=B9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=3.5 a=0 b=0
+item id=10 name=B10 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.0001 y=3 a=0 b=0
+item id=11 name=B11 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.9999 y=3 a=0 b=0
+item id=12 name=B12 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5.0001 a=0 b=0
+item id=13 name=B13 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1.9999 a=0 b=0
+item id=14 name=B14 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=3.9999 y=3 a=0 b=0
+item id=15 name=B15 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1.0001 y=3 a=0 b=0
+item id=16 name=B16 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4.9999 a=0 b=0
+item id=17 name=B17 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=2.0001 a=0 b=0
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
+)DOC",
+     "",
+     "unknown mode",
+     nullptr},
+    {"unknown mode 'subtract'", "strips.select_box", {{"mode", "subtract"}, {"x0", "1"}, {"x1", "4"}, {"y0", "2"}, {"y1", "5"}},
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection strips active=0 next=18
+item id=1 name=B1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=3 a=0 b=0
+item id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=3 a=0 b=0
+item id=3 name=B3 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=3 a=0 b=0
+item id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=3 a=0 b=0
+item id=5 name=B5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=2 a=0 b=0
+item id=6 name=B6 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1.5 a=0 b=0
+item id=7 name=B7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5 a=0 b=0
+item id=8 name=B8 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5.5 a=0 b=0
+item id=9 name=B9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=3.5 a=0 b=0
+item id=10 name=B10 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.0001 y=3 a=0 b=0
+item id=11 name=B11 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.9999 y=3 a=0 b=0
+item id=12 name=B12 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5.0001 a=0 b=0
+item id=13 name=B13 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1.9999 a=0 b=0
+item id=14 name=B14 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=3.9999 y=3 a=0 b=0
+item id=15 name=B15 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1.0001 y=3 a=0 b=0
+item id=16 name=B16 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4.9999 a=0 b=0
+item id=17 name=B17 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=2.0001 a=0 b=0
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
+)DOC",
+     "",
+     "unknown mode",
+     nullptr},
+    {"unknown mode 'SET '", "strips.select_box", {{"mode", "SET "}, {"x0", "1"}, {"x1", "4"}, {"y0", "2"}, {"y1", "5"}},
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection strips active=0 next=18
+item id=1 name=B1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=3 a=0 b=0
+item id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=3 a=0 b=0
+item id=3 name=B3 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=3 a=0 b=0
+item id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=3 a=0 b=0
+item id=5 name=B5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=2 a=0 b=0
+item id=6 name=B6 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1.5 a=0 b=0
+item id=7 name=B7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5 a=0 b=0
+item id=8 name=B8 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5.5 a=0 b=0
+item id=9 name=B9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=3.5 a=0 b=0
+item id=10 name=B10 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.0001 y=3 a=0 b=0
+item id=11 name=B11 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.9999 y=3 a=0 b=0
+item id=12 name=B12 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5.0001 a=0 b=0
+item id=13 name=B13 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1.9999 a=0 b=0
+item id=14 name=B14 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=3.9999 y=3 a=0 b=0
+item id=15 name=B15 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1.0001 y=3 a=0 b=0
+item id=16 name=B16 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4.9999 a=0 b=0
 item id=17 name=B17 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=2.0001 a=0 b=0
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
@@ -13313,6 +13487,8 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
      {'e', "item tag = -1000000", " tag=0", " tag=-1000000", ""},
      {'r', "collection line repeated", "collection strips active=0 next=18\n", "collection strips active=0 next=18\ncollection strips active=0 next=18\n", "bad collection name"},
      {'r', "collection line with an extra word", "collection strips active=0 next=18", "collection strips active=0 next=18 extra", "unknown line"},
+     {'r', "collection active keyword misspelt", "active=0", "actv=0", "unknown line"},
+     {'r', "collection next keyword misspelt", "next=18", "nxt=18", "unknown line"},
      {'r', "collection words swapped", " active=0 next=18", " next=18 active=0", "unknown line"},
      {'r', "collection line with a double space", "collection strips", "collection  strips", "unknown line"},
      {'r', "collection name with an equals sign", "collection strips", "collection a=b", "bad collection name"},
@@ -14130,26 +14306,138 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
      "",
      "argument y1 must be a finite number",
      nullptr},
-    {"unknown mode", "tracks.select_box", {{"mode", "ADD"}, {"x0", "1"}, {"x1", "4"}, {"y0", "2"}, {"y1", "5"}},
+    {"unknown mode 'ADD'", "tracks.select_box", {{"mode", "ADD"}, {"x0", "1"}, {"x1", "4"}, {"y0", "2"}, {"y1", "5"}},
      R"DOC(dino8-editor-document 1
 setting keep=7
 collection tracks active=0 next=18
-item id=1 name=B1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=3 a=0 b=0
+item id=1 name=B1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=3 a=0 b=0
 item id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=3 a=0 b=0
-item id=3 name=B3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=3 a=0 b=0
+item id=3 name=B3 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=3 a=0 b=0
 item id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=3 a=0 b=0
 item id=5 name=B5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=2 a=0 b=0
-item id=6 name=B6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1.5 a=0 b=0
+item id=6 name=B6 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1.5 a=0 b=0
 item id=7 name=B7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5 a=0 b=0
-item id=8 name=B8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5.5 a=0 b=0
+item id=8 name=B8 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5.5 a=0 b=0
 item id=9 name=B9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=3.5 a=0 b=0
-item id=10 name=B10 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.0001 y=3 a=0 b=0
-item id=11 name=B11 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.9999 y=3 a=0 b=0
-item id=12 name=B12 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5.0001 a=0 b=0
-item id=13 name=B13 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1.9999 a=0 b=0
+item id=10 name=B10 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.0001 y=3 a=0 b=0
+item id=11 name=B11 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.9999 y=3 a=0 b=0
+item id=12 name=B12 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5.0001 a=0 b=0
+item id=13 name=B13 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1.9999 a=0 b=0
 item id=14 name=B14 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=3.9999 y=3 a=0 b=0
 item id=15 name=B15 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1.0001 y=3 a=0 b=0
-item id=16 name=B16 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4.9999 a=0 b=0
+item id=16 name=B16 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4.9999 a=0 b=0
+item id=17 name=B17 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=2.0001 a=0 b=0
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
+)DOC",
+     "",
+     "unknown mode",
+     nullptr},
+    {"unknown mode ''", "tracks.select_box", {{"mode", ""}, {"x0", "1"}, {"x1", "4"}, {"y0", "2"}, {"y1", "5"}},
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection tracks active=0 next=18
+item id=1 name=B1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=3 a=0 b=0
+item id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=3 a=0 b=0
+item id=3 name=B3 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=3 a=0 b=0
+item id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=3 a=0 b=0
+item id=5 name=B5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=2 a=0 b=0
+item id=6 name=B6 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1.5 a=0 b=0
+item id=7 name=B7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5 a=0 b=0
+item id=8 name=B8 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5.5 a=0 b=0
+item id=9 name=B9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=3.5 a=0 b=0
+item id=10 name=B10 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.0001 y=3 a=0 b=0
+item id=11 name=B11 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.9999 y=3 a=0 b=0
+item id=12 name=B12 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5.0001 a=0 b=0
+item id=13 name=B13 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1.9999 a=0 b=0
+item id=14 name=B14 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=3.9999 y=3 a=0 b=0
+item id=15 name=B15 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1.0001 y=3 a=0 b=0
+item id=16 name=B16 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4.9999 a=0 b=0
+item id=17 name=B17 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=2.0001 a=0 b=0
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
+)DOC",
+     "",
+     "unknown mode",
+     nullptr},
+    {"unknown mode 'extend'", "tracks.select_box", {{"mode", "extend"}, {"x0", "1"}, {"x1", "4"}, {"y0", "2"}, {"y1", "5"}},
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection tracks active=0 next=18
+item id=1 name=B1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=3 a=0 b=0
+item id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=3 a=0 b=0
+item id=3 name=B3 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=3 a=0 b=0
+item id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=3 a=0 b=0
+item id=5 name=B5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=2 a=0 b=0
+item id=6 name=B6 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1.5 a=0 b=0
+item id=7 name=B7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5 a=0 b=0
+item id=8 name=B8 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5.5 a=0 b=0
+item id=9 name=B9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=3.5 a=0 b=0
+item id=10 name=B10 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.0001 y=3 a=0 b=0
+item id=11 name=B11 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.9999 y=3 a=0 b=0
+item id=12 name=B12 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5.0001 a=0 b=0
+item id=13 name=B13 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1.9999 a=0 b=0
+item id=14 name=B14 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=3.9999 y=3 a=0 b=0
+item id=15 name=B15 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1.0001 y=3 a=0 b=0
+item id=16 name=B16 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4.9999 a=0 b=0
+item id=17 name=B17 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=2.0001 a=0 b=0
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
+)DOC",
+     "",
+     "unknown mode",
+     nullptr},
+    {"unknown mode 'subtract'", "tracks.select_box", {{"mode", "subtract"}, {"x0", "1"}, {"x1", "4"}, {"y0", "2"}, {"y1", "5"}},
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection tracks active=0 next=18
+item id=1 name=B1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=3 a=0 b=0
+item id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=3 a=0 b=0
+item id=3 name=B3 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=3 a=0 b=0
+item id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=3 a=0 b=0
+item id=5 name=B5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=2 a=0 b=0
+item id=6 name=B6 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1.5 a=0 b=0
+item id=7 name=B7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5 a=0 b=0
+item id=8 name=B8 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5.5 a=0 b=0
+item id=9 name=B9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=3.5 a=0 b=0
+item id=10 name=B10 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.0001 y=3 a=0 b=0
+item id=11 name=B11 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.9999 y=3 a=0 b=0
+item id=12 name=B12 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5.0001 a=0 b=0
+item id=13 name=B13 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1.9999 a=0 b=0
+item id=14 name=B14 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=3.9999 y=3 a=0 b=0
+item id=15 name=B15 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1.0001 y=3 a=0 b=0
+item id=16 name=B16 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4.9999 a=0 b=0
+item id=17 name=B17 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=2.0001 a=0 b=0
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
+)DOC",
+     "",
+     "unknown mode",
+     nullptr},
+    {"unknown mode 'SET '", "tracks.select_box", {{"mode", "SET "}, {"x0", "1"}, {"x1", "4"}, {"y0", "2"}, {"y1", "5"}},
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection tracks active=0 next=18
+item id=1 name=B1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=3 a=0 b=0
+item id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=3 a=0 b=0
+item id=3 name=B3 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=3 a=0 b=0
+item id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=3 a=0 b=0
+item id=5 name=B5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=2 a=0 b=0
+item id=6 name=B6 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1.5 a=0 b=0
+item id=7 name=B7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5 a=0 b=0
+item id=8 name=B8 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5.5 a=0 b=0
+item id=9 name=B9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=3.5 a=0 b=0
+item id=10 name=B10 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.0001 y=3 a=0 b=0
+item id=11 name=B11 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.9999 y=3 a=0 b=0
+item id=12 name=B12 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5.0001 a=0 b=0
+item id=13 name=B13 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1.9999 a=0 b=0
+item id=14 name=B14 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=3.9999 y=3 a=0 b=0
+item id=15 name=B15 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1.0001 y=3 a=0 b=0
+item id=16 name=B16 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4.9999 a=0 b=0
 item id=17 name=B17 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=2.0001 a=0 b=0
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
@@ -14394,6 +14682,8 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
      {'e', "item tag = -1000000", " tag=0", " tag=-1000000", ""},
      {'r', "collection line repeated", "collection tracks active=0 next=18\n", "collection tracks active=0 next=18\ncollection tracks active=0 next=18\n", "bad collection name"},
      {'r', "collection line with an extra word", "collection tracks active=0 next=18", "collection tracks active=0 next=18 extra", "unknown line"},
+     {'r', "collection active keyword misspelt", "active=0", "actv=0", "unknown line"},
+     {'r', "collection next keyword misspelt", "next=18", "nxt=18", "unknown line"},
      {'r', "collection words swapped", " active=0 next=18", " next=18 active=0", "unknown line"},
      {'r', "collection line with a double space", "collection tracks", "collection  tracks", "unknown line"},
      {'r', "collection name with an equals sign", "collection tracks", "collection a=b", "bad collection name"},
@@ -15211,26 +15501,138 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
      "",
      "argument y1 must be a finite number",
      nullptr},
-    {"unknown mode", "points.select_box", {{"mode", "ADD"}, {"x0", "1"}, {"x1", "4"}, {"y0", "2"}, {"y1", "5"}},
+    {"unknown mode 'ADD'", "points.select_box", {{"mode", "ADD"}, {"x0", "1"}, {"x1", "4"}, {"y0", "2"}, {"y1", "5"}},
      R"DOC(dino8-editor-document 1
 setting keep=7
 collection points active=0 next=18
-item id=1 name=B1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=3 a=0 b=0
+item id=1 name=B1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=3 a=0 b=0
 item id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=3 a=0 b=0
-item id=3 name=B3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=3 a=0 b=0
+item id=3 name=B3 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=3 a=0 b=0
 item id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=3 a=0 b=0
 item id=5 name=B5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=2 a=0 b=0
-item id=6 name=B6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1.5 a=0 b=0
+item id=6 name=B6 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1.5 a=0 b=0
 item id=7 name=B7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5 a=0 b=0
-item id=8 name=B8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5.5 a=0 b=0
+item id=8 name=B8 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5.5 a=0 b=0
 item id=9 name=B9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=3.5 a=0 b=0
-item id=10 name=B10 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.0001 y=3 a=0 b=0
-item id=11 name=B11 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.9999 y=3 a=0 b=0
-item id=12 name=B12 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5.0001 a=0 b=0
-item id=13 name=B13 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1.9999 a=0 b=0
+item id=10 name=B10 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.0001 y=3 a=0 b=0
+item id=11 name=B11 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.9999 y=3 a=0 b=0
+item id=12 name=B12 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5.0001 a=0 b=0
+item id=13 name=B13 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1.9999 a=0 b=0
 item id=14 name=B14 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=3.9999 y=3 a=0 b=0
 item id=15 name=B15 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1.0001 y=3 a=0 b=0
-item id=16 name=B16 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4.9999 a=0 b=0
+item id=16 name=B16 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4.9999 a=0 b=0
+item id=17 name=B17 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=2.0001 a=0 b=0
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
+)DOC",
+     "",
+     "unknown mode",
+     nullptr},
+    {"unknown mode ''", "points.select_box", {{"mode", ""}, {"x0", "1"}, {"x1", "4"}, {"y0", "2"}, {"y1", "5"}},
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection points active=0 next=18
+item id=1 name=B1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=3 a=0 b=0
+item id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=3 a=0 b=0
+item id=3 name=B3 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=3 a=0 b=0
+item id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=3 a=0 b=0
+item id=5 name=B5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=2 a=0 b=0
+item id=6 name=B6 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1.5 a=0 b=0
+item id=7 name=B7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5 a=0 b=0
+item id=8 name=B8 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5.5 a=0 b=0
+item id=9 name=B9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=3.5 a=0 b=0
+item id=10 name=B10 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.0001 y=3 a=0 b=0
+item id=11 name=B11 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.9999 y=3 a=0 b=0
+item id=12 name=B12 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5.0001 a=0 b=0
+item id=13 name=B13 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1.9999 a=0 b=0
+item id=14 name=B14 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=3.9999 y=3 a=0 b=0
+item id=15 name=B15 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1.0001 y=3 a=0 b=0
+item id=16 name=B16 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4.9999 a=0 b=0
+item id=17 name=B17 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=2.0001 a=0 b=0
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
+)DOC",
+     "",
+     "unknown mode",
+     nullptr},
+    {"unknown mode 'extend'", "points.select_box", {{"mode", "extend"}, {"x0", "1"}, {"x1", "4"}, {"y0", "2"}, {"y1", "5"}},
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection points active=0 next=18
+item id=1 name=B1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=3 a=0 b=0
+item id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=3 a=0 b=0
+item id=3 name=B3 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=3 a=0 b=0
+item id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=3 a=0 b=0
+item id=5 name=B5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=2 a=0 b=0
+item id=6 name=B6 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1.5 a=0 b=0
+item id=7 name=B7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5 a=0 b=0
+item id=8 name=B8 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5.5 a=0 b=0
+item id=9 name=B9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=3.5 a=0 b=0
+item id=10 name=B10 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.0001 y=3 a=0 b=0
+item id=11 name=B11 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.9999 y=3 a=0 b=0
+item id=12 name=B12 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5.0001 a=0 b=0
+item id=13 name=B13 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1.9999 a=0 b=0
+item id=14 name=B14 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=3.9999 y=3 a=0 b=0
+item id=15 name=B15 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1.0001 y=3 a=0 b=0
+item id=16 name=B16 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4.9999 a=0 b=0
+item id=17 name=B17 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=2.0001 a=0 b=0
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
+)DOC",
+     "",
+     "unknown mode",
+     nullptr},
+    {"unknown mode 'subtract'", "points.select_box", {{"mode", "subtract"}, {"x0", "1"}, {"x1", "4"}, {"y0", "2"}, {"y1", "5"}},
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection points active=0 next=18
+item id=1 name=B1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=3 a=0 b=0
+item id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=3 a=0 b=0
+item id=3 name=B3 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=3 a=0 b=0
+item id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=3 a=0 b=0
+item id=5 name=B5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=2 a=0 b=0
+item id=6 name=B6 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1.5 a=0 b=0
+item id=7 name=B7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5 a=0 b=0
+item id=8 name=B8 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5.5 a=0 b=0
+item id=9 name=B9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=3.5 a=0 b=0
+item id=10 name=B10 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.0001 y=3 a=0 b=0
+item id=11 name=B11 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.9999 y=3 a=0 b=0
+item id=12 name=B12 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5.0001 a=0 b=0
+item id=13 name=B13 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1.9999 a=0 b=0
+item id=14 name=B14 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=3.9999 y=3 a=0 b=0
+item id=15 name=B15 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1.0001 y=3 a=0 b=0
+item id=16 name=B16 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4.9999 a=0 b=0
+item id=17 name=B17 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=2.0001 a=0 b=0
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
+)DOC",
+     "",
+     "unknown mode",
+     nullptr},
+    {"unknown mode 'SET '", "points.select_box", {{"mode", "SET "}, {"x0", "1"}, {"x1", "4"}, {"y0", "2"}, {"y1", "5"}},
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection points active=0 next=18
+item id=1 name=B1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=3 a=0 b=0
+item id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=3 a=0 b=0
+item id=3 name=B3 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=3 a=0 b=0
+item id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=3 a=0 b=0
+item id=5 name=B5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=2 a=0 b=0
+item id=6 name=B6 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1.5 a=0 b=0
+item id=7 name=B7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5 a=0 b=0
+item id=8 name=B8 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5.5 a=0 b=0
+item id=9 name=B9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=3.5 a=0 b=0
+item id=10 name=B10 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.0001 y=3 a=0 b=0
+item id=11 name=B11 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.9999 y=3 a=0 b=0
+item id=12 name=B12 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5.0001 a=0 b=0
+item id=13 name=B13 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1.9999 a=0 b=0
+item id=14 name=B14 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=3.9999 y=3 a=0 b=0
+item id=15 name=B15 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1.0001 y=3 a=0 b=0
+item id=16 name=B16 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4.9999 a=0 b=0
 item id=17 name=B17 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=2.0001 a=0 b=0
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
@@ -15475,6 +15877,8 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
      {'e', "item tag = -1000000", " tag=0", " tag=-1000000", ""},
      {'r', "collection line repeated", "collection points active=0 next=18\n", "collection points active=0 next=18\ncollection points active=0 next=18\n", "bad collection name"},
      {'r', "collection line with an extra word", "collection points active=0 next=18", "collection points active=0 next=18 extra", "unknown line"},
+     {'r', "collection active keyword misspelt", "active=0", "actv=0", "unknown line"},
+     {'r', "collection next keyword misspelt", "next=18", "nxt=18", "unknown line"},
      {'r', "collection words swapped", " active=0 next=18", " next=18 active=0", "unknown line"},
      {'r', "collection line with a double space", "collection points", "collection  points", "unknown line"},
      {'r', "collection name with an equals sign", "collection points", "collection a=b", "bad collection name"},
@@ -16282,32 +16686,168 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
      "",
      "argument r must be a finite number",
      nullptr},
-    {"unknown mode", "tracks.select_circle", {{"cx", "1"}, {"cy", "2"}, {"mode", "ADD"}, {"r", "5"}},
+    {"unknown mode 'ADD'", "tracks.select_circle", {{"cx", "1"}, {"cy", "2"}, {"mode", "ADD"}, {"r", "5"}},
      R"DOC(dino8-editor-document 1
 setting keep=7
 collection tracks active=0 next=24
-item id=1 name=C1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6 a=0 b=0
+item id=1 name=C1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6 a=0 b=0
 item id=2 name=C2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6.5 a=0 b=0
 item id=3 name=C3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7 a=0 b=0
-item id=4 name=C4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7.5 a=0 b=0
+item id=4 name=C4 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7.5 a=0 b=0
 item id=5 name=C5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4 y=2 a=0 b=0
-item id=6 name=C6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4.5 y=2 a=0 b=0
+item id=6 name=C6 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4.5 y=2 a=0 b=0
 item id=7 name=C7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0
 item id=8 name=C8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=6 y=3 a=0 b=0
-item id=9 name=C9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=3 y=4 a=0 b=0
-item id=10 name=C10 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.003 y=6.004 a=0 b=0
+item id=9 name=C9 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=3 y=4 a=0 b=0
+item id=10 name=C10 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.003 y=6.004 a=0 b=0
 item id=11 name=C11 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=6.005 y=2 a=0 b=0
-item id=12 name=C12 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4.005 y=2 a=0 b=0
+item id=12 name=C12 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4.005 y=2 a=0 b=0
 item id=13 name=C13 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7.005 a=0 b=0
-item id=14 name=C14 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=-3.005 a=0 b=0
+item id=14 name=C14 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=-3.005 a=0 b=0
 item id=15 name=C15 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=3.997 y=5.996 a=0 b=0
-item id=16 name=C16 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=5.995 y=2 a=0 b=0
+item id=16 name=C16 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=5.995 y=2 a=0 b=0
 item id=17 name=C17 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-3.995 y=2 a=0 b=0
-item id=18 name=C18 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=6.995 a=0 b=0
+item id=18 name=C18 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=6.995 a=0 b=0
 item id=19 name=C19 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=-2.995 a=0 b=0
-item id=20 name=C20 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=6.002 y=2 a=0 b=0
+item id=20 name=C20 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=6.002 y=2 a=0 b=0
 item id=21 name=C21 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4.002 y=2 a=0 b=0
-item id=22 name=C22 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7.002 a=0 b=0
+item id=22 name=C22 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7.002 a=0 b=0
+item id=23 name=C23 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=-3.002 a=0 b=0
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
+)DOC",
+     "",
+     "unknown mode",
+     nullptr},
+    {"unknown mode ''", "tracks.select_circle", {{"cx", "1"}, {"cy", "2"}, {"mode", ""}, {"r", "5"}},
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection tracks active=0 next=24
+item id=1 name=C1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6 a=0 b=0
+item id=2 name=C2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6.5 a=0 b=0
+item id=3 name=C3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7 a=0 b=0
+item id=4 name=C4 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7.5 a=0 b=0
+item id=5 name=C5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4 y=2 a=0 b=0
+item id=6 name=C6 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4.5 y=2 a=0 b=0
+item id=7 name=C7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0
+item id=8 name=C8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=6 y=3 a=0 b=0
+item id=9 name=C9 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=3 y=4 a=0 b=0
+item id=10 name=C10 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.003 y=6.004 a=0 b=0
+item id=11 name=C11 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=6.005 y=2 a=0 b=0
+item id=12 name=C12 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4.005 y=2 a=0 b=0
+item id=13 name=C13 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7.005 a=0 b=0
+item id=14 name=C14 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=-3.005 a=0 b=0
+item id=15 name=C15 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=3.997 y=5.996 a=0 b=0
+item id=16 name=C16 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=5.995 y=2 a=0 b=0
+item id=17 name=C17 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-3.995 y=2 a=0 b=0
+item id=18 name=C18 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=6.995 a=0 b=0
+item id=19 name=C19 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=-2.995 a=0 b=0
+item id=20 name=C20 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=6.002 y=2 a=0 b=0
+item id=21 name=C21 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4.002 y=2 a=0 b=0
+item id=22 name=C22 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7.002 a=0 b=0
+item id=23 name=C23 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=-3.002 a=0 b=0
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
+)DOC",
+     "",
+     "unknown mode",
+     nullptr},
+    {"unknown mode 'extend'", "tracks.select_circle", {{"cx", "1"}, {"cy", "2"}, {"mode", "extend"}, {"r", "5"}},
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection tracks active=0 next=24
+item id=1 name=C1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6 a=0 b=0
+item id=2 name=C2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6.5 a=0 b=0
+item id=3 name=C3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7 a=0 b=0
+item id=4 name=C4 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7.5 a=0 b=0
+item id=5 name=C5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4 y=2 a=0 b=0
+item id=6 name=C6 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4.5 y=2 a=0 b=0
+item id=7 name=C7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0
+item id=8 name=C8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=6 y=3 a=0 b=0
+item id=9 name=C9 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=3 y=4 a=0 b=0
+item id=10 name=C10 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.003 y=6.004 a=0 b=0
+item id=11 name=C11 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=6.005 y=2 a=0 b=0
+item id=12 name=C12 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4.005 y=2 a=0 b=0
+item id=13 name=C13 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7.005 a=0 b=0
+item id=14 name=C14 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=-3.005 a=0 b=0
+item id=15 name=C15 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=3.997 y=5.996 a=0 b=0
+item id=16 name=C16 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=5.995 y=2 a=0 b=0
+item id=17 name=C17 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-3.995 y=2 a=0 b=0
+item id=18 name=C18 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=6.995 a=0 b=0
+item id=19 name=C19 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=-2.995 a=0 b=0
+item id=20 name=C20 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=6.002 y=2 a=0 b=0
+item id=21 name=C21 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4.002 y=2 a=0 b=0
+item id=22 name=C22 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7.002 a=0 b=0
+item id=23 name=C23 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=-3.002 a=0 b=0
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
+)DOC",
+     "",
+     "unknown mode",
+     nullptr},
+    {"unknown mode 'subtract'", "tracks.select_circle", {{"cx", "1"}, {"cy", "2"}, {"mode", "subtract"}, {"r", "5"}},
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection tracks active=0 next=24
+item id=1 name=C1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6 a=0 b=0
+item id=2 name=C2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6.5 a=0 b=0
+item id=3 name=C3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7 a=0 b=0
+item id=4 name=C4 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7.5 a=0 b=0
+item id=5 name=C5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4 y=2 a=0 b=0
+item id=6 name=C6 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4.5 y=2 a=0 b=0
+item id=7 name=C7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0
+item id=8 name=C8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=6 y=3 a=0 b=0
+item id=9 name=C9 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=3 y=4 a=0 b=0
+item id=10 name=C10 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.003 y=6.004 a=0 b=0
+item id=11 name=C11 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=6.005 y=2 a=0 b=0
+item id=12 name=C12 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4.005 y=2 a=0 b=0
+item id=13 name=C13 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7.005 a=0 b=0
+item id=14 name=C14 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=-3.005 a=0 b=0
+item id=15 name=C15 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=3.997 y=5.996 a=0 b=0
+item id=16 name=C16 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=5.995 y=2 a=0 b=0
+item id=17 name=C17 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-3.995 y=2 a=0 b=0
+item id=18 name=C18 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=6.995 a=0 b=0
+item id=19 name=C19 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=-2.995 a=0 b=0
+item id=20 name=C20 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=6.002 y=2 a=0 b=0
+item id=21 name=C21 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4.002 y=2 a=0 b=0
+item id=22 name=C22 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7.002 a=0 b=0
+item id=23 name=C23 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=-3.002 a=0 b=0
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
+)DOC",
+     "",
+     "unknown mode",
+     nullptr},
+    {"unknown mode 'SET '", "tracks.select_circle", {{"cx", "1"}, {"cy", "2"}, {"mode", "SET "}, {"r", "5"}},
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection tracks active=0 next=24
+item id=1 name=C1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6 a=0 b=0
+item id=2 name=C2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6.5 a=0 b=0
+item id=3 name=C3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7 a=0 b=0
+item id=4 name=C4 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7.5 a=0 b=0
+item id=5 name=C5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4 y=2 a=0 b=0
+item id=6 name=C6 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4.5 y=2 a=0 b=0
+item id=7 name=C7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0
+item id=8 name=C8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=6 y=3 a=0 b=0
+item id=9 name=C9 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=3 y=4 a=0 b=0
+item id=10 name=C10 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.003 y=6.004 a=0 b=0
+item id=11 name=C11 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=6.005 y=2 a=0 b=0
+item id=12 name=C12 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4.005 y=2 a=0 b=0
+item id=13 name=C13 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7.005 a=0 b=0
+item id=14 name=C14 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=-3.005 a=0 b=0
+item id=15 name=C15 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=3.997 y=5.996 a=0 b=0
+item id=16 name=C16 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=5.995 y=2 a=0 b=0
+item id=17 name=C17 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-3.995 y=2 a=0 b=0
+item id=18 name=C18 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=6.995 a=0 b=0
+item id=19 name=C19 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=-2.995 a=0 b=0
+item id=20 name=C20 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=6.002 y=2 a=0 b=0
+item id=21 name=C21 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4.002 y=2 a=0 b=0
+item id=22 name=C22 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7.002 a=0 b=0
 item id=23 name=C23 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=-3.002 a=0 b=0
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
@@ -16582,6 +17122,8 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
      {'e', "item tag = -1000000", " tag=0", " tag=-1000000", ""},
      {'r', "collection line repeated", "collection tracks active=0 next=24\n", "collection tracks active=0 next=24\ncollection tracks active=0 next=24\n", "bad collection name"},
      {'r', "collection line with an extra word", "collection tracks active=0 next=24", "collection tracks active=0 next=24 extra", "unknown line"},
+     {'r', "collection active keyword misspelt", "active=0", "actv=0", "unknown line"},
+     {'r', "collection next keyword misspelt", "next=24", "nxt=24", "unknown line"},
      {'r', "collection words swapped", " active=0 next=24", " next=24 active=0", "unknown line"},
      {'r', "collection line with a double space", "collection tracks", "collection  tracks", "unknown line"},
      {'r', "collection name with an equals sign", "collection tracks", "collection a=b", "bad collection name"},
@@ -17389,32 +17931,168 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
      "",
      "argument r must be a finite number",
      nullptr},
-    {"unknown mode", "points.select_circle", {{"cx", "1"}, {"cy", "2"}, {"mode", "ADD"}, {"r", "5"}},
+    {"unknown mode 'ADD'", "points.select_circle", {{"cx", "1"}, {"cy", "2"}, {"mode", "ADD"}, {"r", "5"}},
      R"DOC(dino8-editor-document 1
 setting keep=7
 collection points active=0 next=24
-item id=1 name=C1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6 a=0 b=0
+item id=1 name=C1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6 a=0 b=0
 item id=2 name=C2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6.5 a=0 b=0
 item id=3 name=C3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7 a=0 b=0
-item id=4 name=C4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7.5 a=0 b=0
+item id=4 name=C4 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7.5 a=0 b=0
 item id=5 name=C5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4 y=2 a=0 b=0
-item id=6 name=C6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4.5 y=2 a=0 b=0
+item id=6 name=C6 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4.5 y=2 a=0 b=0
 item id=7 name=C7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0
 item id=8 name=C8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=6 y=3 a=0 b=0
-item id=9 name=C9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=3 y=4 a=0 b=0
-item id=10 name=C10 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.003 y=6.004 a=0 b=0
+item id=9 name=C9 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=3 y=4 a=0 b=0
+item id=10 name=C10 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.003 y=6.004 a=0 b=0
 item id=11 name=C11 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=6.005 y=2 a=0 b=0
-item id=12 name=C12 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4.005 y=2 a=0 b=0
+item id=12 name=C12 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4.005 y=2 a=0 b=0
 item id=13 name=C13 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7.005 a=0 b=0
-item id=14 name=C14 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=-3.005 a=0 b=0
+item id=14 name=C14 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=-3.005 a=0 b=0
 item id=15 name=C15 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=3.997 y=5.996 a=0 b=0
-item id=16 name=C16 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=5.995 y=2 a=0 b=0
+item id=16 name=C16 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=5.995 y=2 a=0 b=0
 item id=17 name=C17 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-3.995 y=2 a=0 b=0
-item id=18 name=C18 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=6.995 a=0 b=0
+item id=18 name=C18 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=6.995 a=0 b=0
 item id=19 name=C19 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=-2.995 a=0 b=0
-item id=20 name=C20 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=6.002 y=2 a=0 b=0
+item id=20 name=C20 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=6.002 y=2 a=0 b=0
 item id=21 name=C21 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4.002 y=2 a=0 b=0
-item id=22 name=C22 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7.002 a=0 b=0
+item id=22 name=C22 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7.002 a=0 b=0
+item id=23 name=C23 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=-3.002 a=0 b=0
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
+)DOC",
+     "",
+     "unknown mode",
+     nullptr},
+    {"unknown mode ''", "points.select_circle", {{"cx", "1"}, {"cy", "2"}, {"mode", ""}, {"r", "5"}},
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection points active=0 next=24
+item id=1 name=C1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6 a=0 b=0
+item id=2 name=C2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6.5 a=0 b=0
+item id=3 name=C3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7 a=0 b=0
+item id=4 name=C4 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7.5 a=0 b=0
+item id=5 name=C5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4 y=2 a=0 b=0
+item id=6 name=C6 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4.5 y=2 a=0 b=0
+item id=7 name=C7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0
+item id=8 name=C8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=6 y=3 a=0 b=0
+item id=9 name=C9 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=3 y=4 a=0 b=0
+item id=10 name=C10 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.003 y=6.004 a=0 b=0
+item id=11 name=C11 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=6.005 y=2 a=0 b=0
+item id=12 name=C12 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4.005 y=2 a=0 b=0
+item id=13 name=C13 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7.005 a=0 b=0
+item id=14 name=C14 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=-3.005 a=0 b=0
+item id=15 name=C15 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=3.997 y=5.996 a=0 b=0
+item id=16 name=C16 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=5.995 y=2 a=0 b=0
+item id=17 name=C17 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-3.995 y=2 a=0 b=0
+item id=18 name=C18 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=6.995 a=0 b=0
+item id=19 name=C19 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=-2.995 a=0 b=0
+item id=20 name=C20 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=6.002 y=2 a=0 b=0
+item id=21 name=C21 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4.002 y=2 a=0 b=0
+item id=22 name=C22 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7.002 a=0 b=0
+item id=23 name=C23 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=-3.002 a=0 b=0
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
+)DOC",
+     "",
+     "unknown mode",
+     nullptr},
+    {"unknown mode 'extend'", "points.select_circle", {{"cx", "1"}, {"cy", "2"}, {"mode", "extend"}, {"r", "5"}},
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection points active=0 next=24
+item id=1 name=C1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6 a=0 b=0
+item id=2 name=C2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6.5 a=0 b=0
+item id=3 name=C3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7 a=0 b=0
+item id=4 name=C4 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7.5 a=0 b=0
+item id=5 name=C5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4 y=2 a=0 b=0
+item id=6 name=C6 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4.5 y=2 a=0 b=0
+item id=7 name=C7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0
+item id=8 name=C8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=6 y=3 a=0 b=0
+item id=9 name=C9 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=3 y=4 a=0 b=0
+item id=10 name=C10 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.003 y=6.004 a=0 b=0
+item id=11 name=C11 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=6.005 y=2 a=0 b=0
+item id=12 name=C12 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4.005 y=2 a=0 b=0
+item id=13 name=C13 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7.005 a=0 b=0
+item id=14 name=C14 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=-3.005 a=0 b=0
+item id=15 name=C15 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=3.997 y=5.996 a=0 b=0
+item id=16 name=C16 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=5.995 y=2 a=0 b=0
+item id=17 name=C17 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-3.995 y=2 a=0 b=0
+item id=18 name=C18 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=6.995 a=0 b=0
+item id=19 name=C19 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=-2.995 a=0 b=0
+item id=20 name=C20 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=6.002 y=2 a=0 b=0
+item id=21 name=C21 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4.002 y=2 a=0 b=0
+item id=22 name=C22 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7.002 a=0 b=0
+item id=23 name=C23 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=-3.002 a=0 b=0
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
+)DOC",
+     "",
+     "unknown mode",
+     nullptr},
+    {"unknown mode 'subtract'", "points.select_circle", {{"cx", "1"}, {"cy", "2"}, {"mode", "subtract"}, {"r", "5"}},
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection points active=0 next=24
+item id=1 name=C1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6 a=0 b=0
+item id=2 name=C2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6.5 a=0 b=0
+item id=3 name=C3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7 a=0 b=0
+item id=4 name=C4 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7.5 a=0 b=0
+item id=5 name=C5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4 y=2 a=0 b=0
+item id=6 name=C6 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4.5 y=2 a=0 b=0
+item id=7 name=C7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0
+item id=8 name=C8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=6 y=3 a=0 b=0
+item id=9 name=C9 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=3 y=4 a=0 b=0
+item id=10 name=C10 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.003 y=6.004 a=0 b=0
+item id=11 name=C11 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=6.005 y=2 a=0 b=0
+item id=12 name=C12 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4.005 y=2 a=0 b=0
+item id=13 name=C13 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7.005 a=0 b=0
+item id=14 name=C14 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=-3.005 a=0 b=0
+item id=15 name=C15 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=3.997 y=5.996 a=0 b=0
+item id=16 name=C16 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=5.995 y=2 a=0 b=0
+item id=17 name=C17 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-3.995 y=2 a=0 b=0
+item id=18 name=C18 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=6.995 a=0 b=0
+item id=19 name=C19 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=-2.995 a=0 b=0
+item id=20 name=C20 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=6.002 y=2 a=0 b=0
+item id=21 name=C21 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4.002 y=2 a=0 b=0
+item id=22 name=C22 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7.002 a=0 b=0
+item id=23 name=C23 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=-3.002 a=0 b=0
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
+)DOC",
+     "",
+     "unknown mode",
+     nullptr},
+    {"unknown mode 'SET '", "points.select_circle", {{"cx", "1"}, {"cy", "2"}, {"mode", "SET "}, {"r", "5"}},
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection points active=0 next=24
+item id=1 name=C1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6 a=0 b=0
+item id=2 name=C2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6.5 a=0 b=0
+item id=3 name=C3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7 a=0 b=0
+item id=4 name=C4 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7.5 a=0 b=0
+item id=5 name=C5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4 y=2 a=0 b=0
+item id=6 name=C6 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4.5 y=2 a=0 b=0
+item id=7 name=C7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0
+item id=8 name=C8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=6 y=3 a=0 b=0
+item id=9 name=C9 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=3 y=4 a=0 b=0
+item id=10 name=C10 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.003 y=6.004 a=0 b=0
+item id=11 name=C11 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=6.005 y=2 a=0 b=0
+item id=12 name=C12 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4.005 y=2 a=0 b=0
+item id=13 name=C13 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7.005 a=0 b=0
+item id=14 name=C14 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=-3.005 a=0 b=0
+item id=15 name=C15 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=3.997 y=5.996 a=0 b=0
+item id=16 name=C16 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=5.995 y=2 a=0 b=0
+item id=17 name=C17 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-3.995 y=2 a=0 b=0
+item id=18 name=C18 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=6.995 a=0 b=0
+item id=19 name=C19 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=-2.995 a=0 b=0
+item id=20 name=C20 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=6.002 y=2 a=0 b=0
+item id=21 name=C21 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4.002 y=2 a=0 b=0
+item id=22 name=C22 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7.002 a=0 b=0
 item id=23 name=C23 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=-3.002 a=0 b=0
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
@@ -17689,6 +18367,8 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
      {'e', "item tag = -1000000", " tag=0", " tag=-1000000", ""},
      {'r', "collection line repeated", "collection points active=0 next=24\n", "collection points active=0 next=24\ncollection points active=0 next=24\n", "bad collection name"},
      {'r', "collection line with an extra word", "collection points active=0 next=24", "collection points active=0 next=24 extra", "unknown line"},
+     {'r', "collection active keyword misspelt", "active=0", "actv=0", "unknown line"},
+     {'r', "collection next keyword misspelt", "next=24", "nxt=24", "unknown line"},
      {'r', "collection words swapped", " active=0 next=24", " next=24 active=0", "unknown line"},
      {'r', "collection line with a double space", "collection points", "collection  points", "unknown line"},
      {'r', "collection name with an equals sign", "collection points", "collection a=b", "bad collection name"},
@@ -18212,21 +18892,109 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
      "",
      "argument points is missing",
      nullptr},
-    {"unknown mode", "tracks.select_lasso", {{"mode", "ADD"}, {"points", "0,0;4,0;4,4;0,4"}},
+    {"unknown mode 'ADD'", "tracks.select_lasso", {{"mode", "ADD"}, {"points", "0,0;4,0;4,4;0,4"}},
      R"DOC(dino8-editor-document 1
 setting keep=7
 collection tracks active=0 next=12
 item id=1 name=L1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=2 a=0 b=0
-item id=2 name=L2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=5 y=2 a=0 b=0
+item id=2 name=L2 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=5 y=2 a=0 b=0
 item id=3 name=L3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-1 y=2 a=0 b=0
-item id=4 name=L4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5 a=0 b=0
+item id=4 name=L4 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5 a=0 b=0
 item id=5 name=L5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=-1 a=0 b=0
 item id=6 name=L6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0 y=2 a=0 b=0
-item id=7 name=L7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=2 a=0 b=0
+item id=7 name=L7 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=2 a=0 b=0
 item id=8 name=L8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=0 a=0 b=0
-item id=9 name=L9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4 a=0 b=0
+item id=9 name=L9 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4 a=0 b=0
 item id=10 name=L10 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0 y=0 a=0 b=0
-item id=11 name=L11 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=4 a=0 b=0
+item id=11 name=L11 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=4 a=0 b=0
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
+)DOC",
+     "",
+     "unknown mode",
+     nullptr},
+    {"unknown mode ''", "tracks.select_lasso", {{"mode", ""}, {"points", "0,0;4,0;4,4;0,4"}},
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection tracks active=0 next=12
+item id=1 name=L1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=2 a=0 b=0
+item id=2 name=L2 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=5 y=2 a=0 b=0
+item id=3 name=L3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-1 y=2 a=0 b=0
+item id=4 name=L4 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5 a=0 b=0
+item id=5 name=L5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=-1 a=0 b=0
+item id=6 name=L6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0 y=2 a=0 b=0
+item id=7 name=L7 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=2 a=0 b=0
+item id=8 name=L8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=0 a=0 b=0
+item id=9 name=L9 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4 a=0 b=0
+item id=10 name=L10 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0 y=0 a=0 b=0
+item id=11 name=L11 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=4 a=0 b=0
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
+)DOC",
+     "",
+     "unknown mode",
+     nullptr},
+    {"unknown mode 'extend'", "tracks.select_lasso", {{"mode", "extend"}, {"points", "0,0;4,0;4,4;0,4"}},
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection tracks active=0 next=12
+item id=1 name=L1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=2 a=0 b=0
+item id=2 name=L2 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=5 y=2 a=0 b=0
+item id=3 name=L3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-1 y=2 a=0 b=0
+item id=4 name=L4 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5 a=0 b=0
+item id=5 name=L5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=-1 a=0 b=0
+item id=6 name=L6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0 y=2 a=0 b=0
+item id=7 name=L7 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=2 a=0 b=0
+item id=8 name=L8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=0 a=0 b=0
+item id=9 name=L9 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4 a=0 b=0
+item id=10 name=L10 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0 y=0 a=0 b=0
+item id=11 name=L11 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=4 a=0 b=0
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
+)DOC",
+     "",
+     "unknown mode",
+     nullptr},
+    {"unknown mode 'subtract'", "tracks.select_lasso", {{"mode", "subtract"}, {"points", "0,0;4,0;4,4;0,4"}},
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection tracks active=0 next=12
+item id=1 name=L1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=2 a=0 b=0
+item id=2 name=L2 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=5 y=2 a=0 b=0
+item id=3 name=L3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-1 y=2 a=0 b=0
+item id=4 name=L4 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5 a=0 b=0
+item id=5 name=L5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=-1 a=0 b=0
+item id=6 name=L6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0 y=2 a=0 b=0
+item id=7 name=L7 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=2 a=0 b=0
+item id=8 name=L8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=0 a=0 b=0
+item id=9 name=L9 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4 a=0 b=0
+item id=10 name=L10 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0 y=0 a=0 b=0
+item id=11 name=L11 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=4 a=0 b=0
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
+)DOC",
+     "",
+     "unknown mode",
+     nullptr},
+    {"unknown mode 'SET '", "tracks.select_lasso", {{"mode", "SET "}, {"points", "0,0;4,0;4,4;0,4"}},
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection tracks active=0 next=12
+item id=1 name=L1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=2 a=0 b=0
+item id=2 name=L2 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=5 y=2 a=0 b=0
+item id=3 name=L3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-1 y=2 a=0 b=0
+item id=4 name=L4 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5 a=0 b=0
+item id=5 name=L5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=-1 a=0 b=0
+item id=6 name=L6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0 y=2 a=0 b=0
+item id=7 name=L7 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=2 a=0 b=0
+item id=8 name=L8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=0 a=0 b=0
+item id=9 name=L9 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4 a=0 b=0
+item id=10 name=L10 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0 y=0 a=0 b=0
+item id=11 name=L11 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=4 a=0 b=0
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
@@ -18440,6 +19208,8 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
      {'e', "item tag = -1000000", " tag=0", " tag=-1000000", ""},
      {'r', "collection line repeated", "collection tracks active=0 next=12\n", "collection tracks active=0 next=12\ncollection tracks active=0 next=12\n", "bad collection name"},
      {'r', "collection line with an extra word", "collection tracks active=0 next=12", "collection tracks active=0 next=12 extra", "unknown line"},
+     {'r', "collection active keyword misspelt", "active=0", "actv=0", "unknown line"},
+     {'r', "collection next keyword misspelt", "next=12", "nxt=12", "unknown line"},
      {'r', "collection words swapped", " active=0 next=12", " next=12 active=0", "unknown line"},
      {'r', "collection line with a double space", "collection tracks", "collection  tracks", "unknown line"},
      {'r', "collection name with an equals sign", "collection tracks", "collection a=b", "bad collection name"},
@@ -18963,21 +19733,109 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
      "",
      "argument points is missing",
      nullptr},
-    {"unknown mode", "points.select_lasso", {{"mode", "ADD"}, {"points", "0,0;4,0;4,4;0,4"}},
+    {"unknown mode 'ADD'", "points.select_lasso", {{"mode", "ADD"}, {"points", "0,0;4,0;4,4;0,4"}},
      R"DOC(dino8-editor-document 1
 setting keep=7
 collection points active=0 next=12
 item id=1 name=L1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=2 a=0 b=0
-item id=2 name=L2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=5 y=2 a=0 b=0
+item id=2 name=L2 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=5 y=2 a=0 b=0
 item id=3 name=L3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-1 y=2 a=0 b=0
-item id=4 name=L4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5 a=0 b=0
+item id=4 name=L4 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5 a=0 b=0
 item id=5 name=L5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=-1 a=0 b=0
 item id=6 name=L6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0 y=2 a=0 b=0
-item id=7 name=L7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=2 a=0 b=0
+item id=7 name=L7 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=2 a=0 b=0
 item id=8 name=L8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=0 a=0 b=0
-item id=9 name=L9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4 a=0 b=0
+item id=9 name=L9 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4 a=0 b=0
 item id=10 name=L10 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0 y=0 a=0 b=0
-item id=11 name=L11 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=4 a=0 b=0
+item id=11 name=L11 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=4 a=0 b=0
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
+)DOC",
+     "",
+     "unknown mode",
+     nullptr},
+    {"unknown mode ''", "points.select_lasso", {{"mode", ""}, {"points", "0,0;4,0;4,4;0,4"}},
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection points active=0 next=12
+item id=1 name=L1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=2 a=0 b=0
+item id=2 name=L2 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=5 y=2 a=0 b=0
+item id=3 name=L3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-1 y=2 a=0 b=0
+item id=4 name=L4 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5 a=0 b=0
+item id=5 name=L5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=-1 a=0 b=0
+item id=6 name=L6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0 y=2 a=0 b=0
+item id=7 name=L7 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=2 a=0 b=0
+item id=8 name=L8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=0 a=0 b=0
+item id=9 name=L9 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4 a=0 b=0
+item id=10 name=L10 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0 y=0 a=0 b=0
+item id=11 name=L11 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=4 a=0 b=0
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
+)DOC",
+     "",
+     "unknown mode",
+     nullptr},
+    {"unknown mode 'extend'", "points.select_lasso", {{"mode", "extend"}, {"points", "0,0;4,0;4,4;0,4"}},
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection points active=0 next=12
+item id=1 name=L1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=2 a=0 b=0
+item id=2 name=L2 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=5 y=2 a=0 b=0
+item id=3 name=L3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-1 y=2 a=0 b=0
+item id=4 name=L4 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5 a=0 b=0
+item id=5 name=L5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=-1 a=0 b=0
+item id=6 name=L6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0 y=2 a=0 b=0
+item id=7 name=L7 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=2 a=0 b=0
+item id=8 name=L8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=0 a=0 b=0
+item id=9 name=L9 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4 a=0 b=0
+item id=10 name=L10 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0 y=0 a=0 b=0
+item id=11 name=L11 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=4 a=0 b=0
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
+)DOC",
+     "",
+     "unknown mode",
+     nullptr},
+    {"unknown mode 'subtract'", "points.select_lasso", {{"mode", "subtract"}, {"points", "0,0;4,0;4,4;0,4"}},
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection points active=0 next=12
+item id=1 name=L1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=2 a=0 b=0
+item id=2 name=L2 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=5 y=2 a=0 b=0
+item id=3 name=L3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-1 y=2 a=0 b=0
+item id=4 name=L4 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5 a=0 b=0
+item id=5 name=L5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=-1 a=0 b=0
+item id=6 name=L6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0 y=2 a=0 b=0
+item id=7 name=L7 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=2 a=0 b=0
+item id=8 name=L8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=0 a=0 b=0
+item id=9 name=L9 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4 a=0 b=0
+item id=10 name=L10 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0 y=0 a=0 b=0
+item id=11 name=L11 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=4 a=0 b=0
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
+)DOC",
+     "",
+     "unknown mode",
+     nullptr},
+    {"unknown mode 'SET '", "points.select_lasso", {{"mode", "SET "}, {"points", "0,0;4,0;4,4;0,4"}},
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection points active=0 next=12
+item id=1 name=L1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=2 a=0 b=0
+item id=2 name=L2 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=5 y=2 a=0 b=0
+item id=3 name=L3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-1 y=2 a=0 b=0
+item id=4 name=L4 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5 a=0 b=0
+item id=5 name=L5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=-1 a=0 b=0
+item id=6 name=L6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0 y=2 a=0 b=0
+item id=7 name=L7 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=2 a=0 b=0
+item id=8 name=L8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=0 a=0 b=0
+item id=9 name=L9 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4 a=0 b=0
+item id=10 name=L10 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0 y=0 a=0 b=0
+item id=11 name=L11 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=4 a=0 b=0
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
@@ -19191,6 +20049,8 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
      {'e', "item tag = -1000000", " tag=0", " tag=-1000000", ""},
      {'r', "collection line repeated", "collection points active=0 next=12\n", "collection points active=0 next=12\ncollection points active=0 next=12\n", "bad collection name"},
      {'r', "collection line with an extra word", "collection points active=0 next=12", "collection points active=0 next=12 extra", "unknown line"},
+     {'r', "collection active keyword misspelt", "active=0", "actv=0", "unknown line"},
+     {'r', "collection next keyword misspelt", "next=12", "nxt=12", "unknown line"},
      {'r', "collection words swapped", " active=0 next=12", " next=12 active=0", "unknown line"},
      {'r', "collection line with a double space", "collection points", "collection  points", "unknown line"},
      {'r', "collection name with an equals sign", "collection points", "collection a=b", "bad collection name"},
@@ -19514,6 +20374,8 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
      {'e', "item tag = -1000000", " tag=5", " tag=-1000000", ""},
      {'r', "collection line repeated", "collection strips active=4 next=6\n", "collection strips active=4 next=6\ncollection strips active=4 next=6\n", "bad collection name"},
      {'r', "collection line with an extra word", "collection strips active=4 next=6", "collection strips active=4 next=6 extra", "unknown line"},
+     {'r', "collection active keyword misspelt", "active=4", "actv=4", "unknown line"},
+     {'r', "collection next keyword misspelt", "next=6", "nxt=6", "unknown line"},
      {'r', "collection words swapped", " active=4 next=6", " next=6 active=4", "unknown line"},
      {'r', "collection line with a double space", "collection strips", "collection  strips", "unknown line"},
      {'r', "collection name with an equals sign", "collection strips", "collection a=b", "bad collection name"},
@@ -19802,6 +20664,8 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
      {'e', "item tag = -1000000", " tag=7", " tag=-1000000", ""},
      {'r', "collection line repeated", "collection layers active=0 next=6\n", "collection layers active=0 next=6\ncollection layers active=0 next=6\n", "bad collection name"},
      {'r', "collection line with an extra word", "collection layers active=0 next=6", "collection layers active=0 next=6 extra", "unknown line"},
+     {'r', "collection active keyword misspelt", "active=0", "actv=0", "unknown line"},
+     {'r', "collection next keyword misspelt", "next=6", "nxt=6", "unknown line"},
      {'r', "collection words swapped", " active=0 next=6", " next=6 active=0", "unknown line"},
      {'r', "collection line with a double space", "collection layers", "collection  layers", "unknown line"},
      {'r', "collection name with an equals sign", "collection layers", "collection a=b", "bad collection name"},
@@ -20125,6 +20989,8 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
      {'e', "item tag = -1000000", " tag=5", " tag=-1000000", ""},
      {'r', "collection line repeated", "collection tracks active=4 next=6\n", "collection tracks active=4 next=6\ncollection tracks active=4 next=6\n", "bad collection name"},
      {'r', "collection line with an extra word", "collection tracks active=4 next=6", "collection tracks active=4 next=6 extra", "unknown line"},
+     {'r', "collection active keyword misspelt", "active=4", "actv=4", "unknown line"},
+     {'r', "collection next keyword misspelt", "next=6", "nxt=6", "unknown line"},
      {'r', "collection words swapped", " active=4 next=6", " next=6 active=4", "unknown line"},
      {'r', "collection line with a double space", "collection tracks", "collection  tracks", "unknown line"},
      {'r', "collection name with an equals sign", "collection tracks", "collection a=b", "bad collection name"},
@@ -20448,6 +21314,8 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
      {'e', "item tag = -1000000", " tag=5", " tag=-1000000", ""},
      {'r', "collection line repeated", "collection markers active=4 next=6\n", "collection markers active=4 next=6\ncollection markers active=4 next=6\n", "bad collection name"},
      {'r', "collection line with an extra word", "collection markers active=4 next=6", "collection markers active=4 next=6 extra", "unknown line"},
+     {'r', "collection active keyword misspelt", "active=4", "actv=4", "unknown line"},
+     {'r', "collection next keyword misspelt", "next=6", "nxt=6", "unknown line"},
      {'r', "collection words swapped", " active=4 next=6", " next=6 active=4", "unknown line"},
      {'r', "collection line with a double space", "collection markers", "collection  markers", "unknown line"},
      {'r', "collection name with an equals sign", "collection markers", "collection a=b", "bad collection name"},
@@ -20771,6 +21639,8 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
      {'e', "item tag = -1000000", " tag=1", " tag=-1000000", ""},
      {'r', "collection line repeated", "collection points active=4 next=6\n", "collection points active=4 next=6\ncollection points active=4 next=6\n", "bad collection name"},
      {'r', "collection line with an extra word", "collection points active=4 next=6", "collection points active=4 next=6 extra", "unknown line"},
+     {'r', "collection active keyword misspelt", "active=4", "actv=4", "unknown line"},
+     {'r', "collection next keyword misspelt", "next=6", "nxt=6", "unknown line"},
      {'r', "collection words swapped", " active=4 next=6", " next=6 active=4", "unknown line"},
      {'r', "collection line with a double space", "collection points", "collection  points", "unknown line"},
      {'r', "collection name with an equals sign", "collection points", "collection a=b", "bad collection name"},
@@ -21150,6 +22020,30 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
      "",
      "a name must not be empty or hold a space or an equals sign",
      nullptr},
+    {"bad name 'line\\nbreak'", "strips.add_scene", {{"name", "line\nbreak"}},
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection strips active=0 next=2
+item id=1 name=Q1 sel=0 hid=1 lock=1 mute=0 group=1 kind=1 tag=4 x=-3 y=1 a=6 b=6
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
+)DOC",
+     "",
+     "a name must not be empty or hold a space or an equals sign",
+     nullptr},
+    {"bad name '\\n'", "strips.add_scene", {{"name", "\n"}},
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection strips active=0 next=2
+item id=1 name=Q1 sel=0 hid=0 lock=1 mute=0 group=1 kind=3 tag=7 x=0 y=3 a=17 b=3
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
+)DOC",
+     "",
+     "a name must not be empty or hold a space or an equals sign",
+     nullptr},
     {"absent collection: bad kind '16'", "strips.add_scene", {{"kind", "16"}},
      R"DOC(dino8-editor-document 1
 setting keep=7
@@ -21313,6 +22207,8 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
      {'e', "item tag = -1000000", " tag=8", " tag=-1000000", ""},
      {'r', "collection line repeated", "collection strips active=4 next=5\n", "collection strips active=4 next=5\ncollection strips active=4 next=5\n", "bad collection name"},
      {'r', "collection line with an extra word", "collection strips active=4 next=5", "collection strips active=4 next=5 extra", "unknown line"},
+     {'r', "collection active keyword misspelt", "active=4", "actv=4", "unknown line"},
+     {'r', "collection next keyword misspelt", "next=5", "nxt=5", "unknown line"},
      {'r', "collection words swapped", " active=4 next=5", " next=5 active=4", "unknown line"},
      {'r', "collection line with a double space", "collection strips", "collection  strips", "unknown line"},
      {'r', "collection name with an equals sign", "collection strips", "collection a=b", "bad collection name"},
@@ -21692,6 +22588,30 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
      "",
      "a name must not be empty or hold a space or an equals sign",
      nullptr},
+    {"bad name 'line\\nbreak'", "strips.add_movie", {{"name", "line\nbreak"}},
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection strips active=0 next=2
+item id=1 name=Q1 sel=0 hid=1 lock=0 mute=1 group=2 kind=1 tag=6 x=4 y=5 a=16 b=2
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
+)DOC",
+     "",
+     "a name must not be empty or hold a space or an equals sign",
+     nullptr},
+    {"bad name '\\n'", "strips.add_movie", {{"name", "\n"}},
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection strips active=0 next=2
+item id=1 name=Q1 sel=0 hid=0 lock=1 mute=1 group=2 kind=0 tag=7 x=6 y=5 a=10 b=8
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
+)DOC",
+     "",
+     "a name must not be empty or hold a space or an equals sign",
+     nullptr},
     {"absent collection: bad kind '16'", "strips.add_movie", {{"kind", "16"}},
      R"DOC(dino8-editor-document 1
 setting keep=7
@@ -21855,6 +22775,8 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
      {'e', "item tag = -1000000", " tag=9", " tag=-1000000", ""},
      {'r', "collection line repeated", "collection strips active=4 next=5\n", "collection strips active=4 next=5\ncollection strips active=4 next=5\n", "bad collection name"},
      {'r', "collection line with an extra word", "collection strips active=4 next=5", "collection strips active=4 next=5 extra", "unknown line"},
+     {'r', "collection active keyword misspelt", "active=4", "actv=4", "unknown line"},
+     {'r', "collection next keyword misspelt", "next=5", "nxt=5", "unknown line"},
      {'r', "collection words swapped", " active=4 next=5", " next=5 active=4", "unknown line"},
      {'r', "collection line with a double space", "collection strips", "collection  strips", "unknown line"},
      {'r', "collection name with an equals sign", "collection strips", "collection a=b", "bad collection name"},
@@ -22234,6 +23156,30 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
      "",
      "a name must not be empty or hold a space or an equals sign",
      nullptr},
+    {"bad name 'line\\nbreak'", "layers.add", {{"name", "line\nbreak"}},
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection layers active=0 next=2
+item id=1 name=Q1 sel=0 hid=1 lock=1 mute=1 group=1 kind=2 tag=0 x=3 y=-3 a=2 b=7
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
+)DOC",
+     "",
+     "a name must not be empty or hold a space or an equals sign",
+     nullptr},
+    {"bad name '\\n'", "layers.add", {{"name", "\n"}},
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection layers active=0 next=2
+item id=1 name=Q1 sel=0 hid=1 lock=0 mute=0 group=3 kind=4 tag=0 x=2 y=-3 a=3 b=1
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
+)DOC",
+     "",
+     "a name must not be empty or hold a space or an equals sign",
+     nullptr},
     {"absent collection: bad kind '16'", "layers.add", {{"kind", "16"}},
      R"DOC(dino8-editor-document 1
 setting keep=7
@@ -22397,6 +23343,8 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
      {'e', "item tag = -1000000", " tag=1", " tag=-1000000", ""},
      {'r', "collection line repeated", "collection layers active=4 next=5\n", "collection layers active=4 next=5\ncollection layers active=4 next=5\n", "bad collection name"},
      {'r', "collection line with an extra word", "collection layers active=4 next=5", "collection layers active=4 next=5 extra", "unknown line"},
+     {'r', "collection active keyword misspelt", "active=4", "actv=4", "unknown line"},
+     {'r', "collection next keyword misspelt", "next=5", "nxt=5", "unknown line"},
      {'r', "collection words swapped", " active=4 next=5", " next=5 active=4", "unknown line"},
      {'r', "collection line with a double space", "collection layers", "collection  layers", "unknown line"},
      {'r', "collection name with an equals sign", "collection layers", "collection a=b", "bad collection name"},
@@ -22776,6 +23724,30 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
      "",
      "a name must not be empty or hold a space or an equals sign",
      nullptr},
+    {"bad name 'line\\nbreak'", "mask_layers.add", {{"name", "line\nbreak"}},
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection mask_layers active=0 next=2
+item id=1 name=Q1 sel=0 hid=1 lock=1 mute=0 group=1 kind=2 tag=9 x=-1 y=5 a=6 b=3
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
+)DOC",
+     "",
+     "a name must not be empty or hold a space or an equals sign",
+     nullptr},
+    {"bad name '\\n'", "mask_layers.add", {{"name", "\n"}},
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection mask_layers active=0 next=2
+item id=1 name=Q1 sel=0 hid=1 lock=1 mute=1 group=3 kind=4 tag=0 x=2 y=6 a=17 b=7
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
+)DOC",
+     "",
+     "a name must not be empty or hold a space or an equals sign",
+     nullptr},
     {"absent collection: bad kind '16'", "mask_layers.add", {{"kind", "16"}},
      R"DOC(dino8-editor-document 1
 setting keep=7
@@ -22939,6 +23911,8 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
      {'e', "item tag = -1000000", " tag=2", " tag=-1000000", ""},
      {'r', "collection line repeated", "collection mask_layers active=4 next=5\n", "collection mask_layers active=4 next=5\ncollection mask_layers active=4 next=5\n", "bad collection name"},
      {'r', "collection line with an extra word", "collection mask_layers active=4 next=5", "collection mask_layers active=4 next=5 extra", "unknown line"},
+     {'r', "collection active keyword misspelt", "active=4", "actv=4", "unknown line"},
+     {'r', "collection next keyword misspelt", "next=5", "nxt=5", "unknown line"},
      {'r', "collection words swapped", " active=4 next=5", " next=5 active=4", "unknown line"},
      {'r', "collection line with a double space", "collection mask_layers", "collection  mask_layers", "unknown line"},
      {'r', "collection name with an equals sign", "collection mask_layers", "collection a=b", "bad collection name"},
@@ -23318,6 +24292,30 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
      "",
      "a name must not be empty or hold a space or an equals sign",
      nullptr},
+    {"bad name 'line\\nbreak'", "annotations.add", {{"name", "line\nbreak"}},
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection annotations active=0 next=2
+item id=1 name=Q1 sel=0 hid=0 lock=0 mute=1 group=0 kind=1 tag=8 x=-2 y=2 a=2 b=4
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
+)DOC",
+     "",
+     "a name must not be empty or hold a space or an equals sign",
+     nullptr},
+    {"bad name '\\n'", "annotations.add", {{"name", "\n"}},
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection annotations active=0 next=2
+item id=1 name=Q1 sel=0 hid=0 lock=1 mute=0 group=0 kind=0 tag=4 x=-2 y=-2 a=16 b=3
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
+)DOC",
+     "",
+     "a name must not be empty or hold a space or an equals sign",
+     nullptr},
     {"absent collection: bad kind '16'", "annotations.add", {{"kind", "16"}},
      R"DOC(dino8-editor-document 1
 setting keep=7
@@ -23481,6 +24479,8 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
      {'e', "item tag = -1000000", " tag=3", " tag=-1000000", ""},
      {'r', "collection line repeated", "collection annotations active=4 next=5\n", "collection annotations active=4 next=5\ncollection annotations active=4 next=5\n", "bad collection name"},
      {'r', "collection line with an extra word", "collection annotations active=4 next=5", "collection annotations active=4 next=5 extra", "unknown line"},
+     {'r', "collection active keyword misspelt", "active=4", "actv=4", "unknown line"},
+     {'r', "collection next keyword misspelt", "next=5", "nxt=5", "unknown line"},
      {'r', "collection words swapped", " active=4 next=5", " next=5 active=4", "unknown line"},
      {'r', "collection line with a double space", "collection annotations", "collection  annotations", "unknown line"},
      {'r', "collection name with an equals sign", "collection annotations", "collection a=b", "bad collection name"},
@@ -23814,6 +24814,8 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
      {'e', "item tag = -1000000", " tag=7", " tag=-1000000", ""},
      {'r', "collection line repeated", "collection strips active=6 next=7\n", "collection strips active=6 next=7\ncollection strips active=6 next=7\n", "bad collection name"},
      {'r', "collection line with an extra word", "collection strips active=6 next=7", "collection strips active=6 next=7 extra", "unknown line"},
+     {'r', "collection active keyword misspelt", "active=6", "actv=6", "unknown line"},
+     {'r', "collection next keyword misspelt", "next=7", "nxt=7", "unknown line"},
      {'r', "collection words swapped", " active=6 next=7", " next=7 active=6", "unknown line"},
      {'r', "collection line with a double space", "collection strips", "collection  strips", "unknown line"},
      {'r', "collection name with an equals sign", "collection strips", "collection a=b", "bad collection name"},
@@ -24147,6 +25149,8 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
      {'e', "item tag = -1000000", " tag=4", " tag=-1000000", ""},
      {'r', "collection line repeated", "collection splines active=6 next=7\n", "collection splines active=6 next=7\ncollection splines active=6 next=7\n", "bad collection name"},
      {'r', "collection line with an extra word", "collection splines active=6 next=7", "collection splines active=6 next=7 extra", "unknown line"},
+     {'r', "collection active keyword misspelt", "active=6", "actv=6", "unknown line"},
+     {'r', "collection next keyword misspelt", "next=7", "nxt=7", "unknown line"},
      {'r', "collection words swapped", " active=6 next=7", " next=7 active=6", "unknown line"},
      {'r', "collection line with a double space", "collection splines", "collection  splines", "unknown line"},
      {'r', "collection name with an equals sign", "collection splines", "collection a=b", "bad collection name"},
@@ -24480,6 +25484,8 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
      {'e', "item tag = -1000000", " tag=0", " tag=-1000000", ""},
      {'r', "collection line repeated", "collection layers active=6 next=7\n", "collection layers active=6 next=7\ncollection layers active=6 next=7\n", "bad collection name"},
      {'r', "collection line with an extra word", "collection layers active=6 next=7", "collection layers active=6 next=7 extra", "unknown line"},
+     {'r', "collection active keyword misspelt", "active=6", "actv=6", "unknown line"},
+     {'r', "collection next keyword misspelt", "next=7", "nxt=7", "unknown line"},
      {'r', "collection words swapped", " active=6 next=7", " next=7 active=6", "unknown line"},
      {'r', "collection line with a double space", "collection layers", "collection  layers", "unknown line"},
      {'r', "collection name with an equals sign", "collection layers", "collection a=b", "bad collection name"},
@@ -24925,6 +25931,8 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
      {'e', "item tag = -1000000", " tag=2", " tag=-1000000", ""},
      {'r', "collection line repeated", "collection layers active=2 next=5\n", "collection layers active=2 next=5\ncollection layers active=2 next=5\n", "bad collection name"},
      {'r', "collection line with an extra word", "collection layers active=2 next=5", "collection layers active=2 next=5 extra", "unknown line"},
+     {'r', "collection active keyword misspelt", "active=2", "actv=2", "unknown line"},
+     {'r', "collection next keyword misspelt", "next=5", "nxt=5", "unknown line"},
      {'r', "collection words swapped", " active=2 next=5", " next=5 active=2", "unknown line"},
      {'r', "collection line with a double space", "collection layers", "collection  layers", "unknown line"},
      {'r', "collection name with an equals sign", "collection layers", "collection a=b", "bad collection name"},
@@ -25370,6 +26378,8 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
      {'e', "item tag = -1000000", " tag=9", " tag=-1000000", ""},
      {'r', "collection line repeated", "collection mask_layers active=2 next=5\n", "collection mask_layers active=2 next=5\ncollection mask_layers active=2 next=5\n", "bad collection name"},
      {'r', "collection line with an extra word", "collection mask_layers active=2 next=5", "collection mask_layers active=2 next=5 extra", "unknown line"},
+     {'r', "collection active keyword misspelt", "active=2", "actv=2", "unknown line"},
+     {'r', "collection next keyword misspelt", "next=5", "nxt=5", "unknown line"},
      {'r', "collection words swapped", " active=2 next=5", " next=5 active=2", "unknown line"},
      {'r', "collection line with a double space", "collection mask_layers", "collection  mask_layers", "unknown line"},
      {'r', "collection name with an equals sign", "collection mask_layers", "collection a=b", "bad collection name"},
@@ -25729,6 +26739,8 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
      {'e', "item tag = -1000000", " tag=4", " tag=-1000000", ""},
      {'r', "collection line repeated", "collection splines active=0 next=8\n", "collection splines active=0 next=8\ncollection splines active=0 next=8\n", "bad collection name"},
      {'r', "collection line with an extra word", "collection splines active=0 next=8", "collection splines active=0 next=8 extra", "unknown line"},
+     {'r', "collection active keyword misspelt", "active=0", "actv=0", "unknown line"},
+     {'r', "collection next keyword misspelt", "next=8", "nxt=8", "unknown line"},
      {'r', "collection words swapped", " active=0 next=8", " next=8 active=0", "unknown line"},
      {'r', "collection line with a double space", "collection splines", "collection  splines", "unknown line"},
      {'r', "collection name with an equals sign", "collection splines", "collection a=b", "bad collection name"},
@@ -26231,6 +27243,8 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
      {'e', "item tag = -1000000", " tag=0", " tag=-1000000", ""},
      {'r', "collection line repeated", "collection strips active=0 next=6\n", "collection strips active=0 next=6\ncollection strips active=0 next=6\n", "bad collection name"},
      {'r', "collection line with an extra word", "collection strips active=0 next=6", "collection strips active=0 next=6 extra", "unknown line"},
+     {'r', "collection active keyword misspelt", "active=0", "actv=0", "unknown line"},
+     {'r', "collection next keyword misspelt", "next=6", "nxt=6", "unknown line"},
      {'r', "collection words swapped", " active=0 next=6", " next=6 active=0", "unknown line"},
      {'r', "collection line with a double space", "collection strips", "collection  strips", "unknown line"},
      {'r', "collection name with an equals sign", "collection strips", "collection a=b", "bad collection name"},
@@ -26674,6 +27688,8 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
      {'e', "item tag = -1000000", " tag=7", " tag=-1000000", ""},
      {'r', "collection line repeated", "collection strokes active=0 next=6\n", "collection strokes active=0 next=6\ncollection strokes active=0 next=6\n", "bad collection name"},
      {'r', "collection line with an extra word", "collection strokes active=0 next=6", "collection strokes active=0 next=6 extra", "unknown line"},
+     {'r', "collection active keyword misspelt", "active=0", "actv=0", "unknown line"},
+     {'r', "collection next keyword misspelt", "next=6", "nxt=6", "unknown line"},
      {'r', "collection words swapped", " active=0 next=6", " next=6 active=0", "unknown line"},
      {'r', "collection line with a double space", "collection strokes", "collection  strokes", "unknown line"},
      {'r', "collection name with an equals sign", "collection strokes", "collection a=b", "bad collection name"},
@@ -27439,6 +28455,8 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
      {'e', "item tag = -1000000", " tag=7", " tag=-1000000", ""},
      {'r', "collection line repeated", "collection strokes active=0 next=6\n", "collection strokes active=0 next=6\ncollection strokes active=0 next=6\n", "bad collection name"},
      {'r', "collection line with an extra word", "collection strokes active=0 next=6", "collection strokes active=0 next=6 extra", "unknown line"},
+     {'r', "collection active keyword misspelt", "active=0", "actv=0", "unknown line"},
+     {'r', "collection next keyword misspelt", "next=6", "nxt=6", "unknown line"},
      {'r', "collection words swapped", " active=0 next=6", " next=6 active=0", "unknown line"},
      {'r', "collection line with a double space", "collection strokes", "collection  strokes", "unknown line"},
      {'r', "collection name with an equals sign", "collection strokes", "collection a=b", "bad collection name"},
@@ -27989,6 +29007,8 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
      {'e', "item tag = -1000000", " tag=0", " tag=-1000000", ""},
      {'r', "collection line repeated", "collection strips active=0 next=5\n", "collection strips active=0 next=5\ncollection strips active=0 next=5\n", "bad collection name"},
      {'r', "collection line with an extra word", "collection strips active=0 next=5", "collection strips active=0 next=5 extra", "unknown line"},
+     {'r', "collection active keyword misspelt", "active=0", "actv=0", "unknown line"},
+     {'r', "collection next keyword misspelt", "next=5", "nxt=5", "unknown line"},
      {'r', "collection words swapped", " active=0 next=5", " next=5 active=0", "unknown line"},
      {'r', "collection line with a double space", "collection strips", "collection  strips", "unknown line"},
      {'r', "collection name with an equals sign", "collection strips", "collection a=b", "bad collection name"},
@@ -28869,6 +29889,8 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
      {'e', "item tag = -1000000", " tag=2", " tag=-1000000", ""},
      {'r', "collection line repeated", "collection strips active=0 next=5\n", "collection strips active=0 next=5\ncollection strips active=0 next=5\n", "bad collection name"},
      {'r', "collection line with an extra word", "collection strips active=0 next=5", "collection strips active=0 next=5 extra", "unknown line"},
+     {'r', "collection active keyword misspelt", "active=0", "actv=0", "unknown line"},
+     {'r', "collection next keyword misspelt", "next=5", "nxt=5", "unknown line"},
      {'r', "collection words swapped", " active=0 next=5", " next=5 active=0", "unknown line"},
      {'r', "collection line with a double space", "collection strips", "collection  strips", "unknown line"},
      {'r', "collection name with an equals sign", "collection strips", "collection a=b", "bad collection name"},
@@ -29165,6 +30187,8 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
      {'e', "item tag = -1000000", " tag=3", " tag=-1000000", ""},
      {'r', "collection line repeated", "collection strips active=0 next=5\n", "collection strips active=0 next=5\ncollection strips active=0 next=5\n", "bad collection name"},
      {'r', "collection line with an extra word", "collection strips active=0 next=5", "collection strips active=0 next=5 extra", "unknown line"},
+     {'r', "collection active keyword misspelt", "active=0", "actv=0", "unknown line"},
+     {'r', "collection next keyword misspelt", "next=5", "nxt=5", "unknown line"},
      {'r', "collection words swapped", " active=0 next=5", " next=5 active=0", "unknown line"},
      {'r', "collection line with a double space", "collection strips", "collection  strips", "unknown line"},
      {'r', "collection name with an equals sign", "collection strips", "collection a=b", "bad collection name"},

@@ -93,8 +93,7 @@ FLAGS = ("sel", "hid", "lock", "mute")
 
 
 def fmt(v):
-    s = "%.10g" % v
-    return "0" if s == "-0" else s
+    return "%.10g" % v
 
 
 def item(i, name=None, **kw):
@@ -480,7 +479,8 @@ def case_list(kind, coll, p, rng):
         add("a number with a trailing space", {"x0": "1 ", "y0": "2", "x1": "4", "y1": "5"}, mk(s0))
         add("infinite corner", {"x0": "1", "y0": "2", "x1": "inf", "y1": "5"}, mk(s0))
         add("not-a-number corner", {"x0": "1", "y0": "2", "x1": "4", "y1": "nan"}, mk(s0))
-        add("unknown mode", {"x0": "1", "y0": "2", "x1": "4", "y1": "5", "mode": "ADD"}, mk(s0))
+        for um in ("ADD", "", "extend", "subtract", "SET "):
+            add("unknown mode %r" % um, {"x0": "1", "y0": "2", "x1": "4", "y1": "5", "mode": um}, mk(s1))
     elif kind == "circle":
         pos = [(4, 6), (4, 6.5), (1, 7), (1, 7.5), (-4, 2), (-4.5, 2), (1, 2), (6, 3), (3, 4),
                (4.003, 6.004), (6.005, 2), (-4.005, 2), (1, 7.005), (1, -3.005), (3.997, 5.996), (5.995, 2), (-3.995, 2), (1, 6.995), (1, -2.995),
@@ -504,9 +504,10 @@ def case_list(kind, coll, p, rng):
             a = dict(base)
             del a[key]
             add("missing %s" % key, a, mk(s0))
-        b = dict(base)
-        b["mode"] = "ADD"
-        add("unknown mode", b, mk(s0))
+        for um in ("ADD", "", "extend", "subtract", "SET "):
+            b = dict(base)
+            b["mode"] = um
+            add("unknown mode %r" % um, b, mk(s1))
     elif kind == "lasso":
         sq = "0,0;4,0;4,4;0,4"
         pos = [(2, 2), (5, 2), (-1, 2), (2, 5), (2, -1), (0, 2), (4, 2), (2, 0), (2, 4), (0, 0), (4, 4)]
@@ -527,7 +528,8 @@ def case_list(kind, coll, p, rng):
         for bad, lab in (("0,0;4,0", "two points"), ("0,0;4,0;4", "a point with one number"), ("0,0;4,0;4,4,4", "a point with three numbers"), ("0,0;4,0;a,4", "a bad number"), ("0,0;4,0;4,inf", "an infinite number"), ("0,0;4,0;;4,4", "an empty point"), ("", "empty text")):
             add("refused: " + lab, {"points": bad}, mk(s0))
         add("points missing", {}, mk(s0))
-        add("unknown mode", {"points": sq, "mode": "ADD"}, mk(s0))
+        for um in ("ADD", "", "extend", "subtract", "SET "):
+            add("unknown mode %r" % um, {"points": sq, "mode": um}, mk(s1))
     elif kind == "remove":
         base = lambda sl: noisy(rng, len(sl), "R", list(sl))
         if p["scope"] == "selected":
@@ -559,7 +561,7 @@ def case_list(kind, coll, p, rng):
         add("name and kind arguments", {"name": "Both", "kind": "4"}, noisy(rng, 2, "Q", [0, 1]))
         for bad in ("16", "-1", "x", "1.5", ""):
             add("bad kind %r" % bad, {"kind": bad}, noisy(rng, 1, "Q", [0]))
-        for bad in ("", "a b", "a=b", "tab\tname"):
+        for bad in ("", "a b", "a=b", "tab\tname", "line\nbreak", "\n"):
             add("bad name %r" % bad, {"name": bad}, noisy(rng, 1, "Q", [0]))
     elif kind == "dup":
         add("one selected", {}, noisy(rng, 4, "D", [0, 1, 0, 0]), active=1)
@@ -663,7 +665,7 @@ def selfcheck():
     assert pnpoly([(0, 0), (6, 0), (6, 2), (2, 2), (2, 6), (0, 6)], 4, 4) is False
     assert pnpoly([(0, 0), (6, 0), (6, 2), (2, 2), (2, 6), (0, 6)], 1, 5) is True
     assert unique([item(1, "A"), item(2, "A.001")], "A") == "A.002"
-    assert fmt(-0.0) == "0" and fmt(0.125) == "0.125" and fmt(1e3) == "1000"
+    assert fmt(-0.0) == "-0" and fmt(0.125) == "0.125" and fmt(1e3) == "1000"
 
 
 # ------------------------------------------------------------------------------------------------------------------------------ rows
@@ -788,6 +790,8 @@ def edits(text):
         out.append(("e", "item %s = %s" % (key, good), " %s=%s" % (key, tok[key]), " %s=%s" % (key, good), ""))
     r("collection line repeated", H + "\n", H + "\n" + H + "\n", "bad collection name")
     r("collection line with an extra word", H, H + " extra", "unknown line")
+    r("collection active keyword misspelt", hact, "actv=" + hact.split("=", 1)[1], "unknown line")
+    r("collection next keyword misspelt", hnext, "nxt=" + hnext.split("=", 1)[1], "unknown line")
     r("collection words swapped", " %s %s" % (hact, hnext), " %s %s" % (hnext, hact), "unknown line")
     r("collection line with a double space", "collection " + hname, "collection  " + hname, "unknown line")
     r("collection name with an equals sign", "collection " + hname, "collection a=b", "bad collection name")
