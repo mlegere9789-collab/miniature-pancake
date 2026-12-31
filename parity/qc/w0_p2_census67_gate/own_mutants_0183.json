@@ -1,0 +1,34 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_tool_options.h",
+"line": 54,
+"original": "MkChoice(\"polyline.segment_kind\", {\"straight\", \"arc\", \"bezier\"}, \"straight\"),",
+"mutated": "MkChoice(\"polyline.segment_kind\", {\"straight\", \"arc\", \"bezier\"}, \"arc\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_tool_options.h",
+"line": 54,
+"original": "MkChoice(\"polyline.segment_kind\", {\"straight\", \"arc\", \"bezier\"}, \"straight\"),",
+"mutated": "MkChoice(\"polyline.segment_kindx\", {\"straight\", \"arc\", \"bezier\"}, \"straight\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_tool_options.h",
+"line": 54,
+"original": "MkChoice(\"polyline.segment_kind\", {\"straight\", \"arc\", \"bezier\"}, \"straight\"),",
+"mutated": "MkChoice(\"polyline.segment_kind\", {\"straightz\", \"arc\", \"bezier\"}, \"straight\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_tool_options.h",
+"line": 54,
+"original": "MkChoice(\"polyline.segment_kind\", {\"straight\", \"arc\", \"bezier\"}, \"straight\"),",
+"mutated": "MkChoice(\"polyline.segment_kind\", {\"straight\", \"arc\"}, \"straight\"),",
+"status": "killed",
+"round": "last word dropped"
+}
+]

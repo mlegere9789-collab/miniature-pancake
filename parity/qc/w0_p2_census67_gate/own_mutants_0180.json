@@ -1,0 +1,34 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_tool_options.h",
+"line": 52,
+"original": "MkChoice(\"arc.circle_method\", {\"three_points\", \"diameter\", \"center_radius\"}, \"center_radius\"),",
+"mutated": "MkChoice(\"arc.circle_method\", {\"three_points\", \"diameter\", \"center_radius\"}, \"three_points\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_tool_options.h",
+"line": 52,
+"original": "MkChoice(\"arc.circle_method\", {\"three_points\", \"diameter\", \"center_radius\"}, \"center_radius\"),",
+"mutated": "MkChoice(\"arc.circle_methodx\", {\"three_points\", \"diameter\", \"center_radius\"}, \"center_radius\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_tool_options.h",
+"line": 52,
+"original": "MkChoice(\"arc.circle_method\", {\"three_points\", \"diameter\", \"center_radius\"}, \"center_radius\"),",
+"mutated": "MkChoice(\"arc.circle_method\", {\"three_pointsz\", \"diameter\", \"center_radius\"}, \"center_radius\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_tool_options.h",
+"line": 52,
+"original": "MkChoice(\"arc.circle_method\", {\"three_points\", \"diameter\", \"center_radius\"}, \"center_radius\"),",
+"mutated": "MkChoice(\"arc.circle_method\", {\"diameter\", \"center_radius\"}, \"center_radius\"),",
+"status": "killed",
+"round": "last word dropped"
+}
+]

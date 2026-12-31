@@ -1,0 +1,50 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_tool_options.h",
+"line": 57,
+"original": "MkWhole(\"camera.set_frames\", 120, 2, 2000),",
+"mutated": "MkWhole(\"camera.set_frames\", 121, 2, 2000),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_tool_options.h",
+"line": 57,
+"original": "MkWhole(\"camera.set_frames\", 120, 2, 2000),",
+"mutated": "MkWhole(\"camera.set_framesx\", 120, 2, 2000),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_tool_options.h",
+"line": 57,
+"original": "MkWhole(\"camera.set_frames\", 120, 2, 2000),",
+"mutated": "MkWhole(\"camera.set_frames\", 120, 3, 2000),",
+"status": "killed",
+"round": "lower bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_tool_options.h",
+"line": 57,
+"original": "MkWhole(\"camera.set_frames\", 120, 2, 2000),",
+"mutated": "MkWhole(\"camera.set_frames\", 120, 1, 2000),",
+"status": "killed",
+"round": "lower bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_tool_options.h",
+"line": 57,
+"original": "MkWhole(\"camera.set_frames\", 120, 2, 2000),",
+"mutated": "MkWhole(\"camera.set_frames\", 120, 2, 2001),",
+"status": "killed",
+"round": "upper bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_tool_options.h",
+"line": 57,
+"original": "MkWhole(\"camera.set_frames\", 120, 2, 2000),",
+"mutated": "MkWhole(\"camera.set_frames\", 120, 2, 1999),",
+"status": "killed",
+"round": "upper bound lowered"
+}
+]

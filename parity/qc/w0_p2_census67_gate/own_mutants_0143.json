@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_tool_options.h",
+"line": 42,
+"original": "MkSwitch(\"curtainwall.allow_custom_frames\", true),",
+"mutated": "MkSwitch(\"curtainwall.allow_custom_frames\", false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_tool_options.h",
+"line": 42,
+"original": "MkSwitch(\"curtainwall.allow_custom_frames\", true),",
+"mutated": "MkSwitch(\"curtainwall.allow_custom_framesx\", true),",
+"status": "killed",
+"round": "key renamed"
+}
+]

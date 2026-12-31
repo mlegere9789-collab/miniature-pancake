@@ -1,0 +1,34 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_tool_options.h",
+"line": 66,
+"original": "MkChoice(\"story.visibility_mode\", {\"all\", \"current\", \"range\"}, \"all\"),",
+"mutated": "MkChoice(\"story.visibility_mode\", {\"all\", \"current\", \"range\"}, \"current\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_tool_options.h",
+"line": 66,
+"original": "MkChoice(\"story.visibility_mode\", {\"all\", \"current\", \"range\"}, \"all\"),",
+"mutated": "MkChoice(\"story.visibility_modex\", {\"all\", \"current\", \"range\"}, \"all\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_tool_options.h",
+"line": 66,
+"original": "MkChoice(\"story.visibility_mode\", {\"all\", \"current\", \"range\"}, \"all\"),",
+"mutated": "MkChoice(\"story.visibility_mode\", {\"allz\", \"current\", \"range\"}, \"all\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_tool_options.h",
+"line": 66,
+"original": "MkChoice(\"story.visibility_mode\", {\"all\", \"current\", \"range\"}, \"all\"),",
+"mutated": "MkChoice(\"story.visibility_mode\", {\"all\", \"current\"}, \"all\"),",
+"status": "killed",
+"round": "last word dropped"
+}
+]
