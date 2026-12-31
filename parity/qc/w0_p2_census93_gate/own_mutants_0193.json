@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/mep_analysis_settings_census93.h",
+"line": 30,
+"original": "ms::MkChoice(\"boundary.line_support\", {\"fixed\", \"pinned\", \"roller\", \"spring\"}, \"pinned\"),",
+"mutated": "ms::MkChoice(\"boundary.line_support\", {\"fixed\", \"pinned\", \"roller\", \"spring\"}, \"fixed\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/mep_analysis_settings_census93.h",
+"line": 30,
+"original": "ms::MkChoice(\"boundary.line_support\", {\"fixed\", \"pinned\", \"roller\", \"spring\"}, \"pinned\"),",
+"mutated": "ms::MkChoice(\"boundary.line_supportx\", {\"fixed\", \"pinned\", \"roller\", \"spring\"}, \"pinned\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/mep_analysis_settings_census93.h",
+"line": 30,
+"original": "ms::MkChoice(\"boundary.line_support\", {\"fixed\", \"pinned\", \"roller\", \"spring\"}, \"pinned\"),",
+"mutated": "ms::MkChoice(\"boundary.line_support\", {\"fixedz\", \"pinned\", \"roller\", \"spring\"}, \"pinned\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/mep_analysis_settings_census93.h",
+"line": 30,
+"original": "ms::MkChoice(\"boundary.line_support\", {\"fixed\", \"pinned\", \"roller\", \"spring\"}, \"pinned\"),",
+"mutated": "ms::MkChoice(\"boundary.line_support\", {\"fixed\", \"pinned\", \"roller\"}, \"pinned\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/mep_analysis_settings_census93.h",
+"line": 30,
+"original": "ms::MkChoice(\"boundary.line_support\", {\"fixed\", \"pinned\", \"roller\", \"spring\"}, \"pinned\"),",
+"mutated": "ms::MkChoice(\"boundary.line_support\", {\"fixed\", \"pinned\", \"roller\", \"spring\", \"zz\"}, \"pinned\"),",
+"status": "killed",
+"round": "word added"
+}
+]

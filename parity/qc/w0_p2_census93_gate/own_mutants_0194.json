@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/mep_analysis_settings_census93.h",
+"line": 31,
+"original": "ms::MkChoice(\"boundary.area_support\", {\"rigid\", \"elastic\", \"free\"}, \"rigid\"),",
+"mutated": "ms::MkChoice(\"boundary.area_support\", {\"rigid\", \"elastic\", \"free\"}, \"elastic\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/mep_analysis_settings_census93.h",
+"line": 31,
+"original": "ms::MkChoice(\"boundary.area_support\", {\"rigid\", \"elastic\", \"free\"}, \"rigid\"),",
+"mutated": "ms::MkChoice(\"boundary.area_supportx\", {\"rigid\", \"elastic\", \"free\"}, \"rigid\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/mep_analysis_settings_census93.h",
+"line": 31,
+"original": "ms::MkChoice(\"boundary.area_support\", {\"rigid\", \"elastic\", \"free\"}, \"rigid\"),",
+"mutated": "ms::MkChoice(\"boundary.area_support\", {\"rigidz\", \"elastic\", \"free\"}, \"rigid\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/mep_analysis_settings_census93.h",
+"line": 31,
+"original": "ms::MkChoice(\"boundary.area_support\", {\"rigid\", \"elastic\", \"free\"}, \"rigid\"),",
+"mutated": "ms::MkChoice(\"boundary.area_support\", {\"rigid\", \"elastic\"}, \"rigid\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/mep_analysis_settings_census93.h",
+"line": 31,
+"original": "ms::MkChoice(\"boundary.area_support\", {\"rigid\", \"elastic\", \"free\"}, \"rigid\"),",
+"mutated": "ms::MkChoice(\"boundary.area_support\", {\"rigid\", \"elastic\", \"free\", \"zz\"}, \"rigid\"),",
+"status": "killed",
+"round": "word added"
+}
+]

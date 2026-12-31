@@ -1,0 +1,29 @@
+[
+ {
+  "file": "dino8-kernel/include/dino8/kernel/censusninetytwo_outline.h",
+  "original": "context_.pop_back();",
+  "mutated": "(void)0;",
+  "why": "close leaves the context as it is",
+  "test": "extra::FamCensusNinetyTwoCloseContext",
+  "status": "killed",
+  "first_failing_check": "FAILED: D8-SKETCHUP-CENSUS-0029 [close_the_only_level#8 close] model text"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/censusninetytwo_outline.h",
+  "original": "context_.pop_back();",
+  "mutated": "context_.clear();",
+  "why": "close leaves every level at once",
+  "test": "extra::FamCensusNinetyTwoCloseContext",
+  "status": "killed",
+  "first_failing_check": "FAILED: D8-SKETCHUP-CENSUS-0029 [close_one_of_two_levels#9 close] model text"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/censusninetytwo_outline.h",
+  "original": "context_.pop_back();",
+  "mutated": "context_.erase(context_.begin());",
+  "why": "close leaves the outermost level instead of the innermost",
+  "test": "extra::FamCensusNinetyTwoCloseContext",
+  "status": "killed",
+  "first_failing_check": "FAILED: D8-SKETCHUP-CENSUS-0029 [close_one_of_two_levels#9 close] model text"
+ }
+]

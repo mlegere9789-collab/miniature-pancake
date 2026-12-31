@@ -1,0 +1,1105 @@
+{
+ "batch_id": "p2-census92",
+ "branch": "w0-p2-census92",
+ "scope_note": "These credits cover 14 SketchUp dynamic-component formula function rows and 15 SketchUp instance, outliner and edit-context rows; each is rewritten into a measurable clause set (declared function with value, count, type and domain behaviour; or an instance-model command with exact effect, refusals, undo and redo, save and reload) and pinned by tables from an independent Python model; none claims equality with the reference application.",
+ "claim_map": {
+  "file": "dino8-kernel/include/dino8/kernel/censusninetytwo_formula.h and censusninetytwo_outline.h",
+  "note": "Claimed code in two groups, every mutant the tool generates (--max-per-line 100, --max 3000, above the candidate count, nothing sampled out), at the branch tip. Group formula: the whole of censusninetytwo_formula.h from the Value type to the end of Call (lines 23-143, so the member defaults of Value at lines 24-26 are gated), including UpperAscii, Names, Declared, Arity, Refuse and Give. Group outline: the whole of censusninetytwo_outline.h from Reply to the end of Model (lines 25-454), including the parsers ParseReal and ParseId, GoodName, LowerAscii, Num, Dump, Load and every command. Survivors are labelled in survivors.json. The mutgate2 operators do not generate call-replacement mutants (pop_back() to clear() or to erase(begin()), a call deleted or swapped for another); that gap hid a weak close test in the first version of this batch, so own_mutants_censusninetytwo.py applies such mutants by hand (8 of them, own_mutants_<row>.json) for the rows 0029, 0132, 0420 and 0447.",
+  "tests_run": "all 29 tests of the family",
+  "groups": [
+   {
+    "gate": "parity/qc/w0_p2_census92_gate/formula.json",
+    "file": "dino8-kernel/include/dino8/kernel/censusninetytwo_formula.h",
+    "lines": "23-143",
+    "what": "the formula function table and Call",
+    "excluded": "nothing",
+    "rows": [
+     "D8-SKETCHUP-CENSUS-0437",
+     "D8-SKETCHUP-CENSUS-0438",
+     "D8-SKETCHUP-CENSUS-0439",
+     "D8-SKETCHUP-CENSUS-0440",
+     "D8-SKETCHUP-CENSUS-0441",
+     "D8-SKETCHUP-CENSUS-0442",
+     "D8-SKETCHUP-CENSUS-0443",
+     "D8-SKETCHUP-CENSUS-0444",
+     "D8-SKETCHUP-CENSUS-0445",
+     "D8-SKETCHUP-CENSUS-0446",
+     "D8-SKETCHUP-CENSUS-0447",
+     "D8-SKETCHUP-CENSUS-0448",
+     "D8-SKETCHUP-CENSUS-0449",
+     "D8-SKETCHUP-CENSUS-0450"
+    ]
+   },
+   {
+    "gate": "parity/qc/w0_p2_census92_gate/outline.json",
+    "file": "dino8-kernel/include/dino8/kernel/censusninetytwo_outline.h",
+    "lines": "25-454",
+    "what": "the instance tree model with its parsers, commands, undo journal and text save and load",
+    "excluded": "nothing",
+    "rows": [
+     "D8-SKETCHUP-CENSUS-0123",
+     "D8-SKETCHUP-CENSUS-0124",
+     "D8-SKETCHUP-CENSUS-0125",
+     "D8-SKETCHUP-CENSUS-0126",
+     "D8-SKETCHUP-CENSUS-0127",
+     "D8-SKETCHUP-CENSUS-0128",
+     "D8-SKETCHUP-CENSUS-0132",
+     "D8-SKETCHUP-CENSUS-0029",
+     "D8-SKETCHUP-CENSUS-0133",
+     "D8-SKETCHUP-CENSUS-0426",
+     "D8-SKETCHUP-CENSUS-0421",
+     "D8-SKETCHUP-CENSUS-0422",
+     "D8-SKETCHUP-CENSUS-0420",
+     "D8-SKETCHUP-CENSUS-0423",
+     "D8-SKETCHUP-CENSUS-0424"
+    ]
+   }
+  ]
+ },
+ "rows": [
+  {
+   "id": "D8-SKETCHUP-CENSUS-0437",
+   "tests": [
+    "extra::FamCensusNinetyTwoDcAcos"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the function is declared in the formula language (listed with the other declared functions in name order, found in any letter case) and gives the value of its definition for each table case, angles in degrees, within one part in 1e12 of the independent value"
+    },
+    {
+     "id": "c2",
+     "text": "the same call written in lower, mixed and upper case gives the same value, and a name that is not declared (such as SINH or a name with a blank) is refused with a message that starts with the name"
+    },
+    {
+     "id": "c3",
+     "text": "a call with the wrong number of arguments is refused with a message that starts with the function name"
+    },
+    {
+     "id": "c4",
+     "text": "an argument of the wrong type (text where a number is wanted, a number where text is wanted) or a number that is not finite is refused with a message that starts with the function name"
+    },
+    {
+     "id": "c5",
+     "text": "every argument outside the domain of the function is refused with a message that starts with the function name, and the arguments at the largest and smallest sizes the function accepts give their values"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census92_gate/formula.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-SKETCHUP-SPLITB-5868"
+   ]
+  },
+  {
+   "id": "D8-SKETCHUP-CENSUS-0438",
+   "tests": [
+    "extra::FamCensusNinetyTwoDcAsin"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the function is declared in the formula language (listed with the other declared functions in name order, found in any letter case) and gives the value of its definition for each table case, angles in degrees, within one part in 1e12 of the independent value"
+    },
+    {
+     "id": "c2",
+     "text": "the same call written in lower, mixed and upper case gives the same value, and a name that is not declared (such as SINH or a name with a blank) is refused with a message that starts with the name"
+    },
+    {
+     "id": "c3",
+     "text": "a call with the wrong number of arguments is refused with a message that starts with the function name"
+    },
+    {
+     "id": "c4",
+     "text": "an argument of the wrong type (text where a number is wanted, a number where text is wanted) or a number that is not finite is refused with a message that starts with the function name"
+    },
+    {
+     "id": "c5",
+     "text": "every argument outside the domain of the function is refused with a message that starts with the function name, and the arguments at the largest and smallest sizes the function accepts give their values"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census92_gate/formula.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-SKETCHUP-SPLITB-5869"
+   ]
+  },
+  {
+   "id": "D8-SKETCHUP-CENSUS-0439",
+   "tests": [
+    "extra::FamCensusNinetyTwoDcAtan"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the function is declared in the formula language (listed with the other declared functions in name order, found in any letter case) and gives the value of its definition for each table case, angles in degrees, within one part in 1e12 of the independent value"
+    },
+    {
+     "id": "c2",
+     "text": "the same call written in lower, mixed and upper case gives the same value, and a name that is not declared (such as SINH or a name with a blank) is refused with a message that starts with the name"
+    },
+    {
+     "id": "c3",
+     "text": "a call with the wrong number of arguments is refused with a message that starts with the function name"
+    },
+    {
+     "id": "c4",
+     "text": "an argument of the wrong type (text where a number is wanted, a number where text is wanted) or a number that is not finite is refused with a message that starts with the function name"
+    },
+    {
+     "id": "c5",
+     "text": "every argument outside the domain of the function is refused with a message that starts with the function name, and the arguments at the largest and smallest sizes the function accepts give their values"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census92_gate/formula.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-SKETCHUP-SPLITB-5870"
+   ]
+  },
+  {
+   "id": "D8-SKETCHUP-CENSUS-0440",
+   "tests": [
+    "extra::FamCensusNinetyTwoDcAtanTwo"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the function is declared in the formula language (listed with the other declared functions in name order, found in any letter case) and gives the value of its definition for each table case, angles in degrees, within one part in 1e12 of the independent value"
+    },
+    {
+     "id": "c2",
+     "text": "the same call written in lower, mixed and upper case gives the same value, and a name that is not declared (such as SINH or a name with a blank) is refused with a message that starts with the name"
+    },
+    {
+     "id": "c3",
+     "text": "a call with the wrong number of arguments is refused with a message that starts with the function name"
+    },
+    {
+     "id": "c4",
+     "text": "an argument of the wrong type (text where a number is wanted, a number where text is wanted) or a number that is not finite is refused with a message that starts with the function name"
+    },
+    {
+     "id": "c5",
+     "text": "every argument outside the domain of the function is refused with a message that starts with the function name, and the arguments at the largest and smallest sizes the function accepts give their values"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census92_gate/formula.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-SKETCHUP-SPLITB-5871"
+   ]
+  },
+  {
+   "id": "D8-SKETCHUP-CENSUS-0441",
+   "tests": [
+    "extra::FamCensusNinetyTwoDcCos"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the function is declared in the formula language (listed with the other declared functions in name order, found in any letter case) and gives the value of its definition for each table case, angles in degrees, within one part in 1e12 of the independent value"
+    },
+    {
+     "id": "c2",
+     "text": "the same call written in lower, mixed and upper case gives the same value, and a name that is not declared (such as SINH or a name with a blank) is refused with a message that starts with the name"
+    },
+    {
+     "id": "c3",
+     "text": "a call with the wrong number of arguments is refused with a message that starts with the function name"
+    },
+    {
+     "id": "c4",
+     "text": "an argument of the wrong type (text where a number is wanted, a number where text is wanted) or a number that is not finite is refused with a message that starts with the function name"
+    },
+    {
+     "id": "c5",
+     "text": "every argument outside the domain of the function is refused with a message that starts with the function name, and the arguments at the largest and smallest sizes the function accepts give their values"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census92_gate/formula.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-SKETCHUP-SPLITB-5872"
+   ]
+  },
+  {
+   "id": "D8-SKETCHUP-CENSUS-0442",
+   "tests": [
+    "extra::FamCensusNinetyTwoDcDegrees"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the function is declared in the formula language (listed with the other declared functions in name order, found in any letter case) and gives the value of its definition for each table case, angles in degrees, within one part in 1e12 of the independent value"
+    },
+    {
+     "id": "c2",
+     "text": "the same call written in lower, mixed and upper case gives the same value, and a name that is not declared (such as SINH or a name with a blank) is refused with a message that starts with the name"
+    },
+    {
+     "id": "c3",
+     "text": "a call with the wrong number of arguments is refused with a message that starts with the function name"
+    },
+    {
+     "id": "c4",
+     "text": "an argument of the wrong type (text where a number is wanted, a number where text is wanted) or a number that is not finite is refused with a message that starts with the function name"
+    },
+    {
+     "id": "c5",
+     "text": "every argument outside the domain of the function is refused with a message that starts with the function name, and the arguments at the largest and smallest sizes the function accepts give their values"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census92_gate/formula.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-SKETCHUP-SPLITB-5873"
+   ]
+  },
+  {
+   "id": "D8-SKETCHUP-CENSUS-0443",
+   "tests": [
+    "extra::FamCensusNinetyTwoDcLog"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the function is declared in the formula language (listed with the other declared functions in name order, found in any letter case) and gives the value of its definition for each table case, angles in degrees, within one part in 1e12 of the independent value"
+    },
+    {
+     "id": "c2",
+     "text": "the same call written in lower, mixed and upper case gives the same value, and a name that is not declared (such as SINH or a name with a blank) is refused with a message that starts with the name"
+    },
+    {
+     "id": "c3",
+     "text": "a call with the wrong number of arguments is refused with a message that starts with the function name"
+    },
+    {
+     "id": "c4",
+     "text": "an argument of the wrong type (text where a number is wanted, a number where text is wanted) or a number that is not finite is refused with a message that starts with the function name"
+    },
+    {
+     "id": "c5",
+     "text": "every argument outside the domain of the function is refused with a message that starts with the function name, and the arguments at the largest and smallest sizes the function accepts give their values"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census92_gate/formula.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-SKETCHUP-SPLITB-5874"
+   ]
+  },
+  {
+   "id": "D8-SKETCHUP-CENSUS-0444",
+   "tests": [
+    "extra::FamCensusNinetyTwoDcMax"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the function is declared in the formula language (listed with the other declared functions in name order, found in any letter case) and gives the value of its definition for each table case, angles in degrees, within one part in 1e12 of the independent value"
+    },
+    {
+     "id": "c2",
+     "text": "the same call written in lower, mixed and upper case gives the same value, and a name that is not declared (such as SINH or a name with a blank) is refused with a message that starts with the name"
+    },
+    {
+     "id": "c3",
+     "text": "a call with the wrong number of arguments is refused with a message that starts with the function name"
+    },
+    {
+     "id": "c4",
+     "text": "an argument of the wrong type (text where a number is wanted, a number where text is wanted) or a number that is not finite is refused with a message that starts with the function name"
+    },
+    {
+     "id": "c5",
+     "text": "every argument outside the domain of the function is refused with a message that starts with the function name, and the arguments at the largest and smallest sizes the function accepts give their values"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census92_gate/formula.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-SKETCHUP-SPLITB-5875"
+   ]
+  },
+  {
+   "id": "D8-SKETCHUP-CENSUS-0445",
+   "tests": [
+    "extra::FamCensusNinetyTwoDcMin"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the function is declared in the formula language (listed with the other declared functions in name order, found in any letter case) and gives the value of its definition for each table case, angles in degrees, within one part in 1e12 of the independent value"
+    },
+    {
+     "id": "c2",
+     "text": "the same call written in lower, mixed and upper case gives the same value, and a name that is not declared (such as SINH or a name with a blank) is refused with a message that starts with the name"
+    },
+    {
+     "id": "c3",
+     "text": "a call with the wrong number of arguments is refused with a message that starts with the function name"
+    },
+    {
+     "id": "c4",
+     "text": "an argument of the wrong type (text where a number is wanted, a number where text is wanted) or a number that is not finite is refused with a message that starts with the function name"
+    },
+    {
+     "id": "c5",
+     "text": "every argument outside the domain of the function is refused with a message that starts with the function name, and the arguments at the largest and smallest sizes the function accepts give their values"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census92_gate/formula.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-SKETCHUP-SPLITB-5876"
+   ]
+  },
+  {
+   "id": "D8-SKETCHUP-CENSUS-0446",
+   "tests": [
+    "extra::FamCensusNinetyTwoDcRadians"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the function is declared in the formula language (listed with the other declared functions in name order, found in any letter case) and gives the value of its definition for each table case, angles in degrees, within one part in 1e12 of the independent value"
+    },
+    {
+     "id": "c2",
+     "text": "the same call written in lower, mixed and upper case gives the same value, and a name that is not declared (such as SINH or a name with a blank) is refused with a message that starts with the name"
+    },
+    {
+     "id": "c3",
+     "text": "a call with the wrong number of arguments is refused with a message that starts with the function name"
+    },
+    {
+     "id": "c4",
+     "text": "an argument of the wrong type (text where a number is wanted, a number where text is wanted) or a number that is not finite is refused with a message that starts with the function name"
+    },
+    {
+     "id": "c5",
+     "text": "every argument outside the domain of the function is refused with a message that starts with the function name, and the arguments at the largest and smallest sizes the function accepts give their values"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census92_gate/formula.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-SKETCHUP-SPLITB-5877"
+   ]
+  },
+  {
+   "id": "D8-SKETCHUP-CENSUS-0447",
+   "tests": [
+    "extra::FamCensusNinetyTwoDcRight"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the function is declared in the formula language (listed with the other declared functions in name order, found in any letter case) and gives the value of its definition for each table case, angles in degrees, within one part in 1e12 of the independent value"
+    },
+    {
+     "id": "c2",
+     "text": "the same call written in lower, mixed and upper case gives the same value, and a name that is not declared (such as SINH or a name with a blank) is refused with a message that starts with the name"
+    },
+    {
+     "id": "c3",
+     "text": "a call with the wrong number of arguments is refused with a message that starts with the function name"
+    },
+    {
+     "id": "c4",
+     "text": "an argument of the wrong type (text where a number is wanted, a number where text is wanted) or a number that is not finite is refused with a message that starts with the function name"
+    },
+    {
+     "id": "c5",
+     "text": "every argument outside the domain of the function is refused with a message that starts with the function name, and the arguments at the largest and smallest sizes the function accepts give their values"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census92_gate/formula.json"
+   ],
+   "own_mutants": 1,
+   "own_killed": 1,
+   "split_rows": [
+    "D8-SKETCHUP-SPLITB-5878"
+   ]
+  },
+  {
+   "id": "D8-SKETCHUP-CENSUS-0448",
+   "tests": [
+    "extra::FamCensusNinetyTwoDcSin"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the function is declared in the formula language (listed with the other declared functions in name order, found in any letter case) and gives the value of its definition for each table case, angles in degrees, within one part in 1e12 of the independent value"
+    },
+    {
+     "id": "c2",
+     "text": "the same call written in lower, mixed and upper case gives the same value, and a name that is not declared (such as SINH or a name with a blank) is refused with a message that starts with the name"
+    },
+    {
+     "id": "c3",
+     "text": "a call with the wrong number of arguments is refused with a message that starts with the function name"
+    },
+    {
+     "id": "c4",
+     "text": "an argument of the wrong type (text where a number is wanted, a number where text is wanted) or a number that is not finite is refused with a message that starts with the function name"
+    },
+    {
+     "id": "c5",
+     "text": "every argument outside the domain of the function is refused with a message that starts with the function name, and the arguments at the largest and smallest sizes the function accepts give their values"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census92_gate/formula.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-SKETCHUP-SPLITB-5879"
+   ]
+  },
+  {
+   "id": "D8-SKETCHUP-CENSUS-0449",
+   "tests": [
+    "extra::FamCensusNinetyTwoDcTan"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the function is declared in the formula language (listed with the other declared functions in name order, found in any letter case) and gives the value of its definition for each table case, angles in degrees, within one part in 1e12 of the independent value"
+    },
+    {
+     "id": "c2",
+     "text": "the same call written in lower, mixed and upper case gives the same value, and a name that is not declared (such as SINH or a name with a blank) is refused with a message that starts with the name"
+    },
+    {
+     "id": "c3",
+     "text": "a call with the wrong number of arguments is refused with a message that starts with the function name"
+    },
+    {
+     "id": "c4",
+     "text": "an argument of the wrong type (text where a number is wanted, a number where text is wanted) or a number that is not finite is refused with a message that starts with the function name"
+    },
+    {
+     "id": "c5",
+     "text": "every argument outside the domain of the function is refused with a message that starts with the function name, and the arguments at the largest and smallest sizes the function accepts give their values"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census92_gate/formula.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-SKETCHUP-SPLITB-5880"
+   ]
+  },
+  {
+   "id": "D8-SKETCHUP-CENSUS-0450",
+   "tests": [
+    "extra::FamCensusNinetyTwoDcTrunc"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the function is declared in the formula language (listed with the other declared functions in name order, found in any letter case) and gives the value of its definition for each table case, angles in degrees, within one part in 1e12 of the independent value"
+    },
+    {
+     "id": "c2",
+     "text": "the same call written in lower, mixed and upper case gives the same value, and a name that is not declared (such as SINH or a name with a blank) is refused with a message that starts with the name"
+    },
+    {
+     "id": "c3",
+     "text": "a call with the wrong number of arguments is refused with a message that starts with the function name"
+    },
+    {
+     "id": "c4",
+     "text": "an argument of the wrong type (text where a number is wanted, a number where text is wanted) or a number that is not finite is refused with a message that starts with the function name"
+    },
+    {
+     "id": "c5",
+     "text": "every argument outside the domain of the function is refused with a message that starts with the function name, and the arguments at the largest and smallest sizes the function accepts give their values"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census92_gate/formula.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-SKETCHUP-SPLITB-5881"
+   ]
+  },
+  {
+   "id": "D8-SKETCHUP-CENSUS-0123",
+   "tests": [
+    "extra::FamCensusNinetyTwoFlipGroupRed"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "each effect script, run on a fresh model, gives for every step the declared reply and the exact model text (all nodes, flags, placements, local points and the edit context) of the independent reference model"
+    },
+    {
+     "id": "c2",
+     "text": "each refusal script ends in a refused command whose message starts with the command name, and the model text, the undo list and the redo list are exactly as before that command"
+    },
+    {
+     "id": "c3",
+     "text": "undo restores the model text of before the recorded command, redo applies it again, view commands add no undo entry, and a refused undo or redo changes nothing"
+    },
+    {
+     "id": "c4",
+     "text": "the model text written after each step of the effect scripts loads into a fresh model that writes the same text back, and holds the same edit context"
+    },
+    {
+     "id": "c5",
+     "text": "text that is not a model text (a missing field, a bad number, a bad id, a point with two numbers) is refused by load and leaves the model it was offered to unchanged"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census92_gate/outline.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-SKETCHUP-SPLITB-5882"
+   ]
+  },
+  {
+   "id": "D8-SKETCHUP-CENSUS-0124",
+   "tests": [
+    "extra::FamCensusNinetyTwoFlipGroupGreen"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "each effect script, run on a fresh model, gives for every step the declared reply and the exact model text (all nodes, flags, placements, local points and the edit context) of the independent reference model"
+    },
+    {
+     "id": "c2",
+     "text": "each refusal script ends in a refused command whose message starts with the command name, and the model text, the undo list and the redo list are exactly as before that command"
+    },
+    {
+     "id": "c3",
+     "text": "undo restores the model text of before the recorded command, redo applies it again, view commands add no undo entry, and a refused undo or redo changes nothing"
+    },
+    {
+     "id": "c4",
+     "text": "the model text written after each step of the effect scripts loads into a fresh model that writes the same text back, and holds the same edit context"
+    },
+    {
+     "id": "c5",
+     "text": "text that is not a model text (a missing field, a bad number, a bad id, a point with two numbers) is refused by load and leaves the model it was offered to unchanged"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census92_gate/outline.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-SKETCHUP-SPLITB-5883"
+   ]
+  },
+  {
+   "id": "D8-SKETCHUP-CENSUS-0125",
+   "tests": [
+    "extra::FamCensusNinetyTwoFlipGroupBlue"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "each effect script, run on a fresh model, gives for every step the declared reply and the exact model text (all nodes, flags, placements, local points and the edit context) of the independent reference model"
+    },
+    {
+     "id": "c2",
+     "text": "each refusal script ends in a refused command whose message starts with the command name, and the model text, the undo list and the redo list are exactly as before that command"
+    },
+    {
+     "id": "c3",
+     "text": "undo restores the model text of before the recorded command, redo applies it again, view commands add no undo entry, and a refused undo or redo changes nothing"
+    },
+    {
+     "id": "c4",
+     "text": "the model text written after each step of the effect scripts loads into a fresh model that writes the same text back, and holds the same edit context"
+    },
+    {
+     "id": "c5",
+     "text": "text that is not a model text (a missing field, a bad number, a bad id, a point with two numbers) is refused by load and leaves the model it was offered to unchanged"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census92_gate/outline.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-SKETCHUP-SPLITB-5884"
+   ]
+  },
+  {
+   "id": "D8-SKETCHUP-CENSUS-0126",
+   "tests": [
+    "extra::FamCensusNinetyTwoFlipComponentRed"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "each effect script, run on a fresh model, gives for every step the declared reply and the exact model text (all nodes, flags, placements, local points and the edit context) of the independent reference model"
+    },
+    {
+     "id": "c2",
+     "text": "each refusal script ends in a refused command whose message starts with the command name, and the model text, the undo list and the redo list are exactly as before that command"
+    },
+    {
+     "id": "c3",
+     "text": "undo restores the model text of before the recorded command, redo applies it again, view commands add no undo entry, and a refused undo or redo changes nothing"
+    },
+    {
+     "id": "c4",
+     "text": "the model text written after each step of the effect scripts loads into a fresh model that writes the same text back, and holds the same edit context"
+    },
+    {
+     "id": "c5",
+     "text": "text that is not a model text (a missing field, a bad number, a bad id, a point with two numbers) is refused by load and leaves the model it was offered to unchanged"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census92_gate/outline.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-SKETCHUP-SPLITB-5885"
+   ]
+  },
+  {
+   "id": "D8-SKETCHUP-CENSUS-0127",
+   "tests": [
+    "extra::FamCensusNinetyTwoFlipComponentGreen"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "each effect script, run on a fresh model, gives for every step the declared reply and the exact model text (all nodes, flags, placements, local points and the edit context) of the independent reference model"
+    },
+    {
+     "id": "c2",
+     "text": "each refusal script ends in a refused command whose message starts with the command name, and the model text, the undo list and the redo list are exactly as before that command"
+    },
+    {
+     "id": "c3",
+     "text": "undo restores the model text of before the recorded command, redo applies it again, view commands add no undo entry, and a refused undo or redo changes nothing"
+    },
+    {
+     "id": "c4",
+     "text": "the model text written after each step of the effect scripts loads into a fresh model that writes the same text back, and holds the same edit context"
+    },
+    {
+     "id": "c5",
+     "text": "text that is not a model text (a missing field, a bad number, a bad id, a point with two numbers) is refused by load and leaves the model it was offered to unchanged"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census92_gate/outline.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-SKETCHUP-SPLITB-5886"
+   ]
+  },
+  {
+   "id": "D8-SKETCHUP-CENSUS-0128",
+   "tests": [
+    "extra::FamCensusNinetyTwoFlipComponentBlue"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "each effect script, run on a fresh model, gives for every step the declared reply and the exact model text (all nodes, flags, placements, local points and the edit context) of the independent reference model"
+    },
+    {
+     "id": "c2",
+     "text": "each refusal script ends in a refused command whose message starts with the command name, and the model text, the undo list and the redo list are exactly as before that command"
+    },
+    {
+     "id": "c3",
+     "text": "undo restores the model text of before the recorded command, redo applies it again, view commands add no undo entry, and a refused undo or redo changes nothing"
+    },
+    {
+     "id": "c4",
+     "text": "the model text written after each step of the effect scripts loads into a fresh model that writes the same text back, and holds the same edit context"
+    },
+    {
+     "id": "c5",
+     "text": "text that is not a model text (a missing field, a bad number, a bad id, a point with two numbers) is refused by load and leaves the model it was offered to unchanged"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census92_gate/outline.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-SKETCHUP-SPLITB-5887"
+   ]
+  },
+  {
+   "id": "D8-SKETCHUP-CENSUS-0132",
+   "tests": [
+    "extra::FamCensusNinetyTwoEditComponent"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "each effect script, run on a fresh model, gives for every step the declared reply and the exact model text (all nodes, flags, placements, local points and the edit context) of the independent reference model"
+    },
+    {
+     "id": "c2",
+     "text": "each refusal script ends in a refused command whose message starts with the command name, and the model text, the undo list and the redo list are exactly as before that command"
+    },
+    {
+     "id": "c3",
+     "text": "undo restores the model text of before the recorded command, redo applies it again, view commands add no undo entry, and a refused undo or redo changes nothing"
+    },
+    {
+     "id": "c4",
+     "text": "the model text written after each step of the effect scripts loads into a fresh model that writes the same text back, and holds the same edit context"
+    },
+    {
+     "id": "c5",
+     "text": "text that is not a model text (a missing field, a bad number, a bad id, a point with two numbers) is refused by load and leaves the model it was offered to unchanged"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census92_gate/outline.json"
+   ],
+   "own_mutants": 1,
+   "own_killed": 1,
+   "split_rows": [
+    "D8-SKETCHUP-SPLITB-5888"
+   ]
+  },
+  {
+   "id": "D8-SKETCHUP-CENSUS-0029",
+   "tests": [
+    "extra::FamCensusNinetyTwoCloseContext"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "each effect script, run on a fresh model, gives for every step the declared reply and the exact model text (all nodes, flags, placements, local points and the edit context) of the independent reference model"
+    },
+    {
+     "id": "c2",
+     "text": "each refusal script ends in a refused command whose message starts with the command name, and the model text, the undo list and the redo list are exactly as before that command"
+    },
+    {
+     "id": "c3",
+     "text": "undo restores the model text of before the recorded command, redo applies it again, view commands add no undo entry, and a refused undo or redo changes nothing"
+    },
+    {
+     "id": "c4",
+     "text": "the model text written after each step of the effect scripts loads into a fresh model that writes the same text back, and holds the same edit context"
+    },
+    {
+     "id": "c5",
+     "text": "text that is not a model text (a missing field, a bad number, a bad id, a point with two numbers) is refused by load and leaves the model it was offered to unchanged"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census92_gate/outline.json"
+   ],
+   "own_mutants": 3,
+   "own_killed": 3,
+   "split_rows": [
+    "D8-SKETCHUP-SPLITB-5889"
+   ]
+  },
+  {
+   "id": "D8-SKETCHUP-CENSUS-0133",
+   "tests": [
+    "extra::FamCensusNinetyTwoChangeAxes"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "each effect script, run on a fresh model, gives for every step the declared reply and the exact model text (all nodes, flags, placements, local points and the edit context) of the independent reference model"
+    },
+    {
+     "id": "c2",
+     "text": "each refusal script ends in a refused command whose message starts with the command name, and the model text, the undo list and the redo list are exactly as before that command"
+    },
+    {
+     "id": "c3",
+     "text": "undo restores the model text of before the recorded command, redo applies it again, view commands add no undo entry, and a refused undo or redo changes nothing"
+    },
+    {
+     "id": "c4",
+     "text": "the model text written after each step of the effect scripts loads into a fresh model that writes the same text back, and holds the same edit context"
+    },
+    {
+     "id": "c5",
+     "text": "text that is not a model text (a missing field, a bad number, a bad id, a point with two numbers) is refused by load and leaves the model it was offered to unchanged"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census92_gate/outline.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-SKETCHUP-SPLITB-5890"
+   ]
+  },
+  {
+   "id": "D8-SKETCHUP-CENSUS-0426",
+   "tests": [
+    "extra::FamCensusNinetyTwoUnglue"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "each effect script, run on a fresh model, gives for every step the declared reply and the exact model text (all nodes, flags, placements, local points and the edit context) of the independent reference model"
+    },
+    {
+     "id": "c2",
+     "text": "each refusal script ends in a refused command whose message starts with the command name, and the model text, the undo list and the redo list are exactly as before that command"
+    },
+    {
+     "id": "c3",
+     "text": "undo restores the model text of before the recorded command, redo applies it again, view commands add no undo entry, and a refused undo or redo changes nothing"
+    },
+    {
+     "id": "c4",
+     "text": "the model text written after each step of the effect scripts loads into a fresh model that writes the same text back, and holds the same edit context"
+    },
+    {
+     "id": "c5",
+     "text": "text that is not a model text (a missing field, a bad number, a bad id, a point with two numbers) is refused by load and leaves the model it was offered to unchanged"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census92_gate/outline.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-SKETCHUP-SPLITB-5891"
+   ]
+  },
+  {
+   "id": "D8-SKETCHUP-CENSUS-0421",
+   "tests": [
+    "extra::FamCensusNinetyTwoOutlinerCollapseAll"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "each effect script, run on a fresh model, gives for every step the declared reply and the exact model text (all nodes, flags, placements, local points and the edit context) of the independent reference model"
+    },
+    {
+     "id": "c2",
+     "text": "each refusal script ends in a refused command whose message starts with the command name, and the model text, the undo list and the redo list are exactly as before that command"
+    },
+    {
+     "id": "c3",
+     "text": "undo restores the model text of before the recorded command, redo applies it again, view commands add no undo entry, and a refused undo or redo changes nothing"
+    },
+    {
+     "id": "c4",
+     "text": "the model text written after each step of the effect scripts loads into a fresh model that writes the same text back, and holds the same edit context"
+    },
+    {
+     "id": "c5",
+     "text": "text that is not a model text (a missing field, a bad number, a bad id, a point with two numbers) is refused by load and leaves the model it was offered to unchanged"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census92_gate/outline.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-SKETCHUP-SPLITB-5892"
+   ]
+  },
+  {
+   "id": "D8-SKETCHUP-CENSUS-0422",
+   "tests": [
+    "extra::FamCensusNinetyTwoOutlinerExpandAll"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "each effect script, run on a fresh model, gives for every step the declared reply and the exact model text (all nodes, flags, placements, local points and the edit context) of the independent reference model"
+    },
+    {
+     "id": "c2",
+     "text": "each refusal script ends in a refused command whose message starts with the command name, and the model text, the undo list and the redo list are exactly as before that command"
+    },
+    {
+     "id": "c3",
+     "text": "undo restores the model text of before the recorded command, redo applies it again, view commands add no undo entry, and a refused undo or redo changes nothing"
+    },
+    {
+     "id": "c4",
+     "text": "the model text written after each step of the effect scripts loads into a fresh model that writes the same text back, and holds the same edit context"
+    },
+    {
+     "id": "c5",
+     "text": "text that is not a model text (a missing field, a bad number, a bad id, a point with two numbers) is refused by load and leaves the model it was offered to unchanged"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census92_gate/outline.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-SKETCHUP-SPLITB-5893"
+   ]
+  },
+  {
+   "id": "D8-SKETCHUP-CENSUS-0420",
+   "tests": [
+    "extra::FamCensusNinetyTwoOutlinerFilter"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "each effect script, run on a fresh model, gives for every step the declared reply and the exact model text (all nodes, flags, placements, local points and the edit context) of the independent reference model"
+    },
+    {
+     "id": "c2",
+     "text": "each refusal script ends in a refused command whose message starts with the command name, and the model text, the undo list and the redo list are exactly as before that command"
+    },
+    {
+     "id": "c3",
+     "text": "undo restores the model text of before the recorded command, redo applies it again, view commands add no undo entry, and a refused undo or redo changes nothing"
+    },
+    {
+     "id": "c4",
+     "text": "the model text written after each step of the effect scripts loads into a fresh model that writes the same text back, and holds the same edit context"
+    },
+    {
+     "id": "c5",
+     "text": "text that is not a model text (a missing field, a bad number, a bad id, a point with two numbers) is refused by load and leaves the model it was offered to unchanged"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census92_gate/outline.json"
+   ],
+   "own_mutants": 3,
+   "own_killed": 3,
+   "split_rows": [
+    "D8-SKETCHUP-SPLITB-5894"
+   ]
+  },
+  {
+   "id": "D8-SKETCHUP-CENSUS-0423",
+   "tests": [
+    "extra::FamCensusNinetyTwoOutlinerVisibility"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "each effect script, run on a fresh model, gives for every step the declared reply and the exact model text (all nodes, flags, placements, local points and the edit context) of the independent reference model"
+    },
+    {
+     "id": "c2",
+     "text": "each refusal script ends in a refused command whose message starts with the command name, and the model text, the undo list and the redo list are exactly as before that command"
+    },
+    {
+     "id": "c3",
+     "text": "undo restores the model text of before the recorded command, redo applies it again, view commands add no undo entry, and a refused undo or redo changes nothing"
+    },
+    {
+     "id": "c4",
+     "text": "the model text written after each step of the effect scripts loads into a fresh model that writes the same text back, and holds the same edit context"
+    },
+    {
+     "id": "c5",
+     "text": "text that is not a model text (a missing field, a bad number, a bad id, a point with two numbers) is refused by load and leaves the model it was offered to unchanged"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census92_gate/outline.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-SKETCHUP-SPLITB-5895"
+   ]
+  },
+  {
+   "id": "D8-SKETCHUP-CENSUS-0424",
+   "tests": [
+    "extra::FamCensusNinetyTwoOutlinerLock"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "each effect script, run on a fresh model, gives for every step the declared reply and the exact model text (all nodes, flags, placements, local points and the edit context) of the independent reference model"
+    },
+    {
+     "id": "c2",
+     "text": "each refusal script ends in a refused command whose message starts with the command name, and the model text, the undo list and the redo list are exactly as before that command"
+    },
+    {
+     "id": "c3",
+     "text": "undo restores the model text of before the recorded command, redo applies it again, view commands add no undo entry, and a refused undo or redo changes nothing"
+    },
+    {
+     "id": "c4",
+     "text": "the model text written after each step of the effect scripts loads into a fresh model that writes the same text back, and holds the same edit context"
+    },
+    {
+     "id": "c5",
+     "text": "text that is not a model text (a missing field, a bad number, a bad id, a point with two numbers) is refused by load and leaves the model it was offered to unchanged"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census92_gate/outline.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-SKETCHUP-SPLITB-5896"
+   ]
+  }
+ ]
+}

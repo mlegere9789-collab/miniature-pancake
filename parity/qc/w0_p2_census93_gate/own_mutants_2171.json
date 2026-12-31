@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/mep_analysis_settings_census93.h",
+"line": 48,
+"original": "ms::MkChoice(\"structural.section_shape\", {\"i_shape\", \"channel\", \"angle\", \"tee\", \"rectangular_tube\", \"round_tube\", \"rectangle\", \"circle\"}, \"i_shape\"),",
+"mutated": "ms::MkChoice(\"structural.section_shape\", {\"i_shape\", \"channel\", \"angle\", \"tee\", \"rectangular_tube\", \"round_tube\", \"rectangle\", \"circle\"}, \"channel\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/mep_analysis_settings_census93.h",
+"line": 48,
+"original": "ms::MkChoice(\"structural.section_shape\", {\"i_shape\", \"channel\", \"angle\", \"tee\", \"rectangular_tube\", \"round_tube\", \"rectangle\", \"circle\"}, \"i_shape\"),",
+"mutated": "ms::MkChoice(\"structural.section_shapex\", {\"i_shape\", \"channel\", \"angle\", \"tee\", \"rectangular_tube\", \"round_tube\", \"rectangle\", \"circle\"}, \"i_shape\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/mep_analysis_settings_census93.h",
+"line": 48,
+"original": "ms::MkChoice(\"structural.section_shape\", {\"i_shape\", \"channel\", \"angle\", \"tee\", \"rectangular_tube\", \"round_tube\", \"rectangle\", \"circle\"}, \"i_shape\"),",
+"mutated": "ms::MkChoice(\"structural.section_shape\", {\"i_shapez\", \"channel\", \"angle\", \"tee\", \"rectangular_tube\", \"round_tube\", \"rectangle\", \"circle\"}, \"i_shape\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/mep_analysis_settings_census93.h",
+"line": 48,
+"original": "ms::MkChoice(\"structural.section_shape\", {\"i_shape\", \"channel\", \"angle\", \"tee\", \"rectangular_tube\", \"round_tube\", \"rectangle\", \"circle\"}, \"i_shape\"),",
+"mutated": "ms::MkChoice(\"structural.section_shape\", {\"i_shape\", \"channel\", \"angle\", \"tee\", \"rectangular_tube\", \"round_tube\", \"rectangle\"}, \"i_shape\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/mep_analysis_settings_census93.h",
+"line": 48,
+"original": "ms::MkChoice(\"structural.section_shape\", {\"i_shape\", \"channel\", \"angle\", \"tee\", \"rectangular_tube\", \"round_tube\", \"rectangle\", \"circle\"}, \"i_shape\"),",
+"mutated": "ms::MkChoice(\"structural.section_shape\", {\"i_shape\", \"channel\", \"angle\", \"tee\", \"rectangular_tube\", \"round_tube\", \"rectangle\", \"circle\", \"zz\"}, \"i_shape\"),",
+"status": "killed",
+"round": "word added"
+}
+]

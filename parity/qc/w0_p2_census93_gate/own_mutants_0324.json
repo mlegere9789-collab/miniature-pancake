@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/mep_analysis_settings_census93.h",
+"line": 76,
+"original": "ms::MkSwitch(\"cabletray.auto_fittings\", true),",
+"mutated": "ms::MkSwitch(\"cabletray.auto_fittings\", false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/mep_analysis_settings_census93.h",
+"line": 76,
+"original": "ms::MkSwitch(\"cabletray.auto_fittings\", true),",
+"mutated": "ms::MkSwitch(\"cabletray.auto_fittingsx\", true),",
+"status": "killed",
+"round": "key renamed"
+}
+]
