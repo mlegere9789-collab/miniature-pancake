@@ -99,3 +99,18 @@ Nothing here reaches the "at least 600 / 500 cases" target in golden form. The g
 
 * **Revit run status.** Not run. Auto mode blocked starting it because the first version of `run_revit.py` clicked through Revit's unsigned-add-in security prompt. That click is the owner's
   (OBSERVER_DECISIONS: credentials and security prompts stay with the owner). The script no longer touches the prompt. To run: `python run_revit.py out.jsonl`, then click "Always Load" once when Revit asks.
+
+## Session 3 (start over, per-tool audit)
+
+| Program | Items | Observed | Result |
+|---|---|---|---|
+| Archicad toolbox | 42 tools tried | 10 created elements (Wall, Column, Beam, Object, Lamp, Shell, Stair, Railing, CurtainWall, Morph) with every numeric built-in quantity recorded | 32 created nothing with plain clicks (slab, door, window, roof, zone, Viewpoint and Document tools: need a host, more clicks or a dialog); the last Document cell is a vendor sign-in prompt (cancelled, not entered) |
+| Archicad JSON commands | 73 | 48 ran, 0 errors, 25 not attempted (need ids of objects the sweep does not create) | see COVERAGE-archicad.md |
+| Archicad corpus | 25 golden + 15 re-observed identical | | |
+| SketchUp | 98 tools and commands listed | 0 | executable fails its signature check (HashMismatch); Defender removed an earlier copy; not run |
+| Revit | 61 items listed, 230-case corpus, add-in compiled | 0 | Revit 2026 started automatically and stops at Autodesk's sign-in screen; add-in security prompt also needs the owner; left open |
+| AutoCAD | 75 items listed, 193-case corpus | 0 | not installed |
+| Rhino 8 | 1,181 commands; 1,244 API-level cases | 1,244 (A 200, B 1,044) | A redo 200 of 200 identical to earlier golden; B two passes identical; commands are not audited one by one |
+| Enscape | 263 cases | 0 | needs the owner's four answers (licence, GPU, automation, export command) |
+
+Environment notes added: Rhino 8 can be driven fully automatically by typing `RunPythonScript` and the job path into its command line (`rhino/launch_rhino_job.py`); `RunScript` is wrong (it is the RhinoScript runner).

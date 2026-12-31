@@ -1,124 +1,124 @@
 # Coverage: revit (generated 2026-12-30)
 
-**0 of 61 items observed. Blocker: not yet run: needs the owner's one-time click on Revit's unsigned add-in prompt.**
+**0 of 61 items observed. Blocker: blocked: Revit stops at Autodesk's sign-in screen (credentials are the owner's); add-in prompt also needs the owner's click.**
 ## walls (10)
 
 | item | status |
 |---|---|
-| straight | not yet run: needs the owner's one-time click on Revit's unsigned add-in prompt |
-| arc | not yet run: needs the owner's one-time click on Revit's unsigned add-in prompt |
-| joins corner | not yet run: needs the owner's one-time click on Revit's unsigned add-in prompt |
-| joins T | not yet run: needs the owner's one-time click on Revit's unsigned add-in prompt |
-| joins cross | not yet run: needs the owner's one-time click on Revit's unsigned add-in prompt |
-| layers | not yet run: needs the owner's one-time click on Revit's unsigned add-in prompt |
-| openings | not yet run: needs the owner's one-time click on Revit's unsigned add-in prompt |
-| profile edit | not yet run: needs the owner's one-time click on Revit's unsigned add-in prompt |
-| attach top/base | not yet run: needs the owner's one-time click on Revit's unsigned add-in prompt |
-| stacked | not yet run: needs the owner's one-time click on Revit's unsigned add-in prompt |
+| straight | blocked: Revit stops at Autodesk's sign-in screen (credentials are the owner's); add-in prompt also needs the owner's click |
+| arc | blocked: Revit stops at Autodesk's sign-in screen (credentials are the owner's); add-in prompt also needs the owner's click |
+| joins corner | blocked: Revit stops at Autodesk's sign-in screen (credentials are the owner's); add-in prompt also needs the owner's click |
+| joins T | blocked: Revit stops at Autodesk's sign-in screen (credentials are the owner's); add-in prompt also needs the owner's click |
+| joins cross | blocked: Revit stops at Autodesk's sign-in screen (credentials are the owner's); add-in prompt also needs the owner's click |
+| layers | blocked: Revit stops at Autodesk's sign-in screen (credentials are the owner's); add-in prompt also needs the owner's click |
+| openings | blocked: Revit stops at Autodesk's sign-in screen (credentials are the owner's); add-in prompt also needs the owner's click |
+| profile edit | blocked: Revit stops at Autodesk's sign-in screen (credentials are the owner's); add-in prompt also needs the owner's click |
+| attach top/base | blocked: Revit stops at Autodesk's sign-in screen (credentials are the owner's); add-in prompt also needs the owner's click |
+| stacked | blocked: Revit stops at Autodesk's sign-in screen (credentials are the owner's); add-in prompt also needs the owner's click |
 
 ## floors_roofs_ceilings (7)
 
 | item | status |
 |---|---|
-| floor by sketch | not yet run: needs the owner's one-time click on Revit's unsigned add-in prompt |
-| slab edge | not yet run: needs the owner's one-time click on Revit's unsigned add-in prompt |
-| roof by footprint | not yet run: needs the owner's one-time click on Revit's unsigned add-in prompt |
-| roof by extrusion | not yet run: needs the owner's one-time click on Revit's unsigned add-in prompt |
-| ceiling | not yet run: needs the owner's one-time click on Revit's unsigned add-in prompt |
-| shape editing | not yet run: needs the owner's one-time click on Revit's unsigned add-in prompt |
-| openings | not yet run: needs the owner's one-time click on Revit's unsigned add-in prompt |
+| floor by sketch | blocked: Revit stops at Autodesk's sign-in screen (credentials are the owner's); add-in prompt also needs the owner's click |
+| slab edge | blocked: Revit stops at Autodesk's sign-in screen (credentials are the owner's); add-in prompt also needs the owner's click |
+| roof by footprint | blocked: Revit stops at Autodesk's sign-in screen (credentials are the owner's); add-in prompt also needs the owner's click |
+| roof by extrusion | blocked: Revit stops at Autodesk's sign-in screen (credentials are the owner's); add-in prompt also needs the owner's click |
+| ceiling | blocked: Revit stops at Autodesk's sign-in screen (credentials are the owner's); add-in prompt also needs the owner's click |
+| shape editing | blocked: Revit stops at Autodesk's sign-in screen (credentials are the owner's); add-in prompt also needs the owner's click |
+| openings | blocked: Revit stops at Autodesk's sign-in screen (credentials are the owner's); add-in prompt also needs the owner's click |
 
 ## stairs_ramps_railings (4)
 
 | item | status |
 |---|---|
-| stairs by component | not yet run: needs the owner's one-time click on Revit's unsigned add-in prompt |
-| stairs by sketch | not yet run: needs the owner's one-time click on Revit's unsigned add-in prompt |
-| ramp | not yet run: needs the owner's one-time click on Revit's unsigned add-in prompt |
-| railing | not yet run: needs the owner's one-time click on Revit's unsigned add-in prompt |
+| stairs by component | blocked: Revit stops at Autodesk's sign-in screen (credentials are the owner's); add-in prompt also needs the owner's click |
+| stairs by sketch | blocked: Revit stops at Autodesk's sign-in screen (credentials are the owner's); add-in prompt also needs the owner's click |
+| ramp | blocked: Revit stops at Autodesk's sign-in screen (credentials are the owner's); add-in prompt also needs the owner's click |
+| railing | blocked: Revit stops at Autodesk's sign-in screen (credentials are the owner's); add-in prompt also needs the owner's click |
 
 ## rooms_areas (5)
 
 | item | status |
 |---|---|
-| room | not yet run: needs the owner's one-time click on Revit's unsigned add-in prompt |
-| area | not yet run: needs the owner's one-time click on Revit's unsigned add-in prompt |
-| room separation | not yet run: needs the owner's one-time click on Revit's unsigned add-in prompt |
-| boundary | not yet run: needs the owner's one-time click on Revit's unsigned add-in prompt |
-| computation height | not yet run: needs the owner's one-time click on Revit's unsigned add-in prompt |
+| room | blocked: Revit stops at Autodesk's sign-in screen (credentials are the owner's); add-in prompt also needs the owner's click |
+| area | blocked: Revit stops at Autodesk's sign-in screen (credentials are the owner's); add-in prompt also needs the owner's click |
+| room separation | blocked: Revit stops at Autodesk's sign-in screen (credentials are the owner's); add-in prompt also needs the owner's click |
+| boundary | blocked: Revit stops at Autodesk's sign-in screen (credentials are the owner's); add-in prompt also needs the owner's click |
+| computation height | blocked: Revit stops at Autodesk's sign-in screen (credentials are the owner's); add-in prompt also needs the owner's click |
 
 ## hosted (5)
 
 | item | status |
 |---|---|
-| door | not yet run: needs the owner's one-time click on Revit's unsigned add-in prompt |
-| window | not yet run: needs the owner's one-time click on Revit's unsigned add-in prompt |
-| curtain wall grid | not yet run: needs the owner's one-time click on Revit's unsigned add-in prompt |
-| curtain wall panel | not yet run: needs the owner's one-time click on Revit's unsigned add-in prompt |
-| mullion | not yet run: needs the owner's one-time click on Revit's unsigned add-in prompt |
+| door | blocked: Revit stops at Autodesk's sign-in screen (credentials are the owner's); add-in prompt also needs the owner's click |
+| window | blocked: Revit stops at Autodesk's sign-in screen (credentials are the owner's); add-in prompt also needs the owner's click |
+| curtain wall grid | blocked: Revit stops at Autodesk's sign-in screen (credentials are the owner's); add-in prompt also needs the owner's click |
+| curtain wall panel | blocked: Revit stops at Autodesk's sign-in screen (credentials are the owner's); add-in prompt also needs the owner's click |
+| mullion | blocked: Revit stops at Autodesk's sign-in screen (credentials are the owner's); add-in prompt also needs the owner's click |
 
 ## family_geometry (6)
 
 | item | status |
 |---|---|
-| extrusion | not yet run: needs the owner's one-time click on Revit's unsigned add-in prompt |
-| blend | not yet run: needs the owner's one-time click on Revit's unsigned add-in prompt |
-| revolve | not yet run: needs the owner's one-time click on Revit's unsigned add-in prompt |
-| sweep | not yet run: needs the owner's one-time click on Revit's unsigned add-in prompt |
-| swept blend | not yet run: needs the owner's one-time click on Revit's unsigned add-in prompt |
-| void cut | not yet run: needs the owner's one-time click on Revit's unsigned add-in prompt |
+| extrusion | blocked: Revit stops at Autodesk's sign-in screen (credentials are the owner's); add-in prompt also needs the owner's click |
+| blend | blocked: Revit stops at Autodesk's sign-in screen (credentials are the owner's); add-in prompt also needs the owner's click |
+| revolve | blocked: Revit stops at Autodesk's sign-in screen (credentials are the owner's); add-in prompt also needs the owner's click |
+| sweep | blocked: Revit stops at Autodesk's sign-in screen (credentials are the owner's); add-in prompt also needs the owner's click |
+| swept blend | blocked: Revit stops at Autodesk's sign-in screen (credentials are the owner's); add-in prompt also needs the owner's click |
+| void cut | blocked: Revit stops at Autodesk's sign-in screen (credentials are the owner's); add-in prompt also needs the owner's click |
 
 ## parameters (4)
 
 | item | status |
 |---|---|
-| formula | not yet run: needs the owner's one-time click on Revit's unsigned add-in prompt |
-| units conversion | not yet run: needs the owner's one-time click on Revit's unsigned add-in prompt |
-| shared parameters | not yet run: needs the owner's one-time click on Revit's unsigned add-in prompt |
-| type parameters | not yet run: needs the owner's one-time click on Revit's unsigned add-in prompt |
+| formula | blocked: Revit stops at Autodesk's sign-in screen (credentials are the owner's); add-in prompt also needs the owner's click |
+| units conversion | blocked: Revit stops at Autodesk's sign-in screen (credentials are the owner's); add-in prompt also needs the owner's click |
+| shared parameters | blocked: Revit stops at Autodesk's sign-in screen (credentials are the owner's); add-in prompt also needs the owner's click |
+| type parameters | blocked: Revit stops at Autodesk's sign-in screen (credentials are the owner's); add-in prompt also needs the owner's click |
 
 ## geometry_queries (5)
 
 | item | status |
 |---|---|
-| solids | not yet run: needs the owner's one-time click on Revit's unsigned add-in prompt |
-| faces | not yet run: needs the owner's one-time click on Revit's unsigned add-in prompt |
-| edges | not yet run: needs the owner's one-time click on Revit's unsigned add-in prompt |
-| join geometry | not yet run: needs the owner's one-time click on Revit's unsigned add-in prompt |
-| cut geometry | not yet run: needs the owner's one-time click on Revit's unsigned add-in prompt |
+| solids | blocked: Revit stops at Autodesk's sign-in screen (credentials are the owner's); add-in prompt also needs the owner's click |
+| faces | blocked: Revit stops at Autodesk's sign-in screen (credentials are the owner's); add-in prompt also needs the owner's click |
+| edges | blocked: Revit stops at Autodesk's sign-in screen (credentials are the owner's); add-in prompt also needs the owner's click |
+| join geometry | blocked: Revit stops at Autodesk's sign-in screen (credentials are the owner's); add-in prompt also needs the owner's click |
+| cut geometry | blocked: Revit stops at Autodesk's sign-in screen (credentials are the owner's); add-in prompt also needs the owner's click |
 
 ## schedules (3)
 
 | item | status |
 |---|---|
-| quantities | not yet run: needs the owner's one-time click on Revit's unsigned add-in prompt |
-| rounding | not yet run: needs the owner's one-time click on Revit's unsigned add-in prompt |
-| calculated values | not yet run: needs the owner's one-time click on Revit's unsigned add-in prompt |
+| quantities | blocked: Revit stops at Autodesk's sign-in screen (credentials are the owner's); add-in prompt also needs the owner's click |
+| rounding | blocked: Revit stops at Autodesk's sign-in screen (credentials are the owner's); add-in prompt also needs the owner's click |
+| calculated values | blocked: Revit stops at Autodesk's sign-in screen (credentials are the owner's); add-in prompt also needs the owner's click |
 
 ## phases_options (2)
 
 | item | status |
 |---|---|
-| phase | not yet run: needs the owner's one-time click on Revit's unsigned add-in prompt |
-| design option | not yet run: needs the owner's one-time click on Revit's unsigned add-in prompt |
+| phase | blocked: Revit stops at Autodesk's sign-in screen (credentials are the owner's); add-in prompt also needs the owner's click |
+| design option | blocked: Revit stops at Autodesk's sign-in screen (credentials are the owner's); add-in prompt also needs the owner's click |
 
 ## interop (3)
 
 | item | status |
 |---|---|
-| IFC export | not yet run: needs the owner's one-time click on Revit's unsigned add-in prompt |
-| DWG export | not yet run: needs the owner's one-time click on Revit's unsigned add-in prompt |
-| DXF export | not yet run: needs the owner's one-time click on Revit's unsigned add-in prompt |
+| IFC export | blocked: Revit stops at Autodesk's sign-in screen (credentials are the owner's); add-in prompt also needs the owner's click |
+| DWG export | blocked: Revit stops at Autodesk's sign-in screen (credentials are the owner's); add-in prompt also needs the owner's click |
+| DXF export | blocked: Revit stops at Autodesk's sign-in screen (credentials are the owner's); add-in prompt also needs the owner's click |
 
 ## structure_mep (7)
 
 | item | status |
 |---|---|
-| structural column | not yet run: needs the owner's one-time click on Revit's unsigned add-in prompt |
-| beam | not yet run: needs the owner's one-time click on Revit's unsigned add-in prompt |
-| foundation | not yet run: needs the owner's one-time click on Revit's unsigned add-in prompt |
-| analytical | not yet run: needs the owner's one-time click on Revit's unsigned add-in prompt |
-| duct | not yet run: needs the owner's one-time click on Revit's unsigned add-in prompt |
-| pipe | not yet run: needs the owner's one-time click on Revit's unsigned add-in prompt |
-| cable tray | not yet run: needs the owner's one-time click on Revit's unsigned add-in prompt |
+| structural column | blocked: Revit stops at Autodesk's sign-in screen (credentials are the owner's); add-in prompt also needs the owner's click |
+| beam | blocked: Revit stops at Autodesk's sign-in screen (credentials are the owner's); add-in prompt also needs the owner's click |
+| foundation | blocked: Revit stops at Autodesk's sign-in screen (credentials are the owner's); add-in prompt also needs the owner's click |
+| analytical | blocked: Revit stops at Autodesk's sign-in screen (credentials are the owner's); add-in prompt also needs the owner's click |
+| duct | blocked: Revit stops at Autodesk's sign-in screen (credentials are the owner's); add-in prompt also needs the owner's click |
+| pipe | blocked: Revit stops at Autodesk's sign-in screen (credentials are the owner's); add-in prompt also needs the owner's click |
+| cable tray | blocked: Revit stops at Autodesk's sign-in screen (credentials are the owner's); add-in prompt also needs the owner's click |
 
