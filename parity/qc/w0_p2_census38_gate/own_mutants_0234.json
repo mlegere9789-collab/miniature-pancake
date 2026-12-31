@@ -1,0 +1,50 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+"line": 135,
+"original": "MkWhole(\"model.angle_precision\", 1, 0, 5),",
+"mutated": "MkWhole(\"model.angle_precision\", 2, 0, 5),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+"line": 135,
+"original": "MkWhole(\"model.angle_precision\", 1, 0, 5),",
+"mutated": "MkWhole(\"model.angle_precisionx\", 1, 0, 5),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+"line": 135,
+"original": "MkWhole(\"model.angle_precision\", 1, 0, 5),",
+"mutated": "MkWhole(\"model.angle_precision\", 1, 1, 5),",
+"status": "killed",
+"round": "lower bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+"line": 135,
+"original": "MkWhole(\"model.angle_precision\", 1, 0, 5),",
+"mutated": "MkWhole(\"model.angle_precision\", 1, -1, 5),",
+"status": "killed",
+"round": "lower bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+"line": 135,
+"original": "MkWhole(\"model.angle_precision\", 1, 0, 5),",
+"mutated": "MkWhole(\"model.angle_precision\", 1, 0, 6),",
+"status": "killed",
+"round": "upper bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+"line": 135,
+"original": "MkWhole(\"model.angle_precision\", 1, 0, 5),",
+"mutated": "MkWhole(\"model.angle_precision\", 1, 0, 4),",
+"status": "killed",
+"round": "upper bound lowered"
+}
+]
