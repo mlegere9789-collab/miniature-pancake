@@ -97,11 +97,26 @@ inline void CheckAccept(const char* row, const std::vector<KeyCase>& keys, const
       }
     }
     Ck(changed <= 1, row, sm.in, "at most one saved line changed");
+    std::string filled = "junk";
+    std::string message;
+    Ck(k::Validate(k::kSpecs[k::Settings::IndexOf(key)], sm.in, filled, message), row, sm.in, "Validate accepts");
+    Ck(filled == sm.canon, row, sm.in, "Validate replaces a pre-filled canonical text: " + filled);
   }
   k::Settings s;
   const k::Result unknown = s.Set("no.such.key", "1");
   Ck(!unknown.ok && !unknown.message.empty(), row, key, "an unknown key is refused with a message");
   Ck(s.Get("no.such.key").empty(), row, key, "an unknown key reads as empty");
+}
+
+// The whole-number reader and the use of a pre-filled output text.
+inline void CheckParse(const char* row, const std::vector<ParseCase>& cases) {
+  Ck(!cases.empty(), row, "parse", "the clause has cases");
+  for (const ParseCase& c : cases) {
+    long v = 777;
+    const bool ok = k::detail::ParseInt(c.text, v);
+    Ck(ok == c.ok, row, c.text, ok ? "read" : "not read");
+    if (c.ok) Ck(v == c.value, row, c.text, "value " + std::to_string(v) + ", want " + std::to_string(c.value));
+  }
 }
 
 inline void CheckReject(const char* row, const std::vector<KeyCase>& keys, const char* key) {

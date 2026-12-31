@@ -81,6 +81,13 @@ struct PixelCase {
   long pixels;
 };
 
+// The whole-number reader: text, whether it is read, and the number.
+struct ParseCase {
+  const char* text;
+  bool ok;
+  long value;
+};
+
 struct PointCase {
   const char* label;
   const char* location;

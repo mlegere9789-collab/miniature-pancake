@@ -478,6 +478,24 @@ inline const std::vector<PixelCase> k_pixels = {
     {"resolution 1,16384", "1,16384", 16384L},
 };
 
+inline const std::vector<ParseCase> k_parse = {
+    {"0", true, 0L},
+    {"7", true, 7L},
+    {"-7", true, -7L},
+    {"123456789", true, 123456789L},
+    {"-123456789", true, -123456789L},
+    {"1234567890", false, 0L},
+    {"-1234567890", false, 0L},
+    {"", false, 0L},
+    {"-", false, 0L},
+    {"+5", false, 0L},
+    {"1.5", false, 0L},
+    {"12a", false, 0L},
+    {"-0", true, 0L},
+    {"000000001", true, 1L},
+    {"0000000001", false, 0L},
+};
+
 inline const std::vector<PointCase> k_camera = {
     {"0,0,10 to 0,0,0", "0,0,10", "0,0,0", 10.0},
     {"3,4,0 to 0,0,0", "3,4,0", "0,0,0", 5.0},

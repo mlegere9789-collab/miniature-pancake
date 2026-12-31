@@ -208,6 +208,8 @@ D8_EXTRA_TEST(FamCensusFortyThreeMinorGridLines) {
   fam_censusfortythree::CheckRoundTrip("D8-RHINO-CENSUS-0040", fam_censusfortythree::k_keys, "grid.minor");
   // clause: D8-RHINO-CENSUS-0040 c5
   fam_censusfortythree::CheckUndo("D8-RHINO-CENSUS-0040", fam_censusfortythree::k_keys, "grid.minor");
+  // clause: D8-RHINO-CENSUS-0040 c3
+  fam_censusfortythree::CheckParse("D8-RHINO-CENSUS-0040", fam_censusfortythree::k_parse);
   // clause: D8-RHINO-CENSUS-0040 c6
   fam_censusfortythree::CheckGrid("D8-RHINO-CENSUS-0040", fam_censusfortythree::k_grid);
 }

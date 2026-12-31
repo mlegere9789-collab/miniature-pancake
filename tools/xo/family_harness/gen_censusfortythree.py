@@ -584,6 +584,10 @@ def emit_data(rows, keycases):
     L += ["};", "", "inline const std::vector<PixelCase> k_pixels = {"]
     for label, t, px in pixel_cases():
         L.append("    {%s, %s, %dL}," % (cstr(label), cstr(t), px))
+    L += ["};", "", "inline const std::vector<ParseCase> k_parse = {"]
+    for t in ("0", "7", "-7", "123456789", "-123456789", "1234567890", "-1234567890", "", "-", "+5", "1.5", "12a", "-0", "000000001", "0000000001"):
+        ok = re.fullmatch(r"-?[0-9]{1,9}", t) is not None
+        L.append("    {%s, %s, %dL}," % (cstr(t), str(ok).lower(), int(t) if ok else 0))
     L += ["};", "", "inline const std::vector<PointCase> k_camera = {"]
     for label, loc, tgt, want in camera_cases():
         L.append("    {%s, %s, %s, %s}," % (cstr(label), cstr(loc), cstr(tgt), dbl(want)))
@@ -625,6 +629,8 @@ def emit_tests(rows):
                            ("c4", "CheckRoundTrip(R, fam_censusfortythree::k_keys, %s);"),
                            ("c5", "CheckUndo(R, fam_censusfortythree::k_keys, %s);")):
                 call(cl, [fn % cstr(k) for k in r["keys"]])
+            if r["id"].endswith("-0040"):
+                call("c3", ["CheckParse(R, fam_censusfortythree::k_parse);"])
             if r["effects"]:
                 e = r["effects"][0]
                 if e == "dist":
