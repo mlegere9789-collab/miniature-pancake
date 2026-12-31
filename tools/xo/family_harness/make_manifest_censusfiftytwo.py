@@ -26,6 +26,8 @@ ap.add_argument("--own-mutants", action="append", default=[], help="ROW_ID=PATH 
 a = ap.parse_args()
 rows = json.load(open(a.rows, encoding="utf-8"))
 claims = json.load(open(a.claims, encoding="utf-8")) if os.path.exists(a.claims) else {}
+for g in claims.get("groups", []):
+    assert sorted(g["rows"]) == sorted(r["id"] for r in rows), "claim group %s does not list exactly the delivered rows" % g["gate"]
 gates = []
 os.makedirs(os.path.join(ROOT, "parity", "qc", "w0_p2_census52_gate"), exist_ok=True)
 valid = killed = survived = 0

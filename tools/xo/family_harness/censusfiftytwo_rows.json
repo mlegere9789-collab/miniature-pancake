@@ -6,7 +6,7 @@
   "program": "revit",
   "op": "the model setting view.detail_level as one of the words coarse, medium, fine (any letter case), default medium",
   "statement": "Dino 8 keeps the Detail Level setting (selects coarse, medium or fine display) as the model setting view.detail_level, one of the words coarse, medium, fine (any letter case), default medium: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusfiftytwo_tests.cpp: view.detail_level offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusfiftytwo_tests.cpp: view.detail_level offered the oracle's accepted and refused texts, saved and reloaded, loaded from 19 settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
    "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
@@ -47,7 +47,7 @@
   "program": "revit",
   "op": "the model setting view.detail_level as one of the words coarse, medium, fine (any letter case), default medium",
   "statement": "Dino 8 keeps the Detail Level: Coarse setting (lowest detail display) as the model setting view.detail_level, one of the words coarse, medium, fine (any letter case), default medium: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusfiftytwo_tests.cpp: view.detail_level offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusfiftytwo_tests.cpp: view.detail_level offered the oracle's accepted and refused texts, saved and reloaded, loaded from 19 settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
    "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
@@ -92,7 +92,7 @@
   "program": "revit",
   "op": "the model setting view.detail_level as one of the words coarse, medium, fine (any letter case), default medium",
   "statement": "Dino 8 keeps the Detail Level: Medium setting (intermediate detail display) as the model setting view.detail_level, one of the words coarse, medium, fine (any letter case), default medium: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusfiftytwo_tests.cpp: view.detail_level offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusfiftytwo_tests.cpp: view.detail_level offered the oracle's accepted and refused texts, saved and reloaded, loaded from 19 settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
    "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
@@ -137,7 +137,7 @@
   "program": "revit",
   "op": "the model setting view.detail_level as one of the words coarse, medium, fine (any letter case), default medium",
   "statement": "Dino 8 keeps the Detail Level: Fine setting (highest detail display) as the model setting view.detail_level, one of the words coarse, medium, fine (any letter case), default medium: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusfiftytwo_tests.cpp: view.detail_level offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusfiftytwo_tests.cpp: view.detail_level offered the oracle's accepted and refused texts, saved and reloaded, loaded from 19 settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
    "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
@@ -182,7 +182,7 @@
   "program": "revit",
   "op": "the model setting worksharing.display_mode as one of the words checkout_status, owners, model_updates, worksets (any letter case), default checkout_status",
   "statement": "Dino 8 keeps the Worksharing Display: Checkout Status setting (colour by who owns an element) as the model setting worksharing.display_mode, one of the words checkout_status, owners, model_updates, worksets (any letter case), default checkout_status: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusfiftytwo_tests.cpp: worksharing.display_mode offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusfiftytwo_tests.cpp: worksharing.display_mode offered the oracle's accepted and refused texts, saved and reloaded, loaded from 19 settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
    "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
@@ -227,7 +227,7 @@
   "program": "revit",
   "op": "the model setting worksharing.display_mode as one of the words checkout_status, owners, model_updates, worksets (any letter case), default checkout_status",
   "statement": "Dino 8 keeps the Worksharing Display: Owners setting (colour by owner) as the model setting worksharing.display_mode, one of the words checkout_status, owners, model_updates, worksets (any letter case), default checkout_status: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusfiftytwo_tests.cpp: worksharing.display_mode offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusfiftytwo_tests.cpp: worksharing.display_mode offered the oracle's accepted and refused texts, saved and reloaded, loaded from 19 settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
    "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
@@ -272,7 +272,7 @@
   "program": "revit",
   "op": "the model setting worksharing.display_mode as one of the words checkout_status, owners, model_updates, worksets (any letter case), default checkout_status",
   "statement": "Dino 8 keeps the Worksharing Display: Model Updates setting (colour by update status relative to central) as the model setting worksharing.display_mode, one of the words checkout_status, owners, model_updates, worksets (any letter case), default checkout_status: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusfiftytwo_tests.cpp: worksharing.display_mode offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusfiftytwo_tests.cpp: worksharing.display_mode offered the oracle's accepted and refused texts, saved and reloaded, loaded from 19 settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
    "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
@@ -317,7 +317,7 @@
   "program": "revit",
   "op": "the model setting worksharing.display_mode as one of the words checkout_status, owners, model_updates, worksets (any letter case), default checkout_status",
   "statement": "Dino 8 keeps the Worksharing Display: Worksets setting (colour by workset) as the model setting worksharing.display_mode, one of the words checkout_status, owners, model_updates, worksets (any letter case), default checkout_status: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusfiftytwo_tests.cpp: worksharing.display_mode offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusfiftytwo_tests.cpp: worksharing.display_mode offered the oracle's accepted and refused texts, saved and reloaded, loaded from 19 settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
    "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
@@ -362,7 +362,7 @@
   "program": "revit",
   "op": "the model setting ui.tooltip_level as one of the words normal, minimal, high, none (any letter case), default normal",
   "statement": "Dino 8 keeps the Tooltip Assistance setting (option that sets tooltip level of detail) as the model setting ui.tooltip_level, one of the words normal, minimal, high, none (any letter case), default normal: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusfiftytwo_tests.cpp: ui.tooltip_level offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusfiftytwo_tests.cpp: ui.tooltip_level offered the oracle's accepted and refused texts, saved and reloaded, loaded from 19 settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
    "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
@@ -403,7 +403,7 @@
   "program": "revit",
   "op": "the model setting ui.tooltip_level as one of the words normal, minimal, high, none (any letter case), default normal",
   "statement": "Dino 8 keeps the Tooltips: Normal setting (tooltip option) as the model setting ui.tooltip_level, one of the words normal, minimal, high, none (any letter case), default normal: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusfiftytwo_tests.cpp: ui.tooltip_level offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusfiftytwo_tests.cpp: ui.tooltip_level offered the oracle's accepted and refused texts, saved and reloaded, loaded from 19 settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
    "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
@@ -448,7 +448,7 @@
   "program": "revit",
   "op": "the model setting ui.tooltip_level as one of the words normal, minimal, high, none (any letter case), default normal",
   "statement": "Dino 8 keeps the Tooltips: Minimal setting (tooltip option) as the model setting ui.tooltip_level, one of the words normal, minimal, high, none (any letter case), default normal: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusfiftytwo_tests.cpp: ui.tooltip_level offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusfiftytwo_tests.cpp: ui.tooltip_level offered the oracle's accepted and refused texts, saved and reloaded, loaded from 19 settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
    "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
@@ -493,7 +493,7 @@
   "program": "revit",
   "op": "the model setting ui.tooltip_level as one of the words normal, minimal, high, none (any letter case), default normal",
   "statement": "Dino 8 keeps the Tooltips: High setting (tooltip option) as the model setting ui.tooltip_level, one of the words normal, minimal, high, none (any letter case), default normal: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusfiftytwo_tests.cpp: ui.tooltip_level offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusfiftytwo_tests.cpp: ui.tooltip_level offered the oracle's accepted and refused texts, saved and reloaded, loaded from 19 settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
    "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
@@ -538,7 +538,7 @@
   "program": "revit",
   "op": "the model setting ui.tooltip_level as one of the words normal, minimal, high, none (any letter case), default normal",
   "statement": "Dino 8 keeps the Tooltips: None setting (tooltip option) as the model setting ui.tooltip_level, one of the words normal, minimal, high, none (any letter case), default normal: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusfiftytwo_tests.cpp: ui.tooltip_level offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusfiftytwo_tests.cpp: ui.tooltip_level offered the oracle's accepted and refused texts, saved and reloaded, loaded from 19 settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
    "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
@@ -583,7 +583,7 @@
   "program": "revit",
   "op": "the model setting wall.join_display as one of the words clean, dont_clean (any letter case), default clean",
   "statement": "Dino 8 keeps the Clean Join setting (wall join display option that cleans the join of layers) as the model setting wall.join_display, one of the words clean, dont_clean (any letter case), default clean: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusfiftytwo_tests.cpp: wall.join_display offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusfiftytwo_tests.cpp: wall.join_display offered the oracle's accepted and refused texts, saved and reloaded, loaded from 19 settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
    "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
@@ -628,7 +628,7 @@
   "program": "revit",
   "op": "the model setting wall.join_display as one of the words clean, dont_clean (any letter case), default clean",
   "statement": "Dino 8 keeps the Don't Clean Join setting (wall join display option that leaves layers un-cleaned) as the model setting wall.join_display, one of the words clean, dont_clean (any letter case), default clean: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusfiftytwo_tests.cpp: wall.join_display offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusfiftytwo_tests.cpp: wall.join_display offered the oracle's accepted and refused texts, saved and reloaded, loaded from 19 settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
    "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
@@ -673,7 +673,7 @@
   "program": "revit",
   "op": "the model setting mass.display as one of the words by_view_settings, form_and_floors (any letter case), default by_view_settings",
   "statement": "Dino 8 keeps the Show Mass by View Settings setting (follows view settings to show mass) as the model setting mass.display, one of the words by_view_settings, form_and_floors (any letter case), default by_view_settings: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusfiftytwo_tests.cpp: mass.display offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusfiftytwo_tests.cpp: mass.display offered the oracle's accepted and refused texts, saved and reloaded, loaded from 19 settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
    "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
@@ -718,7 +718,7 @@
   "program": "revit",
   "op": "the model setting mass.display as one of the words by_view_settings, form_and_floors (any letter case), default by_view_settings",
   "statement": "Dino 8 keeps the Show Mass Form and Floors setting (shows mass forms and floors regardless of view settings) as the model setting mass.display, one of the words by_view_settings, form_and_floors (any letter case), default by_view_settings: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusfiftytwo_tests.cpp: mass.display offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusfiftytwo_tests.cpp: mass.display offered the oracle's accepted and refused texts, saved and reloaded, loaded from 19 settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
    "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
@@ -763,7 +763,7 @@
   "program": "revit",
   "op": "the model setting link.path_type as one of the words relative, absolute (any letter case), default relative",
   "statement": "Dino 8 keeps the Path Type: Absolute setting (stores the full path for the link) as the model setting link.path_type, one of the words relative, absolute (any letter case), default relative: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusfiftytwo_tests.cpp: link.path_type offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusfiftytwo_tests.cpp: link.path_type offered the oracle's accepted and refused texts, saved and reloaded, loaded from 19 settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
    "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
@@ -804,7 +804,7 @@
   "program": "revit",
   "op": "the model setting link.reference_type as one of the words overlay, attachment (any letter case), default overlay",
   "statement": "Dino 8 keeps the Reference Type setting (selects overlay or attachment for the link) as the model setting link.reference_type, one of the words overlay, attachment (any letter case), default overlay: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusfiftytwo_tests.cpp: link.reference_type offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusfiftytwo_tests.cpp: link.reference_type offered the oracle's accepted and refused texts, saved and reloaded, loaded from 19 settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
    "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
@@ -845,7 +845,7 @@
   "program": "revit",
   "op": "the model setting annotation.leader_type as one of the words straight, arc (any letter case), default straight",
   "statement": "Dino 8 keeps the Leader Type setting (choice between straight and arc leader) as the model setting annotation.leader_type, one of the words straight, arc (any letter case), default straight: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusfiftytwo_tests.cpp: annotation.leader_type offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusfiftytwo_tests.cpp: annotation.leader_type offered the oracle's accepted and refused texts, saved and reloaded, loaded from 19 settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
    "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
@@ -886,7 +886,7 @@
   "program": "revit",
   "op": "the model setting text.background as one of the words opaque, transparent (any letter case), default opaque",
   "statement": "Dino 8 keeps the Text Background setting (text note setting for opaque or transparent background) as the model setting text.background, one of the words opaque, transparent (any letter case), default opaque: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusfiftytwo_tests.cpp: text.background offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusfiftytwo_tests.cpp: text.background offered the oracle's accepted and refused texts, saved and reloaded, loaded from 19 settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
    "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
@@ -927,7 +927,7 @@
   "program": "revit",
   "op": "the model setting duct.system_type as one of the words supply_air, return_air, exhaust_air (any letter case), default supply_air",
   "statement": "Dino 8 keeps the Duct System Type setting (classification of ducts as supply, return or exhaust air) as the model setting duct.system_type, one of the words supply_air, return_air, exhaust_air (any letter case), default supply_air: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusfiftytwo_tests.cpp: duct.system_type offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusfiftytwo_tests.cpp: duct.system_type offered the oracle's accepted and refused texts, saved and reloaded, loaded from 19 settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
    "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
@@ -968,7 +968,7 @@
   "program": "revit",
   "op": "the model setting structural_plan.view_direction as one of the words down, up (any letter case), default down",
   "statement": "Dino 8 keeps the View Direction setting (sets down or up view of structural plan) as the model setting structural_plan.view_direction, one of the words down, up (any letter case), default down: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusfiftytwo_tests.cpp: structural_plan.view_direction offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusfiftytwo_tests.cpp: structural_plan.view_direction offered the oracle's accepted and refused texts, saved and reloaded, loaded from 19 settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
    "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
@@ -1009,7 +1009,7 @@
   "program": "revit",
   "op": "the model setting view.discipline as one of the words architectural, structural, mechanical, electrical, coordination (any letter case), default architectural",
   "statement": "Dino 8 keeps the Discipline setting (view property selecting architectural, structural, mechanical and similar) as the model setting view.discipline, one of the words architectural, structural, mechanical, electrical, coordination (any letter case), default architectural: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusfiftytwo_tests.cpp: view.discipline offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusfiftytwo_tests.cpp: view.discipline offered the oracle's accepted and refused texts, saved and reloaded, loaded from 19 settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
    "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
@@ -1050,7 +1050,7 @@
   "program": "revit",
   "op": "the model setting render.lighting_scheme as one of the words sun, artificial, both (any letter case), default sun",
   "statement": "Dino 8 keeps the Render: Lighting Scheme setting (choices for sun, artificial or both lighting) as the model setting render.lighting_scheme, one of the words sun, artificial, both (any letter case), default sun: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusfiftytwo_tests.cpp: render.lighting_scheme offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusfiftytwo_tests.cpp: render.lighting_scheme offered the oracle's accepted and refused texts, saved and reloaded, loaded from 19 settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
    "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
@@ -1091,7 +1091,7 @@
   "program": "revit",
   "op": "the model setting render.background as one of the words sky, colour, image (any letter case), default sky",
   "statement": "Dino 8 keeps the Render: Background setting (sky, colour or image option for render) as the model setting render.background, one of the words sky, colour, image (any letter case), default sky: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusfiftytwo_tests.cpp: render.background offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusfiftytwo_tests.cpp: render.background offered the oracle's accepted and refused texts, saved and reloaded, loaded from 19 settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
    "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
@@ -1132,7 +1132,7 @@
   "program": "revit",
   "op": "the model setting align.prefer as one of the words wall_face, wall_centre (any letter case), default wall_face",
   "statement": "Dino 8 keeps the Align: Prefer setting (option choosing wall face or centre) as the model setting align.prefer, one of the words wall_face, wall_centre (any letter case), default wall_face: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusfiftytwo_tests.cpp: align.prefer offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusfiftytwo_tests.cpp: align.prefer offered the oracle's accepted and refused texts, saved and reloaded, loaded from 19 settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
    "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
@@ -1173,7 +1173,7 @@
   "program": "revit",
   "op": "the model setting import.units as one of the words auto, inches, feet, millimeters, centimeters, meters (any letter case), default auto",
   "statement": "Dino 8 keeps the Import Units setting (units used to interpret an imported file) as the model setting import.units, one of the words auto, inches, feet, millimeters, centimeters, meters (any letter case), default auto: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusfiftytwo_tests.cpp: import.units offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusfiftytwo_tests.cpp: import.units offered the oracle's accepted and refused texts, saved and reloaded, loaded from 19 settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
    "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
@@ -1212,9 +1212,9 @@
   "split_id": "D8-REVIT-SPLITB-3029",
   "test": "extra::FamCensusFiftyTwoMaterialTransparency",
   "program": "revit",
-  "op": "the model setting material.transparency as a decimal number from 0 up to 1, default 0",
-  "statement": "Dino 8 keeps the Material Transparency setting (transparency of shaded display) as the model setting material.transparency, a decimal number from 0 up to 1, default 0: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusfiftytwo_tests.cpp: material.transparency offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "op": "the model setting material.transparency as a decimal number from 0 up to 1 (bounds compared to double precision), default 0",
+  "statement": "Dino 8 keeps the Material Transparency setting (transparency of shaded display) as the model setting material.transparency, a decimal number from 0 up to 1 (bounds compared to double precision), default 0: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "corpus": "fam_censusfiftytwo_tests.cpp: material.transparency offered the oracle's accepted and refused texts, saved and reloaded, loaded from 19 settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
    "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
@@ -1246,16 +1246,16 @@
    }
   ],
   "rest": "what the setting does in the application (transparency of shaded display), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census52 2026-12-31: test extra::FamCensusFiftyTwoMaterialTransparency in dino8-kernel/tests/extra/fam_censusfiftytwo_tests.cpp, tables from tools/xo/family_harness/gen_censusfiftytwo.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting material.transparency as a decimal number from 0 up to 1, default 0, remainder in open row D8-REVIT-SPLITB-3029"
+  "notes": "P2 census52 2026-12-31: test extra::FamCensusFiftyTwoMaterialTransparency in dino8-kernel/tests/extra/fam_censusfiftytwo_tests.cpp, tables from tools/xo/family_harness/gen_censusfiftytwo.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting material.transparency as a decimal number from 0 up to 1 (bounds compared to double precision), default 0, remainder in open row D8-REVIT-SPLITB-3029"
  },
  {
   "id": "D8-REVIT-CENSUS-0666",
   "split_id": "D8-REVIT-SPLITB-3030",
   "test": "extra::FamCensusFiftyTwoSketchyJitter",
   "program": "revit",
-  "op": "the model setting sketchy.jitter as a decimal number from 0.25 up to 10, default 1",
-  "statement": "Dino 8 keeps the Jitter setting (sketchy lines setting for waviness) as the model setting sketchy.jitter, a decimal number from 0.25 up to 10, default 1: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusfiftytwo_tests.cpp: sketchy.jitter offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "op": "the model setting sketchy.jitter as a decimal number from 0.25 up to 10 (bounds compared to double precision), default 1",
+  "statement": "Dino 8 keeps the Jitter setting (sketchy lines setting for waviness) as the model setting sketchy.jitter, a decimal number from 0.25 up to 10 (bounds compared to double precision), default 1: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "corpus": "fam_censusfiftytwo_tests.cpp: sketchy.jitter offered the oracle's accepted and refused texts, saved and reloaded, loaded from 19 settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
    "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
@@ -1287,16 +1287,16 @@
    }
   ],
   "rest": "what the setting does in the application (sketchy lines setting for waviness), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census52 2026-12-31: test extra::FamCensusFiftyTwoSketchyJitter in dino8-kernel/tests/extra/fam_censusfiftytwo_tests.cpp, tables from tools/xo/family_harness/gen_censusfiftytwo.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting sketchy.jitter as a decimal number from 0.25 up to 10, default 1, remainder in open row D8-REVIT-SPLITB-3030"
+  "notes": "P2 census52 2026-12-31: test extra::FamCensusFiftyTwoSketchyJitter in dino8-kernel/tests/extra/fam_censusfiftytwo_tests.cpp, tables from tools/xo/family_harness/gen_censusfiftytwo.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting sketchy.jitter as a decimal number from 0.25 up to 10 (bounds compared to double precision), default 1, remainder in open row D8-REVIT-SPLITB-3030"
  },
  {
   "id": "D8-REVIT-CENSUS-0667",
   "split_id": "D8-REVIT-SPLITB-3031",
   "test": "extra::FamCensusFiftyTwoSketchyExtension",
   "program": "revit",
-  "op": "the model setting sketchy.extension as a decimal number above 0 up to 10, default 1",
-  "statement": "Dino 8 keeps the Extension setting (sketchy lines setting for line overshoot) as the model setting sketchy.extension, a decimal number above 0 up to 10, default 1: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusfiftytwo_tests.cpp: sketchy.extension offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "op": "the model setting sketchy.extension as a decimal number above 0 up to 10 (bounds compared to double precision), default 1",
+  "statement": "Dino 8 keeps the Extension setting (sketchy lines setting for line overshoot) as the model setting sketchy.extension, a decimal number above 0 up to 10 (bounds compared to double precision), default 1: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "corpus": "fam_censusfiftytwo_tests.cpp: sketchy.extension offered the oracle's accepted and refused texts, saved and reloaded, loaded from 19 settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
    "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
@@ -1328,7 +1328,7 @@
    }
   ],
   "rest": "what the setting does in the application (sketchy lines setting for line overshoot), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census52 2026-12-31: test extra::FamCensusFiftyTwoSketchyExtension in dino8-kernel/tests/extra/fam_censusfiftytwo_tests.cpp, tables from tools/xo/family_harness/gen_censusfiftytwo.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting sketchy.extension as a decimal number above 0 up to 10, default 1, remainder in open row D8-REVIT-SPLITB-3031"
+  "notes": "P2 census52 2026-12-31: test extra::FamCensusFiftyTwoSketchyExtension in dino8-kernel/tests/extra/fam_censusfiftytwo_tests.cpp, tables from tools/xo/family_harness/gen_censusfiftytwo.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting sketchy.extension as a decimal number above 0 up to 10 (bounds compared to double precision), default 1, remainder in open row D8-REVIT-SPLITB-3031"
  },
  {
   "id": "D8-REVIT-CENSUS-0694",
@@ -1337,7 +1337,7 @@
   "program": "revit",
   "op": "the model setting render.dpi as a whole number from 72 to 1200, default 150",
   "statement": "Dino 8 keeps the Render: Output Settings setting (resolution and dpi of render) as the model setting render.dpi, a whole number from 72 to 1200, default 150: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusfiftytwo_tests.cpp: render.dpi offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusfiftytwo_tests.cpp: render.dpi offered the oracle's accepted and refused texts, saved and reloaded, loaded from 19 settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
    "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
@@ -1378,7 +1378,7 @@
   "program": "revit",
   "op": "the model setting text.font as text of at most 64 bytes with blanks around it removed, no control characters, an empty text is refused, default \"Sans\"",
   "statement": "Dino 8 keeps the Text Font setting (typeface of the text) as the model setting text.font, text of at most 64 bytes with blanks around it removed, no control characters, an empty text is refused, default \"Sans\": it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusfiftytwo_tests.cpp: text.font offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusfiftytwo_tests.cpp: text.font offered the oracle's accepted and refused texts, saved and reloaded, loaded from 19 settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
    "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
@@ -1419,7 +1419,7 @@
   "program": "revit",
   "op": "the model setting material.shading_color as a colour of six hexadecimal digits with or without a leading #, kept as #RRGGBB in capitals, default #808080",
   "statement": "Dino 8 keeps the Material Shading Colour setting (colour used for shaded display) as the model setting material.shading_color, a colour of six hexadecimal digits with or without a leading #, kept as #RRGGBB in capitals, default #808080: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusfiftytwo_tests.cpp: material.shading_color offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusfiftytwo_tests.cpp: material.shading_color offered the oracle's accepted and refused texts, saved and reloaded, loaded from 19 settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
    "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
@@ -1460,7 +1460,7 @@
   "program": "revit",
   "op": "the model setting view.crop_region_visible as a switch (true, false, 1, 0, on or off in any letter case), default false",
   "statement": "Dino 8 keeps the Crop Region Visible setting (shows crop region lines) as the model setting view.crop_region_visible, a switch (true, false, 1, 0, on or off in any letter case), default false: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusfiftytwo_tests.cpp: view.crop_region_visible offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusfiftytwo_tests.cpp: view.crop_region_visible offered the oracle's accepted and refused texts, saved and reloaded, loaded from 19 settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
    "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
@@ -1501,7 +1501,7 @@
   "program": "revit",
   "op": "the model setting ui.project_browser as a switch (true, false, 1, 0, on or off in any letter case), default true",
   "statement": "Dino 8 keeps the User Interface: Project Browser setting (toggle for project browser) as the model setting ui.project_browser, a switch (true, false, 1, 0, on or off in any letter case), default true: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusfiftytwo_tests.cpp: ui.project_browser offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusfiftytwo_tests.cpp: ui.project_browser offered the oracle's accepted and refused texts, saved and reloaded, loaded from 19 settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
    "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
@@ -1542,7 +1542,7 @@
   "program": "revit",
   "op": "the model setting ui.status_bar as a switch (true, false, 1, 0, on or off in any letter case), default true",
   "statement": "Dino 8 keeps the User Interface: Status Bar setting (toggle for status bar) as the model setting ui.status_bar, a switch (true, false, 1, 0, on or off in any letter case), default true: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusfiftytwo_tests.cpp: ui.status_bar offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusfiftytwo_tests.cpp: ui.status_bar offered the oracle's accepted and refused texts, saved and reloaded, loaded from 19 settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
    "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
@@ -1583,7 +1583,7 @@
   "program": "revit",
   "op": "the model setting ui.system_browser as a switch (true, false, 1, 0, on or off in any letter case), default false",
   "statement": "Dino 8 keeps the User Interface: System Browser setting (toggle for system browser) as the model setting ui.system_browser, a switch (true, false, 1, 0, on or off in any letter case), default false: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusfiftytwo_tests.cpp: ui.system_browser offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusfiftytwo_tests.cpp: ui.system_browser offered the oracle's accepted and refused texts, saved and reloaded, loaded from 19 settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
    "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
@@ -1624,7 +1624,7 @@
   "program": "revit",
   "op": "the model setting view.scope_box_visible as a switch (true, false, 1, 0, on or off in any letter case), default false",
   "statement": "Dino 8 keeps the Scope Box: Visible setting (scope box visibility per view) as the model setting view.scope_box_visible, a switch (true, false, 1, 0, on or off in any letter case), default false: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusfiftytwo_tests.cpp: view.scope_box_visible offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusfiftytwo_tests.cpp: view.scope_box_visible offered the oracle's accepted and refused texts, saved and reloaded, loaded from 19 settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
    "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
@@ -1665,7 +1665,7 @@
   "program": "revit",
   "op": "the model setting sheet.appears_in_list as a switch (true, false, 1, 0, on or off in any letter case), default true",
   "statement": "Dino 8 keeps the Appears In Sheet List setting (whether sheet appears in sheet list) as the model setting sheet.appears_in_list, a switch (true, false, 1, 0, on or off in any letter case), default true: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusfiftytwo_tests.cpp: sheet.appears_in_list offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusfiftytwo_tests.cpp: sheet.appears_in_list offered the oracle's accepted and refused texts, saved and reloaded, loaded from 19 settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
    "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
@@ -1706,7 +1706,7 @@
   "program": "revit",
   "op": "the model setting parameter.visible as a switch (true, false, 1, 0, on or off in any letter case), default true",
   "statement": "Dino 8 keeps the Parameter Visibility setting (whether a parameter shows in the properties) as the model setting parameter.visible, a switch (true, false, 1, 0, on or off in any letter case), default true: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusfiftytwo_tests.cpp: parameter.visible offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusfiftytwo_tests.cpp: parameter.visible offered the oracle's accepted and refused texts, saved and reloaded, loaded from 19 settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
    "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
@@ -1747,7 +1747,7 @@
   "program": "revit",
   "op": "the model setting family.can_host_rebar as a switch (true, false, 1, 0, on or off in any letter case), default false",
   "statement": "Dino 8 keeps the Can Host Rebar setting (family option letting rebar be placed in the family) as the model setting family.can_host_rebar, a switch (true, false, 1, 0, on or off in any letter case), default false: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusfiftytwo_tests.cpp: family.can_host_rebar offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusfiftytwo_tests.cpp: family.can_host_rebar offered the oracle's accepted and refused texts, saved and reloaded, loaded from 19 settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
    "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
@@ -1788,7 +1788,7 @@
   "program": "revit",
   "op": "the model setting family.cut_with_voids as a switch (true, false, 1, 0, on or off in any letter case), default false",
   "statement": "Dino 8 keeps the Cut with Voids When Loaded setting (family option letting loaded voids cut host geometry) as the model setting family.cut_with_voids, a switch (true, false, 1, 0, on or off in any letter case), default false: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusfiftytwo_tests.cpp: family.cut_with_voids offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusfiftytwo_tests.cpp: family.cut_with_voids offered the oracle's accepted and refused texts, saved and reloaded, loaded from 19 settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
    "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
@@ -1829,7 +1829,7 @@
   "program": "revit",
   "op": "the model setting graphics.smooth_lines as a switch (true, false, 1, 0, on or off in any letter case), default true",
   "statement": "Dino 8 keeps the Smooth Lines with Anti-aliasing setting (smooths line display) as the model setting graphics.smooth_lines, a switch (true, false, 1, 0, on or off in any letter case), default true: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusfiftytwo_tests.cpp: graphics.smooth_lines offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusfiftytwo_tests.cpp: graphics.smooth_lines offered the oracle's accepted and refused texts, saved and reloaded, loaded from 19 settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
    "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
@@ -1870,7 +1870,7 @@
   "program": "revit",
   "op": "the model setting graphics.invert_background as a switch (true, false, 1, 0, on or off in any letter case), default false",
   "statement": "Dino 8 keeps the Colors: Invert Background Color setting (option to invert drawing area background) as the model setting graphics.invert_background, a switch (true, false, 1, 0, on or off in any letter case), default false: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusfiftytwo_tests.cpp: graphics.invert_background offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusfiftytwo_tests.cpp: graphics.invert_background offered the oracle's accepted and refused texts, saved and reloaded, loaded from 19 settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
    "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
@@ -1911,7 +1911,7 @@
   "program": "revit",
   "op": "the model setting steering.text_visible as a switch (true, false, 1, 0, on or off in any letter case), default true",
   "statement": "Dino 8 keeps the SteeringWheels: Text Visibility setting (shows or hides text on wheels) as the model setting steering.text_visible, a switch (true, false, 1, 0, on or off in any letter case), default true: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusfiftytwo_tests.cpp: steering.text_visible offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusfiftytwo_tests.cpp: steering.text_visible offered the oracle's accepted and refused texts, saved and reloaded, loaded from 19 settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
    "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
@@ -1952,7 +1952,7 @@
   "program": "revit",
   "op": "the model setting select.editable_only as a switch (true, false, 1, 0, on or off in any letter case), default false",
   "statement": "Dino 8 keeps the Editable Only setting (status bar option limiting selection to owned elements) as the model setting select.editable_only, a switch (true, false, 1, 0, on or off in any letter case), default false: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusfiftytwo_tests.cpp: select.editable_only offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusfiftytwo_tests.cpp: select.editable_only offered the oracle's accepted and refused texts, saved and reloaded, loaded from 19 settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
    "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
@@ -1993,7 +1993,7 @@
   "program": "revit",
   "op": "the model setting view_range.offset_mm as a whole number from -10000 to 10000, default 0",
   "statement": "Dino 8 keeps the View Range: Offset setting (offset from the associated level of a view range plane) as the model setting view_range.offset_mm, a whole number from -10000 to 10000, default 0: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusfiftytwo_tests.cpp: view_range.offset_mm offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusfiftytwo_tests.cpp: view_range.offset_mm offered the oracle's accepted and refused texts, saved and reloaded, loaded from 19 settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
    "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
@@ -2034,7 +2034,7 @@
   "program": "revit",
   "op": "the model setting select.links as a switch (true, false, 1, 0, on or off in any letter case), default true",
   "statement": "Dino 8 keeps the Select Links setting (status bar option for selecting linked elements) as the model setting select.links, a switch (true, false, 1, 0, on or off in any letter case), default true: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusfiftytwo_tests.cpp: select.links offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusfiftytwo_tests.cpp: select.links offered the oracle's accepted and refused texts, saved and reloaded, loaded from 19 settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
    "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
@@ -2075,7 +2075,7 @@
   "program": "revit",
   "op": "the model setting select.drag_on_selection as a switch (true, false, 1, 0, on or off in any letter case), default true",
   "statement": "Dino 8 keeps the Drag Elements on Selection setting (status bar option for dragging without selecting first) as the model setting select.drag_on_selection, a switch (true, false, 1, 0, on or off in any letter case), default true: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusfiftytwo_tests.cpp: select.drag_on_selection offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusfiftytwo_tests.cpp: select.drag_on_selection offered the oracle's accepted and refused texts, saved and reloaded, loaded from 19 settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
    "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
@@ -2116,7 +2116,7 @@
   "program": "revit",
   "op": "the model setting move.constrain as a switch (true, false, 1, 0, on or off in any letter case), default false",
   "statement": "Dino 8 keeps the Move: Constrain setting (option that restricts movement orthogonally) as the model setting move.constrain, a switch (true, false, 1, 0, on or off in any letter case), default false: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusfiftytwo_tests.cpp: move.constrain offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusfiftytwo_tests.cpp: move.constrain offered the oracle's accepted and refused texts, saved and reloaded, loaded from 19 settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
    "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
@@ -2157,7 +2157,7 @@
   "program": "revit",
   "op": "the model setting move.disjoin as a switch (true, false, 1, 0, on or off in any letter case), default false",
   "statement": "Dino 8 keeps the Move: Disjoin setting (option that breaks joins and attachments when moving) as the model setting move.disjoin, a switch (true, false, 1, 0, on or off in any letter case), default false: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusfiftytwo_tests.cpp: move.disjoin offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusfiftytwo_tests.cpp: move.disjoin offered the oracle's accepted and refused texts, saved and reloaded, loaded from 19 settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
    "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
@@ -2198,7 +2198,7 @@
   "program": "revit",
   "op": "the model setting copy.multiple as a switch (true, false, 1, 0, on or off in any letter case), default false",
   "statement": "Dino 8 keeps the Copy: Multiple setting (option placing several copies) as the model setting copy.multiple, a switch (true, false, 1, 0, on or off in any letter case), default false: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusfiftytwo_tests.cpp: copy.multiple offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusfiftytwo_tests.cpp: copy.multiple offered the oracle's accepted and refused texts, saved and reloaded, loaded from 19 settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
    "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
@@ -2239,7 +2239,7 @@
   "program": "revit",
   "op": "the model setting parameter.group as text of at most 64 bytes with blanks around it removed, no control characters, an empty text is accepted, default \"\"",
   "statement": "Dino 8 keeps the Parameter Group setting (group in which a parameter displays in properties) as the model setting parameter.group, text of at most 64 bytes with blanks around it removed, no control characters, an empty text is accepted, default \"\": it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusfiftytwo_tests.cpp: parameter.group offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusfiftytwo_tests.cpp: parameter.group offered the oracle's accepted and refused texts, saved and reloaded, loaded from 19 settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
    "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
@@ -2280,7 +2280,7 @@
   "program": "revit",
   "op": "the model setting curtain.auto_embed as a switch (true, false, 1, 0, on or off in any letter case), default false",
   "statement": "Dino 8 keeps the Automatically Embed setting (curtain wall type option to embed in the host wall) as the model setting curtain.auto_embed, a switch (true, false, 1, 0, on or off in any letter case), default false: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusfiftytwo_tests.cpp: curtain.auto_embed offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusfiftytwo_tests.cpp: curtain.auto_embed offered the oracle's accepted and refused texts, saved and reloaded, loaded from 19 settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
    "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
@@ -2321,7 +2321,7 @@
   "program": "revit",
   "op": "the model setting curtain.adjust_mullion_size as a switch (true, false, 1, 0, on or off in any letter case), default true",
   "statement": "Dino 8 keeps the Adjust for Mullion Size setting (curtain wall option to account for mullion width in layout) as the model setting curtain.adjust_mullion_size, a switch (true, false, 1, 0, on or off in any letter case), default true: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusfiftytwo_tests.cpp: curtain.adjust_mullion_size offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusfiftytwo_tests.cpp: curtain.adjust_mullion_size offered the oracle's accepted and refused texts, saved and reloaded, loaded from 19 settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
    "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
@@ -2362,7 +2362,7 @@
   "program": "revit",
   "op": "the model setting framing.snap_3d as a switch (true, false, 1, 0, on or off in any letter case), default false",
   "statement": "Dino 8 keeps the 3D Snapping setting (option that snaps framing to elements at different elevations) as the model setting framing.snap_3d, a switch (true, false, 1, 0, on or off in any letter case), default false: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusfiftytwo_tests.cpp: framing.snap_3d offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusfiftytwo_tests.cpp: framing.snap_3d offered the oracle's accepted and refused texts, saved and reloaded, loaded from 19 settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
    "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
@@ -2403,7 +2403,7 @@
   "program": "revit",
   "op": "the model setting rebar.view_unobscured as a switch (true, false, 1, 0, on or off in any letter case), default false",
   "statement": "Dino 8 keeps the View Unobscured setting (rebar view setting drawing bars unobscured) as the model setting rebar.view_unobscured, a switch (true, false, 1, 0, on or off in any letter case), default false: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusfiftytwo_tests.cpp: rebar.view_unobscured offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusfiftytwo_tests.cpp: rebar.view_unobscured offered the oracle's accepted and refused texts, saved and reloaded, loaded from 19 settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
    "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
@@ -2444,7 +2444,7 @@
   "program": "revit",
   "op": "the model setting import.correct_off_axis as a switch (true, false, 1, 0, on or off in any letter case), default false",
   "statement": "Dino 8 keeps the Correct Lines Slightly Off Axis setting (import option that snaps nearly axis-aligned lines) as the model setting import.correct_off_axis, a switch (true, false, 1, 0, on or off in any letter case), default false: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusfiftytwo_tests.cpp: import.correct_off_axis offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusfiftytwo_tests.cpp: import.correct_off_axis offered the oracle's accepted and refused texts, saved and reloaded, loaded from 19 settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
    "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
@@ -2485,7 +2485,7 @@
   "program": "revit",
   "op": "the model setting material.use_render_appearance as a switch (true, false, 1, 0, on or off in any letter case), default false",
   "statement": "Dino 8 keeps the Use Render Appearance for Shading setting (option using appearance asset colour for shaded views) as the model setting material.use_render_appearance, a switch (true, false, 1, 0, on or off in any letter case), default false: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusfiftytwo_tests.cpp: material.use_render_appearance offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusfiftytwo_tests.cpp: material.use_render_appearance offered the oracle's accepted and refused texts, saved and reloaded, loaded from 19 settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
    "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
