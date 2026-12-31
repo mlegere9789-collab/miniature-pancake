@@ -75,65 +75,66 @@ def run_line(m, line):
         sub, body = body.split("|", 1)
     t = body.split(" ")
     op, a = t[0], t[1:]
+    res = None
     saved = {k: __import__("copy").deepcopy(v) for k, v in m.__dict__.items()}
     ok = True
     try:
         if op == "create":
-            m.create(a[0], [tok(x) for x in a[1:]])
+            res = m.create(a[0], [tok(x) for x in a[1:]])
         elif op == "move":
-            m.move(ids_of(a[0]), vec_of(a[1]), a[2] == "1")
+            res = m.move(ids_of(a[0]), vec_of(a[1]), a[2] == "1")
         elif op == "copy":
-            m.copy_(ids_of(a[0]), vec_of(a[1]), int(a[2]), a[3] == "1")
+            res = m.copy_(ids_of(a[0]), vec_of(a[1]), int(a[2]), a[3] == "1")
         elif op == "rotate":
-            m.rotate(ids_of(a[0]), vec_of(a[1]), vec_of(a[2]), float(a[3]), a[4] == "1")
+            res = m.rotate(ids_of(a[0]), vec_of(a[1]), vec_of(a[2]), float(a[3]), a[4] == "1")
         elif op == "mirror":
-            m.mirror(ids_of(a[0]), vec_of(a[1]), vec_of(a[2]), a[3] == "1")
+            res = m.mirror(ids_of(a[0]), vec_of(a[1]), vec_of(a[2]), a[3] == "1")
         elif op == "scale":
-            m.scale(ids_of(a[0]), vec_of(a[1]), float(a[2]))
+            res = m.scale(ids_of(a[0]), vec_of(a[1]), float(a[2]))
         elif op == "scalepick":
-            m.scalepick(ids_of(a[0]), vec_of(a[1]), vec_of(a[2]), vec_of(a[3]))
+            res = m.scalepick(ids_of(a[0]), vec_of(a[1]), vec_of(a[2]), vec_of(a[3]))
         elif op == "frame":
-            m.frame(ids_of(a[0]), *[vec_of(x) for x in a[1:7]])
+            res = m.frame(ids_of(a[0]), *[vec_of(x) for x in a[1:7]])
         elif op == "align":
-            m.align(ids_of(a[0]), int(a[1]), float(a[2]))
+            res = m.align(ids_of(a[0]), int(a[1]), float(a[2]))
         elif op == "offset":
-            m.offset(int(a[0]), float(a[1]), a[2] == "1")
+            res = m.offset(int(a[0]), float(a[1]), a[2] == "1")
         elif op == "offsetpick":
-            m.offsetpick(int(a[0]), vec_of(a[1]), a[2] == "1")
+            res = m.offsetpick(int(a[0]), vec_of(a[1]), a[2] == "1")
         elif op == "array":
-            m.array(ids_of(a[0]), int(a[1]), vec_of(a[2]), a[3] == "1", a[4] == "1")
+            res = m.array(ids_of(a[0]), int(a[1]), vec_of(a[2]), a[3] == "1", a[4] == "1")
         elif op == "delete":
-            m.delete(ids_of(a[0]))
+            res = m.delete(ids_of(a[0]))
         elif op == "pin":
-            m.setpin(ids_of(a[0]), True)
+            res = m.setpin(ids_of(a[0]), True)
         elif op == "unpin":
-            m.setpin(ids_of(a[0]), False)
+            res = m.setpin(ids_of(a[0]), False)
         elif op == "group":
-            m.group(ids_of(a[0]), tok(a[1]))
+            res = m.group(ids_of(a[0]), tok(a[1]))
         elif op == "displace":
-            m.displace(ids_of(a[0]), vec_of(a[1]))
+            res = m.displace(ids_of(a[0]), vec_of(a[1]))
         elif op == "clip":
-            m.clipcopy(ids_of(a[0]))
+            res = m.clipcopy(ids_of(a[0]))
         elif op == "paste":
-            m.paste_same()
+            res = m.paste_same()
         elif op == "pastepick":
-            m.paste_pick(vec_of(a[0]))
+            res = m.paste_pick(vec_of(a[0]))
         elif op == "truenorth":
-            m.truenorth(float(a[0]))
+            res = m.truenorth(float(a[0]))
         elif op == "projnorth":
-            m.projnorth(float(a[0]))
+            res = m.projnorth(float(a[0]))
         elif op == "relocate":
-            m.relocate(vec_of(a[0]))
+            res = m.relocate(vec_of(a[0]))
         elif op == "basepoint":
-            m.setbase(vec_of(a[0]))
+            res = m.setbase(vec_of(a[0]))
         elif op == "pinbase":
-            m.pinbase(a[0] == "1")
+            res = m.pinbase(a[0] == "1")
         elif op == "undo":
-            m.do_undo()
+            res = m.do_undo()
         elif op == "redo":
-            m.do_redo()
+            res = m.do_redo()
         elif op == "reload":
-            m.reload()
+            res = m.reload()
         else:
             raise SystemExit("unknown op " + op)
     except M.Refuse:
@@ -142,7 +143,9 @@ def run_line(m, line):
         m.__dict__.update(saved)
     if ok != exp_ok:
         raise SystemExit("model disagrees with the intended outcome of: " + line)
-    return exp_ok, sub
+    if not ok:
+        return exp_ok, sub, None
+    return exp_ok, sub, ([res] if isinstance(res, int) and op == "create" else (res if isinstance(res, list) else []))
 
 
 def trace(script):
@@ -150,10 +153,10 @@ def trace(script):
     out = []
     for n, ln in enumerate(script):
         try:
-            run_line(m, ln)
+            _, _, ids = run_line(m, ln)
         except SystemExit as ex:
             raise SystemExit("%s [step %d of %s ...]" % (ex, n, script[6:]))
-        out.append((ln, m.state_text()))
+        out.append((ln, m.state_text() + ("" if ids is None else "R|" + ",".join(str(x) for x in ids) + "\n")))
     return out
 
 
@@ -162,18 +165,18 @@ def kinds_table():
 
 
 # --------------------------------------------------------------------------------------------- create rows
-FIXLEVELS = ["+create level 0", "+create level_named 3 L2", "+create point 9,9,9"]
+FIXLEVELS = ["+create level 1.5", "+create level_named 4.5 L2", "+create point 9,9,9"]
 CK = {
     # kind: (pre, [valid arg lists], [(invalid args, message text)])
-    "level": ([], [["3.5"], ["-1000000000"], ["1000000000"], ["0"]],
-              [(["abc"], "elevation"), (["@empty"], "elevation"), (["1e400"], "elevation"), (["0x10"], "elevation"), (["1000000000.5"], "elevation"), (["nan"], "elevation"),
+    "level": ([], [["3.5"], ["-1000000000"], ["1000000000"], ["0"], ["+5."], [".5e1"], ["-0"]],
+              [(["abc"], "elevation"), (["1e"], "elevation"), (["1-2"], "elevation"), (["1.2.3"], "elevation"), (["e5"], "elevation"), (["+"], "elevation"), (["-"], "elevation"), ([".", ], "elevation"), (["--1"], "elevation"), (["@empty"], "elevation"), (["1e400"], "elevation"), (["0x10"], "elevation"), (["1000000000.5"], "elevation"), (["nan"], "elevation"),
                (["-1000000001"], "elevation"), (["1", "2"], "expected 1")]),
     "level_named": (["+create level_named 0 A"], [["3.5", "L1"], ["1", "Level~two"], ["2", "@long40"]],
                     [(["1", "A"], "already used"), (["1", "@empty"], "name"), (["1", "@long41"], "name"), (["1", "@ctl"], "name"), (["x", "B"], "elevation"), (["1"], "expected 2")]),
     "grid_line": ([], [["0,0,0", "4,3,0"], ["1,1,1", "1,1,5"], ["0,0,0", "0,0,0.000000002"]],
-                  [(["0,0,0", "0,0,0"], "must differ"), (["0,0", "1,1,1"], "'a'"), (["0,0,0", "1,1,1e10"], "'b'"), (["0,0,0,0", "1,1,1"], "'a'"), (["a,b,c", "1,1,1"], "'a'"), (["0,0,0", "1,,1"], "'b'"),
+                  [(["0,0,0", "0,0,0"], "must differ"), (["0,0,0", "0,0,1e-9"], "must differ"), (["1,2,3", "1,2,3.0000000005"], "must differ"), (["0,0", "1,1,1"], "'a'"), (["0,0,0", "1,1,1e10"], "'b'"), (["0,0,0,0", "1,1,1"], "'a'"), (["a,b,c", "1,1,1"], "'a'"), (["0,0,0", "1,,1"], "'b'"),
                    (["0,0,0", "0,0,0.0000000005"], "must differ")]),
-    "grid_plan": ([], [["0,0,2", "3,4,2"], ["1,1,0", "1,1.5,0"], ["0,0,2", "3,4,2.0000000005"]],
+    "grid_plan": ([], [["0,0,2", "3,4,2"], ["1,1,0", "1,1.5,0"], ["0,0,2", "3,4,2.0000000005"], ["0,0,0", "3,4,1e-9"]],
                   [(["0,0,2", "3,4,2.5"], "same height"), (["0,0,2", "0,0,2"], "must differ"), (["0,0,2", "x"], "'b'"), (["0,0,2", "3,4,2.000000002"], "same height")]),
     "wall_height": ([], [["0,0,0", "6,8,0", "3"], ["1,1,5", "1,4,5", "2.5"]],
                     [(["0,0,0", "6,8,0", "0"], "'height'"), (["0,0,0", "6,8,0", "-2"], "'height'"), (["0,0,0", "6,8,1", "3"], "level"), (["0,0,0", "0,0,0", "3"], "must differ"),
@@ -181,45 +184,45 @@ CK = {
     "wall_levels": (list(FIXLEVELS), [["0,0,0", "6,8,0", "1", "2"], ["0,0,5", "0,3,5", "1", "2"]],
                     [(["0,0,0", "6,8,0", "2", "1"], "higher"), (["0,0,0", "6,8,0", "1", "1"], "higher"), (["0,0,0", "6,8,0", "1", "9"], "'top'"), (["0,0,0", "6,8,0", "3", "2"], "existing level"),
                      (["0,0,0", "6,8,0", "0", "2"], "'base'"), (["0,0,0", "6,8,0", "x", "2"], "'base'"), (["0,0,0", "6,8,1", "1", "2"], "level"), (["0,0,0", "0,0,0", "1", "2"], "must differ")]),
-    "floor_outline": ([], [["0,0,0;4,0,0;4,3,0;0,3,0", "0.2"], ["0,0,1;2,0,1;0,2,1", "0.1"]],
-                      [(["0,0,0;4,0,0;8,0,0", "0.2"], "enclose"), (["0,0,0;4,0,0", "0.2"], "at least 3"), (["0,0,0;4,0,0;4,3,1", "0.2"], "same height"), (["0,0,0;4,0,0;4,3,0", "0"], "'thickness'"),
+    "floor_outline": ([], [["1,1,0;5,1,0;5,4,0;1,4,0", "0.2"], ["1,2,1;4,2,1;1,6,1", "0.1"], ["0,0,0;1,0,0;1,1e-9,0;0,1e-9,0", "1"], ["3,1,2;-2,4,2;0,-3,2;1,5,2", "0.5"]],
+                      [(["0,0,0;4,0,0;8,0,0", "0.2"], "enclose"), (["0,0,0;1,0,0;1,9e-10,0;0,9e-10,0", "1"], "enclose"), (["0,0,0;4,0,0.0000000008;4,3,0.0000000016;0,3,0", "0.2"], "same height"), (["0,0,0;4,0,0", "0.2"], "at least 3"), (["0,0,0;4,0,0;4,3,1", "0.2"], "same height"), (["0,0,0;4,0,0;4,3,0", "0"], "'thickness'"),
                        (["0,0,0;4,0,0;4,x,0", "0.2"], "'outline'"), (["0,0,0;4,0,0;", "0.2"], "'outline'")]),
     "model_curve": ([], [["0,0,0", "1,2,2"], ["5,5,5", "5,5,6"]], [(["0,0,0", "0,0,0"], "must differ"), (["0,0,0", "1,2"], "'b'")]),
     "beam": ([], [["0,0,3", "5,0,3"], ["1,1,0", "1,3,0"]],
              [(["0,0,3", "5,0,4"], "same height"), (["0,0,3", "0,0,3"], "must differ"), (["0,0,3", "5,0"], "'b'")]),
-    "brace": ([], [["0,0,0", "3,0,4"], ["0,0,0", "-1,-2,2"]],
-              [(["0,0,0", "3,0,0"], "different heights"), (["0,0,0", "0,0,4"], "differ in the plan"), (["0,0,0", "0,0,0"], "different heights"), (["0,0,0", "x,0,4"], "'b'")]),
-    "column": ([], [["1,1,0", "1,1,3"], ["0,0,5", "0,0,-5"]],
-               [(["1,1,0", "1.5,1,3"], "one above"), (["1,1,0", "1,1,0"], "different heights"), (["1,1,0", "1"], "'b'")]),
+    "brace": ([], [["0,0,0", "3,0,4"], ["0,0,0", "-1,-2,2"], ["1,1,1", "4,5,13"], ["0,0,0", "2e-9,0,4"], ["0,0,0", "0,2e-9,4"], ["2,3,1", "2,3.5,5"]],
+              [(["0,0,0", "1e-9,0,4"], "differ in the plan"), (["0,0,0", "3,0,1e-9"], "different heights"), (["0,0,0", "3,0,0"], "different heights"), (["0,0,0", "0,0,4"], "differ in the plan"), (["0,0,0", "0,0,0"], "different heights"), (["0,0,0", "x,0,4"], "'b'")]),
+    "column": ([], [["1,1,0", "1,1,3"], ["0,0,5", "0,0,-5"], ["0,0,0", "1e-9,0,3"], ["1,1,0", "1,1,2e-9"], ["3,4,5", "3,4,2"]],
+               [(["1,1,0", "1,1,1e-9"], "different heights"), (["1,1,0", "1.000000002,1,3"], "one above"), (["1,1,0", "1,1.000000002,3"], "one above"), (["1,1,0", "1.5,1,3"], "one above"), (["1,1,0", "1,1,0"], "different heights"), (["1,1,0", "1"], "'b'")]),
     "cuboid": ([], [["0,0,0", "2", "3", "4"], ["1,1,1", "0.5", "0.5", "0.5"]],
                [(["0,0,0", "0", "3", "4"], "'lx'"), (["0,0,0", "2", "-3", "4"], "'ly'"), (["0,0,0", "2", "3", "x"], "'lz'"), (["0,0", "2", "3", "4"], "'origin'")]),
-    "cuboid_corners": ([], [["0,0,0", "2,3,4"], ["5,5,5", "3,1,2"]],
-                       [(["0,0,0", "2,3,0"], "all three"), (["0,0,0", "0,3,4"], "all three"), (["0,0,0", "2,0,4"], "all three"), (["0,0,0", "2,3,4,5"], "'b'")]),
+    "cuboid_corners": ([], [["0,0,0", "2,3,4"], ["5,5,5", "3,1,2"], ["0,0,0", "2e-9,3,4"], ["1,2,3", "-1,-2,-3.5"]],
+                       [(["0,0,0", "1e-9,3,4"], "all three"), (["0,0,0", "2,1e-9,4"], "all three"), (["0,0,0", "2,3,1e-9"], "all three"), (["0,0,0", "2,3,0"], "all three"), (["0,0,0", "0,3,4"], "all three"), (["0,0,0", "2,0,4"], "all three"), (["0,0,0", "2,3,4,5"], "'b'")]),
     "cylinder": ([], [["0,0,0", "2", "5"], ["1,2,3", "0.1", "10"]],
                  [(["0,0,0", "0", "5"], "'radius'"), (["0,0,0", "2", "-1"], "'height'"), (["0,0,0", "x", "5"], "'radius'")]),
     "sphere": ([], [["1,1,1", "3"], ["0,0,0", "0.25"]], [(["1,1,1", "0"], "'radius'"), (["1,1,1", "-1"], "'radius'"), (["1,1", "3"], "'centre'")]),
     "circle": ([], [["0,0,0", "2.5"], ["3,4,5", "1000"]], [(["0,0,0", "0"], "'radius'"), (["0,0,0", "1e10"], "'radius'"), (["0,0,0", "x"], "'radius'")]),
-    "circle_three": ([], [["0,0,0", "4,0,0", "0,3,0"], ["1,0,0", "0,1,0", "-1,0,0"]],
-                     [(["0,0,0", "1,1,1", "2,2,2"], "one line"), (["0,0,0", "0,0,0", "1,0,0"], "one line"), (["0,0,0", "4,0,0", "0,3"], "'c'")]),
+    "circle_three": ([], [["0,0,0", "4,0,0", "0,3,0"], ["1,0,0", "0,1,0", "-1,0,0"], ["1,1,1", "5,1,1", "1,4,1"], ["0,0,0", "1,0,0", "0,2e-9,0"], ["2,3,1", "5,7,1", "2,7,5"]],
+                     [(["0,0,0", "1,0,0", "0,1e-9,0"], "one line"), (["0,0,0", "1,1,1", "2,2,2"], "one line"), (["0,0,0", "0,0,0", "1,0,0"], "one line"), (["0,0,0", "4,0,0", "0,3"], "'c'")]),
     "arc_sweep": ([], [["0,0,0", "2", "0", "90"], ["0,0,0", "1", "-45", "-360"], ["1,1,0", "3", "360", "360"]],
                   [(["0,0,0", "2", "0", "0"], "'sweep'"), (["0,0,0", "2", "0", "361"], "'sweep'"), (["0,0,0", "2", "-361", "90"], "'start'"), (["0,0,0", "2", "400", "90"], "'start'"), (["0,0,0", "0", "0", "90"], "'radius'"),
                    (["0,0,0", "2", "0", "-361"], "'sweep'")]),
-    "polygon_regular": ([], [["0,0,0", "1", "3"], ["2,2,0", "2", "6"], ["0,0,0", "5", "1000"]],
+    "polygon_regular": ([], [["0,0,0", "1", "3"], ["2,2,0", "2", "6"], ["0,0,0", "5", "1000"], ["1,3,0", "2", "+4"], ["4,-2,0", "1.5", "5"]],
                         [(["0,0,0", "1", "2"], "'count'"), (["0,0,0", "1", "1001"], "'count'"), (["0,0,0", "1", "3.5"], "'count'"), (["0,0,0", "1", "abc"], "'count'"), (["0,0,0", "0", "5"], "'radius'")]),
-    "rectangle": ([], [["0,0,0", "4,3,0"], ["4,3,1", "0,0,1"]],
-                  [(["0,0,0", "4,3,1"], "same height"), (["0,0,0", "4,0,0"], "differ in both"), (["0,0,0", "0,3,0"], "differ in both"), (["0,0,0", "x"], "'b'")]),
-    "polycurve": ([], [["0,0,0;3,4,0"], ["0,0,0;1,0,0;1,1,0;2,1,5"]],
-                  [(["0,0,0"], "at least 2"), (["0,0,0;0,0,0"], "neighbouring"), (["0,0,0;1,0,0;1,0,0"], "neighbouring"), (["0,0,0;1,x,0"], "'points'"), (["0,0,0;"], "'points'")]),
+    "rectangle": ([], [["0,0,0", "4,3,0"], ["4,3,1", "0,0,1"], ["1,2,0", "5,6,0"], ["0,0,0", "2e-9,3,0"], ["0,0,0", "3,2e-9,0"]],
+                  [(["0,0,0", "1e-9,3,0"], "differ in both"), (["0,0,0", "3,1e-9,0"], "differ in both"), (["0,0,0", "4,3,1"], "same height"), (["0,0,0", "4,0,0"], "differ in both"), (["0,0,0", "0,3,0"], "differ in both"), (["0,0,0", "x"], "'b'")]),
+    "polycurve": ([], [["0,0,0;3,4,0"], ["0,0,0;1,0,0;1,1,0;2,1,5"], ["1,2,3;4,6,3;4,6,15"], ["2,2,2;2,2,3;5,2,3"]],
+                  [(["0,0,0"], "at least 2"), (["0,0,0;0,0,0"], "neighbouring"), (["0,0,0;1,0,0;1,0,0"], "neighbouring"), (["0,0,0;1,x,0"], "'points'"), (["0,0,0;"], "'points'"), (["1,2,3;4,6,3;4,6,3"], "neighbouring"), (["1,2,3;1,2,3;4,6,3"], "neighbouring")]),
     "line": ([], [["0,0,0", "1,1,1"], ["2,0,0", "-2,0,0"]], [(["0,0,0", "0,0,0"], "must differ"), (["0,0,0"], "expected 2")]),
     "point": ([], [["1,2,3"], ["-1000000000,0,1000000000"], ["0.5,-0.25,1e3"]],
               [(["1,2"], "'at'"), (["1,2,3,4"], "'at'"), (["1,,3"], "'at'"), (["1;2;3"], "'at'"), (["1000000001,0,0"], "'at'"), (["1,2,nan"], "'at'")]),
-    "vector_xyz": ([], [["3", "4", "0"], ["0", "0", "-2"]],
-                   [(["0", "0", "0"], "not be zero"), (["x", "0", "1"], "'x'"), (["0", "y", "1"], "'y'"), (["0", "0", "z"], "'z'")]),
+    "vector_xyz": ([], [["3", "4", "0"], ["0", "0", "-2"], ["2e-9", "0", "0"], ["1", "-2", "2"]],
+                   [(["1e-9", "0", "0"], "not be zero"), (["0", "0", "0"], "not be zero"), (["x", "0", "1"], "'x'"), (["0", "y", "1"], "'y'"), (["0", "0", "z"], "'z'")]),
     "vector_two": ([], [["1,1,1", "4,5,1"], ["0,0,0", "0,0,-2"]], [(["1,1,1", "1,1,1"], "must differ"), (["1,1,1", "1"], "'b'")]),
-    "bbox": ([], [["3,1,2", "0,5,-1"], ["0,0,0", "1,1,0"]], [(["3,1", "0,5,-1"], "'a'"), (["3,1,2", "0,5"], "'b'")]),
+    "bbox": ([], [["3,1,2", "0,5,-1"], ["0,0,0", "1,1,0"], ["-1,-2,-3", "-4,5,6"], ["5,5,5", "1,1,1"], ["1,7,-2", "4,2,3"]], [(["3,1", "0,5,-1"], "'a'"), (["3,1,2", "0,5"], "'b'")]),
     "uv": ([], [["0.3", "0.4"], ["-1", "0"]], [(["x", "0"], "'u'"), (["0", "1e400"], "'v'")]),
-    "color_argb": ([], [["255", "0", "128", "7"], ["0", "0", "0", "0"]],
-                   [(["256", "0", "0", "0"], "'a'"), (["0", "-1", "0", "0"], "'r'"), (["0", "0", "1.5", "0"], "'g'"), (["0", "0", "0", "abc"], "'b'"), (["1000000000", "0", "0", "0"], "'a'"), (["0", "0", "0"], "expected 4")]),
+    "color_argb": ([], [["255", "0", "128", "7"], ["0", "0", "0", "0"], ["1", "2", "3", "4"], ["+5", "-0", "000000255", "7"]],
+                   [(["0000000001", "0", "0", "0"], "'a'"), (["+", "0", "0", "0"], "'a'"), (["-", "0", "0", "0"], "'a'"), (["@empty", "0", "0", "0"], "'a'"), (["x5", "0", "0", "0"], "'a'"), (["5x", "0", "0", "0"], "'a'"), (["256", "0", "0", "0"], "'a'"), (["0", "-1", "0", "0"], "'r'"), (["0", "0", "1.5", "0"], "'g'"), (["0", "0", "0", "abc"], "'b'"), (["1000000000", "0", "0", "0"], "'a'"), (["0", "0", "0"], "expected 4")]),
 }
 
 CREATE_ROWS = [
@@ -265,7 +268,7 @@ def create_cases(kind):
     cases["c2"] = c2
     v1, v2 = valid[0], valid[1]
     cases["c3"] = [list(pre) + ["+create %s %s" % (kind, " ".join(v1)), "+undo", "+redo", "+undo", "+create %s %s" % (kind, " ".join(v2)), "+undo", "+redo", "-|redo"]]
-    cases["c4"] = [list(pre) + ["+create %s %s" % (kind, " ".join(v1)), "+create %s %s" % (kind, " ".join(v2)), "+reload", "-|undo", "-|redo", ("-already used|create %s %s" if kind == "level_named" else "+create %s %s") % (kind, " ".join(v1))]]
+    cases["c4"] = [list(pre) + ["+create %s %s" % (kind, " ".join(v1)), "+create %s %s" % (kind, " ".join(v2)), "+undo", "+reload", "-|redo", "-|undo", "+create %s %s" % (kind, " ".join(v2))]]
     return cases
 
 
@@ -307,7 +310,7 @@ def edit_rows():
          "c4": "undo restores the points before the move and redo moves them again, and a zero vector adds no undo step"},
         {"c1": [FIX2 + ["+move 1 1,1,1 0", "+move 2,3 -2.5,0,10.25 0", "+move 4,4 0.001,0,0 0"]],
          "c2": [FIX + ["+pin 2", "-pinned|move 1,2 1,0,0 0", "-no element|move 9 1,0,0 0", "-no position|move 4 1,0,0 0", "-nothing|move none 1,0,0 0", "-outside|move 1 2e9,0,0 0"]],
-         "c3": [FIX + ["+move 1 999999999,0,0 0", "-outside|move 1 1,0,0 0", "+move 1 -2000000000,0,0 0" if False else "+move 1 -1000000000,0,0 0", "-outside|move 1 -1000000001,0,0 0", "+move 1 0,999999998,0 0", "-outside|move 1 0,0.5,0 0", "-outside|move 1 0,0,2000000000 0"]],
+         "c3": [FIX + ["+move 1 999999999,0,0 0", "-outside|move 1 1,0,0 0", "+move 1 -1000000000,0,0 0", "-outside|move 1 -1000000001,0,0 0", "+move 1 0,999999998,0 0", "-outside|move 1 0,0.5,0 0", "-outside|move 1 0,0,2000000000 0", "+move 1 0,0,999999997 0", "-outside|move 1 0,0,1 0", "-outside|move 1 nan,0,0 0", "-outside|move 1 0,inf,0 0", "-outside|move 1 0,0,-inf 0"]],
          "c4": [FIX + ["+move 1 1,0,0 0", "+move 1 0,5,0 0", "+undo", "+undo", "+redo", "+redo", "-|redo", "+move 2 0,0,0 0", "+undo"]]},
         "what the Move tool does in the application (its UI, constraints, joins, hosted elements and the reference application's own results)", "Move")
     # 0919 constrain
@@ -342,7 +345,7 @@ def edit_rows():
          "c3": "all copies of one command are one undo step: undo removes them all and redo brings them back"},
         {"c1": [FIX + ["+copy 1,2 1,0,0 3 0", "+copy 3 0,0,1.5 2 0"]],
          "c2": [FIX + ["+copy 1 1,0,0 1 0", "+copy 1 0,1,0 100 0", "-count|copy 1 1,0,0 0 0", "-count|copy 1 1,0,0 -1 0", "-count|copy 1 1,0,0 101 0"]],
-         "c3": [FIX + ["+copy 1,2 1,0,0 4 0", "+undo", "+redo", "+undo", "-|redo" if False else "+redo", "-|redo"]]},
+         "c3": [FIX + ["+copy 1,2 1,0,0 4 0", "+undo", "+redo", "+undo", "+redo", "-|redo"]]},
         "the reference application's own dialog, preview and limits of the Multiple option", "Multiple")
     # 0884 array group and associate
     row("0884", "the Group and Associate option of Array",
@@ -352,10 +355,10 @@ def edit_rows():
          "c3": "an element that is already in a group refuses the array with a message and nothing changes, also when other selected elements are free",
          "c4": "counts 2 and 1000 are accepted, 1 and 1001 refused with a message naming the count",
          "c5": "undo removes members and group together, and deleting every member frees the group (it is gone from the document)"},
-        {"c1": [FIX + ["+array 1,2 3 1,0,0 0 1", "+array 3 2 0,0,5 0 1"]],
+        {"c1": [FIX + ["+array 1,2 3 1,0,0 0 1", "+array 3 2 0,0,5 0 1", "+reload"]],
          "c2": [FIX + ["+array 1 3 1,0,0 0 0", "+array 2 2 0,1,0 0 0", "+group 1,2 G1"]],
          "c3": [FIX + ["+group 1,2 G1", "-already in a group|array 2,3 2 1,0,0 0 1", "-already in a group|array 1 5 1,0,0 0 1", "+array 1,2 2 1,0,0 0 0"]],
-         "c4": [FIX + ["+array 1 2 1,0,0 0 1", "-count|array 2 1 1,0,0 0 1", "-count|array 2 1001 1,0,0 0 1", "-count|array 2 0 1,0,0 0 0", "+array 2 1000 0.001,0,0 0 0"]],
+         "c4": [FIX + ["+array 1 2 1,0,0 0 1", "-count|array 2 1 1,0,0 0 1", "-count|array 2 1001 1,0,0 0 1", "-count|array 2 0 1,0,0 0 0", "+array 2 1000 0.001,0,0 0 0", "-no element|array 99999 3 1,0,0 0 0", "-outside|array 1 3 2e9,0,0 0 0", "-outside|array 1 1000 1100000,0,0 0 0", "-nothing|array none 3 1,0,0 0 0"]],
          "c5": [FIX + ["+array 1 3 1,0,0 0 1", "+undo", "+redo", "+delete 1,5", "+delete 6", "-no element|delete 5", "+array 3 2 0,0,5 0 1"]]},
         "the reference application's own group, association and numbering behaviour of arrays", "Array Group and Associate")
     # 0889 array constrain  (shares engine)
@@ -387,7 +390,7 @@ def edit_rows():
          "c2": "a pinned element can still be copied (the copy is free), arrayed, copied to the clipboard and given a display displacement",
          "c3": "pinning an element that is already pinned adds no undo step, pinning an unknown id refuses, and undo of a pin makes the element movable again"},
         {"c1": [FIX + ["+pin 1,2", "-pinned|move 1,3 1,0,0 0", "-pinned|rotate 1 0,0,0 0,0,1 45 0", "-pinned|mirror 1 0,0,0 1,0,0 0", "-pinned|scale 1 0,0,0 2", "-pinned|align 1,3 0 5", "-pinned|offset 2 1 0", "-pinned|delete 1,3"]],
-         "c2": [FIX + ["+pin 1,2", "+copy 1 1,0,0 1 0", "+array 2 2 0,1,0 0 0", "+clip 1", "+paste", "+displace 1,2 0,0,1", "+rotate 1 0,0,0 0,0,1 90 1", "+mirror 2 0,0,0 1,0,0 1", "+offset 2 1 1"]],
+         "c2": [FIX + ["+pin 1,2", "+copy 1 1,0,0 1 0", "+array 2 2 0,1,0 0 0", "+clip 1", "+paste", "+displace 1,2 0,0,1", "+rotate 1 0,0,0 0,0,1 90 1", "+mirror 2 0,0,0 1,0,0 1", "+offset 2 1 1", "+pin 4", "-pinned|delete 4", "+reload", "-pinned|delete 4", "+unpin 4", "+delete 4"]],
          "c3": [FIX + ["+pin 1", "+pin 1", "-no element|pin 9", "+undo", "+move 1 1,0,0 0", "+undo", "+pin 3", "-pinned|move 3 1,0,0 0"]]},
         "the reference application's own pin symbol, its warnings and the elements it pins automatically", "Pin")
     # 0894 unpin
@@ -453,7 +456,7 @@ def edit_rows():
          "c2": "refusals: pinned, unknown id, no position, axis -1 and 3, a reference or result outside the model limit (the message names the cause) and nothing changes",
          "c3": "undo restores the point coordinates and redo aligns again, and aligning an element already on the reference adds no undo step"},
         {"c1": [FIX2 + ["+align 2 0 -3", "+align 3 1 1.5", "+align 4 2 10", "+align 1 2 -2.5", "+align 3 2 0"]],
-         "c2": [FIX + ["+pin 1", "-pinned|align 1 0 0", "-no element|align 9 0 0", "-no position|align 4 0 0", "-axis|align 2 -1 0", "-axis|align 2 3 0", "-outside|align 2 0 2e9", "-nothing|align none 0 0", "-outside|align 3 0 1000000001"]],
+         "c2": [FIX + ["+pin 1", "-pinned|align 1 0 0", "-no element|align 9 0 0", "-no position|align 4 0 0", "-axis|align 2 -1 0", "-axis|align 2 3 0", "-outside|align 2 0 2e9", "-nothing|align none 0 0", "-outside|align 3 0 1000000001", "-outside|align 2 0 nan", "-outside|align 2 0 -inf", "+create line 0,0,0 0,0,4", "-outside|align 5 2 999999999", "-outside|align 2 0 999999999", "+create rectangle 0,0,0 2,3,0", "-outside|align 6 1 999999999", "+align 3 0 1000000000", "+align 3 1 -1000000000", "+align 3 2 1000000000"]],
          "c3": [FIX + ["+align 2 0 5", "+undo", "+redo", "+align 2 0 5", "+undo"]]},
         "the reference application's own alignment of walls, faces and references, and its lock option", "Align")
     row("0864", "the option Multiple Alignment of Align",
@@ -473,9 +476,9 @@ def edit_rows():
          "c2": "copy mode keeps the original and adds a new unpinned element with the shifted points and the same measure, also when the original is pinned",
          "c3": "refusals: zero distance, a vertical line, a point, a polyline, an unknown id, a pinned element in move mode, a distance or result outside the model limit, all with a message and no change",
          "c4": "undo removes the copy or restores the points"},
-        {"c1": [OFF + ["+offset 1 2 0", "+offset 2 -1.5 0", "+create line 1,1,2 1,5,2", "+offset 6 3 0"]],
+        {"c1": [OFF + ["+offset 1 2 0", "+offset 2 -1.5 0", "+create line 1,1,2 1,5,2", "+offset 6 3 0", "+create line 1,2,3 4,6,3", "+offset 7 -2.5 0", "+create line 0,0,0 4,0,0", "+offset 8 1000000000 0", "-outside|offset 8 1 0"]],
          "c2": [OFF + ["+offset 1 2 1", "+pin 2", "+offset 2 -1 1", "+offset 6 0.5 1"]],
-         "c3": [OFF + ["-distance|offset 1 0 0", "-direction|offset 3 1 0", "-straight|offset 4 1 0", "-straight|offset 5 1 0", "-no element|offset 9 1 0", "+pin 1", "-pinned|offset 1 1 0", "-model limit|offset 2 2e9 0", "+move 2 999999996,0,0 0", "-outside|offset 2 -5 0", "+offset 1 1 1"]],
+         "c3": [OFF + ["-distance|offset 1 0 0", "-direction|offset 3 1 0", "-straight|offset 4 1 0", "-straight|offset 5 1 0", "-no element|offset 9 1 0", "+pin 1", "-pinned|offset 1 1 0", "-model limit|offset 2 2e9 0", "-model limit|offset 2 nan 0", "-model limit|offset 2 inf 0", "+move 2 999999996,0,0 0", "-outside|offset 2 -5 0", "-outside|offset 2 -5 1", "+offset 1 1 1"]],
          "c4": [OFF + ["+offset 1 2 0", "+offset 2 1 1", "+undo", "+undo", "+redo"]]},
         "what the Offset tool does in the application (walls, chains, graphical mode, numeric field and the options bar), and the reference application's own results", "Offset")
     row("0867", "the mode Offset: Graphical of the element document",
@@ -483,7 +486,7 @@ def edit_rows():
         {"c1": "the element moves (or is copied) so that it passes through the picked point in the plan, for picks left and right of the line and picks beyond its ends, heights and measures unchanged",
          "c2": "refusals: a pick on the line, a vertical line, a point, a polyline, an unknown id, a pinned element in move mode (not in copy mode) and a pick outside the model limit",
          "c3": "undo restores the point coordinates or removes the copy"},
-        {"c1": [OFF + ["+offsetpick 1 2,3,0 0", "+offsetpick 2 -1,5,2 1", "+offsetpick 1 100,-2,7 0"]],
+        {"c1": [OFF + ["+offsetpick 1 2,3,0 0", "+offsetpick 2 -1,5,2 1", "+offsetpick 1 100,-2,7 0", "+create line 1,2,3 4,6,3", "+offsetpick 6 5,0,0 0", "+offsetpick 6 -2,9,1 1", "+create line 0,0,0 1,0,0", "+offsetpick 8 0.5,1e-9,0 0", "+create line 0,0,0 1,0,0", "-distance|offsetpick 9 0.5,9e-10,0 0"]],
          "c2": [OFF + ["-distance|offsetpick 1 2,0,5 0", "-direction|offsetpick 3 5,5,0 0", "-straight|offsetpick 4 5,5,0 0", "-straight|offsetpick 5 5,5,0 0", "-no element|offsetpick 9 5,5,0 0", "+pin 1", "-pinned|offsetpick 1 1,1,0 0", "+offsetpick 1 1,1,0 1", "-outside|offsetpick 2 2e9,0,0 0"]],
          "c3": [OFF + ["+offsetpick 1 2,3,0 0", "+offsetpick 2 3,3,0 1", "+undo", "+undo", "+redo"]]},
         "the reference application's own graphical offset interaction and the numeric entry field", "Offset Graphical")
@@ -496,7 +499,7 @@ def edit_rows():
          "c3": "refusals: reference or target equal to the origin, pinned element, no position, unknown id, result outside the model limit; message names the cause and nothing changes"},
         {"c1": [SC + ["+scalepick 1,2 0,0,0 1,0,0 2,0,0", "+scalepick 2 1,1,1 2,2,2 1,1,2", "+scalepick 3 0,0,0 3,4,0 0,0,1"]],
          "c2": [SC + ["+scalepick 3,4,5,7,8 0,0,0 1,0,0 2.5,0,0", "+scalepick 4,5 0,0,0 1,1,1 0.5,0.5,0.5"]],
-         "c3": [SC + ["-reference|scalepick 1 1,1,1 1,1,1 2,2,2", "-target|scalepick 1 1,1,1 2,2,2 1,1,1", "+pin 1", "-pinned|scalepick 1 0,0,0 1,0,0 2,0,0", "-no position|scalepick 6 0,0,0 1,0,0 2,0,0", "-no element|scalepick 99 0,0,0 1,0,0 2,0,0", "+move 2 999,0,0 0", "-outside|scalepick 2 0,0,0 1,0,0 1000000,0,0"]]},
+         "c3": [SC + ["-reference|scalepick 1 1,1,1 1,1,1 2,2,2", "-target|scalepick 1 1,1,1 2,2,2 1,1,1", "+pin 1", "-pinned|scalepick 1 0,0,0 1,0,0 2,0,0", "-no position|scalepick 6 0,0,0 1,0,0 2,0,0", "-no element|scalepick 99 0,0,0 1,0,0 2,0,0", "+move 2 999,0,0 0", "-outside|scalepick 2 0,0,0 1,0,0 1000000,0,0", "-outside|scalepick 1 2e9,0,0 1,0,0 2,0,0", "-outside|scalepick 1 0,0,0 2e9,0,0 2,0,0", "-outside|scalepick 1 0,0,0 1,0,0 2e9,0,0", "-target|scalepick 1 0,0,0 1,0,0 5e-10,0,0", "-reference|scalepick 1 0,0,0 5e-10,0,0 1,0,0", "+scalepick 3 0,0,0 1e-9,0,0 0.001,0,0", "+scalepick 2 0,0,0 1,0,0 1e-9,0,0"]]},
         "the reference application's own graphical scale interaction (pick order, view scaling), and the scaling of host and type parameters", "Scale Graphical")
     row("1651", "the command Geometry.Scale on the element document",
         "Dino 8 scales selected elements of its element document about an origin by a typed factor above 0 and at most 1e6: points go to origin + factor x (point - origin), lengths and the measure follow (length x f, area x f^2, volume x f^3); a factor of 0 or below or above 1e6, a pinned or position-less element or a result outside the model limit refuses with a message; undo restores the elements.",
@@ -506,7 +509,7 @@ def edit_rows():
          "c4": "undo restores the points, lengths and measure and redo scales again"},
         {"c1": [SC + ["+scale 1,2,3,4,5 0,0,0 2", "+scale 7,8 1,1,0 0.5", "+scale 2 -1,0,2 3.5"]],
          "c2": [SC + ["+scale 1 0,0,0 1000000", "-factor|scale 2 0,0,0 0", "-factor|scale 2 0,0,0 -1", "-factor|scale 2 0,0,0 1000001", "+scale 2 0,0,0 1"]],
-         "c3": [SC + ["+pin 1", "-pinned|scale 1,2 0,0,0 2", "-no position|scale 6 0,0,0 2", "-no element|scale 99 0,0,0 2", "-nothing|scale none 0,0,0 2", "+move 2 999,0,0 0", "-outside|scale 2 0,0,0 1000000"]],
+         "c3": [SC + ["+pin 1", "-pinned|scale 1,2 0,0,0 2", "-no position|scale 6 0,0,0 2", "-no element|scale 99 0,0,0 2", "-nothing|scale none 0,0,0 2", "+move 2 999,0,0 0", "-outside|scale 2 0,0,0 1000000", "-outside|scale 1 2e9,0,0 2", "-factor|scale 1 0,0,0 nan"]],
          "c4": [SC + ["+scale 2,3 0,0,0 2", "+undo", "+redo", "+undo"]]},
         "what the Geometry.Scale node does in the application (non-uniform scaling, scaling of solids and surfaces, the node's own types)", "Geometry.Scale")
     # 1649 translate, 1650 rotate, 1652 mirror, 1653 transform
@@ -528,8 +531,8 @@ def edit_rows():
          "c4": "refusals: pinned in place mode, no position, unknown id, result outside the model limit; undo restores"},
         {"c1": [G + ["+rotate 1,2 0,0,0 0,0,1 90 0", "+rotate 3,6 1,1,0 1,2,3 37.5 0", "+rotate 4 0,0,0 0,0,-1 -123.25 0", "+rotate 2 5,5,5 0,1,0 180 0"]],
          "c2": [G + ["+pin 1", "+rotate 1,2 0,0,0 0,0,1 30 1", "+rotate 6 1,0,0 0,0,1 45 1"]],
-         "c3": [G + ["+rotate 1 0,0,0 0,0,1 360 0", "+rotate 1 0,0,0 0,0,1 -360 0", "-angle|rotate 1 0,0,0 0,0,1 360.5 0", "-angle|rotate 1 0,0,0 0,0,1 -361 0", "-axis|rotate 1 0,0,0 0,0,0 10 0", "+rotate 6 0,0,0 0,0,0.001 60 0", "+rotate 2 0,0,0 0,0,1000 60 0"]],
-         "c4": [G + ["+pin 1", "-pinned|rotate 1,2 0,0,0 0,0,1 30 0", "-no position|rotate 5 0,0,0 0,0,1 30 0", "-no element|rotate 9 0,0,0 0,0,1 30 0", "-outside|rotate 2 9e8,9e8,0 0,0,1 90 0", "+rotate 2 0,0,0 0,0,1 30 0", "+undo", "+redo"]]},
+         "c3": [G + ["+rotate 1 0,0,0 0,0,1 360 0", "+rotate 1 0,0,0 0,0,1 -360 0", "-angle|rotate 1 0,0,0 0,0,1 360.5 0", "-angle|rotate 1 0,0,0 0,0,1 -361 0", "-axis|rotate 1 0,0,0 0,0,0 10 0", "+rotate 6 0,0,0 0,0,0.001 60 0", "+rotate 2 0,0,0 0,0,1000 60 0", "+rotate 1 0,0,0 0,0,1e-9 90 0", "-axis|rotate 1 0,0,0 0,0,5e-10 90 0", "-angle|rotate 1 0,0,0 0,0,1 nan 0", "-outside|rotate 1 2e9,0,0 0,0,1 5 0", "-outside|rotate 1 0,0,0 0,0,2e9 5 0"]],
+         "c4": [G + ["+pin 1", "-pinned|rotate 1,2 0,0,0 0,0,1 30 0", "-no position|rotate 5 0,0,0 0,0,1 30 0", "-no element|rotate 9 0,0,0 0,0,1 30 0", "-outside|rotate 2 9e8,9e8,0 0,0,1 90 0", "-outside|rotate 2 9e8,9e8,0 0,0,1 90 1", "+rotate 2 0,0,0 0,0,1 30 0", "+undo", "+redo"]]},
         "what the Geometry.Rotate node does in the application (its input conventions and the geometry types it accepts)", "Geometry.Rotate")
     row("1652", "the command Geometry.Mirror on the element document",
         "Dino 8 mirrors selected elements of its element document across a plane given by a point and a normal (any nonzero length), in place or as copies: each point goes to point - 2 ((point - plane point) . unit normal) unit normal, distances and measures stay; a zero normal, a pinned or position-less element or a result outside the model limit refuses with a message.",
@@ -538,7 +541,7 @@ def edit_rows():
          "c3": "a zero normal is refused with a message; refusals: pinned in place mode, no position, unknown id, result outside the model limit; undo restores"},
         {"c1": [G + ["+mirror 1,2 0,0,0 1,0,0 0", "+mirror 3,6 2,0,0 0,3,0 0", "+mirror 4 1,1,1 1,2,-2 0", "+mirror 2 0,0,0 0,0,-5 0"]],
          "c2": [G + ["+pin 1", "+mirror 1,2 0,0,0 0,1,0 1", "+mirror 6 1,0,0 1,1,1 1"]],
-         "c3": [G + ["-normal|mirror 1 0,0,0 0,0,0 0", "+pin 1", "-pinned|mirror 1,2 0,0,0 1,0,0 0", "-no position|mirror 5 0,0,0 1,0,0 0", "-no element|mirror 9 0,0,0 1,0,0 0", "-outside|mirror 2 6e8,0,0 1,0,0 0", "+mirror 2 0,0,0 1,0,0 0", "+undo", "+redo"]]},
+         "c3": [G + ["-normal|mirror 1 0,0,0 0,0,0 0", "+pin 1", "-pinned|mirror 1,2 0,0,0 1,0,0 0", "-no position|mirror 5 0,0,0 1,0,0 0", "-no element|mirror 9 0,0,0 1,0,0 0", "-outside|mirror 2 6e8,0,0 1,0,0 0", "-outside|mirror 2 6e8,0,0 1,0,0 1", "-outside|mirror 2 2e9,0,0 1,0,0 0", "-outside|mirror 2 0,0,0 2e9,0,0 0", "+mirror 6 0,0,0 1e-9,0,0 0", "-normal|mirror 1 0,0,0 5e-10,0,0 0", "+mirror 2 0,0,0 1,0,0 0", "+undo", "+redo"]]},
         "what the Geometry.Mirror node does in the application (plane types, orientation of mirrored solids)", "Geometry.Mirror")
     row("1653", "the command Geometry.Transform on the element document",
         "Dino 8 moves selected elements of its element document from one coordinate frame into another: each frame is an origin and two perpendicular axis directions (any nonzero length; the third axis is x cross y), a point's coordinates in the source frame become the coordinates of its image in the target frame; a zero or non-perpendicular axis, a pinned or position-less element or a result outside the model limit refuses with a message.",
@@ -547,7 +550,7 @@ def edit_rows():
          "c3": "a zero axis, axes that are not perpendicular, a frame origin outside the limit, a pinned or position-less or unknown element and a result outside the model limit refuse with a message; undo restores"},
         {"c1": [G + ["+frame 1,2,6 0,0,0 1,0,0 0,1,0 5,0,0 1,0,0 0,1,0", "+frame 1,3 0,0,0 1,0,0 0,1,0 0,0,0 0,1,0 -1,0,0", "+frame 4,6 1,1,1 2,0,0 0,0,3 0,0,0 1,1,0 -1,1,0", "+frame 2 0,0,0 1,1,0 -1,1,0 1,2,3 0,0,1 0,1,0"]],
          "c2": [G + ["+frame 1,2 1,2,3 1,0,0 0,1,0 1,2,3 1,0,0 0,1,0", "+frame 1,2 1,2,3 5,0,0 0,2,0 1,2,3 1,0,0 0,1,0"]],
-         "c3": [G + ["-axes|frame 1 0,0,0 0,0,0 0,1,0 0,0,0 1,0,0 0,1,0", "-axes|frame 1 0,0,0 1,0,0 0,1,0 0,0,0 1,0,0 1,1,0", "-axes|frame 1 0,0,0 1,0,0 0,1,0 0,0,0 0,0,0 0,1,0", "-source frame|frame 1 2e9,0,0 1,0,0 0,1,0 0,0,0 1,0,0 0,1,0", "+pin 1", "-pinned|frame 1 0,0,0 1,0,0 0,1,0 1,0,0 1,0,0 0,1,0", "-no position|frame 5 0,0,0 1,0,0 0,1,0 1,0,0 1,0,0 0,1,0", "-no element|frame 9 0,0,0 1,0,0 0,1,0 1,0,0 1,0,0 0,1,0", "-outside|frame 2 0,0,0 1,0,0 0,1,0 1e9,0,0 1,0,0 0,1,0", "+frame 2 0,0,0 1,0,0 0,1,0 9,0,0 1,0,0 0,1,0", "+undo", "+redo"]]},
+         "c3": [G + ["-axes|frame 1 0,0,0 0,0,0 0,1,0 0,0,0 1,0,0 0,1,0", "-axes|frame 1 0,0,0 1,0,0 0,1,0 0,0,0 1,0,0 1,1,0", "-axes|frame 1 0,0,0 1,0,0 0,1,0 0,0,0 0,0,0 0,1,0", "-source frame|frame 1 2e9,0,0 1,0,0 0,1,0 0,0,0 1,0,0 0,1,0", "-target frame|frame 1 0,0,0 1,0,0 0,1,0 2e9,0,0 1,0,0 0,1,0", "-axes|frame 1 0,0,0 1,0,0 0,0,0 0,0,0 1,0,0 0,1,0", "-axes|frame 1 0,0,0 1,0,0 0,1,0 0,0,0 1,0,0 0,0,0", "-axes|frame 1 0,0,0 1,0,0 0,1,0 0,0,0 1,0,0 2e-9,1,0", "+frame 1 0,0,0 1,0,0 5e-10,1,0 0,0,0 1,0,0 0,1,0", "+frame 2 0,0,0 1e-9,0,0 0,1,0 1,2,3 1,0,0 0,1,0", "+frame 2 0,0,0 1,0,0 0,1e-9,0 1,2,3 1,0,0 0,1,0", "-axes|frame 2 0,0,0 5e-10,0,0 0,1,0 1,2,3 1,0,0 0,1,0", "-axes|frame 2 0,0,0 1,0,0 0,5e-10,0 1,2,3 1,0,0 0,1,0", "+pin 1", "-pinned|frame 1 0,0,0 1,0,0 0,1,0 1,0,0 1,0,0 0,1,0", "-no position|frame 5 0,0,0 1,0,0 0,1,0 1,0,0 1,0,0 0,1,0", "-no element|frame 9 0,0,0 1,0,0 0,1,0 1,0,0 1,0,0 0,1,0", "-outside|frame 2 0,0,0 1,0,0 0,1,0 1e9,0,0 1,0,0 0,1,0", "+frame 2 0,0,0 1,0,0 0,1,0 9,0,0 1,0,0 0,1,0", "+undo", "+redo"]]},
         "what the Geometry.Transform node does in the application (its coordinate system type, handedness and non-orthogonal systems)", "Geometry.Transform")
     row("2065", "the transform utilities of the element document",
         "Dino 8 offers four transform utilities on the elements of its element document: copy and move by a vector, rotate about an axis line and mirror across a plane, each applied to a selection as one undoable step, with the copy forms returning the new ids in order; a pinned element refuses the in-place forms, and every form refuses with a message when the selection is bad or a result leaves the model limit.",
@@ -579,9 +582,9 @@ def edit_rows():
          "c2": "elements, base point and project north angle are unchanged by the turn",
          "c3": "angles 360 and -360 are accepted and 360.5 and -361 refused with a message naming the angle; a turn of 0 adds no undo step",
          "c4": "undo restores the earlier angle and redo applies the turn again"},
-        {"c1": [["+truenorth 30", "+truenorth 170", "+truenorth -20", "+truenorth 200", "+truenorth -360", "+truenorth 180", "+truenorth 180", "+truenorth -180", "+truenorth -180"]],
+        {"c1": [["+truenorth 30", "+truenorth 170", "+truenorth -20", "+truenorth 200", "+truenorth -360", "+truenorth 180", "+truenorth 180", "+truenorth -180", "+truenorth -180"], ["+truenorth 179.5", "+truenorth 0.4", "+truenorth 0.1", "+truenorth 0.5", "+truenorth -0.5", "+truenorth -359.5", "+truenorth 0.5", "+truenorth -0.5", "+truenorth -179.5", "+truenorth -0.4", "+truenorth 0.4", "+truenorth 0.1", "+truenorth -0.1", "+truenorth 360", "+truenorth 1", "+reload", "+truenorth -1"]],
          "c2": [P0 + ["+truenorth 45", "+projnorth 10", "+truenorth 90"]],
-         "c3": [["+truenorth 360", "+truenorth -360", "-angle|truenorth 360.5", "-angle|truenorth -361", "+truenorth 0", "+truenorth 1e-300"]],
+         "c3": [["+truenorth 360", "+truenorth -360", "-angle|truenorth 360.5", "-angle|truenorth -361", "-angle|truenorth nan", "+truenorth 0", "+truenorth 1e-300"]],
          "c4": [["+truenorth 50", "+truenorth 60", "+undo", "+redo", "+undo", "+undo", "-|undo"]]},
         "how the reference application defines true north and the survey point, its angle display and its project location dialog", "Rotate True North")
     row("0521", "the command Rotate Project North of the element document",
@@ -590,9 +593,9 @@ def edit_rows():
          "c2": "the project north angle adds up and wraps into (-180, 180] like the true north angle, and the true north angle is unchanged",
          "c3": "angles 360 and -360 are accepted and 360.5 and -361 refused with a message; a result outside the model limit refuses and changes nothing",
          "c4": "undo restores points and angle and redo turns again"},
-        {"c1": [P0 + ["+pin 2", "+projnorth 90", "+basepoint 1,1,0", "+projnorth -30.5", "+projnorth 200"]],
+        {"c1": [P0 + ["+pin 2", "+projnorth 90", "+basepoint 1,1,0", "+projnorth -30.5", "+projnorth 200", "+pinbase 1", "+reload"]],
          "c2": [P0 + ["+projnorth 170", "+projnorth 20", "+truenorth 15", "+projnorth -190", "+projnorth 180"]],
-         "c3": [P0 + ["+projnorth 360", "+projnorth -360", "-angle|projnorth 360.5", "-angle|projnorth -361", "+create point 999999999,999999999,0", "-outside|projnorth 45", "+projnorth 0"]],
+         "c3": [P0 + ["+projnorth 360", "+projnorth -360", "-angle|projnorth 360.5", "-angle|projnorth -361", "-angle|projnorth nan", "+create point 999999999,999999999,0", "-outside|projnorth 45", "+projnorth 0"]],
          "c4": [P0 + ["+projnorth 33", "+projnorth 44", "+undo", "+redo", "+undo", "+undo"]]},
         "how the reference application defines project north, its effect on views and annotations and its own dialogs", "Rotate Project North")
     row("0529", "the command Relocate Project of the element document",
@@ -603,7 +606,7 @@ def edit_rows():
          "c4": "undo restores the points and the base point and redo relocates again; a zero vector adds no undo step"},
         {"c1": [["+relocate 1,2,3"] + P0 + ["+pin 1", "+relocate -0.5,10,0.25", "+basepoint 5,5,5", "+relocate 0,0,1"]],
          "c2": [P0 + ["+pinbase 1", "-pinned|relocate 1,0,0", "+pinbase 0", "+relocate 1,0,0"]],
-         "c3": [P0 + ["+create point 999999999,0,0", "-outside|relocate 2,0,0", "+relocate 1,0,0", "-outside|relocate 0.5,0,0", "-outside|relocate 2e9,0,0", "+relocate -2000000000,0,0" if False else "+relocate 0,0,0"]],
+         "c3": [P0 + ["+create point 999999999,0,0", "-outside|relocate 2,0,0", "+relocate 1,0,0", "-outside|relocate 0.5,0,0", "-outside|relocate 2e9,0,0", "+relocate 0,0,0"], P0 + ["+basepoint 999999999,0,0", "-outside|relocate 2,0,0", "+relocate 1,0,0"]],
          "c4": [P0 + ["+relocate 3,0,0", "+relocate 0,4,0", "+undo", "+redo", "+undo", "+undo"]]},
         "how the reference application relocates a project relative to a survey point and shared coordinates, and its own dialogs", "Relocate Project")
     row("0533", "the command Pin Project Base Point of the element document",

@@ -60,16 +60,18 @@ inline ee::V3 VecOf(const std::string& t) {
 }
 
 // Runs one script line (without the + or - and the expected text); returns whether the command succeeded and the refusal message.
-inline bool Exec(ee::Doc& d, const std::string& body, std::string& msg) {
+inline bool Exec(ee::Doc& d, const std::string& body, std::string& msg, std::vector<int>& made) {
   std::vector<std::string> a = SplitOn(body, ' ');
   const std::string& op = a[0];
-  std::vector<int> made;
   int gid = 0;
   msg.clear();
+  made.clear();
   if (op == "create") {
     std::vector<std::string> args;
     for (size_t i = 2; i < a.size(); ++i) args.push_back(Tok(a[i]));
-    return d.Create(a[1], args, msg) != 0;
+    int id = d.Create(a[1], args, msg);
+    if (id != 0) made.push_back(id);
+    return id != 0;
   }
   if (op == "move") return d.Move(IdsOf(a[1]), VecOf(a[2]), a[3] == "1", msg);
   if (op == "copy") return d.Copy(IdsOf(a[1]), VecOf(a[2]), std::atoi(a[3].c_str()), a[4] == "1", made, msg);
@@ -111,7 +113,7 @@ inline ee::V3 TriOf(const std::string& t) {
 }
 
 // Compares the whole document with the model's text; returns the list of differences (empty when equal).
-inline std::string Diff(const ee::Doc& d, const std::string& want) {
+inline std::string Diff(const ee::Doc& d, const std::string& want, const std::vector<int>& made, bool ok) {
   std::string bad;
   std::vector<std::string> lines = SplitOn(want, '\n');
   size_t nel = 0;
@@ -128,6 +130,14 @@ inline std::string Diff(const ee::Doc& d, const std::string& want) {
       if (d.RedoDepth() != static_cast<size_t>(std::atoi(f[6].c_str()))) bad += " redo_depth";
       if (d.Cur().next_id != std::atoi(f[7].c_str())) bad += " next_id";
       if (d.Cur().next_group != std::atoi(f[8].c_str())) bad += " next_group";
+    } else if (f[0] == "R") {
+      std::vector<std::string> ids = f[1].empty() ? std::vector<std::string>() : SplitOn(f[1], ',');
+      if (!ok || ids.size() != made.size()) {
+        bad += " returned_ids";
+      } else {
+        for (size_t i = 0; i < ids.size(); ++i)
+          if (made[i] != std::atoi(ids[i].c_str())) bad += " returned_id" + std::to_string(i);
+      }
     } else if (f[0] == "C") {
       if (d.ClipboardSize() != static_cast<size_t>(std::atoi(f[1].c_str()))) bad += " clipboard";
     } else if (f[0] == "G") {
@@ -200,11 +210,12 @@ inline void RunCase(const Case& c, int index) {
       body = body.substr(bar + 1);
     }
     std::string msg;
-    bool ok = Exec(d, body, msg);
+    std::vector<int> made;
+    bool ok = Exec(d, body, msg, made);
     std::string bad;
     if (ok != want_ok) bad += want_ok ? " refused" : " accepted";
     if (!want_ok && !ok && !sub.empty() && msg.find(sub) == std::string::npos) bad += " message_lacks_" + sub;
-    bad += Diff(d, s.want);
+    bad += Diff(d, s.want, made, ok);
     std::string label = std::string("case ") + std::to_string(index) + " step " + std::to_string(n) + " " + line.substr(0, 60);
     std::string what = label + (bad.empty() ? "" : " -> " + bad + " [" + msg + "]");
     d8test::Check(bad.empty(), famh::Where(c.row, c.clause, what.c_str()).c_str());
@@ -249,10 +260,18 @@ inline size_t TokenIndex(const std::string& text, size_t pos, const char* word) 
   return 0;
 }
 
+// Removes the whole line that starts with the given prefix.
+inline std::string EraseLine(const std::string& text, const std::string& prefix) {
+  size_t p = text.find(prefix);
+  size_t end = text.find('\n', p);
+  return text.substr(0, p) + text.substr(end + 1);
+}
+
 inline void Build(ee::Doc& d, const Case& c) {
   for (const Step& s : c.steps) {
     std::string msg;
-    Exec(d, std::string(s.line).substr(1), msg);
+    std::vector<int> made;
+    Exec(d, std::string(s.line).substr(1), msg, made);
   }
 }
 
@@ -278,9 +297,17 @@ inline void CheckLoadFaults(const char* row) {
   std::vector<Fault> faults;
   faults.push_back({"wrong header", ReplaceFirst(good, "dino8-elementdoc 1", "dino8-elementdoc 2"), "line 1"});
   faults.push_back({"empty text", "", "line 1"});
-  faults.push_back({"no next_id", ReplaceFirst(good, "next_id ", "next_idx "), ""});
-  faults.push_back({"no next_group", ReplaceFirst(good, "next_group ", "next_groupx "), ""});
-  faults.push_back({"no project line", ReplaceFirst(good, "\nproject ", "\nprojecx "), ""});
+  faults.push_back({"misspelt next_id", ReplaceFirst(good, "next_id ", "next_idx "), "unknown line"});
+  faults.push_back({"no next_id line", EraseLine(good, "next_id "), "missing"});
+  faults.push_back({"no next_group line", EraseLine(good, "next_group "), "missing"});
+  faults.push_back({"no project line", EraseLine(good, "project "), "missing"});
+  faults.push_back({"bad disp y", SetToken(good, last, 6, "x"), "line"});
+  faults.push_back({"bad disp z", SetToken(good, last, 7, "x"), "line"});
+  faults.push_back({"vals count too big", SetToken(good, last, TokenIndex(good, last, "vals") + 1, "100001"), "line"});
+  faults.push_back({"vals count negative", SetToken(good, last, TokenIndex(good, last, "vals") + 1, "-1"), "line"});
+  faults.push_back({"pts tag broken", SetToken(good, last, TokenIndex(good, last, "pts"), "pxs"), "line"});
+  faults.push_back({"refs tag broken", SetToken(good, last, TokenIndex(good, last, "refs"), "rxs"), "line"});
+  faults.push_back({"group id equal to counter", ReplaceFirst(good, "\nelement ", "\ngroup " + std::to_string(d.Cur().next_group) + " g\nelement "), "next_group"});
   faults.push_back({"id not below next_id", SetToken(good, good.find("next_id"), 1, "1"), "next_id"});
   faults.push_back({"repeated id", good + good.substr(last), "repeated"});
   faults.push_back({"unknown kind", SetToken(good, last, 2, "zzz"), "unknown kind"});
@@ -320,6 +347,9 @@ inline void CheckLoadFaults(const char* row) {
   ee::Doc fresh;
   std::string msg;
   bool ok = fresh.Load(spaced + "\n\n", msg);
+  ee::Doc bare;
+  bool bare_ok = bare.Load(good.substr(0, good.size() - 1), msg);
+  d8test::Check(bare_ok && bare.Save() == good, famh::Where(row, "c5", "good text without the final line break loads").c_str());
   d8test::Check(ok && fresh.Save() == good && fresh.UndoDepth() == 0 && fresh.RedoDepth() == 0, famh::Where(row, "c5", "good text with blank lines loads").c_str());
 }
 

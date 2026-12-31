@@ -279,9 +279,9 @@ class Doc {
           if (static_cast<unsigned char>(c) < 0x20 || c == 0x7f) return Fail(msg, bad + "must not hold control characters");
         e.name = tx;
       } else {  // E
-        long long w;
+        long long w = 0;
         const Element* r = nullptr;
-        if (ParseWhole(tx, w) && w >= 1 && w <= 999999999) r = FindIn(n, static_cast<int>(w));
+        if (ParseWhole(tx, w)) r = FindIn(n, static_cast<int>(w));
         if (!r || (r->kind != "level" && r->kind != "level_named")) return Fail(msg, bad + "must be the id of an existing level");
         e.refs.push_back(r->id);
       }
@@ -313,7 +313,8 @@ class Doc {
   bool Move(const std::vector<int>& ids, V3 d, bool constrain, std::string& msg) {
     if (!Vec(d, "move vector", msg)) return false;
     if (constrain) d = Constrained(d);
-    return Transform(ids, [d](V3 p) { return Add(p, d); }, 1.0, false, nullptr, msg);
+    std::vector<int> none;
+    return Transform(ids, [d](V3 p) { return Add(p, d); }, 1.0, false, none, msg);
   }
   bool Copy(const std::vector<int>& ids, V3 d, int count, bool constrain, std::vector<int>& made, std::string& msg) {
     if (count < 1 || count > 100) return Fail(msg, "copy count must be 1 to 100") != 0;
@@ -322,18 +323,17 @@ class Doc {
     State n = cur_;
     std::vector<int> sel;
     if (!Pick(n, ids, true, false, sel, msg)) return false;
-    made.clear();
     for (int k = 1; k <= count; ++k) {
       V3 dk = Mul(d, k);
       for (int id : sel)
-        if (!Duplicate(n, id, [dk](V3 p) { return Add(p, dk); }, 1.0, made, msg)) return false;
+        if (!Duplicate(n, id, [dk](V3 p) { return Add(p, dk); }, made, msg)) return false;
     }
     Commit(n);
     return true;
   }
   bool Rotate(const std::vector<int>& ids, V3 origin, V3 axis, double deg, bool copy, std::vector<int>& made, std::string& msg) {
     if (!Vec(origin, "rotation origin", msg) || !Vec(axis, "rotation axis", msg)) return false;
-    if (!std::isfinite(deg) || std::fabs(deg) > 360) return Fail(msg, "rotation angle must be from -360 to 360 degrees") != 0;
+    if (!(std::fabs(deg) <= 360)) return Fail(msg, "rotation angle must be from -360 to 360 degrees") != 0;
     if (Len(axis) < kTiny) return Fail(msg, "rotation axis must not be zero") != 0;
     V3 k = Mul(axis, 1.0 / Len(axis));
     double c = std::cos(deg * kPi / 180.0), sn = std::sin(deg * kPi / 180.0);
@@ -342,20 +342,21 @@ class Doc {
       V3 r = Add(Add(Mul(v, c), Mul(Cross(k, v), sn)), Mul(k, Dot(k, v) * (1 - c)));
       return Add(origin, r);
     };
-    return Transform(ids, f, 1.0, copy, &made, msg);
+    return Transform(ids, f, 1.0, copy, made, msg);
   }
   bool Mirror(const std::vector<int>& ids, V3 origin, V3 normal, bool copy, std::vector<int>& made, std::string& msg) {
     if (!Vec(origin, "mirror plane point", msg) || !Vec(normal, "mirror plane normal", msg)) return false;
     if (Len(normal) < kTiny) return Fail(msg, "mirror plane normal must not be zero") != 0;
     V3 u = Mul(normal, 1.0 / Len(normal));
     auto f = [=](V3 p) { return Sub(p, Mul(u, 2 * Dot(Sub(p, origin), u))); };
-    return Transform(ids, f, 1.0, copy, &made, msg);
+    return Transform(ids, f, 1.0, copy, made, msg);
   }
   bool Scale(const std::vector<int>& ids, V3 origin, double factor, std::string& msg) {
     if (!Vec(origin, "scale origin", msg)) return false;
-    if (!(factor > 0) || factor > 1e6) return Fail(msg, "scale factor must be above 0 and at most 1000000") != 0;
+    if (!(factor > 0 && factor <= 1e6)) return Fail(msg, "scale factor must be above 0 and at most 1000000") != 0;
     auto f = [=](V3 p) { return Add(origin, Mul(Sub(p, origin), factor)); };
-    return Transform(ids, f, factor, false, nullptr, msg);
+    std::vector<int> none;
+    return Transform(ids, f, factor, false, none, msg);
   }
   bool ScaleByPicks(const std::vector<int>& ids, V3 origin, V3 ref, V3 target, std::string& msg) {
     if (!Vec(origin, "scale origin", msg) || !Vec(ref, "reference point", msg) || !Vec(target, "target point", msg)) return false;
@@ -373,12 +374,13 @@ class Doc {
       double c0 = Dot(v, a[0]), c1 = Dot(v, a[1]), c2 = Dot(v, a[2]);
       return Add(o2, Add(Add(Mul(b[0], c0), Mul(b[1], c1)), Mul(b[2], c2)));
     };
-    return Transform(ids, f, 1.0, false, nullptr, msg);
+    std::vector<int> none;
+    return Transform(ids, f, 1.0, false, none, msg);
   }
   // Aligns each selected element on its own so that its lowest coordinate along axis (0 x, 1 y, 2 z) equals target.
   bool Align(const std::vector<int>& ids, int axis, double target, std::string& msg) {
     if (axis < 0 || axis > 2) return Fail(msg, "axis must be 0, 1 or 2") != 0;
-    if (!std::isfinite(target) || std::fabs(target) > kMaxCoord) return Fail(msg, "alignment target is outside the model limit") != 0;
+    if (!(std::fabs(target) <= kMaxCoord)) return Fail(msg, "alignment target is outside the model limit") != 0;
     State n = cur_;
     std::vector<int> sel;
     if (!Pick(n, ids, true, true, sel, msg)) return false;
@@ -399,7 +401,7 @@ class Doc {
   }
   // Offsets a straight element (two points, not vertical) sideways in the plan by dist; positive is to the left of a to b.
   bool Offset(int id, double dist, bool copy, std::vector<int>& made, std::string& msg) {
-    if (!std::isfinite(dist) || dist == 0 || std::fabs(dist) > kMaxCoord) return Fail(msg, "offset distance must be a nonzero number within the model limit") != 0;
+    if (dist == 0 || !(std::fabs(dist) <= kMaxCoord)) return Fail(msg, "offset distance must be a nonzero number within the model limit") != 0;
     return OffsetBy(id, copy, made, msg, [dist](V3, V3, double) { return dist; });
   }
   // Offsets so that the element passes through the picked point.
@@ -418,11 +420,10 @@ class Doc {
     if (group)
       for (int id : sel)
         if (n.els[id].group != 0) return Fail(msg, "element " + std::to_string(id) + " is already in a group") != 0;
-    made.clear();
     for (int k = 1; k < count; ++k) {
       V3 dk = Mul(d, k);
       for (int id : sel)
-        if (!Duplicate(n, id, [dk](V3 p) { return Add(p, dk); }, 1.0, made, msg)) return false;
+        if (!Duplicate(n, id, [dk](V3 p) { return Add(p, dk); }, made, msg)) return false;
     }
     if (group) {
       int gid = n.next_group++;
@@ -500,7 +501,7 @@ class Doc {
   bool PastePicked(V3 target, std::vector<int>& made, std::string& msg) {
     if (!Vec(target, "paste target", msg)) return false;
     if (clip_.empty()) return Fail(msg, "the clipboard is empty") != 0;
-    V3 lo = clip_[0].pts[0];
+    V3 lo = {kMaxCoord, kMaxCoord, kMaxCoord};
     for (const Element& e : clip_)
       for (V3 p : e.pts) lo = {std::min(lo.x, p.x), std::min(lo.y, p.y), std::min(lo.z, p.z)};
     return PasteMoved(Sub(target, lo), made, msg);
@@ -508,13 +509,12 @@ class Doc {
 
   // ---- project ----
   static double Wrap(double deg) {
-    double r = std::fmod(deg, 360.0);
-    if (r > 180) r -= 360;
-    if (r <= -180) r += 360;
-    return r;
+    if (deg > 180) return deg - 360;
+    if (deg <= -180) return deg + 360;
+    return deg;
   }
   bool RotateTrueNorth(double deg, std::string& msg) {
-    if (!std::isfinite(deg) || std::fabs(deg) > 360) return Fail(msg, "angle must be from -360 to 360 degrees") != 0;
+    if (!(std::fabs(deg) <= 360)) return Fail(msg, "angle must be from -360 to 360 degrees") != 0;
     State n = cur_;
     n.proj.true_north = Wrap(n.proj.true_north + deg);
     Commit(n);
@@ -522,7 +522,7 @@ class Doc {
   }
   // Turns the whole model, pinned elements too, about the vertical line through the project base point.
   bool RotateProjectNorth(double deg, std::string& msg) {
-    if (!std::isfinite(deg) || std::fabs(deg) > 360) return Fail(msg, "angle must be from -360 to 360 degrees") != 0;
+    if (!(std::fabs(deg) <= 360)) return Fail(msg, "angle must be from -360 to 360 degrees") != 0;
     State n = cur_;
     double c = std::cos(deg * kPi / 180.0), sn = std::sin(deg * kPi / 180.0);
     V3 b = n.proj.base;
@@ -572,7 +572,7 @@ class Doc {
     State s;
     std::vector<std::string> lines = Split(text, '\n');
     if (lines.empty() || lines[0] != "dino8-elementdoc 1") return Fail(msg, "line 1: not a document text") != 0;
-    int next_id = -1, next_group = -1;
+    int next_id = 0, next_group = 0;
     bool have_proj = false;
     std::vector<Element> read;
     for (size_t i = 1; i < lines.size(); ++i) {
@@ -586,14 +586,12 @@ class Doc {
         (t[0] == "next_id" ? next_id : next_group) = static_cast<int>(w);
       } else if (t[0] == "project") {
         if (t.size() != 7) return Fail(msg, where + "bad project line") != 0;
-        double v[5];
-        for (int k = 0; k < 5; ++k)
-          if (!ParseReal(t[1 + k], v[k])) return Fail(msg, where + "bad number") != 0;
+        Project& pr = s.proj;
+        if (!ParseReal(t[1], pr.true_north) || !ParseReal(t[2], pr.project_north) || !ParseReal(t[3], pr.base.x) || !ParseReal(t[4], pr.base.y) ||
+            !ParseReal(t[5], pr.base.z))
+          return Fail(msg, where + "bad number") != 0;
         if (t[6] != "0" && t[6] != "1") return Fail(msg, where + "bad flag") != 0;
-        s.proj.true_north = v[0];
-        s.proj.project_north = v[1];
-        s.proj.base = {v[2], v[3], v[4]};
-        s.proj.base_pinned = t[6] == "1";
+        pr.base_pinned = t[6] == "1";
         have_proj = true;
       } else if (t[0] == "group") {
         if (t.size() < 3 || !ParseWhole(t[1], w) || w < 1) return Fail(msg, where + "bad group line") != 0;
@@ -602,13 +600,13 @@ class Doc {
         s.groups[static_cast<int>(w)] = nm;
       } else if (t[0] == "element") {
         Element e;
-        if (!ReadElement(ln, t, e, where, msg)) return false;
+        if (!ReadElement(t, e, where, msg)) return false;
         read.push_back(e);
       } else {
         return Fail(msg, where + "unknown line") != 0;
       }
     }
-    if (next_id < 0 || next_group < 0 || !have_proj) return Fail(msg, "a counter or the project line is missing") != 0;
+    if (next_id == 0 || next_group == 0 || !have_proj) return Fail(msg, "a counter or the project line is missing") != 0;
     for (const Element& e : read) {
       if (e.id >= next_id) return Fail(msg, "element id " + std::to_string(e.id) + " is not below next_id") != 0;
       if (s.els.count(e.id)) return Fail(msg, "element id " + std::to_string(e.id) + " repeated") != 0;
@@ -643,7 +641,7 @@ class Doc {
   }
   static double Comp(V3 p, int axis) { return axis == 0 ? p.x : (axis == 1 ? p.y : p.z); }
   static bool Vec(V3 v, const char* what, std::string& msg) {
-    if (!std::isfinite(v.x) || !std::isfinite(v.y) || !std::isfinite(v.z) || !Within(v)) {
+    if (!Within(v)) {
       msg = std::string(what) + " is outside the model limit";
       return false;
     }
@@ -673,13 +671,12 @@ class Doc {
     cur_ = n;
   }
   // Copies element id into n with the point map f; the copy is new, unpinned and in no group; measure follows the scale step.
-  bool Duplicate(State& n, int id, const std::function<V3(V3)>& f, double lenmul, std::vector<int>& made, std::string& msg) const {
+  bool Duplicate(State& n, int id, const std::function<V3(V3)>& f, std::vector<int>& made, std::string& msg) const {
     Element e = n.els[id];
     for (V3& p : e.pts) {
       p = f(p);
       if (!Within(p)) return Fail(msg, "result is outside the model limit") != 0;
     }
-    ScaleLengths(e, lenmul);
     e.id = n.next_id++;
     e.pinned = false;
     e.group = 0;
@@ -688,7 +685,6 @@ class Doc {
     return true;
   }
   static void ScaleLengths(Element& e, double f) {
-    if (f == 1.0) return;
     const KindSpec* ks = FindKind(e.kind);
     std::vector<std::string> spec = Split(ks->args, ' ');
     size_t vi = 0;
@@ -701,14 +697,13 @@ class Doc {
     for (int k = 0; k < ks->dim; ++k) mul *= f;
     e.m *= mul;
   }
-  bool Transform(const std::vector<int>& ids, const std::function<V3(V3)>& f, double lenmul, bool copy, std::vector<int>* made, std::string& msg) {
+  bool Transform(const std::vector<int>& ids, const std::function<V3(V3)>& f, double lenmul, bool copy, std::vector<int>& made, std::string& msg) {
     State n = cur_;
     std::vector<int> sel;
     if (!Pick(n, ids, true, !copy, sel, msg)) return false;
-    std::vector<int> fresh;
     for (int id : sel) {
       if (copy) {
-        if (!Duplicate(n, id, f, lenmul, fresh, msg)) return false;
+        if (!Duplicate(n, id, f, made, msg)) return false;
       } else {
         Element& e = n.els[id];
         for (V3& p : e.pts) {
@@ -718,7 +713,6 @@ class Doc {
         ScaleLengths(e, lenmul);
       }
     }
-    if (made) *made = fresh;
     Commit(n);
     return true;
   }
@@ -735,9 +729,8 @@ class Doc {
     if (std::fabs(d) < kTiny) return Fail(msg, "offset distance must not be zero") != 0;
     V3 off = {-(b.y - a.y) / len * d, (b.x - a.x) / len * d, 0};
     auto f = [off](V3 p) { return Add(p, off); };
-    made.clear();
     if (copy) {
-      if (!Duplicate(n, id, f, 1.0, made, msg)) return false;
+      if (!Duplicate(n, id, f, made, msg)) return false;
     } else {
       for (V3& p : e.pts) {
         p = f(p);
@@ -753,7 +746,6 @@ class Doc {
     for (const Element& c : clip_)
       for (int r : c.refs)
         if (!FindIn(n, r)) return Fail(msg, "element " + std::to_string(r) + " used by the clipboard no longer exists") != 0;
-    made.clear();
     for (const Element& c : clip_) {
       Element e = c;
       for (V3& p : e.pts) {
@@ -822,7 +814,7 @@ class Doc {
     } else if (k == "wall_levels") {
       if (!Distinct(p[0], p[1])) return no("the two points must differ");
       if (!SameZ(p[0], p[1])) return no("the base curve must be level");
-      double zb = FindIn(n, e.refs[0])->vals[0], zt = FindIn(n, e.refs[1])->vals[0];
+      double zb = FindIn(n, e.refs[0])->m, zt = FindIn(n, e.refs[1])->m;
       if (!(zt > zb)) return no("the top level must be higher than the base level");
       e.m = Len(Sub(p[1], p[0])) * (zt - zb);
     } else if (k == "floor_outline") {
@@ -866,13 +858,13 @@ class Doc {
       e.m = dx * dy;
     } else if (k == "polycurve") {
       double t = 0;
+      V3 prev = p[0];
       for (size_t i = 1; i < p.size(); ++i) {
-        if (!Distinct(p[i - 1], p[i])) return no("neighbouring points must differ");
-        t += Len(Sub(p[i], p[i - 1]));
+        if (!Distinct(prev, p[i])) return no("neighbouring points must differ");
+        t += Len(Sub(p[i], prev));
+        prev = p[i];
       }
       e.m = t;
-    } else if (k == "point") {
-      e.m = 0;
     } else if (k == "vector_xyz") {
       e.m = std::sqrt(e.vals[0] * e.vals[0] + e.vals[1] * e.vals[1] + e.vals[2] * e.vals[2]);
       if (e.m <= kTiny) return no("the vector must not be zero");
@@ -889,9 +881,9 @@ class Doc {
     }
     return true;
   }
-  static bool ReadElement(const std::string& ln, const std::vector<std::string>& t, Element& e, const std::string& where, std::string& msg) {
+  static bool ReadElement(const std::vector<std::string>& t, Element& e, const std::string& where, std::string& msg) {
     // element id kind pinned group dx dy dz m vals n.. pts n.. refs n.. name <rest>
-    size_t pos = 0;
+    size_t pos = 9;
     long long w;
     if (t.size() < 12 || !ParseWhole(t[1], w) || w < 1) return Fail(msg, where + "bad element line") != 0;
     e.id = static_cast<int>(w);
@@ -903,7 +895,6 @@ class Doc {
     e.group = static_cast<int>(w);
     if (!ParseReal(t[5], e.disp.x) || !ParseReal(t[6], e.disp.y) || !ParseReal(t[7], e.disp.z) || !ParseReal(t[8], e.m, 1e300))
       return Fail(msg, where + "bad number") != 0;
-    pos = 9;
     auto count = [&](const char* tag, long long& n) {
       if (pos + 1 >= t.size() || t[pos] != tag || !ParseWhole(t[pos + 1], n) || n < 0 || n > 100000) return false;
       pos += 2;
@@ -929,12 +920,7 @@ class Doc {
       e.refs.push_back(static_cast<int>(w));
     }
     if (pos >= t.size() || t[pos] != "name") return Fail(msg, where + "missing name") != 0;
-    size_t at = ln.find(" name ");
-    if (at == std::string::npos) at = ln.size() - 5;
-    size_t pre = 0;
-    // the name is everything after the first " name " that follows the refs; the numbers cannot hold the word
-    pre = at + 6;
-    e.name = pre <= ln.size() ? ln.substr(pre) : std::string();
+    for (size_t i = pos + 1; i < t.size(); ++i) e.name += (i > pos + 1 ? " " : "") + t[i];
     std::vector<std::string> sp = Split(ks->args, ' ');
     size_t nv = 0, np = 0, nr = 0;
     bool listed = false;

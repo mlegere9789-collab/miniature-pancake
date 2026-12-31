@@ -426,7 +426,7 @@ class Model:
     def rotate(self, ids, o, axis, deg, cp):
         self.vec(o)
         self.vec(axis)
-        if abs(deg) > 360:
+        if not abs(deg) <= 360:
             raise Refuse("angle")
         if norm(axis) < TINY:
             raise Refuse("axis")
@@ -441,7 +441,7 @@ class Model:
 
     def scale(self, ids, o, f):
         self.vec(o)
-        if not (f > 0) or f > 1e6:
+        if not (f > 0 and f <= 1e6):
             raise Refuse("factor")
         return self.xform(ids, lambda p: add(o, mul(sub(p, o), f)), f)
 
@@ -472,7 +472,7 @@ class Model:
     def align(self, ids, axis, target):
         if axis not in (0, 1, 2):
             raise Refuse("axis")
-        if abs(target) > LIM:
+        if not abs(target) <= LIM:
             raise Refuse("limit")
         before = self.snap()
         sel = self.pick(ids, True, True)
@@ -511,7 +511,7 @@ class Model:
         return made
 
     def offset(self, i, dist, cp):
-        if dist == 0 or abs(dist) > LIM:
+        if dist == 0 or not abs(dist) <= LIM:
             raise Refuse("distance")
         return self.offset_gen(i, cp, lambda a, b, ln: dist)
 
@@ -621,14 +621,14 @@ class Model:
         return self.paste(sub(tgt, lo))
 
     def truenorth(self, deg):
-        if abs(deg) > 360:
+        if not abs(deg) <= 360:
             raise Refuse("angle")
         before = self.snap()
         self.tn = wrap(self.tn + deg)
         self.commit(before)
 
     def projnorth(self, deg):
-        if abs(deg) > 360:
+        if not abs(deg) <= 360:
             raise Refuse("angle")
         before = self.snap()
         c, s = math.cos(math.radians(deg)), math.sin(math.radians(deg))

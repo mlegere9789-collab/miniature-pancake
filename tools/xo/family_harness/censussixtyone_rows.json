@@ -39,7 +39,7 @@
   "program": "revit",
   "op": "the command Rotate True North of the element document",
   "statement": "Dino 8 turns the true north of its element document by a typed angle from -360 to 360 degrees: the stored true north angle becomes the sum brought into the range above -180 up to 180, no element changes, an angle of magnitude above 360 refuses with a message, a turn that changes nothing adds no undo step, and undo restores the earlier angle.",
-  "corpus": "fam_censussixtyone_tests.cpp: the command Rotate True North of the element document run through 4 scripts of the element document, each line compared with the model's whole document state",
+  "corpus": "fam_censussixtyone_tests.cpp: the command Rotate True North of the element document run through 5 scripts of the element document, each line compared with the model's whole document state",
   "tolerance": {
    "class": "ABS",
    "threshold": "every coordinate, number and measure compared with an absolute error of 1e-9 times the larger of 1 and the value (a 0.1 percent error in any formula term is caught); ids, counts, flags, names, group ids, undo depths and every refusal compared exactly, with the refusal message required to hold the named cause"
@@ -105,7 +105,7 @@
   "program": "revit",
   "op": "the command Relocate Project of the element document",
   "statement": "Dino 8 relocates the whole model of its element document by a vector: every point of every element, pinned ones included, and the project base point move by the vector, measures stay, a pinned base point, a vector or a result outside the model limit refuses with a message, and undo restores everything.",
-  "corpus": "fam_censussixtyone_tests.cpp: the command Relocate Project of the element document run through 4 scripts of the element document, each line compared with the model's whole document state",
+  "corpus": "fam_censussixtyone_tests.cpp: the command Relocate Project of the element document run through 5 scripts of the element document, each line compared with the model's whole document state",
   "tolerance": {
    "class": "ABS",
    "threshold": "every coordinate, number and measure compared with an absolute error of 1e-9 times the larger of 1 and the value (a 0.1 percent error in any formula term is caught); ids, counts, flags, names, group ids, undo depths and every refusal compared exactly, with the refusal message required to hold the named cause"
@@ -885,7 +885,7 @@
   "program": "revit",
   "op": "the element kind circle_three of the element document (arguments a, b, c)",
   "statement": "Dino 8 creates a circle through three points as the element kind circle_three of its element document from the arguments (a, b, c): it takes only arguments inside the declared domains, refuses every other with a message that names the kind rule or the argument and leaves the document unchanged, derives the circumradius (sine rule) in closed form, undoes and redoes the creation as one step and saves and reloads it.",
-  "corpus": "fam_censussixtyone_tests.cpp: the element kind circle_three of the element document (arguments a, b, c) run through 6 scripts of the element document, each line compared with the model's whole document state",
+  "corpus": "fam_censussixtyone_tests.cpp: the element kind circle_three of the element document (arguments a, b, c) run through 7 scripts of the element document, each line compared with the model's whole document state",
   "tolerance": {
    "class": "ABS",
    "threshold": "every coordinate, number and measure compared with an absolute error of 1e-9 times the larger of 1 and the value (a 0.1 percent error in any formula term is caught); ids, counts, flags, names, group ids, undo depths and every refusal compared exactly, with the refusal message required to hold the named cause"
@@ -922,7 +922,7 @@
   "program": "revit",
   "op": "the element kind polycurve of the element document (arguments points)",
   "statement": "Dino 8 creates a chain of straight segments through points as the element kind polycurve of its element document from the arguments (points): it takes only arguments inside the declared domains, refuses every other with a message that names the kind rule or the argument and leaves the document unchanged, derives the summed segment lengths in closed form, undoes and redoes the creation as one step and saves and reloads it.",
-  "corpus": "fam_censussixtyone_tests.cpp: the element kind polycurve of the element document (arguments points) run through 8 scripts of the element document, each line compared with the model's whole document state",
+  "corpus": "fam_censussixtyone_tests.cpp: the element kind polycurve of the element document (arguments points) run through 10 scripts of the element document, each line compared with the model's whole document state",
   "tolerance": {
    "class": "ABS",
    "threshold": "every coordinate, number and measure compared with an absolute error of 1e-9 times the larger of 1 and the value (a 0.1 percent error in any formula term is caught); ids, counts, flags, names, group ids, undo depths and every refusal compared exactly, with the refusal message required to hold the named cause"
@@ -996,7 +996,7 @@
   "program": "revit",
   "op": "the element kind rectangle of the element document (arguments a, b)",
   "statement": "Dino 8 creates a plan rectangle from two opposite corners at one height as the element kind rectangle of its element document from the arguments (a, b): it takes only arguments inside the declared domains, refuses every other with a message that names the kind rule or the argument and leaves the document unchanged, derives the area in closed form, undoes and redoes the creation as one step and saves and reloads it.",
-  "corpus": "fam_censussixtyone_tests.cpp: the element kind rectangle of the element document (arguments a, b) run through 7 scripts of the element document, each line compared with the model's whole document state",
+  "corpus": "fam_censussixtyone_tests.cpp: the element kind rectangle of the element document (arguments a, b) run through 9 scripts of the element document, each line compared with the model's whole document state",
   "tolerance": {
    "class": "ABS",
    "threshold": "every coordinate, number and measure compared with an absolute error of 1e-9 times the larger of 1 and the value (a 0.1 percent error in any formula term is caught); ids, counts, flags, names, group ids, undo depths and every refusal compared exactly, with the refusal message required to hold the named cause"
@@ -1070,7 +1070,7 @@
   "program": "revit",
   "op": "the element kind cuboid_corners of the element document (arguments a, b)",
   "statement": "Dino 8 creates a cuboid from two opposite corners as the element kind cuboid_corners of its element document from the arguments (a, b): it takes only arguments inside the declared domains, refuses every other with a message that names the kind rule or the argument and leaves the document unchanged, derives the product of the three corner differences in closed form, undoes and redoes the creation as one step and saves and reloads it.",
-  "corpus": "fam_censussixtyone_tests.cpp: the element kind cuboid_corners of the element document (arguments a, b) run through 7 scripts of the element document, each line compared with the model's whole document state",
+  "corpus": "fam_censussixtyone_tests.cpp: the element kind cuboid_corners of the element document (arguments a, b) run through 10 scripts of the element document, each line compared with the model's whole document state",
   "tolerance": {
    "class": "ABS",
    "threshold": "every coordinate, number and measure compared with an absolute error of 1e-9 times the larger of 1 and the value (a 0.1 percent error in any formula term is caught); ids, counts, flags, names, group ids, undo depths and every refusal compared exactly, with the refusal message required to hold the named cause"
@@ -1334,7 +1334,7 @@
   "program": "revit",
   "op": "the element kind vector_xyz of the element document (arguments x, y, z)",
   "statement": "Dino 8 creates a vector from three components as the element kind vector_xyz of its element document from the arguments (x, y, z): it takes only arguments inside the declared domains, refuses every other with a message that names the kind rule or the argument and leaves the document unchanged, derives the length of the vector in closed form, undoes and redoes the creation as one step and saves and reloads it.",
-  "corpus": "fam_censussixtyone_tests.cpp: the element kind vector_xyz of the element document (arguments x, y, z) run through 7 scripts of the element document, each line compared with the model's whole document state",
+  "corpus": "fam_censussixtyone_tests.cpp: the element kind vector_xyz of the element document (arguments x, y, z) run through 8 scripts of the element document, each line compared with the model's whole document state",
   "tolerance": {
    "class": "ABS",
    "threshold": "every coordinate, number and measure compared with an absolute error of 1e-9 times the larger of 1 and the value (a 0.1 percent error in any formula term is caught); ids, counts, flags, names, group ids, undo depths and every refusal compared exactly, with the refusal message required to hold the named cause"
@@ -1482,7 +1482,7 @@
   "program": "revit",
   "op": "the element kind color_argb of the element document (arguments a, r, g, b)",
   "statement": "Dino 8 creates a colour from alpha, red, green and blue as the element kind color_argb of its element document from the arguments (a, r, g, b): it takes only arguments inside the declared domains, refuses every other with a message that names the kind rule or the argument and leaves the document unchanged, derives the packed number a x 2^24 + r x 2^16 + g x 2^8 + b in closed form, undoes and redoes the creation as one step and saves and reloads it.",
-  "corpus": "fam_censussixtyone_tests.cpp: the element kind color_argb of the element document (arguments a, r, g, b) run through 9 scripts of the element document, each line compared with the model's whole document state",
+  "corpus": "fam_censussixtyone_tests.cpp: the element kind color_argb of the element document (arguments a, r, g, b) run through 15 scripts of the element document, each line compared with the model's whole document state",
   "tolerance": {
    "class": "ABS",
    "threshold": "every coordinate, number and measure compared with an absolute error of 1e-9 times the larger of 1 and the value (a 0.1 percent error in any formula term is caught); ids, counts, flags, names, group ids, undo depths and every refusal compared exactly, with the refusal message required to hold the named cause"
@@ -1593,7 +1593,7 @@
   "program": "revit",
   "op": "the element kind floor_outline of the element document (arguments outline, thickness)",
   "statement": "Dino 8 creates a floor from a closed level outline and a thickness as the element kind floor_outline of its element document from the arguments (outline, thickness): it takes only arguments inside the declared domains, refuses every other with a message that names the kind rule or the argument and leaves the document unchanged, derives the area of the outline (shoelace sum) in closed form, undoes and redoes the creation as one step and saves and reloads it.",
-  "corpus": "fam_censussixtyone_tests.cpp: the element kind floor_outline of the element document (arguments outline, thickness) run through 9 scripts of the element document, each line compared with the model's whole document state",
+  "corpus": "fam_censussixtyone_tests.cpp: the element kind floor_outline of the element document (arguments outline, thickness) run through 11 scripts of the element document, each line compared with the model's whole document state",
   "tolerance": {
    "class": "ABS",
    "threshold": "every coordinate, number and measure compared with an absolute error of 1e-9 times the larger of 1 and the value (a 0.1 percent error in any formula term is caught); ids, counts, flags, names, group ids, undo depths and every refusal compared exactly, with the refusal message required to hold the named cause"
@@ -1630,7 +1630,7 @@
   "program": "revit",
   "op": "the element kind level of the element document (arguments elevation)",
   "statement": "Dino 8 creates a level at an elevation as the element kind level of its element document from the arguments (elevation): it takes only arguments inside the declared domains, refuses every other with a message that names the kind rule or the argument and leaves the document unchanged, derives the elevation in closed form, undoes and redoes the creation as one step and saves and reloads it.",
-  "corpus": "fam_censussixtyone_tests.cpp: the element kind level of the element document (arguments elevation) run through 12 scripts of the element document, each line compared with the model's whole document state",
+  "corpus": "fam_censussixtyone_tests.cpp: the element kind level of the element document (arguments elevation) run through 20 scripts of the element document, each line compared with the model's whole document state",
   "tolerance": {
    "class": "ABS",
    "threshold": "every coordinate, number and measure compared with an absolute error of 1e-9 times the larger of 1 and the value (a 0.1 percent error in any formula term is caught); ids, counts, flags, names, group ids, undo depths and every refusal compared exactly, with the refusal message required to hold the named cause"
@@ -1704,7 +1704,7 @@
   "program": "revit",
   "op": "the element kind grid_line of the element document (arguments a, b)",
   "statement": "Dino 8 creates a grid from a line as the element kind grid_line of its element document from the arguments (a, b): it takes only arguments inside the declared domains, refuses every other with a message that names the kind rule or the argument and leaves the document unchanged, derives the length in closed form, undoes and redoes the creation as one step and saves and reloads it.",
-  "corpus": "fam_censussixtyone_tests.cpp: the element kind grid_line of the element document (arguments a, b) run through 10 scripts of the element document, each line compared with the model's whole document state",
+  "corpus": "fam_censussixtyone_tests.cpp: the element kind grid_line of the element document (arguments a, b) run through 12 scripts of the element document, each line compared with the model's whole document state",
   "tolerance": {
    "class": "ABS",
    "threshold": "every coordinate, number and measure compared with an absolute error of 1e-9 times the larger of 1 and the value (a 0.1 percent error in any formula term is caught); ids, counts, flags, names, group ids, undo depths and every refusal compared exactly, with the refusal message required to hold the named cause"
@@ -1852,7 +1852,7 @@
   "program": "revit",
   "op": "the element kind brace of the element document (arguments a, b)",
   "statement": "Dino 8 creates a brace along a sloping line that leans as the element kind brace of its element document from the arguments (a, b): it takes only arguments inside the declared domains, refuses every other with a message that names the kind rule or the argument and leaves the document unchanged, derives the length in closed form, undoes and redoes the creation as one step and saves and reloads it.",
-  "corpus": "fam_censussixtyone_tests.cpp: the element kind brace of the element document (arguments a, b) run through 7 scripts of the element document, each line compared with the model's whole document state",
+  "corpus": "fam_censussixtyone_tests.cpp: the element kind brace of the element document (arguments a, b) run through 9 scripts of the element document, each line compared with the model's whole document state",
   "tolerance": {
    "class": "ABS",
    "threshold": "every coordinate, number and measure compared with an absolute error of 1e-9 times the larger of 1 and the value (a 0.1 percent error in any formula term is caught); ids, counts, flags, names, group ids, undo depths and every refusal compared exactly, with the refusal message required to hold the named cause"
@@ -1889,7 +1889,7 @@
   "program": "revit",
   "op": "the element kind column of the element document (arguments a, b)",
   "statement": "Dino 8 creates a column along a vertical line as the element kind column of its element document from the arguments (a, b): it takes only arguments inside the declared domains, refuses every other with a message that names the kind rule or the argument and leaves the document unchanged, derives the length in closed form, undoes and redoes the creation as one step and saves and reloads it.",
-  "corpus": "fam_censussixtyone_tests.cpp: the element kind column of the element document (arguments a, b) run through 6 scripts of the element document, each line compared with the model's whole document state",
+  "corpus": "fam_censussixtyone_tests.cpp: the element kind column of the element document (arguments a, b) run through 9 scripts of the element document, each line compared with the model's whole document state",
   "tolerance": {
    "class": "ABS",
    "threshold": "every coordinate, number and measure compared with an absolute error of 1e-9 times the larger of 1 and the value (a 0.1 percent error in any formula term is caught); ids, counts, flags, names, group ids, undo depths and every refusal compared exactly, with the refusal message required to hold the named cause"
