@@ -6,7 +6,7 @@
   "program": "revit",
   "op": "the sun and site setting sun.study_type as one of the words still, single_day, multi_day (any letter case), default still",
   "statement": "Dino 8 keeps the sun study type setting (which kind of solar study a view is set up for) as the sun and site setting sun.study_type, one of the words still, single_day, multi_day (any letter case), default still: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censuseightyfour_tests.cpp: sun.study_type offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censuseightyfour_tests.cpp: sun.study_type offered the oracle's accepted and refused texts, saved and reloaded, loaded from its list of settings texts (each load made with a second setting already moved off its default), and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
    "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
@@ -47,7 +47,7 @@
   "program": "revit",
   "op": "the sun and site setting sun.view_azimuth as a decimal number from 0 up to 360, default 180",
   "statement": "Dino 8 keeps the sun azimuth of a view setting (the compass direction of the sun in degrees) as the sun and site setting sun.view_azimuth, a decimal number from 0 up to 360, default 180: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censuseightyfour_tests.cpp: sun.view_azimuth offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censuseightyfour_tests.cpp: sun.view_azimuth offered the oracle's accepted and refused texts, saved and reloaded, loaded from its list of settings texts (each load made with a second setting already moved off its default), and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
    "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
@@ -88,7 +88,7 @@
   "program": "revit",
   "op": "the sun and site setting shadow.intensity as a whole number from 1 to 100, default 50",
   "statement": "Dino 8 keeps the shadow intensity setting (how dark the shadows are drawn, in per cent) as the sun and site setting shadow.intensity, a whole number from 1 to 100, default 50: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censuseightyfour_tests.cpp: shadow.intensity offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censuseightyfour_tests.cpp: shadow.intensity offered the oracle's accepted and refused texts, saved and reloaded, loaded from its list of settings texts (each load made with a second setting already moved off its default), and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
    "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
@@ -129,7 +129,7 @@
   "program": "revit",
   "op": "the sun and site setting site.contour_interval as a decimal number above 0 up to 1000, default 1",
   "statement": "Dino 8 keeps the contour interval setting (the height step between drawn terrain contour lines) as the sun and site setting site.contour_interval, a decimal number above 0 up to 1000, default 1: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censuseightyfour_tests.cpp: site.contour_interval offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censuseightyfour_tests.cpp: site.contour_interval offered the oracle's accepted and refused texts, saved and reloaded, loaded from its list of settings texts (each load made with a second setting already moved off its default), and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
    "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
@@ -170,7 +170,7 @@
   "program": "revit",
   "op": "the sun and site setting site.latitude as a decimal number from -90 up to 90, default 0",
   "statement": "Dino 8 keeps the site latitude setting (the latitude of the project in degrees) as the sun and site setting site.latitude, a decimal number from -90 up to 90, default 0: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censuseightyfour_tests.cpp: site.latitude offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censuseightyfour_tests.cpp: site.latitude offered the oracle's accepted and refused texts, saved and reloaded, loaded from its list of settings texts (each load made with a second setting already moved off its default), and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
    "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
@@ -211,7 +211,7 @@
   "program": "revit",
   "op": "the sun and site setting site.location_name as text of at most 80 bytes with blanks around it removed, no control characters, an empty text is accepted, default \"\"",
   "statement": "Dino 8 keeps the location name setting (the name of the place where the project stands) as the sun and site setting site.location_name, text of at most 80 bytes with blanks around it removed, no control characters, an empty text is accepted, default \"\": it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censuseightyfour_tests.cpp: site.location_name offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censuseightyfour_tests.cpp: site.location_name offered the oracle's accepted and refused texts, saved and reloaded, loaded from its list of settings texts (each load made with a second setting already moved off its default), and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
    "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
@@ -252,7 +252,7 @@
   "program": "revit",
   "op": "the sun and site setting site.weather_station as text of at most 64 bytes with blanks around it removed, no control characters, an empty text is refused, default \"unset\"",
   "statement": "Dino 8 keeps the weather station setting (the name of the weather data station set with the location) as the sun and site setting site.weather_station, text of at most 64 bytes with blanks around it removed, no control characters, an empty text is refused, default \"unset\": it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censuseightyfour_tests.cpp: site.weather_station offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censuseightyfour_tests.cpp: site.weather_station offered the oracle's accepted and refused texts, saved and reloaded, loaded from its list of settings texts (each load made with a second setting already moved off its default), and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
    "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
@@ -293,7 +293,7 @@
   "program": "revit",
   "op": "the sun and site setting site.position_mode as one of the words origin, project_base, survey_point (any letter case), default origin",
   "statement": "Dino 8 keeps the project position mode setting (which reference point places the project in shared coordinates) as the sun and site setting site.position_mode, one of the words origin, project_base, survey_point (any letter case), default origin: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censuseightyfour_tests.cpp: site.position_mode offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censuseightyfour_tests.cpp: site.position_mode offered the oracle's accepted and refused texts, saved and reloaded, loaded from its list of settings texts (each load made with a second setting already moved off its default), and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
    "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
@@ -334,7 +334,7 @@
   "program": "revit",
   "op": "the sun and site setting mass.visible as a switch (true, false, 1, 0, on or off in any letter case), default false",
   "statement": "Dino 8 keeps the mass visibility setting (whether mass elements are shown in a view) as the sun and site setting mass.visible, a switch (true, false, 1, 0, on or off in any letter case), default false: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censuseightyfour_tests.cpp: mass.visible offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censuseightyfour_tests.cpp: mass.visible offered the oracle's accepted and refused texts, saved and reloaded, loaded from its list of settings texts (each load made with a second setting already moved off its default), and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
    "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
@@ -375,7 +375,7 @@
   "program": "revit",
   "op": "the sun and site setting sun.shadows_visible as a switch (true, false, 1, 0, on or off in any letter case), default false",
   "statement": "Dino 8 keeps the shadows switch of a view setting (whether shadows are shown in a view) as the sun and site setting sun.shadows_visible, a switch (true, false, 1, 0, on or off in any letter case), default false: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censuseightyfour_tests.cpp: sun.shadows_visible offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censuseightyfour_tests.cpp: sun.shadows_visible offered the oracle's accepted and refused texts, saved and reloaded, loaded from its list of settings texts (each load made with a second setting already moved off its default), and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
    "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
@@ -416,7 +416,7 @@
   "program": "enscape",
   "op": "the sun and site setting wind.grass_strength as a decimal number from 0 up to 1, default 0.5",
   "statement": "Dino 8 keeps the grass wind strength setting (how strongly grass sways in the wind) as the sun and site setting wind.grass_strength, a decimal number from 0 up to 1, default 0.5: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censuseightyfour_tests.cpp: wind.grass_strength offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censuseightyfour_tests.cpp: wind.grass_strength offered the oracle's accepted and refused texts, saved and reloaded, loaded from its list of settings texts (each load made with a second setting already moved off its default), and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
    "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
@@ -457,7 +457,7 @@
   "program": "enscape",
   "op": "the sun and site setting wind.leaf_follows_strength as a switch (true, false, 1, 0, on or off in any letter case), default true",
   "statement": "Dino 8 keeps the leaf wind link setting (whether leaves move with the same wind strength as the grass) as the sun and site setting wind.leaf_follows_strength, a switch (true, false, 1, 0, on or off in any letter case), default true: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censuseightyfour_tests.cpp: wind.leaf_follows_strength offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censuseightyfour_tests.cpp: wind.leaf_follows_strength offered the oracle's accepted and refused texts, saved and reloaded, loaded from its list of settings texts (each load made with a second setting already moved off its default), and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
    "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
@@ -498,7 +498,7 @@
   "program": "enscape",
   "op": "the sun and site setting sky.haze as a decimal number from 0 up to 1, default 0.2",
   "statement": "Dino 8 keeps the sky haze setting (how hazy the sky is) as the sun and site setting sky.haze, a decimal number from 0 up to 1, default 0.2: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censuseightyfour_tests.cpp: sky.haze offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censuseightyfour_tests.cpp: sky.haze offered the oracle's accepted and refused texts, saved and reloaded, loaded from its list of settings texts (each load made with a second setting already moved off its default), and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
    "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
@@ -539,7 +539,7 @@
   "program": "enscape",
   "op": "the sun and site setting shadow.quality as one of the words low, medium, high, ultra (any letter case), default medium",
   "statement": "Dino 8 keeps the shadow quality setting (how smooth the edges of shadows are drawn) as the sun and site setting shadow.quality, one of the words low, medium, high, ultra (any letter case), default medium: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censuseightyfour_tests.cpp: shadow.quality offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censuseightyfour_tests.cpp: shadow.quality offered the oracle's accepted and refused texts, saved and reloaded, loaded from its list of settings texts (each load made with a second setting already moved off its default), and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
    "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
@@ -580,7 +580,7 @@
   "program": "enscape",
   "op": "the sun and site setting light.cast_shadows as a switch (true, false, 1, 0, on or off in any letter case), default true",
   "statement": "Dino 8 keeps the light shadow casting setting (whether one light casts shadows) as the sun and site setting light.cast_shadows, a switch (true, false, 1, 0, on or off in any letter case), default true: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censuseightyfour_tests.cpp: light.cast_shadows offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censuseightyfour_tests.cpp: light.cast_shadows offered the oracle's accepted and refused texts, saved and reloaded, loaded from its list of settings texts (each load made with a second setting already moved off its default), and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
    "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
@@ -621,7 +621,7 @@
   "program": "enscape",
   "op": "the sun and site setting light.show as one of the words both, daylight, artificial (any letter case), default both",
   "statement": "Dino 8 keeps the light display setting (which kinds of light are shown) as the sun and site setting light.show, one of the words both, daylight, artificial (any letter case), default both: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censuseightyfour_tests.cpp: light.show offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censuseightyfour_tests.cpp: light.show offered the oracle's accepted and refused texts, saved and reloaded, loaded from its list of settings texts (each load made with a second setting already moved off its default), and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
    "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
@@ -662,7 +662,7 @@
   "program": "enscape",
   "op": "the sun and site setting site.north_angle as a decimal number from 0 up to 360, default 0",
   "statement": "Dino 8 keeps the north direction setting (the angle of north on the plan in degrees) as the sun and site setting site.north_angle, a decimal number from 0 up to 360, default 0: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censuseightyfour_tests.cpp: site.north_angle offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censuseightyfour_tests.cpp: site.north_angle offered the oracle's accepted and refused texts, saved and reloaded, loaded from its list of settings texts (each load made with a second setting already moved off its default), and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
    "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
@@ -703,7 +703,7 @@
   "program": "enscape",
   "op": "the sun and site setting object.cast_shadow as a switch (true, false, 1, 0, on or off in any letter case), default true",
   "statement": "Dino 8 keeps the object shadow casting setting (whether one object casts a shadow) as the sun and site setting object.cast_shadow, a switch (true, false, 1, 0, on or off in any letter case), default true: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censuseightyfour_tests.cpp: object.cast_shadow offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censuseightyfour_tests.cpp: object.cast_shadow offered the oracle's accepted and refused texts, saved and reloaded, loaded from its list of settings texts (each load made with a second setting already moved off its default), and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
    "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
@@ -744,7 +744,7 @@
   "program": "enscape",
   "op": "the sun and site setting sky.star_sun_altitude as a whole number from -90 to 0, default -12",
   "statement": "Dino 8 keeps the star threshold setting (how many whole degrees the sun is below the horizon before stars show) as the sun and site setting sky.star_sun_altitude, a whole number from -90 to 0, default -12: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censuseightyfour_tests.cpp: sky.star_sun_altitude offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censuseightyfour_tests.cpp: sky.star_sun_altitude offered the oracle's accepted and refused texts, saved and reloaded, loaded from its list of settings texts (each load made with a second setting already moved off its default), and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
    "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
@@ -785,7 +785,7 @@
   "program": "enscape",
   "op": "the sun and site setting cloud.shadow_strength as a decimal number from 0 up to 1, default 0.5",
   "statement": "Dino 8 keeps the cloud shadow strength setting (how strongly cloud shadows darken the ground) as the sun and site setting cloud.shadow_strength, a decimal number from 0 up to 1, default 0.5: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censuseightyfour_tests.cpp: cloud.shadow_strength offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censuseightyfour_tests.cpp: cloud.shadow_strength offered the oracle's accepted and refused texts, saved and reloaded, loaded from its list of settings texts (each load made with a second setting already moved off its default), and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
    "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
@@ -826,7 +826,7 @@
   "program": "enscape",
   "op": "the sun and site setting glass.tinted_shadow as a switch (true, false, 1, 0, on or off in any letter case), default true",
   "statement": "Dino 8 keeps the glass tinted shadow setting (whether glass lets sunlight through with its tint) as the sun and site setting glass.tinted_shadow, a switch (true, false, 1, 0, on or off in any letter case), default true: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censuseightyfour_tests.cpp: glass.tinted_shadow offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censuseightyfour_tests.cpp: glass.tinted_shadow offered the oracle's accepted and refused texts, saved and reloaded, loaded from its list of settings texts (each load made with a second setting already moved off its default), and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
    "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
@@ -867,7 +867,7 @@
   "program": "blender",
   "op": "the sun and site setting object.display_shadow as a switch (true, false, 1, 0, on or off in any letter case), default false",
   "statement": "Dino 8 keeps the object shadow display setting (whether the shadow of an object is displayed) as the sun and site setting object.display_shadow, a switch (true, false, 1, 0, on or off in any letter case), default false: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censuseightyfour_tests.cpp: object.display_shadow offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censuseightyfour_tests.cpp: object.display_shadow offered the oracle's accepted and refused texts, saved and reloaded, loaded from its list of settings texts (each load made with a second setting already moved off its default), and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
    "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
@@ -908,7 +908,7 @@
   "program": "blender",
   "op": "the sun and site setting object.shadow_catcher as a switch (true, false, 1, 0, on or off in any letter case), default false",
   "statement": "Dino 8 keeps the shadow catcher object setting (whether an object only receives shadows) as the sun and site setting object.shadow_catcher, a switch (true, false, 1, 0, on or off in any letter case), default false: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censuseightyfour_tests.cpp: object.shadow_catcher offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censuseightyfour_tests.cpp: object.shadow_catcher offered the oracle's accepted and refused texts, saved and reloaded, loaded from its list of settings texts (each load made with a second setting already moved off its default), and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
    "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
@@ -949,7 +949,7 @@
   "program": "blender",
   "op": "the sun and site setting layer.pass_shadow_catcher as a switch (true, false, 1, 0, on or off in any letter case), default false",
   "statement": "Dino 8 keeps the shadow catcher pass setting (whether the shadow catcher pass is written) as the sun and site setting layer.pass_shadow_catcher, a switch (true, false, 1, 0, on or off in any letter case), default false: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censuseightyfour_tests.cpp: layer.pass_shadow_catcher offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censuseightyfour_tests.cpp: layer.pass_shadow_catcher offered the oracle's accepted and refused texts, saved and reloaded, loaded from its list of settings texts (each load made with a second setting already moved off its default), and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
    "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
@@ -990,7 +990,7 @@
   "program": "blender",
   "op": "the sun and site setting viewport.solid_shadows as a switch (true, false, 1, 0, on or off in any letter case), default false",
   "statement": "Dino 8 keeps the solid mode shadows setting (whether shadows show in solid mode) as the sun and site setting viewport.solid_shadows, a switch (true, false, 1, 0, on or off in any letter case), default false: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censuseightyfour_tests.cpp: viewport.solid_shadows offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censuseightyfour_tests.cpp: viewport.solid_shadows offered the oracle's accepted and refused texts, saved and reloaded, loaded from its list of settings texts (each load made with a second setting already moved off its default), and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
    "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
@@ -1031,7 +1031,7 @@
   "program": "autocad",
   "op": "the sun and site setting cshadow.mode as one of the words cast_and_receive, cast, receive, none (any letter case), default cast_and_receive",
   "statement": "Dino 8 keeps the shadow display of a 3D object setting (whether an object casts and receives shadows) as the sun and site setting cshadow.mode, one of the words cast_and_receive, cast, receive, none (any letter case), default cast_and_receive: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censuseightyfour_tests.cpp: cshadow.mode offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censuseightyfour_tests.cpp: cshadow.mode offered the oracle's accepted and refused texts, saved and reloaded, loaded from its list of settings texts (each load made with a second setting already moved off its default), and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
    "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
@@ -1072,7 +1072,7 @@
   "program": "autocad",
   "op": "the sun and site setting shadow_plane.location as a decimal number from -1000000 up to 1000000, default 0",
   "statement": "Dino 8 keeps the shadow plane location setting (the height of the plane that shows shadows) as the sun and site setting shadow_plane.location, a decimal number from -1000000 up to 1000000, default 0: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censuseightyfour_tests.cpp: shadow_plane.location offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censuseightyfour_tests.cpp: shadow_plane.location offered the oracle's accepted and refused texts, saved and reloaded, loaded from its list of settings texts (each load made with a second setting already moved off its default), and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
    "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
@@ -1113,7 +1113,7 @@
   "program": "sketchup",
   "op": "the sun and site setting layout.viewport_shadows as a switch (true, false, 1, 0, on or off in any letter case), default false",
   "statement": "Dino 8 keeps the viewport shadows setting (whether shadows show in a viewport) as the sun and site setting layout.viewport_shadows, a switch (true, false, 1, 0, on or off in any letter case), default false: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censuseightyfour_tests.cpp: layout.viewport_shadows offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censuseightyfour_tests.cpp: layout.viewport_shadows offered the oracle's accepted and refused texts, saved and reloaded, loaded from its list of settings texts (each load made with a second setting already moved off its default), and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
    "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"

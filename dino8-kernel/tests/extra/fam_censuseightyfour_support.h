@@ -158,10 +158,18 @@ inline void CheckLoad(const char* row) {
   const RowCase& c = RowFor(row);
   const std::vector<Declared>& all = k_declared;
   const auto alt = Alt(c);
+  // a second setting, another row's key, is also moved off its default before every load, so that the reset of everything else is pinned
+  size_t at = 0;
+  for (size_t i = 0; i < k_rows.size(); ++i)
+    if (std::string(k_rows[i].key) == c.key) at = i;
+  const RowCase& other = k_rows[(at + 1) % k_rows.size()];
+  const auto other_alt = Alt(other);
   for (const LoadCase& l : c.loads) {
     ms::Model m;
     std::string msg;
     Ck(m.Set(c.key, alt.first, msg), row, "prepare", "the alternative value is set before loading");
+    Ck(m.Set(other.key, other_alt.first, msg), row, "prepare", "a second setting is moved off its default before loading");
+    Ck(m.UndoDepth() == 2, row, "prepare", "both changes are in the undo list before loading");
     const int bad = m.Load(l.text);
     const std::string label = "text " + Short(l.text);
     Ck(bad == l.bad, row, label.c_str(), "bad lines " + std::to_string(l.bad) + ", got " + std::to_string(bad));
