@@ -481,7 +481,10 @@ class Doc {
     std::vector<Obj> keep;
     for (size_t i = 0; i < st_.objs.size(); ++i) {
       const Obj& o = st_.objs[i];
-      if (std::find(w.begin() + 2, w.end(), o.name) != w.end()) {
+      bool listed = false;
+      for (size_t j = 2; j < w.size(); ++j)
+        if (w.at(j) == o.name) listed = true;
+      if (listed) {
         if (at == st_.objs.size()) at = keep.size();
         continue;
       }
