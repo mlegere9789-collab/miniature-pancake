@@ -2177,8 +2177,8 @@
   "split_id": "D8-REVIT-SPLITB-4093",
   "test": "extra::FamCensusNinetyThreeZoneCoolingSetpointC",
   "program": "revit",
-  "op": "the model setting zone.cooling_setpoint_c as a decimal number from 10 up to 40 (bounds compared to double precision), default 24",
-  "statement": "Dino 8 keeps the Zone setting (creates a thermal zone for HVAC analysis) as the model setting zone.cooling_setpoint_c, a decimal number from 10 up to 40 (bounds compared to double precision), default 24: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "op": "the model setting zone.cooling_setpoint_c as a whole number from -10 to 40, default 24",
+  "statement": "Dino 8 keeps the Zone setting (creates a thermal zone for HVAC analysis) as the model setting zone.cooling_setpoint_c, a whole number from -10 to 40, default 24: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
   "corpus": "fam_censusninetythree_tests.cpp: zone.cooling_setpoint_c offered the oracle's accepted and refused texts, saved and reloaded, loaded from 19 settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
@@ -2211,7 +2211,7 @@
    }
   ],
   "rest": "what the setting does in the application (creates a thermal zone for HVAC analysis), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census93 2026-12-31: test extra::FamCensusNinetyThreeZoneCoolingSetpointC in dino8-kernel/tests/extra/fam_censusninetythree_tests.cpp, tables from tools/xo/family_harness/gen_censusninetythree.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting zone.cooling_setpoint_c as a decimal number from 10 up to 40 (bounds compared to double precision), default 24, remainder in open row D8-REVIT-SPLITB-4093"
+  "notes": "P2 census93 2026-12-31: test extra::FamCensusNinetyThreeZoneCoolingSetpointC in dino8-kernel/tests/extra/fam_censusninetythree_tests.cpp, tables from tools/xo/family_harness/gen_censusninetythree.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting zone.cooling_setpoint_c as a whole number from -10 to 40, default 24, remainder in open row D8-REVIT-SPLITB-4093"
  },
  {
   "id": "D8-REVIT-CENSUS-0294",

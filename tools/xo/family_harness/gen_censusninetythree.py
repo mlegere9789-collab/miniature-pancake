@@ -78,7 +78,7 @@ SPEC = [
     ("2178", "cabletray.type_shape", "c", "ladder", ["ladder", "channel", "solid", "wire_mesh"]),
     ("2179", "conduit.type_material", "c", "emt", ["emt", "rigid", "flexible", "pvc"]),
     ("2177", "wire.insulation", "c", "thhn", ["thhn", "xhhw", "tw", "bare"]),
-    ("0293", "zone.cooling_setpoint_c", "r", 24.0, (10.0, 40.0, False)),
+    ("0293", "zone.cooling_setpoint_c", "i", 24, (-10, 40)),
     ("0294", "space.area_per_person_m2", "r", 10.0, (0.5, 100.0, False)),
     ("0295", "space.separator_visible", "b", True, None),
     ("0296", "space.tag_show_area", "b", True, None),

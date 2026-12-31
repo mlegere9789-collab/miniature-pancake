@@ -79,7 +79,7 @@ inline std::vector<Spec> BuildRegistry() {
       ms::MkChoice("cabletray.type_shape", {"ladder", "channel", "solid", "wire_mesh"}, "ladder"),
       ms::MkChoice("conduit.type_material", {"emt", "rigid", "flexible", "pvc"}, "emt"),
       ms::MkChoice("wire.insulation", {"thhn", "xhhw", "tw", "bare"}, "thhn"),
-      ms::MkReal("zone.cooling_setpoint_c", 24, 10, 40, false),
+      ms::MkWhole("zone.cooling_setpoint_c", 24, -10, 40),
       ms::MkReal("space.area_per_person_m2", 10, 0.5, 100, false),
       ms::MkSwitch("space.separator_visible", true),
       ms::MkSwitch("space.tag_show_area", true),
