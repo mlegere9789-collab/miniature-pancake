@@ -4,7 +4,7 @@
  "scope_note": "These credits cover 60 Blender census rows (render quality, sampling, denoising, motion blur, film, output and engine options) whose feature the kernel has as a typed render settings table; each row is rewritten into a measurable clause set (declared kind and default, accepted and refused texts, save and reload, load counting, undo and redo, and for two rows a closed-form effect) and pinned by tables from an independent Python model; none claims that a rendered image equals the reference application image.",
  "claim_map": {
   "file": "dino8-kernel/include/dino8/kernel/render_quality_settings_census90.h",
-  "note": "Claimed code, two groups, every mutant the tool generates (--max-per-line 100, --max 3000, above the candidate counts, nothing sampled out) at the branch tip e41e97cc2. Group 'settings': the whole render settings header (BuildRegistry, Registry, FindSpec, Store Has/Get/Number/Set/Undo/Redo/UndoDepth/RedoDepth/Save/Load/Reset, TimeLimitReached, PaddedFilm), seed 9023. Group 'table': the code of the shared typed settings table (model_settings_table.h) that this header relies on for the four kinds it uses: TrimBlanks, Lower, MkSwitch, MkChoice, MkWhole, RealText, MkReal (lines 36-90) and AllDigits and Canonical for the switch, choice, whole and real kinds (lines 184-245), seed 9024. Not claimed: the colour and text kinds, BuildRegistry and Model of that table. The Mk calls of both registries (defaults, bounds, words, keys) are additionally covered by 204 hand-made mutants (own_mutants_*.json: twelve kinds of change applied to every setting line, plus three precisions of the real text format string, all killed).",
+  "note": "Claimed code, two groups, every mutant the tool generates (--max-per-line 100, --max 3000, above the candidate counts, nothing sampled out) at the branch tip ace4aac70. Group 'settings': the whole render settings header (BuildRegistry, Registry, FindSpec, Store Has/Get/Number/Set/Undo/Redo/UndoDepth/RedoDepth/Save/Load/Reset, TimeLimitReached, PaddedFilm), seed 9033. Group 'table': the code of the shared typed settings table (model_settings_table.h) that this header relies on for the four kinds it uses: TrimBlanks, Lower, MkSwitch, MkChoice, MkWhole, RealText, MkReal (lines 36-90) and AllDigits and Canonical for the switch, choice, whole and real kinds (lines 184-245), seed 9034. Not claimed: the colour and text kinds, BuildRegistry and Model of that table. The Mk calls of both registries (defaults, bounds, words, keys) are additionally covered by 258 hand-made mutants (own_mutants_*.json: fifteen kinds of change applied to every setting line (including an extra, a prepended and a reordered word), plus three precisions of the real text format string, all killed).",
   "tests_run": "all 60 tests of the family",
   "groups": [
    {
@@ -156,7 +156,7 @@
    "clauses": [
     {
      "id": "c1",
-     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds, and the declared word list is exactly fast_build, balanced, fast_trace in that order"
     },
     {
      "id": "c2",
@@ -183,8 +183,8 @@
     "parity/qc/w0_p2_census90_gate/settings.json",
     "parity/qc/w0_p2_census90_gate/table.json"
    ],
-   "own_mutants": 4,
-   "own_killed": 4,
+   "own_mutants": 7,
+   "own_killed": 7,
    "split_rows": [
     "D8-BLENDER-SPLITB-4440"
    ]
@@ -197,7 +197,7 @@
    "clauses": [
     {
      "id": "c1",
-     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds, and the declared word list is exactly combined, direct, indirect, color in that order"
     },
     {
      "id": "c2",
@@ -224,8 +224,8 @@
     "parity/qc/w0_p2_census90_gate/settings.json",
     "parity/qc/w0_p2_census90_gate/table.json"
    ],
-   "own_mutants": 4,
-   "own_killed": 4,
+   "own_mutants": 7,
+   "own_killed": 7,
    "split_rows": [
     "D8-BLENDER-SPLITB-4441"
    ]
@@ -238,7 +238,7 @@
    "clauses": [
     {
      "id": "c1",
-     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds, and the declared word list is exactly displacement, normals in that order"
     },
     {
      "id": "c2",
@@ -265,8 +265,8 @@
     "parity/qc/w0_p2_census90_gate/settings.json",
     "parity/qc/w0_p2_census90_gate/table.json"
    ],
-   "own_mutants": 4,
-   "own_killed": 4,
+   "own_mutants": 7,
+   "own_killed": 7,
    "split_rows": [
     "D8-BLENDER-SPLITB-4442"
    ]
@@ -443,7 +443,7 @@
    "clauses": [
     {
      "id": "c1",
-     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds, and the declared word list is exactly new_window, full_screen, image_editor in that order"
     },
     {
      "id": "c2",
@@ -470,8 +470,8 @@
     "parity/qc/w0_p2_census90_gate/settings.json",
     "parity/qc/w0_p2_census90_gate/table.json"
    ],
-   "own_mutants": 4,
-   "own_killed": 4,
+   "own_mutants": 7,
+   "own_killed": 7,
    "split_rows": [
     "D8-BLENDER-SPLITB-4447"
    ]
@@ -898,7 +898,7 @@
    "clauses": [
     {
      "id": "c1",
-     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds, and the declared word list is exactly random_walk, burley in that order"
     },
     {
      "id": "c2",
@@ -925,8 +925,8 @@
     "parity/qc/w0_p2_census90_gate/settings.json",
     "parity/qc/w0_p2_census90_gate/table.json"
    ],
-   "own_mutants": 4,
-   "own_killed": 4,
+   "own_mutants": 7,
+   "own_killed": 7,
    "split_rows": [
     "D8-BLENDER-SPLITB-4458"
    ]
@@ -939,7 +939,7 @@
    "clauses": [
     {
      "id": "c1",
-     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds, and the declared word list is exactly chiang, huang in that order"
     },
     {
      "id": "c2",
@@ -966,8 +966,8 @@
     "parity/qc/w0_p2_census90_gate/settings.json",
     "parity/qc/w0_p2_census90_gate/table.json"
    ],
-   "own_mutants": 4,
-   "own_killed": 4,
+   "own_mutants": 7,
+   "own_killed": 7,
    "split_rows": [
     "D8-BLENDER-SPLITB-4459"
    ]
@@ -980,7 +980,7 @@
    "clauses": [
     {
      "id": "c1",
-     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds, and the declared word list is exactly bump, displacement, both in that order"
     },
     {
      "id": "c2",
@@ -1007,8 +1007,8 @@
     "parity/qc/w0_p2_census90_gate/settings.json",
     "parity/qc/w0_p2_census90_gate/table.json"
    ],
-   "own_mutants": 4,
-   "own_killed": 4,
+   "own_mutants": 7,
+   "own_killed": 7,
    "split_rows": [
     "D8-BLENDER-SPLITB-4460"
    ]
@@ -1062,7 +1062,7 @@
    "clauses": [
     {
      "id": "c1",
-     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds, and the declared word list is exactly ribbon, thick in that order"
     },
     {
      "id": "c2",
@@ -1089,8 +1089,8 @@
     "parity/qc/w0_p2_census90_gate/settings.json",
     "parity/qc/w0_p2_census90_gate/table.json"
    ],
-   "own_mutants": 4,
-   "own_killed": 4,
+   "own_mutants": 7,
+   "own_killed": 7,
    "split_rows": [
     "D8-BLENDER-SPLITB-4462"
    ]
@@ -1103,7 +1103,7 @@
    "clauses": [
     {
      "id": "c1",
-     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds, and the declared word list is exactly distance, equiangular, multiple in that order"
     },
     {
      "id": "c2",
@@ -1130,8 +1130,8 @@
     "parity/qc/w0_p2_census90_gate/settings.json",
     "parity/qc/w0_p2_census90_gate/table.json"
    ],
-   "own_mutants": 4,
-   "own_killed": 4,
+   "own_mutants": 7,
+   "own_killed": 7,
    "split_rows": [
     "D8-BLENDER-SPLITB-4463"
    ]
@@ -1636,7 +1636,7 @@
    "clauses": [
     {
      "id": "c1",
-     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds, and the declared word list is exactly blend, hashed, clip in that order"
     },
     {
      "id": "c2",
@@ -1663,8 +1663,8 @@
     "parity/qc/w0_p2_census90_gate/settings.json",
     "parity/qc/w0_p2_census90_gate/table.json"
    ],
-   "own_mutants": 4,
-   "own_killed": 4,
+   "own_mutants": 7,
+   "own_killed": 7,
    "split_rows": [
     "D8-BLENDER-SPLITB-4476"
    ]
@@ -1677,7 +1677,7 @@
    "clauses": [
     {
      "id": "c1",
-     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds, and the declared word list is exactly bump, displacement, both in that order"
     },
     {
      "id": "c2",
@@ -1704,8 +1704,8 @@
     "parity/qc/w0_p2_census90_gate/settings.json",
     "parity/qc/w0_p2_census90_gate/table.json"
    ],
-   "own_mutants": 4,
-   "own_killed": 4,
+   "own_mutants": 7,
+   "own_killed": 7,
    "split_rows": [
     "D8-BLENDER-SPLITB-4477"
    ]
@@ -1718,7 +1718,7 @@
    "clauses": [
     {
      "id": "c1",
-     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds, and the declared word list is exactly map, ray_traced in that order"
     },
     {
      "id": "c2",
@@ -1745,8 +1745,8 @@
     "parity/qc/w0_p2_census90_gate/settings.json",
     "parity/qc/w0_p2_census90_gate/table.json"
    ],
-   "own_mutants": 4,
-   "own_killed": 4,
+   "own_mutants": 7,
+   "own_killed": 7,
    "split_rows": [
     "D8-BLENDER-SPLITB-4478"
    ]
@@ -2050,7 +2050,7 @@
    "clauses": [
     {
      "id": "c1",
-     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds, and the declared word list is exactly png, jpeg, tiff, exr, bmp in that order"
     },
     {
      "id": "c2",
@@ -2077,8 +2077,8 @@
     "parity/qc/w0_p2_census90_gate/settings.json",
     "parity/qc/w0_p2_census90_gate/table.json"
    ],
-   "own_mutants": 4,
-   "own_killed": 4,
+   "own_mutants": 7,
+   "own_killed": 7,
    "split_rows": [
     "D8-BLENDER-SPLITB-4486"
    ]
@@ -2091,7 +2091,7 @@
    "clauses": [
     {
      "id": "c1",
-     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds, and the declared word list is exactly side_by_side, top_bottom, interlace, anaglyph in that order"
     },
     {
      "id": "c2",
@@ -2118,8 +2118,8 @@
     "parity/qc/w0_p2_census90_gate/settings.json",
     "parity/qc/w0_p2_census90_gate/table.json"
    ],
-   "own_mutants": 4,
-   "own_killed": 4,
+   "own_mutants": 7,
+   "own_killed": 7,
    "split_rows": [
     "D8-BLENDER-SPLITB-4487"
    ]
@@ -2173,7 +2173,7 @@
    "clauses": [
     {
      "id": "c1",
-     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds, and the declared word list is exactly combined, ao, shadow, normal, uv, roughness, emit in that order"
     },
     {
      "id": "c2",
@@ -2200,8 +2200,8 @@
     "parity/qc/w0_p2_census90_gate/settings.json",
     "parity/qc/w0_p2_census90_gate/table.json"
    ],
-   "own_mutants": 4,
-   "own_killed": 4,
+   "own_mutants": 7,
+   "own_killed": 7,
    "split_rows": [
     "D8-BLENDER-SPLITB-4489"
    ]
@@ -2501,7 +2501,7 @@
    "clauses": [
     {
      "id": "c1",
-     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds, and the declared word list is exactly cycles, eevee, workbench in that order"
     },
     {
      "id": "c2",
@@ -2532,8 +2532,8 @@
     "parity/qc/w0_p2_census90_gate/settings.json",
     "parity/qc/w0_p2_census90_gate/table.json"
    ],
-   "own_mutants": 4,
-   "own_killed": 4,
+   "own_mutants": 7,
+   "own_killed": 7,
    "split_rows": [
     "D8-BLENDER-SPLITB-4497"
    ]
@@ -2546,7 +2546,7 @@
    "clauses": [
     {
      "id": "c1",
-     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds, and the declared word list is exactly cycles, eevee, workbench in that order"
     },
     {
      "id": "c2",
@@ -2577,8 +2577,8 @@
     "parity/qc/w0_p2_census90_gate/settings.json",
     "parity/qc/w0_p2_census90_gate/table.json"
    ],
-   "own_mutants": 4,
-   "own_killed": 4,
+   "own_mutants": 7,
+   "own_killed": 7,
    "split_rows": [
     "D8-BLENDER-SPLITB-4498"
    ]
@@ -2591,7 +2591,7 @@
    "clauses": [
     {
      "id": "c1",
-     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds, and the declared word list is exactly cycles, eevee, workbench in that order"
     },
     {
      "id": "c2",
@@ -2622,8 +2622,8 @@
     "parity/qc/w0_p2_census90_gate/settings.json",
     "parity/qc/w0_p2_census90_gate/table.json"
    ],
-   "own_mutants": 4,
-   "own_killed": 4,
+   "own_mutants": 7,
+   "own_killed": 7,
    "split_rows": [
     "D8-BLENDER-SPLITB-4499"
    ]

@@ -30,5 +30,29 @@
 "mutated": "MkChoice(\"render.engine\", {\"cycles\", \"eevee\"}, \"cycles\"),",
 "status": "killed",
 "round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_quality_settings_census90.h",
+"line": 86,
+"original": "MkChoice(\"render.engine\", {\"cycles\", \"eevee\", \"workbench\"}, \"cycles\"),",
+"mutated": "MkChoice(\"render.engine\", {\"cycles\", \"eevee\", \"workbench\", \"auto\"}, \"cycles\"),",
+"status": "killed",
+"round": "extra word appended"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_quality_settings_census90.h",
+"line": 86,
+"original": "MkChoice(\"render.engine\", {\"cycles\", \"eevee\", \"workbench\"}, \"cycles\"),",
+"mutated": "MkChoice(\"render.engine\", {\"none\", \"cycles\", \"eevee\", \"workbench\"}, \"cycles\"),",
+"status": "killed",
+"round": "extra word prepended"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_quality_settings_census90.h",
+"line": 86,
+"original": "MkChoice(\"render.engine\", {\"cycles\", \"eevee\", \"workbench\"}, \"cycles\"),",
+"mutated": "MkChoice(\"render.engine\", {\"workbench\", \"eevee\", \"cycles\"}, \"cycles\"),",
+"status": "killed",
+"round": "first and last word swapped"
 }
 ]

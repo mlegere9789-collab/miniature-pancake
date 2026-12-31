@@ -30,5 +30,29 @@
 "mutated": "MkChoice(\"render.volume.sampling\", {\"distance\", \"equiangular\"}, \"distance\"),",
 "status": "killed",
 "round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_quality_settings_census90.h",
+"line": 52,
+"original": "MkChoice(\"render.volume.sampling\", {\"distance\", \"equiangular\", \"multiple\"}, \"distance\"),",
+"mutated": "MkChoice(\"render.volume.sampling\", {\"distance\", \"equiangular\", \"multiple\", \"auto\"}, \"distance\"),",
+"status": "killed",
+"round": "extra word appended"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_quality_settings_census90.h",
+"line": 52,
+"original": "MkChoice(\"render.volume.sampling\", {\"distance\", \"equiangular\", \"multiple\"}, \"distance\"),",
+"mutated": "MkChoice(\"render.volume.sampling\", {\"none\", \"distance\", \"equiangular\", \"multiple\"}, \"distance\"),",
+"status": "killed",
+"round": "extra word prepended"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_quality_settings_census90.h",
+"line": 52,
+"original": "MkChoice(\"render.volume.sampling\", {\"distance\", \"equiangular\", \"multiple\"}, \"distance\"),",
+"mutated": "MkChoice(\"render.volume.sampling\", {\"multiple\", \"equiangular\", \"distance\"}, \"distance\"),",
+"status": "killed",
+"round": "first and last word swapped"
 }
 ]

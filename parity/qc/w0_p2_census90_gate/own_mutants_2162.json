@@ -30,5 +30,29 @@
 "mutated": "MkChoice(\"render.bake.type\", {\"combined\", \"ao\", \"shadow\", \"normal\", \"uv\", \"roughness\"}, \"combined\"),",
 "status": "killed",
 "round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_quality_settings_census90.h",
+"line": 78,
+"original": "MkChoice(\"render.bake.type\", {\"combined\", \"ao\", \"shadow\", \"normal\", \"uv\", \"roughness\", \"emit\"}, \"combined\"),",
+"mutated": "MkChoice(\"render.bake.type\", {\"combined\", \"ao\", \"shadow\", \"normal\", \"uv\", \"roughness\", \"emit\", \"auto\"}, \"combined\"),",
+"status": "killed",
+"round": "extra word appended"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_quality_settings_census90.h",
+"line": 78,
+"original": "MkChoice(\"render.bake.type\", {\"combined\", \"ao\", \"shadow\", \"normal\", \"uv\", \"roughness\", \"emit\"}, \"combined\"),",
+"mutated": "MkChoice(\"render.bake.type\", {\"none\", \"combined\", \"ao\", \"shadow\", \"normal\", \"uv\", \"roughness\", \"emit\"}, \"combined\"),",
+"status": "killed",
+"round": "extra word prepended"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_quality_settings_census90.h",
+"line": 78,
+"original": "MkChoice(\"render.bake.type\", {\"combined\", \"ao\", \"shadow\", \"normal\", \"uv\", \"roughness\", \"emit\"}, \"combined\"),",
+"mutated": "MkChoice(\"render.bake.type\", {\"emit\", \"ao\", \"shadow\", \"normal\", \"uv\", \"roughness\", \"combined\"}, \"combined\"),",
+"status": "killed",
+"round": "first and last word swapped"
 }
 ]

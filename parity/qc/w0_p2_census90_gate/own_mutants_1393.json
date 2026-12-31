@@ -30,5 +30,29 @@
 "mutated": "MkChoice(\"render.output.image_format\", {\"png\", \"jpeg\", \"tiff\", \"exr\"}, \"png\"),",
 "status": "killed",
 "round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_quality_settings_census90.h",
+"line": 75,
+"original": "MkChoice(\"render.output.image_format\", {\"png\", \"jpeg\", \"tiff\", \"exr\", \"bmp\"}, \"png\"),",
+"mutated": "MkChoice(\"render.output.image_format\", {\"png\", \"jpeg\", \"tiff\", \"exr\", \"bmp\", \"auto\"}, \"png\"),",
+"status": "killed",
+"round": "extra word appended"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_quality_settings_census90.h",
+"line": 75,
+"original": "MkChoice(\"render.output.image_format\", {\"png\", \"jpeg\", \"tiff\", \"exr\", \"bmp\"}, \"png\"),",
+"mutated": "MkChoice(\"render.output.image_format\", {\"none\", \"png\", \"jpeg\", \"tiff\", \"exr\", \"bmp\"}, \"png\"),",
+"status": "killed",
+"round": "extra word prepended"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_quality_settings_census90.h",
+"line": 75,
+"original": "MkChoice(\"render.output.image_format\", {\"png\", \"jpeg\", \"tiff\", \"exr\", \"bmp\"}, \"png\"),",
+"mutated": "MkChoice(\"render.output.image_format\", {\"bmp\", \"jpeg\", \"tiff\", \"exr\", \"png\"}, \"png\"),",
+"status": "killed",
+"round": "first and last word swapped"
 }
 ]

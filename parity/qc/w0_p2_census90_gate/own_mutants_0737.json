@@ -30,5 +30,29 @@
 "mutated": "MkChoice(\"render.perf.build_mode\", {\"fast_build\", \"balanced\"}, \"balanced\"),",
 "status": "killed",
 "round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_quality_settings_census90.h",
+"line": 29,
+"original": "MkChoice(\"render.perf.build_mode\", {\"fast_build\", \"balanced\", \"fast_trace\"}, \"balanced\"),",
+"mutated": "MkChoice(\"render.perf.build_mode\", {\"fast_build\", \"balanced\", \"fast_trace\", \"auto\"}, \"balanced\"),",
+"status": "killed",
+"round": "extra word appended"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_quality_settings_census90.h",
+"line": 29,
+"original": "MkChoice(\"render.perf.build_mode\", {\"fast_build\", \"balanced\", \"fast_trace\"}, \"balanced\"),",
+"mutated": "MkChoice(\"render.perf.build_mode\", {\"none\", \"fast_build\", \"balanced\", \"fast_trace\"}, \"balanced\"),",
+"status": "killed",
+"round": "extra word prepended"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_quality_settings_census90.h",
+"line": 29,
+"original": "MkChoice(\"render.perf.build_mode\", {\"fast_build\", \"balanced\", \"fast_trace\"}, \"balanced\"),",
+"mutated": "MkChoice(\"render.perf.build_mode\", {\"fast_trace\", \"balanced\", \"fast_build\"}, \"balanced\"),",
+"status": "killed",
+"round": "first and last word swapped"
 }
 ]

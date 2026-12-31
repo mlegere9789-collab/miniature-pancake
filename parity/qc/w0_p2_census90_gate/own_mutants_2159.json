@@ -30,5 +30,29 @@
 "mutated": "MkChoice(\"render.hair.shape\", {\"ribbon\"}, \"ribbon\"),",
 "status": "killed",
 "round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_quality_settings_census90.h",
+"line": 51,
+"original": "MkChoice(\"render.hair.shape\", {\"ribbon\", \"thick\"}, \"ribbon\"),",
+"mutated": "MkChoice(\"render.hair.shape\", {\"ribbon\", \"thick\", \"auto\"}, \"ribbon\"),",
+"status": "killed",
+"round": "extra word appended"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_quality_settings_census90.h",
+"line": 51,
+"original": "MkChoice(\"render.hair.shape\", {\"ribbon\", \"thick\"}, \"ribbon\"),",
+"mutated": "MkChoice(\"render.hair.shape\", {\"none\", \"ribbon\", \"thick\"}, \"ribbon\"),",
+"status": "killed",
+"round": "extra word prepended"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_quality_settings_census90.h",
+"line": 51,
+"original": "MkChoice(\"render.hair.shape\", {\"ribbon\", \"thick\"}, \"ribbon\"),",
+"mutated": "MkChoice(\"render.hair.shape\", {\"thick\", \"ribbon\"}, \"ribbon\"),",
+"status": "killed",
+"round": "first and last word swapped"
 }
 ]

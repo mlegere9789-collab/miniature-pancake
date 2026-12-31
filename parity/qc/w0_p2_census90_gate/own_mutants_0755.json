@@ -30,5 +30,29 @@
 "mutated": "MkChoice(\"render.bake.multires_kind\", {\"normals\"}, \"normals\"),",
 "status": "killed",
 "round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_quality_settings_census90.h",
+"line": 31,
+"original": "MkChoice(\"render.bake.multires_kind\", {\"displacement\", \"normals\"}, \"normals\"),",
+"mutated": "MkChoice(\"render.bake.multires_kind\", {\"displacement\", \"normals\", \"auto\"}, \"normals\"),",
+"status": "killed",
+"round": "extra word appended"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_quality_settings_census90.h",
+"line": 31,
+"original": "MkChoice(\"render.bake.multires_kind\", {\"displacement\", \"normals\"}, \"normals\"),",
+"mutated": "MkChoice(\"render.bake.multires_kind\", {\"none\", \"displacement\", \"normals\"}, \"normals\"),",
+"status": "killed",
+"round": "extra word prepended"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_quality_settings_census90.h",
+"line": 31,
+"original": "MkChoice(\"render.bake.multires_kind\", {\"displacement\", \"normals\"}, \"normals\"),",
+"mutated": "MkChoice(\"render.bake.multires_kind\", {\"normals\", \"displacement\"}, \"normals\"),",
+"status": "killed",
+"round": "first and last word swapped"
 }
 ]
