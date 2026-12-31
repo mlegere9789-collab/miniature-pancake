@@ -1,7 +1,7 @@
 [
 {
 "file": "dino8-kernel/include/dino8/kernel/acad_settings_table.h",
-"line": 70,
+"line": 69,
 "original": "MkChoice(\"acad.mbuttonpan\", {\"pan\", \"menu\"}, \"pan\"),",
 "mutated": "MkChoice(\"acad.mbuttonpan\", {\"pan\", \"menu\"}, \"menu\"),",
 "status": "killed",
@@ -9,7 +9,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/acad_settings_table.h",
-"line": 70,
+"line": 69,
 "original": "MkChoice(\"acad.mbuttonpan\", {\"pan\", \"menu\"}, \"pan\"),",
 "mutated": "MkChoice(\"acad.mbuttonpanx\", {\"pan\", \"menu\"}, \"pan\"),",
 "status": "killed",
@@ -17,7 +17,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/acad_settings_table.h",
-"line": 70,
+"line": 69,
 "original": "MkChoice(\"acad.mbuttonpan\", {\"pan\", \"menu\"}, \"pan\"),",
 "mutated": "MkChoice(\"acad.mbuttonpan\", {\"panz\", \"menu\"}, \"pan\"),",
 "status": "killed",
@@ -25,7 +25,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/acad_settings_table.h",
-"line": 70,
+"line": 69,
 "original": "MkChoice(\"acad.mbuttonpan\", {\"pan\", \"menu\"}, \"pan\"),",
 "mutated": "MkChoice(\"acad.mbuttonpan\", {\"pan\"}, \"pan\"),",
 "status": "killed",

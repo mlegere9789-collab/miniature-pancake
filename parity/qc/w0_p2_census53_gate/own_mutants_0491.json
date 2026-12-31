@@ -1,7 +1,7 @@
 [
 {
 "file": "dino8-kernel/include/dino8/kernel/acad_settings_table.h",
-"line": 74,
+"line": 73,
 "original": "MkChoice(\"acad.projmode\", {\"none\", \"ucs\", \"view\"}, \"ucs\"),",
 "mutated": "MkChoice(\"acad.projmode\", {\"none\", \"ucs\", \"view\"}, \"none\"),",
 "status": "killed",
@@ -9,7 +9,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/acad_settings_table.h",
-"line": 74,
+"line": 73,
 "original": "MkChoice(\"acad.projmode\", {\"none\", \"ucs\", \"view\"}, \"ucs\"),",
 "mutated": "MkChoice(\"acad.projmodex\", {\"none\", \"ucs\", \"view\"}, \"ucs\"),",
 "status": "killed",
@@ -17,7 +17,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/acad_settings_table.h",
-"line": 74,
+"line": 73,
 "original": "MkChoice(\"acad.projmode\", {\"none\", \"ucs\", \"view\"}, \"ucs\"),",
 "mutated": "MkChoice(\"acad.projmode\", {\"nonez\", \"ucs\", \"view\"}, \"ucs\"),",
 "status": "killed",
@@ -25,7 +25,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/acad_settings_table.h",
-"line": 74,
+"line": 73,
 "original": "MkChoice(\"acad.projmode\", {\"none\", \"ucs\", \"view\"}, \"ucs\"),",
 "mutated": "MkChoice(\"acad.projmode\", {\"none\", \"ucs\"}, \"ucs\"),",
 "status": "killed",

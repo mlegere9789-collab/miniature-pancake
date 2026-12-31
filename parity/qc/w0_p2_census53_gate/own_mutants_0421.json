@@ -1,7 +1,7 @@
 [
 {
 "file": "dino8-kernel/include/dino8/kernel/acad_settings_table.h",
-"line": 44,
+"line": 43,
 "original": "MkSwitch(\"acad.lightliststate\", false),",
 "mutated": "MkSwitch(\"acad.lightliststate\", true),",
 "status": "killed",
@@ -9,7 +9,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/acad_settings_table.h",
-"line": 44,
+"line": 43,
 "original": "MkSwitch(\"acad.lightliststate\", false),",
 "mutated": "MkSwitch(\"acad.lightliststatex\", false),",
 "status": "killed",

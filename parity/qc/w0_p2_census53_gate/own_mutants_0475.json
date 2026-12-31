@@ -1,7 +1,7 @@
 [
 {
 "file": "dino8-kernel/include/dino8/kernel/acad_settings_table.h",
-"line": 48,
+"line": 47,
 "original": "MkSwitch(\"acad.parametersstatus\", false),",
 "mutated": "MkSwitch(\"acad.parametersstatus\", true),",
 "status": "killed",
@@ -9,7 +9,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/acad_settings_table.h",
-"line": 48,
+"line": 47,
 "original": "MkSwitch(\"acad.parametersstatus\", false),",
 "mutated": "MkSwitch(\"acad.parametersstatusx\", false),",
 "status": "killed",

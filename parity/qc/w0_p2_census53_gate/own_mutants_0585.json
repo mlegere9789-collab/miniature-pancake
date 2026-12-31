@@ -1,7 +1,7 @@
 [
 {
 "file": "dino8-kernel/include/dino8/kernel/acad_settings_table.h",
-"line": 92,
+"line": 90,
 "original": "MkText(\"acad.ucsname\", \"World\", 64, false),",
 "mutated": "MkText(\"acad.ucsname\", \"WorldX\", 64, false),",
 "status": "killed",
@@ -9,7 +9,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/acad_settings_table.h",
-"line": 92,
+"line": 90,
 "original": "MkText(\"acad.ucsname\", \"World\", 64, false),",
 "mutated": "MkText(\"acad.ucsnamex\", \"World\", 64, false),",
 "status": "killed",
@@ -17,7 +17,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/acad_settings_table.h",
-"line": 92,
+"line": 90,
 "original": "MkText(\"acad.ucsname\", \"World\", 64, false),",
 "mutated": "MkText(\"acad.ucsname\", \"World\", 65, false),",
 "status": "killed",
@@ -25,7 +25,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/acad_settings_table.h",
-"line": 92,
+"line": 90,
 "original": "MkText(\"acad.ucsname\", \"World\", 64, false),",
 "mutated": "MkText(\"acad.ucsname\", \"World\", 63, false),",
 "status": "killed",
@@ -33,7 +33,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/acad_settings_table.h",
-"line": 92,
+"line": 90,
 "original": "MkText(\"acad.ucsname\", \"World\", 64, false),",
 "mutated": "MkText(\"acad.ucsname\", \"World\", 64, true),",
 "status": "killed",

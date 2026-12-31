@@ -1,7 +1,7 @@
 [
 {
 "file": "dino8-kernel/include/dino8/kernel/acad_settings_table.h",
-"line": 61,
+"line": 60,
 "original": "MkSwitch(\"acad.xedit\", true),",
 "mutated": "MkSwitch(\"acad.xedit\", false),",
 "status": "killed",
@@ -9,7 +9,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/acad_settings_table.h",
-"line": 61,
+"line": 60,
 "original": "MkSwitch(\"acad.xedit\", true),",
 "mutated": "MkSwitch(\"acad.xeditx\", true),",
 "status": "killed",

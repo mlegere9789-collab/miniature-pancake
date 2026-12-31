@@ -1,7 +1,7 @@
 [
 {
 "file": "dino8-kernel/include/dino8/kernel/acad_settings_table.h",
-"line": 91,
+"line": 89,
 "original": "MkText(\"acad.shpname\", \"\", 64, true),",
 "mutated": "MkText(\"acad.shpname\", \"X\", 64, true),",
 "status": "killed",
@@ -9,7 +9,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/acad_settings_table.h",
-"line": 91,
+"line": 89,
 "original": "MkText(\"acad.shpname\", \"\", 64, true),",
 "mutated": "MkText(\"acad.shpnamex\", \"\", 64, true),",
 "status": "killed",
@@ -17,7 +17,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/acad_settings_table.h",
-"line": 91,
+"line": 89,
 "original": "MkText(\"acad.shpname\", \"\", 64, true),",
 "mutated": "MkText(\"acad.shpname\", \"\", 65, true),",
 "status": "killed",
@@ -25,7 +25,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/acad_settings_table.h",
-"line": 91,
+"line": 89,
 "original": "MkText(\"acad.shpname\", \"\", 64, true),",
 "mutated": "MkText(\"acad.shpname\", \"\", 63, true),",
 "status": "killed",
@@ -33,7 +33,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/acad_settings_table.h",
-"line": 91,
+"line": 89,
 "original": "MkText(\"acad.shpname\", \"\", 64, true),",
 "mutated": "MkText(\"acad.shpname\", \"\", 64, false),",
 "status": "killed",

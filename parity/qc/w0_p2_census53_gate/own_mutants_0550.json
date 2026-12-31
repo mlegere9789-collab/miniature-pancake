@@ -1,7 +1,7 @@
 [
 {
 "file": "dino8-kernel/include/dino8/kernel/acad_settings_table.h",
-"line": 64,
+"line": 63,
 "original": "MkSwitch(\"acad.standardsviolation\", true),",
 "mutated": "MkSwitch(\"acad.standardsviolation\", false),",
 "status": "killed",
@@ -9,7 +9,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/acad_settings_table.h",
-"line": 64,
+"line": 63,
 "original": "MkSwitch(\"acad.standardsviolation\", true),",
 "mutated": "MkSwitch(\"acad.standardsviolationx\", true),",
 "status": "killed",

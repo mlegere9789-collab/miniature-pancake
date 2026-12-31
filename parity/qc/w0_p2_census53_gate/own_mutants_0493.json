@@ -1,7 +1,7 @@
 [
 {
 "file": "dino8-kernel/include/dino8/kernel/acad_settings_table.h",
-"line": 65,
+"line": 64,
 "original": "MkSwitch(\"acad.proxywebsearch\", false),",
 "mutated": "MkSwitch(\"acad.proxywebsearch\", true),",
 "status": "killed",
@@ -9,7 +9,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/acad_settings_table.h",
-"line": 65,
+"line": 64,
 "original": "MkSwitch(\"acad.proxywebsearch\", false),",
 "mutated": "MkSwitch(\"acad.proxywebsearchx\", false),",
 "status": "killed",

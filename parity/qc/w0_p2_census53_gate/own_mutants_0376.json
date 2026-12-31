@@ -1,7 +1,7 @@
 [
 {
 "file": "dino8-kernel/include/dino8/kernel/acad_settings_table.h",
-"line": 42,
+"line": 41,
 "original": "MkSwitch(\"acad.gripblock\", false),",
 "mutated": "MkSwitch(\"acad.gripblock\", true),",
 "status": "killed",
@@ -9,7 +9,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/acad_settings_table.h",
-"line": 42,
+"line": 41,
 "original": "MkSwitch(\"acad.gripblock\", false),",
 "mutated": "MkSwitch(\"acad.gripblockx\", false),",
 "status": "killed",

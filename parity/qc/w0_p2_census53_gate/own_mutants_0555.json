@@ -1,7 +1,7 @@
 [
 {
 "file": "dino8-kernel/include/dino8/kernel/acad_settings_table.h",
-"line": 78,
+"line": 77,
 "original": "MkChoice(\"acad.surftype\", {\"quadratic\", \"cubic\", \"bezier\"}, \"cubic\"),",
 "mutated": "MkChoice(\"acad.surftype\", {\"quadratic\", \"cubic\", \"bezier\"}, \"quadratic\"),",
 "status": "killed",
@@ -9,7 +9,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/acad_settings_table.h",
-"line": 78,
+"line": 77,
 "original": "MkChoice(\"acad.surftype\", {\"quadratic\", \"cubic\", \"bezier\"}, \"cubic\"),",
 "mutated": "MkChoice(\"acad.surftypex\", {\"quadratic\", \"cubic\", \"bezier\"}, \"cubic\"),",
 "status": "killed",
@@ -17,7 +17,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/acad_settings_table.h",
-"line": 78,
+"line": 77,
 "original": "MkChoice(\"acad.surftype\", {\"quadratic\", \"cubic\", \"bezier\"}, \"cubic\"),",
 "mutated": "MkChoice(\"acad.surftype\", {\"quadraticz\", \"cubic\", \"bezier\"}, \"cubic\"),",
 "status": "killed",
@@ -25,7 +25,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/acad_settings_table.h",
-"line": 78,
+"line": 77,
 "original": "MkChoice(\"acad.surftype\", {\"quadratic\", \"cubic\", \"bezier\"}, \"cubic\"),",
 "mutated": "MkChoice(\"acad.surftype\", {\"quadratic\", \"cubic\"}, \"cubic\"),",
 "status": "killed",

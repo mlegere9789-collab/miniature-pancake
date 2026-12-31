@@ -1,7 +1,7 @@
 [
 {
 "file": "dino8-kernel/include/dino8/kernel/acad_settings_table.h",
-"line": 83,
+"line": 82,
 "original": "MkWhole(\"acad.selectionareaopacity\", 25, 0, 100),",
 "mutated": "MkWhole(\"acad.selectionareaopacity\", 26, 0, 100),",
 "status": "killed",
@@ -9,7 +9,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/acad_settings_table.h",
-"line": 83,
+"line": 82,
 "original": "MkWhole(\"acad.selectionareaopacity\", 25, 0, 100),",
 "mutated": "MkWhole(\"acad.selectionareaopacityx\", 25, 0, 100),",
 "status": "killed",
@@ -17,7 +17,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/acad_settings_table.h",
-"line": 83,
+"line": 82,
 "original": "MkWhole(\"acad.selectionareaopacity\", 25, 0, 100),",
 "mutated": "MkWhole(\"acad.selectionareaopacity\", 25, 1, 100),",
 "status": "killed",
@@ -25,7 +25,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/acad_settings_table.h",
-"line": 83,
+"line": 82,
 "original": "MkWhole(\"acad.selectionareaopacity\", 25, 0, 100),",
 "mutated": "MkWhole(\"acad.selectionareaopacity\", 25, -1, 100),",
 "status": "killed",
@@ -33,7 +33,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/acad_settings_table.h",
-"line": 83,
+"line": 82,
 "original": "MkWhole(\"acad.selectionareaopacity\", 25, 0, 100),",
 "mutated": "MkWhole(\"acad.selectionareaopacity\", 25, 0, 101),",
 "status": "killed",
@@ -41,7 +41,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/acad_settings_table.h",
-"line": 83,
+"line": 82,
 "original": "MkWhole(\"acad.selectionareaopacity\", 25, 0, 100),",
 "mutated": "MkWhole(\"acad.selectionareaopacity\", 25, 0, 99),",
 "status": "killed",

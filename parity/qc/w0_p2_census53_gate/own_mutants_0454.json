@@ -1,7 +1,7 @@
 [
 {
 "file": "dino8-kernel/include/dino8/kernel/acad_settings_table.h",
-"line": 81,
+"line": 80,
 "original": "MkWhole(\"acad.navswheelsizemini\", 20, 16, 64),",
 "mutated": "MkWhole(\"acad.navswheelsizemini\", 21, 16, 64),",
 "status": "killed",
@@ -9,7 +9,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/acad_settings_table.h",
-"line": 81,
+"line": 80,
 "original": "MkWhole(\"acad.navswheelsizemini\", 20, 16, 64),",
 "mutated": "MkWhole(\"acad.navswheelsizeminix\", 20, 16, 64),",
 "status": "killed",
@@ -17,7 +17,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/acad_settings_table.h",
-"line": 81,
+"line": 80,
 "original": "MkWhole(\"acad.navswheelsizemini\", 20, 16, 64),",
 "mutated": "MkWhole(\"acad.navswheelsizemini\", 20, 17, 64),",
 "status": "killed",
@@ -25,7 +25,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/acad_settings_table.h",
-"line": 81,
+"line": 80,
 "original": "MkWhole(\"acad.navswheelsizemini\", 20, 16, 64),",
 "mutated": "MkWhole(\"acad.navswheelsizemini\", 20, 15, 64),",
 "status": "killed",
@@ -33,7 +33,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/acad_settings_table.h",
-"line": 81,
+"line": 80,
 "original": "MkWhole(\"acad.navswheelsizemini\", 20, 16, 64),",
 "mutated": "MkWhole(\"acad.navswheelsizemini\", 20, 16, 65),",
 "status": "killed",
@@ -41,7 +41,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/acad_settings_table.h",
-"line": 81,
+"line": 80,
 "original": "MkWhole(\"acad.navswheelsizemini\", 20, 16, 64),",
 "mutated": "MkWhole(\"acad.navswheelsizemini\", 20, 16, 63),",
 "status": "killed",

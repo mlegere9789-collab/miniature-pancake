@@ -1,7 +1,7 @@
 [
 {
 "file": "dino8-kernel/include/dino8/kernel/acad_settings_table.h",
-"line": 67,
+"line": 66,
 "original": "MkSwitch(\"acad.vsobscurededges\", true),",
 "mutated": "MkSwitch(\"acad.vsobscurededges\", false),",
 "status": "killed",
@@ -9,7 +9,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/acad_settings_table.h",
-"line": 67,
+"line": 66,
 "original": "MkSwitch(\"acad.vsobscurededges\", true),",
 "mutated": "MkSwitch(\"acad.vsobscurededgesx\", true),",
 "status": "killed",

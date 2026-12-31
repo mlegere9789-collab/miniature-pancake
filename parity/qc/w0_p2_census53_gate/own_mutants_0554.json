@@ -1,7 +1,7 @@
 [
 {
 "file": "dino8-kernel/include/dino8/kernel/acad_settings_table.h",
-"line": 57,
+"line": 56,
 "original": "MkSwitch(\"acad.sunpropertiesstate\", false),",
 "mutated": "MkSwitch(\"acad.sunpropertiesstate\", true),",
 "status": "killed",
@@ -9,7 +9,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/acad_settings_table.h",
-"line": 57,
+"line": 56,
 "original": "MkSwitch(\"acad.sunpropertiesstate\", false),",
 "mutated": "MkSwitch(\"acad.sunpropertiesstatex\", false),",
 "status": "killed",

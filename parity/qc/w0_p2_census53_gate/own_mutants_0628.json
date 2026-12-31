@@ -1,7 +1,7 @@
 [
 {
 "file": "dino8-kernel/include/dino8/kernel/acad_settings_table.h",
-"line": 60,
+"line": 59,
 "original": "MkSwitch(\"acad.whipthread\", true),",
 "mutated": "MkSwitch(\"acad.whipthread\", false),",
 "status": "killed",
@@ -9,7 +9,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/acad_settings_table.h",
-"line": 60,
+"line": 59,
 "original": "MkSwitch(\"acad.whipthread\", true),",
 "mutated": "MkSwitch(\"acad.whipthreadx\", true),",
 "status": "killed",

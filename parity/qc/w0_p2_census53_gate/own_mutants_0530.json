@@ -1,7 +1,7 @@
 [
 {
 "file": "dino8-kernel/include/dino8/kernel/acad_settings_table.h",
-"line": 54,
+"line": 53,
 "original": "MkSwitch(\"acad.showlayerusage\", true),",
 "mutated": "MkSwitch(\"acad.showlayerusage\", false),",
 "status": "killed",
@@ -9,7 +9,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/acad_settings_table.h",
-"line": 54,
+"line": 53,
 "original": "MkSwitch(\"acad.showlayerusage\", true),",
 "mutated": "MkSwitch(\"acad.showlayerusagex\", true),",
 "status": "killed",

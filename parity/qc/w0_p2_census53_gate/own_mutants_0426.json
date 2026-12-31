@@ -1,7 +1,7 @@
 [
 {
 "file": "dino8-kernel/include/dino8/kernel/acad_settings_table.h",
-"line": 85,
+"line": 84,
 "original": "MkReal(\"acad.loftmag1\", 0, -100, 100, false),",
 "mutated": "MkReal(\"acad.loftmag1\", 0.5, -100, 100, false),",
 "status": "killed",
@@ -9,7 +9,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/acad_settings_table.h",
-"line": 85,
+"line": 84,
 "original": "MkReal(\"acad.loftmag1\", 0, -100, 100, false),",
 "mutated": "MkReal(\"acad.loftmag1x\", 0, -100, 100, false),",
 "status": "killed",
@@ -17,7 +17,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/acad_settings_table.h",
-"line": 85,
+"line": 84,
 "original": "MkReal(\"acad.loftmag1\", 0, -100, 100, false),",
 "mutated": "MkReal(\"acad.loftmag1\", 0, -99.5, 100, false),",
 "status": "killed",
@@ -25,7 +25,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/acad_settings_table.h",
-"line": 85,
+"line": 84,
 "original": "MkReal(\"acad.loftmag1\", 0, -100, 100, false),",
 "mutated": "MkReal(\"acad.loftmag1\", 0, -100.5, 100, false),",
 "status": "killed",
@@ -33,7 +33,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/acad_settings_table.h",
-"line": 85,
+"line": 84,
 "original": "MkReal(\"acad.loftmag1\", 0, -100, 100, false),",
 "mutated": "MkReal(\"acad.loftmag1\", 0, -100, 100.1, false),",
 "status": "killed",
@@ -41,7 +41,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/acad_settings_table.h",
-"line": 85,
+"line": 84,
 "original": "MkReal(\"acad.loftmag1\", 0, -100, 100, false),",
 "mutated": "MkReal(\"acad.loftmag1\", 0, -100, 99.9, false),",
 "status": "killed",
@@ -49,7 +49,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/acad_settings_table.h",
-"line": 85,
+"line": 84,
 "original": "MkReal(\"acad.loftmag1\", 0, -100, 100, false),",
 "mutated": "MkReal(\"acad.loftmag1\", 0, -100, 100, true),",
 "status": "killed",

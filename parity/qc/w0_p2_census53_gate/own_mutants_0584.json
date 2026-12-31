@@ -1,7 +1,7 @@
 [
 {
 "file": "dino8-kernel/include/dino8/kernel/acad_settings_table.h",
-"line": 62,
+"line": 61,
 "original": "MkSwitch(\"acad.ucsdetect\", true),",
 "mutated": "MkSwitch(\"acad.ucsdetect\", false),",
 "status": "killed",
@@ -9,7 +9,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/acad_settings_table.h",
-"line": 62,
+"line": 61,
 "original": "MkSwitch(\"acad.ucsdetect\", true),",
 "mutated": "MkSwitch(\"acad.ucsdetectx\", true),",
 "status": "killed",

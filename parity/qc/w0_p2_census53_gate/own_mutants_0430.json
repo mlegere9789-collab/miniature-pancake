@@ -1,7 +1,7 @@
 [
 {
 "file": "dino8-kernel/include/dino8/kernel/acad_settings_table.h",
-"line": 45,
+"line": 44,
 "original": "MkSwitch(\"acad.logfilemode\", false),",
 "mutated": "MkSwitch(\"acad.logfilemode\", true),",
 "status": "killed",
@@ -9,7 +9,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/acad_settings_table.h",
-"line": 45,
+"line": 44,
 "original": "MkSwitch(\"acad.logfilemode\", false),",
 "mutated": "MkSwitch(\"acad.logfilemodex\", false),",
 "status": "killed",

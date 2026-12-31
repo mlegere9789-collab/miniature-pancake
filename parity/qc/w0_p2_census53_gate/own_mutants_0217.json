@@ -1,7 +1,7 @@
 [
 {
 "file": "dino8-kernel/include/dino8/kernel/acad_settings_table.h",
-"line": 69,
+"line": 68,
 "original": "MkChoice(\"acad.bindtype\", {\"bind\", \"insert\"}, \"bind\"),",
 "mutated": "MkChoice(\"acad.bindtype\", {\"bind\", \"insert\"}, \"insert\"),",
 "status": "killed",
@@ -9,7 +9,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/acad_settings_table.h",
-"line": 69,
+"line": 68,
 "original": "MkChoice(\"acad.bindtype\", {\"bind\", \"insert\"}, \"bind\"),",
 "mutated": "MkChoice(\"acad.bindtypex\", {\"bind\", \"insert\"}, \"bind\"),",
 "status": "killed",
@@ -17,7 +17,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/acad_settings_table.h",
-"line": 69,
+"line": 68,
 "original": "MkChoice(\"acad.bindtype\", {\"bind\", \"insert\"}, \"bind\"),",
 "mutated": "MkChoice(\"acad.bindtype\", {\"bindz\", \"insert\"}, \"bind\"),",
 "status": "killed",
@@ -25,7 +25,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/acad_settings_table.h",
-"line": 69,
+"line": 68,
 "original": "MkChoice(\"acad.bindtype\", {\"bind\", \"insert\"}, \"bind\"),",
 "mutated": "MkChoice(\"acad.bindtype\", {\"bind\"}, \"bind\"),",
 "status": "killed",

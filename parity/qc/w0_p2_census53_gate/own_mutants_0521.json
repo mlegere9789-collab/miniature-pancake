@@ -1,7 +1,7 @@
 [
 {
 "file": "dino8-kernel/include/dino8/kernel/acad_settings_table.h",
-"line": 72,
+"line": 71,
 "original": "MkChoice(\"acad.selectioneffect\", {\"none\", \"dash\", \"glow\"}, \"dash\"),",
 "mutated": "MkChoice(\"acad.selectioneffect\", {\"none\", \"dash\", \"glow\"}, \"none\"),",
 "status": "killed",
@@ -9,7 +9,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/acad_settings_table.h",
-"line": 72,
+"line": 71,
 "original": "MkChoice(\"acad.selectioneffect\", {\"none\", \"dash\", \"glow\"}, \"dash\"),",
 "mutated": "MkChoice(\"acad.selectioneffectx\", {\"none\", \"dash\", \"glow\"}, \"dash\"),",
 "status": "killed",
@@ -17,7 +17,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/acad_settings_table.h",
-"line": 72,
+"line": 71,
 "original": "MkChoice(\"acad.selectioneffect\", {\"none\", \"dash\", \"glow\"}, \"dash\"),",
 "mutated": "MkChoice(\"acad.selectioneffect\", {\"nonez\", \"dash\", \"glow\"}, \"dash\"),",
 "status": "killed",
@@ -25,7 +25,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/acad_settings_table.h",
-"line": 72,
+"line": 71,
 "original": "MkChoice(\"acad.selectioneffect\", {\"none\", \"dash\", \"glow\"}, \"dash\"),",
 "mutated": "MkChoice(\"acad.selectioneffect\", {\"none\", \"dash\"}, \"dash\"),",
 "status": "killed",

@@ -1,7 +1,7 @@
 [
 {
 "file": "dino8-kernel/include/dino8/kernel/acad_settings_table.h",
-"line": 90,
+"line": 88,
 "original": "MkColour(\"acad.vsobscuredcolor\", \"#808080\"),",
 "mutated": "MkColour(\"acad.vsobscuredcolor\", \"#008080\"),",
 "status": "killed",
@@ -9,7 +9,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/acad_settings_table.h",
-"line": 90,
+"line": 88,
 "original": "MkColour(\"acad.vsobscuredcolor\", \"#808080\"),",
 "mutated": "MkColour(\"acad.vsobscuredcolorx\", \"#808080\"),",
 "status": "killed",

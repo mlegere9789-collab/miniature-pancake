@@ -1,7 +1,7 @@
 [
 {
 "file": "dino8-kernel/include/dino8/kernel/acad_settings_table.h",
-"line": 59,
+"line": 58,
 "original": "MkSwitch(\"acad.vsstate\", false),",
 "mutated": "MkSwitch(\"acad.vsstate\", true),",
 "status": "killed",
@@ -9,7 +9,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/acad_settings_table.h",
-"line": 59,
+"line": 58,
 "original": "MkSwitch(\"acad.vsstate\", false),",
 "mutated": "MkSwitch(\"acad.vsstatex\", false),",
 "status": "killed",

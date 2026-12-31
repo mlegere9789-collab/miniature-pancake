@@ -1,7 +1,7 @@
 [
 {
 "file": "dino8-kernel/include/dino8/kernel/acad_settings_table.h",
-"line": 75,
+"line": 74,
 "original": "MkChoice(\"acad.vsedges\", {\"none\", \"isolines\", \"facet\"}, \"isolines\"),",
 "mutated": "MkChoice(\"acad.vsedges\", {\"none\", \"isolines\", \"facet\"}, \"none\"),",
 "status": "killed",
@@ -9,7 +9,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/acad_settings_table.h",
-"line": 75,
+"line": 74,
 "original": "MkChoice(\"acad.vsedges\", {\"none\", \"isolines\", \"facet\"}, \"isolines\"),",
 "mutated": "MkChoice(\"acad.vsedgesx\", {\"none\", \"isolines\", \"facet\"}, \"isolines\"),",
 "status": "killed",
@@ -17,7 +17,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/acad_settings_table.h",
-"line": 75,
+"line": 74,
 "original": "MkChoice(\"acad.vsedges\", {\"none\", \"isolines\", \"facet\"}, \"isolines\"),",
 "mutated": "MkChoice(\"acad.vsedges\", {\"nonez\", \"isolines\", \"facet\"}, \"isolines\"),",
 "status": "killed",
@@ -25,7 +25,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/acad_settings_table.h",
-"line": 75,
+"line": 74,
 "original": "MkChoice(\"acad.vsedges\", {\"none\", \"isolines\", \"facet\"}, \"isolines\"),",
 "mutated": "MkChoice(\"acad.vsedges\", {\"none\", \"isolines\"}, \"isolines\"),",
 "status": "killed",

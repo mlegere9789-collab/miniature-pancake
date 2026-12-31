@@ -1,7 +1,7 @@
 [
 {
 "file": "dino8-kernel/include/dino8/kernel/acad_settings_table.h",
-"line": 71,
+"line": 70,
 "original": "MkChoice(\"acad.measureinit\", {\"imperial\", \"metric\"}, \"metric\"),",
 "mutated": "MkChoice(\"acad.measureinit\", {\"imperial\", \"metric\"}, \"imperial\"),",
 "status": "killed",
@@ -9,7 +9,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/acad_settings_table.h",
-"line": 71,
+"line": 70,
 "original": "MkChoice(\"acad.measureinit\", {\"imperial\", \"metric\"}, \"metric\"),",
 "mutated": "MkChoice(\"acad.measureinitx\", {\"imperial\", \"metric\"}, \"metric\"),",
 "status": "killed",
@@ -17,7 +17,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/acad_settings_table.h",
-"line": 71,
+"line": 70,
 "original": "MkChoice(\"acad.measureinit\", {\"imperial\", \"metric\"}, \"metric\"),",
 "mutated": "MkChoice(\"acad.measureinit\", {\"imperialz\", \"metric\"}, \"metric\"),",
 "status": "killed",
@@ -25,7 +25,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/acad_settings_table.h",
-"line": 71,
+"line": 70,
 "original": "MkChoice(\"acad.measureinit\", {\"imperial\", \"metric\"}, \"metric\"),",
 "mutated": "MkChoice(\"acad.measureinit\", {\"metric\"}, \"metric\"),",
 "status": "killed",

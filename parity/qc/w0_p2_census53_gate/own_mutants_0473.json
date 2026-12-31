@@ -1,7 +1,7 @@
 [
 {
 "file": "dino8-kernel/include/dino8/kernel/acad_settings_table.h",
-"line": 66,
+"line": 65,
 "original": "MkSwitch(\"acad.paperupdate\", false),",
 "mutated": "MkSwitch(\"acad.paperupdate\", true),",
 "status": "killed",
@@ -9,7 +9,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/acad_settings_table.h",
-"line": 66,
+"line": 65,
 "original": "MkSwitch(\"acad.paperupdate\", false),",
 "mutated": "MkSwitch(\"acad.paperupdatex\", false),",
 "status": "killed",

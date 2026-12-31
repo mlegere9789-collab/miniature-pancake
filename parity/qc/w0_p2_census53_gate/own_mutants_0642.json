@@ -1,7 +1,7 @@
 [
 {
 "file": "dino8-kernel/include/dino8/kernel/acad_settings_table.h",
-"line": 73,
+"line": 72,
 "original": "MkChoice(\"acad.zoomwheel\", {\"forward_in\", \"forward_out\"}, \"forward_in\"),",
 "mutated": "MkChoice(\"acad.zoomwheel\", {\"forward_in\", \"forward_out\"}, \"forward_out\"),",
 "status": "killed",
@@ -9,7 +9,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/acad_settings_table.h",
-"line": 73,
+"line": 72,
 "original": "MkChoice(\"acad.zoomwheel\", {\"forward_in\", \"forward_out\"}, \"forward_in\"),",
 "mutated": "MkChoice(\"acad.zoomwheelx\", {\"forward_in\", \"forward_out\"}, \"forward_in\"),",
 "status": "killed",
@@ -17,7 +17,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/acad_settings_table.h",
-"line": 73,
+"line": 72,
 "original": "MkChoice(\"acad.zoomwheel\", {\"forward_in\", \"forward_out\"}, \"forward_in\"),",
 "mutated": "MkChoice(\"acad.zoomwheel\", {\"forward_inz\", \"forward_out\"}, \"forward_in\"),",
 "status": "killed",
@@ -25,7 +25,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/acad_settings_table.h",
-"line": 73,
+"line": 72,
 "original": "MkChoice(\"acad.zoomwheel\", {\"forward_in\", \"forward_out\"}, \"forward_in\"),",
 "mutated": "MkChoice(\"acad.zoomwheel\", {\"forward_in\"}, \"forward_in\"),",
 "status": "killed",
