@@ -1,0 +1,50 @@
+[
+ {
+  "file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+  "line": 72,
+  "original": "ms::MkChoice(\"performance.viewport_pixel_size\", {\"auto\", \"1\", \"2\", \"4\", \"8\"}, \"auto\"),",
+  "mutated": "ms::MkChoice(\"performance.viewport_pixel_sizex\", {\"auto\", \"1\", \"2\", \"4\", \"8\"}, \"auto\"),",
+  "status": "killed",
+  "round": "key renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+  "line": 72,
+  "original": "ms::MkChoice(\"performance.viewport_pixel_size\", {\"auto\", \"1\", \"2\", \"4\", \"8\"}, \"auto\"),",
+  "mutated": "ms::MkChoice(\"erformance.viewport_pixel_size\", {\"auto\", \"1\", \"2\", \"4\", \"8\"}, \"auto\"),",
+  "status": "killed",
+  "round": "key shortened"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+  "line": 72,
+  "original": "ms::MkChoice(\"performance.viewport_pixel_size\", {\"auto\", \"1\", \"2\", \"4\", \"8\"}, \"auto\"),",
+  "mutated": "ms::MkChoice(\"performance.viewport_pixel_size\", {\"auto\", \"1\", \"2\", \"4\"}, \"auto\"),",
+  "status": "killed",
+  "round": "word dropped"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+  "line": 72,
+  "original": "ms::MkChoice(\"performance.viewport_pixel_size\", {\"auto\", \"1\", \"2\", \"4\", \"8\"}, \"auto\"),",
+  "mutated": "ms::MkChoice(\"performance.viewport_pixel_size\", {\"auto\", \"1\", \"2\", \"4\", \"8\", \"zz\"}, \"auto\"),",
+  "status": "killed",
+  "round": "word added"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+  "line": 72,
+  "original": "ms::MkChoice(\"performance.viewport_pixel_size\", {\"auto\", \"1\", \"2\", \"4\", \"8\"}, \"auto\"),",
+  "mutated": "ms::MkChoice(\"performance.viewport_pixel_size\", {\"autox\", \"1\", \"2\", \"4\", \"8\"}, \"auto\"),",
+  "status": "killed",
+  "round": "first word renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+  "line": 72,
+  "original": "ms::MkChoice(\"performance.viewport_pixel_size\", {\"auto\", \"1\", \"2\", \"4\", \"8\"}, \"auto\"),",
+  "mutated": "ms::MkChoice(\"performance.viewport_pixel_size\", {\"auto\", \"1\", \"2\", \"4\", \"8\"}, \"1\"),",
+  "status": "killed",
+  "round": "default changed"
+ }
+]

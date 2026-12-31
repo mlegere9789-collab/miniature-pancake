@@ -1,0 +1,50 @@
+[
+ {
+  "file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+  "line": 62,
+  "original": "ms::MkChoice(\"motion_blur.rolling_shutter\", {\"none\", \"top\"}, \"none\"),",
+  "mutated": "ms::MkChoice(\"motion_blur.rolling_shutterx\", {\"none\", \"top\"}, \"none\"),",
+  "status": "killed",
+  "round": "key renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+  "line": 62,
+  "original": "ms::MkChoice(\"motion_blur.rolling_shutter\", {\"none\", \"top\"}, \"none\"),",
+  "mutated": "ms::MkChoice(\"otion_blur.rolling_shutter\", {\"none\", \"top\"}, \"none\"),",
+  "status": "killed",
+  "round": "key shortened"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+  "line": 62,
+  "original": "ms::MkChoice(\"motion_blur.rolling_shutter\", {\"none\", \"top\"}, \"none\"),",
+  "mutated": "ms::MkChoice(\"motion_blur.rolling_shutter\", {\"none\"}, \"none\"),",
+  "status": "killed",
+  "round": "word dropped"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+  "line": 62,
+  "original": "ms::MkChoice(\"motion_blur.rolling_shutter\", {\"none\", \"top\"}, \"none\"),",
+  "mutated": "ms::MkChoice(\"motion_blur.rolling_shutter\", {\"none\", \"top\", \"zz\"}, \"none\"),",
+  "status": "killed",
+  "round": "word added"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+  "line": 62,
+  "original": "ms::MkChoice(\"motion_blur.rolling_shutter\", {\"none\", \"top\"}, \"none\"),",
+  "mutated": "ms::MkChoice(\"motion_blur.rolling_shutter\", {\"nonex\", \"top\"}, \"none\"),",
+  "status": "killed",
+  "round": "first word renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+  "line": 62,
+  "original": "ms::MkChoice(\"motion_blur.rolling_shutter\", {\"none\", \"top\"}, \"none\"),",
+  "mutated": "ms::MkChoice(\"motion_blur.rolling_shutter\", {\"none\", \"top\"}, \"top\"),",
+  "status": "killed",
+  "round": "default changed"
+ }
+]

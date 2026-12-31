@@ -1,0 +1,50 @@
+[
+ {
+  "file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+  "line": 59,
+  "original": "ms::MkReal(\"film.roughness_threshold\", 0.1, 0, 1, false),",
+  "mutated": "ms::MkReal(\"film.roughness_thresholdx\", 0.1, 0, 1, false),",
+  "status": "killed",
+  "round": "key renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+  "line": 59,
+  "original": "ms::MkReal(\"film.roughness_threshold\", 0.1, 0, 1, false),",
+  "mutated": "ms::MkReal(\"ilm.roughness_threshold\", 0.1, 0, 1, false),",
+  "status": "killed",
+  "round": "key shortened"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+  "line": 59,
+  "original": "ms::MkReal(\"film.roughness_threshold\", 0.1, 0, 1, false),",
+  "mutated": "ms::MkReal(\"film.roughness_threshold\", 0.6, 0, 1, false),",
+  "status": "killed",
+  "round": "argument 1 changed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+  "line": 59,
+  "original": "ms::MkReal(\"film.roughness_threshold\", 0.1, 0, 1, false),",
+  "mutated": "ms::MkReal(\"film.roughness_threshold\", 0.1, 1, 1, false),",
+  "status": "killed",
+  "round": "argument 2 changed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+  "line": 59,
+  "original": "ms::MkReal(\"film.roughness_threshold\", 0.1, 0, 1, false),",
+  "mutated": "ms::MkReal(\"film.roughness_threshold\", 0.1, 0, 2, false),",
+  "status": "killed",
+  "round": "argument 3 changed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+  "line": 59,
+  "original": "ms::MkReal(\"film.roughness_threshold\", 0.1, 0, 1, false),",
+  "mutated": "ms::MkReal(\"film.roughness_threshold\", 0.1, 0, 1, true),",
+  "status": "killed",
+  "round": "argument 4 changed"
+ }
+]

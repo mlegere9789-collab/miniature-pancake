@@ -1,0 +1,50 @@
+[
+ {
+  "file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+  "line": 65,
+  "original": "ms::MkChoice(\"output.color_depth\", {\"8\", \"16\", \"32\"}, \"8\"),",
+  "mutated": "ms::MkChoice(\"output.color_depthx\", {\"8\", \"16\", \"32\"}, \"8\"),",
+  "status": "killed",
+  "round": "key renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+  "line": 65,
+  "original": "ms::MkChoice(\"output.color_depth\", {\"8\", \"16\", \"32\"}, \"8\"),",
+  "mutated": "ms::MkChoice(\"utput.color_depth\", {\"8\", \"16\", \"32\"}, \"8\"),",
+  "status": "killed",
+  "round": "key shortened"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+  "line": 65,
+  "original": "ms::MkChoice(\"output.color_depth\", {\"8\", \"16\", \"32\"}, \"8\"),",
+  "mutated": "ms::MkChoice(\"output.color_depth\", {\"8\", \"16\"}, \"8\"),",
+  "status": "killed",
+  "round": "word dropped"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+  "line": 65,
+  "original": "ms::MkChoice(\"output.color_depth\", {\"8\", \"16\", \"32\"}, \"8\"),",
+  "mutated": "ms::MkChoice(\"output.color_depth\", {\"8\", \"16\", \"32\", \"zz\"}, \"8\"),",
+  "status": "killed",
+  "round": "word added"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+  "line": 65,
+  "original": "ms::MkChoice(\"output.color_depth\", {\"8\", \"16\", \"32\"}, \"8\"),",
+  "mutated": "ms::MkChoice(\"output.color_depth\", {\"8x\", \"16\", \"32\"}, \"8\"),",
+  "status": "killed",
+  "round": "first word renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+  "line": 65,
+  "original": "ms::MkChoice(\"output.color_depth\", {\"8\", \"16\", \"32\"}, \"8\"),",
+  "mutated": "ms::MkChoice(\"output.color_depth\", {\"8\", \"16\", \"32\"}, \"16\"),",
+  "status": "killed",
+  "round": "default changed"
+ }
+]

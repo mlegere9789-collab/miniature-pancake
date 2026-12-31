@@ -1,0 +1,42 @@
+[
+ {
+  "file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+  "line": 69,
+  "original": "ms::MkText(\"paths.textures\", \"\", 260, true),",
+  "mutated": "ms::MkText(\"paths.texturesx\", \"\", 260, true),",
+  "status": "killed",
+  "round": "key renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+  "line": 69,
+  "original": "ms::MkText(\"paths.textures\", \"\", 260, true),",
+  "mutated": "ms::MkText(\"aths.textures\", \"\", 260, true),",
+  "status": "killed",
+  "round": "key shortened"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+  "line": 69,
+  "original": "ms::MkText(\"paths.textures\", \"\", 260, true),",
+  "mutated": "ms::MkText(\"paths.textures\", \"\", 259, true),",
+  "status": "killed",
+  "round": "max length changed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+  "line": 69,
+  "original": "ms::MkText(\"paths.textures\", \"\", 260, true),",
+  "mutated": "ms::MkText(\"paths.textures\", \"\", 260, false),",
+  "status": "killed",
+  "round": "empty rule flipped"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+  "line": 69,
+  "original": "ms::MkText(\"paths.textures\", \"\", 260, true),",
+  "mutated": "ms::MkText(\"paths.textures\", \"a\", 260, true),",
+  "status": "killed",
+  "round": "default changed"
+ }
+]

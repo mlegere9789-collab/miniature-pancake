@@ -1,0 +1,50 @@
+[
+ {
+  "file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+  "line": 79,
+  "original": "ms::MkChoice(\"workbench.render_aa_samples\", {\"0\", \"2\", \"4\", \"8\", \"16\", \"32\"}, \"8\"),",
+  "mutated": "ms::MkChoice(\"workbench.render_aa_samplesx\", {\"0\", \"2\", \"4\", \"8\", \"16\", \"32\"}, \"8\"),",
+  "status": "killed",
+  "round": "key renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+  "line": 79,
+  "original": "ms::MkChoice(\"workbench.render_aa_samples\", {\"0\", \"2\", \"4\", \"8\", \"16\", \"32\"}, \"8\"),",
+  "mutated": "ms::MkChoice(\"orkbench.render_aa_samples\", {\"0\", \"2\", \"4\", \"8\", \"16\", \"32\"}, \"8\"),",
+  "status": "killed",
+  "round": "key shortened"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+  "line": 79,
+  "original": "ms::MkChoice(\"workbench.render_aa_samples\", {\"0\", \"2\", \"4\", \"8\", \"16\", \"32\"}, \"8\"),",
+  "mutated": "ms::MkChoice(\"workbench.render_aa_samples\", {\"0\", \"2\", \"4\", \"8\", \"16\"}, \"8\"),",
+  "status": "killed",
+  "round": "word dropped"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+  "line": 79,
+  "original": "ms::MkChoice(\"workbench.render_aa_samples\", {\"0\", \"2\", \"4\", \"8\", \"16\", \"32\"}, \"8\"),",
+  "mutated": "ms::MkChoice(\"workbench.render_aa_samples\", {\"0\", \"2\", \"4\", \"8\", \"16\", \"32\", \"zz\"}, \"8\"),",
+  "status": "killed",
+  "round": "word added"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+  "line": 79,
+  "original": "ms::MkChoice(\"workbench.render_aa_samples\", {\"0\", \"2\", \"4\", \"8\", \"16\", \"32\"}, \"8\"),",
+  "mutated": "ms::MkChoice(\"workbench.render_aa_samples\", {\"0x\", \"2\", \"4\", \"8\", \"16\", \"32\"}, \"8\"),",
+  "status": "killed",
+  "round": "first word renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+  "line": 79,
+  "original": "ms::MkChoice(\"workbench.render_aa_samples\", {\"0\", \"2\", \"4\", \"8\", \"16\", \"32\"}, \"8\"),",
+  "mutated": "ms::MkChoice(\"workbench.render_aa_samples\", {\"0\", \"2\", \"4\", \"8\", \"16\", \"32\"}, \"0\"),",
+  "status": "killed",
+  "round": "default changed"
+ }
+]
