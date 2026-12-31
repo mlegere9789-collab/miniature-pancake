@@ -1,0 +1,194 @@
+[
+ {
+  "file": "censusseventytwo_bimdoc.h",
+  "line": 75,
+  "kind": "equivalent",
+  "reason": "a function returning a pointer: 'return {}' value-initialises the pointer, which is the null pointer, the same value as 'return nullptr'"
+ },
+ {
+  "file": "censusseventytwo_bimdoc.h",
+  "line": 346,
+  "kind": "equivalent",
+  "reason": "a function returning a pointer: 'return {}' value-initialises the pointer, which is the null pointer, the same value as 'return nullptr'"
+ },
+ {
+  "file": "censusseventytwo_bimdoc.h",
+  "line": 362,
+  "kind": "equivalent",
+  "reason": "a function returning a pointer: 'return {}' value-initialises the pointer, which is the null pointer, the same value as 'return nullptr'"
+ },
+ {
+  "file": "censusseventytwo_bimdoc.h",
+  "line": 366,
+  "kind": "equivalent",
+  "reason": "a function returning a pointer: 'return {}' value-initialises the pointer, which is the null pointer, the same value as 'return nullptr'"
+ },
+ {
+  "file": "censusseventytwo_bimdoc.h",
+  "line": 370,
+  "kind": "equivalent",
+  "reason": "a function returning a pointer: 'return {}' value-initialises the pointer, which is the null pointer, the same value as 'return nullptr'"
+ },
+ {
+  "file": "censusseventytwo_bimdoc.h",
+  "line": 640,
+  "kind": "equivalent",
+  "reason": "a function returning a pointer: 'return {}' value-initialises the pointer, which is the null pointer, the same value as 'return nullptr'"
+ },
+ {
+  "file": "censusseventytwo_bimdoc.h",
+  "line": 85,
+  "kind": "equivalent",
+  "reason": "Set: the loop looks for the index of the active story's name in the new list and starts from the default 0; starting the loop at 1 differs only when the name is at index 0, where the result is 0 as well"
+ },
+ {
+  "file": "censusseventytwo_bimdoc.h",
+  "line": 152,
+  "kind": "equivalent",
+  "reason": "StoryTable::Load line loop: 'pos <= size' runs one more time at pos == size where the line is empty and is skipped; the 'last iteration dropped' form is killed by the test with a one-character last line (see the kills)"
+ },
+ {
+  "file": "censusseventytwo_bimdoc.h",
+  "line": 477,
+  "kind": "equivalent",
+  "reason": "AttributeStore::Load line loop: 'pos <= size' runs one more time at pos == size where the line is empty and is skipped"
+ },
+ {
+  "file": "censusseventytwo_bimdoc.h",
+  "line": 179,
+  "kind": "equivalent",
+  "reason": "Load: active_ is set to 0 on the line before the loop; starting the loop at 1 differs only for index 0, whose result is 0 as well"
+ },
+ {
+  "file": "censusseventytwo_bimdoc.h",
+  "line": 203,
+  "kind": "equivalent",
+  "reason": "the sort comparator only matters for two stories with the same elevation; every such set is refused by the next loop (two stories share an elevation, or the name used twice), so no accepted table depends on the order of ties; the mutant only changes which of two causes is reported when a set has both, and the table stays unchanged"
+ },
+ {
+  "file": "censusseventytwo_bimdoc.h",
+  "line": 204,
+  "kind": "equivalent",
+  "reason": "the check loop starts at the first story, where the inner name loop has no earlier story and the elevation test is guarded by i > 0; starting at 1 skips two no-ops"
+ },
+ {
+  "file": "censusseventytwo_bimdoc.h",
+  "line": 230,
+  "kind": "equivalent",
+  "reason": "the local variable is assigned by the successful call before it is read (every read follows a call that returned true), so its initial value is never observed"
+ },
+ {
+  "file": "censusseventytwo_bimdoc.h",
+  "line": 240,
+  "kind": "equivalent",
+  "reason": "the local variable is assigned by the successful call before it is read (every read follows a call that returned true), so its initial value is never observed"
+ },
+ {
+  "file": "censusseventytwo_bimdoc.h",
+  "line": 249,
+  "kind": "equivalent",
+  "reason": "the local variable is assigned by the successful call before it is read (every read follows a call that returned true), so its initial value is never observed"
+ },
+ {
+  "file": "censusseventytwo_bimdoc.h",
+  "line": 258,
+  "kind": "equivalent",
+  "reason": "the local variable is assigned by the successful call before it is read (every read follows a call that returned true), so its initial value is never observed"
+ },
+ {
+  "file": "censusseventytwo_bimdoc.h",
+  "line": 270,
+  "kind": "equivalent",
+  "reason": "the local variable is assigned by the successful call before it is read (every read follows a call that returned true), so its initial value is never observed"
+ },
+ {
+  "file": "censusseventytwo_bimdoc.h",
+  "line": 302,
+  "kind": "equivalent",
+  "reason": "the local variable is assigned by the successful call before it is read (every read follows a call that returned true), so its initial value is never observed"
+ },
+ {
+  "file": "censusseventytwo_bimdoc.h",
+  "line": 542,
+  "kind": "equivalent",
+  "reason": "the default text of the local thickness spec is never read: Canonical looks at kind, bounds and key only"
+ },
+ {
+  "file": "censusseventytwo_schedule.h",
+  "line": 44,
+  "kind": "equivalent",
+  "reason": "ids are pairwise different when the sort runs (a repeated id, in any letter case, is refused first), so '<' and '<=' agree on every pair the sort compares"
+ },
+ {
+  "file": "censusseventytwo_schedule.h",
+  "line": 130,
+  "kind": "equivalent",
+  "reason": "the sum is only used through its absolute value and its comparison with zero; changing the sign of every term changes the sum to its negative, which has the same absolute value and the same zero test"
+ },
+ {
+  "file": "censusseventytwo_schedule.h",
+  "line": 157,
+  "kind": "equivalent",
+  "reason": "the local variables are assigned by the successful PolygonMeasures call before they are read, so their initial values are never observed"
+ },
+ {
+  "file": "censusseventytwo_schedule.h",
+  "line": 186,
+  "kind": "equivalent",
+  "reason": "the local section area is assigned in the rect or round branch before it is read; the other branch returns"
+ },
+ {
+  "file": "censusseventytwo_schedule.h",
+  "line": 328,
+  "kind": "equivalent",
+  "reason": "guard before a read of text[i + 1] in the doubled-quote test: at the end of the text the read gives the terminating NUL of a std::string, which is not a quote, so loosening or removing the guard changes nothing; the form that tightens it (i + 2 < size) is killed by the test with a doubled quote then end of text"
+ },
+ {
+  "file": "censusseventytwo_schedule.h",
+  "line": 337,
+  "kind": "equivalent",
+  "reason": "guard before a read of text[i + 1] after a CR: at the end of the text the read gives the terminating NUL, which is not an LF, so the loosened guard changes nothing; the wrapped forms are killed by the leading CR LF test"
+ },
+ {
+  "file": "censusseventytwo_schedule.h",
+  "line": 359,
+  "kind": "equivalent",
+  "reason": "the loop starts at the second record; starting at the header compares it with itself, which is never different"
+ },
+ {
+  "file": "model_settings_table.h",
+  "line": 38,
+  "kind": "equivalent",
+  "reason": "TrimBlanks leading-blank loop: with 'a <= b' the extra step is at a == b, where s[a] is the terminating NUL of the string (a valid read, not a blank), so the loop stops as before; with the last iteration dropped the loop stops one blank early only when the single remaining position is a blank that is also the last character, and the trailing-blank loop that follows removes it, so the returned text is the same"
+ },
+ {
+  "file": "model_settings_table.h",
+  "line": 51,
+  "kind": "equivalent",
+  "reason": "MkSwitch sets kind = Switch, which is also the default member initialiser of Spec::kind, so deleting the assignment changes nothing"
+ },
+ {
+  "file": "model_settings_table.h",
+  "line": 226,
+  "kind": "equivalent",
+  "reason": "Real grammar scan: with 'i <= size' the extra position reads t[size()], the terminating NUL of a std::string (a valid read, neither a sign, a digit, a dot nor an exponent mark), so every condition is false there as before"
+ },
+ {
+  "file": "model_settings_table.h",
+  "line": 228,
+  "kind": "equivalent",
+  "reason": "Real grammar scan: with 'i <= size' the extra position reads t[size()], the terminating NUL of a std::string (a valid read, neither a sign, a digit, a dot nor an exponent mark), so every condition is false there as before"
+ },
+ {
+  "file": "model_settings_table.h",
+  "line": 233,
+  "kind": "equivalent",
+  "reason": "Real grammar scan: with 'i <= size' the extra position reads t[size()], the terminating NUL of a std::string (a valid read, neither a sign, a digit, a dot nor an exponent mark), so every condition is false there as before"
+ },
+ {
+  "file": "model_settings_table.h",
+  "line": 235,
+  "kind": "equivalent",
+  "reason": "Real grammar scan: with 'i <= size' the extra position reads t[size()], the terminating NUL of a std::string (a valid read, neither a sign, a digit, a dot nor an exponent mark), so every condition is false there as before"
+ }
+]

@@ -1,0 +1,1493 @@
+{
+ "batch_id": "p2-census72",
+ "branch": "w0-p2-census72",
+ "scope_note": "These credits cover 40 BIM and drafting census rows (ArchiCAD and Revit: stories, level constraints, attribute records, property options, schedule quantities and their exchange text) whose feature the kernel has as document-model tables; each row is rewritten into a measurable clause set and pinned by tables from independent Python models; none claims equality with the reference application.",
+ "claim_map": {
+  "file": "dino8-kernel/include/dino8/kernel/censusseventytwo_bimdoc.h",
+  "note": "Claimed code: the new document-model header censusseventytwo_bimdoc.h (CleanName and name helpers, StoryTable with its checks, undo journal, text form and level constraints, AttributeStore with the nine kind definitions, creation, field changes, undo, text form, PropertyStore), the new schedule header censusseventytwo_schedule.h (id order, the six schedule builders, polygon measures, CSV, XML and HTML writers, CSV reader) and the relied-on helpers of the typed settings table model_settings_table.h (TrimBlanks, Lower, the Mk builders, RealText, AllDigits, Canonical; its BuildRegistry, Registry, FindSpec and Model are not used by these rows and are gated by the rows that use them). Every mutant the tool generates for these ranges, nothing sampled out (--max 3000, --max-per-line 100, above the candidate counts), run at the branch tip d5bffb4367f2ca4d125e68af6efd8e0cb6e4a965 with seed 7101 on all 40 tests of the family.",
+  "tests_run": "all 40 tests of the family",
+  "groups": [
+   {
+    "gate": "parity/qc/w0_p2_census72_gate/bimdoc.json",
+    "file": "dino8-kernel/include/dino8/kernel/censusseventytwo_bimdoc.h",
+    "lines": "33-644",
+    "what": "the whole BIM document-model header",
+    "excluded": "nothing",
+    "rows": [
+     "D8-ARCHICAD-CENSUS-0024",
+     "D8-ARCHICAD-CENSUS-0025",
+     "D8-ARCHICAD-CENSUS-0534",
+     "D8-ARCHICAD-CENSUS-0535",
+     "D8-REVIT-CENSUS-0052",
+     "D8-REVIT-CENSUS-0068",
+     "D8-REVIT-CENSUS-0053",
+     "D8-REVIT-CENSUS-0056",
+     "D8-REVIT-CENSUS-0076",
+     "D8-REVIT-CENSUS-0858",
+     "D8-REVIT-CENSUS-0784",
+     "D8-REVIT-CENSUS-0300",
+     "D8-ARCHICAD-CENSUS-0520",
+     "D8-ARCHICAD-CENSUS-0521",
+     "D8-ARCHICAD-CENSUS-0522",
+     "D8-ARCHICAD-CENSUS-0523",
+     "D8-ARCHICAD-CENSUS-0524",
+     "D8-ARCHICAD-CENSUS-0525",
+     "D8-ARCHICAD-CENSUS-0526",
+     "D8-ARCHICAD-CENSUS-0527",
+     "D8-ARCHICAD-CENSUS-0528",
+     "D8-ARCHICAD-CENSUS-0529",
+     "D8-ARCHICAD-CENSUS-0530",
+     "D8-ARCHICAD-CENSUS-0531",
+     "D8-ARCHICAD-CENSUS-0532",
+     "D8-ARCHICAD-CENSUS-0533",
+     "D8-ARCHICAD-CENSUS-0579",
+     "D8-ARCHICAD-CENSUS-0580",
+     "D8-ARCHICAD-CENSUS-0581",
+     "D8-ARCHICAD-CENSUS-0582",
+     "D8-ARCHICAD-CENSUS-0692",
+     "D8-ARCHICAD-CENSUS-0691",
+     "D8-ARCHICAD-CENSUS-0693",
+     "D8-ARCHICAD-CENSUS-0696",
+     "D8-ARCHICAD-CENSUS-0694",
+     "D8-ARCHICAD-CENSUS-0695"
+    ]
+   },
+   {
+    "gate": "parity/qc/w0_p2_census72_gate/schedule.json",
+    "file": "dino8-kernel/include/dino8/kernel/censusseventytwo_schedule.h",
+    "lines": "25-367",
+    "what": "the whole schedule header",
+    "excluded": "nothing",
+    "rows": [
+     "D8-ARCHICAD-CENSUS-0692",
+     "D8-ARCHICAD-CENSUS-0691",
+     "D8-ARCHICAD-CENSUS-0693",
+     "D8-ARCHICAD-CENSUS-0696",
+     "D8-ARCHICAD-CENSUS-0694",
+     "D8-ARCHICAD-CENSUS-0695",
+     "D8-ARCHICAD-CENSUS-0249",
+     "D8-ARCHICAD-CENSUS-0250",
+     "D8-ARCHICAD-CENSUS-0251",
+     "D8-ARCHICAD-CENSUS-0343"
+    ]
+   },
+   {
+    "gate": "parity/qc/w0_p2_census72_gate/mstable.json",
+    "file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+    "lines": "36-108,184-267",
+    "what": "the helpers of the typed settings table that the attribute fields and names rely on (TrimBlanks to MkText, AllDigits and Canonical)",
+    "excluded": "BuildRegistry, Registry, FindSpec and Model (lines 109-183 and 269-354), which no row of this family calls",
+    "rows": [
+     "D8-ARCHICAD-CENSUS-0024",
+     "D8-ARCHICAD-CENSUS-0025",
+     "D8-ARCHICAD-CENSUS-0534",
+     "D8-ARCHICAD-CENSUS-0535",
+     "D8-REVIT-CENSUS-0052",
+     "D8-REVIT-CENSUS-0068",
+     "D8-REVIT-CENSUS-0053",
+     "D8-REVIT-CENSUS-0056",
+     "D8-REVIT-CENSUS-0076",
+     "D8-REVIT-CENSUS-0858",
+     "D8-REVIT-CENSUS-0784",
+     "D8-REVIT-CENSUS-0300",
+     "D8-ARCHICAD-CENSUS-0520",
+     "D8-ARCHICAD-CENSUS-0521",
+     "D8-ARCHICAD-CENSUS-0522",
+     "D8-ARCHICAD-CENSUS-0523",
+     "D8-ARCHICAD-CENSUS-0524",
+     "D8-ARCHICAD-CENSUS-0525",
+     "D8-ARCHICAD-CENSUS-0526",
+     "D8-ARCHICAD-CENSUS-0527",
+     "D8-ARCHICAD-CENSUS-0528",
+     "D8-ARCHICAD-CENSUS-0529",
+     "D8-ARCHICAD-CENSUS-0530",
+     "D8-ARCHICAD-CENSUS-0531",
+     "D8-ARCHICAD-CENSUS-0532",
+     "D8-ARCHICAD-CENSUS-0533",
+     "D8-ARCHICAD-CENSUS-0579",
+     "D8-ARCHICAD-CENSUS-0580",
+     "D8-ARCHICAD-CENSUS-0581",
+     "D8-ARCHICAD-CENSUS-0582",
+     "D8-ARCHICAD-CENSUS-0692",
+     "D8-ARCHICAD-CENSUS-0691",
+     "D8-ARCHICAD-CENSUS-0693",
+     "D8-ARCHICAD-CENSUS-0696",
+     "D8-ARCHICAD-CENSUS-0694",
+     "D8-ARCHICAD-CENSUS-0695"
+    ]
+   }
+  ]
+ },
+ "rows": [
+  {
+   "id": "D8-ARCHICAD-CENSUS-0024",
+   "tests": [
+    "extra::FamCensusSeventyTwoGoToNextStory"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "from the lowest story the active story moves up one story at a time through the stories in ascending elevation order"
+    },
+    {
+     "id": "c2",
+     "text": "at the top story or with a single story the move is refused with a message and the active story, the table and both undo lists stay as they were"
+    },
+    {
+     "id": "c3",
+     "text": "a move is not an undoable change: it leaves the undo and redo depths alone, and undo and redo of a table change restore the active story of that moment"
+    },
+    {
+     "id": "c4",
+     "text": "choosing a story by name (letter case and blanks ignored, unknown name refused) sets where the move starts"
+    },
+    {
+     "id": "c5",
+     "text": "replacing the table keeps the active story on the same name (letter case ignored) and moves it to the lowest story when the name is gone"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census72_gate/bimdoc.json",
+    "parity/qc/w0_p2_census72_gate/mstable.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-ARCHICAD-SPLITB-3251"
+   ]
+  },
+  {
+   "id": "D8-ARCHICAD-CENSUS-0025",
+   "tests": [
+    "extra::FamCensusSeventyTwoGoToPreviousStory"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "from the lowest story the active story moves down one story at a time through the stories in ascending elevation order"
+    },
+    {
+     "id": "c2",
+     "text": "at the lowest story or with a single story the move is refused with a message and the active story, the table and both undo lists stay as they were"
+    },
+    {
+     "id": "c3",
+     "text": "a move is not an undoable change: it leaves the undo and redo depths alone, and undo and redo of a table change restore the active story of that moment"
+    },
+    {
+     "id": "c4",
+     "text": "choosing a story by name (letter case and blanks ignored, unknown name refused) sets where the move starts"
+    },
+    {
+     "id": "c5",
+     "text": "replacing the table keeps the active story on the same name (letter case ignored) and moves it to the lowest story when the name is gone"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census72_gate/bimdoc.json",
+    "parity/qc/w0_p2_census72_gate/mstable.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-ARCHICAD-SPLITB-3252"
+   ]
+  },
+  {
+   "id": "D8-ARCHICAD-CENSUS-0534",
+   "tests": [
+    "extra::FamCensusSeventyTwoGetStories"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "a new table holds one story named Story 0 at elevation 0 with height 0 and the first story active"
+    },
+    {
+     "id": "c2",
+     "text": "the stories are listed in ascending elevation with indices from 0, the height of a story is the distance to the next one and the top story has height 0"
+    },
+    {
+     "id": "c3",
+     "text": "the listing follows undo and redo of table changes, with the two depths"
+    },
+    {
+     "id": "c4",
+     "text": "the saved text is active=<name> then one story=<name>|<elevation> line per story, and loading a saved text gives the same table, the same active story and empty undo lists"
+    },
+    {
+     "id": "c5",
+     "text": "loading counts the lines it cannot apply (not a story or active line, no bar, a number that does not parse), a refused set of stories counts every story line and leaves the default table, the last active line wins and an unknown active name gives the lowest story"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census72_gate/bimdoc.json",
+    "parity/qc/w0_p2_census72_gate/mstable.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-ARCHICAD-SPLITB-3253"
+   ]
+  },
+  {
+   "id": "D8-ARCHICAD-CENSUS-0535",
+   "tests": [
+    "extra::FamCensusSeventyTwoSetStories"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "an accepted set is stored sorted by ascending elevation with names trimmed, minus zero stored as 0, and 200 stories accepted"
+    },
+    {
+     "id": "c2",
+     "text": "every refused set (empty, name empty, blank, with | = ; , or a control character, 64 bytes, used twice in any letter case, two stories at one elevation, elevation not finite or beyond 100000, more than 200 stories) is refused with a message and the table, the active story and the undo lists stay"
+    },
+    {
+     "id": "c3",
+     "text": "both sides of every bound are pinned: a 63 byte name, elevation exactly 100000 and exactly -100000 are accepted"
+    },
+    {
+     "id": "c4",
+     "text": "a change is undone and redone, a set equal to the table adds no entry, a change of letter case alone is a change, and a new set after an undo discards the redo list"
+    },
+    {
+     "id": "c5",
+     "text": "a table saved and loaded back keeps its stories and active story"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census72_gate/bimdoc.json",
+    "parity/qc/w0_p2_census72_gate/mstable.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-ARCHICAD-SPLITB-3254"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-0052",
+   "tests": [
+    "extra::FamCensusSeventyTwoBaseConstraint"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the base elevation is the elevation of the named story (letter case and blanks ignored) plus the offset, for stories above, at and below zero"
+    },
+    {
+     "id": "c2",
+     "text": "a name that is no story (empty, a prefix, a longer name, with an extra word) is refused with a message that names the missing story"
+    },
+    {
+     "id": "c3",
+     "text": "a refused request leaves the result value untouched and reports a message that names the cause"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census72_gate/bimdoc.json",
+    "parity/qc/w0_p2_census72_gate/mstable.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-3255"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-0068",
+   "tests": [
+    "extra::FamCensusSeventyTwoHeightOffsetFromLevel"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the elevation is the story's elevation plus the offset, for offsets of either sign, zero and fractions"
+    },
+    {
+     "id": "c2",
+     "text": "an offset beyond 100000 either way, not a number or infinite is refused, both 100000 and -100000 are accepted"
+    },
+    {
+     "id": "c3",
+     "text": "a refused request leaves the result value untouched and reports a message that names the cause"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census72_gate/bimdoc.json",
+    "parity/qc/w0_p2_census72_gate/mstable.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-3256"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-0053",
+   "tests": [
+    "extra::FamCensusSeventyTwoTopConstraint"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the height is the top story's elevation plus its offset minus the base story's elevation plus its offset"
+    },
+    {
+     "id": "c2",
+     "text": "a top that is not above the base (equal or lower, by any amount), an unknown story at either end or an offset beyond 100000 or not a number is refused"
+    },
+    {
+     "id": "c3",
+     "text": "a refused request leaves the result value untouched and reports a message that names the cause"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census72_gate/bimdoc.json",
+    "parity/qc/w0_p2_census72_gate/mstable.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-3257"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-0056",
+   "tests": [
+    "extra::FamCensusSeventyTwoUnconnectedHeight"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the top elevation is the base elevation (story plus offset) plus the height"
+    },
+    {
+     "id": "c2",
+     "text": "a height of 0 or below, above 100000, not a number or infinite, an unknown story or a bad offset is refused"
+    },
+    {
+     "id": "c3",
+     "text": "a refused request leaves the result value untouched and reports a message that names the cause"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census72_gate/bimdoc.json",
+    "parity/qc/w0_p2_census72_gate/mstable.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-3258"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-0076",
+   "tests": [
+    "extra::FamCensusSeventyTwoSillHeight"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the sill elevation is the story's elevation plus the sill height, with the window height from 0 up to the room under the wall top accepted"
+    },
+    {
+     "id": "c2",
+     "text": "a negative sill, a window that does not fit by a hair, a window height of 0 or below, an unknown story or a value that is not a number is refused"
+    },
+    {
+     "id": "c3",
+     "text": "a refused request leaves the result value untouched and reports a message that names the cause"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census72_gate/bimdoc.json",
+    "parity/qc/w0_p2_census72_gate/mstable.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-3259"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-0858",
+   "tests": [
+    "extra::FamCensusSeventyTwoPasteAlignedSelectedLevels"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the copy on a story is at that story's elevation plus the original's elevation minus the elevation of its own story, in the order the stories are named"
+    },
+    {
+     "id": "c2",
+     "text": "no target, an unknown source or target story, a story named twice (letter case and blanks ignored) or an elevation that is not a number is refused"
+    },
+    {
+     "id": "c3",
+     "text": "a refused request leaves the result value untouched and reports a message that names the cause"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census72_gate/bimdoc.json",
+    "parity/qc/w0_p2_census72_gate/mstable.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-3260"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-0784",
+   "tests": [
+    "extra::FamCensusSeventyTwoAssociatedLevel"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the cut plane is the story's elevation plus the cut height, the top story having no upper limit"
+    },
+    {
+     "id": "c2",
+     "text": "a cut height at or above the distance to the next story, below 0, not a number, or an unknown story is refused"
+    },
+    {
+     "id": "c3",
+     "text": "a refused request leaves the result value untouched and reports a message that names the cause"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census72_gate/bimdoc.json",
+    "parity/qc/w0_p2_census72_gate/mstable.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-3261"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-0300",
+   "tests": [
+    "extra::FamCensusSeventyTwoLowerLimit"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the volume is the area times the upper elevation (story plus offset) minus the lower elevation"
+    },
+    {
+     "id": "c2",
+     "text": "an area of 0 or below or not a number, an upper level not above the lower one, an unknown story or an offset that is not a number is refused"
+    },
+    {
+     "id": "c3",
+     "text": "a refused request leaves the result value untouched and reports a message that names the cause"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census72_gate/bimdoc.json",
+    "parity/qc/w0_p2_census72_gate/mstable.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-3262"
+   ]
+  },
+  {
+   "id": "D8-ARCHICAD-CENSUS-0520",
+   "tests": [
+    "extra::FamCensusSeventyTwoGetAttributesByType"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the list of a kind holds one line index|name per record in creation order, indices from 1, for each of the nine kinds"
+    },
+    {
+     "id": "c2",
+     "text": "an unknown kind (empty, other spelling, other letter case, with blanks) is refused with a message, a known kind with no record lists nothing"
+    },
+    {
+     "id": "c3",
+     "text": "kinds keep separate lists, and a loaded text and an emptying load change what is listed"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census72_gate/bimdoc.json",
+    "parity/qc/w0_p2_census72_gate/mstable.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-ARCHICAD-SPLITB-3263"
+   ]
+  },
+  {
+   "id": "D8-ARCHICAD-CENSUS-0521",
+   "tests": [
+    "extra::FamCensusSeventyTwoGetLayerAttributes"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "a record created with no field named reads back with every field at its declared default, in the kind's field order, under its name and its one-based index, and the kind's list shows the names in index order"
+    },
+    {
+     "id": "c2",
+     "text": "every accepted spelling of every field (letter case, blanks, sign, leading zeros, both ends of the range) is stored in its canonical spelling and read back"
+    },
+    {
+     "id": "c3",
+     "text": "every refused text (just outside either bound, empty, malformed) is refused with a message that names the field, an unknown field, record or kind is refused, and nothing is added or changed"
+    },
+    {
+     "id": "c4",
+     "text": "a read with an index below 1 or above the count, or of an unknown kind, is refused with a message and nothing changes"
+    },
+    {
+     "id": "c5",
+     "text": "the store saved as text and loaded back reads the same, loading counts the lines it cannot apply and skips them, and both undo lists are emptied"
+    },
+    {
+     "id": "c6",
+     "text": "a field change is undone and redone, a change that keeps the value adds no entry, and a refused change adds none"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census72_gate/bimdoc.json",
+    "parity/qc/w0_p2_census72_gate/mstable.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-ARCHICAD-SPLITB-3264"
+   ]
+  },
+  {
+   "id": "D8-ARCHICAD-CENSUS-0522",
+   "tests": [
+    "extra::FamCensusSeventyTwoGetBuildingMaterialAttributes"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "a record created with no field named reads back with every field at its declared default, in the kind's field order, under its name and its one-based index, and the kind's list shows the names in index order"
+    },
+    {
+     "id": "c2",
+     "text": "every accepted spelling of every field (letter case, blanks, sign, leading zeros, both ends of the range) is stored in its canonical spelling and read back"
+    },
+    {
+     "id": "c3",
+     "text": "every refused text (just outside either bound, empty, malformed) is refused with a message that names the field, an unknown field, record or kind is refused, and nothing is added or changed"
+    },
+    {
+     "id": "c4",
+     "text": "a read with an index below 1 or above the count, or of an unknown kind, is refused with a message and nothing changes"
+    },
+    {
+     "id": "c5",
+     "text": "the store saved as text and loaded back reads the same, loading counts the lines it cannot apply and skips them, and both undo lists are emptied"
+    },
+    {
+     "id": "c6",
+     "text": "a field change is undone and redone, a change that keeps the value adds no entry, and a refused change adds none"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census72_gate/bimdoc.json",
+    "parity/qc/w0_p2_census72_gate/mstable.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-ARCHICAD-SPLITB-3265"
+   ]
+  },
+  {
+   "id": "D8-ARCHICAD-CENSUS-0523",
+   "tests": [
+    "extra::FamCensusSeventyTwoGetCompositeAttributes"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "a record created with no field named reads back with every field at its declared default, in the kind's field order, under its name and its one-based index, and the kind's list shows the names in index order"
+    },
+    {
+     "id": "c2",
+     "text": "a composite takes 1 to 24 skins, each naming an existing building material (letter case ignored) with a thickness above 0 up to 10 in any accepted spelling, and reads them back with the sum of the thicknesses"
+    },
+    {
+     "id": "c3",
+     "text": "a composite without skins, with more than 24, with an unknown material or a thickness just outside (0, 10] is refused with a message and nothing is added"
+    },
+    {
+     "id": "c4",
+     "text": "a read with an index below 1 or above the count, or of an unknown kind, is refused with a message and nothing changes"
+    },
+    {
+     "id": "c5",
+     "text": "the store saved as text and loaded back reads the same, loading counts the lines it cannot apply and skips them, and both undo lists are emptied"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census72_gate/bimdoc.json",
+    "parity/qc/w0_p2_census72_gate/mstable.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-ARCHICAD-SPLITB-3266"
+   ]
+  },
+  {
+   "id": "D8-ARCHICAD-CENSUS-0524",
+   "tests": [
+    "extra::FamCensusSeventyTwoGetFillAttributes"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "a record created with no field named reads back with every field at its declared default, in the kind's field order, under its name and its one-based index, and the kind's list shows the names in index order"
+    },
+    {
+     "id": "c2",
+     "text": "every accepted spelling of every field (letter case, blanks, sign, leading zeros, both ends of the range) is stored in its canonical spelling and read back"
+    },
+    {
+     "id": "c3",
+     "text": "every refused text (just outside either bound, empty, malformed) is refused with a message that names the field, an unknown field, record or kind is refused, and nothing is added or changed"
+    },
+    {
+     "id": "c4",
+     "text": "a read with an index below 1 or above the count, or of an unknown kind, is refused with a message and nothing changes"
+    },
+    {
+     "id": "c5",
+     "text": "the store saved as text and loaded back reads the same, loading counts the lines it cannot apply and skips them, and both undo lists are emptied"
+    },
+    {
+     "id": "c6",
+     "text": "a field change is undone and redone, a change that keeps the value adds no entry, and a refused change adds none"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census72_gate/bimdoc.json",
+    "parity/qc/w0_p2_census72_gate/mstable.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-ARCHICAD-SPLITB-3267"
+   ]
+  },
+  {
+   "id": "D8-ARCHICAD-CENSUS-0525",
+   "tests": [
+    "extra::FamCensusSeventyTwoGetLineAttributes"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "a record created with no field named reads back with every field at its declared default, in the kind's field order, under its name and its one-based index, and the kind's list shows the names in index order"
+    },
+    {
+     "id": "c2",
+     "text": "every accepted spelling of every field (letter case, blanks, sign, leading zeros, both ends of the range) is stored in its canonical spelling and read back"
+    },
+    {
+     "id": "c3",
+     "text": "every refused text (just outside either bound, empty, malformed) is refused with a message that names the field, an unknown field, record or kind is refused, and nothing is added or changed"
+    },
+    {
+     "id": "c4",
+     "text": "a read with an index below 1 or above the count, or of an unknown kind, is refused with a message and nothing changes"
+    },
+    {
+     "id": "c5",
+     "text": "the store saved as text and loaded back reads the same, loading counts the lines it cannot apply and skips them, and both undo lists are emptied"
+    },
+    {
+     "id": "c6",
+     "text": "a field change is undone and redone, a change that keeps the value adds no entry, and a refused change adds none"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census72_gate/bimdoc.json",
+    "parity/qc/w0_p2_census72_gate/mstable.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-ARCHICAD-SPLITB-3268"
+   ]
+  },
+  {
+   "id": "D8-ARCHICAD-CENSUS-0526",
+   "tests": [
+    "extra::FamCensusSeventyTwoGetSurfaceAttributes"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "a record created with no field named reads back with every field at its declared default, in the kind's field order, under its name and its one-based index, and the kind's list shows the names in index order"
+    },
+    {
+     "id": "c2",
+     "text": "every accepted spelling of every field (letter case, blanks, sign, leading zeros, both ends of the range) is stored in its canonical spelling and read back"
+    },
+    {
+     "id": "c3",
+     "text": "every refused text (just outside either bound, empty, malformed) is refused with a message that names the field, an unknown field, record or kind is refused, and nothing is added or changed"
+    },
+    {
+     "id": "c4",
+     "text": "a read with an index below 1 or above the count, or of an unknown kind, is refused with a message and nothing changes"
+    },
+    {
+     "id": "c5",
+     "text": "the store saved as text and loaded back reads the same, loading counts the lines it cannot apply and skips them, and both undo lists are emptied"
+    },
+    {
+     "id": "c6",
+     "text": "a field change is undone and redone, a change that keeps the value adds no entry, and a refused change adds none"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census72_gate/bimdoc.json",
+    "parity/qc/w0_p2_census72_gate/mstable.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-ARCHICAD-SPLITB-3269"
+   ]
+  },
+  {
+   "id": "D8-ARCHICAD-CENSUS-0527",
+   "tests": [
+    "extra::FamCensusSeventyTwoGetProfileAttributes"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "a record created with no field named reads back with every field at its declared default, in the kind's field order, under its name and its one-based index, and the kind's list shows the names in index order"
+    },
+    {
+     "id": "c2",
+     "text": "every accepted spelling of every field (letter case, blanks, sign, leading zeros, both ends of the range) is stored in its canonical spelling and read back"
+    },
+    {
+     "id": "c3",
+     "text": "every refused text (just outside either bound, empty, malformed) is refused with a message that names the field, an unknown field, record or kind is refused, and nothing is added or changed"
+    },
+    {
+     "id": "c4",
+     "text": "a read with an index below 1 or above the count, or of an unknown kind, is refused with a message and nothing changes"
+    },
+    {
+     "id": "c5",
+     "text": "the store saved as text and loaded back reads the same, loading counts the lines it cannot apply and skips them, and both undo lists are emptied"
+    },
+    {
+     "id": "c6",
+     "text": "a field change is undone and redone, a change that keeps the value adds no entry, and a refused change adds none"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census72_gate/bimdoc.json",
+    "parity/qc/w0_p2_census72_gate/mstable.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-ARCHICAD-SPLITB-3270"
+   ]
+  },
+  {
+   "id": "D8-ARCHICAD-CENSUS-0528",
+   "tests": [
+    "extra::FamCensusSeventyTwoGetPenTableAttributes"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "a record created with no field named reads back with every field at its declared default, in the kind's field order, under its name and its one-based index, and the kind's list shows the names in index order"
+    },
+    {
+     "id": "c2",
+     "text": "every accepted spelling of every field (letter case, blanks, sign, leading zeros, both ends of the range) is stored in its canonical spelling and read back"
+    },
+    {
+     "id": "c3",
+     "text": "every refused text (just outside either bound, empty, malformed) is refused with a message that names the field, an unknown field, record or kind is refused, and nothing is added or changed"
+    },
+    {
+     "id": "c4",
+     "text": "a read with an index below 1 or above the count, or of an unknown kind, is refused with a message and nothing changes"
+    },
+    {
+     "id": "c5",
+     "text": "the store saved as text and loaded back reads the same, loading counts the lines it cannot apply and skips them, and both undo lists are emptied"
+    },
+    {
+     "id": "c6",
+     "text": "a field change is undone and redone, a change that keeps the value adds no entry, and a refused change adds none"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census72_gate/bimdoc.json",
+    "parity/qc/w0_p2_census72_gate/mstable.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-ARCHICAD-SPLITB-3271"
+   ]
+  },
+  {
+   "id": "D8-ARCHICAD-CENSUS-0529",
+   "tests": [
+    "extra::FamCensusSeventyTwoGetZoneCategoryAttributes"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "a record created with no field named reads back with every field at its declared default, in the kind's field order, under its name and its one-based index, and the kind's list shows the names in index order"
+    },
+    {
+     "id": "c2",
+     "text": "every accepted spelling of every field (letter case, blanks, sign, leading zeros, both ends of the range) is stored in its canonical spelling and read back"
+    },
+    {
+     "id": "c3",
+     "text": "every refused text (just outside either bound, empty, malformed) is refused with a message that names the field, an unknown field, record or kind is refused, and nothing is added or changed"
+    },
+    {
+     "id": "c4",
+     "text": "a read with an index below 1 or above the count, or of an unknown kind, is refused with a message and nothing changes"
+    },
+    {
+     "id": "c5",
+     "text": "the store saved as text and loaded back reads the same, loading counts the lines it cannot apply and skips them, and both undo lists are emptied"
+    },
+    {
+     "id": "c6",
+     "text": "a field change is undone and redone, a change that keeps the value adds no entry, and a refused change adds none"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census72_gate/bimdoc.json",
+    "parity/qc/w0_p2_census72_gate/mstable.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-ARCHICAD-SPLITB-3272"
+   ]
+  },
+  {
+   "id": "D8-ARCHICAD-CENSUS-0530",
+   "tests": [
+    "extra::FamCensusSeventyTwoCreateLayerAttributes"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "creating records gives the indices 1, 2, 3 in order, the kind's list shows them, and another kind keeps its own numbering"
+    },
+    {
+     "id": "c2",
+     "text": "a name is stored with blanks around it removed, may be 63 bytes but not 64, is refused when empty, blank or holding | = ; , or a control character, and is refused when another record of the kind has it in any letter case"
+    },
+    {
+     "id": "c3",
+     "text": "the fields given at creation are checked like a field change, an unknown field or a refused value refuses the whole creation and adds nothing"
+    },
+    {
+     "id": "c4",
+     "text": "a creation is undone and redone, a new creation after an undo discards the redo list, and an undo with nothing to undo reports false"
+    },
+    {
+     "id": "c5",
+     "text": "loading saved text counts the lines it cannot apply (broken line, refused field, unknown kind) and keeps the others"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census72_gate/bimdoc.json",
+    "parity/qc/w0_p2_census72_gate/mstable.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-ARCHICAD-SPLITB-3273"
+   ]
+  },
+  {
+   "id": "D8-ARCHICAD-CENSUS-0531",
+   "tests": [
+    "extra::FamCensusSeventyTwoCreateBuildingMaterialAttributes"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "creating records gives the indices 1, 2, 3 in order, the kind's list shows them, and another kind keeps its own numbering"
+    },
+    {
+     "id": "c2",
+     "text": "a name is stored with blanks around it removed, may be 63 bytes but not 64, is refused when empty, blank or holding | = ; , or a control character, and is refused when another record of the kind has it in any letter case"
+    },
+    {
+     "id": "c3",
+     "text": "the fields given at creation are checked like a field change, an unknown field or a refused value refuses the whole creation and adds nothing"
+    },
+    {
+     "id": "c4",
+     "text": "a creation is undone and redone, a new creation after an undo discards the redo list, and an undo with nothing to undo reports false"
+    },
+    {
+     "id": "c5",
+     "text": "loading saved text counts the lines it cannot apply (broken line, refused field, unknown kind) and keeps the others"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census72_gate/bimdoc.json",
+    "parity/qc/w0_p2_census72_gate/mstable.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-ARCHICAD-SPLITB-3274"
+   ]
+  },
+  {
+   "id": "D8-ARCHICAD-CENSUS-0532",
+   "tests": [
+    "extra::FamCensusSeventyTwoCreateCompositeAttributes"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "creating records gives the indices 1, 2, 3 in order, the kind's list shows them, and another kind keeps its own numbering"
+    },
+    {
+     "id": "c2",
+     "text": "a name is stored with blanks around it removed, may be 63 bytes but not 64, is refused when empty, blank or holding | = ; , or a control character, and is refused when another record of the kind has it in any letter case"
+    },
+    {
+     "id": "c3",
+     "text": "a composite without skins, with more than 24, with an unknown material or a thickness just outside (0, 10] is refused with a message and adds nothing; 24 skins are accepted"
+    },
+    {
+     "id": "c4",
+     "text": "a creation is undone and redone, a new creation after an undo discards the redo list, and an undo with nothing to undo reports false"
+    },
+    {
+     "id": "c5",
+     "text": "loading saved text counts the lines it cannot apply (broken line, refused field, unknown kind) and keeps the others"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census72_gate/bimdoc.json",
+    "parity/qc/w0_p2_census72_gate/mstable.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-ARCHICAD-SPLITB-3275"
+   ]
+  },
+  {
+   "id": "D8-ARCHICAD-CENSUS-0533",
+   "tests": [
+    "extra::FamCensusSeventyTwoCreateSurfaceAttributes"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "creating records gives the indices 1, 2, 3 in order, the kind's list shows them, and another kind keeps its own numbering"
+    },
+    {
+     "id": "c2",
+     "text": "a name is stored with blanks around it removed, may be 63 bytes but not 64, is refused when empty, blank or holding | = ; , or a control character, and is refused when another record of the kind has it in any letter case"
+    },
+    {
+     "id": "c3",
+     "text": "the fields given at creation are checked like a field change, an unknown field or a refused value refuses the whole creation and adds nothing"
+    },
+    {
+     "id": "c4",
+     "text": "a creation is undone and redone, a new creation after an undo discards the redo list, and an undo with nothing to undo reports false"
+    },
+    {
+     "id": "c5",
+     "text": "loading saved text counts the lines it cannot apply (broken line, refused field, unknown kind) and keeps the others"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census72_gate/bimdoc.json",
+    "parity/qc/w0_p2_census72_gate/mstable.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-ARCHICAD-SPLITB-3276"
+   ]
+  },
+  {
+   "id": "D8-ARCHICAD-CENSUS-0579",
+   "tests": [
+    "extra::FamCensusSeventyTwoAttributeGet"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "each of the nine kinds reads back a record created in it, by index, with its fields, and counts and lists agree"
+    },
+    {
+     "id": "c2",
+     "text": "a kind that does not exist, in any other spelling, or an index that is not there is refused with a message, and a refused creation adds nothing"
+    },
+    {
+     "id": "c3",
+     "text": "reads and counts follow undo and redo across kinds"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census72_gate/bimdoc.json",
+    "parity/qc/w0_p2_census72_gate/mstable.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-ARCHICAD-SPLITB-3277"
+   ]
+  },
+  {
+   "id": "D8-ARCHICAD-CENSUS-0580",
+   "tests": [
+    "extra::FamCensusSeventyTwoAttributeCreate"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "each of the nine kinds creates records numbered 1 and 2 that read back, and the lists and counts agree"
+    },
+    {
+     "id": "c2",
+     "text": "an unknown or differently spelled kind and a name already used in the kind are refused with a message and add nothing"
+    },
+    {
+     "id": "c3",
+     "text": "creations in different kinds are undone and redone in the reverse order of creation"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census72_gate/bimdoc.json",
+    "parity/qc/w0_p2_census72_gate/mstable.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-ARCHICAD-SPLITB-3278"
+   ]
+  },
+  {
+   "id": "D8-ARCHICAD-CENSUS-0581",
+   "tests": [
+    "extra::FamCensusSeventyTwoGetPropertyDefinition"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "a defined property reads back with its trimmed name, its kind and its options in the order given, found by name in any letter case and with blanks around"
+    },
+    {
+     "id": "c2",
+     "text": "a name used already (any letter case), an empty or unclean name, no options, more than 64, an option twice, an empty or unclean option or one of 64 bytes is refused with a message, while 64 options and 63 bytes are accepted"
+    },
+    {
+     "id": "c3",
+     "text": "a property that is not defined, or a name that is a prefix or an extension of a defined one, is refused with a message"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census72_gate/bimdoc.json",
+    "parity/qc/w0_p2_census72_gate/mstable.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-ARCHICAD-SPLITB-3281"
+   ]
+  },
+  {
+   "id": "D8-ARCHICAD-CENSUS-0582",
+   "tests": [
+    "extra::FamCensusSeventyTwoGetPropertyValue"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "a property never set on an element reads as empty text, a set value reads back in the option's spelling, and the element name is matched with blanks removed and in letter case"
+    },
+    {
+     "id": "c2",
+     "text": "an empty, blank or unclean element name, one of 64 bytes, and an unknown property are refused with a message, while 63 bytes are accepted"
+    },
+    {
+     "id": "c3",
+     "text": "a pick of a single-choice property is accepted in any letter case with blanks around it and stored in the option's spelling, a pick of a multiple-choice property is a comma separated list stored in the option order, and an empty pick, an unknown option, a repeated option or an empty list item is refused with a message and the stored value stays"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census72_gate/bimdoc.json",
+    "parity/qc/w0_p2_census72_gate/mstable.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-ARCHICAD-SPLITB-3282"
+   ]
+  },
+  {
+   "id": "D8-ARCHICAD-CENSUS-0692",
+   "tests": [
+    "extra::FamCensusSeventyTwoWallSchedule"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the schedule lists walls in ascending id order with gross area length times height, net area gross minus openings, volume net times thickness, and one total row"
+    },
+    {
+     "id": "c2",
+     "text": "an element that breaks a rule (see the refusal cases: empty or unclean id, an id used twice in any letter case, a size of 0 or below or beyond 1000000 or not a number) is refused with a message and no table results"
+    },
+    {
+     "id": "c3",
+     "text": "both sides of every limit are pinned: values exactly at the limit are accepted and values just beyond it refused"
+    },
+    {
+     "id": "c4",
+     "text": "an empty element list gives the header and a total row of zeros"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census72_gate/bimdoc.json",
+    "parity/qc/w0_p2_census72_gate/schedule.json",
+    "parity/qc/w0_p2_census72_gate/mstable.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-ARCHICAD-SPLITB-3283"
+   ]
+  },
+  {
+   "id": "D8-ARCHICAD-CENSUS-0691",
+   "tests": [
+    "extra::FamCensusSeventyTwoDoorAndWindowSchedule"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the schedule lists openings in ascending id order with type in lower case, count and area (count times width times height), and one total row for doors and one for windows with the sums of count and area"
+    },
+    {
+     "id": "c2",
+     "text": "an element that breaks a rule (unknown type, a count outside 1 to 999, a size of 0 or below or beyond 1000000 or not a number, an empty or unclean id, an id used twice) is refused with a message"
+    },
+    {
+     "id": "c3",
+     "text": "counts 1 and 999 are accepted and 0, 1000 and negative counts are refused"
+    },
+    {
+     "id": "c4",
+     "text": "an empty list gives the header and two total rows of zeros"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census72_gate/bimdoc.json",
+    "parity/qc/w0_p2_census72_gate/schedule.json",
+    "parity/qc/w0_p2_census72_gate/mstable.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-ARCHICAD-SPLITB-3284"
+   ]
+  },
+  {
+   "id": "D8-ARCHICAD-CENSUS-0693",
+   "tests": [
+    "extra::FamCensusSeventyTwoZoneSchedule"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the schedule lists zones given as polygons in ascending id order with area from the cross products of the vertices (either orientation), perimeter the sum of the edges and volume area times height, and one total row"
+    },
+    {
+     "id": "c2",
+     "text": "an element that breaks a rule (see the refusal cases: empty or unclean id, an id used twice in any letter case, a size of 0 or below or beyond 1000000 or not a number) is refused with a message and no table results"
+    },
+    {
+     "id": "c3",
+     "text": "both sides of every limit are pinned: values exactly at the limit are accepted and values just beyond it refused"
+    },
+    {
+     "id": "c4",
+     "text": "an empty element list gives the header and a total row of zeros"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census72_gate/bimdoc.json",
+    "parity/qc/w0_p2_census72_gate/schedule.json",
+    "parity/qc/w0_p2_census72_gate/mstable.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-ARCHICAD-SPLITB-3285"
+   ]
+  },
+  {
+   "id": "D8-ARCHICAD-CENSUS-0696",
+   "tests": [
+    "extra::FamCensusSeventyTwoSlabSchedule"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the schedule lists slabs given as polygons in ascending id order with area, perimeter and volume area times thickness, and one total row"
+    },
+    {
+     "id": "c2",
+     "text": "an element that breaks a rule (see the refusal cases: empty or unclean id, an id used twice in any letter case, a size of 0 or below or beyond 1000000 or not a number) is refused with a message and no table results"
+    },
+    {
+     "id": "c3",
+     "text": "both sides of every limit are pinned: values exactly at the limit are accepted and values just beyond it refused"
+    },
+    {
+     "id": "c4",
+     "text": "an empty element list gives the header and a total row of zeros"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census72_gate/bimdoc.json",
+    "parity/qc/w0_p2_census72_gate/schedule.json",
+    "parity/qc/w0_p2_census72_gate/mstable.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-ARCHICAD-SPLITB-3286"
+   ]
+  },
+  {
+   "id": "D8-ARCHICAD-CENSUS-0694",
+   "tests": [
+    "extra::FamCensusSeventyTwoColumnSchedule"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the schedule lists columns in ascending id order with section area width times depth, or pi times diameter squared over 4 for round, and volume section times height, and one total row"
+    },
+    {
+     "id": "c2",
+     "text": "an element that breaks a rule (see the refusal cases: empty or unclean id, an id used twice in any letter case, a size of 0 or below or beyond 1000000 or not a number) is refused with a message and no table results"
+    },
+    {
+     "id": "c3",
+     "text": "both sides of every limit are pinned: values exactly at the limit are accepted and values just beyond it refused"
+    },
+    {
+     "id": "c4",
+     "text": "an empty element list gives the header and a total row of zeros"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census72_gate/bimdoc.json",
+    "parity/qc/w0_p2_census72_gate/schedule.json",
+    "parity/qc/w0_p2_census72_gate/mstable.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-ARCHICAD-SPLITB-3287"
+   ]
+  },
+  {
+   "id": "D8-ARCHICAD-CENSUS-0695",
+   "tests": [
+    "extra::FamCensusSeventyTwoBeamSchedule"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the schedule lists beams in ascending id order with length the Euclidean distance between the end points and volume length times width times depth, and one total row"
+    },
+    {
+     "id": "c2",
+     "text": "an element that breaks a rule (see the refusal cases: empty or unclean id, an id used twice in any letter case, a size of 0 or below or beyond 1000000 or not a number) is refused with a message and no table results"
+    },
+    {
+     "id": "c3",
+     "text": "both sides of every limit are pinned: values exactly at the limit are accepted and values just beyond it refused"
+    },
+    {
+     "id": "c4",
+     "text": "an empty element list gives the header and a total row of zeros"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census72_gate/bimdoc.json",
+    "parity/qc/w0_p2_census72_gate/schedule.json",
+    "parity/qc/w0_p2_census72_gate/mstable.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-ARCHICAD-SPLITB-3288"
+   ]
+  },
+  {
+   "id": "D8-ARCHICAD-CENSUS-0249",
+   "tests": [
+    "extra::FamCensusSeventyTwoScheduleExportCsv"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "a schedule is written as comma-separated records ending in CR LF with a header, one entry per row and the total rows after them"
+    },
+    {
+     "id": "c2",
+     "text": "fields with a comma, a quote or a line break are quoted with the quote doubled, the others are plain"
+    },
+    {
+     "id": "c3",
+     "text": "a table with no total rows, no data rows, no rows at all or empty cells is written without the missing parts and without error"
+    },
+    {
+     "id": "c4",
+     "text": "non-ascii text passes through byte for byte"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census72_gate/schedule.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-ARCHICAD-SPLITB-3289"
+   ]
+  },
+  {
+   "id": "D8-ARCHICAD-CENSUS-0250",
+   "tests": [
+    "extra::FamCensusSeventyTwoScheduleExportXml"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "a schedule is written as a schedule element with the name, one row element of kind data or total per row and one cell element per column with a header, one entry per row and the total rows after them"
+    },
+    {
+     "id": "c2",
+     "text": "text that needs it is escaped or quoted (the characters & < > double quote and apostrophe; comma, quote and line break for comma-separated text)"
+    },
+    {
+     "id": "c3",
+     "text": "a table with no total rows, no data rows, no rows at all or empty cells is written without the missing parts and without error"
+    },
+    {
+     "id": "c4",
+     "text": "non-ascii text passes through byte for byte and a row longer than the header writes only the columns the header names"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census72_gate/schedule.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-ARCHICAD-SPLITB-3290"
+   ]
+  },
+  {
+   "id": "D8-ARCHICAD-CENSUS-0251",
+   "tests": [
+    "extra::FamCensusSeventyTwoScheduleExportHtml"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "a schedule is written as a table with a header row, a body and a footer holding the total rows with a header, one entry per row and the total rows after them"
+    },
+    {
+     "id": "c2",
+     "text": "text that needs it is escaped or quoted (the characters & < > double quote and apostrophe; comma, quote and line break for comma-separated text)"
+    },
+    {
+     "id": "c3",
+     "text": "a table with no total rows, no data rows, no rows at all or empty cells is written without the missing parts and without error"
+    },
+    {
+     "id": "c4",
+     "text": "non-ascii text passes through byte for byte"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census72_gate/schedule.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-ARCHICAD-SPLITB-3291"
+   ]
+  },
+  {
+   "id": "D8-ARCHICAD-CENSUS-0343",
+   "tests": [
+    "extra::FamCensusSeventyTwoOpenSpreadsheetData"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "text written by the exporter, and plain text with LF or CR LF ends, reads back with the first record as header and the others as rows"
+    },
+    {
+     "id": "c2",
+     "text": "quoted fields hold commas, doubled quotes and line breaks, and a quote inside an unquoted field is kept as text"
+    },
+    {
+     "id": "c3",
+     "text": "a missing final line end, blank lines, empty fields, a trailing comma and spaces around fields are read as the text says"
+    },
+    {
+     "id": "c4",
+     "text": "empty text, a record with another number of fields than the header, an unclosed quote and text after a closing quote are refused with a message"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census72_gate/schedule.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-ARCHICAD-SPLITB-3292"
+   ]
+  }
+ ]
+}
