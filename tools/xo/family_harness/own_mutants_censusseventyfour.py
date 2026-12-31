@@ -21,8 +21,14 @@ def run(cmd, **kw):
     return subprocess.run(cmd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, universal_newlines=True, **kw)
 
 
+LOAD_LINE = "      values_[sp->key] = canon;"
+
+
 def mutations(line):
-    """(round, mutated line) list for one Mk line"""
+    """(round, mutated line) list for one Mk line, or for the line of Load that applies a value to its key"""
+    if line == LOAD_LINE:
+        return [("load: first valid line wins", "      if (values_[sp->key] == sp->def) values_[sp->key] = canon;"),
+                ("load: a later line equal to the default is ignored", "      if (canon != sp->def) values_[sp->key] = canon;")]
     m = re.match(r'(\s*)(Mk\w+)\("([^"]+)", (.*)\),\s*$', line)
     if not m:
         return []
@@ -116,6 +122,15 @@ def main():
     with ThreadPoolExecutor(max_workers=jobs) as ex:
         recs = list(ex.map(one, list(enumerate(jobs_list))))
     json.dump(recs, open(out, "w"), indent=1)
+    if "--split-dir" in sys.argv:
+        # one file per row: the mutants of the row's own BuildRegistry line plus the two Load mutants that apply to every row
+        sd = sys.argv[sys.argv.index("--split-dir") + 1]
+        rows = json.load(open(os.path.join(wt, "tools", "xo", "family_harness", "censusseventyfour_rows.json"), encoding="utf-8"))
+        os.makedirs(sd, exist_ok=True)
+        for r in rows:
+            key = r["op"].split()[3]
+            mine = [x for x in recs if ('"%s"' % key) in x["original"] or x["original"] == LOAD_LINE.strip()]
+            json.dump(mine, open(os.path.join(sd, "own_mutants_%s.json" % r["id"].split("-")[-1]), "w"), indent=1)
     print("mutants %d, killed %d, survived %d, compile_failed %d" % (len(recs), sum(r["status"] == "killed" for r in recs), sum(r["status"] == "survived" for r in recs), sum(r["status"] == "compile_failed" for r in recs)))
     for r in recs:
         if r["status"] == "survived":

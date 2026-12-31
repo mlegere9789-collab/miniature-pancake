@@ -304,9 +304,12 @@ def undo_script(spec, acc):
 def load_cases(spec, acc, rej):
     """texts for Load: (text, bad lines, value of the key afterwards)"""
     key, d = spec[1], default_text(spec)
-    vals = [c for _, c in acc if c != d]
+    vals = []
+    for _, c in acc:
+        if c != d and c not in vals:
+            vals.append(c)  # distinct non-default canonical values, first occurrences
     a1 = vals[0]
-    a2 = vals[1] if len(vals) > 1 else a1
+    a2 = vals[1] if len(vals) > 1 else None
     bad_value = rej[0] if rej else None
     cs = []
 
@@ -336,9 +339,14 @@ def load_cases(spec, acc, rej):
             else:
                 val = c
         return val, bad
-    texts = ["", "%s=%s\n" % (key, a1), "%s=%s\n%s=%s\n" % (key, a1, key, a2), "nosuch.key=1\n%s=%s\n" % (key, a1), "%s %s\n" % (key, a1), "  %s = %s  \r\n# comment\n\n%s\n" % (key, a1, "   "),
+    texts = ["", "%s=%s\n" % (key, a1), "%s=%s\n%s=%s\n" % (key, a1, key, a1), "nosuch.key=1\n%s=%s\n" % (key, a1), "%s %s\n" % (key, a1), "  %s = %s  \r\n# comment\n\n%s\n" % (key, a1, "   "),
              "%s=%s\nx" % (key, a1), "%s=%s\n\n\n" % (key, a1), "\n%s=%s" % (key, a1), "x", "%s=%s\r\n%s=zz\r\n" % (key, a1, key), "junk\n%s=%s\n" % (key, a1), "%s=%s\njunk\n" % (key, a1),
              "%s\n" % key, "=%s\n" % a1, "%s=%s" % (key, a1), "# %s=%s\n" % (key, a1)]
+    # later line wins: a second, different non-default value when the kind has one (both orders), and always non-default then default
+    if a2 is not None:
+        texts.append("%s=%s\n%s=%s\n" % (key, a1, key, a2))
+        texts.append("%s=%s\n%s=%s\n" % (key, a2, key, a1))
+    texts.append("%s=%s\n%s=%s\n" % (key, a1, key, d))
     if bad_value is not None:
         texts.append("%s=%s\n" % (key, bad_value.replace("\n", "").replace("\r", "")) if "\n" not in bad_value and "\r" not in bad_value else "%s=zz\n" % key)
         texts.append("%s=%s\n%s=%s\n" % (key, a1, key, "zz" if spec[2] != "t" else "a\001"))
@@ -387,7 +395,7 @@ def build_rows(reg):
         "c2": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range",
         "c3": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were",
         "c4": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value",
-        "c5": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty",
+        "c5": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key (also when the later line holds the default), ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty",
         "c6": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list",
     }
     for idx, spec in enumerate(SPEC):
@@ -404,13 +412,16 @@ def build_rows(reg):
             "op": op, "name": name, "does": does, "clauses": cl, "split": "D8-BLENDER-SPLITB-%04d" % (SPLIT0 + idx),
             "statement": "Dino 8 keeps the %s setting (%s) as the model setting %s, %s: %sit takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change." % (name, does, key, type_text(spec), ("the word %s is one of its declared values, " % tok) if tok else ""),
             "rest": "what the setting does in the application (%s), the reference application's own panel, values, ranges and defaults, and its own file format" % does,
-            "corpus": "fam_censusseventyfour_tests.cpp: %s offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script" % key,
+            "corpus": "fam_censusseventyfour_tests.cpp: %s offered the oracle's accepted and refused texts, saved and reloaded, loaded from settings texts, and walked through an undo and redo script" % key,
         })
     return rows
 
 
-def tolerance():
-    return {"class": "EXACT", "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"}
+def tolerance(spec):
+    t = "canonical text and refusal of every offer compared exactly; both sides of every bound are offered"
+    if spec[2] == "r":
+        t += "; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest)"
+    return {"class": "EXACT", "threshold": t}
 
 
 def emit(reg):
@@ -471,7 +482,7 @@ def rows_json(rows):
         notes = "P2 census74 2026-12-30: test extra::%s in dino8-kernel/tests/extra/fam_censusseventyfour_tests.cpp, tables from tools/xo/family_harness/gen_censusseventyfour.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses %s all asserted; narrowed to %s, remainder in open row %s" % (
             r["test"], ", ".join(sorted(r["clauses"])), r["op"], r["split"])
         out.append({"id": r["id"], "split_id": r["split"], "test": "extra::" + r["test"], "program": "blender", "op": r["op"], "statement": r["statement"],
-                    "corpus": r["corpus"], "tolerance": tolerance(), "clauses": [{"id": c, "text": r["clauses"][c]} for c in sorted(r["clauses"])],
+                    "corpus": r["corpus"], "tolerance": tolerance(r["spec"]), "clauses": [{"id": c, "text": r["clauses"][c]} for c in sorted(r["clauses"])],
                     "rest": r["rest"], "notes": notes})
     return out
 
