@@ -18,7 +18,7 @@ import sys
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", ".."))
 P = "D8-AUTOCAD-CENSUS-"
-SPLIT0 = 8700
+SPLIT0 = 6600
 BASE_REF = "origin/claude/pdf-audit-i2bvwm"
 
 # (row suffix, key, kind, default, params)
