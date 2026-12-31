@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/view_options_table.h",
+"line": 98,
+"original": "MkText(\"apps.image_editor\", \"\", 260, true),",
+"mutated": "MkText(\"apps.image_editor\", \"X\", 260, true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/view_options_table.h",
+"line": 98,
+"original": "MkText(\"apps.image_editor\", \"\", 260, true),",
+"mutated": "MkText(\"apps.image_editorx\", \"\", 260, true),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/view_options_table.h",
+"line": 98,
+"original": "MkText(\"apps.image_editor\", \"\", 260, true),",
+"mutated": "MkText(\"apps.image_editor\", \"\", 261, true),",
+"status": "killed",
+"round": "text length limit raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/view_options_table.h",
+"line": 98,
+"original": "MkText(\"apps.image_editor\", \"\", 260, true),",
+"mutated": "MkText(\"apps.image_editor\", \"\", 259, true),",
+"status": "killed",
+"round": "text length limit lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/view_options_table.h",
+"line": 98,
+"original": "MkText(\"apps.image_editor\", \"\", 260, true),",
+"mutated": "MkText(\"apps.image_editor\", \"\", 260, false),",
+"status": "killed",
+"round": "empty text flag flipped"
+}
+]

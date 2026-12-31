@@ -1,0 +1,26 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 88,
+"original": "{\"cache\", \"Cache\", \"mesh,curves\"},",
+"mutated": "{\"cache~\", \"Cache\", \"mesh,curves\"},",
+"status": "killed",
+"literal": "\"cache\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 88,
+"original": "{\"cache\", \"Cache\", \"mesh,curves\"},",
+"mutated": "{\"cache\", \"Cache~\", \"mesh,curves\"},",
+"status": "killed",
+"literal": "\"Cache\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 88,
+"original": "{\"cache\", \"Cache\", \"mesh,curves\"},",
+"mutated": "{\"cache\", \"Cache\", \"mesh,curves~\"},",
+"status": "killed",
+"literal": "\"mesh,curves\""
+}
+]

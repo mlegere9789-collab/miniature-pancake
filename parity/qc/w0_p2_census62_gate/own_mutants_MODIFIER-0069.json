@@ -1,0 +1,26 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 96,
+"original": "{\"surface_deform\", \"SurfaceDeform\", \"mesh\"},",
+"mutated": "{\"surface_deform~\", \"SurfaceDeform\", \"mesh\"},",
+"status": "killed",
+"literal": "\"surface_deform\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 96,
+"original": "{\"surface_deform\", \"SurfaceDeform\", \"mesh\"},",
+"mutated": "{\"surface_deform\", \"SurfaceDeform~\", \"mesh\"},",
+"status": "killed",
+"literal": "\"SurfaceDeform\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 96,
+"original": "{\"surface_deform\", \"SurfaceDeform\", \"mesh\"},",
+"mutated": "{\"surface_deform\", \"SurfaceDeform\", \"mesh~\"},",
+"status": "killed",
+"literal": "\"mesh\""
+}
+]

@@ -1,0 +1,26 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 80,
+"original": "{\"simplify\", \"Simplify\", \"mesh,grease_pencil\"},",
+"mutated": "{\"simplify~\", \"Simplify\", \"mesh,grease_pencil\"},",
+"status": "killed",
+"literal": "\"simplify\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 80,
+"original": "{\"simplify\", \"Simplify\", \"mesh,grease_pencil\"},",
+"mutated": "{\"simplify\", \"Simplify~\", \"mesh,grease_pencil\"},",
+"status": "killed",
+"literal": "\"Simplify\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 80,
+"original": "{\"simplify\", \"Simplify\", \"mesh,grease_pencil\"},",
+"mutated": "{\"simplify\", \"Simplify\", \"mesh,grease_pencil~\"},",
+"status": "killed",
+"literal": "\"mesh,grease_pencil\""
+}
+]

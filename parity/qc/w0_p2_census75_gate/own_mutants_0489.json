@@ -1,0 +1,34 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_library_options.h",
+"line": 37,
+"original": "MkChoice(\"gdl.parameter_flag\", {\"none\", \"child\", \"bold\", \"unique\", \"hidden\"}, \"none\"),",
+"mutated": "MkChoice(\"gdl.parameter_flag\", {\"none\", \"child\", \"bold\", \"unique\", \"hidden\"}, \"child\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_library_options.h",
+"line": 37,
+"original": "MkChoice(\"gdl.parameter_flag\", {\"none\", \"child\", \"bold\", \"unique\", \"hidden\"}, \"none\"),",
+"mutated": "MkChoice(\"gdl.parameter_flagx\", {\"none\", \"child\", \"bold\", \"unique\", \"hidden\"}, \"none\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_library_options.h",
+"line": 37,
+"original": "MkChoice(\"gdl.parameter_flag\", {\"none\", \"child\", \"bold\", \"unique\", \"hidden\"}, \"none\"),",
+"mutated": "MkChoice(\"gdl.parameter_flag\", {\"nonez\", \"child\", \"bold\", \"unique\", \"hidden\"}, \"none\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_library_options.h",
+"line": 37,
+"original": "MkChoice(\"gdl.parameter_flag\", {\"none\", \"child\", \"bold\", \"unique\", \"hidden\"}, \"none\"),",
+"mutated": "MkChoice(\"gdl.parameter_flag\", {\"none\", \"child\", \"bold\", \"unique\"}, \"none\"),",
+"status": "killed",
+"round": "last word dropped"
+}
+]

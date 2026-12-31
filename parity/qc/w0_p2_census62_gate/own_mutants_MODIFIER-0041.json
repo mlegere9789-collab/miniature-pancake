@@ -1,0 +1,26 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 84,
+"original": "{\"gp_tint\", \"Grease Pencil Tint\", \"grease_pencil\"},",
+"mutated": "{\"gp_tint~\", \"Grease Pencil Tint\", \"grease_pencil\"},",
+"status": "killed",
+"literal": "\"gp_tint\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 84,
+"original": "{\"gp_tint\", \"Grease Pencil Tint\", \"grease_pencil\"},",
+"mutated": "{\"gp_tint\", \"Grease Pencil Tint~\", \"grease_pencil\"},",
+"status": "killed",
+"literal": "\"Grease Pencil Tint\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 84,
+"original": "{\"gp_tint\", \"Grease Pencil Tint\", \"grease_pencil\"},",
+"mutated": "{\"gp_tint\", \"Grease Pencil Tint\", \"grease_pencil~\"},",
+"status": "killed",
+"literal": "\"grease_pencil\""
+}
+]

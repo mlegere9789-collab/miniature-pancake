@@ -1,0 +1,34 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_library_options.h",
+"line": 54,
+"original": "MkChoice(\"favorites.exchange_format\", {\"json\", \"text\"}, \"json\"),",
+"mutated": "MkChoice(\"favorites.exchange_format\", {\"json\", \"text\"}, \"text\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_library_options.h",
+"line": 54,
+"original": "MkChoice(\"favorites.exchange_format\", {\"json\", \"text\"}, \"json\"),",
+"mutated": "MkChoice(\"favorites.exchange_formatx\", {\"json\", \"text\"}, \"json\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_library_options.h",
+"line": 54,
+"original": "MkChoice(\"favorites.exchange_format\", {\"json\", \"text\"}, \"json\"),",
+"mutated": "MkChoice(\"favorites.exchange_format\", {\"jsonz\", \"text\"}, \"json\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_library_options.h",
+"line": 54,
+"original": "MkChoice(\"favorites.exchange_format\", {\"json\", \"text\"}, \"json\"),",
+"mutated": "MkChoice(\"favorites.exchange_format\", {\"json\"}, \"json\"),",
+"status": "killed",
+"round": "last word dropped"
+}
+]

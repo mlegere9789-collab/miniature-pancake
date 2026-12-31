@@ -1,0 +1,26 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 67,
+"original": "{\"instance\", \"Instance\", \"grease_pencil\"},",
+"mutated": "{\"instance~\", \"Instance\", \"grease_pencil\"},",
+"status": "killed",
+"literal": "\"instance\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 67,
+"original": "{\"instance\", \"Instance\", \"grease_pencil\"},",
+"mutated": "{\"instance\", \"Instance~\", \"grease_pencil\"},",
+"status": "killed",
+"literal": "\"Instance\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 67,
+"original": "{\"instance\", \"Instance\", \"grease_pencil\"},",
+"mutated": "{\"instance\", \"Instance\", \"grease_pencil~\"},",
+"status": "killed",
+"literal": "\"grease_pencil\""
+}
+]

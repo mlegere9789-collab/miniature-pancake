@@ -1,0 +1,26 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 69,
+"original": "{\"gp_dash\", \"Grease Pencil Dash\", \"grease_pencil\"},",
+"mutated": "{\"gp_dash~\", \"Grease Pencil Dash\", \"grease_pencil\"},",
+"status": "killed",
+"literal": "\"gp_dash\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 69,
+"original": "{\"gp_dash\", \"Grease Pencil Dash\", \"grease_pencil\"},",
+"mutated": "{\"gp_dash\", \"Grease Pencil Dash~\", \"grease_pencil\"},",
+"status": "killed",
+"literal": "\"Grease Pencil Dash\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 69,
+"original": "{\"gp_dash\", \"Grease Pencil Dash\", \"grease_pencil\"},",
+"mutated": "{\"gp_dash\", \"Grease Pencil Dash\", \"grease_pencil~\"},",
+"status": "killed",
+"literal": "\"grease_pencil\""
+}
+]

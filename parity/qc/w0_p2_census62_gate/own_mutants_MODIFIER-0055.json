@@ -1,0 +1,26 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 91,
+"original": "{\"nodes\", \"Nodes\", \"mesh,curve,curves,point_cloud,volume,grease_pencil\"},",
+"mutated": "{\"nodes~\", \"Nodes\", \"mesh,curve,curves,point_cloud,volume,grease_pencil\"},",
+"status": "killed",
+"literal": "\"nodes\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 91,
+"original": "{\"nodes\", \"Nodes\", \"mesh,curve,curves,point_cloud,volume,grease_pencil\"},",
+"mutated": "{\"nodes\", \"Nodes~\", \"mesh,curve,curves,point_cloud,volume,grease_pencil\"},",
+"status": "killed",
+"literal": "\"Nodes\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 91,
+"original": "{\"nodes\", \"Nodes\", \"mesh,curve,curves,point_cloud,volume,grease_pencil\"},",
+"mutated": "{\"nodes\", \"Nodes\", \"mesh,curve,curves,point_cloud,volume,grease_pencil~\"},",
+"status": "killed",
+"literal": "\"mesh,curve,curves,point_cloud,volume,grease_pencil\""
+}
+]

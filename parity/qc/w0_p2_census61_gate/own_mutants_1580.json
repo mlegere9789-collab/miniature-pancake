@@ -1,0 +1,79 @@
+[
+ {
+  "round": "dim_up",
+  "line": 66,
+  "original": "{\"polygon_regular\", \"P:centre L:radius N:count:3:1000\", 2},",
+  "mutated": "{\"polygon_regular\", \"P:centre L:radius N:count:3:1000\", 3},",
+  "status": "killed"
+ },
+ {
+  "round": "dim_down",
+  "line": 66,
+  "original": "{\"polygon_regular\", \"P:centre L:radius N:count:3:1000\", 2},",
+  "mutated": "{\"polygon_regular\", \"P:centre L:radius N:count:3:1000\", 1},",
+  "status": "killed"
+ },
+ {
+  "round": "kind_renamed",
+  "line": 66,
+  "original": "{\"polygon_regular\", \"P:centre L:radius N:count:3:1000\", 2},",
+  "mutated": "{\"polygon_regularx\", \"P:centre L:radius N:count:3:1000\", 2},",
+  "status": "killed"
+ },
+ {
+  "round": "first_point_to_real",
+  "line": 66,
+  "original": "{\"polygon_regular\", \"P:centre L:radius N:count:3:1000\", 2},",
+  "mutated": "{\"polygon_regular\", \"R:centre L:radius N:count:3:1000\", 2},",
+  "status": "killed"
+ },
+ {
+  "round": "length_to_real",
+  "line": 66,
+  "original": "{\"polygon_regular\", \"P:centre L:radius N:count:3:1000\", 2},",
+  "mutated": "{\"polygon_regular\", \"P:centre R:radius N:count:3:1000\", 2},",
+  "status": "killed"
+ },
+ {
+  "round": "whole_low_up",
+  "line": 66,
+  "original": "{\"polygon_regular\", \"P:centre L:radius N:count:3:1000\", 2},",
+  "mutated": "{\"polygon_regular\", \"P:centre L:radius N:count:4:1000\", 2},",
+  "status": "killed"
+ },
+ {
+  "round": "whole_low_down",
+  "line": 66,
+  "original": "{\"polygon_regular\", \"P:centre L:radius N:count:3:1000\", 2},",
+  "mutated": "{\"polygon_regular\", \"P:centre L:radius N:count:2:1000\", 2},",
+  "status": "killed"
+ },
+ {
+  "round": "whole_high_up",
+  "line": 66,
+  "original": "{\"polygon_regular\", \"P:centre L:radius N:count:3:1000\", 2},",
+  "mutated": "{\"polygon_regular\", \"P:centre L:radius N:count:3:1001\", 2},",
+  "status": "killed"
+ },
+ {
+  "round": "whole_high_down",
+  "line": 66,
+  "original": "{\"polygon_regular\", \"P:centre L:radius N:count:3:1000\", 2},",
+  "mutated": "{\"polygon_regular\", \"P:centre L:radius N:count:3:999\", 2},",
+  "status": "killed"
+ },
+ {
+  "round": "arg_names_changed",
+  "line": 66,
+  "original": "{\"polygon_regular\", \"P:centre L:radius N:count:3:1000\", 2},",
+  "mutated": "{\"polygon_regular\", \"P:centrex L:radiusx N:countx:3:1000\", 2},",
+  "status": "killed"
+ },
+ {
+  "round": "first_arg_dropped",
+  "line": 66,
+  "original": "{\"polygon_regular\", \"P:centre L:radius N:count:3:1000\", 2},",
+  "mutated": "{\"polygon_regular\", \"L:radius N:count:3:1000\", 2},",
+  "status": "killed"
+ }
+]

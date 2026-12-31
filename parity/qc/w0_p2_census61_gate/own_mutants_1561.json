@@ -1,0 +1,58 @@
+[
+ {
+  "round": "dim_up",
+  "line": 65,
+  "original": "{\"arc_sweep\", \"P:centre L:radius R:start R:sweep\", 1},",
+  "mutated": "{\"arc_sweep\", \"P:centre L:radius R:start R:sweep\", 2},",
+  "status": "killed"
+ },
+ {
+  "round": "dim_down",
+  "line": 65,
+  "original": "{\"arc_sweep\", \"P:centre L:radius R:start R:sweep\", 1},",
+  "mutated": "{\"arc_sweep\", \"P:centre L:radius R:start R:sweep\", 0},",
+  "status": "killed"
+ },
+ {
+  "round": "kind_renamed",
+  "line": 65,
+  "original": "{\"arc_sweep\", \"P:centre L:radius R:start R:sweep\", 1},",
+  "mutated": "{\"arc_sweepx\", \"P:centre L:radius R:start R:sweep\", 1},",
+  "status": "killed"
+ },
+ {
+  "round": "first_point_to_real",
+  "line": 65,
+  "original": "{\"arc_sweep\", \"P:centre L:radius R:start R:sweep\", 1},",
+  "mutated": "{\"arc_sweep\", \"R:centre L:radius R:start R:sweep\", 1},",
+  "status": "killed"
+ },
+ {
+  "round": "length_to_real",
+  "line": 65,
+  "original": "{\"arc_sweep\", \"P:centre L:radius R:start R:sweep\", 1},",
+  "mutated": "{\"arc_sweep\", \"P:centre R:radius R:start R:sweep\", 1},",
+  "status": "killed"
+ },
+ {
+  "round": "real_to_length",
+  "line": 65,
+  "original": "{\"arc_sweep\", \"P:centre L:radius R:start R:sweep\", 1},",
+  "mutated": "{\"arc_sweep\", \"P:centre L:radius L:start L:sweep\", 1},",
+  "status": "killed"
+ },
+ {
+  "round": "arg_names_changed",
+  "line": 65,
+  "original": "{\"arc_sweep\", \"P:centre L:radius R:start R:sweep\", 1},",
+  "mutated": "{\"arc_sweep\", \"P:centrex L:radiusx R:startx R:sweepx\", 1},",
+  "status": "killed"
+ },
+ {
+  "round": "first_arg_dropped",
+  "line": 65,
+  "original": "{\"arc_sweep\", \"P:centre L:radius R:start R:sweep\", 1},",
+  "mutated": "{\"arc_sweep\", \"L:radius R:start R:sweep\", 1},",
+  "status": "killed"
+ }
+]

@@ -1,0 +1,23 @@
+[
+ {
+  "round": "kind_renamed",
+  "line": 48,
+  "original": "{\"level\", \"R:elevation\", 0},",
+  "mutated": "{\"levelx\", \"R:elevation\", 0},",
+  "status": "killed"
+ },
+ {
+  "round": "real_to_length",
+  "line": 48,
+  "original": "{\"level\", \"R:elevation\", 0},",
+  "mutated": "{\"level\", \"L:elevation\", 0},",
+  "status": "killed"
+ },
+ {
+  "round": "arg_names_changed",
+  "line": 48,
+  "original": "{\"level\", \"R:elevation\", 0},",
+  "mutated": "{\"level\", \"R:elevationx\", 0},",
+  "status": "killed"
+ }
+]

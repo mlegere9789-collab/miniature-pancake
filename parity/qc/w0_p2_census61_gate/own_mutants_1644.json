@@ -1,0 +1,51 @@
+[
+ {
+  "round": "dim_up",
+  "line": 61,
+  "original": "{\"cylinder\", \"P:base L:radius L:height\", 3},",
+  "mutated": "{\"cylinder\", \"P:base L:radius L:height\", 4},",
+  "status": "killed"
+ },
+ {
+  "round": "dim_down",
+  "line": 61,
+  "original": "{\"cylinder\", \"P:base L:radius L:height\", 3},",
+  "mutated": "{\"cylinder\", \"P:base L:radius L:height\", 2},",
+  "status": "killed"
+ },
+ {
+  "round": "kind_renamed",
+  "line": 61,
+  "original": "{\"cylinder\", \"P:base L:radius L:height\", 3},",
+  "mutated": "{\"cylinderx\", \"P:base L:radius L:height\", 3},",
+  "status": "killed"
+ },
+ {
+  "round": "first_point_to_real",
+  "line": 61,
+  "original": "{\"cylinder\", \"P:base L:radius L:height\", 3},",
+  "mutated": "{\"cylinder\", \"R:base L:radius L:height\", 3},",
+  "status": "killed"
+ },
+ {
+  "round": "length_to_real",
+  "line": 61,
+  "original": "{\"cylinder\", \"P:base L:radius L:height\", 3},",
+  "mutated": "{\"cylinder\", \"P:base R:radius R:height\", 3},",
+  "status": "killed"
+ },
+ {
+  "round": "arg_names_changed",
+  "line": 61,
+  "original": "{\"cylinder\", \"P:base L:radius L:height\", 3},",
+  "mutated": "{\"cylinder\", \"P:basex L:radiusx L:heightx\", 3},",
+  "status": "killed"
+ },
+ {
+  "round": "first_arg_dropped",
+  "line": 61,
+  "original": "{\"cylinder\", \"P:base L:radius L:height\", 3},",
+  "mutated": "{\"cylinder\", \"L:radius L:height\", 3},",
+  "status": "killed"
+ }
+]

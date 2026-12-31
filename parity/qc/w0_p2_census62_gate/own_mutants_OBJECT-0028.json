@@ -1,0 +1,26 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 33,
+"original": "{\"object.curves_empty_hair_add\", \"curves\", \"Curves\"},",
+"mutated": "{\"object.curves_empty_hair_add~\", \"curves\", \"Curves\"},",
+"status": "killed",
+"literal": "\"object.curves_empty_hair_add\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 33,
+"original": "{\"object.curves_empty_hair_add\", \"curves\", \"Curves\"},",
+"mutated": "{\"object.curves_empty_hair_add\", \"curves~\", \"Curves\"},",
+"status": "killed",
+"literal": "\"curves\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 33,
+"original": "{\"object.curves_empty_hair_add\", \"curves\", \"Curves\"},",
+"mutated": "{\"object.curves_empty_hair_add\", \"curves\", \"Curves~\"},",
+"status": "killed",
+"literal": "\"Curves\""
+}
+]

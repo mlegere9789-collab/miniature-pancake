@@ -1,0 +1,1981 @@
+[
+ {
+  "id": "D8-REVIT-CENSUS-0015",
+  "split_id": "D8-REVIT-SPLITB-6830",
+  "test": "extra::FamCensusSixtyOneCreateGroup",
+  "program": "revit",
+  "op": "the command Create Group of the element document",
+  "statement": "Dino 8 combines selected elements of its element document into a named group: the name is 1 to 40 characters without control characters and not used by another group, at least two elements are needed, an element already in a group refuses, every member holds the new group id, undo removes the group, and a deleted group member does not keep the name occupied once the group is empty.",
+  "corpus": "fam_censussixtyone_tests.cpp: the command Create Group of the element document run through 4 scripts of the element document, each line compared with the model's whole document state",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "every coordinate, number and measure compared with an absolute error of 1e-9 times the larger of 1 and the value (a 0.1 percent error in any formula term is caught); ids, counts, flags, names, group ids, undo depths and every refusal compared exactly, with the refusal message required to hold the named cause"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "grouping two or more elements gives every member the new group id and the group the typed name, ids counting up from 1"
+   },
+   {
+    "id": "c2",
+    "text": "a name that is empty, over 40 characters, holds a control character or is already used by another group, a selection of one element, a member of another group, an unknown id or an empty selection is refused with a message and nothing changes"
+   },
+   {
+    "id": "c3",
+    "text": "undo removes the group and its ids, redo restores them, and a name of exactly 40 characters is accepted"
+   },
+   {
+    "id": "c4",
+    "text": "after every member of a group is deleted the group is gone and its name can be used again"
+   }
+  ],
+  "rest": "what groups do in the application (editing, nesting, ungrouping, types and properties of a group)",
+  "notes": "P2 census61 2026-12-31: test extra::FamCensusSixtyOneCreateGroup in dino8-kernel/tests/extra/fam_censussixtyone_tests.cpp, tables from tools/xo/family_harness/gen_censussixtyone.py (oracle: censussixtyone_model.py, a separately written Python model of the element kinds, the transforms by quaternion and reflection matrix and frame matrices, closed-form measures and an undo journal; traces compare the whole document after every script line); clauses c1, c2, c3, c4 all asserted; narrowed to the command Create Group of the element document, remainder in open row D8-REVIT-SPLITB-6830"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-0520",
+  "split_id": "D8-REVIT-SPLITB-6831",
+  "test": "extra::FamCensusSixtyOneRotateTrueNorth",
+  "program": "revit",
+  "op": "the command Rotate True North of the element document",
+  "statement": "Dino 8 turns the true north of its element document by a typed angle from -360 to 360 degrees: the stored true north angle becomes the sum brought into the range above -180 up to 180, no element changes, an angle of magnitude above 360 refuses with a message, a turn that changes nothing adds no undo step, and undo restores the earlier angle.",
+  "corpus": "fam_censussixtyone_tests.cpp: the command Rotate True North of the element document run through 5 scripts of the element document, each line compared with the model's whole document state",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "every coordinate, number and measure compared with an absolute error of 1e-9 times the larger of 1 and the value (a 0.1 percent error in any formula term is caught); ids, counts, flags, names, group ids, undo depths and every refusal compared exactly, with the refusal message required to hold the named cause"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the true north angle adds up over turns and wraps into (-180, 180]: turns of 30, 170, -20, 200, -360 and 180 give the closed-form angles, with exactly 180 kept as 180 and -180 mapped to 180"
+   },
+   {
+    "id": "c2",
+    "text": "elements, base point and project north angle are unchanged by the turn"
+   },
+   {
+    "id": "c3",
+    "text": "angles 360 and -360 are accepted and 360.5 and -361 refused with a message naming the angle; a turn of 0 adds no undo step"
+   },
+   {
+    "id": "c4",
+    "text": "undo restores the earlier angle and redo applies the turn again"
+   }
+  ],
+  "rest": "how the reference application defines true north and the survey point, its angle display and its project location dialog",
+  "notes": "P2 census61 2026-12-31: test extra::FamCensusSixtyOneRotateTrueNorth in dino8-kernel/tests/extra/fam_censussixtyone_tests.cpp, tables from tools/xo/family_harness/gen_censussixtyone.py (oracle: censussixtyone_model.py, a separately written Python model of the element kinds, the transforms by quaternion and reflection matrix and frame matrices, closed-form measures and an undo journal; traces compare the whole document after every script line); clauses c1, c2, c3, c4 all asserted; narrowed to the command Rotate True North of the element document, remainder in open row D8-REVIT-SPLITB-6831"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-0521",
+  "split_id": "D8-REVIT-SPLITB-6832",
+  "test": "extra::FamCensusSixtyOneRotateProjectNorth",
+  "program": "revit",
+  "op": "the command Rotate Project North of the element document",
+  "statement": "Dino 8 turns the whole model of its element document, pinned elements included, about the vertical line through the project base point by a typed angle from -360 to 360 degrees: every point's x and y turn counter-clockwise, z and measures stay, the project north angle adds up wrapped into (-180, 180], an angle of magnitude above 360 or a result outside the model limit refuses with a message, and undo restores the points and the angle.",
+  "corpus": "fam_censussixtyone_tests.cpp: the command Rotate Project North of the element document run through 4 scripts of the element document, each line compared with the model's whole document state",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "every coordinate, number and measure compared with an absolute error of 1e-9 times the larger of 1 and the value (a 0.1 percent error in any formula term is caught); ids, counts, flags, names, group ids, undo depths and every refusal compared exactly, with the refusal message required to hold the named cause"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "all points turn about the base point (the origin and an off-origin base point) by several angles, pinned elements too, with z, measures and ids unchanged"
+   },
+   {
+    "id": "c2",
+    "text": "the project north angle adds up and wraps into (-180, 180] like the true north angle, and the true north angle is unchanged"
+   },
+   {
+    "id": "c3",
+    "text": "angles 360 and -360 are accepted and 360.5 and -361 refused with a message; a result outside the model limit refuses and changes nothing"
+   },
+   {
+    "id": "c4",
+    "text": "undo restores points and angle and redo turns again"
+   }
+  ],
+  "rest": "how the reference application defines project north, its effect on views and annotations and its own dialogs",
+  "notes": "P2 census61 2026-12-31: test extra::FamCensusSixtyOneRotateProjectNorth in dino8-kernel/tests/extra/fam_censussixtyone_tests.cpp, tables from tools/xo/family_harness/gen_censussixtyone.py (oracle: censussixtyone_model.py, a separately written Python model of the element kinds, the transforms by quaternion and reflection matrix and frame matrices, closed-form measures and an undo journal; traces compare the whole document after every script line); clauses c1, c2, c3, c4 all asserted; narrowed to the command Rotate Project North of the element document, remainder in open row D8-REVIT-SPLITB-6832"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-0529",
+  "split_id": "D8-REVIT-SPLITB-6833",
+  "test": "extra::FamCensusSixtyOneRelocateProject",
+  "program": "revit",
+  "op": "the command Relocate Project of the element document",
+  "statement": "Dino 8 relocates the whole model of its element document by a vector: every point of every element, pinned ones included, and the project base point move by the vector, measures stay, a pinned base point, a vector or a result outside the model limit refuses with a message, and undo restores everything.",
+  "corpus": "fam_censussixtyone_tests.cpp: the command Relocate Project of the element document run through 5 scripts of the element document, each line compared with the model's whole document state",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "every coordinate, number and measure compared with an absolute error of 1e-9 times the larger of 1 and the value (a 0.1 percent error in any formula term is caught); ids, counts, flags, names, group ids, undo depths and every refusal compared exactly, with the refusal message required to hold the named cause"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "all points of all elements (pinned ones too) and the base point move by the vector, ids and measures stay, and relocating on an empty document moves the base point only"
+   },
+   {
+    "id": "c2",
+    "text": "a pinned base point refuses the relocation with a message naming the pin and nothing moves, and unpinning allows it again"
+   },
+   {
+    "id": "c3",
+    "text": "a vector or a result outside the model limit refuses with a message and changes nothing; a result of exactly 1e9 in size is accepted"
+   },
+   {
+    "id": "c4",
+    "text": "undo restores the points and the base point and redo relocates again; a zero vector adds no undo step"
+   }
+  ],
+  "rest": "how the reference application relocates a project relative to a survey point and shared coordinates, and its own dialogs",
+  "notes": "P2 census61 2026-12-31: test extra::FamCensusSixtyOneRelocateProject in dino8-kernel/tests/extra/fam_censussixtyone_tests.cpp, tables from tools/xo/family_harness/gen_censussixtyone.py (oracle: censussixtyone_model.py, a separately written Python model of the element kinds, the transforms by quaternion and reflection matrix and frame matrices, closed-form measures and an undo journal; traces compare the whole document after every script line); clauses c1, c2, c3, c4 all asserted; narrowed to the command Relocate Project of the element document, remainder in open row D8-REVIT-SPLITB-6833"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-0533",
+  "split_id": "D8-REVIT-SPLITB-6834",
+  "test": "extra::FamCensusSixtyOnePinProjectBasePoint",
+  "program": "revit",
+  "op": "the command Pin Project Base Point of the element document",
+  "statement": "Dino 8 pins the project base point of its element document so that it cannot be moved: a pinned base point refuses setting a new base point and relocating the project with a message naming the pin, an unpinned one accepts both, pinning twice adds no undo step, pinning does not alter elements, and undo restores the earlier pin state.",
+  "corpus": "fam_censussixtyone_tests.cpp: the command Pin Project Base Point of the element document run through 4 scripts of the element document, each line compared with the model's whole document state",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "every coordinate, number and measure compared with an absolute error of 1e-9 times the larger of 1 and the value (a 0.1 percent error in any formula term is caught); ids, counts, flags, names, group ids, undo depths and every refusal compared exactly, with the refusal message required to hold the named cause"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "with the base point pinned, setting the base point and relocating the project are refused with a message naming the pin and nothing changes"
+   },
+   {
+    "id": "c2",
+    "text": "after unpinning, both work again, and a base point outside the model limit is refused with a message either way"
+   },
+   {
+    "id": "c3",
+    "text": "pinning an already pinned base point or unpinning a free one adds no undo step, and undo and redo restore the pin state"
+   },
+   {
+    "id": "c4",
+    "text": "pinning leaves every element, the angles and the base point as they were"
+   }
+  ],
+  "rest": "how the reference application pins its base and survey points, the shared coordinates they define and its own warnings",
+  "notes": "P2 census61 2026-12-31: test extra::FamCensusSixtyOnePinProjectBasePoint in dino8-kernel/tests/extra/fam_censussixtyone_tests.cpp, tables from tools/xo/family_harness/gen_censussixtyone.py (oracle: censussixtyone_model.py, a separately written Python model of the element kinds, the transforms by quaternion and reflection matrix and frame matrices, closed-form measures and an undo journal; traces compare the whole document after every script line); clauses c1, c2, c3, c4 all asserted; narrowed to the command Pin Project Base Point of the element document, remainder in open row D8-REVIT-SPLITB-6834"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-0803",
+  "split_id": "D8-REVIT-SPLITB-6835",
+  "test": "extra::FamCensusSixtyOneDisplaceElements",
+  "program": "revit",
+  "op": "the command Displace Elements of the element document",
+  "statement": "Dino 8 displaces selected elements of its element document for display: the shown points are the model points plus a displacement vector that replaces any earlier one (a zero vector clears it), the model points, ids and measures never change, pinned elements can be displaced, and a position-less or unknown element, an empty selection or a vector outside the model limit refuses with a message; undo restores the earlier displacement.",
+  "corpus": "fam_censussixtyone_tests.cpp: the command Displace Elements of the element document run through 4 scripts of the element document, each line compared with the model's whole document state",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "every coordinate, number and measure compared with an absolute error of 1e-9 times the larger of 1 and the value (a 0.1 percent error in any formula term is caught); ids, counts, flags, names, group ids, undo depths and every refusal compared exactly, with the refusal message required to hold the named cause"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "after displacing, the shown points equal model point + vector for each point of the selected elements, other elements show no displacement, and the model points and measures are unchanged"
+   },
+   {
+    "id": "c2",
+    "text": "a second displacement replaces the first (it does not add to it), and a zero vector clears it"
+   },
+   {
+    "id": "c3",
+    "text": "pinned elements can be displaced; refusals for no position, unknown id, empty selection and a vector outside the model limit give a message and change nothing"
+   },
+   {
+    "id": "c4",
+    "text": "undo restores the earlier displacement, redo applies it again, and moving the model points afterwards keeps the displacement"
+   }
+  ],
+  "rest": "what the Displace Elements tool does in the application (displacement sets, path lines, view dependence and its UI)",
+  "notes": "P2 census61 2026-12-31: test extra::FamCensusSixtyOneDisplaceElements in dino8-kernel/tests/extra/fam_censussixtyone_tests.cpp, tables from tools/xo/family_harness/gen_censussixtyone.py (oracle: censussixtyone_model.py, a separately written Python model of the element kinds, the transforms by quaternion and reflection matrix and frame matrices, closed-form measures and an undo journal; traces compare the whole document after every script line); clauses c1, c2, c3, c4 all asserted; narrowed to the command Displace Elements of the element document, remainder in open row D8-REVIT-SPLITB-6835"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-0855",
+  "split_id": "D8-REVIT-SPLITB-6836",
+  "test": "extra::FamCensusSixtyOneCopyToClipboard",
+  "program": "revit",
+  "op": "the command Copy to Clipboard of the element document",
+  "statement": "Dino 8 copies the selected elements of its element document to a clipboard of the document: the clipboard holds the selected elements in id order whatever the order they were named in, a later copy replaces the earlier clipboard, an unknown id, an element with no position or an empty selection refuses with a message and leaves the old clipboard, and the document and its undo list do not change.",
+  "corpus": "fam_censussixtyone_tests.cpp: the command Copy to Clipboard of the element document run through 4 scripts of the element document, each line compared with the model's whole document state",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "every coordinate, number and measure compared with an absolute error of 1e-9 times the larger of 1 and the value (a 0.1 percent error in any formula term is caught); ids, counts, flags, names, group ids, undo depths and every refusal compared exactly, with the refusal message required to hold the named cause"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "after copying ids named out of order, a paste makes the elements in ascending id order with the original values"
+   },
+   {
+    "id": "c2",
+    "text": "a second clipboard copy replaces the first one: only its elements are pasted"
+   },
+   {
+    "id": "c3",
+    "text": "a refused clipboard copy (unknown id, no position, empty selection) leaves the earlier clipboard in place and the document unchanged, and a pasted copy of a clipboard taken from a pinned element is not pinned"
+   },
+   {
+    "id": "c4",
+    "text": "clipboard copy adds no undo step and changes nothing in the document before a paste"
+   }
+  ],
+  "rest": "the reference application's own clipboard format, cross-document pasting and the Windows clipboard",
+  "notes": "P2 census61 2026-12-31: test extra::FamCensusSixtyOneCopyToClipboard in dino8-kernel/tests/extra/fam_censussixtyone_tests.cpp, tables from tools/xo/family_harness/gen_censussixtyone.py (oracle: censussixtyone_model.py, a separately written Python model of the element kinds, the transforms by quaternion and reflection matrix and frame matrices, closed-form measures and an undo journal; traces compare the whole document after every script line); clauses c1, c2, c3, c4 all asserted; narrowed to the command Copy to Clipboard of the element document, remainder in open row D8-REVIT-SPLITB-6836"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-0860",
+  "split_id": "D8-REVIT-SPLITB-6837",
+  "test": "extra::FamCensusSixtyOnePasteAlignedSamePlace",
+  "program": "revit",
+  "op": "the command Paste Aligned: Same Place of the element document",
+  "statement": "Dino 8 pastes the clipboard of its element document at the same place: new elements take the next free ids in clipboard order, hold the original points with the same numbers and measure, are not pinned and not grouped, an empty clipboard refuses with a message, and a clipboard element whose level no longer exists refuses the whole paste.",
+  "corpus": "fam_censussixtyone_tests.cpp: the command Paste Aligned: Same Place of the element document run through 4 scripts of the element document, each line compared with the model's whole document state",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "every coordinate, number and measure compared with an absolute error of 1e-9 times the larger of 1 and the value (a 0.1 percent error in any formula term is caught); ids, counts, flags, names, group ids, undo depths and every refusal compared exactly, with the refusal message required to hold the named cause"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "pasting after a clipboard copy makes one new element per clipboard element at the identical points with new ids in order, and pasting twice makes two sets"
+   },
+   {
+    "id": "c2",
+    "text": "the pasted elements are not pinned and not grouped although the originals are, the references to levels are kept, and the measures are the same"
+   },
+   {
+    "id": "c3",
+    "text": "an empty clipboard refuses with a message naming the clipboard, and a clipboard element that uses a level deleted since refuses the whole paste"
+   },
+   {
+    "id": "c4",
+    "text": "undo removes the pasted set in one step and redo brings it back"
+   }
+  ],
+  "rest": "the reference application's own paste placement, view relations and its Paste Aligned dialog",
+  "notes": "P2 census61 2026-12-31: test extra::FamCensusSixtyOnePasteAlignedSamePlace in dino8-kernel/tests/extra/fam_censussixtyone_tests.cpp, tables from tools/xo/family_harness/gen_censussixtyone.py (oracle: censussixtyone_model.py, a separately written Python model of the element kinds, the transforms by quaternion and reflection matrix and frame matrices, closed-form measures and an undo journal; traces compare the whole document after every script line); clauses c1, c2, c3, c4 all asserted; narrowed to the command Paste Aligned: Same Place of the element document, remainder in open row D8-REVIT-SPLITB-6837"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-0861",
+  "split_id": "D8-REVIT-SPLITB-6838",
+  "test": "extra::FamCensusSixtyOnePasteAlignedSamePickedPlace",
+  "program": "revit",
+  "op": "the command Paste Aligned: Same Picked Place of the element document",
+  "statement": "Dino 8 pastes the clipboard of its element document at a picked place: the whole clipboard moves so that the lowest coordinates over all its points (x, y and z taken separately) land on the picked point, the relative layout and the measures stay, an empty clipboard or a result outside the model limit refuses with a message, and undo removes the pasted set.",
+  "corpus": "fam_censussixtyone_tests.cpp: the command Paste Aligned: Same Picked Place of the element document run through 4 scripts of the element document, each line compared with the model's whole document state",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "every coordinate, number and measure compared with an absolute error of 1e-9 times the larger of 1 and the value (a 0.1 percent error in any formula term is caught); ids, counts, flags, names, group ids, undo depths and every refusal compared exactly, with the refusal message required to hold the named cause"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the pasted points equal the clipboard points shifted by (picked point - lowest corner of all clipboard points) in each axis, for one and for several elements"
+   },
+   {
+    "id": "c2",
+    "text": "the relative layout of several pasted elements and their measures are unchanged"
+   },
+   {
+    "id": "c3",
+    "text": "an empty clipboard, a picked point or a shifted result outside the model limit refuses with a message and changes nothing"
+   },
+   {
+    "id": "c4",
+    "text": "undo removes the pasted set in one step"
+   }
+  ],
+  "rest": "the reference application's own picked-place semantics and view-dependent alignment",
+  "notes": "P2 census61 2026-12-31: test extra::FamCensusSixtyOnePasteAlignedSamePickedPlace in dino8-kernel/tests/extra/fam_censussixtyone_tests.cpp, tables from tools/xo/family_harness/gen_censussixtyone.py (oracle: censussixtyone_model.py, a separately written Python model of the element kinds, the transforms by quaternion and reflection matrix and frame matrices, closed-form measures and an undo journal; traces compare the whole document after every script line); clauses c1, c2, c3, c4 all asserted; narrowed to the command Paste Aligned: Same Picked Place of the element document, remainder in open row D8-REVIT-SPLITB-6838"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-0863",
+  "split_id": "D8-REVIT-SPLITB-6839",
+  "test": "extra::FamCensusSixtyOneAlign",
+  "program": "revit",
+  "op": "the command Align of the element document",
+  "statement": "Dino 8 aligns a selected element of its element document to a reference value on an axis: the element moves along that axis only so that the lowest coordinate of its points on the axis equals the reference, other coordinates and measures stay, a pinned element, an unknown id, a position-less element, an axis other than 0, 1 or 2 or a result outside the model limit refuses with a message, and undo restores the points.",
+  "corpus": "fam_censussixtyone_tests.cpp: the command Align of the element document run through 3 scripts of the element document, each line compared with the model's whole document state",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "every coordinate, number and measure compared with an absolute error of 1e-9 times the larger of 1 and the value (a 0.1 percent error in any formula term is caught); ids, counts, flags, names, group ids, undo depths and every refusal compared exactly, with the refusal message required to hold the named cause"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "for each axis the element's lowest point coordinate on the axis ends at the reference and the other coordinates are unchanged, for elements with one point and with several points (below and above the reference)"
+   },
+   {
+    "id": "c2",
+    "text": "refusals: pinned, unknown id, no position, axis -1 and 3, a reference or result outside the model limit (the message names the cause) and nothing changes"
+   },
+   {
+    "id": "c3",
+    "text": "undo restores the point coordinates and redo aligns again, and aligning an element already on the reference adds no undo step"
+   }
+  ],
+  "rest": "the reference application's own alignment of walls, faces and references, and its lock option",
+  "notes": "P2 census61 2026-12-31: test extra::FamCensusSixtyOneAlign in dino8-kernel/tests/extra/fam_censussixtyone_tests.cpp, tables from tools/xo/family_harness/gen_censussixtyone.py (oracle: censussixtyone_model.py, a separately written Python model of the element kinds, the transforms by quaternion and reflection matrix and frame matrices, closed-form measures and an undo journal; traces compare the whole document after every script line); clauses c1, c2, c3 all asserted; narrowed to the command Align of the element document, remainder in open row D8-REVIT-SPLITB-6839"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-0864",
+  "split_id": "D8-REVIT-SPLITB-6840",
+  "test": "extra::FamCensusSixtyOneAlignMultiple",
+  "program": "revit",
+  "op": "the option Multiple Alignment of Align",
+  "statement": "Dino 8 aligns several selected elements of its element document to one reference value on an axis, each element on its own by its own lowest coordinate on the axis, in one undo step; one pinned or unknown element refuses the whole command with a message.",
+  "corpus": "fam_censussixtyone_tests.cpp: the option Multiple Alignment of Align run through 3 scripts of the element document, each line compared with the model's whole document state",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "every coordinate, number and measure compared with an absolute error of 1e-9 times the larger of 1 and the value (a 0.1 percent error in any formula term is caught); ids, counts, flags, names, group ids, undo depths and every refusal compared exactly, with the refusal message required to hold the named cause"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "several elements end with their own lowest coordinate on the axis at the reference while every other coordinate keeps its value"
+   },
+   {
+    "id": "c2",
+    "text": "one pinned, unknown or position-less element among the selected refuses the whole command and no element moves"
+   },
+   {
+    "id": "c3",
+    "text": "all alignments of one command are one undo step"
+   }
+  ],
+  "rest": "the reference application's own multiple alignment and prefer-face options",
+  "notes": "P2 census61 2026-12-31: test extra::FamCensusSixtyOneAlignMultiple in dino8-kernel/tests/extra/fam_censussixtyone_tests.cpp, tables from tools/xo/family_harness/gen_censussixtyone.py (oracle: censussixtyone_model.py, a separately written Python model of the element kinds, the transforms by quaternion and reflection matrix and frame matrices, closed-form measures and an undo journal; traces compare the whole document after every script line); clauses c1, c2, c3 all asserted; narrowed to the option Multiple Alignment of Align, remainder in open row D8-REVIT-SPLITB-6840"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-0866",
+  "split_id": "D8-REVIT-SPLITB-6841",
+  "test": "extra::FamCensusSixtyOneOffset",
+  "program": "revit",
+  "op": "the command Offset of the element document",
+  "statement": "Dino 8 offsets a straight element of its element document (two points, not vertical) sideways in the plan by a typed nonzero distance, positive to the left of the line from its first to its second point, either by moving it or, in copy mode, by adding a moved copy, the height and the measure staying; vertical, point and multi-segment elements, a zero distance, a pinned element in move mode and a result outside the model limit refuse with a message.",
+  "corpus": "fam_censussixtyone_tests.cpp: the command Offset of the element document run through 4 scripts of the element document, each line compared with the model's whole document state",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "every coordinate, number and measure compared with an absolute error of 1e-9 times the larger of 1 and the value (a 0.1 percent error in any formula term is caught); ids, counts, flags, names, group ids, undo depths and every refusal compared exactly, with the refusal message required to hold the named cause"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "move mode shifts both points by the distance along the left unit normal in the plan, for lines along and across the axes, slanted lines and both signs, heights and measures unchanged"
+   },
+   {
+    "id": "c2",
+    "text": "copy mode keeps the original and adds a new unpinned element with the shifted points and the same measure, also when the original is pinned"
+   },
+   {
+    "id": "c3",
+    "text": "refusals: zero distance, a vertical line, a point, a polyline, an unknown id, a pinned element in move mode, a distance or result outside the model limit, all with a message and no change"
+   },
+   {
+    "id": "c4",
+    "text": "undo removes the copy or restores the points"
+   }
+  ],
+  "rest": "what the Offset tool does in the application (walls, chains, graphical mode, numeric field and the options bar), and the reference application's own results",
+  "notes": "P2 census61 2026-12-31: test extra::FamCensusSixtyOneOffset in dino8-kernel/tests/extra/fam_censussixtyone_tests.cpp, tables from tools/xo/family_harness/gen_censussixtyone.py (oracle: censussixtyone_model.py, a separately written Python model of the element kinds, the transforms by quaternion and reflection matrix and frame matrices, closed-form measures and an undo journal; traces compare the whole document after every script line); clauses c1, c2, c3, c4 all asserted; narrowed to the command Offset of the element document, remainder in open row D8-REVIT-SPLITB-6841"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-0867",
+  "split_id": "D8-REVIT-SPLITB-6842",
+  "test": "extra::FamCensusSixtyOneOffsetGraphical",
+  "program": "revit",
+  "op": "the mode Offset: Graphical of the element document",
+  "statement": "Dino 8 offsets a straight element of its element document through a picked point: the signed perpendicular distance of the pick from the line in the plan is the offset (left of first-to-second point positive), by moving or copying; a pick on the line or a vertical, point or multi-segment element refuses with a message.",
+  "corpus": "fam_censussixtyone_tests.cpp: the mode Offset: Graphical of the element document run through 3 scripts of the element document, each line compared with the model's whole document state",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "every coordinate, number and measure compared with an absolute error of 1e-9 times the larger of 1 and the value (a 0.1 percent error in any formula term is caught); ids, counts, flags, names, group ids, undo depths and every refusal compared exactly, with the refusal message required to hold the named cause"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the element moves (or is copied) so that it passes through the picked point in the plan, for picks left and right of the line and picks beyond its ends, heights and measures unchanged"
+   },
+   {
+    "id": "c2",
+    "text": "refusals: a pick on the line, a vertical line, a point, a polyline, an unknown id, a pinned element in move mode (not in copy mode) and a pick outside the model limit"
+   },
+   {
+    "id": "c3",
+    "text": "undo restores the point coordinates or removes the copy"
+   }
+  ],
+  "rest": "the reference application's own graphical offset interaction and the numeric entry field",
+  "notes": "P2 census61 2026-12-31: test extra::FamCensusSixtyOneOffsetGraphical in dino8-kernel/tests/extra/fam_censussixtyone_tests.cpp, tables from tools/xo/family_harness/gen_censussixtyone.py (oracle: censussixtyone_model.py, a separately written Python model of the element kinds, the transforms by quaternion and reflection matrix and frame matrices, closed-form measures and an undo journal; traces compare the whole document after every script line); clauses c1, c2, c3 all asserted; narrowed to the mode Offset: Graphical of the element document, remainder in open row D8-REVIT-SPLITB-6842"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-0872",
+  "split_id": "D8-REVIT-SPLITB-6843",
+  "test": "extra::FamCensusSixtyOneMove",
+  "program": "revit",
+  "op": "the command Move of the element document",
+  "statement": "Dino 8 moves the selected elements of its element document by a typed vector: every point of every selected element moves by the vector in one step and measures stay, a pinned, unknown or position-less element or a result outside the model limit of 1e9 refuses the whole move with a message and changes nothing, an empty selection is refused, a zero vector adds no undo step, and undo and redo restore and reapply it.",
+  "corpus": "fam_censussixtyone_tests.cpp: the command Move of the element document run through 4 scripts of the element document, each line compared with the model's whole document state",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "every coordinate, number and measure compared with an absolute error of 1e-9 times the larger of 1 and the value (a 0.1 percent error in any formula term is caught); ids, counts, flags, names, group ids, undo depths and every refusal compared exactly, with the refusal message required to hold the named cause"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "every point of the selected elements moves by the typed vector (several elements, fractional and negative components, duplicate ids counted once), points of other elements and the measures stay as they were"
+   },
+   {
+    "id": "c2",
+    "text": "a pinned element, an unknown id, an element with no position or an empty selection refuses the whole move with a message naming the cause and nothing moves"
+   },
+   {
+    "id": "c3",
+    "text": "a result coordinate of exactly 1e9 in size is accepted and one just beyond it refuses with a message about the model limit, on both signs"
+   },
+   {
+    "id": "c4",
+    "text": "undo restores the points before the move and redo moves them again, and a zero vector adds no undo step"
+   }
+  ],
+  "rest": "what the Move tool does in the application (its UI, constraints, joins, hosted elements and the reference application's own results)",
+  "notes": "P2 census61 2026-12-31: test extra::FamCensusSixtyOneMove in dino8-kernel/tests/extra/fam_censussixtyone_tests.cpp, tables from tools/xo/family_harness/gen_censussixtyone.py (oracle: censussixtyone_model.py, a separately written Python model of the element kinds, the transforms by quaternion and reflection matrix and frame matrices, closed-form measures and an undo journal; traces compare the whole document after every script line); clauses c1, c2, c3, c4 all asserted; narrowed to the command Move of the element document, remainder in open row D8-REVIT-SPLITB-6843"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-0875",
+  "split_id": "D8-REVIT-SPLITB-6844",
+  "test": "extra::FamCensusSixtyOneCopy",
+  "program": "revit",
+  "op": "the command Copy of the element document",
+  "statement": "Dino 8 copies the selected elements of its element document by a typed vector: the copies take the next free ids in the order of the selected ids, hold the moved points and the same numbers and measure, are never pinned or grouped, the originals stay put (also pinned ones, which can be copied), a bad selection or a result outside the model limit refuses the whole copy, and undo removes all the copies in one step.",
+  "corpus": "fam_censussixtyone_tests.cpp: the command Copy of the element document run through 4 scripts of the element document, each line compared with the model's whole document state",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "every coordinate, number and measure compared with an absolute error of 1e-9 times the larger of 1 and the value (a 0.1 percent error in any formula term is caught); ids, counts, flags, names, group ids, undo depths and every refusal compared exactly, with the refusal message required to hold the named cause"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "each selected element gets one copy at the vector with the next free id (in id order), the same kind, numbers, name and measure, and the original unchanged"
+   },
+   {
+    "id": "c2",
+    "text": "a copy of a pinned and of a grouped element is neither pinned nor grouped while the original stays pinned and grouped, and a pinned element can be copied"
+   },
+   {
+    "id": "c3",
+    "text": "an unknown id, an element with no position, an empty selection or a result outside the model limit refuses the whole copy with a message and changes nothing"
+   },
+   {
+    "id": "c4",
+    "text": "undo removes the copies in one step, redo brings them back with the same ids, and the next copy after an undo reuses the ids"
+   }
+  ],
+  "rest": "what the Copy tool does in the application (its UI, the multiple option, hosted elements and the reference application's own results)",
+  "notes": "P2 census61 2026-12-31: test extra::FamCensusSixtyOneCopy in dino8-kernel/tests/extra/fam_censussixtyone_tests.cpp, tables from tools/xo/family_harness/gen_censussixtyone.py (oracle: censussixtyone_model.py, a separately written Python model of the element kinds, the transforms by quaternion and reflection matrix and frame matrices, closed-form measures and an undo journal; traces compare the whole document after every script line); clauses c1, c2, c3, c4 all asserted; narrowed to the command Copy of the element document, remainder in open row D8-REVIT-SPLITB-6844"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-0884",
+  "split_id": "D8-REVIT-SPLITB-6845",
+  "test": "extra::FamCensusSixtyOneArrayGroupAndAssociate",
+  "program": "revit",
+  "op": "the Group and Associate option of Array",
+  "statement": "Dino 8 offers a Group and Associate option on Array of its element document: with it on the original elements and all array members become one new group named array-<group id>, an element already in a group refuses the array, with it off no group is made, a count of 2 to 1000 is accepted, and the group name is freed again when every member is deleted.",
+  "corpus": "fam_censussixtyone_tests.cpp: the Group and Associate option of Array run through 5 scripts of the element document, each line compared with the model's whole document state",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "every coordinate, number and measure compared with an absolute error of 1e-9 times the larger of 1 and the value (a 0.1 percent error in any formula term is caught); ids, counts, flags, names, group ids, undo depths and every refusal compared exactly, with the refusal message required to hold the named cause"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "with the option on, the originals and the members (count-1 copies at k times the vector) all hold one new group id and the group is named array- and its id"
+   },
+   {
+    "id": "c2",
+    "text": "with the option off the members are plain copies with no group and the group counter does not advance"
+   },
+   {
+    "id": "c3",
+    "text": "an element that is already in a group refuses the array with a message and nothing changes, also when other selected elements are free"
+   },
+   {
+    "id": "c4",
+    "text": "counts 2 and 1000 are accepted, 1 and 1001 refused with a message naming the count"
+   },
+   {
+    "id": "c5",
+    "text": "undo removes members and group together, and deleting every member frees the group (it is gone from the document)"
+   }
+  ],
+  "rest": "the reference application's own group, association and numbering behaviour of arrays",
+  "notes": "P2 census61 2026-12-31: test extra::FamCensusSixtyOneArrayGroupAndAssociate in dino8-kernel/tests/extra/fam_censussixtyone_tests.cpp, tables from tools/xo/family_harness/gen_censussixtyone.py (oracle: censussixtyone_model.py, a separately written Python model of the element kinds, the transforms by quaternion and reflection matrix and frame matrices, closed-form measures and an undo journal; traces compare the whole document after every script line); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the Group and Associate option of Array, remainder in open row D8-REVIT-SPLITB-6845"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-0889",
+  "split_id": "D8-REVIT-SPLITB-6846",
+  "test": "extra::FamCensusSixtyOneArrayConstrain",
+  "program": "revit",
+  "op": "the Constrain option of Array",
+  "statement": "Dino 8 offers a Constrain option on Array of its element document: with it on the vector between members is reduced to its component of largest size (x before y before z on equal sizes) so every member lies on one axis line through the original, with it off the vector is used whole.",
+  "corpus": "fam_censussixtyone_tests.cpp: the Constrain option of Array run through 3 scripts of the element document, each line compared with the model's whole document state",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "every coordinate, number and measure compared with an absolute error of 1e-9 times the larger of 1 and the value (a 0.1 percent error in any formula term is caught); ids, counts, flags, names, group ids, undo depths and every refusal compared exactly, with the refusal message required to hold the named cause"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "with constrain on, member k sits at k times the dominant-axis component for each axis dominant, negative dominant and ties"
+   },
+   {
+    "id": "c2",
+    "text": "with constrain off the members sit at k times the whole vector"
+   },
+   {
+    "id": "c3",
+    "text": "with constrain on the group option and the count rules still apply (grouped members, counts 2 and 1000 accepted, 1 refused)"
+   }
+  ],
+  "rest": "the reference application's own constraint behaviour on arrays and the options bar",
+  "notes": "P2 census61 2026-12-31: test extra::FamCensusSixtyOneArrayConstrain in dino8-kernel/tests/extra/fam_censussixtyone_tests.cpp, tables from tools/xo/family_harness/gen_censussixtyone.py (oracle: censussixtyone_model.py, a separately written Python model of the element kinds, the transforms by quaternion and reflection matrix and frame matrices, closed-form measures and an undo journal; traces compare the whole document after every script line); clauses c1, c2, c3 all asserted; narrowed to the Constrain option of Array, remainder in open row D8-REVIT-SPLITB-6846"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-0891",
+  "split_id": "D8-REVIT-SPLITB-6847",
+  "test": "extra::FamCensusSixtyOneScaleGraphical",
+  "program": "revit",
+  "op": "the mode Scale: Graphical of the element document",
+  "statement": "Dino 8 scales selected elements of its element document by a factor given by picks: the factor is the distance of the target point from the origin divided by the distance of the reference point from the origin; points scale about the origin, lengths and the measure follow (length x f, area x f^2, volume x f^3), a reference or target point equal to the origin, a pinned or position-less element or a result outside the model limit refuses with a message.",
+  "corpus": "fam_censussixtyone_tests.cpp: the mode Scale: Graphical of the element document run through 3 scripts of the element document, each line compared with the model's whole document state",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "every coordinate, number and measure compared with an absolute error of 1e-9 times the larger of 1 and the value (a 0.1 percent error in any formula term is caught); ids, counts, flags, names, group ids, undo depths and every refusal compared exactly, with the refusal message required to hold the named cause"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the factor is |target - origin| / |reference - origin| for picks on and off the axes, and every point of every selected element goes to origin + factor x (point - origin)"
+   },
+   {
+    "id": "c2",
+    "text": "lengths of the kinds (radius, height, thickness) and the measure scale with the factor to the power of the measure dimension (point 0, lengths 1, areas 2, volumes 3)"
+   },
+   {
+    "id": "c3",
+    "text": "refusals: reference or target equal to the origin, pinned element, no position, unknown id, result outside the model limit; message names the cause and nothing changes"
+   }
+  ],
+  "rest": "the reference application's own graphical scale interaction (pick order, view scaling), and the scaling of host and type parameters",
+  "notes": "P2 census61 2026-12-31: test extra::FamCensusSixtyOneScaleGraphical in dino8-kernel/tests/extra/fam_censussixtyone_tests.cpp, tables from tools/xo/family_harness/gen_censussixtyone.py (oracle: censussixtyone_model.py, a separately written Python model of the element kinds, the transforms by quaternion and reflection matrix and frame matrices, closed-form measures and an undo journal; traces compare the whole document after every script line); clauses c1, c2, c3 all asserted; narrowed to the mode Scale: Graphical of the element document, remainder in open row D8-REVIT-SPLITB-6847"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-0893",
+  "split_id": "D8-REVIT-SPLITB-6848",
+  "test": "extra::FamCensusSixtyOnePin",
+  "program": "revit",
+  "op": "the command Pin of the element document",
+  "statement": "Dino 8 pins selected elements of its element document so that they stay where they are: a pinned element refuses move, rotate, mirror, scale, align, offset in move mode and delete (the whole command, with a message naming the pin), while copy, array, clipboard copy, display displacement and pinning itself still work.",
+  "corpus": "fam_censussixtyone_tests.cpp: the command Pin of the element document run through 3 scripts of the element document, each line compared with the model's whole document state",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "every coordinate, number and measure compared with an absolute error of 1e-9 times the larger of 1 and the value (a 0.1 percent error in any formula term is caught); ids, counts, flags, names, group ids, undo depths and every refusal compared exactly, with the refusal message required to hold the named cause"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "after pin, each of move, rotate, mirror, scale, align, offset-move and delete refuses with a message saying the element is pinned and changes nothing, also when other selected elements are free"
+   },
+   {
+    "id": "c2",
+    "text": "a pinned element can still be copied (the copy is free), arrayed, copied to the clipboard and given a display displacement"
+   },
+   {
+    "id": "c3",
+    "text": "pinning an element that is already pinned adds no undo step, pinning an unknown id refuses, and undo of a pin makes the element movable again"
+   }
+  ],
+  "rest": "the reference application's own pin symbol, its warnings and the elements it pins automatically",
+  "notes": "P2 census61 2026-12-31: test extra::FamCensusSixtyOnePin in dino8-kernel/tests/extra/fam_censussixtyone_tests.cpp, tables from tools/xo/family_harness/gen_censussixtyone.py (oracle: censussixtyone_model.py, a separately written Python model of the element kinds, the transforms by quaternion and reflection matrix and frame matrices, closed-form measures and an undo journal; traces compare the whole document after every script line); clauses c1, c2, c3 all asserted; narrowed to the command Pin of the element document, remainder in open row D8-REVIT-SPLITB-6848"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-0894",
+  "split_id": "D8-REVIT-SPLITB-6849",
+  "test": "extra::FamCensusSixtyOneUnpin",
+  "program": "revit",
+  "op": "the command Unpin of the element document",
+  "statement": "Dino 8 unpins selected elements of its element document so that edits are allowed again: after unpin, move, rotate, mirror, scale, align, offset and delete work on them, unpinning an element that is not pinned adds no undo step, an unknown id refuses, and undo of an unpin pins it again.",
+  "corpus": "fam_censussixtyone_tests.cpp: the command Unpin of the element document run through 3 scripts of the element document, each line compared with the model's whole document state",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "every coordinate, number and measure compared with an absolute error of 1e-9 times the larger of 1 and the value (a 0.1 percent error in any formula term is caught); ids, counts, flags, names, group ids, undo depths and every refusal compared exactly, with the refusal message required to hold the named cause"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "after unpin each of move, rotate, mirror, scale, align, offset-move and delete works on the formerly pinned element"
+   },
+   {
+    "id": "c2",
+    "text": "unpinning an element that is not pinned adds no undo step, an unknown id and an empty selection are refused with a message, and only the named elements are released"
+   },
+   {
+    "id": "c3",
+    "text": "undo of an unpin pins the element again and redo releases it"
+   }
+  ],
+  "rest": "the reference application's own unpin warnings and its behaviour for elements pinned by other commands",
+  "notes": "P2 census61 2026-12-31: test extra::FamCensusSixtyOneUnpin in dino8-kernel/tests/extra/fam_censussixtyone_tests.cpp, tables from tools/xo/family_harness/gen_censussixtyone.py (oracle: censussixtyone_model.py, a separately written Python model of the element kinds, the transforms by quaternion and reflection matrix and frame matrices, closed-form measures and an undo journal; traces compare the whole document after every script line); clauses c1, c2, c3 all asserted; narrowed to the command Unpin of the element document, remainder in open row D8-REVIT-SPLITB-6849"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-0895",
+  "split_id": "D8-REVIT-SPLITB-6850",
+  "test": "extra::FamCensusSixtyOneDelete",
+  "program": "revit",
+  "op": "the command Delete of the element document",
+  "statement": "Dino 8 deletes the selected elements of its element document in one step: unknown ids, pinned elements and an empty selection refuse the whole delete with a message, a level used by a remaining wall refuses with a message naming the user while the same level goes with its wall in one delete, ids are never reused after a delete, and undo restores the elements with their ids.",
+  "corpus": "fam_censussixtyone_tests.cpp: the command Delete of the element document run through 4 scripts of the element document, each line compared with the model's whole document state",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "every coordinate, number and measure compared with an absolute error of 1e-9 times the larger of 1 and the value (a 0.1 percent error in any formula term is caught); ids, counts, flags, names, group ids, undo depths and every refusal compared exactly, with the refusal message required to hold the named cause"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the selected elements are removed (duplicate ids counted once), the others stay, and the next created id continues after the highest id ever used"
+   },
+   {
+    "id": "c2",
+    "text": "an unknown id, a pinned element or an empty selection refuses the whole delete with a message and nothing is removed"
+   },
+   {
+    "id": "c3",
+    "text": "a level used by a wall refuses while the wall stays, and deleting wall and level together succeeds"
+   },
+   {
+    "id": "c4",
+    "text": "undo restores the removed elements with their ids and values, redo removes them again, and a group left without members disappears from the document"
+   }
+  ],
+  "rest": "what the Delete command does in the application (dependents, hosted elements, warnings and the clipboard), and the reference application's own results",
+  "notes": "P2 census61 2026-12-31: test extra::FamCensusSixtyOneDelete in dino8-kernel/tests/extra/fam_censussixtyone_tests.cpp, tables from tools/xo/family_harness/gen_censussixtyone.py (oracle: censussixtyone_model.py, a separately written Python model of the element kinds, the transforms by quaternion and reflection matrix and frame matrices, closed-form measures and an undo journal; traces compare the whole document after every script line); clauses c1, c2, c3, c4 all asserted; narrowed to the command Delete of the element document, remainder in open row D8-REVIT-SPLITB-6850"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-1544",
+  "split_id": "D8-REVIT-SPLITB-6851",
+  "test": "extra::FamCensusSixtyOnePointByCartesianCoordinates",
+  "program": "revit",
+  "op": "the element kind point of the element document (arguments at)",
+  "statement": "Dino 8 creates a point from Cartesian coordinates as the element kind point of its element document from the arguments (at): it takes only arguments inside the declared domains, refuses every other with a message that names the kind rule or the argument and leaves the document unchanged, derives zero (no measure) in closed form, undoes and redoes the creation as one step and saves and reloads it.",
+  "corpus": "fam_censussixtyone_tests.cpp: the element kind point of the element document (arguments at) run through 10 scripts of the element document, each line compared with the model's whole document state",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "every coordinate, number and measure compared with an absolute error of 1e-9 times the larger of 1 and the value (a 0.1 percent error in any formula term is caught); ids, counts, flags, names, group ids, undo depths and every refusal compared exactly, with the refusal message required to hold the named cause"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "creating the kind with arguments inside its declared domains (both ends of every range included) adds one element holding the given points and numbers and the closed-form measure (zero (no measure)), takes the next free id and adds one undo step"
+   },
+   {
+    "id": "c2",
+    "text": "every argument outside its domain (wrong form, out of range, a rule between arguments broken) is refused with a message naming the kind rule or the argument, and the document, the ids and the undo list stay as they were"
+   },
+   {
+    "id": "c3",
+    "text": "undo removes the new element and the next create reuses its id, redo brings it back with the same id, and redo reports false at the end of the list"
+   },
+   {
+    "id": "c4",
+    "text": "saved as text and loaded back, the document holds the same element and measure, with an empty undo and redo list"
+   },
+   {
+    "id": "c5",
+    "text": "text loaded back with a fault (wrong header, missing counter or project line, element id not below the counter, repeated id, unknown kind, bad flag, a group or reference that does not exist, a wrong count, an unknown line) is refused with a message and the document and its undo list stay as they were, while blank lines in good text are ignored"
+   },
+   {
+    "id": "c6",
+    "text": "scaling the element about a point by a factor above 0 moves its points to origin + factor x (point - origin) and multiplies its length arguments by the factor and its measure by the factor to the power 0 (no scaling of the measure), and undo and redo walk the scale steps"
+   }
+  ],
+  "rest": "what Point.ByCartesianCoordinates does in the application (its own geometry, host rules, family types and parameters), the reference application's own argument checks and results, and its own file format",
+  "notes": "P2 census61 2026-12-31: test extra::FamCensusSixtyOnePointByCartesianCoordinates in dino8-kernel/tests/extra/fam_censussixtyone_tests.cpp, tables from tools/xo/family_harness/gen_censussixtyone.py (oracle: censussixtyone_model.py, a separately written Python model of the element kinds, the transforms by quaternion and reflection matrix and frame matrices, closed-form measures and an undo journal; traces compare the whole document after every script line); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the element kind point of the element document (arguments at), remainder in open row D8-REVIT-SPLITB-6851"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-1554",
+  "split_id": "D8-REVIT-SPLITB-6852",
+  "test": "extra::FamCensusSixtyOneLineByStartPointEndPoint",
+  "program": "revit",
+  "op": "the element kind line of the element document (arguments a, b)",
+  "statement": "Dino 8 creates a line between two points as the element kind line of its element document from the arguments (a, b): it takes only arguments inside the declared domains, refuses every other with a message that names the kind rule or the argument and leaves the document unchanged, derives the length in closed form, undoes and redoes the creation as one step and saves and reloads it.",
+  "corpus": "fam_censussixtyone_tests.cpp: the element kind line of the element document (arguments a, b) run through 8 scripts of the element document, each line compared with the model's whole document state",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "every coordinate, number and measure compared with an absolute error of 1e-9 times the larger of 1 and the value (a 0.1 percent error in any formula term is caught); ids, counts, flags, names, group ids, undo depths and every refusal compared exactly, with the refusal message required to hold the named cause"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "creating the kind with arguments inside its declared domains (both ends of every range included) adds one element holding the given points and numbers and the closed-form measure (the length), takes the next free id and adds one undo step"
+   },
+   {
+    "id": "c2",
+    "text": "every argument outside its domain (wrong form, out of range, a rule between arguments broken) is refused with a message naming the kind rule or the argument, and the document, the ids and the undo list stay as they were"
+   },
+   {
+    "id": "c3",
+    "text": "undo removes the new element and the next create reuses its id, redo brings it back with the same id, and redo reports false at the end of the list"
+   },
+   {
+    "id": "c4",
+    "text": "saved as text and loaded back, the document holds the same element and measure, with an empty undo and redo list"
+   },
+   {
+    "id": "c5",
+    "text": "text loaded back with a fault (wrong header, missing counter or project line, element id not below the counter, repeated id, unknown kind, bad flag, a group or reference that does not exist, a wrong count, an unknown line) is refused with a message and the document and its undo list stay as they were, while blank lines in good text are ignored"
+   },
+   {
+    "id": "c6",
+    "text": "scaling the element about a point by a factor above 0 moves its points to origin + factor x (point - origin) and multiplies its length arguments by the factor and its measure by the factor to the power 1 (a length), and undo and redo walk the scale steps"
+   }
+  ],
+  "rest": "what Line.ByStartPointEndPoint does in the application (its own geometry, host rules, family types and parameters), the reference application's own argument checks and results, and its own file format",
+  "notes": "P2 census61 2026-12-31: test extra::FamCensusSixtyOneLineByStartPointEndPoint in dino8-kernel/tests/extra/fam_censussixtyone_tests.cpp, tables from tools/xo/family_harness/gen_censussixtyone.py (oracle: censussixtyone_model.py, a separately written Python model of the element kinds, the transforms by quaternion and reflection matrix and frame matrices, closed-form measures and an undo journal; traces compare the whole document after every script line); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the element kind line of the element document (arguments a, b), remainder in open row D8-REVIT-SPLITB-6852"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-1561",
+  "split_id": "D8-REVIT-SPLITB-6853",
+  "test": "extra::FamCensusSixtyOneArcByCenterPointRadiusAngle",
+  "program": "revit",
+  "op": "the element kind arc_sweep of the element document (arguments centre, radius, start, sweep)",
+  "statement": "Dino 8 creates an arc from a centre, a radius, a start and a sweep angle as the element kind arc_sweep of its element document from the arguments (centre, radius, start, sweep): it takes only arguments inside the declared domains, refuses every other with a message that names the kind rule or the argument and leaves the document unchanged, derives the arc length r x |sweep| in radians in closed form, undoes and redoes the creation as one step and saves and reloads it.",
+  "corpus": "fam_censussixtyone_tests.cpp: the element kind arc_sweep of the element document (arguments centre, radius, start, sweep) run through 10 scripts of the element document, each line compared with the model's whole document state",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "every coordinate, number and measure compared with an absolute error of 1e-9 times the larger of 1 and the value (a 0.1 percent error in any formula term is caught); ids, counts, flags, names, group ids, undo depths and every refusal compared exactly, with the refusal message required to hold the named cause"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "creating the kind with arguments inside its declared domains (both ends of every range included) adds one element holding the given points and numbers and the closed-form measure (the arc length r x |sweep| in radians), takes the next free id and adds one undo step"
+   },
+   {
+    "id": "c2",
+    "text": "every argument outside its domain (wrong form, out of range, a rule between arguments broken) is refused with a message naming the kind rule or the argument, and the document, the ids and the undo list stay as they were"
+   },
+   {
+    "id": "c3",
+    "text": "undo removes the new element and the next create reuses its id, redo brings it back with the same id, and redo reports false at the end of the list"
+   },
+   {
+    "id": "c4",
+    "text": "saved as text and loaded back, the document holds the same element and measure, with an empty undo and redo list"
+   },
+   {
+    "id": "c5",
+    "text": "text loaded back with a fault (wrong header, missing counter or project line, element id not below the counter, repeated id, unknown kind, bad flag, a group or reference that does not exist, a wrong count, an unknown line) is refused with a message and the document and its undo list stay as they were, while blank lines in good text are ignored"
+   },
+   {
+    "id": "c6",
+    "text": "scaling the element about a point by a factor above 0 moves its points to origin + factor x (point - origin) and multiplies its length arguments by the factor and its measure by the factor to the power 1 (a length), and undo and redo walk the scale steps"
+   }
+  ],
+  "rest": "what Arc.ByCenterPointRadiusAngle does in the application (its own geometry, host rules, family types and parameters), the reference application's own argument checks and results, and its own file format",
+  "notes": "P2 census61 2026-12-31: test extra::FamCensusSixtyOneArcByCenterPointRadiusAngle in dino8-kernel/tests/extra/fam_censussixtyone_tests.cpp, tables from tools/xo/family_harness/gen_censussixtyone.py (oracle: censussixtyone_model.py, a separately written Python model of the element kinds, the transforms by quaternion and reflection matrix and frame matrices, closed-form measures and an undo journal; traces compare the whole document after every script line); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the element kind arc_sweep of the element document (arguments centre, radius, start, sweep), remainder in open row D8-REVIT-SPLITB-6853"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-1564",
+  "split_id": "D8-REVIT-SPLITB-6854",
+  "test": "extra::FamCensusSixtyOneCircleByCenterPointRadius",
+  "program": "revit",
+  "op": "the element kind circle of the element document (arguments centre, radius)",
+  "statement": "Dino 8 creates a circle from a centre and a radius as the element kind circle of its element document from the arguments (centre, radius): it takes only arguments inside the declared domains, refuses every other with a message that names the kind rule or the argument and leaves the document unchanged, derives the circumference 2 pi r in closed form, undoes and redoes the creation as one step and saves and reloads it.",
+  "corpus": "fam_censussixtyone_tests.cpp: the element kind circle of the element document (arguments centre, radius) run through 7 scripts of the element document, each line compared with the model's whole document state",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "every coordinate, number and measure compared with an absolute error of 1e-9 times the larger of 1 and the value (a 0.1 percent error in any formula term is caught); ids, counts, flags, names, group ids, undo depths and every refusal compared exactly, with the refusal message required to hold the named cause"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "creating the kind with arguments inside its declared domains (both ends of every range included) adds one element holding the given points and numbers and the closed-form measure (the circumference 2 pi r), takes the next free id and adds one undo step"
+   },
+   {
+    "id": "c2",
+    "text": "every argument outside its domain (wrong form, out of range, a rule between arguments broken) is refused with a message naming the kind rule or the argument, and the document, the ids and the undo list stay as they were"
+   },
+   {
+    "id": "c3",
+    "text": "undo removes the new element and the next create reuses its id, redo brings it back with the same id, and redo reports false at the end of the list"
+   },
+   {
+    "id": "c4",
+    "text": "saved as text and loaded back, the document holds the same element and measure, with an empty undo and redo list"
+   },
+   {
+    "id": "c5",
+    "text": "text loaded back with a fault (wrong header, missing counter or project line, element id not below the counter, repeated id, unknown kind, bad flag, a group or reference that does not exist, a wrong count, an unknown line) is refused with a message and the document and its undo list stay as they were, while blank lines in good text are ignored"
+   },
+   {
+    "id": "c6",
+    "text": "scaling the element about a point by a factor above 0 moves its points to origin + factor x (point - origin) and multiplies its length arguments by the factor and its measure by the factor to the power 1 (a length), and undo and redo walk the scale steps"
+   }
+  ],
+  "rest": "what Circle.ByCenterPointRadius does in the application (its own geometry, host rules, family types and parameters), the reference application's own argument checks and results, and its own file format",
+  "notes": "P2 census61 2026-12-31: test extra::FamCensusSixtyOneCircleByCenterPointRadius in dino8-kernel/tests/extra/fam_censussixtyone_tests.cpp, tables from tools/xo/family_harness/gen_censussixtyone.py (oracle: censussixtyone_model.py, a separately written Python model of the element kinds, the transforms by quaternion and reflection matrix and frame matrices, closed-form measures and an undo journal; traces compare the whole document after every script line); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the element kind circle of the element document (arguments centre, radius), remainder in open row D8-REVIT-SPLITB-6854"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-1566",
+  "split_id": "D8-REVIT-SPLITB-6855",
+  "test": "extra::FamCensusSixtyOneCircleByThreePoints",
+  "program": "revit",
+  "op": "the element kind circle_three of the element document (arguments a, b, c)",
+  "statement": "Dino 8 creates a circle through three points as the element kind circle_three of its element document from the arguments (a, b, c): it takes only arguments inside the declared domains, refuses every other with a message that names the kind rule or the argument and leaves the document unchanged, derives the circumradius (sine rule) in closed form, undoes and redoes the creation as one step and saves and reloads it.",
+  "corpus": "fam_censussixtyone_tests.cpp: the element kind circle_three of the element document (arguments a, b, c) run through 8 scripts of the element document, each line compared with the model's whole document state",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "every coordinate, number and measure compared with an absolute error of 1e-9 times the larger of 1 and the value (a 0.1 percent error in any formula term is caught); ids, counts, flags, names, group ids, undo depths and every refusal compared exactly, with the refusal message required to hold the named cause"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "creating the kind with arguments inside its declared domains (both ends of every range included) adds one element holding the given points and numbers and the closed-form measure (the circumradius (sine rule)), takes the next free id and adds one undo step"
+   },
+   {
+    "id": "c2",
+    "text": "every argument outside its domain (wrong form, out of range, a rule between arguments broken) is refused with a message naming the kind rule or the argument, and the document, the ids and the undo list stay as they were"
+   },
+   {
+    "id": "c3",
+    "text": "undo removes the new element and the next create reuses its id, redo brings it back with the same id, and redo reports false at the end of the list"
+   },
+   {
+    "id": "c4",
+    "text": "saved as text and loaded back, the document holds the same element and measure, with an empty undo and redo list"
+   },
+   {
+    "id": "c5",
+    "text": "text loaded back with a fault (wrong header, missing counter or project line, element id not below the counter, repeated id, unknown kind, bad flag, a group or reference that does not exist, a wrong count, an unknown line) is refused with a message and the document and its undo list stay as they were, while blank lines in good text are ignored"
+   },
+   {
+    "id": "c6",
+    "text": "scaling the element about a point by a factor above 0 moves its points to origin + factor x (point - origin) and multiplies its length arguments by the factor and its measure by the factor to the power 1 (a length), and undo and redo walk the scale steps"
+   }
+  ],
+  "rest": "what Circle.ByThreePoints does in the application (its own geometry, host rules, family types and parameters), the reference application's own argument checks and results, and its own file format",
+  "notes": "P2 census61 2026-12-31: test extra::FamCensusSixtyOneCircleByThreePoints in dino8-kernel/tests/extra/fam_censussixtyone_tests.cpp, tables from tools/xo/family_harness/gen_censussixtyone.py (oracle: censussixtyone_model.py, a separately written Python model of the element kinds, the transforms by quaternion and reflection matrix and frame matrices, closed-form measures and an undo journal; traces compare the whole document after every script line); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the element kind circle_three of the element document (arguments a, b, c), remainder in open row D8-REVIT-SPLITB-6855"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-1575",
+  "split_id": "D8-REVIT-SPLITB-6856",
+  "test": "extra::FamCensusSixtyOnePolyCurveByPoints",
+  "program": "revit",
+  "op": "the element kind polycurve of the element document (arguments points)",
+  "statement": "Dino 8 creates a chain of straight segments through points as the element kind polycurve of its element document from the arguments (points): it takes only arguments inside the declared domains, refuses every other with a message that names the kind rule or the argument and leaves the document unchanged, derives the summed segment lengths in closed form, undoes and redoes the creation as one step and saves and reloads it.",
+  "corpus": "fam_censussixtyone_tests.cpp: the element kind polycurve of the element document (arguments points) run through 11 scripts of the element document, each line compared with the model's whole document state",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "every coordinate, number and measure compared with an absolute error of 1e-9 times the larger of 1 and the value (a 0.1 percent error in any formula term is caught); ids, counts, flags, names, group ids, undo depths and every refusal compared exactly, with the refusal message required to hold the named cause"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "creating the kind with arguments inside its declared domains (both ends of every range included) adds one element holding the given points and numbers and the closed-form measure (the summed segment lengths), takes the next free id and adds one undo step"
+   },
+   {
+    "id": "c2",
+    "text": "every argument outside its domain (wrong form, out of range, a rule between arguments broken) is refused with a message naming the kind rule or the argument, and the document, the ids and the undo list stay as they were"
+   },
+   {
+    "id": "c3",
+    "text": "undo removes the new element and the next create reuses its id, redo brings it back with the same id, and redo reports false at the end of the list"
+   },
+   {
+    "id": "c4",
+    "text": "saved as text and loaded back, the document holds the same element and measure, with an empty undo and redo list"
+   },
+   {
+    "id": "c5",
+    "text": "text loaded back with a fault (wrong header, missing counter or project line, element id not below the counter, repeated id, unknown kind, bad flag, a group or reference that does not exist, a wrong count, an unknown line) is refused with a message and the document and its undo list stay as they were, while blank lines in good text are ignored"
+   },
+   {
+    "id": "c6",
+    "text": "scaling the element about a point by a factor above 0 moves its points to origin + factor x (point - origin) and multiplies its length arguments by the factor and its measure by the factor to the power 1 (a length), and undo and redo walk the scale steps"
+   }
+  ],
+  "rest": "what PolyCurve.ByPoints does in the application (its own geometry, host rules, family types and parameters), the reference application's own argument checks and results, and its own file format",
+  "notes": "P2 census61 2026-12-31: test extra::FamCensusSixtyOnePolyCurveByPoints in dino8-kernel/tests/extra/fam_censussixtyone_tests.cpp, tables from tools/xo/family_harness/gen_censussixtyone.py (oracle: censussixtyone_model.py, a separately written Python model of the element kinds, the transforms by quaternion and reflection matrix and frame matrices, closed-form measures and an undo journal; traces compare the whole document after every script line); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the element kind polycurve of the element document (arguments points), remainder in open row D8-REVIT-SPLITB-6856"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-1580",
+  "split_id": "D8-REVIT-SPLITB-6857",
+  "test": "extra::FamCensusSixtyOnePolygonRegularPolygon",
+  "program": "revit",
+  "op": "the element kind polygon_regular of the element document (arguments centre, radius, count)",
+  "statement": "Dino 8 creates a regular polygon from a centre, a corner radius and a corner count as the element kind polygon_regular of its element document from the arguments (centre, radius, count): it takes only arguments inside the declared domains, refuses every other with a message that names the kind rule or the argument and leaves the document unchanged, derives the area from the corner points in closed form, undoes and redoes the creation as one step and saves and reloads it.",
+  "corpus": "fam_censussixtyone_tests.cpp: the element kind polygon_regular of the element document (arguments centre, radius, count) run through 9 scripts of the element document, each line compared with the model's whole document state",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "every coordinate, number and measure compared with an absolute error of 1e-9 times the larger of 1 and the value (a 0.1 percent error in any formula term is caught); ids, counts, flags, names, group ids, undo depths and every refusal compared exactly, with the refusal message required to hold the named cause"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "creating the kind with arguments inside its declared domains (both ends of every range included) adds one element holding the given points and numbers and the closed-form measure (the area from the corner points), takes the next free id and adds one undo step"
+   },
+   {
+    "id": "c2",
+    "text": "every argument outside its domain (wrong form, out of range, a rule between arguments broken) is refused with a message naming the kind rule or the argument, and the document, the ids and the undo list stay as they were"
+   },
+   {
+    "id": "c3",
+    "text": "undo removes the new element and the next create reuses its id, redo brings it back with the same id, and redo reports false at the end of the list"
+   },
+   {
+    "id": "c4",
+    "text": "saved as text and loaded back, the document holds the same element and measure, with an empty undo and redo list"
+   },
+   {
+    "id": "c5",
+    "text": "text loaded back with a fault (wrong header, missing counter or project line, element id not below the counter, repeated id, unknown kind, bad flag, a group or reference that does not exist, a wrong count, an unknown line) is refused with a message and the document and its undo list stay as they were, while blank lines in good text are ignored"
+   },
+   {
+    "id": "c6",
+    "text": "scaling the element about a point by a factor above 0 moves its points to origin + factor x (point - origin) and multiplies its length arguments by the factor and its measure by the factor to the power 2 (an area), and undo and redo walk the scale steps"
+   }
+  ],
+  "rest": "what Polygon.RegularPolygon does in the application (its own geometry, host rules, family types and parameters), the reference application's own argument checks and results, and its own file format",
+  "notes": "P2 census61 2026-12-31: test extra::FamCensusSixtyOnePolygonRegularPolygon in dino8-kernel/tests/extra/fam_censussixtyone_tests.cpp, tables from tools/xo/family_harness/gen_censussixtyone.py (oracle: censussixtyone_model.py, a separately written Python model of the element kinds, the transforms by quaternion and reflection matrix and frame matrices, closed-form measures and an undo journal; traces compare the whole document after every script line); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the element kind polygon_regular of the element document (arguments centre, radius, count), remainder in open row D8-REVIT-SPLITB-6857"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-1582",
+  "split_id": "D8-REVIT-SPLITB-6858",
+  "test": "extra::FamCensusSixtyOneRectangleByCornerPoints",
+  "program": "revit",
+  "op": "the element kind rectangle of the element document (arguments a, b)",
+  "statement": "Dino 8 creates a plan rectangle from two opposite corners at one height as the element kind rectangle of its element document from the arguments (a, b): it takes only arguments inside the declared domains, refuses every other with a message that names the kind rule or the argument and leaves the document unchanged, derives the area in closed form, undoes and redoes the creation as one step and saves and reloads it.",
+  "corpus": "fam_censussixtyone_tests.cpp: the element kind rectangle of the element document (arguments a, b) run through 10 scripts of the element document, each line compared with the model's whole document state",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "every coordinate, number and measure compared with an absolute error of 1e-9 times the larger of 1 and the value (a 0.1 percent error in any formula term is caught); ids, counts, flags, names, group ids, undo depths and every refusal compared exactly, with the refusal message required to hold the named cause"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "creating the kind with arguments inside its declared domains (both ends of every range included) adds one element holding the given points and numbers and the closed-form measure (the area), takes the next free id and adds one undo step"
+   },
+   {
+    "id": "c2",
+    "text": "every argument outside its domain (wrong form, out of range, a rule between arguments broken) is refused with a message naming the kind rule or the argument, and the document, the ids and the undo list stay as they were"
+   },
+   {
+    "id": "c3",
+    "text": "undo removes the new element and the next create reuses its id, redo brings it back with the same id, and redo reports false at the end of the list"
+   },
+   {
+    "id": "c4",
+    "text": "saved as text and loaded back, the document holds the same element and measure, with an empty undo and redo list"
+   },
+   {
+    "id": "c5",
+    "text": "text loaded back with a fault (wrong header, missing counter or project line, element id not below the counter, repeated id, unknown kind, bad flag, a group or reference that does not exist, a wrong count, an unknown line) is refused with a message and the document and its undo list stay as they were, while blank lines in good text are ignored"
+   },
+   {
+    "id": "c6",
+    "text": "scaling the element about a point by a factor above 0 moves its points to origin + factor x (point - origin) and multiplies its length arguments by the factor and its measure by the factor to the power 2 (an area), and undo and redo walk the scale steps"
+   }
+  ],
+  "rest": "what Rectangle.ByCornerPoints does in the application (its own geometry, host rules, family types and parameters), the reference application's own argument checks and results, and its own file format",
+  "notes": "P2 census61 2026-12-31: test extra::FamCensusSixtyOneRectangleByCornerPoints in dino8-kernel/tests/extra/fam_censussixtyone_tests.cpp, tables from tools/xo/family_harness/gen_censussixtyone.py (oracle: censussixtyone_model.py, a separately written Python model of the element kinds, the transforms by quaternion and reflection matrix and frame matrices, closed-form measures and an undo journal; traces compare the whole document after every script line); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the element kind rectangle of the element document (arguments a, b), remainder in open row D8-REVIT-SPLITB-6858"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-1642",
+  "split_id": "D8-REVIT-SPLITB-6859",
+  "test": "extra::FamCensusSixtyOneCuboidByLengths",
+  "program": "revit",
+  "op": "the element kind cuboid of the element document (arguments origin, lx, ly, lz)",
+  "statement": "Dino 8 creates a cuboid from a corner and three lengths as the element kind cuboid of its element document from the arguments (origin, lx, ly, lz): it takes only arguments inside the declared domains, refuses every other with a message that names the kind rule or the argument and leaves the document unchanged, derives lx x ly x lz in closed form, undoes and redoes the creation as one step and saves and reloads it.",
+  "corpus": "fam_censussixtyone_tests.cpp: the element kind cuboid of the element document (arguments origin, lx, ly, lz) run through 8 scripts of the element document, each line compared with the model's whole document state",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "every coordinate, number and measure compared with an absolute error of 1e-9 times the larger of 1 and the value (a 0.1 percent error in any formula term is caught); ids, counts, flags, names, group ids, undo depths and every refusal compared exactly, with the refusal message required to hold the named cause"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "creating the kind with arguments inside its declared domains (both ends of every range included) adds one element holding the given points and numbers and the closed-form measure (lx x ly x lz), takes the next free id and adds one undo step"
+   },
+   {
+    "id": "c2",
+    "text": "every argument outside its domain (wrong form, out of range, a rule between arguments broken) is refused with a message naming the kind rule or the argument, and the document, the ids and the undo list stay as they were"
+   },
+   {
+    "id": "c3",
+    "text": "undo removes the new element and the next create reuses its id, redo brings it back with the same id, and redo reports false at the end of the list"
+   },
+   {
+    "id": "c4",
+    "text": "saved as text and loaded back, the document holds the same element and measure, with an empty undo and redo list"
+   },
+   {
+    "id": "c5",
+    "text": "text loaded back with a fault (wrong header, missing counter or project line, element id not below the counter, repeated id, unknown kind, bad flag, a group or reference that does not exist, a wrong count, an unknown line) is refused with a message and the document and its undo list stay as they were, while blank lines in good text are ignored"
+   },
+   {
+    "id": "c6",
+    "text": "scaling the element about a point by a factor above 0 moves its points to origin + factor x (point - origin) and multiplies its length arguments by the factor and its measure by the factor to the power 3 (a volume), and undo and redo walk the scale steps"
+   }
+  ],
+  "rest": "what Cuboid.ByLengths does in the application (its own geometry, host rules, family types and parameters), the reference application's own argument checks and results, and its own file format",
+  "notes": "P2 census61 2026-12-31: test extra::FamCensusSixtyOneCuboidByLengths in dino8-kernel/tests/extra/fam_censussixtyone_tests.cpp, tables from tools/xo/family_harness/gen_censussixtyone.py (oracle: censussixtyone_model.py, a separately written Python model of the element kinds, the transforms by quaternion and reflection matrix and frame matrices, closed-form measures and an undo journal; traces compare the whole document after every script line); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the element kind cuboid of the element document (arguments origin, lx, ly, lz), remainder in open row D8-REVIT-SPLITB-6859"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-1643",
+  "split_id": "D8-REVIT-SPLITB-6860",
+  "test": "extra::FamCensusSixtyOneCuboidByCorners",
+  "program": "revit",
+  "op": "the element kind cuboid_corners of the element document (arguments a, b)",
+  "statement": "Dino 8 creates a cuboid from two opposite corners as the element kind cuboid_corners of its element document from the arguments (a, b): it takes only arguments inside the declared domains, refuses every other with a message that names the kind rule or the argument and leaves the document unchanged, derives the product of the three corner differences in closed form, undoes and redoes the creation as one step and saves and reloads it.",
+  "corpus": "fam_censussixtyone_tests.cpp: the element kind cuboid_corners of the element document (arguments a, b) run through 11 scripts of the element document, each line compared with the model's whole document state",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "every coordinate, number and measure compared with an absolute error of 1e-9 times the larger of 1 and the value (a 0.1 percent error in any formula term is caught); ids, counts, flags, names, group ids, undo depths and every refusal compared exactly, with the refusal message required to hold the named cause"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "creating the kind with arguments inside its declared domains (both ends of every range included) adds one element holding the given points and numbers and the closed-form measure (the product of the three corner differences), takes the next free id and adds one undo step"
+   },
+   {
+    "id": "c2",
+    "text": "every argument outside its domain (wrong form, out of range, a rule between arguments broken) is refused with a message naming the kind rule or the argument, and the document, the ids and the undo list stay as they were"
+   },
+   {
+    "id": "c3",
+    "text": "undo removes the new element and the next create reuses its id, redo brings it back with the same id, and redo reports false at the end of the list"
+   },
+   {
+    "id": "c4",
+    "text": "saved as text and loaded back, the document holds the same element and measure, with an empty undo and redo list"
+   },
+   {
+    "id": "c5",
+    "text": "text loaded back with a fault (wrong header, missing counter or project line, element id not below the counter, repeated id, unknown kind, bad flag, a group or reference that does not exist, a wrong count, an unknown line) is refused with a message and the document and its undo list stay as they were, while blank lines in good text are ignored"
+   },
+   {
+    "id": "c6",
+    "text": "scaling the element about a point by a factor above 0 moves its points to origin + factor x (point - origin) and multiplies its length arguments by the factor and its measure by the factor to the power 3 (a volume), and undo and redo walk the scale steps"
+   }
+  ],
+  "rest": "what Cuboid.ByCorners does in the application (its own geometry, host rules, family types and parameters), the reference application's own argument checks and results, and its own file format",
+  "notes": "P2 census61 2026-12-31: test extra::FamCensusSixtyOneCuboidByCorners in dino8-kernel/tests/extra/fam_censussixtyone_tests.cpp, tables from tools/xo/family_harness/gen_censussixtyone.py (oracle: censussixtyone_model.py, a separately written Python model of the element kinds, the transforms by quaternion and reflection matrix and frame matrices, closed-form measures and an undo journal; traces compare the whole document after every script line); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the element kind cuboid_corners of the element document (arguments a, b), remainder in open row D8-REVIT-SPLITB-6860"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-1644",
+  "split_id": "D8-REVIT-SPLITB-6861",
+  "test": "extra::FamCensusSixtyOneCylinderByRadiusHeight",
+  "program": "revit",
+  "op": "the element kind cylinder of the element document (arguments base, radius, height)",
+  "statement": "Dino 8 creates a cylinder from a base centre, a radius and a height as the element kind cylinder of its element document from the arguments (base, radius, height): it takes only arguments inside the declared domains, refuses every other with a message that names the kind rule or the argument and leaves the document unchanged, derives pi r^2 h in closed form, undoes and redoes the creation as one step and saves and reloads it.",
+  "corpus": "fam_censussixtyone_tests.cpp: the element kind cylinder of the element document (arguments base, radius, height) run through 7 scripts of the element document, each line compared with the model's whole document state",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "every coordinate, number and measure compared with an absolute error of 1e-9 times the larger of 1 and the value (a 0.1 percent error in any formula term is caught); ids, counts, flags, names, group ids, undo depths and every refusal compared exactly, with the refusal message required to hold the named cause"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "creating the kind with arguments inside its declared domains (both ends of every range included) adds one element holding the given points and numbers and the closed-form measure (pi r^2 h), takes the next free id and adds one undo step"
+   },
+   {
+    "id": "c2",
+    "text": "every argument outside its domain (wrong form, out of range, a rule between arguments broken) is refused with a message naming the kind rule or the argument, and the document, the ids and the undo list stay as they were"
+   },
+   {
+    "id": "c3",
+    "text": "undo removes the new element and the next create reuses its id, redo brings it back with the same id, and redo reports false at the end of the list"
+   },
+   {
+    "id": "c4",
+    "text": "saved as text and loaded back, the document holds the same element and measure, with an empty undo and redo list"
+   },
+   {
+    "id": "c5",
+    "text": "text loaded back with a fault (wrong header, missing counter or project line, element id not below the counter, repeated id, unknown kind, bad flag, a group or reference that does not exist, a wrong count, an unknown line) is refused with a message and the document and its undo list stay as they were, while blank lines in good text are ignored"
+   },
+   {
+    "id": "c6",
+    "text": "scaling the element about a point by a factor above 0 moves its points to origin + factor x (point - origin) and multiplies its length arguments by the factor and its measure by the factor to the power 3 (a volume), and undo and redo walk the scale steps"
+   }
+  ],
+  "rest": "what Cylinder.ByRadiusHeight does in the application (its own geometry, host rules, family types and parameters), the reference application's own argument checks and results, and its own file format",
+  "notes": "P2 census61 2026-12-31: test extra::FamCensusSixtyOneCylinderByRadiusHeight in dino8-kernel/tests/extra/fam_censussixtyone_tests.cpp, tables from tools/xo/family_harness/gen_censussixtyone.py (oracle: censussixtyone_model.py, a separately written Python model of the element kinds, the transforms by quaternion and reflection matrix and frame matrices, closed-form measures and an undo journal; traces compare the whole document after every script line); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the element kind cylinder of the element document (arguments base, radius, height), remainder in open row D8-REVIT-SPLITB-6861"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-1648",
+  "split_id": "D8-REVIT-SPLITB-6862",
+  "test": "extra::FamCensusSixtyOneSphereByCenterPointRadius",
+  "program": "revit",
+  "op": "the element kind sphere of the element document (arguments centre, radius)",
+  "statement": "Dino 8 creates a sphere from a centre and a radius as the element kind sphere of its element document from the arguments (centre, radius): it takes only arguments inside the declared domains, refuses every other with a message that names the kind rule or the argument and leaves the document unchanged, derives 4/3 pi r^3 in closed form, undoes and redoes the creation as one step and saves and reloads it.",
+  "corpus": "fam_censussixtyone_tests.cpp: the element kind sphere of the element document (arguments centre, radius) run through 7 scripts of the element document, each line compared with the model's whole document state",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "every coordinate, number and measure compared with an absolute error of 1e-9 times the larger of 1 and the value (a 0.1 percent error in any formula term is caught); ids, counts, flags, names, group ids, undo depths and every refusal compared exactly, with the refusal message required to hold the named cause"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "creating the kind with arguments inside its declared domains (both ends of every range included) adds one element holding the given points and numbers and the closed-form measure (4/3 pi r^3), takes the next free id and adds one undo step"
+   },
+   {
+    "id": "c2",
+    "text": "every argument outside its domain (wrong form, out of range, a rule between arguments broken) is refused with a message naming the kind rule or the argument, and the document, the ids and the undo list stay as they were"
+   },
+   {
+    "id": "c3",
+    "text": "undo removes the new element and the next create reuses its id, redo brings it back with the same id, and redo reports false at the end of the list"
+   },
+   {
+    "id": "c4",
+    "text": "saved as text and loaded back, the document holds the same element and measure, with an empty undo and redo list"
+   },
+   {
+    "id": "c5",
+    "text": "text loaded back with a fault (wrong header, missing counter or project line, element id not below the counter, repeated id, unknown kind, bad flag, a group or reference that does not exist, a wrong count, an unknown line) is refused with a message and the document and its undo list stay as they were, while blank lines in good text are ignored"
+   },
+   {
+    "id": "c6",
+    "text": "scaling the element about a point by a factor above 0 moves its points to origin + factor x (point - origin) and multiplies its length arguments by the factor and its measure by the factor to the power 3 (a volume), and undo and redo walk the scale steps"
+   }
+  ],
+  "rest": "what Sphere.ByCenterPointRadius does in the application (its own geometry, host rules, family types and parameters), the reference application's own argument checks and results, and its own file format",
+  "notes": "P2 census61 2026-12-31: test extra::FamCensusSixtyOneSphereByCenterPointRadius in dino8-kernel/tests/extra/fam_censussixtyone_tests.cpp, tables from tools/xo/family_harness/gen_censussixtyone.py (oracle: censussixtyone_model.py, a separately written Python model of the element kinds, the transforms by quaternion and reflection matrix and frame matrices, closed-form measures and an undo journal; traces compare the whole document after every script line); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the element kind sphere of the element document (arguments centre, radius), remainder in open row D8-REVIT-SPLITB-6862"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-1649",
+  "split_id": "D8-REVIT-SPLITB-6863",
+  "test": "extra::FamCensusSixtyOneGeometryTranslate",
+  "program": "revit",
+  "op": "the command Geometry.Translate on the element document",
+  "statement": "Dino 8 moves selected elements of its element document by a vector in three dimensions without limiting any axis: every point moves by the vector, the measures stay, a pinned or position-less element or a result outside the model limit refuses with a message, and undo restores the points.",
+  "corpus": "fam_censussixtyone_tests.cpp: the command Geometry.Translate on the element document run through 3 scripts of the element document, each line compared with the model's whole document state",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "every coordinate, number and measure compared with an absolute error of 1e-9 times the larger of 1 and the value (a 0.1 percent error in any formula term is caught); ids, counts, flags, names, group ids, undo depths and every refusal compared exactly, with the refusal message required to hold the named cause"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "every point of points, lines, solids, rectangles and polylines moves by a general three-dimensional vector (fractional, negative and large components) and the measures stay"
+   },
+   {
+    "id": "c2",
+    "text": "refusals: pinned, no position, unknown id, empty selection, vector or result outside the model limit"
+   },
+   {
+    "id": "c3",
+    "text": "undo restores and redo repeats the translation"
+   }
+  ],
+  "rest": "what the Geometry.Translate node does in the application (types of geometry it accepts, its input lists and its outputs)",
+  "notes": "P2 census61 2026-12-31: test extra::FamCensusSixtyOneGeometryTranslate in dino8-kernel/tests/extra/fam_censussixtyone_tests.cpp, tables from tools/xo/family_harness/gen_censussixtyone.py (oracle: censussixtyone_model.py, a separately written Python model of the element kinds, the transforms by quaternion and reflection matrix and frame matrices, closed-form measures and an undo journal; traces compare the whole document after every script line); clauses c1, c2, c3 all asserted; narrowed to the command Geometry.Translate on the element document, remainder in open row D8-REVIT-SPLITB-6863"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-1650",
+  "split_id": "D8-REVIT-SPLITB-6864",
+  "test": "extra::FamCensusSixtyOneGeometryRotate",
+  "program": "revit",
+  "op": "the command Geometry.Rotate on the element document",
+  "statement": "Dino 8 rotates selected elements of its element document about a line given by an origin and an axis direction by an angle in degrees from -360 to 360 (counter-clockwise seen from the tip of the axis), in place or as copies: points follow the rotation formula, distances between points and measures stay; a zero axis, an angle beyond 360 either way, a pinned or position-less element or a result outside the model limit refuses with a message.",
+  "corpus": "fam_censussixtyone_tests.cpp: the command Geometry.Rotate on the element document run through 4 scripts of the element document, each line compared with the model's whole document state",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "every coordinate, number and measure compared with an absolute error of 1e-9 times the larger of 1 and the value (a 0.1 percent error in any formula term is caught); ids, counts, flags, names, group ids, undo depths and every refusal compared exactly, with the refusal message required to hold the named cause"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "points turn about the z axis, a tilted axis and an off-origin axis by several angles (quarter turns, odd angles, negative angles, full turns) and agree with the quaternion rotation; measures stay"
+   },
+   {
+    "id": "c2",
+    "text": "copy mode keeps the originals and adds rotated copies with the next ids, unpinned, also for pinned originals"
+   },
+   {
+    "id": "c3",
+    "text": "angles of 360 and -360 are accepted and 360.5 and -361 refused with a message naming the angle; a zero axis is refused; the axis length does not matter"
+   },
+   {
+    "id": "c4",
+    "text": "refusals: pinned in place mode, no position, unknown id, result outside the model limit; undo restores"
+   }
+  ],
+  "rest": "what the Geometry.Rotate node does in the application (its input conventions and the geometry types it accepts)",
+  "notes": "P2 census61 2026-12-31: test extra::FamCensusSixtyOneGeometryRotate in dino8-kernel/tests/extra/fam_censussixtyone_tests.cpp, tables from tools/xo/family_harness/gen_censussixtyone.py (oracle: censussixtyone_model.py, a separately written Python model of the element kinds, the transforms by quaternion and reflection matrix and frame matrices, closed-form measures and an undo journal; traces compare the whole document after every script line); clauses c1, c2, c3, c4 all asserted; narrowed to the command Geometry.Rotate on the element document, remainder in open row D8-REVIT-SPLITB-6864"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-1651",
+  "split_id": "D8-REVIT-SPLITB-6865",
+  "test": "extra::FamCensusSixtyOneGeometryScale",
+  "program": "revit",
+  "op": "the command Geometry.Scale on the element document",
+  "statement": "Dino 8 scales selected elements of its element document about an origin by a typed factor above 0 and at most 1e6: points go to origin + factor x (point - origin), lengths and the measure follow (length x f, area x f^2, volume x f^3); a factor of 0 or below or above 1e6, a pinned or position-less element or a result outside the model limit refuses with a message; undo restores the elements.",
+  "corpus": "fam_censussixtyone_tests.cpp: the command Geometry.Scale on the element document run through 4 scripts of the element document, each line compared with the model's whole document state",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "every coordinate, number and measure compared with an absolute error of 1e-9 times the larger of 1 and the value (a 0.1 percent error in any formula term is caught); ids, counts, flags, names, group ids, undo depths and every refusal compared exactly, with the refusal message required to hold the named cause"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "points and lengths scale about several origins for factors below and above 1 and the measure follows the dimension power, for points, lines, areas and volumes together"
+   },
+   {
+    "id": "c2",
+    "text": "factors 1e6 (accepted when the result fits) and 0, -1 and 1000001 (refused with a message naming the factor)"
+   },
+   {
+    "id": "c3",
+    "text": "refusals: pinned, no position, unknown id, empty selection, result outside the model limit"
+   },
+   {
+    "id": "c4",
+    "text": "undo restores the points, lengths and measure and redo scales again"
+   }
+  ],
+  "rest": "what the Geometry.Scale node does in the application (non-uniform scaling, scaling of solids and surfaces, the node's own types)",
+  "notes": "P2 census61 2026-12-31: test extra::FamCensusSixtyOneGeometryScale in dino8-kernel/tests/extra/fam_censussixtyone_tests.cpp, tables from tools/xo/family_harness/gen_censussixtyone.py (oracle: censussixtyone_model.py, a separately written Python model of the element kinds, the transforms by quaternion and reflection matrix and frame matrices, closed-form measures and an undo journal; traces compare the whole document after every script line); clauses c1, c2, c3, c4 all asserted; narrowed to the command Geometry.Scale on the element document, remainder in open row D8-REVIT-SPLITB-6865"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-1652",
+  "split_id": "D8-REVIT-SPLITB-6866",
+  "test": "extra::FamCensusSixtyOneGeometryMirror",
+  "program": "revit",
+  "op": "the command Geometry.Mirror on the element document",
+  "statement": "Dino 8 mirrors selected elements of its element document across a plane given by a point and a normal (any nonzero length), in place or as copies: each point goes to point - 2 ((point - plane point) . unit normal) unit normal, distances and measures stay; a zero normal, a pinned or position-less element or a result outside the model limit refuses with a message.",
+  "corpus": "fam_censussixtyone_tests.cpp: the command Geometry.Mirror on the element document run through 3 scripts of the element document, each line compared with the model's whole document state",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "every coordinate, number and measure compared with an absolute error of 1e-9 times the larger of 1 and the value (a 0.1 percent error in any formula term is caught); ids, counts, flags, names, group ids, undo depths and every refusal compared exactly, with the refusal message required to hold the named cause"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "points mirror across the axis planes, an off-origin plane and a tilted plane, and agree with the reflection matrix; points on the plane stay; the normal's length and sign do not matter"
+   },
+   {
+    "id": "c2",
+    "text": "copy mode keeps the originals and adds mirrored copies with the next ids, unpinned, also for pinned originals"
+   },
+   {
+    "id": "c3",
+    "text": "a zero normal is refused with a message; refusals: pinned in place mode, no position, unknown id, result outside the model limit; undo restores"
+   }
+  ],
+  "rest": "what the Geometry.Mirror node does in the application (plane types, orientation of mirrored solids)",
+  "notes": "P2 census61 2026-12-31: test extra::FamCensusSixtyOneGeometryMirror in dino8-kernel/tests/extra/fam_censussixtyone_tests.cpp, tables from tools/xo/family_harness/gen_censussixtyone.py (oracle: censussixtyone_model.py, a separately written Python model of the element kinds, the transforms by quaternion and reflection matrix and frame matrices, closed-form measures and an undo journal; traces compare the whole document after every script line); clauses c1, c2, c3 all asserted; narrowed to the command Geometry.Mirror on the element document, remainder in open row D8-REVIT-SPLITB-6866"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-1653",
+  "split_id": "D8-REVIT-SPLITB-6867",
+  "test": "extra::FamCensusSixtyOneGeometryTransform",
+  "program": "revit",
+  "op": "the command Geometry.Transform on the element document",
+  "statement": "Dino 8 moves selected elements of its element document from one coordinate frame into another: each frame is an origin and two perpendicular axis directions (any nonzero length; the third axis is x cross y), a point's coordinates in the source frame become the coordinates of its image in the target frame; a zero or non-perpendicular axis, a pinned or position-less element or a result outside the model limit refuses with a message.",
+  "corpus": "fam_censussixtyone_tests.cpp: the command Geometry.Transform on the element document run through 3 scripts of the element document, each line compared with the model's whole document state",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "every coordinate, number and measure compared with an absolute error of 1e-9 times the larger of 1 and the value (a 0.1 percent error in any formula term is caught); ids, counts, flags, names, group ids, undo depths and every refusal compared exactly, with the refusal message required to hold the named cause"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "points map from a source frame to a target frame (identity frames, a translation, a quarter turn, tilted frames with axes of different lengths) and agree with the matrix product; measures stay"
+   },
+   {
+    "id": "c2",
+    "text": "equal source and target frames leave the points as they were and add no undo step"
+   },
+   {
+    "id": "c3",
+    "text": "a zero axis, axes that are not perpendicular, a frame origin outside the limit, a pinned or position-less or unknown element and a result outside the model limit refuse with a message; undo restores"
+   }
+  ],
+  "rest": "what the Geometry.Transform node does in the application (its coordinate system type, handedness and non-orthogonal systems)",
+  "notes": "P2 census61 2026-12-31: test extra::FamCensusSixtyOneGeometryTransform in dino8-kernel/tests/extra/fam_censussixtyone_tests.cpp, tables from tools/xo/family_harness/gen_censussixtyone.py (oracle: censussixtyone_model.py, a separately written Python model of the element kinds, the transforms by quaternion and reflection matrix and frame matrices, closed-form measures and an undo journal; traces compare the whole document after every script line); clauses c1, c2, c3 all asserted; narrowed to the command Geometry.Transform on the element document, remainder in open row D8-REVIT-SPLITB-6867"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-1666",
+  "split_id": "D8-REVIT-SPLITB-6868",
+  "test": "extra::FamCensusSixtyOneVectorByCoordinates",
+  "program": "revit",
+  "op": "the element kind vector_xyz of the element document (arguments x, y, z)",
+  "statement": "Dino 8 creates a vector from three components as the element kind vector_xyz of its element document from the arguments (x, y, z): it takes only arguments inside the declared domains, refuses every other with a message that names the kind rule or the argument and leaves the document unchanged, derives the length of the vector in closed form, undoes and redoes the creation as one step and saves and reloads it.",
+  "corpus": "fam_censussixtyone_tests.cpp: the element kind vector_xyz of the element document (arguments x, y, z) run through 8 scripts of the element document, each line compared with the model's whole document state",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "every coordinate, number and measure compared with an absolute error of 1e-9 times the larger of 1 and the value (a 0.1 percent error in any formula term is caught); ids, counts, flags, names, group ids, undo depths and every refusal compared exactly, with the refusal message required to hold the named cause"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "creating the kind with arguments inside its declared domains (both ends of every range included) adds one element holding the given points and numbers and the closed-form measure (the length of the vector), takes the next free id and adds one undo step"
+   },
+   {
+    "id": "c2",
+    "text": "every argument outside its domain (wrong form, out of range, a rule between arguments broken) is refused with a message naming the kind rule or the argument, and the document, the ids and the undo list stay as they were"
+   },
+   {
+    "id": "c3",
+    "text": "undo removes the new element and the next create reuses its id, redo brings it back with the same id, and redo reports false at the end of the list"
+   },
+   {
+    "id": "c4",
+    "text": "saved as text and loaded back, the document holds the same element and measure, with an empty undo and redo list"
+   },
+   {
+    "id": "c5",
+    "text": "text loaded back with a fault (wrong header, missing counter or project line, element id not below the counter, repeated id, unknown kind, bad flag, a group or reference that does not exist, a wrong count, an unknown line) is refused with a message and the document and its undo list stay as they were, while blank lines in good text are ignored"
+   }
+  ],
+  "rest": "what Vector.ByCoordinates does in the application (its own geometry, host rules, family types and parameters), the reference application's own argument checks and results, and its own file format",
+  "notes": "P2 census61 2026-12-31: test extra::FamCensusSixtyOneVectorByCoordinates in dino8-kernel/tests/extra/fam_censussixtyone_tests.cpp, tables from tools/xo/family_harness/gen_censussixtyone.py (oracle: censussixtyone_model.py, a separately written Python model of the element kinds, the transforms by quaternion and reflection matrix and frame matrices, closed-form measures and an undo journal; traces compare the whole document after every script line); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the element kind vector_xyz of the element document (arguments x, y, z), remainder in open row D8-REVIT-SPLITB-6868"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-1667",
+  "split_id": "D8-REVIT-SPLITB-6869",
+  "test": "extra::FamCensusSixtyOneVectorByTwoPoints",
+  "program": "revit",
+  "op": "the element kind vector_two of the element document (arguments a, b)",
+  "statement": "Dino 8 creates a vector between two points as the element kind vector_two of its element document from the arguments (a, b): it takes only arguments inside the declared domains, refuses every other with a message that names the kind rule or the argument and leaves the document unchanged, derives the length of the vector in closed form, undoes and redoes the creation as one step and saves and reloads it.",
+  "corpus": "fam_censussixtyone_tests.cpp: the element kind vector_two of the element document (arguments a, b) run through 6 scripts of the element document, each line compared with the model's whole document state",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "every coordinate, number and measure compared with an absolute error of 1e-9 times the larger of 1 and the value (a 0.1 percent error in any formula term is caught); ids, counts, flags, names, group ids, undo depths and every refusal compared exactly, with the refusal message required to hold the named cause"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "creating the kind with arguments inside its declared domains (both ends of every range included) adds one element holding the given points and numbers and the closed-form measure (the length of the vector), takes the next free id and adds one undo step"
+   },
+   {
+    "id": "c2",
+    "text": "every argument outside its domain (wrong form, out of range, a rule between arguments broken) is refused with a message naming the kind rule or the argument, and the document, the ids and the undo list stay as they were"
+   },
+   {
+    "id": "c3",
+    "text": "undo removes the new element and the next create reuses its id, redo brings it back with the same id, and redo reports false at the end of the list"
+   },
+   {
+    "id": "c4",
+    "text": "saved as text and loaded back, the document holds the same element and measure, with an empty undo and redo list"
+   },
+   {
+    "id": "c5",
+    "text": "text loaded back with a fault (wrong header, missing counter or project line, element id not below the counter, repeated id, unknown kind, bad flag, a group or reference that does not exist, a wrong count, an unknown line) is refused with a message and the document and its undo list stay as they were, while blank lines in good text are ignored"
+   },
+   {
+    "id": "c6",
+    "text": "scaling the element about a point by a factor above 0 moves its points to origin + factor x (point - origin) and multiplies its length arguments by the factor and its measure by the factor to the power 1 (a length), and undo and redo walk the scale steps"
+   }
+  ],
+  "rest": "what Vector.ByTwoPoints does in the application (its own geometry, host rules, family types and parameters), the reference application's own argument checks and results, and its own file format",
+  "notes": "P2 census61 2026-12-31: test extra::FamCensusSixtyOneVectorByTwoPoints in dino8-kernel/tests/extra/fam_censussixtyone_tests.cpp, tables from tools/xo/family_harness/gen_censussixtyone.py (oracle: censussixtyone_model.py, a separately written Python model of the element kinds, the transforms by quaternion and reflection matrix and frame matrices, closed-form measures and an undo journal; traces compare the whole document after every script line); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the element kind vector_two of the element document (arguments a, b), remainder in open row D8-REVIT-SPLITB-6869"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-1695",
+  "split_id": "D8-REVIT-SPLITB-6870",
+  "test": "extra::FamCensusSixtyOneBoundingBoxByCorners",
+  "program": "revit",
+  "op": "the element kind bbox of the element document (arguments a, b)",
+  "statement": "Dino 8 creates a bounding box from two corners as the element kind bbox of its element document from the arguments (a, b): it takes only arguments inside the declared domains, refuses every other with a message that names the kind rule or the argument and leaves the document unchanged, derives the volume of the box between the lowest and highest corner (the corners are stored in that order) in closed form, undoes and redoes the creation as one step and saves and reloads it.",
+  "corpus": "fam_censussixtyone_tests.cpp: the element kind bbox of the element document (arguments a, b) run through 6 scripts of the element document, each line compared with the model's whole document state",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "every coordinate, number and measure compared with an absolute error of 1e-9 times the larger of 1 and the value (a 0.1 percent error in any formula term is caught); ids, counts, flags, names, group ids, undo depths and every refusal compared exactly, with the refusal message required to hold the named cause"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "creating the kind with arguments inside its declared domains (both ends of every range included) adds one element holding the given points and numbers and the closed-form measure (the volume of the box between the lowest and highest corner (the corners are stored in that order)), takes the next free id and adds one undo step"
+   },
+   {
+    "id": "c2",
+    "text": "every argument outside its domain (wrong form, out of range, a rule between arguments broken) is refused with a message naming the kind rule or the argument, and the document, the ids and the undo list stay as they were"
+   },
+   {
+    "id": "c3",
+    "text": "undo removes the new element and the next create reuses its id, redo brings it back with the same id, and redo reports false at the end of the list"
+   },
+   {
+    "id": "c4",
+    "text": "saved as text and loaded back, the document holds the same element and measure, with an empty undo and redo list"
+   },
+   {
+    "id": "c5",
+    "text": "text loaded back with a fault (wrong header, missing counter or project line, element id not below the counter, repeated id, unknown kind, bad flag, a group or reference that does not exist, a wrong count, an unknown line) is refused with a message and the document and its undo list stay as they were, while blank lines in good text are ignored"
+   },
+   {
+    "id": "c6",
+    "text": "scaling the element about a point by a factor above 0 moves its points to origin + factor x (point - origin) and multiplies its length arguments by the factor and its measure by the factor to the power 3 (a volume), and undo and redo walk the scale steps"
+   }
+  ],
+  "rest": "what BoundingBox.ByCorners does in the application (its own geometry, host rules, family types and parameters), the reference application's own argument checks and results, and its own file format",
+  "notes": "P2 census61 2026-12-31: test extra::FamCensusSixtyOneBoundingBoxByCorners in dino8-kernel/tests/extra/fam_censussixtyone_tests.cpp, tables from tools/xo/family_harness/gen_censussixtyone.py (oracle: censussixtyone_model.py, a separately written Python model of the element kinds, the transforms by quaternion and reflection matrix and frame matrices, closed-form measures and an undo journal; traces compare the whole document after every script line); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the element kind bbox of the element document (arguments a, b), remainder in open row D8-REVIT-SPLITB-6870"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-1699",
+  "split_id": "D8-REVIT-SPLITB-6871",
+  "test": "extra::FamCensusSixtyOneUVByCoordinates",
+  "program": "revit",
+  "op": "the element kind uv of the element document (arguments u, v)",
+  "statement": "Dino 8 creates a parameter pair as the element kind uv of its element document from the arguments (u, v): it takes only arguments inside the declared domains, refuses every other with a message that names the kind rule or the argument and leaves the document unchanged, derives the length of the pair in closed form, undoes and redoes the creation as one step and saves and reloads it.",
+  "corpus": "fam_censussixtyone_tests.cpp: the element kind uv of the element document (arguments u, v) run through 5 scripts of the element document, each line compared with the model's whole document state",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "every coordinate, number and measure compared with an absolute error of 1e-9 times the larger of 1 and the value (a 0.1 percent error in any formula term is caught); ids, counts, flags, names, group ids, undo depths and every refusal compared exactly, with the refusal message required to hold the named cause"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "creating the kind with arguments inside its declared domains (both ends of every range included) adds one element holding the given points and numbers and the closed-form measure (the length of the pair), takes the next free id and adds one undo step"
+   },
+   {
+    "id": "c2",
+    "text": "every argument outside its domain (wrong form, out of range, a rule between arguments broken) is refused with a message naming the kind rule or the argument, and the document, the ids and the undo list stay as they were"
+   },
+   {
+    "id": "c3",
+    "text": "undo removes the new element and the next create reuses its id, redo brings it back with the same id, and redo reports false at the end of the list"
+   },
+   {
+    "id": "c4",
+    "text": "saved as text and loaded back, the document holds the same element and measure, with an empty undo and redo list"
+   },
+   {
+    "id": "c5",
+    "text": "text loaded back with a fault (wrong header, missing counter or project line, element id not below the counter, repeated id, unknown kind, bad flag, a group or reference that does not exist, a wrong count, an unknown line) is refused with a message and the document and its undo list stay as they were, while blank lines in good text are ignored"
+   }
+  ],
+  "rest": "what UV.ByCoordinates does in the application (its own geometry, host rules, family types and parameters), the reference application's own argument checks and results, and its own file format",
+  "notes": "P2 census61 2026-12-31: test extra::FamCensusSixtyOneUVByCoordinates in dino8-kernel/tests/extra/fam_censussixtyone_tests.cpp, tables from tools/xo/family_harness/gen_censussixtyone.py (oracle: censussixtyone_model.py, a separately written Python model of the element kinds, the transforms by quaternion and reflection matrix and frame matrices, closed-form measures and an undo journal; traces compare the whole document after every script line); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the element kind uv of the element document (arguments u, v), remainder in open row D8-REVIT-SPLITB-6871"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-1723",
+  "split_id": "D8-REVIT-SPLITB-6872",
+  "test": "extra::FamCensusSixtyOneColorByARGB",
+  "program": "revit",
+  "op": "the element kind color_argb of the element document (arguments a, r, g, b)",
+  "statement": "Dino 8 creates a colour from alpha, red, green and blue as the element kind color_argb of its element document from the arguments (a, r, g, b): it takes only arguments inside the declared domains, refuses every other with a message that names the kind rule or the argument and leaves the document unchanged, derives the packed number a x 2^24 + r x 2^16 + g x 2^8 + b in closed form, undoes and redoes the creation as one step and saves and reloads it.",
+  "corpus": "fam_censussixtyone_tests.cpp: the element kind color_argb of the element document (arguments a, r, g, b) run through 15 scripts of the element document, each line compared with the model's whole document state",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "every coordinate, number and measure compared with an absolute error of 1e-9 times the larger of 1 and the value (a 0.1 percent error in any formula term is caught); ids, counts, flags, names, group ids, undo depths and every refusal compared exactly, with the refusal message required to hold the named cause"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "creating the kind with arguments inside its declared domains (both ends of every range included) adds one element holding the given points and numbers and the closed-form measure (the packed number a x 2^24 + r x 2^16 + g x 2^8 + b), takes the next free id and adds one undo step"
+   },
+   {
+    "id": "c2",
+    "text": "every argument outside its domain (wrong form, out of range, a rule between arguments broken) is refused with a message naming the kind rule or the argument, and the document, the ids and the undo list stay as they were"
+   },
+   {
+    "id": "c3",
+    "text": "undo removes the new element and the next create reuses its id, redo brings it back with the same id, and redo reports false at the end of the list"
+   },
+   {
+    "id": "c4",
+    "text": "saved as text and loaded back, the document holds the same element and measure, with an empty undo and redo list"
+   },
+   {
+    "id": "c5",
+    "text": "text loaded back with a fault (wrong header, missing counter or project line, element id not below the counter, repeated id, unknown kind, bad flag, a group or reference that does not exist, a wrong count, an unknown line) is refused with a message and the document and its undo list stay as they were, while blank lines in good text are ignored"
+   }
+  ],
+  "rest": "what Color.ByARGB does in the application (its own geometry, host rules, family types and parameters), the reference application's own argument checks and results, and its own file format",
+  "notes": "P2 census61 2026-12-31: test extra::FamCensusSixtyOneColorByARGB in dino8-kernel/tests/extra/fam_censussixtyone_tests.cpp, tables from tools/xo/family_harness/gen_censussixtyone.py (oracle: censussixtyone_model.py, a separately written Python model of the element kinds, the transforms by quaternion and reflection matrix and frame matrices, closed-form measures and an undo journal; traces compare the whole document after every script line); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the element kind color_argb of the element document (arguments a, r, g, b), remainder in open row D8-REVIT-SPLITB-6872"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-1786",
+  "split_id": "D8-REVIT-SPLITB-6873",
+  "test": "extra::FamCensusSixtyOneWallByCurveAndHeight",
+  "program": "revit",
+  "op": "the element kind wall_height of the element document (arguments a, b, height)",
+  "statement": "Dino 8 creates a wall from a level base curve and a height as the element kind wall_height of its element document from the arguments (a, b, height): it takes only arguments inside the declared domains, refuses every other with a message that names the kind rule or the argument and leaves the document unchanged, derives the wall face area length x height in closed form, undoes and redoes the creation as one step and saves and reloads it.",
+  "corpus": "fam_censussixtyone_tests.cpp: the element kind wall_height of the element document (arguments a, b, height) run through 10 scripts of the element document, each line compared with the model's whole document state",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "every coordinate, number and measure compared with an absolute error of 1e-9 times the larger of 1 and the value (a 0.1 percent error in any formula term is caught); ids, counts, flags, names, group ids, undo depths and every refusal compared exactly, with the refusal message required to hold the named cause"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "creating the kind with arguments inside its declared domains (both ends of every range included) adds one element holding the given points and numbers and the closed-form measure (the wall face area length x height), takes the next free id and adds one undo step"
+   },
+   {
+    "id": "c2",
+    "text": "every argument outside its domain (wrong form, out of range, a rule between arguments broken) is refused with a message naming the kind rule or the argument, and the document, the ids and the undo list stay as they were"
+   },
+   {
+    "id": "c3",
+    "text": "undo removes the new element and the next create reuses its id, redo brings it back with the same id, and redo reports false at the end of the list"
+   },
+   {
+    "id": "c4",
+    "text": "saved as text and loaded back, the document holds the same element and measure, with an empty undo and redo list"
+   },
+   {
+    "id": "c5",
+    "text": "text loaded back with a fault (wrong header, missing counter or project line, element id not below the counter, repeated id, unknown kind, bad flag, a group or reference that does not exist, a wrong count, an unknown line) is refused with a message and the document and its undo list stay as they were, while blank lines in good text are ignored"
+   },
+   {
+    "id": "c6",
+    "text": "scaling the element about a point by a factor above 0 moves its points to origin + factor x (point - origin) and multiplies its length arguments by the factor and its measure by the factor to the power 2 (an area), and undo and redo walk the scale steps"
+   }
+  ],
+  "rest": "what Wall.ByCurveAndHeight does in the application (its own geometry, host rules, family types and parameters), the reference application's own argument checks and results, and its own file format",
+  "notes": "P2 census61 2026-12-31: test extra::FamCensusSixtyOneWallByCurveAndHeight in dino8-kernel/tests/extra/fam_censussixtyone_tests.cpp, tables from tools/xo/family_harness/gen_censussixtyone.py (oracle: censussixtyone_model.py, a separately written Python model of the element kinds, the transforms by quaternion and reflection matrix and frame matrices, closed-form measures and an undo journal; traces compare the whole document after every script line); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the element kind wall_height of the element document (arguments a, b, height), remainder in open row D8-REVIT-SPLITB-6873"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-1787",
+  "split_id": "D8-REVIT-SPLITB-6874",
+  "test": "extra::FamCensusSixtyOneWallByCurveAndLevels",
+  "program": "revit",
+  "op": "the element kind wall_levels of the element document (arguments a, b, base, top)",
+  "statement": "Dino 8 creates a wall from a level base curve between two levels as the element kind wall_levels of its element document from the arguments (a, b, base, top): it takes only arguments inside the declared domains, refuses every other with a message that names the kind rule or the argument and leaves the document unchanged, derives the wall face area length x (top elevation - base elevation) in closed form, undoes and redoes the creation as one step and saves and reloads it.",
+  "corpus": "fam_censussixtyone_tests.cpp: the element kind wall_levels of the element document (arguments a, b, base, top) run through 12 scripts of the element document, each line compared with the model's whole document state",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "every coordinate, number and measure compared with an absolute error of 1e-9 times the larger of 1 and the value (a 0.1 percent error in any formula term is caught); ids, counts, flags, names, group ids, undo depths and every refusal compared exactly, with the refusal message required to hold the named cause"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "creating the kind with arguments inside its declared domains (both ends of every range included) adds one element holding the given points and numbers and the closed-form measure (the wall face area length x (top elevation - base elevation)), takes the next free id and adds one undo step"
+   },
+   {
+    "id": "c2",
+    "text": "every argument outside its domain (wrong form, out of range, a rule between arguments broken) is refused with a message naming the kind rule or the argument, and the document, the ids and the undo list stay as they were"
+   },
+   {
+    "id": "c3",
+    "text": "undo removes the new element and the next create reuses its id, redo brings it back with the same id, and redo reports false at the end of the list"
+   },
+   {
+    "id": "c4",
+    "text": "saved as text and loaded back, the document holds the same element and measure, with an empty undo and redo list"
+   },
+   {
+    "id": "c5",
+    "text": "text loaded back with a fault (wrong header, missing counter or project line, element id not below the counter, repeated id, unknown kind, bad flag, a group or reference that does not exist, a wrong count, an unknown line) is refused with a message and the document and its undo list stay as they were, while blank lines in good text are ignored"
+   },
+   {
+    "id": "c6",
+    "text": "scaling the element about a point by a factor above 0 moves its points to origin + factor x (point - origin) and multiplies its length arguments by the factor and its measure by the factor to the power 2 (an area), and undo and redo walk the scale steps"
+   }
+  ],
+  "rest": "what Wall.ByCurveAndLevels does in the application (its own geometry, host rules, family types and parameters), the reference application's own argument checks and results, and its own file format",
+  "notes": "P2 census61 2026-12-31: test extra::FamCensusSixtyOneWallByCurveAndLevels in dino8-kernel/tests/extra/fam_censussixtyone_tests.cpp, tables from tools/xo/family_harness/gen_censussixtyone.py (oracle: censussixtyone_model.py, a separately written Python model of the element kinds, the transforms by quaternion and reflection matrix and frame matrices, closed-form measures and an undo journal; traces compare the whole document after every script line); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the element kind wall_levels of the element document (arguments a, b, base, top), remainder in open row D8-REVIT-SPLITB-6874"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-1788",
+  "split_id": "D8-REVIT-SPLITB-6875",
+  "test": "extra::FamCensusSixtyOneFloorByOutlineTypeAndLevel",
+  "program": "revit",
+  "op": "the element kind floor_outline of the element document (arguments outline, thickness)",
+  "statement": "Dino 8 creates a floor from a closed level outline and a thickness as the element kind floor_outline of its element document from the arguments (outline, thickness): it takes only arguments inside the declared domains, refuses every other with a message that names the kind rule or the argument and leaves the document unchanged, derives the area of the outline (shoelace sum) in closed form, undoes and redoes the creation as one step and saves and reloads it.",
+  "corpus": "fam_censussixtyone_tests.cpp: the element kind floor_outline of the element document (arguments outline, thickness) run through 12 scripts of the element document, each line compared with the model's whole document state",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "every coordinate, number and measure compared with an absolute error of 1e-9 times the larger of 1 and the value (a 0.1 percent error in any formula term is caught); ids, counts, flags, names, group ids, undo depths and every refusal compared exactly, with the refusal message required to hold the named cause"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "creating the kind with arguments inside its declared domains (both ends of every range included) adds one element holding the given points and numbers and the closed-form measure (the area of the outline (shoelace sum)), takes the next free id and adds one undo step"
+   },
+   {
+    "id": "c2",
+    "text": "every argument outside its domain (wrong form, out of range, a rule between arguments broken) is refused with a message naming the kind rule or the argument, and the document, the ids and the undo list stay as they were"
+   },
+   {
+    "id": "c3",
+    "text": "undo removes the new element and the next create reuses its id, redo brings it back with the same id, and redo reports false at the end of the list"
+   },
+   {
+    "id": "c4",
+    "text": "saved as text and loaded back, the document holds the same element and measure, with an empty undo and redo list"
+   },
+   {
+    "id": "c5",
+    "text": "text loaded back with a fault (wrong header, missing counter or project line, element id not below the counter, repeated id, unknown kind, bad flag, a group or reference that does not exist, a wrong count, an unknown line) is refused with a message and the document and its undo list stay as they were, while blank lines in good text are ignored"
+   },
+   {
+    "id": "c6",
+    "text": "scaling the element about a point by a factor above 0 moves its points to origin + factor x (point - origin) and multiplies its length arguments by the factor and its measure by the factor to the power 2 (an area), and undo and redo walk the scale steps"
+   }
+  ],
+  "rest": "what Floor.ByOutlineTypeAndLevel does in the application (its own geometry, host rules, family types and parameters), the reference application's own argument checks and results, and its own file format",
+  "notes": "P2 census61 2026-12-31: test extra::FamCensusSixtyOneFloorByOutlineTypeAndLevel in dino8-kernel/tests/extra/fam_censussixtyone_tests.cpp, tables from tools/xo/family_harness/gen_censussixtyone.py (oracle: censussixtyone_model.py, a separately written Python model of the element kinds, the transforms by quaternion and reflection matrix and frame matrices, closed-form measures and an undo journal; traces compare the whole document after every script line); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the element kind floor_outline of the element document (arguments outline, thickness), remainder in open row D8-REVIT-SPLITB-6875"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-1789",
+  "split_id": "D8-REVIT-SPLITB-6876",
+  "test": "extra::FamCensusSixtyOneLevelByElevation",
+  "program": "revit",
+  "op": "the element kind level of the element document (arguments elevation)",
+  "statement": "Dino 8 creates a level at an elevation as the element kind level of its element document from the arguments (elevation): it takes only arguments inside the declared domains, refuses every other with a message that names the kind rule or the argument and leaves the document unchanged, derives the elevation in closed form, undoes and redoes the creation as one step and saves and reloads it.",
+  "corpus": "fam_censussixtyone_tests.cpp: the element kind level of the element document (arguments elevation) run through 20 scripts of the element document, each line compared with the model's whole document state",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "every coordinate, number and measure compared with an absolute error of 1e-9 times the larger of 1 and the value (a 0.1 percent error in any formula term is caught); ids, counts, flags, names, group ids, undo depths and every refusal compared exactly, with the refusal message required to hold the named cause"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "creating the kind with arguments inside its declared domains (both ends of every range included) adds one element holding the given points and numbers and the closed-form measure (the elevation), takes the next free id and adds one undo step"
+   },
+   {
+    "id": "c2",
+    "text": "every argument outside its domain (wrong form, out of range, a rule between arguments broken) is refused with a message naming the kind rule or the argument, and the document, the ids and the undo list stay as they were"
+   },
+   {
+    "id": "c3",
+    "text": "undo removes the new element and the next create reuses its id, redo brings it back with the same id, and redo reports false at the end of the list"
+   },
+   {
+    "id": "c4",
+    "text": "saved as text and loaded back, the document holds the same element and measure, with an empty undo and redo list"
+   },
+   {
+    "id": "c5",
+    "text": "text loaded back with a fault (wrong header, missing counter or project line, element id not below the counter, repeated id, unknown kind, bad flag, a group or reference that does not exist, a wrong count, an unknown line) is refused with a message and the document and its undo list stay as they were, while blank lines in good text are ignored"
+   }
+  ],
+  "rest": "what Level.ByElevation does in the application (its own geometry, host rules, family types and parameters), the reference application's own argument checks and results, and its own file format",
+  "notes": "P2 census61 2026-12-31: test extra::FamCensusSixtyOneLevelByElevation in dino8-kernel/tests/extra/fam_censussixtyone_tests.cpp, tables from tools/xo/family_harness/gen_censussixtyone.py (oracle: censussixtyone_model.py, a separately written Python model of the element kinds, the transforms by quaternion and reflection matrix and frame matrices, closed-form measures and an undo journal; traces compare the whole document after every script line); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the element kind level of the element document (arguments elevation), remainder in open row D8-REVIT-SPLITB-6876"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-1790",
+  "split_id": "D8-REVIT-SPLITB-6877",
+  "test": "extra::FamCensusSixtyOneLevelByElevationAndName",
+  "program": "revit",
+  "op": "the element kind level_named of the element document (arguments elevation, name)",
+  "statement": "Dino 8 creates a named level at an elevation as the element kind level_named of its element document from the arguments (elevation, name): it takes only arguments inside the declared domains, refuses every other with a message that names the kind rule or the argument and leaves the document unchanged, derives the elevation in closed form, undoes and redoes the creation as one step and saves and reloads it.",
+  "corpus": "fam_censussixtyone_tests.cpp: the element kind level_named of the element document (arguments elevation, name) run through 9 scripts of the element document, each line compared with the model's whole document state",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "every coordinate, number and measure compared with an absolute error of 1e-9 times the larger of 1 and the value (a 0.1 percent error in any formula term is caught); ids, counts, flags, names, group ids, undo depths and every refusal compared exactly, with the refusal message required to hold the named cause"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "creating the kind with arguments inside its declared domains (both ends of every range included) adds one element holding the given points and numbers and the closed-form measure (the elevation), takes the next free id and adds one undo step"
+   },
+   {
+    "id": "c2",
+    "text": "every argument outside its domain (wrong form, out of range, a rule between arguments broken) is refused with a message naming the kind rule or the argument, and the document, the ids and the undo list stay as they were"
+   },
+   {
+    "id": "c3",
+    "text": "undo removes the new element and the next create reuses its id, redo brings it back with the same id, and redo reports false at the end of the list"
+   },
+   {
+    "id": "c4",
+    "text": "saved as text and loaded back, the document holds the same element and measure, with an empty undo and redo list"
+   },
+   {
+    "id": "c5",
+    "text": "text loaded back with a fault (wrong header, missing counter or project line, element id not below the counter, repeated id, unknown kind, bad flag, a group or reference that does not exist, a wrong count, an unknown line) is refused with a message and the document and its undo list stay as they were, while blank lines in good text are ignored"
+   }
+  ],
+  "rest": "what Level.ByElevationAndName does in the application (its own geometry, host rules, family types and parameters), the reference application's own argument checks and results, and its own file format",
+  "notes": "P2 census61 2026-12-31: test extra::FamCensusSixtyOneLevelByElevationAndName in dino8-kernel/tests/extra/fam_censussixtyone_tests.cpp, tables from tools/xo/family_harness/gen_censussixtyone.py (oracle: censussixtyone_model.py, a separately written Python model of the element kinds, the transforms by quaternion and reflection matrix and frame matrices, closed-form measures and an undo journal; traces compare the whole document after every script line); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the element kind level_named of the element document (arguments elevation, name), remainder in open row D8-REVIT-SPLITB-6877"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-1791",
+  "split_id": "D8-REVIT-SPLITB-6878",
+  "test": "extra::FamCensusSixtyOneGridByLine",
+  "program": "revit",
+  "op": "the element kind grid_line of the element document (arguments a, b)",
+  "statement": "Dino 8 creates a grid from a line as the element kind grid_line of its element document from the arguments (a, b): it takes only arguments inside the declared domains, refuses every other with a message that names the kind rule or the argument and leaves the document unchanged, derives the length in closed form, undoes and redoes the creation as one step and saves and reloads it.",
+  "corpus": "fam_censussixtyone_tests.cpp: the element kind grid_line of the element document (arguments a, b) run through 13 scripts of the element document, each line compared with the model's whole document state",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "every coordinate, number and measure compared with an absolute error of 1e-9 times the larger of 1 and the value (a 0.1 percent error in any formula term is caught); ids, counts, flags, names, group ids, undo depths and every refusal compared exactly, with the refusal message required to hold the named cause"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "creating the kind with arguments inside its declared domains (both ends of every range included) adds one element holding the given points and numbers and the closed-form measure (the length), takes the next free id and adds one undo step"
+   },
+   {
+    "id": "c2",
+    "text": "every argument outside its domain (wrong form, out of range, a rule between arguments broken) is refused with a message naming the kind rule or the argument, and the document, the ids and the undo list stay as they were"
+   },
+   {
+    "id": "c3",
+    "text": "undo removes the new element and the next create reuses its id, redo brings it back with the same id, and redo reports false at the end of the list"
+   },
+   {
+    "id": "c4",
+    "text": "saved as text and loaded back, the document holds the same element and measure, with an empty undo and redo list"
+   },
+   {
+    "id": "c5",
+    "text": "text loaded back with a fault (wrong header, missing counter or project line, element id not below the counter, repeated id, unknown kind, bad flag, a group or reference that does not exist, a wrong count, an unknown line) is refused with a message and the document and its undo list stay as they were, while blank lines in good text are ignored"
+   },
+   {
+    "id": "c6",
+    "text": "scaling the element about a point by a factor above 0 moves its points to origin + factor x (point - origin) and multiplies its length arguments by the factor and its measure by the factor to the power 1 (a length), and undo and redo walk the scale steps"
+   }
+  ],
+  "rest": "what Grid.ByLine does in the application (its own geometry, host rules, family types and parameters), the reference application's own argument checks and results, and its own file format",
+  "notes": "P2 census61 2026-12-31: test extra::FamCensusSixtyOneGridByLine in dino8-kernel/tests/extra/fam_censussixtyone_tests.cpp, tables from tools/xo/family_harness/gen_censussixtyone.py (oracle: censussixtyone_model.py, a separately written Python model of the element kinds, the transforms by quaternion and reflection matrix and frame matrices, closed-form measures and an undo journal; traces compare the whole document after every script line); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the element kind grid_line of the element document (arguments a, b), remainder in open row D8-REVIT-SPLITB-6878"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-1792",
+  "split_id": "D8-REVIT-SPLITB-6879",
+  "test": "extra::FamCensusSixtyOneGridByStartPointEndPoint",
+  "program": "revit",
+  "op": "the element kind grid_plan of the element document (arguments a, b)",
+  "statement": "Dino 8 creates a plan grid between two points at one height as the element kind grid_plan of its element document from the arguments (a, b): it takes only arguments inside the declared domains, refuses every other with a message that names the kind rule or the argument and leaves the document unchanged, derives the length in closed form, undoes and redoes the creation as one step and saves and reloads it.",
+  "corpus": "fam_censussixtyone_tests.cpp: the element kind grid_plan of the element document (arguments a, b) run through 8 scripts of the element document, each line compared with the model's whole document state",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "every coordinate, number and measure compared with an absolute error of 1e-9 times the larger of 1 and the value (a 0.1 percent error in any formula term is caught); ids, counts, flags, names, group ids, undo depths and every refusal compared exactly, with the refusal message required to hold the named cause"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "creating the kind with arguments inside its declared domains (both ends of every range included) adds one element holding the given points and numbers and the closed-form measure (the length), takes the next free id and adds one undo step"
+   },
+   {
+    "id": "c2",
+    "text": "every argument outside its domain (wrong form, out of range, a rule between arguments broken) is refused with a message naming the kind rule or the argument, and the document, the ids and the undo list stay as they were"
+   },
+   {
+    "id": "c3",
+    "text": "undo removes the new element and the next create reuses its id, redo brings it back with the same id, and redo reports false at the end of the list"
+   },
+   {
+    "id": "c4",
+    "text": "saved as text and loaded back, the document holds the same element and measure, with an empty undo and redo list"
+   },
+   {
+    "id": "c5",
+    "text": "text loaded back with a fault (wrong header, missing counter or project line, element id not below the counter, repeated id, unknown kind, bad flag, a group or reference that does not exist, a wrong count, an unknown line) is refused with a message and the document and its undo list stay as they were, while blank lines in good text are ignored"
+   },
+   {
+    "id": "c6",
+    "text": "scaling the element about a point by a factor above 0 moves its points to origin + factor x (point - origin) and multiplies its length arguments by the factor and its measure by the factor to the power 1 (a length), and undo and redo walk the scale steps"
+   }
+  ],
+  "rest": "what Grid.ByStartPointEndPoint does in the application (its own geometry, host rules, family types and parameters), the reference application's own argument checks and results, and its own file format",
+  "notes": "P2 census61 2026-12-31: test extra::FamCensusSixtyOneGridByStartPointEndPoint in dino8-kernel/tests/extra/fam_censussixtyone_tests.cpp, tables from tools/xo/family_harness/gen_censussixtyone.py (oracle: censussixtyone_model.py, a separately written Python model of the element kinds, the transforms by quaternion and reflection matrix and frame matrices, closed-form measures and an undo journal; traces compare the whole document after every script line); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the element kind grid_plan of the element document (arguments a, b), remainder in open row D8-REVIT-SPLITB-6879"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-1793",
+  "split_id": "D8-REVIT-SPLITB-6880",
+  "test": "extra::FamCensusSixtyOneModelCurveByCurve",
+  "program": "revit",
+  "op": "the element kind model_curve of the element document (arguments a, b)",
+  "statement": "Dino 8 creates a model curve from two points as the element kind model_curve of its element document from the arguments (a, b): it takes only arguments inside the declared domains, refuses every other with a message that names the kind rule or the argument and leaves the document unchanged, derives the length in closed form, undoes and redoes the creation as one step and saves and reloads it.",
+  "corpus": "fam_censussixtyone_tests.cpp: the element kind model_curve of the element document (arguments a, b) run through 6 scripts of the element document, each line compared with the model's whole document state",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "every coordinate, number and measure compared with an absolute error of 1e-9 times the larger of 1 and the value (a 0.1 percent error in any formula term is caught); ids, counts, flags, names, group ids, undo depths and every refusal compared exactly, with the refusal message required to hold the named cause"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "creating the kind with arguments inside its declared domains (both ends of every range included) adds one element holding the given points and numbers and the closed-form measure (the length), takes the next free id and adds one undo step"
+   },
+   {
+    "id": "c2",
+    "text": "every argument outside its domain (wrong form, out of range, a rule between arguments broken) is refused with a message naming the kind rule or the argument, and the document, the ids and the undo list stay as they were"
+   },
+   {
+    "id": "c3",
+    "text": "undo removes the new element and the next create reuses its id, redo brings it back with the same id, and redo reports false at the end of the list"
+   },
+   {
+    "id": "c4",
+    "text": "saved as text and loaded back, the document holds the same element and measure, with an empty undo and redo list"
+   },
+   {
+    "id": "c5",
+    "text": "text loaded back with a fault (wrong header, missing counter or project line, element id not below the counter, repeated id, unknown kind, bad flag, a group or reference that does not exist, a wrong count, an unknown line) is refused with a message and the document and its undo list stay as they were, while blank lines in good text are ignored"
+   },
+   {
+    "id": "c6",
+    "text": "scaling the element about a point by a factor above 0 moves its points to origin + factor x (point - origin) and multiplies its length arguments by the factor and its measure by the factor to the power 1 (a length), and undo and redo walk the scale steps"
+   }
+  ],
+  "rest": "what ModelCurve.ByCurve does in the application (its own geometry, host rules, family types and parameters), the reference application's own argument checks and results, and its own file format",
+  "notes": "P2 census61 2026-12-31: test extra::FamCensusSixtyOneModelCurveByCurve in dino8-kernel/tests/extra/fam_censussixtyone_tests.cpp, tables from tools/xo/family_harness/gen_censussixtyone.py (oracle: censussixtyone_model.py, a separately written Python model of the element kinds, the transforms by quaternion and reflection matrix and frame matrices, closed-form measures and an undo journal; traces compare the whole document after every script line); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the element kind model_curve of the element document (arguments a, b), remainder in open row D8-REVIT-SPLITB-6880"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-1804",
+  "split_id": "D8-REVIT-SPLITB-6881",
+  "test": "extra::FamCensusSixtyOneStructuralFramingBeamByCurve",
+  "program": "revit",
+  "op": "the element kind beam of the element document (arguments a, b)",
+  "statement": "Dino 8 creates a beam along a level line as the element kind beam of its element document from the arguments (a, b): it takes only arguments inside the declared domains, refuses every other with a message that names the kind rule or the argument and leaves the document unchanged, derives the length in closed form, undoes and redoes the creation as one step and saves and reloads it.",
+  "corpus": "fam_censussixtyone_tests.cpp: the element kind beam of the element document (arguments a, b) run through 7 scripts of the element document, each line compared with the model's whole document state",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "every coordinate, number and measure compared with an absolute error of 1e-9 times the larger of 1 and the value (a 0.1 percent error in any formula term is caught); ids, counts, flags, names, group ids, undo depths and every refusal compared exactly, with the refusal message required to hold the named cause"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "creating the kind with arguments inside its declared domains (both ends of every range included) adds one element holding the given points and numbers and the closed-form measure (the length), takes the next free id and adds one undo step"
+   },
+   {
+    "id": "c2",
+    "text": "every argument outside its domain (wrong form, out of range, a rule between arguments broken) is refused with a message naming the kind rule or the argument, and the document, the ids and the undo list stay as they were"
+   },
+   {
+    "id": "c3",
+    "text": "undo removes the new element and the next create reuses its id, redo brings it back with the same id, and redo reports false at the end of the list"
+   },
+   {
+    "id": "c4",
+    "text": "saved as text and loaded back, the document holds the same element and measure, with an empty undo and redo list"
+   },
+   {
+    "id": "c5",
+    "text": "text loaded back with a fault (wrong header, missing counter or project line, element id not below the counter, repeated id, unknown kind, bad flag, a group or reference that does not exist, a wrong count, an unknown line) is refused with a message and the document and its undo list stay as they were, while blank lines in good text are ignored"
+   },
+   {
+    "id": "c6",
+    "text": "scaling the element about a point by a factor above 0 moves its points to origin + factor x (point - origin) and multiplies its length arguments by the factor and its measure by the factor to the power 1 (a length), and undo and redo walk the scale steps"
+   }
+  ],
+  "rest": "what StructuralFraming.BeamByCurve does in the application (its own geometry, host rules, family types and parameters), the reference application's own argument checks and results, and its own file format",
+  "notes": "P2 census61 2026-12-31: test extra::FamCensusSixtyOneStructuralFramingBeamByCurve in dino8-kernel/tests/extra/fam_censussixtyone_tests.cpp, tables from tools/xo/family_harness/gen_censussixtyone.py (oracle: censussixtyone_model.py, a separately written Python model of the element kinds, the transforms by quaternion and reflection matrix and frame matrices, closed-form measures and an undo journal; traces compare the whole document after every script line); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the element kind beam of the element document (arguments a, b), remainder in open row D8-REVIT-SPLITB-6881"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-1805",
+  "split_id": "D8-REVIT-SPLITB-6882",
+  "test": "extra::FamCensusSixtyOneStructuralFramingBraceByCurve",
+  "program": "revit",
+  "op": "the element kind brace of the element document (arguments a, b)",
+  "statement": "Dino 8 creates a brace along a sloping line that leans as the element kind brace of its element document from the arguments (a, b): it takes only arguments inside the declared domains, refuses every other with a message that names the kind rule or the argument and leaves the document unchanged, derives the length in closed form, undoes and redoes the creation as one step and saves and reloads it.",
+  "corpus": "fam_censussixtyone_tests.cpp: the element kind brace of the element document (arguments a, b) run through 13 scripts of the element document, each line compared with the model's whole document state",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "every coordinate, number and measure compared with an absolute error of 1e-9 times the larger of 1 and the value (a 0.1 percent error in any formula term is caught); ids, counts, flags, names, group ids, undo depths and every refusal compared exactly, with the refusal message required to hold the named cause"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "creating the kind with arguments inside its declared domains (both ends of every range included) adds one element holding the given points and numbers and the closed-form measure (the length), takes the next free id and adds one undo step"
+   },
+   {
+    "id": "c2",
+    "text": "every argument outside its domain (wrong form, out of range, a rule between arguments broken) is refused with a message naming the kind rule or the argument, and the document, the ids and the undo list stay as they were"
+   },
+   {
+    "id": "c3",
+    "text": "undo removes the new element and the next create reuses its id, redo brings it back with the same id, and redo reports false at the end of the list"
+   },
+   {
+    "id": "c4",
+    "text": "saved as text and loaded back, the document holds the same element and measure, with an empty undo and redo list"
+   },
+   {
+    "id": "c5",
+    "text": "text loaded back with a fault (wrong header, missing counter or project line, element id not below the counter, repeated id, unknown kind, bad flag, a group or reference that does not exist, a wrong count, an unknown line) is refused with a message and the document and its undo list stay as they were, while blank lines in good text are ignored"
+   },
+   {
+    "id": "c6",
+    "text": "scaling the element about a point by a factor above 0 moves its points to origin + factor x (point - origin) and multiplies its length arguments by the factor and its measure by the factor to the power 1 (a length), and undo and redo walk the scale steps"
+   }
+  ],
+  "rest": "what StructuralFraming.BraceByCurve does in the application (its own geometry, host rules, family types and parameters), the reference application's own argument checks and results, and its own file format",
+  "notes": "P2 census61 2026-12-31: test extra::FamCensusSixtyOneStructuralFramingBraceByCurve in dino8-kernel/tests/extra/fam_censussixtyone_tests.cpp, tables from tools/xo/family_harness/gen_censussixtyone.py (oracle: censussixtyone_model.py, a separately written Python model of the element kinds, the transforms by quaternion and reflection matrix and frame matrices, closed-form measures and an undo journal; traces compare the whole document after every script line); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the element kind brace of the element document (arguments a, b), remainder in open row D8-REVIT-SPLITB-6882"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-1806",
+  "split_id": "D8-REVIT-SPLITB-6883",
+  "test": "extra::FamCensusSixtyOneStructuralFramingColumnByCurve",
+  "program": "revit",
+  "op": "the element kind column of the element document (arguments a, b)",
+  "statement": "Dino 8 creates a column along a vertical line as the element kind column of its element document from the arguments (a, b): it takes only arguments inside the declared domains, refuses every other with a message that names the kind rule or the argument and leaves the document unchanged, derives the length in closed form, undoes and redoes the creation as one step and saves and reloads it.",
+  "corpus": "fam_censussixtyone_tests.cpp: the element kind column of the element document (arguments a, b) run through 10 scripts of the element document, each line compared with the model's whole document state",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "every coordinate, number and measure compared with an absolute error of 1e-9 times the larger of 1 and the value (a 0.1 percent error in any formula term is caught); ids, counts, flags, names, group ids, undo depths and every refusal compared exactly, with the refusal message required to hold the named cause"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "creating the kind with arguments inside its declared domains (both ends of every range included) adds one element holding the given points and numbers and the closed-form measure (the length), takes the next free id and adds one undo step"
+   },
+   {
+    "id": "c2",
+    "text": "every argument outside its domain (wrong form, out of range, a rule between arguments broken) is refused with a message naming the kind rule or the argument, and the document, the ids and the undo list stay as they were"
+   },
+   {
+    "id": "c3",
+    "text": "undo removes the new element and the next create reuses its id, redo brings it back with the same id, and redo reports false at the end of the list"
+   },
+   {
+    "id": "c4",
+    "text": "saved as text and loaded back, the document holds the same element and measure, with an empty undo and redo list"
+   },
+   {
+    "id": "c5",
+    "text": "text loaded back with a fault (wrong header, missing counter or project line, element id not below the counter, repeated id, unknown kind, bad flag, a group or reference that does not exist, a wrong count, an unknown line) is refused with a message and the document and its undo list stay as they were, while blank lines in good text are ignored"
+   },
+   {
+    "id": "c6",
+    "text": "scaling the element about a point by a factor above 0 moves its points to origin + factor x (point - origin) and multiplies its length arguments by the factor and its measure by the factor to the power 1 (a length), and undo and redo walk the scale steps"
+   }
+  ],
+  "rest": "what StructuralFraming.ColumnByCurve does in the application (its own geometry, host rules, family types and parameters), the reference application's own argument checks and results, and its own file format",
+  "notes": "P2 census61 2026-12-31: test extra::FamCensusSixtyOneStructuralFramingColumnByCurve in dino8-kernel/tests/extra/fam_censussixtyone_tests.cpp, tables from tools/xo/family_harness/gen_censussixtyone.py (oracle: censussixtyone_model.py, a separately written Python model of the element kinds, the transforms by quaternion and reflection matrix and frame matrices, closed-form measures and an undo journal; traces compare the whole document after every script line); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the element kind column of the element document (arguments a, b), remainder in open row D8-REVIT-SPLITB-6883"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-2065",
+  "split_id": "D8-REVIT-SPLITB-6884",
+  "test": "extra::FamCensusSixtyOneElementTransformUtils",
+  "program": "revit",
+  "op": "the transform utilities of the element document",
+  "statement": "Dino 8 offers four transform utilities on the elements of its element document: copy and move by a vector, rotate about an axis line and mirror across a plane, each applied to a selection as one undoable step, with the copy forms returning the new ids in order; a pinned element refuses the in-place forms, and every form refuses with a message when the selection is bad or a result leaves the model limit.",
+  "corpus": "fam_censussixtyone_tests.cpp: the transform utilities of the element document run through 3 scripts of the element document, each line compared with the model's whole document state",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "every coordinate, number and measure compared with an absolute error of 1e-9 times the larger of 1 and the value (a 0.1 percent error in any formula term is caught); ids, counts, flags, names, group ids, undo depths and every refusal compared exactly, with the refusal message required to hold the named cause"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "move and copy by a vector, rotate in place and in copy mode and mirror in place and in copy mode, applied in turn to the same selection, give the points of the closed-form transforms and the next ids for the copies"
+   },
+   {
+    "id": "c2",
+    "text": "each of the four forms refuses an unknown id, an empty selection and an element with no position, with a message and no change"
+   },
+   {
+    "id": "c3",
+    "text": "each form is one undo step: undo and redo walk the five commands back and forth, and a pinned element refuses move, rotate and mirror in place but not their copy forms"
+   }
+  ],
+  "rest": "what the transform utilities of the application's programming interface do (their types, transactions, hosted-element and join behaviour)",
+  "notes": "P2 census61 2026-12-31: test extra::FamCensusSixtyOneElementTransformUtils in dino8-kernel/tests/extra/fam_censussixtyone_tests.cpp, tables from tools/xo/family_harness/gen_censussixtyone.py (oracle: censussixtyone_model.py, a separately written Python model of the element kinds, the transforms by quaternion and reflection matrix and frame matrices, closed-form measures and an undo journal; traces compare the whole document after every script line); clauses c1, c2, c3 all asserted; narrowed to the transform utilities of the element document, remainder in open row D8-REVIT-SPLITB-6884"
+ }
+]

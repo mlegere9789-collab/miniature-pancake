@@ -1,0 +1,51 @@
+[
+ {
+  "round": "dim_up",
+  "line": 52,
+  "original": "{\"wall_height\", \"P:a P:b L:height\", 2},",
+  "mutated": "{\"wall_height\", \"P:a P:b L:height\", 3},",
+  "status": "killed"
+ },
+ {
+  "round": "dim_down",
+  "line": 52,
+  "original": "{\"wall_height\", \"P:a P:b L:height\", 2},",
+  "mutated": "{\"wall_height\", \"P:a P:b L:height\", 1},",
+  "status": "killed"
+ },
+ {
+  "round": "kind_renamed",
+  "line": 52,
+  "original": "{\"wall_height\", \"P:a P:b L:height\", 2},",
+  "mutated": "{\"wall_heightx\", \"P:a P:b L:height\", 2},",
+  "status": "killed"
+ },
+ {
+  "round": "first_point_to_real",
+  "line": 52,
+  "original": "{\"wall_height\", \"P:a P:b L:height\", 2},",
+  "mutated": "{\"wall_height\", \"R:a P:b L:height\", 2},",
+  "status": "killed"
+ },
+ {
+  "round": "length_to_real",
+  "line": 52,
+  "original": "{\"wall_height\", \"P:a P:b L:height\", 2},",
+  "mutated": "{\"wall_height\", \"P:a P:b R:height\", 2},",
+  "status": "killed"
+ },
+ {
+  "round": "arg_names_changed",
+  "line": 52,
+  "original": "{\"wall_height\", \"P:a P:b L:height\", 2},",
+  "mutated": "{\"wall_height\", \"P:ax P:bx L:heightx\", 2},",
+  "status": "killed"
+ },
+ {
+  "round": "first_arg_dropped",
+  "line": 52,
+  "original": "{\"wall_height\", \"P:a P:b L:height\", 2},",
+  "mutated": "{\"wall_height\", \"P:b L:height\", 2},",
+  "status": "killed"
+ }
+]

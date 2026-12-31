@@ -1,0 +1,34 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/render_visual_settings.h",
+"line": 52,
+"original": "MkChoice(\"view.background\", {\"none\", \"sky\", \"gradient\", \"image\"}, \"none\"),",
+"mutated": "MkChoice(\"view.background\", {\"none\", \"sky\", \"gradient\", \"image\"}, \"sky\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_visual_settings.h",
+"line": 52,
+"original": "MkChoice(\"view.background\", {\"none\", \"sky\", \"gradient\", \"image\"}, \"none\"),",
+"mutated": "MkChoice(\"view.backgroundx\", {\"none\", \"sky\", \"gradient\", \"image\"}, \"none\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_visual_settings.h",
+"line": 52,
+"original": "MkChoice(\"view.background\", {\"none\", \"sky\", \"gradient\", \"image\"}, \"none\"),",
+"mutated": "MkChoice(\"view.background\", {\"nonez\", \"sky\", \"gradient\", \"image\"}, \"none\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_visual_settings.h",
+"line": 52,
+"original": "MkChoice(\"view.background\", {\"none\", \"sky\", \"gradient\", \"image\"}, \"none\"),",
+"mutated": "MkChoice(\"view.background\", {\"none\", \"sky\", \"gradient\"}, \"none\"),",
+"status": "killed",
+"round": "last word dropped"
+}
+]

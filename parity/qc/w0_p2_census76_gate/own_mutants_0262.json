@@ -1,0 +1,66 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/view_options_table.h",
+"line": 87,
+"original": "MkWhole(\"graphics.frame_limit\", 60, 15, 240),",
+"mutated": "MkWhole(\"graphics.frame_limit\", 61, 15, 240),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/view_options_table.h",
+"line": 87,
+"original": "MkWhole(\"graphics.frame_limit\", 60, 15, 240),",
+"mutated": "MkWhole(\"graphics.frame_limitx\", 60, 15, 240),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/view_options_table.h",
+"line": 87,
+"original": "MkWhole(\"graphics.frame_limit\", 60, 15, 240),",
+"mutated": "MkWhole(\"graphics.frame_limit\", 60, 16, 240),",
+"status": "killed",
+"round": "lower bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/view_options_table.h",
+"line": 87,
+"original": "MkWhole(\"graphics.frame_limit\", 60, 15, 240),",
+"mutated": "MkWhole(\"graphics.frame_limit\", 60, 14, 240),",
+"status": "killed",
+"round": "lower bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/view_options_table.h",
+"line": 87,
+"original": "MkWhole(\"graphics.frame_limit\", 60, 15, 240),",
+"mutated": "MkWhole(\"graphics.frame_limit\", 60, 15, 241),",
+"status": "killed",
+"round": "upper bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/view_options_table.h",
+"line": 87,
+"original": "MkWhole(\"graphics.frame_limit\", 60, 15, 240),",
+"mutated": "MkWhole(\"graphics.frame_limit\", 60, 15, 239),",
+"status": "killed",
+"round": "upper bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/view_options_table.h",
+"line": 85,
+"original": "MkChoice(\"graphics.max_texture\", {\"512\", \"1024\", \"2048\", \"4096\"}, \"2048\"),",
+"mutated": "MkChoice(\"graphics.max_texture\", {\"512z\", \"1024\", \"2048\", \"4096\"}, \"2048\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/view_options_table.h",
+"line": 85,
+"original": "MkChoice(\"graphics.max_texture\", {\"512\", \"1024\", \"2048\", \"4096\"}, \"2048\"),",
+"mutated": "MkChoice(\"graphics.max_texture\", {\"512\", \"1024\", \"2048\"}, \"2048\"),",
+"status": "killed",
+"round": "last word dropped"
+}
+]

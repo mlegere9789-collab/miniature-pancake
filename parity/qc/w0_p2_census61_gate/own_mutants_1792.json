@@ -1,0 +1,44 @@
+[
+ {
+  "round": "dim_up",
+  "line": 51,
+  "original": "{\"grid_plan\", \"P:a P:b\", 1},",
+  "mutated": "{\"grid_plan\", \"P:a P:b\", 2},",
+  "status": "killed"
+ },
+ {
+  "round": "dim_down",
+  "line": 51,
+  "original": "{\"grid_plan\", \"P:a P:b\", 1},",
+  "mutated": "{\"grid_plan\", \"P:a P:b\", 0},",
+  "status": "killed"
+ },
+ {
+  "round": "kind_renamed",
+  "line": 51,
+  "original": "{\"grid_plan\", \"P:a P:b\", 1},",
+  "mutated": "{\"grid_planx\", \"P:a P:b\", 1},",
+  "status": "killed"
+ },
+ {
+  "round": "first_point_to_real",
+  "line": 51,
+  "original": "{\"grid_plan\", \"P:a P:b\", 1},",
+  "mutated": "{\"grid_plan\", \"R:a P:b\", 1},",
+  "status": "killed"
+ },
+ {
+  "round": "arg_names_changed",
+  "line": 51,
+  "original": "{\"grid_plan\", \"P:a P:b\", 1},",
+  "mutated": "{\"grid_plan\", \"P:ax P:bx\", 1},",
+  "status": "killed"
+ },
+ {
+  "round": "first_arg_dropped",
+  "line": 51,
+  "original": "{\"grid_plan\", \"P:a P:b\", 1},",
+  "mutated": "{\"grid_plan\", \"P:b\", 1},",
+  "status": "killed"
+ }
+]

@@ -1,0 +1,26 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 63,
+"original": "{\"data_transfer\", \"Data Transfer\", \"mesh\"},",
+"mutated": "{\"data_transfer~\", \"Data Transfer\", \"mesh\"},",
+"status": "killed",
+"literal": "\"data_transfer\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 63,
+"original": "{\"data_transfer\", \"Data Transfer\", \"mesh\"},",
+"mutated": "{\"data_transfer\", \"Data Transfer~\", \"mesh\"},",
+"status": "killed",
+"literal": "\"Data Transfer\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 63,
+"original": "{\"data_transfer\", \"Data Transfer\", \"mesh\"},",
+"mutated": "{\"data_transfer\", \"Data Transfer\", \"mesh~\"},",
+"status": "killed",
+"literal": "\"mesh\""
+}
+]

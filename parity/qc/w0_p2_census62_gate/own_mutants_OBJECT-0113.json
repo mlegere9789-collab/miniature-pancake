@@ -1,0 +1,26 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 39,
+"original": "{\"object.metaball_add\", \"metaball\", \"Metaball\"},",
+"mutated": "{\"object.metaball_add~\", \"metaball\", \"Metaball\"},",
+"status": "killed",
+"literal": "\"object.metaball_add\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 39,
+"original": "{\"object.metaball_add\", \"metaball\", \"Metaball\"},",
+"mutated": "{\"object.metaball_add\", \"metaball~\", \"Metaball\"},",
+"status": "killed",
+"literal": "\"metaball\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 39,
+"original": "{\"object.metaball_add\", \"metaball\", \"Metaball\"},",
+"mutated": "{\"object.metaball_add\", \"metaball\", \"Metaball~\"},",
+"status": "killed",
+"literal": "\"Metaball\""
+}
+]

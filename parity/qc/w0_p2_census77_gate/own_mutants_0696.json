@@ -1,0 +1,34 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/render_visual_settings.h",
+"line": 51,
+"original": "MkChoice(\"render.sun_mode\", {\"still\", \"single_day\", \"multi_day\", \"lighting_only\"}, \"still\"),",
+"mutated": "MkChoice(\"render.sun_mode\", {\"still\", \"single_day\", \"multi_day\", \"lighting_only\"}, \"single_day\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_visual_settings.h",
+"line": 51,
+"original": "MkChoice(\"render.sun_mode\", {\"still\", \"single_day\", \"multi_day\", \"lighting_only\"}, \"still\"),",
+"mutated": "MkChoice(\"render.sun_modex\", {\"still\", \"single_day\", \"multi_day\", \"lighting_only\"}, \"still\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_visual_settings.h",
+"line": 51,
+"original": "MkChoice(\"render.sun_mode\", {\"still\", \"single_day\", \"multi_day\", \"lighting_only\"}, \"still\"),",
+"mutated": "MkChoice(\"render.sun_mode\", {\"stillz\", \"single_day\", \"multi_day\", \"lighting_only\"}, \"still\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_visual_settings.h",
+"line": 51,
+"original": "MkChoice(\"render.sun_mode\", {\"still\", \"single_day\", \"multi_day\", \"lighting_only\"}, \"still\"),",
+"mutated": "MkChoice(\"render.sun_mode\", {\"still\", \"single_day\", \"multi_day\"}, \"still\"),",
+"status": "killed",
+"round": "last word dropped"
+}
+]

@@ -1,0 +1,26 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 76,
+"original": "{\"gp_noise\", \"Grease Pencil Noise\", \"grease_pencil\"},",
+"mutated": "{\"gp_noise~\", \"Grease Pencil Noise\", \"grease_pencil\"},",
+"status": "killed",
+"literal": "\"gp_noise\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 76,
+"original": "{\"gp_noise\", \"Grease Pencil Noise\", \"grease_pencil\"},",
+"mutated": "{\"gp_noise\", \"Grease Pencil Noise~\", \"grease_pencil\"},",
+"status": "killed",
+"literal": "\"Grease Pencil Noise\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 76,
+"original": "{\"gp_noise\", \"Grease Pencil Noise\", \"grease_pencil\"},",
+"mutated": "{\"gp_noise\", \"Grease Pencil Noise\", \"grease_pencil~\"},",
+"status": "killed",
+"literal": "\"grease_pencil\""
+}
+]

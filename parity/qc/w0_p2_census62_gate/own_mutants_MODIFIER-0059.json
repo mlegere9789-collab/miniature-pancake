@@ -1,0 +1,26 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 94,
+"original": "{\"particle_system\", \"ParticleSystem\", \"mesh\"},",
+"mutated": "{\"particle_system~\", \"ParticleSystem\", \"mesh\"},",
+"status": "killed",
+"literal": "\"particle_system\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 94,
+"original": "{\"particle_system\", \"ParticleSystem\", \"mesh\"},",
+"mutated": "{\"particle_system\", \"ParticleSystem~\", \"mesh\"},",
+"status": "killed",
+"literal": "\"ParticleSystem\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 94,
+"original": "{\"particle_system\", \"ParticleSystem\", \"mesh\"},",
+"mutated": "{\"particle_system\", \"ParticleSystem\", \"mesh~\"},",
+"status": "killed",
+"literal": "\"mesh\""
+}
+]

@@ -1,0 +1,44 @@
+[
+ {
+  "round": "dim_up",
+  "line": 64,
+  "original": "{\"circle_three\", \"P:a P:b P:c\", 1},",
+  "mutated": "{\"circle_three\", \"P:a P:b P:c\", 2},",
+  "status": "killed"
+ },
+ {
+  "round": "dim_down",
+  "line": 64,
+  "original": "{\"circle_three\", \"P:a P:b P:c\", 1},",
+  "mutated": "{\"circle_three\", \"P:a P:b P:c\", 0},",
+  "status": "killed"
+ },
+ {
+  "round": "kind_renamed",
+  "line": 64,
+  "original": "{\"circle_three\", \"P:a P:b P:c\", 1},",
+  "mutated": "{\"circle_threex\", \"P:a P:b P:c\", 1},",
+  "status": "killed"
+ },
+ {
+  "round": "first_point_to_real",
+  "line": 64,
+  "original": "{\"circle_three\", \"P:a P:b P:c\", 1},",
+  "mutated": "{\"circle_three\", \"R:a P:b P:c\", 1},",
+  "status": "killed"
+ },
+ {
+  "round": "arg_names_changed",
+  "line": 64,
+  "original": "{\"circle_three\", \"P:a P:b P:c\", 1},",
+  "mutated": "{\"circle_three\", \"P:ax P:bx P:cx\", 1},",
+  "status": "killed"
+ },
+ {
+  "round": "first_arg_dropped",
+  "line": 64,
+  "original": "{\"circle_three\", \"P:a P:b P:c\", 1},",
+  "mutated": "{\"circle_three\", \"P:b P:c\", 1},",
+  "status": "killed"
+ }
+]

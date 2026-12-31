@@ -1,0 +1,66 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/view_options_table.h",
+"line": 91,
+"original": "MkWhole(\"workspace.tray_width\", 300, 200, 800),",
+"mutated": "MkWhole(\"workspace.tray_width\", 301, 200, 800),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/view_options_table.h",
+"line": 91,
+"original": "MkWhole(\"workspace.tray_width\", 300, 200, 800),",
+"mutated": "MkWhole(\"workspace.tray_widthx\", 300, 200, 800),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/view_options_table.h",
+"line": 91,
+"original": "MkWhole(\"workspace.tray_width\", 300, 200, 800),",
+"mutated": "MkWhole(\"workspace.tray_width\", 300, 201, 800),",
+"status": "killed",
+"round": "lower bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/view_options_table.h",
+"line": 91,
+"original": "MkWhole(\"workspace.tray_width\", 300, 200, 800),",
+"mutated": "MkWhole(\"workspace.tray_width\", 300, 199, 800),",
+"status": "killed",
+"round": "lower bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/view_options_table.h",
+"line": 91,
+"original": "MkWhole(\"workspace.tray_width\", 300, 200, 800),",
+"mutated": "MkWhole(\"workspace.tray_width\", 300, 200, 801),",
+"status": "killed",
+"round": "upper bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/view_options_table.h",
+"line": 91,
+"original": "MkWhole(\"workspace.tray_width\", 300, 200, 800),",
+"mutated": "MkWhole(\"workspace.tray_width\", 300, 200, 799),",
+"status": "killed",
+"round": "upper bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/view_options_table.h",
+"line": 88,
+"original": "MkChoice(\"workspace.tray_side\", {\"left\", \"right\"}, \"right\"),",
+"mutated": "MkChoice(\"workspace.tray_side\", {\"leftz\", \"right\"}, \"right\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/view_options_table.h",
+"line": 88,
+"original": "MkChoice(\"workspace.tray_side\", {\"left\", \"right\"}, \"right\"),",
+"mutated": "MkChoice(\"workspace.tray_side\", {\"right\"}, \"right\"),",
+"status": "killed",
+"round": "last word dropped"
+}
+]

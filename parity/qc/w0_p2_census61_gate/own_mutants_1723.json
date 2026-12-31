@@ -1,0 +1,51 @@
+[
+ {
+  "round": "kind_renamed",
+  "line": 75,
+  "original": "{\"color_argb\", \"N:a:0:255 N:r:0:255 N:g:0:255 N:b:0:255\", 0},",
+  "mutated": "{\"color_argbx\", \"N:a:0:255 N:r:0:255 N:g:0:255 N:b:0:255\", 0},",
+  "status": "killed"
+ },
+ {
+  "round": "whole_low_up",
+  "line": 75,
+  "original": "{\"color_argb\", \"N:a:0:255 N:r:0:255 N:g:0:255 N:b:0:255\", 0},",
+  "mutated": "{\"color_argb\", \"N:a:1:255 N:r:1:255 N:g:1:255 N:b:1:255\", 0},",
+  "status": "killed"
+ },
+ {
+  "round": "whole_low_down",
+  "line": 75,
+  "original": "{\"color_argb\", \"N:a:0:255 N:r:0:255 N:g:0:255 N:b:0:255\", 0},",
+  "mutated": "{\"color_argb\", \"N:a:-1:255 N:r:-1:255 N:g:-1:255 N:b:-1:255\", 0},",
+  "status": "killed"
+ },
+ {
+  "round": "whole_high_up",
+  "line": 75,
+  "original": "{\"color_argb\", \"N:a:0:255 N:r:0:255 N:g:0:255 N:b:0:255\", 0},",
+  "mutated": "{\"color_argb\", \"N:a:0:256 N:r:0:256 N:g:0:256 N:b:0:256\", 0},",
+  "status": "killed"
+ },
+ {
+  "round": "whole_high_down",
+  "line": 75,
+  "original": "{\"color_argb\", \"N:a:0:255 N:r:0:255 N:g:0:255 N:b:0:255\", 0},",
+  "mutated": "{\"color_argb\", \"N:a:0:254 N:r:0:254 N:g:0:254 N:b:0:254\", 0},",
+  "status": "killed"
+ },
+ {
+  "round": "arg_names_changed",
+  "line": 75,
+  "original": "{\"color_argb\", \"N:a:0:255 N:r:0:255 N:g:0:255 N:b:0:255\", 0},",
+  "mutated": "{\"color_argb\", \"N:ax:0:255 N:rx:0:255 N:gx:0:255 N:bx:0:255\", 0},",
+  "status": "killed"
+ },
+ {
+  "round": "first_arg_dropped",
+  "line": 75,
+  "original": "{\"color_argb\", \"N:a:0:255 N:r:0:255 N:g:0:255 N:b:0:255\", 0},",
+  "mutated": "{\"color_argb\", \"N:r:0:255 N:g:0:255 N:b:0:255\", 0},",
+  "status": "killed"
+ }
+]

@@ -1,0 +1,34 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_tool_settings_table.h",
+"line": 40,
+"original": "ms::MkChoice(\"door.opening_direction\", {\"left_in\", \"left_out\", \"right_in\", \"right_out\"}, \"left_in\"),",
+"mutated": "ms::MkChoice(\"door.opening_direction\", {\"left_in\", \"left_out\", \"right_in\", \"right_out\"}, \"left_out\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_tool_settings_table.h",
+"line": 40,
+"original": "ms::MkChoice(\"door.opening_direction\", {\"left_in\", \"left_out\", \"right_in\", \"right_out\"}, \"left_in\"),",
+"mutated": "ms::MkChoice(\"door.opening_directionx\", {\"left_in\", \"left_out\", \"right_in\", \"right_out\"}, \"left_in\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_tool_settings_table.h",
+"line": 40,
+"original": "ms::MkChoice(\"door.opening_direction\", {\"left_in\", \"left_out\", \"right_in\", \"right_out\"}, \"left_in\"),",
+"mutated": "ms::MkChoice(\"door.opening_direction\", {\"left_inz\", \"left_out\", \"right_in\", \"right_out\"}, \"left_in\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_tool_settings_table.h",
+"line": 40,
+"original": "ms::MkChoice(\"door.opening_direction\", {\"left_in\", \"left_out\", \"right_in\", \"right_out\"}, \"left_in\"),",
+"mutated": "ms::MkChoice(\"door.opening_direction\", {\"left_in\", \"left_out\", \"right_in\"}, \"left_in\"),",
+"status": "killed",
+"round": "last word dropped"
+}
+]
