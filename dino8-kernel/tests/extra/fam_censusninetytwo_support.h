@@ -71,7 +71,7 @@ inline void CheckRefused(const char* row, const FCase& c, size_t i, const char* 
   const fx::Result r = fx::Call(c.fn, ToValues(c));
   const std::string lab = Label(c, i);
   Ck(!r.ok, row, lab, std::string(what) + ": refused");
-  Ck(StartsWith(r.message, fx::UpperAscii(c.fn) + ": "), row, lab, std::string(what) + ": message starts with the name, got '" + r.message + "'");
+  Ck(StartsWith(r.message, std::string(c.fn) + ": "), row, lab, std::string(what) + ": message starts with the name, got '" + r.message + "'");
   if (std::string(c.msg) != "") Ck(r.message == c.msg, row, lab, std::string(what) + ": message '" + r.message + "' want '" + c.msg + "'");
 }
 
@@ -88,11 +88,13 @@ inline void CheckSpelling(const char* row) {
     Ck(fx::Declared(f.spell[i].fn), row, f.spell[i].fn, "declared under this spelling");
     CheckAccepted(row, f.spell[i], i, "spelling");
   }
-  for (const char* nm : k_unknown_names) {
+  for (size_t i = 0; i + 1 < k_unknown_names.size(); i += 2) {
+    const char* nm = k_unknown_names[i];
+    const std::string up = k_unknown_names[i + 1];
     Ck(!fx::Declared(nm), row, nm, "unknown name is not declared");
     const fx::Result r = fx::Call(nm, {fx::Num(1.0)});
     Ck(!r.ok, row, nm, "unknown name refused");
-    Ck(StartsWith(r.message, fx::UpperAscii(nm) + ": "), row, nm, "unknown name message starts with the name, got '" + r.message + "'");
+    Ck(r.message == up + ": unknown function", row, nm, "unknown name message is the upper-case name and the reason, got '" + r.message + "'");
   }
 }
 
@@ -126,20 +128,22 @@ inline const OutlineRow& OutlineFor(const char* row) {
 // Runs one script on a fresh model, checking every step; the model text before each refused step must equal the text after it.
 inline void RunScript(const char* row, const OScript& sc, bool must_end_refused, std::vector<std::string>* dumps) {
   ol::Model m;
+  std::string want_dump = ol::Model().Dump();   // the model text after the step before; an empty text in the table means "unchanged"
   for (size_t i = 0; i < sc.steps.size(); ++i) {
     const OStep& st = sc.steps[i];
+    if (std::string(st.dump) != "") want_dump = st.dump;
     const std::string lab = std::string(sc.label) + "#" + std::to_string(i) + " " + st.cmd;
     const std::string before = m.Dump();
     const size_t ub = m.UndoDepth(), rb = m.RedoDepth();
     const ol::Reply r = m.Run(st.cmd);
     Ck(r.ok == st.ok, row, lab, "reply ok flag is " + std::string(st.ok ? "true" : "false") + ", message '" + r.message + "'");
     Ck(r.message == st.msg, row, lab, "reply message '" + r.message + "' want '" + st.msg + "'");
-    Ck(m.Dump() == st.dump, row, lab, "model text\n" + m.Dump() + "want\n" + st.dump);
+    Ck(m.Dump() == want_dump, row, lab, "model text\n" + m.Dump() + "want\n" + want_dump);
     Ck(m.UndoDepth() == static_cast<size_t>(st.undo) && m.RedoDepth() == static_cast<size_t>(st.redo), row, lab, "undo and redo depths");
     if (!st.ok) {
       Ck(m.Dump() == before && m.UndoDepth() == ub && m.RedoDepth() == rb, row, lab, "a refused command changes nothing");
     }
-    if (dumps) dumps->push_back(st.dump);
+    if (dumps) dumps->push_back(want_dump);
   }
   if (must_end_refused) Ck(!sc.steps.empty() && !sc.steps.back().ok, row, sc.label, "the script ends in a refused command");
 }
@@ -174,13 +178,15 @@ inline void CheckSaveReload(const char* row) {
   for (const OScript* scp : all) {
     const OScript& sc = *scp;
     ol::Model m;
+    std::string want = ol::Model().Dump();
     for (size_t i = 0; i < sc.steps.size(); ++i) {
       m.Run(sc.steps[i].cmd);
+      if (std::string(sc.steps[i].dump) != "") want = sc.steps[i].dump;
       const std::string lab = std::string(sc.label) + "#" + std::to_string(i);
       ol::Model fresh;
       Ck(fresh.Load(m.Dump()), row, lab, "the model text loads");
       Ck(fresh.Dump() == m.Dump(), row, lab, "the loaded model writes the same text");
-      Ck(fresh.Dump() == sc.steps[i].dump, row, lab, "the loaded model text equals the oracle text");
+      Ck(fresh.Dump() == want, row, lab, "the loaded model text equals the oracle text");
     }
   }
 }

@@ -741,7 +741,7 @@ BAD_LOADS = ["node 1 group Wall parent=0", "garbage line here", "node x group Wa
              "node 1 group Wall parent=0 expanded=1 hidden=0 locked=0 glued=0 m=1,0,0,0,1,0,0,0,1,0,0,q pts=-\ncontext -\n",
              "node 1 group Wall parent=0 expanded=1 hidden=0 locked=0 glued=0 m=1,0,0,0,1,0,0,0,1,0,0,0 pts=1,2\ncontext -\n",
              "node 1 group Wall parent=0 expanded=1 hidden=0 locked=0 glued=0 m=1,0,0,0,1,0,0,0,1,0,0,0 pts=-\ncontext a\n",
-             "foo -", "context 1 2", "context 1,x", "context 1,\n",
+             "x", "foo -", "context 1 2", "context 1,x", "context 1,\n",
              "node 1 group Wall parent=x expanded=1 hidden=0 locked=0 glued=0 m=1,0,0,0,1,0,0,0,1,0,0,0 pts=-\n",
              "node 1 group Wall par=0 expanded=1 hidden=0 locked=0 glued=0 m=1,0,0,0,1,0,0,0,1,0,0,0 pts=-\n",
              "node 1 group Wall parent=0 expanded=2 hidden=0 locked=0 glued=0 m=1,0,0,0,1,0,0,0,1,0,0,0 pts=-\n",
@@ -823,12 +823,19 @@ def gen_data():
         o.append("    {%s, %s,\n     {%s},\n     {%s},\n     {%s},\n     {%s},\n     {%s},\n     {%s}}," % (cstr(f["row"]), cstr(name), vals, ar, ty, dom or "", sp, ed))
     o.append("};")
     o.append("")
-    o.append("inline const std::vector<const char*> k_unknown_names = {\"SINH\", \"SQRT\", \"\", \"SIN \", \"AT\", \"zz\", \"az\"};")
+    o.append("// pairs: a name that is not declared and the same name in upper case (the start of the refusal message)")
+    o.append("inline const std::vector<const char*> k_unknown_names = {%s};" % ", ".join("%s, %s" % (cstr(n), cstr(n.upper())) for n in ["SINH", "SQRT", "", "SIN ", "AT", "zz", "az", "Mx", "sin(x)"]))
     o.append("")
     o.append("inline const std::vector<OutlineRow> k_outline_rows = {")
 
     def steps_c(steps):
-        return ",\n        ".join("{%s, %s, %s, %s, %d, %d}" % (cstr(s["cmd"]), "true" if s["ok"] else "false", cstr(s["msg"]), cstr(s["dump"]), s["undo"], s["redo"]) for s in steps)
+        out, prev = [], ""
+        for s_ in steps:
+            # the model text is written only when it differs from the text after the step before ("" stands for "unchanged")
+            d = s_["dump"] if s_["dump"] != prev else ""
+            prev = s_["dump"]
+            out.append("{%s, %s, %s, %s, %d, %d}" % (cstr(s_["cmd"]), "true" if s_["ok"] else "false", cstr(s_["msg"]), cstr(d), s_["undo"], s_["redo"]))
+        return ",\n        ".join(out)
 
     for r in ROWS:
         parts = []
