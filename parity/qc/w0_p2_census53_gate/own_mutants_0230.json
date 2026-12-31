@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/acad_settings_table.h",
+"line": 37,
+"original": "MkSwitch(\"acad.capturethumbnails\", true),",
+"mutated": "MkSwitch(\"acad.capturethumbnails\", false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/acad_settings_table.h",
+"line": 37,
+"original": "MkSwitch(\"acad.capturethumbnails\", true),",
+"mutated": "MkSwitch(\"acad.capturethumbnailsx\", true),",
+"status": "killed",
+"round": "key renamed"
+}
+]

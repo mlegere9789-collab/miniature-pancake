@@ -1,0 +1,34 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/acad_settings_table.h",
+"line": 70,
+"original": "MkChoice(\"acad.mbuttonpan\", {\"pan\", \"menu\"}, \"pan\"),",
+"mutated": "MkChoice(\"acad.mbuttonpan\", {\"pan\", \"menu\"}, \"menu\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/acad_settings_table.h",
+"line": 70,
+"original": "MkChoice(\"acad.mbuttonpan\", {\"pan\", \"menu\"}, \"pan\"),",
+"mutated": "MkChoice(\"acad.mbuttonpanx\", {\"pan\", \"menu\"}, \"pan\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/acad_settings_table.h",
+"line": 70,
+"original": "MkChoice(\"acad.mbuttonpan\", {\"pan\", \"menu\"}, \"pan\"),",
+"mutated": "MkChoice(\"acad.mbuttonpan\", {\"panz\", \"menu\"}, \"pan\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/acad_settings_table.h",
+"line": 70,
+"original": "MkChoice(\"acad.mbuttonpan\", {\"pan\", \"menu\"}, \"pan\"),",
+"mutated": "MkChoice(\"acad.mbuttonpan\", {\"pan\"}, \"pan\"),",
+"status": "killed",
+"round": "last word dropped"
+}
+]

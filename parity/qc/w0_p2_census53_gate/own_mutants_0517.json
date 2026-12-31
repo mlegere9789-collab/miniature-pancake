@@ -1,0 +1,34 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/acad_settings_table.h",
+"line": 76,
+"original": "MkChoice(\"acad.screenmode\", {\"text\", \"graphics\"}, \"graphics\"),",
+"mutated": "MkChoice(\"acad.screenmode\", {\"text\", \"graphics\"}, \"text\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/acad_settings_table.h",
+"line": 76,
+"original": "MkChoice(\"acad.screenmode\", {\"text\", \"graphics\"}, \"graphics\"),",
+"mutated": "MkChoice(\"acad.screenmodex\", {\"text\", \"graphics\"}, \"graphics\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/acad_settings_table.h",
+"line": 76,
+"original": "MkChoice(\"acad.screenmode\", {\"text\", \"graphics\"}, \"graphics\"),",
+"mutated": "MkChoice(\"acad.screenmode\", {\"textz\", \"graphics\"}, \"graphics\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/acad_settings_table.h",
+"line": 76,
+"original": "MkChoice(\"acad.screenmode\", {\"text\", \"graphics\"}, \"graphics\"),",
+"mutated": "MkChoice(\"acad.screenmode\", {\"graphics\"}, \"graphics\"),",
+"status": "killed",
+"round": "last word dropped"
+}
+]

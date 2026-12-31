@@ -1,0 +1,34 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/acad_settings_table.h",
+"line": 75,
+"original": "MkChoice(\"acad.vsedges\", {\"none\", \"isolines\", \"facet\"}, \"isolines\"),",
+"mutated": "MkChoice(\"acad.vsedges\", {\"none\", \"isolines\", \"facet\"}, \"none\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/acad_settings_table.h",
+"line": 75,
+"original": "MkChoice(\"acad.vsedges\", {\"none\", \"isolines\", \"facet\"}, \"isolines\"),",
+"mutated": "MkChoice(\"acad.vsedgesx\", {\"none\", \"isolines\", \"facet\"}, \"isolines\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/acad_settings_table.h",
+"line": 75,
+"original": "MkChoice(\"acad.vsedges\", {\"none\", \"isolines\", \"facet\"}, \"isolines\"),",
+"mutated": "MkChoice(\"acad.vsedges\", {\"nonez\", \"isolines\", \"facet\"}, \"isolines\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/acad_settings_table.h",
+"line": 75,
+"original": "MkChoice(\"acad.vsedges\", {\"none\", \"isolines\", \"facet\"}, \"isolines\"),",
+"mutated": "MkChoice(\"acad.vsedges\", {\"none\", \"isolines\"}, \"isolines\"),",
+"status": "killed",
+"round": "last word dropped"
+}
+]

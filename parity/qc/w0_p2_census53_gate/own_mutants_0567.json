@@ -1,0 +1,50 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/acad_settings_table.h",
+"line": 84,
+"original": "MkWhole(\"acad.tooltipsize\", 0, -3, 3),",
+"mutated": "MkWhole(\"acad.tooltipsize\", 1, -3, 3),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/acad_settings_table.h",
+"line": 84,
+"original": "MkWhole(\"acad.tooltipsize\", 0, -3, 3),",
+"mutated": "MkWhole(\"acad.tooltipsizex\", 0, -3, 3),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/acad_settings_table.h",
+"line": 84,
+"original": "MkWhole(\"acad.tooltipsize\", 0, -3, 3),",
+"mutated": "MkWhole(\"acad.tooltipsize\", 0, -2, 3),",
+"status": "killed",
+"round": "lower bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/acad_settings_table.h",
+"line": 84,
+"original": "MkWhole(\"acad.tooltipsize\", 0, -3, 3),",
+"mutated": "MkWhole(\"acad.tooltipsize\", 0, -4, 3),",
+"status": "killed",
+"round": "lower bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/acad_settings_table.h",
+"line": 84,
+"original": "MkWhole(\"acad.tooltipsize\", 0, -3, 3),",
+"mutated": "MkWhole(\"acad.tooltipsize\", 0, -3, 4),",
+"status": "killed",
+"round": "upper bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/acad_settings_table.h",
+"line": 84,
+"original": "MkWhole(\"acad.tooltipsize\", 0, -3, 3),",
+"mutated": "MkWhole(\"acad.tooltipsize\", 0, -3, 2),",
+"status": "killed",
+"round": "upper bound lowered"
+}
+]

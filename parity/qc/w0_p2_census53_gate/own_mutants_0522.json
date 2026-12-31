@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/acad_settings_table.h",
+"line": 88,
+"original": "MkColour(\"acad.selectioneffectcolor\", \"#1F6FD6\"),",
+"mutated": "MkColour(\"acad.selectioneffectcolor\", \"#0F6FD6\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/acad_settings_table.h",
+"line": 88,
+"original": "MkColour(\"acad.selectioneffectcolor\", \"#1F6FD6\"),",
+"mutated": "MkColour(\"acad.selectioneffectcolorx\", \"#1F6FD6\"),",
+"status": "killed",
+"round": "key renamed"
+}
+]

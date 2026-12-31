@@ -1,0 +1,34 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/acad_settings_table.h",
+"line": 77,
+"original": "MkChoice(\"acad.snapisopair\", {\"left\", \"top\", \"right\"}, \"left\"),",
+"mutated": "MkChoice(\"acad.snapisopair\", {\"left\", \"top\", \"right\"}, \"top\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/acad_settings_table.h",
+"line": 77,
+"original": "MkChoice(\"acad.snapisopair\", {\"left\", \"top\", \"right\"}, \"left\"),",
+"mutated": "MkChoice(\"acad.snapisopairx\", {\"left\", \"top\", \"right\"}, \"left\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/acad_settings_table.h",
+"line": 77,
+"original": "MkChoice(\"acad.snapisopair\", {\"left\", \"top\", \"right\"}, \"left\"),",
+"mutated": "MkChoice(\"acad.snapisopair\", {\"leftz\", \"top\", \"right\"}, \"left\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/acad_settings_table.h",
+"line": 77,
+"original": "MkChoice(\"acad.snapisopair\", {\"left\", \"top\", \"right\"}, \"left\"),",
+"mutated": "MkChoice(\"acad.snapisopair\", {\"left\", \"top\"}, \"left\"),",
+"status": "killed",
+"round": "last word dropped"
+}
+]
