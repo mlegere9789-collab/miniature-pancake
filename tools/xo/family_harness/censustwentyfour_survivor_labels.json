@@ -1,0 +1,56 @@
+[
+ {
+  "gate": "shapes",
+  "file": "dino8-kernel/src/gh_censustwentyfour.cpp",
+  "line": 122,
+  "operator": "relational",
+  "mutation": "> -> >=",
+  "label": "equivalent",
+  "reason": "a side of exactly 0 fails the triangle inequalities that follow (if a = 0 then the larger of the other two sides is not shorter than their sum), so the strict and the non-strict test refuse the same inputs"
+ },
+ {
+  "gate": "shapes",
+  "file": "dino8-kernel/src/gh_censustwentyfour.cpp",
+  "line": 122,
+  "operator": "relational",
+  "mutation": "> -> >=",
+  "label": "equivalent",
+  "reason": "a side of exactly 0 fails the triangle inequalities that follow (if a = 0 then the larger of the other two sides is not shorter than their sum), so the strict and the non-strict test refuse the same inputs"
+ },
+ {
+  "gate": "shapes",
+  "file": "dino8-kernel/src/gh_censustwentyfour.cpp",
+  "line": 122,
+  "operator": "relational",
+  "mutation": "> -> >=",
+  "label": "equivalent",
+  "reason": "a side of exactly 0 fails the triangle inequalities that follow (if a = 0 then the larger of the other two sides is not shorter than their sum), so the strict and the non-strict test refuse the same inputs"
+ },
+ {
+  "gate": "shapes",
+  "file": "dino8-kernel/src/gh_censustwentyfour.cpp",
+  "line": 172,
+  "operator": "literal-int",
+  "mutation": "0 -> 1",
+  "label": "equivalent",
+  "reason": "starting the loop at index 1 only skips the comparison of member 0 with itself (best is 0 on entry), and a distance is never strictly less than itself, so best cannot change at i = 0"
+ },
+ {
+  "gate": "shapes",
+  "file": "dino8-kernel/src/gh_censustwentyfour.cpp",
+  "line": 174,
+  "operator": "logical",
+  "mutation": "|| -> &&",
+  "label": "equivalent",
+  "reason": "the half-distance branch matters only when both distances overflow; when exactly one overflows the other is finite and the direct comparison already orders them correctly (infinite is not below finite, finite is below infinite), and when neither does the branch is not taken in either version"
+ },
+ {
+  "gate": "shapes",
+  "file": "dino8-kernel/src/gh_censustwentyfour.cpp",
+  "line": 208,
+  "operator": "relational",
+  "mutation": "< -> <=",
+  "label": "outside the claim",
+  "reason": "differs only for a computed sine of exactly 1e-12, a value the pinned cases (5e-13 parallel, 2e-12 turned) do not reach; the row states the parallel limit only between those two sines and the exact position is in the open remainder row"
+ }
+]

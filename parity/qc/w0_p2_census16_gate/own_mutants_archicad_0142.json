@@ -1,0 +1,65 @@
+[
+ {
+  "file": "dino8-kernel/src/sq15_bim_layout.cpp",
+  "original": "constexpr double kPi = 3.14159265358979323846;",
+  "mutated": "constexpr double kPi = 3.1416;",
+  "why": "constant kPi changed to 3.1416",
+  "test": "extra::FamCensusSixteen",
+  "status": "killed",
+  "first_failing_check": "FAILED: D8-ARCHICAD-CENSUS-0142 [4 panels at 20 degrees] c3 value 4: got 2.3419134760064271, want 2.3419107027986072, tolerance 4.84191e-10"
+ },
+ {
+  "file": "dino8-kernel/src/sq15_bim_layout.cpp",
+  "original": "constexpr double kPi = 3.14159265358979323846;",
+  "mutated": "constexpr double kPi = 3.14159266;",
+  "why": "constant kPi changed to 3.14159266",
+  "test": "extra::FamCensusSixteen",
+  "status": "killed",
+  "first_failing_check": "FAILED: D8-ARCHICAD-CENSUS-0142 [4 panels at 20 degrees] c3 value 4: got 2.3419107052184054, want 2.3419107027986072, tolerance 4.84191e-10"
+ },
+ {
+  "file": "dino8-kernel/src/sq15_bim_layout.cpp",
+  "original": "return std::fabs(q - r) <= 1e-9 * std::max(1.0, std::fabs(q)) ? r : q;",
+  "mutated": "return q;",
+  "why": "Snap: snap removed",
+  "test": "extra::FamCensusSixteen",
+  "status": "killed",
+  "first_failing_check": "FAILED: D8-ARCHICAD-CENSUS-0142 [2.1 over 0.7 (a quotient just above 3)] c2 has the expected number of values"
+ },
+ {
+  "file": "dino8-kernel/src/sq15_bim_layout.cpp",
+  "original": "return std::fabs(q - r) <= 1e-9 * std::max(1.0, std::fabs(q)) ? r : q;",
+  "mutated": "return std::fabs(q - r) <= 1e-8 * std::max(1.0, std::fabs(q)) ? r : q;",
+  "why": "Snap: snap tolerance 1e-8",
+  "test": "extra::FamCensusSixteen",
+  "status": "killed",
+  "first_failing_check": "FAILED: D8-ARCHICAD-CENSUS-0142 [1.0000000015 over 1.0] c2 has the expected number of values"
+ },
+ {
+  "file": "dino8-kernel/src/sq15_bim_layout.cpp",
+  "original": "return std::fabs(q - r) <= 1e-9 * std::max(1.0, std::fabs(q)) ? r : q;",
+  "mutated": "return std::fabs(q - r) <= 1e-10 * std::max(1.0, std::fabs(q)) ? r : q;",
+  "why": "Snap: snap tolerance 1e-10",
+  "test": "extra::FamCensusSixteen",
+  "status": "killed",
+  "first_failing_check": "FAILED: D8-ARCHICAD-CENSUS-0142 [length 1000.0000005 spacing 1] c5 has the expected number of values"
+ },
+ {
+  "file": "dino8-kernel/src/sq15_bim_layout.cpp",
+  "original": "return std::fabs(q - r) <= 1e-9 * std::max(1.0, std::fabs(q)) ? r : q;",
+  "mutated": "return std::fabs(q - r) <= 2e-9 * std::max(1.0, std::fabs(q)) ? r : q;",
+  "why": "Snap: snap tolerance 2e-9",
+  "test": "extra::FamCensusSixteen",
+  "status": "killed",
+  "first_failing_check": "FAILED: D8-ARCHICAD-CENSUS-0142 [1.0000000015 over 1.0] c2 has the expected number of values"
+ },
+ {
+  "file": "dino8-kernel/src/sq15_bim_layout.cpp",
+  "original": "return std::fabs(q - r) <= 1e-9 * std::max(1.0, std::fabs(q)) ? r : q;",
+  "mutated": "return std::fabs(q - r) <= 1e-9 ? r : q;",
+  "why": "Snap: snap tolerance not scaled by the quotient",
+  "test": "extra::FamCensusSixteen",
+  "status": "killed",
+  "first_failing_check": "FAILED: D8-ARCHICAD-CENSUS-0142 [length 1000.0000005 spacing 1] c5 has the expected number of values"
+ }
+]
