@@ -610,7 +610,7 @@ class PropertyStore {
           if (SameName(d->options[i]) == SameName(item)) hit = i;
         if (hit == d->options.size()) { msg = "property: " + d->name + " has no option " + item; return false; }
         if (chosen[hit]) { msg = "property: " + d->name + " option " + d->options[hit] + " is chosen twice"; return false; }
-        chosen[hit] = 1;
+        chosen[hit] = true;
         if (at == std::string::npos) break;
         from = at + 1;
       }

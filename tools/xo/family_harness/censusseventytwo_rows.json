@@ -80,7 +80,7 @@
   "program": "archicad",
   "op": "the story table read as lines index|name|elevation|height (kernel StoryTable Describe, Save, Load)",
   "statement": "Dino 8 models the API.GetStories call as the story table read as lines index|name|elevation|height (kernel StoryTable Describe, Save, Load): a new table holds one story named Story 0 at elevation 0 with height 0 and the first story active; the stories are listed in ascending elevation with indices from 0, the height of a story is the distance to the next one and the top story has height 0; the listing follows undo and redo of table changes, with the two depths; the saved text is active=<name> then one story=<name>|<elevation> line per story, and loading a saved text gives the same table, the same active story and empty undo lists; loading counts the lines it cannot apply (not a story or active line, no bar, a number that does not parse), a refused set of stories counts every story line and leaves the default table, the last active line wins and an unknown active name gives the lowest story.",
-  "corpus": "fam_censusseventytwo_tests.cpp: 21 cases of the story family offered to the kernel and compared with the oracle's table",
+  "corpus": "fam_censusseventytwo_tests.cpp: 22 cases of the story family offered to the kernel and compared with the oracle's table",
   "tolerance": {
    "class": "EXACT",
    "threshold": "every expected text and number compared exactly; reals are printed with %.10g by both sides (ten significant digits); both sides of each bound are offered"
@@ -1395,7 +1395,7 @@
   "program": "archicad",
   "op": "the reading of comma-separated schedule text into a table (kernel ImportCsv)",
   "statement": "Dino 8 models Open Spreadsheet Data as the reading of comma-separated schedule text into a table (kernel ImportCsv): text written by the exporter, and plain text with LF or CR LF ends, reads back with the first record as header and the others as rows; quoted fields hold commas, doubled quotes and line breaks, and a quote inside an unquoted field is kept as text; a missing final line end, blank lines, empty fields, a trailing comma and spaces around fields are read as the text says; empty text, a record with another number of fields than the header, an unclosed quote and text after a closing quote are refused with a message.",
-  "corpus": "fam_censusseventytwo_tests.cpp: 32 cases of the import family offered to the kernel and compared with the oracle's table",
+  "corpus": "fam_censusseventytwo_tests.cpp: 33 cases of the import family offered to the kernel and compared with the oracle's table",
   "tolerance": {
    "class": "EXACT",
    "threshold": "every expected text and number compared exactly; reals are printed with %.10g by both sides (ten significant digits); both sides of each bound are offered"

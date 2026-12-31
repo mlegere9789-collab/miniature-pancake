@@ -74,6 +74,7 @@ def story_rows(R):
     story(r, "c5", "load clears the redo list", [("S", A3), ("U", None), ("D", "story=A|1\n"), ("R", None)])
     story(r, "c5", "load: refused set resets the active story", [("S", A3), ("N", None), ("D", "story=A|1\nstory=a|2\n")])
     story(r, "c5", "load: no active line resets the active story", [("S", A3), ("N", None), ("N", None), ("D", "story=A|1\nstory=B|2\n")])
+    story(r, "c5", "load: last line of one character", [("D", "story=A|1\nx")])
     story(r, "c5", "load: empty text", [("S", A3), ("D", "")])
     story(r, "c5", "load: story line without bar", [("D", "story=A1\nstory=B|2\n")])
     story(r, "c5", "load: elevation trailing text", [("D", "story=A|1x\nstory=B|2\n")])
@@ -317,6 +318,7 @@ def attr_kind_cases(row, kind, clauses=("c1", "c2", "c3", "c4", "c5", "c6")):
         saved = s.m.save()
         s.add("V").add("U").add("D", saved).add("H").add("R").add("V").add("G", kind, 1).add("G", kind, 3).add("U").add("H")
         s.add("D", saved.rstrip("\n")).add("N", kind).add("V")
+        s.add("D", saved + "x").add("N", kind)
         junk = saved + "nosuchkind|a||\nonlyone\n" + kind + "|dup|" + "|\n" + kind + "|DUP|" + "|\n" + kind + "|bad;name||\n"
         s.add("D", junk).add("N", kind).add("V")
         s.add("D", "").add("N", kind)
@@ -658,6 +660,7 @@ def import_rows():
     import_case(r, "c4", "text after closing quote after CR LF ends", 'a,b\r\n1,2\r\n"3"x,4\r\n', "in line 3")
     import_case(r, "c4", "text after closing quote in the header", '"a"b,c\n', "in line 1")
     import_case(r, "c3", "doubled quote as the very last characters", 'a\n"x"""')
+    import_case(r, "c4", "doubled quote then end of text", 'a\n"x""', "not closed")
     import_case(r, "c3", "leading CR LF", "\r\na,b\r\n1,2\r\n")
     import_case(r, "c3", "single column without final newline", "h\nx")
     import_case(r, "c3", "several records, last without newline", "a,b\n1,2\n3,4")
