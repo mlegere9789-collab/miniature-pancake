@@ -1,0 +1,34 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_autocad_table.h",
+"line": 56,
+"original": "MkChoice(\"var.hpbound\", {\"polyline\", \"region\"}, \"polyline\"),",
+"mutated": "MkChoice(\"var.hpbound\", {\"polyline\", \"region\"}, \"region\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_autocad_table.h",
+"line": 56,
+"original": "MkChoice(\"var.hpbound\", {\"polyline\", \"region\"}, \"polyline\"),",
+"mutated": "MkChoice(\"var.hpboundx\", {\"polyline\", \"region\"}, \"polyline\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_autocad_table.h",
+"line": 56,
+"original": "MkChoice(\"var.hpbound\", {\"polyline\", \"region\"}, \"polyline\"),",
+"mutated": "MkChoice(\"var.hpbound\", {\"polylinez\", \"region\"}, \"polyline\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_autocad_table.h",
+"line": 56,
+"original": "MkChoice(\"var.hpbound\", {\"polyline\", \"region\"}, \"polyline\"),",
+"mutated": "MkChoice(\"var.hpbound\", {\"polyline\"}, \"polyline\"),",
+"status": "killed",
+"round": "last word dropped"
+}
+]

@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_autocad_table.h",
+"line": 46,
+"original": "MkSwitch(\"var.rtdisplay\", true),",
+"mutated": "MkSwitch(\"var.rtdisplay\", false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_autocad_table.h",
+"line": 46,
+"original": "MkSwitch(\"var.rtdisplay\", true),",
+"mutated": "MkSwitch(\"var.rtdisplayx\", true),",
+"status": "killed",
+"round": "key renamed"
+}
+]
