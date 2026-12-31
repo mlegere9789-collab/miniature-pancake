@@ -1,0 +1,50 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
+"line": 39,
+"original": "MkWhole(\"sysvar.layerfilteralert\", 2, 0, 3),",
+"mutated": "MkWhole(\"sysvar.layerfilteralert\", 3, 0, 3),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
+"line": 39,
+"original": "MkWhole(\"sysvar.layerfilteralert\", 2, 0, 3),",
+"mutated": "MkWhole(\"sysvar.layerfilteralertx\", 2, 0, 3),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
+"line": 39,
+"original": "MkWhole(\"sysvar.layerfilteralert\", 2, 0, 3),",
+"mutated": "MkWhole(\"sysvar.layerfilteralert\", 2, 1, 3),",
+"status": "killed",
+"round": "lower bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
+"line": 39,
+"original": "MkWhole(\"sysvar.layerfilteralert\", 2, 0, 3),",
+"mutated": "MkWhole(\"sysvar.layerfilteralert\", 2, -1, 3),",
+"status": "killed",
+"round": "lower bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
+"line": 39,
+"original": "MkWhole(\"sysvar.layerfilteralert\", 2, 0, 3),",
+"mutated": "MkWhole(\"sysvar.layerfilteralert\", 2, 0, 4),",
+"status": "killed",
+"round": "upper bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
+"line": 39,
+"original": "MkWhole(\"sysvar.layerfilteralert\", 2, 0, 3),",
+"mutated": "MkWhole(\"sysvar.layerfilteralert\", 2, 0, 2),",
+"status": "killed",
+"round": "upper bound lowered"
+}
+]

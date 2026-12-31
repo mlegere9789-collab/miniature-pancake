@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
+"line": 43,
+"original": "MkChoice(\"sysvar.navswheelmode\", {\"full\", \"mini_full\", \"mini_view_object\", \"mini_tour_building\"}, \"full\"),",
+"mutated": "MkChoice(\"sysvar.navswheelmode\", {\"full\", \"mini_full\", \"mini_view_object\", \"mini_tour_building\", \"zzextra\"}, \"full\"),",
+"status": "killed",
+"round": "one word added"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
+"line": 43,
+"original": "MkChoice(\"sysvar.navswheelmode\", {\"full\", \"mini_full\", \"mini_view_object\", \"mini_tour_building\"}, \"full\"),",
+"mutated": "MkChoice(\"sysvar.navswheelmode\", {\"full\", \"mini_full\", \"mini_view_object\", \"mini_tour_building\"}, \"mini_full\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
+"line": 43,
+"original": "MkChoice(\"sysvar.navswheelmode\", {\"full\", \"mini_full\", \"mini_view_object\", \"mini_tour_building\"}, \"full\"),",
+"mutated": "MkChoice(\"sysvar.navswheelmodex\", {\"full\", \"mini_full\", \"mini_view_object\", \"mini_tour_building\"}, \"full\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
+"line": 43,
+"original": "MkChoice(\"sysvar.navswheelmode\", {\"full\", \"mini_full\", \"mini_view_object\", \"mini_tour_building\"}, \"full\"),",
+"mutated": "MkChoice(\"sysvar.navswheelmode\", {\"fullz\", \"mini_full\", \"mini_view_object\", \"mini_tour_building\"}, \"full\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
+"line": 43,
+"original": "MkChoice(\"sysvar.navswheelmode\", {\"full\", \"mini_full\", \"mini_view_object\", \"mini_tour_building\"}, \"full\"),",
+"mutated": "MkChoice(\"sysvar.navswheelmode\", {\"full\", \"mini_full\", \"mini_view_object\"}, \"full\"),",
+"status": "killed",
+"round": "last word dropped"
+}
+]

@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
+"line": 49,
+"original": "MkSwitch(\"sysvar.splframe\", false),",
+"mutated": "MkSwitch(\"sysvar.splframe\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
+"line": 49,
+"original": "MkSwitch(\"sysvar.splframe\", false),",
+"mutated": "MkSwitch(\"sysvar.splframex\", false),",
+"status": "killed",
+"round": "key renamed"
+}
+]

@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
+"line": 52,
+"original": "MkSwitch(\"sysvar.tableindicator\", true),",
+"mutated": "MkSwitch(\"sysvar.tableindicator\", false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
+"line": 52,
+"original": "MkSwitch(\"sysvar.tableindicator\", true),",
+"mutated": "MkSwitch(\"sysvar.tableindicatorx\", true),",
+"status": "killed",
+"round": "key renamed"
+}
+]

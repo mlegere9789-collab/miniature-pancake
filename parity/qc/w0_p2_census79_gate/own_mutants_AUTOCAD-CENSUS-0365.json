@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
+"line": 31,
+"original": "MkChoice(\"sysvar.geolatlongformat\", {\"decimal\", \"degrees_minutes_seconds\"}, \"decimal\"),",
+"mutated": "MkChoice(\"sysvar.geolatlongformat\", {\"decimal\", \"degrees_minutes_seconds\", \"zzextra\"}, \"decimal\"),",
+"status": "killed",
+"round": "one word added"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
+"line": 31,
+"original": "MkChoice(\"sysvar.geolatlongformat\", {\"decimal\", \"degrees_minutes_seconds\"}, \"decimal\"),",
+"mutated": "MkChoice(\"sysvar.geolatlongformat\", {\"decimal\", \"degrees_minutes_seconds\"}, \"degrees_minutes_seconds\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
+"line": 31,
+"original": "MkChoice(\"sysvar.geolatlongformat\", {\"decimal\", \"degrees_minutes_seconds\"}, \"decimal\"),",
+"mutated": "MkChoice(\"sysvar.geolatlongformatx\", {\"decimal\", \"degrees_minutes_seconds\"}, \"decimal\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
+"line": 31,
+"original": "MkChoice(\"sysvar.geolatlongformat\", {\"decimal\", \"degrees_minutes_seconds\"}, \"decimal\"),",
+"mutated": "MkChoice(\"sysvar.geolatlongformat\", {\"decimalz\", \"degrees_minutes_seconds\"}, \"decimal\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
+"line": 31,
+"original": "MkChoice(\"sysvar.geolatlongformat\", {\"decimal\", \"degrees_minutes_seconds\"}, \"decimal\"),",
+"mutated": "MkChoice(\"sysvar.geolatlongformat\", {\"decimal\"}, \"decimal\"),",
+"status": "killed",
+"round": "last word dropped"
+}
+]

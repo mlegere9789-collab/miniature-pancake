@@ -1,0 +1,50 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
+"line": 59,
+"original": "MkWhole(\"sysvar.xfadectl\", 70, 0, 90),",
+"mutated": "MkWhole(\"sysvar.xfadectl\", 71, 0, 90),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
+"line": 59,
+"original": "MkWhole(\"sysvar.xfadectl\", 70, 0, 90),",
+"mutated": "MkWhole(\"sysvar.xfadectlx\", 70, 0, 90),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
+"line": 59,
+"original": "MkWhole(\"sysvar.xfadectl\", 70, 0, 90),",
+"mutated": "MkWhole(\"sysvar.xfadectl\", 70, 1, 90),",
+"status": "killed",
+"round": "lower bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
+"line": 59,
+"original": "MkWhole(\"sysvar.xfadectl\", 70, 0, 90),",
+"mutated": "MkWhole(\"sysvar.xfadectl\", 70, -1, 90),",
+"status": "killed",
+"round": "lower bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
+"line": 59,
+"original": "MkWhole(\"sysvar.xfadectl\", 70, 0, 90),",
+"mutated": "MkWhole(\"sysvar.xfadectl\", 70, 0, 91),",
+"status": "killed",
+"round": "upper bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
+"line": 59,
+"original": "MkWhole(\"sysvar.xfadectl\", 70, 0, 90),",
+"mutated": "MkWhole(\"sysvar.xfadectl\", 70, 0, 89),",
+"status": "killed",
+"round": "upper bound lowered"
+}
+]

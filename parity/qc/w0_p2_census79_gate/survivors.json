@@ -1,0 +1,85 @@
+{
+ "note": "Survivors of the mutgate2 runs at the branch tip (seed 8131 and 8132). Every survivor is either provably equivalent (proof given), outside what the rows claim (reason given), or an out-of-range loop bound that is undefined behaviour and was killed by a library assertion abort (the standard library's string index check, enabled with -D_GLIBCXX_ASSERTIONS, in a build that also uses -fsanitize=address,undefined; the sanitizers alone do not abort on it). Nothing is excluded from the gated ranges; counts per label are taken from the gate files.",
+ "gate_groups": {
+  "draft79": {
+   "tried": 105,
+   "killed": 98,
+   "survived": 2,
+   "compile_failed": 5,
+   "kill_rate": 0.98,
+   "seed": "8131"
+  },
+  "settings38": {
+   "tried": 257,
+   "killed": 233,
+   "survived": 8,
+   "compile_failed": 16,
+   "kill_rate": 0.9668,
+   "seed": "8132"
+  }
+ },
+ "sanitizer_runs": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+   "line": 39,
+   "original": "  while (b > a && (s[b - 1] == ' ' || s[b - 1] == '\\t')) --b;",
+   "mutated": "  while (b >= a && (s[b - 1] == ' ' || s[b - 1] == '\\t')) --b;",
+   "operator": "relational",
+   "status": "killed (sanitizer or library assertion abort)",
+   "abort": "ok/usr/include/c++/13/bits/basic_string.h:1238: std::__cxx11::basic_string<_CharT, _Traits, _Alloc>::const_reference std::__cxx11::basic_string<_CharT, _Traits, _Alloc>::operator[](size_type) const [with _CharT = char; _Traits = std::char_traits<char>; _Alloc = std::allocator<char>; const_reference ",
+   "group": "settings38",
+   "method": "the mutated file compiled with -fsanitize=address,undefined and -D_GLIBCXX_ASSERTIONS and linked with the family tests; the out-of-range read of the string is inside a library call that the sanitizers do not check, and it is the library's own index assertion that aborts (the sanitizers alone do not abort on it)"
+  }
+ ],
+ "equivalent": [
+  {
+   "file": "drafting_settings_census79.h",
+   "line": 96,
+   "mutants": 1,
+   "reason": "FindSpec returns a pointer; 'return {}' of a pointer type is the null pointer, the same value as 'return nullptr'"
+  },
+  {
+   "file": "drafting_settings_census79.h",
+   "line": 152,
+   "mutants": 1,
+   "reason": "Load line loop: with 'pos <= size' the extra pass is at pos == size, where nl becomes size and the line is empty, which is skipped, then pos exceeds size and the loop ends, as before"
+  },
+  {
+   "file": "model_settings_table.h",
+   "line": 38,
+   "mutants": 2,
+   "reason": "TrimBlanks leading-blank loop: with 'a <= b' the extra step is at a == b, where s[a] is the terminating NUL of a std::string (a defined read of a const string, not a blank), so the loop stops as before; with 'a + 1 < b' the loop stops one blank early only when the one remaining position is a blank that is also the last character, and the trailing-blank loop that follows removes it, so the returned text is the same"
+  },
+  {
+   "file": "model_settings_table.h",
+   "line": 51,
+   "mutants": 1,
+   "reason": "MkSwitch sets kind = Switch, which is also the default member initialiser of Spec::kind, so deleting the assignment changes nothing"
+  },
+  {
+   "file": "model_settings_table.h",
+   "line": 226,
+   "mutants": 1,
+   "reason": "Real kind sign test: with 'i <= t.size()' the extra case is i == size, where t[i] of a const std::string is the terminating NUL, which is neither '+' nor '-', so the condition is false as before"
+  },
+  {
+   "file": "model_settings_table.h",
+   "line": 228,
+   "mutants": 1,
+   "reason": "Real kind digit loop: with 'i <= t.size()' the extra case is i == size, where t[i] is the terminating NUL, neither a digit nor a point, so the loop ends there exactly as it ends at 'i < size'"
+  },
+  {
+   "file": "model_settings_table.h",
+   "line": 233,
+   "mutants": 1,
+   "reason": "Real kind exponent test: with 'i <= t.size()' the extra case is i == size, where t[i] is the terminating NUL, neither 'e' nor 'E', so the branch is not taken as before"
+  },
+  {
+   "file": "model_settings_table.h",
+   "line": 235,
+   "mutants": 1,
+   "reason": "Real kind exponent sign test: with 'i <= t.size()' the extra case is i == size, where t[i] is the terminating NUL, neither '+' nor '-', so the condition is false as before"
+  }
+ ],
+ "outside_claim": []
+}

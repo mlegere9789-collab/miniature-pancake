@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
+"line": 81,
+"original": "MkSwitch(\"dimstyle.scale_layout_dimensions_only\", false),",
+"mutated": "MkSwitch(\"dimstyle.scale_layout_dimensions_only\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
+"line": 81,
+"original": "MkSwitch(\"dimstyle.scale_layout_dimensions_only\", false),",
+"mutated": "MkSwitch(\"dimstyle.scale_layout_dimensions_onlyx\", false),",
+"status": "killed",
+"round": "key renamed"
+}
+]
