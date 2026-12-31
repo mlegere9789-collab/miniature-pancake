@@ -60,7 +60,7 @@ def row_gates(rid):
 
 
 manifest = {"batch_id": a.batch_id, "branch": a.branch,
-            "scope_note": "These credits cover 13 Rhino census rows about command-line prompts and options (the result words, the point, number, text and option-word getters, their shared entry reading, the switch, decimal, whole number and colour options, and three declared file option sets) that the kernel now holds in one small command prompt model (command_prompt_census88.h); each row is rewritten into a measurable clause set (declared options with kinds, defaults and ranges; only declared entries accepted; every other entry refused with a message and nothing changed; undo and redo; save and load; closed-form polar points) and pinned by tables from an independent Python oracle; none claims equality with the reference application, which stays in the open remainder rows D8-RHINO-SPLITB-9501 and up.",
+            "scope_note": "These credits cover 5 Rhino census rows about command-line prompts (the result words, the point, number and text getters and their shared entry reading) that the kernel now holds in one small command prompt model (command_prompt_census88.h); each row is rewritten into a measurable clause set and pinned by tables from an independent Python oracle; none claims equality with the reference application, which stays in the open remainder rows D8-RHINO-SPLITB-9501 to 9506.",
             "claim_map": claims, "rows": []}
 lines = []
 for r in rows:

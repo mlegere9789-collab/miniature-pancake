@@ -1,4 +1,4 @@
-// Case types of the census88 family (command prompt model: result words, getters and command options).
+// Case types of the census88 family (command prompt model: result words and getters).
 // Namespace fam_censuseightyeight only; the generated tables in data/fam_censuseightyeight_data.h use these types.
 #pragma once
 
@@ -7,40 +7,6 @@
 #include <vector>
 
 namespace fam_censuseightyeight {
-
-// One declared command option of a set: kind is one of switch, real, whole, colour, words; words are joined with '|'.
-struct OptDecl {
-  const char* name;
-  const char* kind;
-  const char* def;
-  double lo;
-  double hi;
-  const char* words;
-};
-
-struct SetDecl {
-  const char* set;
-  std::vector<OptDecl> opts;
-};
-
-// One step of a script on a prompt. in is a typed entry or one of "!undo", "!redo", "!save", "!load:<text>".
-// result: Apply result code, or 1/0 for undo and redo, or the number of refused lines for a load. values: the option values after the step joined
-// with '|'. save_text: the expected saved text (only for "!save").
-struct Step {
-  const char* in;
-  int result;
-  const char* message;
-  const char* values;
-  int undo;
-  int redo;
-  const char* save_text;
-};
-
-struct Script {
-  const char* label;
-  const char* set;
-  std::vector<Step> steps;
-};
 
 struct NumDecl {
   bool whole;

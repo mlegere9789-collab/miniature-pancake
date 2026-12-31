@@ -22,120 +22,6 @@ inline void Ck(bool ok, const char* row, const char* label, const std::string& w
 
 inline std::string At(const char* what, const char* in) { return std::string(what) + " for entry \"" + in + "\""; }
 
-inline k::OptKind KindOf(const std::string& s) {
-  if (s == "switch") return k::OptKind::Switch;
-  if (s == "real") return k::OptKind::Real;
-  if (s == "whole") return k::OptKind::Whole;
-  if (s == "colour") return k::OptKind::Colour;
-  return k::OptKind::Words;
-}
-
-inline std::vector<std::string> Words(const char* joined) {
-  std::vector<std::string> out;
-  std::string cur;
-  for (const char* c = joined; *c != '\0'; ++c) {
-    if (*c == '|') {
-      out.push_back(cur);
-      cur.clear();
-    } else {
-      cur += *c;
-    }
-  }
-  if (!cur.empty()) out.push_back(cur);
-  return out;
-}
-
-inline std::vector<k::OptSpec> MakeSpecs(const SetDecl& d) {
-  std::vector<k::OptSpec> out;
-  for (const OptDecl& o : d.opts) {
-    k::OptSpec s;
-    s.name = o.name;
-    s.kind = KindOf(o.kind);
-    s.def = o.def;
-    s.lo = o.lo;
-    s.hi = o.hi;
-    s.words = Words(o.words);
-    out.push_back(s);
-  }
-  return out;
-}
-
-inline const SetDecl* FindSet(const std::vector<SetDecl>& sets, const char* name) {
-  for (const SetDecl& s : sets) {
-    if (std::string(s.set) == name) return &s;
-  }
-  return nullptr;
-}
-
-inline std::string Joined(const k::Prompt& p) {
-  std::string s;
-  for (std::size_t i = 0; i < p.Count(); ++i) {
-    if (i != 0) s += "|";
-    s += p.Value(i);
-  }
-  return s;
-}
-
-// c1: the declared options of a set (from the header) equal the oracle's declaration: names, kinds, defaults, ranges, words; a fresh prompt holds the defaults.
-inline void CheckDecl(const char* row, const SetDecl& want, const std::vector<k::OptSpec>& have) {
-  Ck(have.size() == want.opts.size(), row, want.set, "the set has the declared number of options");
-  if (have.size() != want.opts.size()) return;
-  for (std::size_t i = 0; i < have.size(); ++i) {
-    const OptDecl& w = want.opts[i];
-    const k::OptSpec& h = have[i];
-    Ck(h.name == w.name, row, w.name, "option name");
-    Ck(h.kind == KindOf(w.kind), row, w.name, "option kind");
-    Ck(h.def == w.def, row, w.name, "option default");
-    if (h.kind == k::OptKind::Real || h.kind == k::OptKind::Whole) {
-      Ck(h.lo == w.lo, row, w.name, "option lower bound");
-      Ck(h.hi == w.hi, row, w.name, "option upper bound");
-    }
-    if (h.kind == k::OptKind::Words) Ck(h.words == Words(w.words), row, w.name, "option words");
-  }
-  k::Prompt fresh(have);
-  for (std::size_t i = 0; i < have.size(); ++i) Ck(fresh.IndexOf(want.opts[i].name) == static_cast<int>(i), row, want.opts[i].name, "position of the option by name");
-  Ck(fresh.IndexOf("no_such_option") == -1 && fresh.IndexOf("") == -1, row, want.set, "unknown names have no position");
-  Ck(fresh.Count() == have.size(), row, want.set, "option count");
-  std::string expect;
-  for (std::size_t i = 0; i < want.opts.size(); ++i) expect += std::string(i != 0 ? "|" : "") + want.opts[i].def;
-  Ck(Joined(fresh) == expect, row, want.set, "a fresh prompt holds the defaults");
-  Ck(fresh.UndoDepth() == 0 && fresh.RedoDepth() == 0, row, want.set, "a fresh prompt has no history");
-}
-
-// Replays every script of the given label and set against a prompt built from specs.
-inline int CheckScripts(const char* row, const std::vector<Script>& scripts, const char* set, const char* label, const std::vector<k::OptSpec>& specs) {
-  int n = 0;
-  for (const Script& sc : scripts) {
-    if (std::string(sc.set) != set || std::string(sc.label) != label) continue;
-    ++n;
-    k::Prompt p(specs);
-    for (std::size_t i = 0; i < sc.steps.size(); ++i) {
-      const Step& st = sc.steps[i];
-      std::string where = std::string(sc.label) + "/" + sc.set + "#" + std::to_string(i);
-      std::string in = st.in;
-      if (in == "!undo" || in == "!redo") {
-        bool got = in == "!undo" ? p.Undo() : p.Redo();
-        Ck((got ? 1 : 0) == st.result, row, where.c_str(), At("undo or redo outcome", st.in));
-      } else if (in == "!save") {
-        Ck(p.Save() == st.save_text, row, where.c_str(), "saved text");
-      } else if (in.compare(0, 6, "!load:") == 0) {
-        int bad = p.Load(in.substr(6));
-        Ck(bad == st.result, row, where.c_str(), At("refused lines of the load", st.in));
-      } else {
-        std::string msg;
-        k::Result r = p.Apply(in, &msg);
-        Ck(static_cast<int>(r) == st.result, row, where.c_str(), At("result", st.in));
-        Ck(msg == st.message, row, where.c_str(), At("message", st.in));
-      }
-      Ck(Joined(p) == st.values, row, where.c_str(), At("values after", st.in));
-      Ck(static_cast<int>(p.UndoDepth()) == st.undo, row, where.c_str(), At("undo depth after", st.in));
-      Ck(static_cast<int>(p.RedoDepth()) == st.redo, row, where.c_str(), At("redo depth after", st.in));
-    }
-  }
-  Ck(n > 0, row, label, std::string("scripts exist for ") + set + "/" + label);
-  return n;
-}
-
 inline k::NumberSpec NumSpec(const NumDecl& d) {
   k::NumberSpec s;
   s.whole = d.whole;
@@ -176,10 +62,6 @@ inline void CheckPoints(const char* row, const std::vector<PointCase>& cases) {
     Ck(o.text == c.text, row, "point", At("text", c.in));
     Ck(o.message == c.message, row, "point", At("message", c.in));
   }
-}
-
-inline void CheckWords(const char* row, const std::vector<std::vector<std::string>>& lists, const std::vector<GetCase>& cases) {
-  for (const GetCase& c : cases) CheckOutcome(row, "option", k::GetOption(lists[static_cast<std::size_t>(c.spec)], c.in), c);
 }
 
 inline void CheckClassify(const char* row, const std::vector<ClassCase>& cases) {

@@ -88,7 +88,9 @@ def get_string(sp, raw):
 
 def turn(a):
     m = math.fmod(a, 360.0)
-    return m + 360.0 if m < 0 else m
+    if m < 0:
+        m += 360.0
+    return 0.0 if m >= 360.0 else m
 
 
 def cos_deg(a):

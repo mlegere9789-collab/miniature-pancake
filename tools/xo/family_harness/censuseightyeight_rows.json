@@ -47,7 +47,7 @@
    },
    {
     "id": "c2",
-    "text": "polar entries r<a give r times cosine and sine of the angle in degrees, exactly at multiples of 90 degrees and for negative angles and angles of 360 or more"
+    "text": "polar entries r<a give r times cosine and sine of the angle in degrees, exactly at multiples of 90 degrees, for negative angles and for angles of 360 or more, including angles of 17 and more digits (reduced by an exact remainder, so the direction is right up to the largest typed angle, with both a representable axis angle and an angle that rounds to a neighbour pinned)"
    },
    {
     "id": "c3",
@@ -132,41 +132,6 @@
   "notes": "P2 census88 2026-12-31: test extra::FamCensusEightyEightGetString in dino8-kernel/tests/extra/fam_censuseightyeight_tests.cpp, tables from tools/xo/family_harness/gen_censuseightyeight.py (an independent Python oracle censuseightyeight_oracle.py written from the clause grammar, with its own spec tables); the claim is the command prompt model of command_prompt_census88.h only, equality with the reference application is the open remainder row D8-RHINO-SPLITB-9504."
  },
  {
-  "id": "D8-RHINO-CENSUS-0295",
-  "base_name": "GetOption",
-  "base_what": "class that prompts for options",
-  "split_id": "D8-RHINO-SPLITB-9505",
-  "test": "extra::FamCensusEightyEightGetOption",
-  "program": "rhino",
-  "op": "the command prompt model of command_prompt_census88.h",
-  "statement": "Dino 8 keeps the GetOption item (class that prompts for options) as the option word getter and the word-list option of its command prompt model (command_prompt_census88.h): a typed word picks one word of a declared list, an exact match (letter case ignored) wins, otherwise the one word that starts with the entry, and a start shared by several words fails; an empty line gives nothing, the word cancel (any letter case) gives cancel, other entries fail with a message that starts with option and the result names the chosen position; a word-list option of a prompt set takes name=word or its bare name to step to the next word (wrapping), with the same undo, redo, save and load rules as other options (set \"words\": mode, side); the text grammar below is this model's own choice, pinned by the tests, and is no statement about any other program.",
-  "corpus": "fam_censuseightyeight_tests.cpp with data/fam_censuseightyeight_data.h (gen_censuseightyeight.py): table cases of the GetOption getter computed by the oracle",
-  "tolerance": {
-   "class": "EXACT",
-   "threshold": "result codes, canonical texts, messages, chosen indexes, history depths and saved texts compared exactly; read numbers equal to the last bit"
-  },
-  "clauses": [
-   {
-    "id": "c1",
-    "text": "exact words are chosen with their position, letter case ignored, even when they are also the start of other words"
-   },
-   {
-    "id": "c2",
-    "text": "a unique start chooses its word, a shared start or an unknown start fails with a message that starts with option"
-   },
-   {
-    "id": "c3",
-    "text": "empty gives nothing and cancel gives cancel; blanks around the entry are ignored"
-   },
-   {
-    "id": "c4",
-    "text": "the word-list options of a prompt set follow the option rules: declared words and defaults, name=word and the bare name stepping with wrap, refusals with the option name, undo and redo, save and load"
-   }
-  ],
-  "rest": "the reference application's option lists shown in its command line, clicking an option, abbreviation rules of its own and the exact prompt wording",
-  "notes": "P2 census88 2026-12-31: test extra::FamCensusEightyEightGetOption in dino8-kernel/tests/extra/fam_censuseightyeight_tests.cpp, tables from tools/xo/family_harness/gen_censuseightyeight.py (an independent Python oracle censuseightyeight_oracle.py written from the clause grammar, with its own spec tables); the claim is the command prompt model of command_prompt_census88.h only, equality with the reference application is the open remainder row D8-RHINO-SPLITB-9505."
- },
- {
   "id": "D8-RHINO-CENSUS-0296",
   "base_name": "GetBaseClass",
   "base_what": "base class of getters",
@@ -174,7 +139,7 @@
   "test": "extra::FamCensusEightyEightGetBaseClass",
   "program": "rhino",
   "op": "the command prompt model of command_prompt_census88.h",
-  "statement": "Dino 8 keeps the GetBaseClass item (base class of getters) as the shared entry reading of every getter of its command prompt model (command_prompt_census88.h): blanks and tabs at both ends of an entry are removed, an empty result is the empty entry, the word cancel in any letter case is the cancel entry, anything else is a value; the number, text, point and option getters all give cancel for the cancel entry and, for the empty entry, their default or nothing, with no message; the text grammar below is this model's own choice, pinned by the tests, and is no statement about any other program.",
+  "statement": "Dino 8 keeps the GetBaseClass item (base class of getters) as the shared entry reading of every getter of its command prompt model (command_prompt_census88.h): blanks and tabs at both ends of an entry are removed, an empty result is the empty entry, the word cancel in any letter case is the cancel entry, anything else is a value; the number, text and point getters all give cancel for the cancel entry and, for the empty entry, their default or nothing, with no message; the text grammar below is this model's own choice, pinned by the tests, and is no statement about any other program.",
   "corpus": "fam_censuseightyeight_tests.cpp with data/fam_censuseightyeight_data.h (gen_censuseightyeight.py): table cases of the GetBaseClass getter computed by the oracle",
   "tolerance": {
    "class": "EXACT",
@@ -187,287 +152,14 @@
    },
    {
     "id": "c2",
-    "text": "every getter (number with and without default, text with and without default, point, option word) gives cancel for the cancel entry and no message"
+    "text": "every getter (number with and without default, text with and without default, point) gives cancel for the cancel entry and no message"
    },
    {
     "id": "c3",
     "text": "every getter handles the empty entry the same way: its default when it has one, nothing otherwise"
    }
   ],
-  "rest": "the reference application's escape key, enter key, right-click and mouse driven completion of a prompt, and the lifetime of a getter object",
+  "rest": "the option word getter's use of the shared reading, the reference application's escape key, enter key, right-click and mouse driven completion of a prompt, and the lifetime of a getter object",
   "notes": "P2 census88 2026-12-31: test extra::FamCensusEightyEightGetBaseClass in dino8-kernel/tests/extra/fam_censuseightyeight_tests.cpp, tables from tools/xo/family_harness/gen_censuseightyeight.py (an independent Python oracle censuseightyeight_oracle.py written from the clause grammar, with its own spec tables); the claim is the command prompt model of command_prompt_census88.h only, equality with the reference application is the open remainder row D8-RHINO-SPLITB-9506."
- },
- {
-  "id": "D8-RHINO-CENSUS-0297",
-  "base_name": "OptionToggle",
-  "base_what": "toggle option",
-  "split_id": "D8-RHINO-SPLITB-9507",
-  "test": "extra::FamCensusEightyEightOptionToggle",
-  "program": "rhino",
-  "op": "the command prompt model of command_prompt_census88.h",
-  "statement": "Dino 8 keeps the OptionToggle item (toggle option) as the option set \"toggles\" of its command prompt model (command_prompt_census88.h): two switch options: closed (switch), shaded (switch); an option is changed by typing its name alone (a switch flips, a word list steps to its next word) or name=value, it accepts exactly the declared values and stores them in a canonical text, refuses every other entry with a message that starts with the option name and leaves the values and the history unchanged, restores values by undo and redo, and writes them into a saved text that loads back to the same values; the text grammar below is this model's own choice, pinned by the tests, and is no statement about any other program.",
-  "corpus": "fam_censuseightyeight_tests.cpp with data/fam_censuseightyeight_data.h (gen_censuseightyeight.py): option set toggles: 2 options, scripts accept, reject, undo and saveload replayed step by step (result, message, values, undo and redo depth, saved text)",
-  "tolerance": {
-   "class": "EXACT",
-   "threshold": "result codes, canonical texts, messages, chosen indexes, history depths and saved texts compared exactly; read numbers equal to the last bit"
-  },
-  "clauses": [
-   {
-    "id": "c1",
-    "text": "the set declares each option with its kind, default, range or words, a fresh prompt holds the defaults and has no history"
-   },
-   {
-    "id": "c2",
-    "text": "every accepted entry (name alone where the kind allows it, name=value, letter case and blanks as declared, both range edges) sets the canonical text of that option and no other"
-   },
-   {
-    "id": "c3",
-    "text": "every refused entry (just outside both edges, wrong shapes and digit counts, missing value, unknown name) is refused with a message that starts with the option name and leaves values and history unchanged; an empty entry gives nothing"
-   },
-   {
-    "id": "c4",
-    "text": "one undo or redo step walks one changed value back and forth, a new change clears the redo list, and an entry that does not change the value is not a step"
-   },
-   {
-    "id": "c5",
-    "text": "the saved text lists name=value lines in declared order, loads back to the same values, and loading counts the lines it refuses"
-   }
-  ],
-  "rest": "whether the reference application offers these options in its command line the same way, its prompt text, its keyboard shortcuts and its remembering of last-used values between sessions",
-  "notes": "P2 census88 2026-12-31: test extra::FamCensusEightyEightOptionToggle in dino8-kernel/tests/extra/fam_censuseightyeight_tests.cpp, tables from tools/xo/family_harness/gen_censuseightyeight.py (an independent Python oracle censuseightyeight_oracle.py written from the clause grammar, with its own spec tables); the claim is the command prompt model of command_prompt_census88.h only, equality with the reference application is the open remainder row D8-RHINO-SPLITB-9507."
- },
- {
-  "id": "D8-RHINO-CENSUS-0298",
-  "base_name": "OptionDouble",
-  "base_what": "numeric option",
-  "split_id": "D8-RHINO-SPLITB-9508",
-  "test": "extra::FamCensusEightyEightOptionDouble",
-  "program": "rhino",
-  "op": "the command prompt model of command_prompt_census88.h",
-  "statement": "Dino 8 keeps the OptionDouble item (numeric option) as the option set \"reals\" of its command prompt model (command_prompt_census88.h): two decimal options with ranges: radius (real), pitch (real); a decimal value is read with at most 40 characters and written with at most ten significant digits, negative zero is written 0; an option is changed by typing its name alone (a switch flips, a word list steps to its next word) or name=value, it accepts exactly the declared values and stores them in a canonical text, refuses every other entry with a message that starts with the option name and leaves the values and the history unchanged, restores values by undo and redo, and writes them into a saved text that loads back to the same values; the text grammar below is this model's own choice, pinned by the tests, and is no statement about any other program.",
-  "corpus": "fam_censuseightyeight_tests.cpp with data/fam_censuseightyeight_data.h (gen_censuseightyeight.py): option set reals: 2 options, scripts accept, reject, undo and saveload replayed step by step (result, message, values, undo and redo depth, saved text)",
-  "tolerance": {
-   "class": "EXACT",
-   "threshold": "result codes, canonical texts, messages, chosen indexes, history depths and saved texts compared exactly; read numbers equal to the last bit"
-  },
-  "clauses": [
-   {
-    "id": "c1",
-    "text": "the set declares each option with its kind, default, range or words, a fresh prompt holds the defaults and has no history"
-   },
-   {
-    "id": "c2",
-    "text": "every accepted entry (name alone where the kind allows it, name=value, letter case and blanks as declared, both range edges) sets the canonical text of that option and no other"
-   },
-   {
-    "id": "c3",
-    "text": "every refused entry (just outside both edges, wrong shapes and digit counts, missing value, unknown name) is refused with a message that starts with the option name and leaves values and history unchanged; an empty entry gives nothing"
-   },
-   {
-    "id": "c4",
-    "text": "one undo or redo step walks one changed value back and forth, a new change clears the redo list, and an entry that does not change the value is not a step"
-   },
-   {
-    "id": "c5",
-    "text": "the saved text lists name=value lines in declared order, loads back to the same values, and loading counts the lines it refuses"
-   }
-  ],
-  "rest": "whether the reference application offers these options in its command line the same way, its prompt text, its keyboard shortcuts and its remembering of last-used values between sessions",
-  "notes": "P2 census88 2026-12-31: test extra::FamCensusEightyEightOptionDouble in dino8-kernel/tests/extra/fam_censuseightyeight_tests.cpp, tables from tools/xo/family_harness/gen_censuseightyeight.py (an independent Python oracle censuseightyeight_oracle.py written from the clause grammar, with its own spec tables); the claim is the command prompt model of command_prompt_census88.h only, equality with the reference application is the open remainder row D8-RHINO-SPLITB-9508."
- },
- {
-  "id": "D8-RHINO-CENSUS-0299",
-  "base_name": "OptionInteger",
-  "base_what": "integer option",
-  "split_id": "D8-RHINO-SPLITB-9509",
-  "test": "extra::FamCensusEightyEightOptionInteger",
-  "program": "rhino",
-  "op": "the command prompt model of command_prompt_census88.h",
-  "statement": "Dino 8 keeps the OptionInteger item (integer option) as the option set \"wholes\" of its command prompt model (command_prompt_census88.h): two whole number options with ranges: count (whole), offset (whole); a whole number has an optional sign and 1 to 9 digits; an option is changed by typing its name alone (a switch flips, a word list steps to its next word) or name=value, it accepts exactly the declared values and stores them in a canonical text, refuses every other entry with a message that starts with the option name and leaves the values and the history unchanged, restores values by undo and redo, and writes them into a saved text that loads back to the same values; the text grammar below is this model's own choice, pinned by the tests, and is no statement about any other program.",
-  "corpus": "fam_censuseightyeight_tests.cpp with data/fam_censuseightyeight_data.h (gen_censuseightyeight.py): option set wholes: 2 options, scripts accept, reject, undo and saveload replayed step by step (result, message, values, undo and redo depth, saved text)",
-  "tolerance": {
-   "class": "EXACT",
-   "threshold": "result codes, canonical texts, messages, chosen indexes, history depths and saved texts compared exactly; read numbers equal to the last bit"
-  },
-  "clauses": [
-   {
-    "id": "c1",
-    "text": "the set declares each option with its kind, default, range or words, a fresh prompt holds the defaults and has no history"
-   },
-   {
-    "id": "c2",
-    "text": "every accepted entry (name alone where the kind allows it, name=value, letter case and blanks as declared, both range edges) sets the canonical text of that option and no other"
-   },
-   {
-    "id": "c3",
-    "text": "every refused entry (just outside both edges, wrong shapes and digit counts, missing value, unknown name) is refused with a message that starts with the option name and leaves values and history unchanged; an empty entry gives nothing"
-   },
-   {
-    "id": "c4",
-    "text": "one undo or redo step walks one changed value back and forth, a new change clears the redo list, and an entry that does not change the value is not a step"
-   },
-   {
-    "id": "c5",
-    "text": "the saved text lists name=value lines in declared order, loads back to the same values, and loading counts the lines it refuses"
-   }
-  ],
-  "rest": "whether the reference application offers these options in its command line the same way, its prompt text, its keyboard shortcuts and its remembering of last-used values between sessions",
-  "notes": "P2 census88 2026-12-31: test extra::FamCensusEightyEightOptionInteger in dino8-kernel/tests/extra/fam_censuseightyeight_tests.cpp, tables from tools/xo/family_harness/gen_censuseightyeight.py (an independent Python oracle censuseightyeight_oracle.py written from the clause grammar, with its own spec tables); the claim is the command prompt model of command_prompt_census88.h only, equality with the reference application is the open remainder row D8-RHINO-SPLITB-9509."
- },
- {
-  "id": "D8-RHINO-CENSUS-0300",
-  "base_name": "OptionColor",
-  "base_what": "colour option",
-  "split_id": "D8-RHINO-SPLITB-9510",
-  "test": "extra::FamCensusEightyEightOptionColor",
-  "program": "rhino",
-  "op": "the command prompt model of command_prompt_census88.h",
-  "statement": "Dino 8 keeps the OptionColor item (colour option) as the option set \"colours\" of its command prompt model (command_prompt_census88.h): two colour options: tint (colour), edge (colour); a colour is r,g,b (three whole numbers 0 to 255, blanks allowed) or # and six hexadecimal digits in either letter case, stored as r,g,b; an option is changed by typing its name alone (a switch flips, a word list steps to its next word) or name=value, it accepts exactly the declared values and stores them in a canonical text, refuses every other entry with a message that starts with the option name and leaves the values and the history unchanged, restores values by undo and redo, and writes them into a saved text that loads back to the same values; the text grammar below is this model's own choice, pinned by the tests, and is no statement about any other program.",
-  "corpus": "fam_censuseightyeight_tests.cpp with data/fam_censuseightyeight_data.h (gen_censuseightyeight.py): option set colours: 2 options, scripts accept, reject, undo and saveload replayed step by step (result, message, values, undo and redo depth, saved text)",
-  "tolerance": {
-   "class": "EXACT",
-   "threshold": "result codes, canonical texts, messages, chosen indexes, history depths and saved texts compared exactly; read numbers equal to the last bit"
-  },
-  "clauses": [
-   {
-    "id": "c1",
-    "text": "the set declares each option with its kind, default, range or words, a fresh prompt holds the defaults and has no history"
-   },
-   {
-    "id": "c2",
-    "text": "every accepted entry (name alone where the kind allows it, name=value, letter case and blanks as declared, both range edges) sets the canonical text of that option and no other"
-   },
-   {
-    "id": "c3",
-    "text": "every refused entry (just outside both edges, wrong shapes and digit counts, missing value, unknown name) is refused with a message that starts with the option name and leaves values and history unchanged; an empty entry gives nothing"
-   },
-   {
-    "id": "c4",
-    "text": "one undo or redo step walks one changed value back and forth, a new change clears the redo list, and an entry that does not change the value is not a step"
-   },
-   {
-    "id": "c5",
-    "text": "the saved text lists name=value lines in declared order, loads back to the same values, and loading counts the lines it refuses"
-   }
-  ],
-  "rest": "whether the reference application offers these options in its command line the same way, its prompt text, its keyboard shortcuts and its remembering of last-used values between sessions",
-  "notes": "P2 census88 2026-12-31: test extra::FamCensusEightyEightOptionColor in dino8-kernel/tests/extra/fam_censuseightyeight_tests.cpp, tables from tools/xo/family_harness/gen_censuseightyeight.py (an independent Python oracle censuseightyeight_oracle.py written from the clause grammar, with its own spec tables); the claim is the command prompt model of command_prompt_census88.h only, equality with the reference application is the open remainder row D8-RHINO-SPLITB-9510."
- },
- {
-  "id": "D8-RHINO-CENSUS-0320",
-  "base_name": "File3dmWriteOptions",
-  "base_what": "options for writing 3dm",
-  "split_id": "D8-RHINO-SPLITB-9511",
-  "test": "extra::FamCensusEightyEightFile3dmWriteOptions",
-  "program": "rhino",
-  "op": "the command prompt model of command_prompt_census88.h",
-  "statement": "Dino 8 keeps the File3dmWriteOptions item (options for writing 3dm) as the option set \"write_model\" of its command prompt model (command_prompt_census88.h): the options the kernel declares for writing a model file (ModelWriteOptions): version (whole), save_small (switch), save_textures (switch), unit_scale (real); an option is changed by typing its name alone (a switch flips, a word list steps to its next word) or name=value, it accepts exactly the declared values and stores them in a canonical text, refuses every other entry with a message that starts with the option name and leaves the values and the history unchanged, restores values by undo and redo, and writes them into a saved text that loads back to the same values; the text grammar below is this model's own choice, pinned by the tests, and is no statement about any other program.",
-  "corpus": "fam_censuseightyeight_tests.cpp with data/fam_censuseightyeight_data.h (gen_censuseightyeight.py): option set write_model: 4 options, scripts accept, reject, undo and saveload replayed step by step (result, message, values, undo and redo depth, saved text)",
-  "tolerance": {
-   "class": "EXACT",
-   "threshold": "result codes, canonical texts, messages, chosen indexes, history depths and saved texts compared exactly; read numbers equal to the last bit"
-  },
-  "clauses": [
-   {
-    "id": "c1",
-    "text": "the set declares each option with its kind, default, range or words, a fresh prompt holds the defaults and has no history"
-   },
-   {
-    "id": "c2",
-    "text": "every accepted entry (name alone where the kind allows it, name=value, letter case and blanks as declared, both range edges) sets the canonical text of that option and no other"
-   },
-   {
-    "id": "c3",
-    "text": "every refused entry (just outside both edges, wrong shapes and digit counts, missing value, unknown name) is refused with a message that starts with the option name and leaves values and history unchanged; an empty entry gives nothing"
-   },
-   {
-    "id": "c4",
-    "text": "one undo or redo step walks one changed value back and forth, a new change clears the redo list, and an entry that does not change the value is not a step"
-   },
-   {
-    "id": "c5",
-    "text": "the saved text lists name=value lines in declared order, loads back to the same values, and loading counts the lines it refuses"
-   }
-  ],
-  "rest": "whether the reference application offers these options in its command line the same way, its prompt text, its keyboard shortcuts and its remembering of last-used values between sessions",
-  "notes": "P2 census88 2026-12-31: test extra::FamCensusEightyEightFile3dmWriteOptions in dino8-kernel/tests/extra/fam_censuseightyeight_tests.cpp, tables from tools/xo/family_harness/gen_censuseightyeight.py (an independent Python oracle censuseightyeight_oracle.py written from the clause grammar, with its own spec tables); the claim is the command prompt model of command_prompt_census88.h only, equality with the reference application is the open remainder row D8-RHINO-SPLITB-9511."
- },
- {
-  "id": "D8-RHINO-CENSUS-0321",
-  "base_name": "FileReadOptions",
-  "base_what": "options for reading files",
-  "split_id": "D8-RHINO-SPLITB-9512",
-  "test": "extra::FamCensusEightyEightFileReadOptions",
-  "program": "rhino",
-  "op": "the command prompt model of command_prompt_census88.h",
-  "statement": "Dino 8 keeps the FileReadOptions item (options for reading files) as the option set \"read\" of its command prompt model (command_prompt_census88.h): the options the kernel declares for reading a file (FileReadOptions): import_layers (switch), import_hidden (switch), scale (real), up_axis (words); an option is changed by typing its name alone (a switch flips, a word list steps to its next word) or name=value, it accepts exactly the declared values and stores them in a canonical text, refuses every other entry with a message that starts with the option name and leaves the values and the history unchanged, restores values by undo and redo, and writes them into a saved text that loads back to the same values; the text grammar below is this model's own choice, pinned by the tests, and is no statement about any other program.",
-  "corpus": "fam_censuseightyeight_tests.cpp with data/fam_censuseightyeight_data.h (gen_censuseightyeight.py): option set read: 4 options, scripts accept, reject, undo and saveload replayed step by step (result, message, values, undo and redo depth, saved text)",
-  "tolerance": {
-   "class": "EXACT",
-   "threshold": "result codes, canonical texts, messages, chosen indexes, history depths and saved texts compared exactly; read numbers equal to the last bit"
-  },
-  "clauses": [
-   {
-    "id": "c1",
-    "text": "the set declares each option with its kind, default, range or words, a fresh prompt holds the defaults and has no history"
-   },
-   {
-    "id": "c2",
-    "text": "every accepted entry (name alone where the kind allows it, name=value, letter case and blanks as declared, both range edges) sets the canonical text of that option and no other"
-   },
-   {
-    "id": "c3",
-    "text": "every refused entry (just outside both edges, wrong shapes and digit counts, missing value, unknown name) is refused with a message that starts with the option name and leaves values and history unchanged; an empty entry gives nothing"
-   },
-   {
-    "id": "c4",
-    "text": "one undo or redo step walks one changed value back and forth, a new change clears the redo list, and an entry that does not change the value is not a step"
-   },
-   {
-    "id": "c5",
-    "text": "the saved text lists name=value lines in declared order, loads back to the same values, and loading counts the lines it refuses"
-   }
-  ],
-  "rest": "whether the reference application offers these options in its command line the same way, its prompt text, its keyboard shortcuts and its remembering of last-used values between sessions",
-  "notes": "P2 census88 2026-12-31: test extra::FamCensusEightyEightFileReadOptions in dino8-kernel/tests/extra/fam_censuseightyeight_tests.cpp, tables from tools/xo/family_harness/gen_censuseightyeight.py (an independent Python oracle censuseightyeight_oracle.py written from the clause grammar, with its own spec tables); the claim is the command prompt model of command_prompt_census88.h only, equality with the reference application is the open remainder row D8-RHINO-SPLITB-9512."
- },
- {
-  "id": "D8-RHINO-CENSUS-0322",
-  "base_name": "FileWriteOptions",
-  "base_what": "options for writing files",
-  "split_id": "D8-RHINO-SPLITB-9513",
-  "test": "extra::FamCensusEightyEightFileWriteOptions",
-  "program": "rhino",
-  "op": "the command prompt model of command_prompt_census88.h",
-  "statement": "Dino 8 keeps the FileWriteOptions item (options for writing files) as the option set \"write_other\" of its command prompt model (command_prompt_census88.h): the options the kernel declares for writing a file of another format (FileWriteOptions): overwrite (switch), precision (whole), line_end (words), background (colour); an option is changed by typing its name alone (a switch flips, a word list steps to its next word) or name=value, it accepts exactly the declared values and stores them in a canonical text, refuses every other entry with a message that starts with the option name and leaves the values and the history unchanged, restores values by undo and redo, and writes them into a saved text that loads back to the same values; the text grammar below is this model's own choice, pinned by the tests, and is no statement about any other program.",
-  "corpus": "fam_censuseightyeight_tests.cpp with data/fam_censuseightyeight_data.h (gen_censuseightyeight.py): option set write_other: 4 options, scripts accept, reject, undo and saveload replayed step by step (result, message, values, undo and redo depth, saved text)",
-  "tolerance": {
-   "class": "EXACT",
-   "threshold": "result codes, canonical texts, messages, chosen indexes, history depths and saved texts compared exactly; read numbers equal to the last bit"
-  },
-  "clauses": [
-   {
-    "id": "c1",
-    "text": "the set declares each option with its kind, default, range or words, a fresh prompt holds the defaults and has no history"
-   },
-   {
-    "id": "c2",
-    "text": "every accepted entry (name alone where the kind allows it, name=value, letter case and blanks as declared, both range edges) sets the canonical text of that option and no other"
-   },
-   {
-    "id": "c3",
-    "text": "every refused entry (just outside both edges, wrong shapes and digit counts, missing value, unknown name) is refused with a message that starts with the option name and leaves values and history unchanged; an empty entry gives nothing"
-   },
-   {
-    "id": "c4",
-    "text": "one undo or redo step walks one changed value back and forth, a new change clears the redo list, and an entry that does not change the value is not a step"
-   },
-   {
-    "id": "c5",
-    "text": "the saved text lists name=value lines in declared order, loads back to the same values, and loading counts the lines it refuses"
-   }
-  ],
-  "rest": "whether the reference application offers these options in its command line the same way, its prompt text, its keyboard shortcuts and its remembering of last-used values between sessions",
-  "notes": "P2 census88 2026-12-31: test extra::FamCensusEightyEightFileWriteOptions in dino8-kernel/tests/extra/fam_censuseightyeight_tests.cpp, tables from tools/xo/family_harness/gen_censuseightyeight.py (an independent Python oracle censuseightyeight_oracle.py written from the clause grammar, with its own spec tables); the claim is the command prompt model of command_prompt_census88.h only, equality with the reference application is the open remainder row D8-RHINO-SPLITB-9513."
  }
 ]
