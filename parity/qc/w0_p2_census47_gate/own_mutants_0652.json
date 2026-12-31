@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_options_table.h",
+"line": 55,
+"original": "ms::MkSwitch(\"screen.line_weights\", true),",
+"mutated": "ms::MkSwitch(\"screen.line_weights\", false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_options_table.h",
+"line": 55,
+"original": "ms::MkSwitch(\"screen.line_weights\", true),",
+"mutated": "ms::MkSwitch(\"screen.line_weightsx\", true),",
+"status": "killed",
+"round": "key renamed"
+}
+]

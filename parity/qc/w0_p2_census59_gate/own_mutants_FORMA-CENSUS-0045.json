@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/render_collab_settings.h",
+"line": 57,
+"original": "ms::MkText(\"collab.company_name\", \"\", 80, true),",
+"mutated": "ms::MkText(\"collab.company_name\", \"X\", 80, true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_collab_settings.h",
+"line": 57,
+"original": "ms::MkText(\"collab.company_name\", \"\", 80, true),",
+"mutated": "ms::MkText(\"collab.company_namex\", \"\", 80, true),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_collab_settings.h",
+"line": 57,
+"original": "ms::MkText(\"collab.company_name\", \"\", 80, true),",
+"mutated": "ms::MkText(\"collab.company_name\", \"\", 81, true),",
+"status": "killed",
+"round": "text length limit raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_collab_settings.h",
+"line": 57,
+"original": "ms::MkText(\"collab.company_name\", \"\", 80, true),",
+"mutated": "ms::MkText(\"collab.company_name\", \"\", 79, true),",
+"status": "killed",
+"round": "text length limit lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_collab_settings.h",
+"line": 57,
+"original": "ms::MkText(\"collab.company_name\", \"\", 80, true),",
+"mutated": "ms::MkText(\"collab.company_name\", \"\", 80, false),",
+"status": "killed",
+"round": "empty text flag flipped"
+}
+]

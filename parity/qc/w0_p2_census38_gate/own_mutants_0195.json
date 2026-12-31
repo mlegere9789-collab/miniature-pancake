@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+"line": 114,
+"original": "MkText(\"entity.definition_name\", \"Component\", 64, false),",
+"mutated": "MkText(\"entity.definition_name\", \"ComponentX\", 64, false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+"line": 114,
+"original": "MkText(\"entity.definition_name\", \"Component\", 64, false),",
+"mutated": "MkText(\"entity.definition_namex\", \"Component\", 64, false),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+"line": 114,
+"original": "MkText(\"entity.definition_name\", \"Component\", 64, false),",
+"mutated": "MkText(\"entity.definition_name\", \"Component\", 65, false),",
+"status": "killed",
+"round": "text length limit raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+"line": 114,
+"original": "MkText(\"entity.definition_name\", \"Component\", 64, false),",
+"mutated": "MkText(\"entity.definition_name\", \"Component\", 63, false),",
+"status": "killed",
+"round": "text length limit lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+"line": 114,
+"original": "MkText(\"entity.definition_name\", \"Component\", 64, false),",
+"mutated": "MkText(\"entity.definition_name\", \"Component\", 64, true),",
+"status": "killed",
+"round": "empty text flag flipped"
+}
+]

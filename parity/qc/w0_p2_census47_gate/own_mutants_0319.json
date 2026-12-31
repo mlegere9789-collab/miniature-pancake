@@ -1,0 +1,50 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_options_table.h",
+"line": 42,
+"original": "ms::MkWhole(\"pointcloud.point_size\", 3, 1, 32),",
+"mutated": "ms::MkWhole(\"pointcloud.point_size\", 4, 1, 32),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_options_table.h",
+"line": 42,
+"original": "ms::MkWhole(\"pointcloud.point_size\", 3, 1, 32),",
+"mutated": "ms::MkWhole(\"pointcloud.point_sizex\", 3, 1, 32),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_options_table.h",
+"line": 42,
+"original": "ms::MkWhole(\"pointcloud.point_size\", 3, 1, 32),",
+"mutated": "ms::MkWhole(\"pointcloud.point_size\", 3, 2, 32),",
+"status": "killed",
+"round": "lower bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_options_table.h",
+"line": 42,
+"original": "ms::MkWhole(\"pointcloud.point_size\", 3, 1, 32),",
+"mutated": "ms::MkWhole(\"pointcloud.point_size\", 3, 0, 32),",
+"status": "killed",
+"round": "lower bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_options_table.h",
+"line": 42,
+"original": "ms::MkWhole(\"pointcloud.point_size\", 3, 1, 32),",
+"mutated": "ms::MkWhole(\"pointcloud.point_size\", 3, 1, 33),",
+"status": "killed",
+"round": "upper bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_options_table.h",
+"line": 42,
+"original": "ms::MkWhole(\"pointcloud.point_size\", 3, 1, 32),",
+"mutated": "ms::MkWhole(\"pointcloud.point_size\", 3, 1, 31),",
+"status": "killed",
+"round": "upper bound lowered"
+}
+]

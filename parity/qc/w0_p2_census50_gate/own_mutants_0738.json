@@ -1,0 +1,26 @@
+[
+ {
+  "file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+  "line": 71,
+  "original": "ms::MkSwitch(\"performance.use_spatial_splits\", false),",
+  "mutated": "ms::MkSwitch(\"performance.use_spatial_splitsx\", false),",
+  "status": "killed",
+  "round": "key renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+  "line": 71,
+  "original": "ms::MkSwitch(\"performance.use_spatial_splits\", false),",
+  "mutated": "ms::MkSwitch(\"erformance.use_spatial_splits\", false),",
+  "status": "killed",
+  "round": "key shortened"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+  "line": 71,
+  "original": "ms::MkSwitch(\"performance.use_spatial_splits\", false),",
+  "mutated": "ms::MkSwitch(\"performance.use_spatial_splits\", true),",
+  "status": "killed",
+  "round": "default flipped"
+ }
+]

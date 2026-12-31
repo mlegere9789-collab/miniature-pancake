@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_options_table.h",
+"line": 57,
+"original": "ms::MkSwitch(\"plan.door_swing\", true),",
+"mutated": "ms::MkSwitch(\"plan.door_swing\", false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_options_table.h",
+"line": 57,
+"original": "ms::MkSwitch(\"plan.door_swing\", true),",
+"mutated": "ms::MkSwitch(\"plan.door_swingx\", true),",
+"status": "killed",
+"round": "key renamed"
+}
+]

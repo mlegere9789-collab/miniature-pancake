@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/acad_settings_table.h",
+"line": 52,
+"original": "MkSwitch(\"acad.reporterror\", true),",
+"mutated": "MkSwitch(\"acad.reporterror\", false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/acad_settings_table.h",
+"line": 52,
+"original": "MkSwitch(\"acad.reporterror\", true),",
+"mutated": "MkSwitch(\"acad.reporterrorx\", true),",
+"status": "killed",
+"round": "key renamed"
+}
+]

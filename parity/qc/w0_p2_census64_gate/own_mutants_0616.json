@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_autocad_table.h",
+"line": 80,
+"original": "MkColour(\"var.vsmonocolor\", \"#FFFFFF\"),",
+"mutated": "MkColour(\"var.vsmonocolor\", \"#0FFFFF\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_autocad_table.h",
+"line": 80,
+"original": "MkColour(\"var.vsmonocolor\", \"#FFFFFF\"),",
+"mutated": "MkColour(\"var.vsmonocolorx\", \"#FFFFFF\"),",
+"status": "killed",
+"round": "key renamed"
+}
+]

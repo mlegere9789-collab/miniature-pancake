@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/acad_settings_table.h",
+"line": 62,
+"original": "MkSwitch(\"acad.ucsselectmode\", true),",
+"mutated": "MkSwitch(\"acad.ucsselectmode\", false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/acad_settings_table.h",
+"line": 62,
+"original": "MkSwitch(\"acad.ucsselectmode\", true),",
+"mutated": "MkSwitch(\"acad.ucsselectmodex\", true),",
+"status": "killed",
+"round": "key renamed"
+}
+]

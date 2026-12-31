@@ -1,0 +1,689 @@
+{
+ "batch_id": "p2-census51",
+ "branch": "w0-p2-census51",
+ "scope_note": "These credits cover 15 Grasshopper and Rhino census settings rows (canvas display and preview, dimension colours, render and environment switches) whose feature the kernel has as a typed settings table; each row is rewritten into a measurable clause set (declared kind and default, accepted and refused texts, save and reload, load counting, undo and redo) and pinned by tables from an independent Python model; none claims equality with the reference application.",
+ "claim_map": {
+  "file": "dino8-kernel/include/dino8/kernel/canvas_settings_census51.h",
+  "note": "Claimed code: all of canvas_settings_census51.h from the declared settings table (line 22) to the end of Store (line 134), and the part of model_settings_table.h that the table and the store use for switch, word and colour settings: TrimBlanks and Lower (lines 36-46), MkSwitch and MkChoice (lines 48-63), MkColour (lines 92-98), and Canonical for the switch and word kinds (lines 192-208) and the colour kind (lines 246-256). The whole number, real number and text kinds of that header, its AllDigits and RealText helpers and its sketch registry and Model class are not claimed and are not run by these tests. Every mutant the tool generates (--max-per-line 100, --max 3000 above the candidate count, nothing sampled out), seeds 5401 and 5402 at the branch code tip, run with a clean worktree. Only lines executed by the tests get a mutant. The initialiser lines of the table are also covered by 36 own mutants (tools/xo/family_harness/own_mutants_censusfiftyone.py: default, key and first or last word, for every setting at once). Survivors are labelled in censusfiftyone_survivor_labels.json; one undefined-behaviour survivor (line 39 of model_settings_table.h) is killed by a library assertion abort (-D_GLIBCXX_ASSERTIONS together with -fsanitize=address,undefined; the sanitizers alone do not abort on it).",
+  "tests_run": "all 15 tests of the family",
+  "groups": [
+   {
+    "gate": "parity/qc/w0_p2_census51_gate/canvas51.json",
+    "file": "dino8-kernel/include/dino8/kernel/canvas_settings_census51.h",
+    "lines": "22-134",
+    "what": "declared settings table, registry lookup, Store (Set, Undo, Redo, Save, Load)",
+    "excluded": "nothing",
+    "rows": [
+     "D8-GH-CENSUS-0071",
+     "D8-GH-CENSUS-0072",
+     "D8-GH-CENSUS-0073",
+     "D8-GH-CENSUS-0074",
+     "D8-GH-CENSUS-0075",
+     "D8-GH-CENSUS-0076",
+     "D8-GH-CENSUS-0077",
+     "D8-GH-CENSUS-0078",
+     "D8-RHINO-CENSUS-0068",
+     "D8-RHINO-CENSUS-0069",
+     "D8-RHINO-CENSUS-0074",
+     "D8-RHINO-CENSUS-0075",
+     "D8-RHINO-CENSUS-0523",
+     "D8-RHINO-CENSUS-0524",
+     "D8-RHINO-CENSUS-0525"
+    ]
+   },
+   {
+    "gate": "parity/qc/w0_p2_census51_gate/settings38.json",
+    "file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+    "lines": "36-46,48-63,92-98,192-208,246-256",
+    "what": "shared helpers, builders and the Canonical checker (switch, word and colour kinds) the table relies on",
+    "excluded": "nothing in the listed ranges; the whole number, real number and text kinds, AllDigits, RealText, the sketch registry and the Model class of that header are not used by these rows",
+    "rows": [
+     "D8-GH-CENSUS-0071",
+     "D8-GH-CENSUS-0072",
+     "D8-GH-CENSUS-0073",
+     "D8-GH-CENSUS-0074",
+     "D8-GH-CENSUS-0075",
+     "D8-GH-CENSUS-0076",
+     "D8-GH-CENSUS-0077",
+     "D8-GH-CENSUS-0078",
+     "D8-RHINO-CENSUS-0068",
+     "D8-RHINO-CENSUS-0069",
+     "D8-RHINO-CENSUS-0074",
+     "D8-RHINO-CENSUS-0075",
+     "D8-RHINO-CENSUS-0523",
+     "D8-RHINO-CENSUS-0524",
+     "D8-RHINO-CENSUS-0525"
+    ]
+   }
+  ]
+ },
+ "rows": [
+  {
+   "id": "D8-GH-CENSUS-0071",
+   "tests": [
+    "extra::FamCensusFiftyOneCanvasDrawIcons"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every accepted word (true, false, 1, 0, on, off) in any letter case and with blanks around it is accepted and stored as true or false"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (a near miss of a word, another number, empty, blanks only, two words) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census51_gate/canvas51.json",
+    "parity/qc/w0_p2_census51_gate/settings38.json"
+   ],
+   "own_mutants": 2,
+   "own_killed": 2,
+   "split_rows": [
+    "D8-GH-SPLITB-9801"
+   ]
+  },
+  {
+   "id": "D8-GH-CENSUS-0072",
+   "tests": [
+    "extra::FamCensusFiftyOneCanvasFullNames"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every accepted word (true, false, 1, 0, on, off) in any letter case and with blanks around it is accepted and stored as true or false"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (a near miss of a word, another number, empty, blanks only, two words) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census51_gate/canvas51.json",
+    "parity/qc/w0_p2_census51_gate/settings38.json"
+   ],
+   "own_mutants": 2,
+   "own_killed": 2,
+   "split_rows": [
+    "D8-GH-SPLITB-9802"
+   ]
+  },
+  {
+   "id": "D8-GH-CENSUS-0073",
+   "tests": [
+    "extra::FamCensusFiftyOneCanvasFancyWires"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every accepted word (true, false, 1, 0, on, off) in any letter case and with blanks around it is accepted and stored as true or false"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (a near miss of a word, another number, empty, blanks only, two words) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census51_gate/canvas51.json",
+    "parity/qc/w0_p2_census51_gate/settings38.json"
+   ],
+   "own_mutants": 2,
+   "own_killed": 2,
+   "split_rows": [
+    "D8-GH-SPLITB-9803"
+   ]
+  },
+  {
+   "id": "D8-GH-CENSUS-0074",
+   "tests": [
+    "extra::FamCensusFiftyOneCanvasPreviewModeOff"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every declared word in any letter case and with blanks around it is accepted and stored in its lower-case spelling"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (a near miss of a declared word, another word, a number, empty, blanks only) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    },
+    {
+     "id": "c7",
+     "text": "the word off is one of the declared words: it is accepted, stored and written to the saved text under this key"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census51_gate/canvas51.json",
+    "parity/qc/w0_p2_census51_gate/settings38.json"
+   ],
+   "own_mutants": 4,
+   "own_killed": 4,
+   "split_rows": [
+    "D8-GH-SPLITB-9804"
+   ]
+  },
+  {
+   "id": "D8-GH-CENSUS-0075",
+   "tests": [
+    "extra::FamCensusFiftyOneCanvasPreviewModeWireframe"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every declared word in any letter case and with blanks around it is accepted and stored in its lower-case spelling"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (a near miss of a declared word, another word, a number, empty, blanks only) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    },
+    {
+     "id": "c7",
+     "text": "the word wireframe is one of the declared words: it is accepted, stored and written to the saved text under this key"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census51_gate/canvas51.json",
+    "parity/qc/w0_p2_census51_gate/settings38.json"
+   ],
+   "own_mutants": 4,
+   "own_killed": 4,
+   "split_rows": [
+    "D8-GH-SPLITB-9805"
+   ]
+  },
+  {
+   "id": "D8-GH-CENSUS-0076",
+   "tests": [
+    "extra::FamCensusFiftyOneCanvasPreviewModeShaded"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every declared word in any letter case and with blanks around it is accepted and stored in its lower-case spelling"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (a near miss of a declared word, another word, a number, empty, blanks only) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    },
+    {
+     "id": "c7",
+     "text": "the word shaded is one of the declared words: it is accepted, stored and written to the saved text under this key"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census51_gate/canvas51.json",
+    "parity/qc/w0_p2_census51_gate/settings38.json"
+   ],
+   "own_mutants": 4,
+   "own_killed": 4,
+   "split_rows": [
+    "D8-GH-SPLITB-9806"
+   ]
+  },
+  {
+   "id": "D8-GH-CENSUS-0077",
+   "tests": [
+    "extra::FamCensusFiftyOneCanvasPreviewSelectedOnly"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every accepted word (true, false, 1, 0, on, off) in any letter case and with blanks around it is accepted and stored as true or false"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (a near miss of a word, another number, empty, blanks only, two words) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census51_gate/canvas51.json",
+    "parity/qc/w0_p2_census51_gate/settings38.json"
+   ],
+   "own_mutants": 2,
+   "own_killed": 2,
+   "split_rows": [
+    "D8-GH-SPLITB-9807"
+   ]
+  },
+  {
+   "id": "D8-GH-CENSUS-0078",
+   "tests": [
+    "extra::FamCensusFiftyOneCanvasWidgets"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every accepted word (true, false, 1, 0, on, off) in any letter case and with blanks around it is accepted and stored as true or false"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (a near miss of a word, another number, empty, blanks only, two words) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census51_gate/canvas51.json",
+    "parity/qc/w0_p2_census51_gate/settings38.json"
+   ],
+   "own_mutants": 2,
+   "own_killed": 2,
+   "split_rows": [
+    "D8-GH-SPLITB-9808"
+   ]
+  },
+  {
+   "id": "D8-RHINO-CENSUS-0068",
+   "tests": [
+    "extra::FamCensusFiftyOneDimLineColor"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "six hexadecimal digits, with or without a leading # and in either letter case, are accepted and stored as # followed by six capital digits"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (five or seven digits, a character that is not a hexadecimal digit, a doubled #, empty, another notation) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census51_gate/canvas51.json",
+    "parity/qc/w0_p2_census51_gate/settings38.json"
+   ],
+   "own_mutants": 2,
+   "own_killed": 2,
+   "split_rows": [
+    "D8-RHINO-SPLITB-9809"
+   ]
+  },
+  {
+   "id": "D8-RHINO-CENSUS-0069",
+   "tests": [
+    "extra::FamCensusFiftyOneDimTextMaskColor"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "six hexadecimal digits, with or without a leading # and in either letter case, are accepted and stored as # followed by six capital digits"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (five or seven digits, a character that is not a hexadecimal digit, a doubled #, empty, another notation) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census51_gate/canvas51.json",
+    "parity/qc/w0_p2_census51_gate/settings38.json"
+   ],
+   "own_mutants": 2,
+   "own_killed": 2,
+   "split_rows": [
+    "D8-RHINO-SPLITB-9810"
+   ]
+  },
+  {
+   "id": "D8-RHINO-CENSUS-0074",
+   "tests": [
+    "extra::FamCensusFiftyOneRenderChannels"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every accepted word (true, false, 1, 0, on, off) in any letter case and with blanks around it is accepted and stored as true or false"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (a near miss of a word, another number, empty, blanks only, two words) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census51_gate/canvas51.json",
+    "parity/qc/w0_p2_census51_gate/settings38.json"
+   ],
+   "own_mutants": 2,
+   "own_killed": 2,
+   "split_rows": [
+    "D8-RHINO-SPLITB-9811"
+   ]
+  },
+  {
+   "id": "D8-RHINO-CENSUS-0075",
+   "tests": [
+    "extra::FamCensusFiftyOneRenderDenoiser"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every accepted word (true, false, 1, 0, on, off) in any letter case and with blanks around it is accepted and stored as true or false"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (a near miss of a word, another number, empty, blanks only, two words) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census51_gate/canvas51.json",
+    "parity/qc/w0_p2_census51_gate/settings38.json"
+   ],
+   "own_mutants": 2,
+   "own_killed": 2,
+   "split_rows": [
+    "D8-RHINO-SPLITB-9812"
+   ]
+  },
+  {
+   "id": "D8-RHINO-CENSUS-0523",
+   "tests": [
+    "extra::FamCensusFiftyOneEnvironmentUseBackground"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every accepted word (true, false, 1, 0, on, off) in any letter case and with blanks around it is accepted and stored as true or false"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (a near miss of a word, another number, empty, blanks only, two words) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census51_gate/canvas51.json",
+    "parity/qc/w0_p2_census51_gate/settings38.json"
+   ],
+   "own_mutants": 2,
+   "own_killed": 2,
+   "split_rows": [
+    "D8-RHINO-SPLITB-9813"
+   ]
+  },
+  {
+   "id": "D8-RHINO-CENSUS-0524",
+   "tests": [
+    "extra::FamCensusFiftyOneEnvironmentUseSkylight"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every accepted word (true, false, 1, 0, on, off) in any letter case and with blanks around it is accepted and stored as true or false"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (a near miss of a word, another number, empty, blanks only, two words) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census51_gate/canvas51.json",
+    "parity/qc/w0_p2_census51_gate/settings38.json"
+   ],
+   "own_mutants": 2,
+   "own_killed": 2,
+   "split_rows": [
+    "D8-RHINO-SPLITB-9814"
+   ]
+  },
+  {
+   "id": "D8-RHINO-CENSUS-0525",
+   "tests": [
+    "extra::FamCensusFiftyOneEnvironmentUseReflection"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every accepted word (true, false, 1, 0, on, off) in any letter case and with blanks around it is accepted and stored as true or false"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (a near miss of a word, another number, empty, blanks only, two words) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census51_gate/canvas51.json",
+    "parity/qc/w0_p2_census51_gate/settings38.json"
+   ],
+   "own_mutants": 2,
+   "own_killed": 2,
+   "split_rows": [
+    "D8-RHINO-SPLITB-9815"
+   ]
+  }
+ ]
+}

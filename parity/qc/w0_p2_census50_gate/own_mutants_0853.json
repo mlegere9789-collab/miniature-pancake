@@ -1,0 +1,42 @@
+[
+ {
+  "file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+  "line": 66,
+  "original": "ms::MkWhole(\"output.quality\", 90, 0, 100),",
+  "mutated": "ms::MkWhole(\"output.qualityx\", 90, 0, 100),",
+  "status": "killed",
+  "round": "key renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+  "line": 66,
+  "original": "ms::MkWhole(\"output.quality\", 90, 0, 100),",
+  "mutated": "ms::MkWhole(\"utput.quality\", 90, 0, 100),",
+  "status": "killed",
+  "round": "key shortened"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+  "line": 66,
+  "original": "ms::MkWhole(\"output.quality\", 90, 0, 100),",
+  "mutated": "ms::MkWhole(\"output.quality\", 91, 0, 100),",
+  "status": "killed",
+  "round": "argument 1 changed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+  "line": 66,
+  "original": "ms::MkWhole(\"output.quality\", 90, 0, 100),",
+  "mutated": "ms::MkWhole(\"output.quality\", 90, 1, 100),",
+  "status": "killed",
+  "round": "argument 2 changed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+  "line": 66,
+  "original": "ms::MkWhole(\"output.quality\", 90, 0, 100),",
+  "mutated": "ms::MkWhole(\"output.quality\", 90, 0, 101),",
+  "status": "killed",
+  "round": "argument 3 changed"
+ }
+]

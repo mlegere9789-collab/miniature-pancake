@@ -1,0 +1,26 @@
+[
+ {
+  "file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+  "line": 39,
+  "original": "ms::MkSwitch(\"cycles.path_guiding\", false),",
+  "mutated": "ms::MkSwitch(\"cycles.path_guidingx\", false),",
+  "status": "killed",
+  "round": "key renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+  "line": 39,
+  "original": "ms::MkSwitch(\"cycles.path_guiding\", false),",
+  "mutated": "ms::MkSwitch(\"ycles.path_guiding\", false),",
+  "status": "killed",
+  "round": "key shortened"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+  "line": 39,
+  "original": "ms::MkSwitch(\"cycles.path_guiding\", false),",
+  "mutated": "ms::MkSwitch(\"cycles.path_guiding\", true),",
+  "status": "killed",
+  "round": "default flipped"
+ }
+]

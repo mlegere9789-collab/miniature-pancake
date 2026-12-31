@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_settings_table.h",
+"line": 51,
+"original": "ms::MkSwitch(\"view.crop_region_visible\", false),",
+"mutated": "ms::MkSwitch(\"view.crop_region_visible\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_settings_table.h",
+"line": 51,
+"original": "ms::MkSwitch(\"view.crop_region_visible\", false),",
+"mutated": "ms::MkSwitch(\"view.crop_region_visiblex\", false),",
+"status": "killed",
+"round": "key renamed"
+}
+]

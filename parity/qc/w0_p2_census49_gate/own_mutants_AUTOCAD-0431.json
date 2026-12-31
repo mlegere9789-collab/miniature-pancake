@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/option_settings_table.h",
+"line": 72,
+"original": "MkText(\"autocad.logfilename\", \"\", 260, true),",
+"mutated": "MkText(\"autocad.logfilename\", \"X\", 260, true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/option_settings_table.h",
+"line": 72,
+"original": "MkText(\"autocad.logfilename\", \"\", 260, true),",
+"mutated": "MkText(\"autocad.logfilenamex\", \"\", 260, true),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/option_settings_table.h",
+"line": 72,
+"original": "MkText(\"autocad.logfilename\", \"\", 260, true),",
+"mutated": "MkText(\"autocad.logfilename\", \"\", 261, true),",
+"status": "killed",
+"round": "text length limit raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/option_settings_table.h",
+"line": 72,
+"original": "MkText(\"autocad.logfilename\", \"\", 260, true),",
+"mutated": "MkText(\"autocad.logfilename\", \"\", 259, true),",
+"status": "killed",
+"round": "text length limit lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/option_settings_table.h",
+"line": 72,
+"original": "MkText(\"autocad.logfilename\", \"\", 260, true),",
+"mutated": "MkText(\"autocad.logfilename\", \"\", 260, false),",
+"status": "killed",
+"round": "empty text flag flipped"
+}
+]

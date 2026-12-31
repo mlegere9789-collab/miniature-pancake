@@ -1,0 +1,26 @@
+[
+ {
+  "file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+  "line": 81,
+  "original": "ms::MkSwitch(\"workbench.xray\", false),",
+  "mutated": "ms::MkSwitch(\"workbench.xrayx\", false),",
+  "status": "killed",
+  "round": "key renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+  "line": 81,
+  "original": "ms::MkSwitch(\"workbench.xray\", false),",
+  "mutated": "ms::MkSwitch(\"orkbench.xray\", false),",
+  "status": "killed",
+  "round": "key shortened"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+  "line": 81,
+  "original": "ms::MkSwitch(\"workbench.xray\", false),",
+  "mutated": "ms::MkSwitch(\"workbench.xray\", true),",
+  "status": "killed",
+  "round": "default flipped"
+ }
+]

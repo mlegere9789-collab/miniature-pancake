@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_settings_table.h",
+"line": 63,
+"original": "ms::MkSwitch(\"select.editable_only\", false),",
+"mutated": "ms::MkSwitch(\"select.editable_only\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_settings_table.h",
+"line": 63,
+"original": "ms::MkSwitch(\"select.editable_only\", false),",
+"mutated": "ms::MkSwitch(\"select.editable_onlyx\", false),",
+"status": "killed",
+"round": "key renamed"
+}
+]

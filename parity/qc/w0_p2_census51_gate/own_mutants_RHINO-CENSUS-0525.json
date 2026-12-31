@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/canvas_settings_census51.h",
+"line": 36,
+"original": "MkSwitch(\"environment.use_reflection\", true),",
+"mutated": "MkSwitch(\"environment.use_reflection\", false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/canvas_settings_census51.h",
+"line": 36,
+"original": "MkSwitch(\"environment.use_reflection\", true),",
+"mutated": "MkSwitch(\"environment.use_reflectionx\", true),",
+"status": "killed",
+"round": "key renamed"
+}
+]

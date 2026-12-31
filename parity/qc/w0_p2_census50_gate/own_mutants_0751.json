@@ -1,0 +1,26 @@
+[
+ {
+  "file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+  "line": 23,
+  "original": "ms::MkSwitch(\"bake.clear_image\", true),",
+  "mutated": "ms::MkSwitch(\"bake.clear_imagex\", true),",
+  "status": "killed",
+  "round": "key renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+  "line": 23,
+  "original": "ms::MkSwitch(\"bake.clear_image\", true),",
+  "mutated": "ms::MkSwitch(\"ake.clear_image\", true),",
+  "status": "killed",
+  "round": "key shortened"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+  "line": 23,
+  "original": "ms::MkSwitch(\"bake.clear_image\", true),",
+  "mutated": "ms::MkSwitch(\"bake.clear_image\", false),",
+  "status": "killed",
+  "round": "default flipped"
+ }
+]

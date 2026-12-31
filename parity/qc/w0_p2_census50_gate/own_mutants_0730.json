@@ -1,0 +1,26 @@
+[
+ {
+  "file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+  "line": 60,
+  "original": "ms::MkSwitch(\"film.transparent_glass\", false),",
+  "mutated": "ms::MkSwitch(\"film.transparent_glassx\", false),",
+  "status": "killed",
+  "round": "key renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+  "line": 60,
+  "original": "ms::MkSwitch(\"film.transparent_glass\", false),",
+  "mutated": "ms::MkSwitch(\"ilm.transparent_glass\", false),",
+  "status": "killed",
+  "round": "key shortened"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+  "line": 60,
+  "original": "ms::MkSwitch(\"film.transparent_glass\", false),",
+  "mutated": "ms::MkSwitch(\"film.transparent_glass\", true),",
+  "status": "killed",
+  "round": "default flipped"
+ }
+]

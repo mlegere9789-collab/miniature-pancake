@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_more.h",
+"line": 25,
+"original": "ms::MkSwitch(\"toolbar.large_icons\", false),",
+"mutated": "ms::MkSwitch(\"toolbar.large_icons\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_more.h",
+"line": 25,
+"original": "ms::MkSwitch(\"toolbar.large_icons\", false),",
+"mutated": "ms::MkSwitch(\"toolbar.large_iconsx\", false),",
+"status": "killed",
+"round": "key renamed"
+}
+]

@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+"line": 113,
+"original": "MkText(\"entity.instance_name\", \"\", 64, true),",
+"mutated": "MkText(\"entity.instance_name\", \"X\", 64, true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+"line": 113,
+"original": "MkText(\"entity.instance_name\", \"\", 64, true),",
+"mutated": "MkText(\"entity.instance_namex\", \"\", 64, true),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+"line": 113,
+"original": "MkText(\"entity.instance_name\", \"\", 64, true),",
+"mutated": "MkText(\"entity.instance_name\", \"\", 65, true),",
+"status": "killed",
+"round": "text length limit raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+"line": 113,
+"original": "MkText(\"entity.instance_name\", \"\", 64, true),",
+"mutated": "MkText(\"entity.instance_name\", \"\", 63, true),",
+"status": "killed",
+"round": "text length limit lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+"line": 113,
+"original": "MkText(\"entity.instance_name\", \"\", 64, true),",
+"mutated": "MkText(\"entity.instance_name\", \"\", 64, false),",
+"status": "killed",
+"round": "empty text flag flipped"
+}
+]

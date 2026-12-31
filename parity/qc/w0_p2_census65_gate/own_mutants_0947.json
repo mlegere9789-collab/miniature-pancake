@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_options_table.h",
+"line": 76,
+"original": "MkSwitch(\"snap.quadrants\", true),",
+"mutated": "MkSwitch(\"snap.quadrants\", false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_options_table.h",
+"line": 76,
+"original": "MkSwitch(\"snap.quadrants\", true),",
+"mutated": "MkSwitch(\"snap.quadrantsx\", true),",
+"status": "killed",
+"round": "key renamed"
+}
+]

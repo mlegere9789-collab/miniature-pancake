@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_autocad_table.h",
+"line": 81,
+"original": "MkText(\"var.bparameterfont\", \"Sans\", 64, false),",
+"mutated": "MkText(\"var.bparameterfont\", \"SansX\", 64, false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_autocad_table.h",
+"line": 81,
+"original": "MkText(\"var.bparameterfont\", \"Sans\", 64, false),",
+"mutated": "MkText(\"var.bparameterfontx\", \"Sans\", 64, false),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_autocad_table.h",
+"line": 81,
+"original": "MkText(\"var.bparameterfont\", \"Sans\", 64, false),",
+"mutated": "MkText(\"var.bparameterfont\", \"Sans\", 65, false),",
+"status": "killed",
+"round": "text length limit raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_autocad_table.h",
+"line": 81,
+"original": "MkText(\"var.bparameterfont\", \"Sans\", 64, false),",
+"mutated": "MkText(\"var.bparameterfont\", \"Sans\", 63, false),",
+"status": "killed",
+"round": "text length limit lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_autocad_table.h",
+"line": 81,
+"original": "MkText(\"var.bparameterfont\", \"Sans\", 64, false),",
+"mutated": "MkText(\"var.bparameterfont\", \"Sans\", 64, true),",
+"status": "killed",
+"round": "empty text flag flipped"
+}
+]

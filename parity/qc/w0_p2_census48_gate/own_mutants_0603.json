@@ -1,0 +1,34 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_more.h",
+"line": 81,
+"original": "ms::MkChoice(\"layout.export_format\", {\"png\", \"jpg\", \"tif\"}, \"png\"),",
+"mutated": "ms::MkChoice(\"layout.export_format\", {\"png\", \"jpg\", \"tif\"}, \"jpg\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_more.h",
+"line": 81,
+"original": "ms::MkChoice(\"layout.export_format\", {\"png\", \"jpg\", \"tif\"}, \"png\"),",
+"mutated": "ms::MkChoice(\"layout.export_formatx\", {\"png\", \"jpg\", \"tif\"}, \"png\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_more.h",
+"line": 81,
+"original": "ms::MkChoice(\"layout.export_format\", {\"png\", \"jpg\", \"tif\"}, \"png\"),",
+"mutated": "ms::MkChoice(\"layout.export_format\", {\"pngz\", \"jpg\", \"tif\"}, \"png\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_more.h",
+"line": 81,
+"original": "ms::MkChoice(\"layout.export_format\", {\"png\", \"jpg\", \"tif\"}, \"png\"),",
+"mutated": "ms::MkChoice(\"layout.export_format\", {\"png\", \"jpg\"}, \"png\"),",
+"status": "killed",
+"round": "last word dropped"
+}
+]

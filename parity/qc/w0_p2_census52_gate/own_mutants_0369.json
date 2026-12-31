@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_settings_table.h",
+"line": 75,
+"original": "ms::MkSwitch(\"import.correct_off_axis\", false),",
+"mutated": "ms::MkSwitch(\"import.correct_off_axis\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_settings_table.h",
+"line": 75,
+"original": "ms::MkSwitch(\"import.correct_off_axis\", false),",
+"mutated": "ms::MkSwitch(\"import.correct_off_axisx\", false),",
+"status": "killed",
+"round": "key renamed"
+}
+]

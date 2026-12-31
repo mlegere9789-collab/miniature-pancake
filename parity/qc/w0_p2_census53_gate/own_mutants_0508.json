@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/acad_settings_table.h",
+"line": 51,
+"original": "MkSwitch(\"acad.renderuserlights\", true),",
+"mutated": "MkSwitch(\"acad.renderuserlights\", false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/acad_settings_table.h",
+"line": 51,
+"original": "MkSwitch(\"acad.renderuserlights\", true),",
+"mutated": "MkSwitch(\"acad.renderuserlightsx\", true),",
+"status": "killed",
+"round": "key renamed"
+}
+]

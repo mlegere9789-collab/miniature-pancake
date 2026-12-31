@@ -1,0 +1,26 @@
+[
+ {
+  "file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+  "line": 31,
+  "original": "ms::MkSwitch(\"cycles.denoise_use_gpu\", true),",
+  "mutated": "ms::MkSwitch(\"cycles.denoise_use_gpux\", true),",
+  "status": "killed",
+  "round": "key renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+  "line": 31,
+  "original": "ms::MkSwitch(\"cycles.denoise_use_gpu\", true),",
+  "mutated": "ms::MkSwitch(\"ycles.denoise_use_gpu\", true),",
+  "status": "killed",
+  "round": "key shortened"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+  "line": 31,
+  "original": "ms::MkSwitch(\"cycles.denoise_use_gpu\", true),",
+  "mutated": "ms::MkSwitch(\"cycles.denoise_use_gpu\", false),",
+  "status": "killed",
+  "round": "default flipped"
+ }
+]

@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_settings_table.h",
+"line": 73,
+"original": "ms::MkSwitch(\"framing.snap_3d\", false),",
+"mutated": "ms::MkSwitch(\"framing.snap_3d\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_settings_table.h",
+"line": 73,
+"original": "ms::MkSwitch(\"framing.snap_3d\", false),",
+"mutated": "ms::MkSwitch(\"framing.snap_3dx\", false),",
+"status": "killed",
+"round": "key renamed"
+}
+]

@@ -1,0 +1,34 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_autocad_table.h",
+"line": 49,
+"original": "MkChoice(\"var.3dselectionmode\", {\"legacy\", \"visual_order\", \"depth_order\"}, \"legacy\"),",
+"mutated": "MkChoice(\"var.3dselectionmode\", {\"legacy\", \"visual_order\", \"depth_order\"}, \"visual_order\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_autocad_table.h",
+"line": 49,
+"original": "MkChoice(\"var.3dselectionmode\", {\"legacy\", \"visual_order\", \"depth_order\"}, \"legacy\"),",
+"mutated": "MkChoice(\"var.3dselectionmodex\", {\"legacy\", \"visual_order\", \"depth_order\"}, \"legacy\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_autocad_table.h",
+"line": 49,
+"original": "MkChoice(\"var.3dselectionmode\", {\"legacy\", \"visual_order\", \"depth_order\"}, \"legacy\"),",
+"mutated": "MkChoice(\"var.3dselectionmode\", {\"legacyz\", \"visual_order\", \"depth_order\"}, \"legacy\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_autocad_table.h",
+"line": 49,
+"original": "MkChoice(\"var.3dselectionmode\", {\"legacy\", \"visual_order\", \"depth_order\"}, \"legacy\"),",
+"mutated": "MkChoice(\"var.3dselectionmode\", {\"legacy\", \"visual_order\"}, \"legacy\"),",
+"status": "killed",
+"round": "last word dropped"
+}
+]

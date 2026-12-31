@@ -1,0 +1,50 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_options_table.h",
+"line": 85,
+"original": "MkWhole(\"scaling.render_precision\", 3, 1, 6),",
+"mutated": "MkWhole(\"scaling.render_precision\", 4, 1, 6),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_options_table.h",
+"line": 85,
+"original": "MkWhole(\"scaling.render_precision\", 3, 1, 6),",
+"mutated": "MkWhole(\"scaling.render_precisionx\", 3, 1, 6),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_options_table.h",
+"line": 85,
+"original": "MkWhole(\"scaling.render_precision\", 3, 1, 6),",
+"mutated": "MkWhole(\"scaling.render_precision\", 3, 2, 6),",
+"status": "killed",
+"round": "lower bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_options_table.h",
+"line": 85,
+"original": "MkWhole(\"scaling.render_precision\", 3, 1, 6),",
+"mutated": "MkWhole(\"scaling.render_precision\", 3, 0, 6),",
+"status": "killed",
+"round": "lower bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_options_table.h",
+"line": 85,
+"original": "MkWhole(\"scaling.render_precision\", 3, 1, 6),",
+"mutated": "MkWhole(\"scaling.render_precision\", 3, 1, 7),",
+"status": "killed",
+"round": "upper bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_options_table.h",
+"line": 85,
+"original": "MkWhole(\"scaling.render_precision\", 3, 1, 6),",
+"mutated": "MkWhole(\"scaling.render_precision\", 3, 1, 5),",
+"status": "killed",
+"round": "upper bound lowered"
+}
+]

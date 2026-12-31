@@ -1,0 +1,50 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_more.h",
+"line": 80,
+"original": "ms::MkWhole(\"layout.units_precision\", 2, 0, 8),",
+"mutated": "ms::MkWhole(\"layout.units_precision\", 3, 0, 8),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_more.h",
+"line": 80,
+"original": "ms::MkWhole(\"layout.units_precision\", 2, 0, 8),",
+"mutated": "ms::MkWhole(\"layout.units_precisionx\", 2, 0, 8),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_more.h",
+"line": 80,
+"original": "ms::MkWhole(\"layout.units_precision\", 2, 0, 8),",
+"mutated": "ms::MkWhole(\"layout.units_precision\", 2, 1, 8),",
+"status": "killed",
+"round": "lower bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_more.h",
+"line": 80,
+"original": "ms::MkWhole(\"layout.units_precision\", 2, 0, 8),",
+"mutated": "ms::MkWhole(\"layout.units_precision\", 2, -1, 8),",
+"status": "killed",
+"round": "lower bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_more.h",
+"line": 80,
+"original": "ms::MkWhole(\"layout.units_precision\", 2, 0, 8),",
+"mutated": "ms::MkWhole(\"layout.units_precision\", 2, 0, 9),",
+"status": "killed",
+"round": "upper bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_more.h",
+"line": 80,
+"original": "ms::MkWhole(\"layout.units_precision\", 2, 0, 8),",
+"mutated": "ms::MkWhole(\"layout.units_precision\", 2, 0, 7),",
+"status": "killed",
+"round": "upper bound lowered"
+}
+]

@@ -1,0 +1,26 @@
+[
+ {
+  "file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+  "line": 64,
+  "original": "ms::MkColour(\"object.display_color\", \"#808080\"),",
+  "mutated": "ms::MkColour(\"object.display_colorx\", \"#808080\"),",
+  "status": "killed",
+  "round": "key renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+  "line": 64,
+  "original": "ms::MkColour(\"object.display_color\", \"#808080\"),",
+  "mutated": "ms::MkColour(\"bject.display_color\", \"#808080\"),",
+  "status": "killed",
+  "round": "key shortened"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+  "line": 64,
+  "original": "ms::MkColour(\"object.display_color\", \"#808080\"),",
+  "mutated": "ms::MkColour(\"object.display_color\", \"#808081\"),",
+  "status": "killed",
+  "round": "default changed"
+ }
+]

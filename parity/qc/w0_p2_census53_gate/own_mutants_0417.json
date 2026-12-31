@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/acad_settings_table.h",
+"line": 42,
+"original": "MkSwitch(\"acad.layermanagerstate\", false),",
+"mutated": "MkSwitch(\"acad.layermanagerstate\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/acad_settings_table.h",
+"line": 42,
+"original": "MkSwitch(\"acad.layermanagerstate\", false),",
+"mutated": "MkSwitch(\"acad.layermanagerstatex\", false),",
+"status": "killed",
+"round": "key renamed"
+}
+]

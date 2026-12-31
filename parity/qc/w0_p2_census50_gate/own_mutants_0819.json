@@ -1,0 +1,26 @@
+[
+ {
+  "file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+  "line": 77,
+  "original": "ms::MkSwitch(\"workbench.backface_culling\", false),",
+  "mutated": "ms::MkSwitch(\"workbench.backface_cullingx\", false),",
+  "status": "killed",
+  "round": "key renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+  "line": 77,
+  "original": "ms::MkSwitch(\"workbench.backface_culling\", false),",
+  "mutated": "ms::MkSwitch(\"orkbench.backface_culling\", false),",
+  "status": "killed",
+  "round": "key shortened"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+  "line": 77,
+  "original": "ms::MkSwitch(\"workbench.backface_culling\", false),",
+  "mutated": "ms::MkSwitch(\"workbench.backface_culling\", true),",
+  "status": "killed",
+  "round": "default flipped"
+ }
+]

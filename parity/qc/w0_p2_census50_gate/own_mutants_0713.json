@@ -1,0 +1,26 @@
+[
+ {
+  "file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+  "line": 76,
+  "original": "ms::MkSwitch(\"simplify.viewport_normals\", false),",
+  "mutated": "ms::MkSwitch(\"simplify.viewport_normalsx\", false),",
+  "status": "killed",
+  "round": "key renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+  "line": 76,
+  "original": "ms::MkSwitch(\"simplify.viewport_normals\", false),",
+  "mutated": "ms::MkSwitch(\"implify.viewport_normals\", false),",
+  "status": "killed",
+  "round": "key shortened"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+  "line": 76,
+  "original": "ms::MkSwitch(\"simplify.viewport_normals\", false),",
+  "mutated": "ms::MkSwitch(\"simplify.viewport_normals\", true),",
+  "status": "killed",
+  "round": "default flipped"
+ }
+]

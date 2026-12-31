@@ -1,0 +1,42 @@
+[
+ {
+  "file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+  "line": 41,
+  "original": "ms::MkWhole(\"cycles.render_min_samples\", 0, 0, 16384),",
+  "mutated": "ms::MkWhole(\"cycles.render_min_samplesx\", 0, 0, 16384),",
+  "status": "killed",
+  "round": "key renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+  "line": 41,
+  "original": "ms::MkWhole(\"cycles.render_min_samples\", 0, 0, 16384),",
+  "mutated": "ms::MkWhole(\"ycles.render_min_samples\", 0, 0, 16384),",
+  "status": "killed",
+  "round": "key shortened"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+  "line": 41,
+  "original": "ms::MkWhole(\"cycles.render_min_samples\", 0, 0, 16384),",
+  "mutated": "ms::MkWhole(\"cycles.render_min_samples\", 1, 0, 16384),",
+  "status": "killed",
+  "round": "argument 1 changed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+  "line": 41,
+  "original": "ms::MkWhole(\"cycles.render_min_samples\", 0, 0, 16384),",
+  "mutated": "ms::MkWhole(\"cycles.render_min_samples\", 0, 1, 16384),",
+  "status": "killed",
+  "round": "argument 2 changed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+  "line": 41,
+  "original": "ms::MkWhole(\"cycles.render_min_samples\", 0, 0, 16384),",
+  "mutated": "ms::MkWhole(\"cycles.render_min_samples\", 0, 0, 16385),",
+  "status": "killed",
+  "round": "argument 3 changed"
+ }
+]

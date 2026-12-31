@@ -1,0 +1,42 @@
+[
+ {
+  "file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+  "line": 53,
+  "original": "ms::MkWhole(\"eevee.sampling_viewport\", 16, 1, 4096),",
+  "mutated": "ms::MkWhole(\"eevee.sampling_viewportx\", 16, 1, 4096),",
+  "status": "killed",
+  "round": "key renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+  "line": 53,
+  "original": "ms::MkWhole(\"eevee.sampling_viewport\", 16, 1, 4096),",
+  "mutated": "ms::MkWhole(\"evee.sampling_viewport\", 16, 1, 4096),",
+  "status": "killed",
+  "round": "key shortened"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+  "line": 53,
+  "original": "ms::MkWhole(\"eevee.sampling_viewport\", 16, 1, 4096),",
+  "mutated": "ms::MkWhole(\"eevee.sampling_viewport\", 17, 1, 4096),",
+  "status": "killed",
+  "round": "argument 1 changed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+  "line": 53,
+  "original": "ms::MkWhole(\"eevee.sampling_viewport\", 16, 1, 4096),",
+  "mutated": "ms::MkWhole(\"eevee.sampling_viewport\", 16, 2, 4096),",
+  "status": "killed",
+  "round": "argument 2 changed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+  "line": 53,
+  "original": "ms::MkWhole(\"eevee.sampling_viewport\", 16, 1, 4096),",
+  "mutated": "ms::MkWhole(\"eevee.sampling_viewport\", 16, 1, 4097),",
+  "status": "killed",
+  "round": "argument 3 changed"
+ }
+]

@@ -1,0 +1,34 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_options_table.h",
+"line": 37,
+"original": "ms::MkChoice(\"display.antialiasing\", {\"off\", \"2x\", \"4x\", \"8x\"}, \"4x\"),",
+"mutated": "ms::MkChoice(\"display.antialiasing\", {\"off\", \"2x\", \"4x\", \"8x\"}, \"off\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_options_table.h",
+"line": 37,
+"original": "ms::MkChoice(\"display.antialiasing\", {\"off\", \"2x\", \"4x\", \"8x\"}, \"4x\"),",
+"mutated": "ms::MkChoice(\"display.antialiasingx\", {\"off\", \"2x\", \"4x\", \"8x\"}, \"4x\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_options_table.h",
+"line": 37,
+"original": "ms::MkChoice(\"display.antialiasing\", {\"off\", \"2x\", \"4x\", \"8x\"}, \"4x\"),",
+"mutated": "ms::MkChoice(\"display.antialiasing\", {\"offz\", \"2x\", \"4x\", \"8x\"}, \"4x\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_options_table.h",
+"line": 37,
+"original": "ms::MkChoice(\"display.antialiasing\", {\"off\", \"2x\", \"4x\", \"8x\"}, \"4x\"),",
+"mutated": "ms::MkChoice(\"display.antialiasing\", {\"off\", \"2x\", \"4x\"}, \"4x\"),",
+"status": "killed",
+"round": "last word dropped"
+}
+]

@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_more.h",
+"line": 41,
+"original": "ms::MkSwitch(\"component.replace_selection\", false),",
+"mutated": "ms::MkSwitch(\"component.replace_selection\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_more.h",
+"line": 41,
+"original": "ms::MkSwitch(\"component.replace_selection\", false),",
+"mutated": "ms::MkSwitch(\"component.replace_selectionx\", false),",
+"status": "killed",
+"round": "key renamed"
+}
+]

@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/option_settings_table.h",
+"line": 35,
+"original": "MkSwitch(\"autocad.dynconstraintmode\", false),",
+"mutated": "MkSwitch(\"autocad.dynconstraintmode\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/option_settings_table.h",
+"line": 35,
+"original": "MkSwitch(\"autocad.dynconstraintmode\", false),",
+"mutated": "MkSwitch(\"autocad.dynconstraintmodex\", false),",
+"status": "killed",
+"round": "key renamed"
+}
+]

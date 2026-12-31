@@ -1,0 +1,34 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+"line": 156,
+"original": "MkChoice(\"style.watermark_placement\", {\"background\", \"overlay\"}, \"overlay\"),",
+"mutated": "MkChoice(\"style.watermark_placement\", {\"background\", \"overlay\"}, \"background\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+"line": 156,
+"original": "MkChoice(\"style.watermark_placement\", {\"background\", \"overlay\"}, \"overlay\"),",
+"mutated": "MkChoice(\"style.watermark_placementx\", {\"background\", \"overlay\"}, \"overlay\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+"line": 156,
+"original": "MkChoice(\"style.watermark_placement\", {\"background\", \"overlay\"}, \"overlay\"),",
+"mutated": "MkChoice(\"style.watermark_placement\", {\"backgroundz\", \"overlay\"}, \"overlay\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+"line": 156,
+"original": "MkChoice(\"style.watermark_placement\", {\"background\", \"overlay\"}, \"overlay\"),",
+"mutated": "MkChoice(\"style.watermark_placement\", {\"overlay\"}, \"overlay\"),",
+"status": "killed",
+"round": "last word dropped"
+}
+]

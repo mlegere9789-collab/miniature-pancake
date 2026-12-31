@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+"line": 149,
+"original": "MkText(\"style.name\", \"Style\", 64, false),",
+"mutated": "MkText(\"style.name\", \"StyleX\", 64, false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+"line": 149,
+"original": "MkText(\"style.name\", \"Style\", 64, false),",
+"mutated": "MkText(\"style.namex\", \"Style\", 64, false),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+"line": 149,
+"original": "MkText(\"style.name\", \"Style\", 64, false),",
+"mutated": "MkText(\"style.name\", \"Style\", 65, false),",
+"status": "killed",
+"round": "text length limit raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+"line": 149,
+"original": "MkText(\"style.name\", \"Style\", 64, false),",
+"mutated": "MkText(\"style.name\", \"Style\", 63, false),",
+"status": "killed",
+"round": "text length limit lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+"line": 149,
+"original": "MkText(\"style.name\", \"Style\", 64, false),",
+"mutated": "MkText(\"style.name\", \"Style\", 64, true),",
+"status": "killed",
+"round": "empty text flag flipped"
+}
+]
