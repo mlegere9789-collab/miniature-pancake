@@ -1,0 +1,42 @@
+[
+ {
+  "gate": "settings",
+  "file": "dino8-kernel/include/dino8/kernel/option_settings_census78.h",
+  "line": 154,
+  "operator": "literal-int",
+  "mutation": "0 -> 1",
+  "mutated": "long v = 1;",
+  "label": "equivalent",
+  "reason": "the initial value of v is never read: the reader writes v whenever it returns true, and the && chain (or the caller) reads v only after the reader returned true"
+ },
+ {
+  "gate": "settings",
+  "file": "dino8-kernel/include/dino8/kernel/option_settings_census78.h",
+  "line": 175,
+  "operator": "literal-int",
+  "mutation": "0 -> 1",
+  "mutated": "double v = 1;",
+  "label": "equivalent",
+  "reason": "the initial value of v is never read: the reader writes v whenever it returns true, and the && chain (or the caller) reads v only after the reader returned true"
+ },
+ {
+  "gate": "settings",
+  "file": "dino8-kernel/include/dino8/kernel/option_settings_census78.h",
+  "line": 199,
+  "operator": "relational",
+  "mutation": "< -> <=",
+  "mutated": "for (std::size_t i = 0; i <= kSpecCount; ++i) values_.push_back(kSpecs[i].def);",
+  "label": "UB: aborts under AddressSanitizer",
+  "reason": "the loop bound i <= kSpecCount reads one entry past the table: the plain test run does not fail, and the run under AddressSanitizer aborts (parity/qc/w0_p2_census78_gate/asan_survivors.txt), which counts as killed"
+ },
+ {
+  "gate": "settings",
+  "file": "dino8-kernel/include/dino8/kernel/option_settings_census78.h",
+  "line": 283,
+  "operator": "relational",
+  "mutation": "< -> <=",
+  "mutated": "for (std::size_t i = 0; i <= kSpecCount; ++i) {",
+  "label": "UB: aborts under AddressSanitizer",
+  "reason": "the loop bound i <= kSpecCount reads one entry past the table: the plain test run does not fail, and the run under AddressSanitizer aborts (parity/qc/w0_p2_census78_gate/asan_survivors.txt), which counts as killed"
+ }
+]
