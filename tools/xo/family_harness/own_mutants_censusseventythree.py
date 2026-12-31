@@ -53,7 +53,7 @@ def main():
             new[n] = m
             for rid in key_rows[k]:
                 meta[rid] = (n + 1, lines[n].strip(), m.strip())
-        rounds.append((name, new, meta))
+        rounds.append((name, new, meta, H))
 
     def default_changed(l, k):
         m = re.match(r'(\s+)MkSwitch\("([^"]+)", (true|false)\)', l)
@@ -169,12 +169,14 @@ def main():
     rnd("empty text flag flipped", empty_flipped)
     # the %.10g precision of RealText is a string literal that the generated gate does not mutate: claim of every row with a real setting
     real_rows = [rid for k, ids in key_rows.items() if re.search(r'^\s+MkReal\("%s",' % re.escape(k), lines[idx[k]]) for rid in ids]
-    pn = [n for n, l in enumerate(lines) if '"%.10g"' in l]
+    H2 = "dino8-kernel/include/dino8/kernel/model_settings_table.h"
+    lines2 = open(os.path.join(wt, H2)).read().split("\n")
+    pn = [n for n, l in enumerate(lines2) if '"%.10g"' in l]
     assert len(pn) == 1 and real_rows, (pn, real_rows)
     for name, lit in (("real text precision raised", "%.11g"), ("real text precision lowered", "%.9g"), ("real text precision raised far", "%.17g")):
-        new_lines = list(lines)
-        new_lines[pn[0]] = lines[pn[0]].replace("%.10g", lit)
-        rounds.append((name, new_lines, {rid: (pn[0] + 1, lines[pn[0]].strip(), new_lines[pn[0]].strip()) for rid in real_rows}))
+        new_lines = list(lines2)
+        new_lines[pn[0]] = lines2[pn[0]].replace("%.10g", lit)
+        rounds.append((name, new_lines, {rid: (pn[0] + 1, lines2[pn[0]].strip(), new_lines[pn[0]].strip()) for rid in real_rows}, H2))
     short = [(r["id"], re.search(r"the (\S+) key chord", r["statement"]) or re.search(r"binds the (\S+) key chord", r["statement"])) for r in rows if "key chord" in r["statement"]]
     dl = [n for n, l in enumerate(lines) if l.strip().startswith("static const std::vector<std::pair<std::string, std::string>> k = {")]
     assert len(dl) == 1
@@ -189,12 +191,12 @@ def main():
             cmd = re.search(r'", "([^"]+)"', lines[n[0]]).group(1)
             new[n[0]] = fn(ch, cmd, lines[n[0]])
             meta[rid_] = (n[0] + 1, lines[n[0]].strip(), new[n[0]].strip())
-        rounds.append((rname, new, meta))
+        rounds.append((rname, new, meta, H))
     per_row = {r["id"]: [] for r in rows}
     ovl = os.path.join(scratch, "ovl")
-    for name, new, meta in rounds:
+    for name, new, meta, hdr in rounds:
         shutil.rmtree(ovl, ignore_errors=True)
-        dst = os.path.join(ovl, os.path.relpath(H, "dino8-kernel/include"))
+        dst = os.path.join(ovl, os.path.relpath(hdr, "dino8-kernel/include"))
         os.makedirs(os.path.dirname(dst))
         open(dst, "w").write("\n".join(re.sub(r"\bMk(Switch|Choice|Whole|Real|Colour|Text)\(", r"ms::Mk\1(", l) for l in new))
         exe = os.path.join(scratch, "mut.bin")
@@ -206,7 +208,7 @@ def main():
         failed = r.stderr + r.stdout
         for rid, (ln, orig, mut) in meta.items():
             dead = ("FAILED: " + rid) in failed
-            per_row[rid].append({"file": H, "line": ln, "original": orig, "mutated": mut, "status": "killed" if dead else "survived", "round": name})
+            per_row[rid].append({"file": hdr, "line": ln, "original": orig, "mutated": mut, "status": "killed" if dead else "survived", "round": name})
             if not dead:
                 print("SURVIVED %s %s: %s -> %s" % (name, rid, orig, mut))
         print("round %s: %d mutants, %d killed" % (name, len(meta), sum(1 for rid in meta if ("FAILED: " + rid) in failed)))
