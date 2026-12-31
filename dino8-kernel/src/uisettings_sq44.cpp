@@ -345,10 +345,12 @@ Outcome Model::CycleInt(const std::string& name, bool forward, bool wrap) {
   if (at == decl_names_.size()) return fail;
   const Decl* d = &decls_[at];
   Value x;
-  x.i = state_.values[at].i + (forward ? 1 : -1);
-  if (x.i > d->hi || x.i < d->lo) {
+  const long long cur = state_.values[at].i;
+  if (forward ? cur >= d->hi : cur <= d->lo) {
     if (!wrap) return Fail("at the end of the range: " + name);
     x.i = forward ? d->lo : d->hi;
+  } else {
+    x.i = forward ? cur + 1 : cur - 1;
   }
   return WriteValue(name, Kind::Integer, x, true);
 }
@@ -374,9 +376,14 @@ Outcome Model::ScaleInt(const std::string& name, double factor) {
   const Decl* d = &decls_[at];
   if (!std::isfinite(factor)) return Fail("factor is not finite");
   double r = std::round(static_cast<double>(state_.values[at].i) * factor);
-  r = std::min(std::max(r, static_cast<double>(d->lo)), static_cast<double>(d->hi));
   Value x;
-  x.i = static_cast<long long>(r);
+  if (!(r < 9223372036854775808.0)) {
+    x.i = d->hi;
+  } else if (r <= -9223372036854775808.0) {
+    x.i = d->lo;
+  } else {
+    x.i = std::min(std::max(static_cast<long long>(r), d->lo), d->hi);
+  }
   return WriteValue(name, Kind::Integer, x, true);
 }
 
