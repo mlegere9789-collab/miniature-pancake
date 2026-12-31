@@ -127,8 +127,8 @@ NEW_ALIASES = [("ZZ", "ZZ"), ("x_1", "X_1"), ("Q-9", "Q-9"), ("n" * 31, "N" * 31
 TABLE_SET_CASES = [("A", "B", True), ("a-b_c", "x.y", True), ("A", "", False), ("", "B", False), ("A B", "C", False), ("A", "C D", False), ("A\tB", "C", False),
                    ("A", "C\tD", False), ("A,B", "C", False), ("A", "C,D", False), ("A;B", "C", False), ("A", "C;D", False), ("*A", "C", False), ("A", "*C", False),
                    ("A*", "C", False), ("A", "C*", False), ("alias", "command", True), ("9", "8", True), ("a.b", "c.d", True)]
-TABLE_LOAD_CASES = ["", "A, *B\n", "a ,  * b \n", "A, *B\nA, *C\n", "A, *B ; note\n; whole line\n\n", "A *B\nC, D\n, *E\nF, *\n", "A, *B\nno comma\nC, D\n",
-                    "A B, *C\n", "A, *C D\n", "A, *B\r\nC, *D\r\n", "A,*B", "A, *B\nC;D, *E\nF, *G*H\n", "\f A \t,\r *\v B \r\n", "x, *y\nX, *Z\n", "A.B, *C-D\n"]
+TABLE_LOAD_CASES = ["", "A, *B\n", "a ,  * b \n", "A, *B\nA, *C\n", "A, *B ; note\n; whole line\n\n", "A *B\nC, DD\n, *E\nF, *\n", "A, *B\nno comma\nC, DD\n",
+                    "A B, *C\n", "A, *C D\n", "A, *B\r\nC, *D\r\n", "A,*B", "A, *B\nC;D, *E\nF, *G*H\n", "\f A \t,\r *\v B \r\n", "x, *y\nX, *Z\n", "A.B, *C-D\n", "A, *B\n \t \n\f\n"]
 
 
 def script_model(a, c, ops):
@@ -197,10 +197,11 @@ def row_script(a, c):
 def load_cases(a, c):
     A, C = a.upper(), c.upper()
     texts = ["", "%s, *%s\n" % (a, c), "%s , * %s ; comment\n\n" % (a.lower(), c.lower()), "%s, *ONE\n%s, *TWO\n" % (a, a), "%s, *ONE\n%s, *bad word\n" % (a, a),
-             "%s, *%s\nnocomma\n%s *%s\n" % (a, c, a, c), "%s, *%s\nnocomma\nB, C\n, *D\n" % (a, c), "%s, *%s\nnocomma\nB, C\n, *D\nE, *\n" % (a, c),
-             "nocomma\n%s, *%s\nB, C\n, *D\nE, *\n" % (a, c), "\f %s \t,\r*\v %s \r\n" % (a, c), "%s, *%s\r\nB, *D\r\n" % (a, c), "%s, *%s" % (a, c), "%s,*%s\n" % (a, c),
+             "%s, *%s\nnocomma\n%s *%s\n" % (a, c, a, c), "%s, *%s\nnocomma\nB, CD\n, *D\n" % (a, c), "%s, *%s\nnocomma\nB, CD\n, *D\nE, *\n" % (a, c),
+             "nocomma\n%s, *%s\nB, CD\n, *D\nE, *\n" % (a, c), "\f %s \t,\r*\v %s \r\n" % (a, c), "%s, *%s\r\nB, *D\r\n" % (a, c), "%s, *%s" % (a, c), "%s,*%s\n" % (a, c),
              "; %s, *%s\n" % (a, c), "%s.X, *%s\n" % (a, c), "%s, *%s.X\n" % (a, c), "%s, *%s\n" % ("A" * 32, c), "%s, *%s\n" % (a, "C" * 32),
-             "%s, *%s ; later\n%s, *%s\n" % (a, "FIRST", a, "SECOND"), "B, *D\nE, *F\nG, *H\n", "%s, *%s\n%s, *%s\n" % (a, "UP", a.lower(), "low")]
+             "%s, *%s ; later\n%s, *%s\n" % (a, "FIRST", a, "SECOND"), "B, *D\nE, *F\nG, *H\n", "%s, *%s\n%s, *%s\n" % (a, "UP", a.lower(), "low"),
+             "%s, *%s\n  \t \n\f\r\n\v\nx" % (a, c), "x"]
     out = []
     for t in texts:
         bad, table = model_load(t, True)

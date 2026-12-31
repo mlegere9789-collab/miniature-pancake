@@ -197,6 +197,19 @@ inline void CheckSaveLoad(const char* row) {
     Ck(e.Count() == static_cast<size_t>(l.count), row, label.c_str(), "aliases in the table " + std::to_string(l.count) + ", got " + std::to_string(e.Count()));
     Ck(e.UndoDepth() == 0 && e.RedoDepth() == 0, row, label.c_str(), "the lists are empty after a load");
   }
+  // Reset restores the shipped table and empties the lists
+  {
+    ed::AliasEditor shipped, e;
+    std::string msg3;
+    Ck(e.Rebind(c.alias, "ZOOMA", msg3) && e.Remove("AL", msg3) && e.Undo(), row, "reset", "the editor is changed before the reset");
+    e.Reset();
+    Ck(e.Save() == shipped.Save() && e.Count() == shipped.Count(), row, "reset", "Reset brings back the shipped table");
+    Ck(e.UndoDepth() == 0 && e.RedoDepth() == 0, row, "reset", "Reset empties both lists");
+    ed::AliasEditor f;
+    Ck(f.Load("Q, *R\n") == 0 && f.Count() == 1, row, "reset", "a loaded editor holds only the loaded alias");
+    f.Reset();
+    Ck(f.Save() == shipped.Save(), row, "reset", "Reset after a load brings back the shipped table");
+  }
   // a NUL byte inside a word cannot be written into the generated table: the text is built here; the line is not applied
   const std::string nul(1, '\0');
   for (const std::string& t : {std::string("A") + nul + ", *C\n", std::string("A, *C") + nul + "\n", nul + "A, *C\n"}) {
