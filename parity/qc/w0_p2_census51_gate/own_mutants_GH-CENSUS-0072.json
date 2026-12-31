@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/canvas_settings_census51.h",
+"line": 25,
+"original": "MkSwitch(\"canvas.full_names\", false),",
+"mutated": "MkSwitch(\"canvas.full_names\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/canvas_settings_census51.h",
+"line": 25,
+"original": "MkSwitch(\"canvas.full_names\", false),",
+"mutated": "MkSwitch(\"canvas.full_namesx\", false),",
+"status": "killed",
+"round": "key renamed"
+}
+]
