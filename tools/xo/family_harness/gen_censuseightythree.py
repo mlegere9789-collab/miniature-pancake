@@ -782,6 +782,8 @@ def row_open():
     run_load(r, ["add a 1 1"], "doc untitled text 0\nout x generic item\n")
     run_load(r, ["add a 1 1"], "doc Bad text 0\n")
     run_load(r, ["add a 1 1"], "doc untitled xml 0\n")
+    run_load(r, ["add a 1 1"], "doc untitled text|compact 0\n")
+    run_load(r, ["add a 1 1"], "obj a node|script 1 1 - 0\nobj b script 1 1 - 0\nin x generic|number item\nin y generic item|list\n")
     run_load(r, ["add a 1 1"], "doc untitled text -1\n")
     run_load(r, ["add a 1 1"], "doc untitled text 1234567\n")
     run_load(r, ["add a 1 1"], "doc untitled text\n")
@@ -1005,8 +1007,8 @@ def param_rows(script, side):
     nine = [mk] + ["%s c1 p%d" % (cmd, i) for i in range(9)] + ["%s c1 q" % other]
     run_case(rid, "reject", nine)
     run_case(rid, "reject", [mk, "%s c1 a" % cmd, "%s c1 a" % cmd, "%s c1 a" % other, "%s c1 b" % other, "%s c1 b" % cmd, "%s c1 A" % cmd, "%s c1 A" % other, "%s c1" % cmd, "%s" % cmd,
-                             "%s c1 Bad" % cmd, "%s c1 1x" % cmd, "%s c1 a-b" % cmd, "%s c1 abcdefghijklmnopq" % cmd, "%s zz x" % cmd, "%s c1 x bogus" % cmd, "%s c1 x Number" % cmd,
-                             "%s c1 x number extra" % cmd] + (["%s c1 x number item extra" % cmd, "%s c1 x number bogus" % cmd, "%s c1 x number Item" % cmd, "%s c1 x number list" % cmd] if not script else ["%s c1 x number item" % cmd]) + ["add n 0 0", "%s n x" % cmd,
+                             "%s c1 Bad" % cmd, "%s c1 1x" % cmd, "%s c1 a-b" % cmd, "%s c1 abcdefghijklmnopq" % cmd, "%s zz x" % cmd, "%s c1 x bogus" % cmd, "%s c1 x Number" % cmd, "%s c1 x number|integer" % cmd, "%s c1 x |number" % cmd,
+                             "%s c1 x number extra" % cmd] + (["%s c1 x number item extra" % cmd, "%s c1 x number bogus" % cmd, "%s c1 x number Item" % cmd, "%s c1 x number item|list" % cmd, "%s c1 x number list" % cmd] if not script else ["%s c1 x number item" % cmd]) + ["add n 0 0", "%s n x" % cmd,
                                                                                                                                                        ("hops h 1 1" if script else "script s 1 1"), "%s %s x" % (cmd, "h" if script else "s")])
     run_case(rid, "undo", [mk, "%s c1 a" % cmd, "%s c1 b number" % cmd, "undo", "undo", "undo", "redo", "redo", "redo", "undo", "%s c1 z" % cmd, "redo"])
 
@@ -1105,11 +1107,11 @@ def preset_cases(pname, rid):
         elif k == "toggle":
             acc += ["pick " + n, "pick " + n, "set %s on" % n, "set %s off" % n]
             rej += ["set %s maybe" % n]
-            ext += ["set %s TRUE" % n, "set %s 0" % n, "set %s 1" % n, "set %s false" % n, "set %s ON" % n, "set %s Off" % n, "pick %s on" % n, "pick %s off" % n]
+            ext += ["set %s TRUE" % n, "set %s 0" % n, "set %s 1" % n, "set %s false" % n, "set %s ON" % n, "set %s Off" % n, "set %s FALSE" % n, "pick %s on" % n, "pick %s off" % n]
         elif k == "choice":
             for x in w[3].split("|"):
                 acc.append("set %s %s" % (n, x))
-            rej += ["set %s %s" % (n, w[3].split("|")[0].upper()), "set %s nosuchword" % n, "pick %s" % n, "pick %s nosuchword" % n]
+            rej += ["set %s %s" % (n, w[3].split("|")[0].upper()), "set %s nosuchword" % n, "set %s %s" % (n, "|".join(w[3].split("|")[:2])), "set %s %s" % (n, w[3]), "pick %s" % n, "pick %s nosuchword" % n]
             ext.append("pick %s %s" % (n, w[3].split("|")[-1]))
         elif k == "colour":
             acc += ["set %s #00ff7f" % n, "set %s 123abc" % n]

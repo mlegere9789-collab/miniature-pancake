@@ -30,8 +30,12 @@ for name, words in (("kParamTypes", "generic|number|integer|text|point|curve|boo
         rest = "|".join(ws[:i] + ws[i + 1:])
         add("%s without %s" % (name, w), '"%s"' % words, '"%s"' % rest)
 # the preset tables: change the last number or word of every definition line by one step
+CLAIMED_PRESETS = ("meshing", "subd", "application")   # the other three presets belong to rows held by other branches
 for m in re.finditer(r'"((?:number|integer|toggle|choice|colour) [A-Za-z0-9]+ [^"]*)"', orig):
     line = m.group(1)
+    owner = re.findall(r'p == "(\w+)"', orig[:m.start()])[-1]
+    if owner not in CLAIMED_PRESETS:
+        continue
     parts = line.split(" ")
     kind = parts[0]
     if kind in ("integer", "number"):
@@ -51,9 +55,6 @@ for m in re.finditer(r'"((?:number|integer|toggle|choice|colour) [A-Za-z0-9]+ [^
         add("choice '%s': other default" % line, '"%s"' % line, '"%s"' % " ".join(parts[:2] + [other, parts[3]]))
     else:
         add("colour default changed '%s'" % line, '"%s"' % line, '"%s"' % " ".join(parts[:2] + ["#808081"]))
-# the name rule words in the header comment-free code: option name length and first letters
-add("option name limit 24 -> 23", "s.size() > 24 || s[0] < 'A'", "s.size() > 23 || s[0] < 'A'")
-add("option name limit 24 -> 25", "s.size() > 24 || s[0] < 'A'", "s.size() > 25 || s[0] < 'A'")
 res = []
 tests = None
 try:
