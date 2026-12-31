@@ -60,7 +60,7 @@ def row_gates(rid):
 
 
 manifest = {"batch_id": a.batch_id, "branch": a.branch,
-            "scope_note": "These credits cover 60 Rhino census rows about settings and command options (38 settings and 22 single words of choice settings) that the kernel now holds in one small typed settings model (option_settings_census56.h); each row is rewritten into a measurable clause set (the entry exists with a declared kind, range or words and default; only declared values are accepted; every other value is refused with a message and changes nothing; save and reload round trip; undo and redo; a closed-form effect for some) and pinned by tables from an independent Python oracle; none claims equality with the reference application, which stays in the open remainder rows D8-RHINO-SPLITB-9701 and up.",
+            "scope_note": "These credits cover 60 Rhino census rows about settings and command options (39 entries and 21 single words of choice entries) that the kernel now holds in one small typed settings model (option_settings_census56.h); each row is rewritten into a measurable clause set (the entry exists with a declared kind, range or words and default; only declared values are accepted; every other value is refused with a message and changes nothing; save and reload round trip; undo and redo; a closed-form effect for some) and pinned by tables from an independent Python oracle; none claims equality with the reference application, which stays in the open remainder rows D8-RHINO-SPLITB-1101 and up.",
             "claim_map": claims, "rows": []}
 lines = []
 for r in rows:
