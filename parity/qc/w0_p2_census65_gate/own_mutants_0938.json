@@ -1,6 +1,6 @@
 [
 {
-"file": "dino8-kernel/include/dino8/kernel/revit_settings_table.h",
+"file": "dino8-kernel/include/dino8/kernel/revit_options_table.h",
 "line": 67,
 "original": "MkReal(\"snap.increment\", 10, 0, 100000, true),",
 "mutated": "MkReal(\"snap.increment\", 10.5, 0, 100000, true),",
@@ -8,7 +8,7 @@
 "round": "default changed"
 },
 {
-"file": "dino8-kernel/include/dino8/kernel/revit_settings_table.h",
+"file": "dino8-kernel/include/dino8/kernel/revit_options_table.h",
 "line": 67,
 "original": "MkReal(\"snap.increment\", 10, 0, 100000, true),",
 "mutated": "MkReal(\"snap.incrementx\", 10, 0, 100000, true),",
@@ -16,7 +16,7 @@
 "round": "key renamed"
 },
 {
-"file": "dino8-kernel/include/dino8/kernel/revit_settings_table.h",
+"file": "dino8-kernel/include/dino8/kernel/revit_options_table.h",
 "line": 67,
 "original": "MkReal(\"snap.increment\", 10, 0, 100000, true),",
 "mutated": "MkReal(\"snap.increment\", 10, 0.001, 100000, true),",
@@ -24,7 +24,7 @@
 "round": "lower bound raised"
 },
 {
-"file": "dino8-kernel/include/dino8/kernel/revit_settings_table.h",
+"file": "dino8-kernel/include/dino8/kernel/revit_options_table.h",
 "line": 67,
 "original": "MkReal(\"snap.increment\", 10, 0, 100000, true),",
 "mutated": "MkReal(\"snap.increment\", 10, -0.001, 100000, true),",
@@ -32,7 +32,7 @@
 "round": "lower bound lowered"
 },
 {
-"file": "dino8-kernel/include/dino8/kernel/revit_settings_table.h",
+"file": "dino8-kernel/include/dino8/kernel/revit_options_table.h",
 "line": 67,
 "original": "MkReal(\"snap.increment\", 10, 0, 100000, true),",
 "mutated": "MkReal(\"snap.increment\", 10, 0, 100100.0, true),",
@@ -40,7 +40,7 @@
 "round": "upper bound raised"
 },
 {
-"file": "dino8-kernel/include/dino8/kernel/revit_settings_table.h",
+"file": "dino8-kernel/include/dino8/kernel/revit_options_table.h",
 "line": 67,
 "original": "MkReal(\"snap.increment\", 10, 0, 100000, true),",
 "mutated": "MkReal(\"snap.increment\", 10, 0, 99900.0, true),",
@@ -48,7 +48,7 @@
 "round": "upper bound lowered"
 },
 {
-"file": "dino8-kernel/include/dino8/kernel/revit_settings_table.h",
+"file": "dino8-kernel/include/dino8/kernel/revit_options_table.h",
 "line": 67,
 "original": "MkReal(\"snap.increment\", 10, 0, 100000, true),",
 "mutated": "MkReal(\"snap.increment\", 10, 0, 100000, false),",

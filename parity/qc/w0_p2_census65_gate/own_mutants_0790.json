@@ -1,6 +1,6 @@
 [
 {
-"file": "dino8-kernel/include/dino8/kernel/revit_settings_table.h",
+"file": "dino8-kernel/include/dino8/kernel/revit_options_table.h",
 "line": 83,
 "original": "MkSwitch(\"filter.hide_in_view\", false),",
 "mutated": "MkSwitch(\"filter.hide_in_view\", true),",
@@ -8,7 +8,7 @@
 "round": "default changed"
 },
 {
-"file": "dino8-kernel/include/dino8/kernel/revit_settings_table.h",
+"file": "dino8-kernel/include/dino8/kernel/revit_options_table.h",
 "line": 83,
 "original": "MkSwitch(\"filter.hide_in_view\", false),",
 "mutated": "MkSwitch(\"filter.hide_in_viewx\", false),",

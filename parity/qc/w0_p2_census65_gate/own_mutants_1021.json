@@ -1,6 +1,6 @@
 [
 {
-"file": "dino8-kernel/include/dino8/kernel/revit_settings_table.h",
+"file": "dino8-kernel/include/dino8/kernel/revit_options_table.h",
 "line": 29,
 "original": "MkChoice(\"units.mass_density\", {\"kg_m3\", \"g_cm3\", \"lb_ft3\"}, \"kg_m3\"),",
 "mutated": "MkChoice(\"units.mass_density\", {\"kg_m3\", \"g_cm3\", \"lb_ft3\"}, \"g_cm3\"),",
@@ -8,7 +8,7 @@
 "round": "default changed"
 },
 {
-"file": "dino8-kernel/include/dino8/kernel/revit_settings_table.h",
+"file": "dino8-kernel/include/dino8/kernel/revit_options_table.h",
 "line": 29,
 "original": "MkChoice(\"units.mass_density\", {\"kg_m3\", \"g_cm3\", \"lb_ft3\"}, \"kg_m3\"),",
 "mutated": "MkChoice(\"units.mass_densityx\", {\"kg_m3\", \"g_cm3\", \"lb_ft3\"}, \"kg_m3\"),",
@@ -16,7 +16,7 @@
 "round": "key renamed"
 },
 {
-"file": "dino8-kernel/include/dino8/kernel/revit_settings_table.h",
+"file": "dino8-kernel/include/dino8/kernel/revit_options_table.h",
 "line": 29,
 "original": "MkChoice(\"units.mass_density\", {\"kg_m3\", \"g_cm3\", \"lb_ft3\"}, \"kg_m3\"),",
 "mutated": "MkChoice(\"units.mass_density\", {\"kg_m3z\", \"g_cm3\", \"lb_ft3\"}, \"kg_m3\"),",
@@ -24,7 +24,7 @@
 "round": "first word changed"
 },
 {
-"file": "dino8-kernel/include/dino8/kernel/revit_settings_table.h",
+"file": "dino8-kernel/include/dino8/kernel/revit_options_table.h",
 "line": 29,
 "original": "MkChoice(\"units.mass_density\", {\"kg_m3\", \"g_cm3\", \"lb_ft3\"}, \"kg_m3\"),",
 "mutated": "MkChoice(\"units.mass_density\", {\"kg_m3\", \"g_cm3\"}, \"kg_m3\"),",

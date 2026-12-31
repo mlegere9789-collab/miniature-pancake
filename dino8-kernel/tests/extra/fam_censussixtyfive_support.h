@@ -7,7 +7,7 @@
 #include <string>
 #include <vector>
 
-#include "dino8/kernel/revit_settings_table.h"
+#include "dino8/kernel/revit_options_table.h"
 #include "data/fam_censussixtyfive_data.h"
 #include "fam_censussixtyfive_types.h"
 #include "fam_harness.h"
@@ -15,7 +15,7 @@
 
 namespace fam_censussixtyfive {
 
-namespace ms = dino8::kernel::revitsettings;
+namespace ms = dino8::kernel::revitoptions;
 
 inline void Ck(bool ok, const char* row, const char* label, const std::string& what) { d8test::Check(ok, famh::Where(row, label, what.c_str()).c_str()); }
 

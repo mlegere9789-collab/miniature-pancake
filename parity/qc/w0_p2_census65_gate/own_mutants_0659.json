@@ -1,6 +1,6 @@
 [
 {
-"file": "dino8-kernel/include/dino8/kernel/revit_settings_table.h",
+"file": "dino8-kernel/include/dino8/kernel/revit_options_table.h",
 "line": 59,
 "original": "MkWhole(\"linestyle.silhouette_weight\", 4, 1, 16),",
 "mutated": "MkWhole(\"linestyle.silhouette_weight\", 5, 1, 16),",
@@ -8,7 +8,7 @@
 "round": "default changed"
 },
 {
-"file": "dino8-kernel/include/dino8/kernel/revit_settings_table.h",
+"file": "dino8-kernel/include/dino8/kernel/revit_options_table.h",
 "line": 59,
 "original": "MkWhole(\"linestyle.silhouette_weight\", 4, 1, 16),",
 "mutated": "MkWhole(\"linestyle.silhouette_weightx\", 4, 1, 16),",
@@ -16,7 +16,7 @@
 "round": "key renamed"
 },
 {
-"file": "dino8-kernel/include/dino8/kernel/revit_settings_table.h",
+"file": "dino8-kernel/include/dino8/kernel/revit_options_table.h",
 "line": 59,
 "original": "MkWhole(\"linestyle.silhouette_weight\", 4, 1, 16),",
 "mutated": "MkWhole(\"linestyle.silhouette_weight\", 4, 2, 16),",
@@ -24,7 +24,7 @@
 "round": "lower bound raised"
 },
 {
-"file": "dino8-kernel/include/dino8/kernel/revit_settings_table.h",
+"file": "dino8-kernel/include/dino8/kernel/revit_options_table.h",
 "line": 59,
 "original": "MkWhole(\"linestyle.silhouette_weight\", 4, 1, 16),",
 "mutated": "MkWhole(\"linestyle.silhouette_weight\", 4, 0, 16),",
@@ -32,7 +32,7 @@
 "round": "lower bound lowered"
 },
 {
-"file": "dino8-kernel/include/dino8/kernel/revit_settings_table.h",
+"file": "dino8-kernel/include/dino8/kernel/revit_options_table.h",
 "line": 59,
 "original": "MkWhole(\"linestyle.silhouette_weight\", 4, 1, 16),",
 "mutated": "MkWhole(\"linestyle.silhouette_weight\", 4, 1, 17),",
@@ -40,7 +40,7 @@
 "round": "upper bound raised"
 },
 {
-"file": "dino8-kernel/include/dino8/kernel/revit_settings_table.h",
+"file": "dino8-kernel/include/dino8/kernel/revit_options_table.h",
 "line": 59,
 "original": "MkWhole(\"linestyle.silhouette_weight\", 4, 1, 16),",
 "mutated": "MkWhole(\"linestyle.silhouette_weight\", 4, 1, 15),",

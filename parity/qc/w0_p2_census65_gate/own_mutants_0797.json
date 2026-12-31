@@ -1,6 +1,6 @@
 [
 {
-"file": "dino8-kernel/include/dino8/kernel/revit_settings_table.h",
+"file": "dino8-kernel/include/dino8/kernel/revit_options_table.h",
 "line": 81,
 "original": "MkSwitch(\"viewtemplate.temporary\", false),",
 "mutated": "MkSwitch(\"viewtemplate.temporary\", true),",
@@ -8,7 +8,7 @@
 "round": "default changed"
 },
 {
-"file": "dino8-kernel/include/dino8/kernel/revit_settings_table.h",
+"file": "dino8-kernel/include/dino8/kernel/revit_options_table.h",
 "line": 81,
 "original": "MkSwitch(\"viewtemplate.temporary\", false),",
 "mutated": "MkSwitch(\"viewtemplate.temporaryx\", false),",

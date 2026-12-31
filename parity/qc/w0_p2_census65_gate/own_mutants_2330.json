@@ -1,6 +1,6 @@
 [
 {
-"file": "dino8-kernel/include/dino8/kernel/revit_settings_table.h",
+"file": "dino8-kernel/include/dino8/kernel/revit_options_table.h",
 "line": 62,
 "original": "MkReal(\"linepattern.dot_length\", 0.5, 0.01, 1000, false),",
 "mutated": "MkReal(\"linepattern.dot_length\", 1.0, 0.01, 1000, false),",
@@ -8,7 +8,7 @@
 "round": "default changed"
 },
 {
-"file": "dino8-kernel/include/dino8/kernel/revit_settings_table.h",
+"file": "dino8-kernel/include/dino8/kernel/revit_options_table.h",
 "line": 62,
 "original": "MkReal(\"linepattern.dot_length\", 0.5, 0.01, 1000, false),",
 "mutated": "MkReal(\"linepattern.dot_lengthx\", 0.5, 0.01, 1000, false),",
@@ -16,7 +16,7 @@
 "round": "key renamed"
 },
 {
-"file": "dino8-kernel/include/dino8/kernel/revit_settings_table.h",
+"file": "dino8-kernel/include/dino8/kernel/revit_options_table.h",
 "line": 62,
 "original": "MkReal(\"linepattern.dot_length\", 0.5, 0.01, 1000, false),",
 "mutated": "MkReal(\"linepattern.dot_length\", 0.5, 0.011, 1000, false),",
@@ -24,7 +24,7 @@
 "round": "lower bound raised"
 },
 {
-"file": "dino8-kernel/include/dino8/kernel/revit_settings_table.h",
+"file": "dino8-kernel/include/dino8/kernel/revit_options_table.h",
 "line": 62,
 "original": "MkReal(\"linepattern.dot_length\", 0.5, 0.01, 1000, false),",
 "mutated": "MkReal(\"linepattern.dot_length\", 0.5, 0.009000000000000001, 1000, false),",
@@ -32,7 +32,7 @@
 "round": "lower bound lowered"
 },
 {
-"file": "dino8-kernel/include/dino8/kernel/revit_settings_table.h",
+"file": "dino8-kernel/include/dino8/kernel/revit_options_table.h",
 "line": 62,
 "original": "MkReal(\"linepattern.dot_length\", 0.5, 0.01, 1000, false),",
 "mutated": "MkReal(\"linepattern.dot_length\", 0.5, 0.01, 1001.0, false),",
@@ -40,7 +40,7 @@
 "round": "upper bound raised"
 },
 {
-"file": "dino8-kernel/include/dino8/kernel/revit_settings_table.h",
+"file": "dino8-kernel/include/dino8/kernel/revit_options_table.h",
 "line": 62,
 "original": "MkReal(\"linepattern.dot_length\", 0.5, 0.01, 1000, false),",
 "mutated": "MkReal(\"linepattern.dot_length\", 0.5, 0.01, 999.0, false),",
@@ -48,7 +48,7 @@
 "round": "upper bound lowered"
 },
 {
-"file": "dino8-kernel/include/dino8/kernel/revit_settings_table.h",
+"file": "dino8-kernel/include/dino8/kernel/revit_options_table.h",
 "line": 62,
 "original": "MkReal(\"linepattern.dot_length\", 0.5, 0.01, 1000, false),",
 "mutated": "MkReal(\"linepattern.dot_length\", 0.5, 0.01, 1000, true),",

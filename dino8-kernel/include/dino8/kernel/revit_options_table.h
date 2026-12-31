@@ -1,7 +1,7 @@
 #pragma once
 
 // Typed settings of the project-wide groups units, phasing, worksets, line styles and patterns, object styles, snaps, view templates and
-// scaling (header only, namespace dino8::kernel::revitsettings). It reuses the setting kinds and the text rules of
+// scaling (header only, namespace dino8::kernel::revitoptions). It reuses the setting kinds and the text rules of
 // model_settings_table.h (Spec, Canonical and the Mk builders) and adds its own declared list plus a Model class over that list:
 // Set takes the text a person types, checks it against the declared rules, stores the canonical spelling and refuses anything else with
 // a message naming the setting; every change that alters a value is journaled so Undo and Redo walk it back and forth; Save writes one
@@ -15,7 +15,7 @@
 
 #include "dino8/kernel/model_settings_table.h"
 
-namespace dino8::kernel::revitsettings {
+namespace dino8::kernel::revitoptions {
 
 using modelsettings::Kind;
 using modelsettings::Spec;
@@ -182,4 +182,4 @@ class Model {
   size_t cursor_ = 0;
 };
 
-}  // namespace dino8::kernel::revitsettings
+}  // namespace dino8::kernel::revitoptions

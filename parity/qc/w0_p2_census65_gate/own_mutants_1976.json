@@ -1,6 +1,6 @@
 [
 {
-"file": "dino8-kernel/include/dino8/kernel/revit_settings_table.h",
+"file": "dino8-kernel/include/dino8/kernel/revit_options_table.h",
 "line": 28,
 "original": "MkWhole(\"units.length_decimals\", 2, 0, 8),",
 "mutated": "MkWhole(\"units.length_decimals\", 3, 0, 8),",
@@ -8,7 +8,7 @@
 "round": "default changed"
 },
 {
-"file": "dino8-kernel/include/dino8/kernel/revit_settings_table.h",
+"file": "dino8-kernel/include/dino8/kernel/revit_options_table.h",
 "line": 28,
 "original": "MkWhole(\"units.length_decimals\", 2, 0, 8),",
 "mutated": "MkWhole(\"units.length_decimalsx\", 2, 0, 8),",
@@ -16,7 +16,7 @@
 "round": "key renamed"
 },
 {
-"file": "dino8-kernel/include/dino8/kernel/revit_settings_table.h",
+"file": "dino8-kernel/include/dino8/kernel/revit_options_table.h",
 "line": 28,
 "original": "MkWhole(\"units.length_decimals\", 2, 0, 8),",
 "mutated": "MkWhole(\"units.length_decimals\", 2, 1, 8),",
@@ -24,7 +24,7 @@
 "round": "lower bound raised"
 },
 {
-"file": "dino8-kernel/include/dino8/kernel/revit_settings_table.h",
+"file": "dino8-kernel/include/dino8/kernel/revit_options_table.h",
 "line": 28,
 "original": "MkWhole(\"units.length_decimals\", 2, 0, 8),",
 "mutated": "MkWhole(\"units.length_decimals\", 2, -1, 8),",
@@ -32,7 +32,7 @@
 "round": "lower bound lowered"
 },
 {
-"file": "dino8-kernel/include/dino8/kernel/revit_settings_table.h",
+"file": "dino8-kernel/include/dino8/kernel/revit_options_table.h",
 "line": 28,
 "original": "MkWhole(\"units.length_decimals\", 2, 0, 8),",
 "mutated": "MkWhole(\"units.length_decimals\", 2, 0, 9),",
@@ -40,7 +40,7 @@
 "round": "upper bound raised"
 },
 {
-"file": "dino8-kernel/include/dino8/kernel/revit_settings_table.h",
+"file": "dino8-kernel/include/dino8/kernel/revit_options_table.h",
 "line": 28,
 "original": "MkWhole(\"units.length_decimals\", 2, 0, 8),",
 "mutated": "MkWhole(\"units.length_decimals\", 2, 0, 7),",

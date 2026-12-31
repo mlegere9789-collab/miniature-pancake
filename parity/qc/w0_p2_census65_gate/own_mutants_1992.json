@@ -1,6 +1,6 @@
 [
 {
-"file": "dino8-kernel/include/dino8/kernel/revit_settings_table.h",
+"file": "dino8-kernel/include/dino8/kernel/revit_options_table.h",
 "line": 36,
 "original": "MkChoice(\"phase.status_filter\", {\"new\", \"existing\", \"demolished\", \"temporary\"}, \"new\"),",
 "mutated": "MkChoice(\"phase.status_filter\", {\"new\", \"existing\", \"demolished\", \"temporary\"}, \"existing\"),",
@@ -8,7 +8,7 @@
 "round": "default changed"
 },
 {
-"file": "dino8-kernel/include/dino8/kernel/revit_settings_table.h",
+"file": "dino8-kernel/include/dino8/kernel/revit_options_table.h",
 "line": 36,
 "original": "MkChoice(\"phase.status_filter\", {\"new\", \"existing\", \"demolished\", \"temporary\"}, \"new\"),",
 "mutated": "MkChoice(\"phase.status_filterx\", {\"new\", \"existing\", \"demolished\", \"temporary\"}, \"new\"),",
@@ -16,7 +16,7 @@
 "round": "key renamed"
 },
 {
-"file": "dino8-kernel/include/dino8/kernel/revit_settings_table.h",
+"file": "dino8-kernel/include/dino8/kernel/revit_options_table.h",
 "line": 36,
 "original": "MkChoice(\"phase.status_filter\", {\"new\", \"existing\", \"demolished\", \"temporary\"}, \"new\"),",
 "mutated": "MkChoice(\"phase.status_filter\", {\"newz\", \"existing\", \"demolished\", \"temporary\"}, \"new\"),",
@@ -24,7 +24,7 @@
 "round": "first word changed"
 },
 {
-"file": "dino8-kernel/include/dino8/kernel/revit_settings_table.h",
+"file": "dino8-kernel/include/dino8/kernel/revit_options_table.h",
 "line": 36,
 "original": "MkChoice(\"phase.status_filter\", {\"new\", \"existing\", \"demolished\", \"temporary\"}, \"new\"),",
 "mutated": "MkChoice(\"phase.status_filter\", {\"new\", \"existing\", \"demolished\"}, \"new\"),",

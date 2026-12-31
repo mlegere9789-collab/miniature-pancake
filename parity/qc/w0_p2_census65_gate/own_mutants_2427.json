@@ -1,6 +1,6 @@
 [
 {
-"file": "dino8-kernel/include/dino8/kernel/revit_settings_table.h",
+"file": "dino8-kernel/include/dino8/kernel/revit_options_table.h",
 "line": 32,
 "original": "MkChoice(\"dwgexport.units\", {\"mm\", \"cm\", \"m\", \"in\", \"ft\"}, \"mm\"),",
 "mutated": "MkChoice(\"dwgexport.units\", {\"mm\", \"cm\", \"m\", \"in\", \"ft\"}, \"cm\"),",
@@ -8,7 +8,7 @@
 "round": "default changed"
 },
 {
-"file": "dino8-kernel/include/dino8/kernel/revit_settings_table.h",
+"file": "dino8-kernel/include/dino8/kernel/revit_options_table.h",
 "line": 32,
 "original": "MkChoice(\"dwgexport.units\", {\"mm\", \"cm\", \"m\", \"in\", \"ft\"}, \"mm\"),",
 "mutated": "MkChoice(\"dwgexport.unitsx\", {\"mm\", \"cm\", \"m\", \"in\", \"ft\"}, \"mm\"),",
@@ -16,7 +16,7 @@
 "round": "key renamed"
 },
 {
-"file": "dino8-kernel/include/dino8/kernel/revit_settings_table.h",
+"file": "dino8-kernel/include/dino8/kernel/revit_options_table.h",
 "line": 32,
 "original": "MkChoice(\"dwgexport.units\", {\"mm\", \"cm\", \"m\", \"in\", \"ft\"}, \"mm\"),",
 "mutated": "MkChoice(\"dwgexport.units\", {\"mmz\", \"cm\", \"m\", \"in\", \"ft\"}, \"mm\"),",
@@ -24,7 +24,7 @@
 "round": "first word changed"
 },
 {
-"file": "dino8-kernel/include/dino8/kernel/revit_settings_table.h",
+"file": "dino8-kernel/include/dino8/kernel/revit_options_table.h",
 "line": 32,
 "original": "MkChoice(\"dwgexport.units\", {\"mm\", \"cm\", \"m\", \"in\", \"ft\"}, \"mm\"),",
 "mutated": "MkChoice(\"dwgexport.units\", {\"mm\", \"cm\", \"m\", \"in\"}, \"mm\"),",

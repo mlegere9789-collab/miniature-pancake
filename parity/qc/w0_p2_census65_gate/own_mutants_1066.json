@@ -1,6 +1,6 @@
 [
 {
-"file": "dino8-kernel/include/dino8/kernel/revit_settings_table.h",
+"file": "dino8-kernel/include/dino8/kernel/revit_options_table.h",
 "line": 50,
 "original": "MkChoice(\"save.open_workset\", {\"all\", \"editable\", \"last_viewed\", \"ask\"}, \"last_viewed\"),",
 "mutated": "MkChoice(\"save.open_workset\", {\"all\", \"editable\", \"last_viewed\", \"ask\"}, \"all\"),",
@@ -8,7 +8,7 @@
 "round": "default changed"
 },
 {
-"file": "dino8-kernel/include/dino8/kernel/revit_settings_table.h",
+"file": "dino8-kernel/include/dino8/kernel/revit_options_table.h",
 "line": 50,
 "original": "MkChoice(\"save.open_workset\", {\"all\", \"editable\", \"last_viewed\", \"ask\"}, \"last_viewed\"),",
 "mutated": "MkChoice(\"save.open_worksetx\", {\"all\", \"editable\", \"last_viewed\", \"ask\"}, \"last_viewed\"),",
@@ -16,7 +16,7 @@
 "round": "key renamed"
 },
 {
-"file": "dino8-kernel/include/dino8/kernel/revit_settings_table.h",
+"file": "dino8-kernel/include/dino8/kernel/revit_options_table.h",
 "line": 50,
 "original": "MkChoice(\"save.open_workset\", {\"all\", \"editable\", \"last_viewed\", \"ask\"}, \"last_viewed\"),",
 "mutated": "MkChoice(\"save.open_workset\", {\"allz\", \"editable\", \"last_viewed\", \"ask\"}, \"last_viewed\"),",
@@ -24,7 +24,7 @@
 "round": "first word changed"
 },
 {
-"file": "dino8-kernel/include/dino8/kernel/revit_settings_table.h",
+"file": "dino8-kernel/include/dino8/kernel/revit_options_table.h",
 "line": 50,
 "original": "MkChoice(\"save.open_workset\", {\"all\", \"editable\", \"last_viewed\", \"ask\"}, \"last_viewed\"),",
 "mutated": "MkChoice(\"save.open_workset\", {\"all\", \"editable\", \"last_viewed\"}, \"last_viewed\"),",

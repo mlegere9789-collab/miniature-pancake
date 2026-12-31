@@ -11,7 +11,7 @@ import shutil
 import subprocess
 import sys
 
-H = "dino8-kernel/include/dino8/kernel/revit_settings_table.h"
+H = "dino8-kernel/include/dino8/kernel/revit_options_table.h"
 
 
 def run(cmd, **kw):
