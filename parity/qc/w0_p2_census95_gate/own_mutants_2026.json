@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/anim_physics_settings_census95.h",
+"line": 52,
+"original": "MkChoice(\"armature.parent.weights\", {\"automatic\", \"envelope\", \"empty\"}, \"automatic\"),",
+"mutated": "MkChoice(\"armature.parent.weights\", {\"automatic\", \"envelope\", \"empty\"}, \"envelope\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/anim_physics_settings_census95.h",
+"line": 52,
+"original": "MkChoice(\"armature.parent.weights\", {\"automatic\", \"envelope\", \"empty\"}, \"automatic\"),",
+"mutated": "MkChoice(\"armature.parent.weightsx\", {\"automatic\", \"envelope\", \"empty\"}, \"automatic\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/anim_physics_settings_census95.h",
+"line": 52,
+"original": "MkChoice(\"armature.parent.weights\", {\"automatic\", \"envelope\", \"empty\"}, \"automatic\"),",
+"mutated": "MkChoice(\"armature.parent.weights\", {\"automaticz\", \"envelope\", \"empty\"}, \"automatic\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/anim_physics_settings_census95.h",
+"line": 52,
+"original": "MkChoice(\"armature.parent.weights\", {\"automatic\", \"envelope\", \"empty\"}, \"automatic\"),",
+"mutated": "MkChoice(\"armature.parent.weights\", {\"automatic\", \"envelope\"}, \"automatic\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/anim_physics_settings_census95.h",
+"line": 52,
+"original": "MkChoice(\"armature.parent.weights\", {\"automatic\", \"envelope\", \"empty\"}, \"automatic\"),",
+"mutated": "MkChoice(\"armature.parent.weights\", {\"automatic\", \"envelope\", \"empty\", \"zz\"}, \"automatic\"),",
+"status": "killed",
+"round": "word added"
+}
+]

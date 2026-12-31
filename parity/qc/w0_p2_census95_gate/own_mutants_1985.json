@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/anim_physics_settings_census95.h",
+"line": 39,
+"original": "MkChoice(\"anim.nla.blend_mode\", {\"replace\", \"combine\", \"add\", \"subtract\"}, \"replace\"),",
+"mutated": "MkChoice(\"anim.nla.blend_mode\", {\"replace\", \"combine\", \"add\", \"subtract\"}, \"combine\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/anim_physics_settings_census95.h",
+"line": 39,
+"original": "MkChoice(\"anim.nla.blend_mode\", {\"replace\", \"combine\", \"add\", \"subtract\"}, \"replace\"),",
+"mutated": "MkChoice(\"anim.nla.blend_modex\", {\"replace\", \"combine\", \"add\", \"subtract\"}, \"replace\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/anim_physics_settings_census95.h",
+"line": 39,
+"original": "MkChoice(\"anim.nla.blend_mode\", {\"replace\", \"combine\", \"add\", \"subtract\"}, \"replace\"),",
+"mutated": "MkChoice(\"anim.nla.blend_mode\", {\"replacez\", \"combine\", \"add\", \"subtract\"}, \"replace\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/anim_physics_settings_census95.h",
+"line": 39,
+"original": "MkChoice(\"anim.nla.blend_mode\", {\"replace\", \"combine\", \"add\", \"subtract\"}, \"replace\"),",
+"mutated": "MkChoice(\"anim.nla.blend_mode\", {\"replace\", \"combine\", \"add\"}, \"replace\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/anim_physics_settings_census95.h",
+"line": 39,
+"original": "MkChoice(\"anim.nla.blend_mode\", {\"replace\", \"combine\", \"add\", \"subtract\"}, \"replace\"),",
+"mutated": "MkChoice(\"anim.nla.blend_mode\", {\"replace\", \"combine\", \"add\", \"subtract\", \"zz\"}, \"replace\"),",
+"status": "killed",
+"round": "word added"
+}
+]
