@@ -4,7 +4,7 @@ dino8-kernel/tests/extra/data/fam_censusthirtyseven_data.h, fam_censusthirtyseve
 
 The oracle is independent of the C++: the setting table below is typed again here from the row texts (name, kind, default values, bounds, rule, read-only and
 drawing-saved flags), and the expected outcome of every input is computed by a separate Python model of the registry rules (whole-number and real parsing
-by regular expression, bounds, the three text rules written out below, the "%.17g" text form of numbers, the drawing text and its reload). The C++ test
+by regular expression, bounds, the two text rules written out below, the "%.17g" text form of numbers, the drawing text and its reload). The C++ test
 reads only the case data this script writes; the implementation's own table is in cad2d_sysvars.h and is not read here.
 Run from the repository root: python3 tools/xo/family_harness/gen_censusthirtyseven.py"""
 import json
@@ -72,7 +72,6 @@ add(569, "TPSTATE", INT, 0, 0, 1, ro=True, meaning="whether the tool palettes wi
 add(610, "VSINTERSECTIONLTYPE", TEXT, "CONTINUOUS", rule="ltype", saved=True, meaning="linetype of intersection edges of a flattened view")
 add(619, "VSOBSCUREDLTYPE", TEXT, "HIDDEN", rule="ltype", saved=True, meaning="linetype of obscured edges of a flattened view")
 add(635, "WSAUTOSAVE", INT, 0, 0, 1, meaning="whether workspace changes are saved automatically")
-add(636, "WSCURRENT", TEXT, "Drafting", rule="wsname", meaning="name of the current workspace")
 
 
 # Rows withdrawn from this batch (another branch already claims them); their remainder ids are not reused, the other rows keep their numbers.
@@ -102,15 +101,7 @@ def rule_color(s):
     return "%d,%d,%d" % tuple(nums)
 
 
-def rule_ws(s):
-    if not (1 <= len(s) <= 63) or s[0] == " " or s[-1] == " ":
-        return None
-    if any(ord(c) < 32 or ord(c) > 126 or c in ",;" for c in s):
-        return None
-    return s
-
-
-RULES = {"ltype": rule_ltype, "color": rule_color, "wsname": rule_ws}
+RULES = {"ltype": rule_ltype, "color": rule_color}
 WS = " \t\n\r\f\v"
 
 
@@ -192,7 +183,6 @@ def reals_for(sp):
 TEXT_INPUTS = {
     "ltype": (["DASHED", "dashdot", "ACAD_ISO02W100", "a", "A" * 31, "x$-_9", "BYLAYER", "z", "Z", "az", "AZ09", "a-z"], ["", "A" * 32, "DASH ED", "DA.SH", "DASH,ED", "dash\u00e9", "line;1", "-" * 40, "@", "[", "`", "{", "/", ":", "A@", "a{", "A[", "0/", "9:", "\x7f", "!"]),
     "color": (["10,20,30", "0,0,0", "255,255,255", " 1 , 2,3\t", "007,08,9", "255,0,128", "1 ,2,3", "1,2 ,3", "1,2,3 ", " 1,2,3", "1,\t2\t,3", "9,9,9\t"], ["10,20", "10,20,30,40", "256,0,0", "0,300,0", "0,0,1000", "-1,0,0", "+1,2,3", "1,,3", ",,", "", "red", "1, ,3", " ,1,2", "1,2, ", ",1,2", "1,2,", "1.5,2,3", "99999999999999999999,0,0"]),
-    "wsname": (["Modeling", "A", "My workspace 2", "x" * 63, "a-b_c.d", "~", "a~", "!x", " "[:0] + "a b"], ["", "x" * 64, " lead", "trail ", "a,b", "a;b", "tab\there", "caf\u00e9", "~~~~ \x7f"]),
 }
 
 
@@ -211,7 +201,7 @@ def make_cases(sp):
 
 def pick_seed(sp):
     if sp["kind"] == TEXT:
-        return {"ltype": "ISO_DASH" if sp["di"] != "ISO_DASH" else "DOTTED", "color": "12,34,56", "wsname": "Review"}[sp["rule"]]
+        return {"ltype": "ISO_DASH" if sp["di"] != "ISO_DASH" else "DOTTED", "color": "12,34,56"}[sp["rule"]]
     if sp["kind"] == INT:
         v = sp["lo"] if sp["di"] != sp["lo"] else sp["hi"]
         return str(v)
@@ -287,13 +277,13 @@ def clause_texts(sp):
     c = [("c1", "the setting exists with the declared type and the imperial and metric defaults, and an unknown name next to it is reported as unknown"),
          ("c2", "the application's own update takes every declared value and the text and number setting is refused as read-only" if ro else ("every value of the rule is accepted by text and read back in its canonical form" if txt else "every declared value, at and just inside each bound, is accepted by text and by number and read back in its canonical form")),
          ("c3", "text that breaks the rule is refused as out of range and a number setting of the text setting as the wrong type, the value staying as it was" if txt else "values outside the declared range are refused as out of range and text that is not a value of the type as of the wrong type, the value staying as it was"),
-         ("c4", "the drawing text %s and a reload gives the %s" % ("holds the value" if sp["saved"] else "does not hold the setting", "stored value back (the application's own value is not restored by a reload)" if sp["ro"] else ("stored value back, and a reload without it restores the default" if sp["saved"] else "setting as it was, a reload leaves it alone")))]
+         ("c4", "the drawing text %s and a reload gives the %s" % ("holds the value" if sp["saved"] else "does not hold the setting", "stored value back (the application's own value is not restored by a reload)" if sp["ro"] else ("stored value back, and a reload without it restores the default" if sp["saved"] else "setting as it was, with the session value untouched")))]
     return [{"id": i, "text": t} for i, t in c]
 
 
 def kind_word(sp):
     if sp["kind"] == TEXT:
-        return {"ltype": "a linetype name (1 to 31 letters, digits, underscore, dollar sign or hyphen, stored in upper case)", "color": "a true colour of three whole numbers 0 to 255 stored as red,green,blue", "wsname": "a workspace name (1 to 63 printable characters without comma, semicolon or an outer blank)"}[sp["rule"]]
+        return {"ltype": "a linetype name (1 to 31 letters, digits, underscore, dollar sign or hyphen, stored in upper case)", "color": "a true colour of three whole numbers 0 to 255 stored as red,green,blue"}[sp["rule"]]
     if sp["kind"] == INT:
         return "a whole number from %d to %d" % (sp["lo"], sp["hi"])
     if sp["excl"] and sp["hi"] is None:
@@ -307,7 +297,7 @@ def statement(sp):
     d = default_text(sp, False)
     dm = default_text(sp, True)
     defs = ("default %s" % (d if sp["kind"] == TEXT else ("%g" % float(d)))) if d == dm else ("default %s in imperial and %s in metric drawings" % (d if sp["kind"] == TEXT else "%g" % float(d), dm if sp["kind"] == TEXT else "%g" % float(dm)))
-    sv = "In the kernel's system-variable registry (cad2d_sysvars.h) the %s setting (%s) exists as %s with %s; " % (sp["name"], sp["meaning"], kind_word(sp), defs)
+    sv = "In the kernel's system-variable registry (cad2d_sysvars.h) the %s setting exists as %s with %s; " % (sp["name"], kind_word(sp), defs)
     if sp["ro"]:
         sv += "the user cannot set it (a text or number setting is refused as read-only) while the application's own update takes the declared values; "
     else:

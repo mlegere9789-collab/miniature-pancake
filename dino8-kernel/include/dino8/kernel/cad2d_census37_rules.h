@@ -1,12 +1,11 @@
 #pragma once
 
-// Census37 drafting settings: the value rules of the three kinds of text setting that the census37 block of the system-variable table holds
+// Census37 drafting settings: the value rules of the two kinds of text setting that the census37 block of the system-variable table holds
 // (header only, namespace dino8::kernel::cad2d::censusthirtyseven). Each rule has the shape the registry wants: it gets the text typed by
 // the user and either refuses it (returns false) or writes the canonical stored text to `out` and returns true.
 //  * LinetypeName: a linetype name of 1 to 31 characters, each a letter, a digit, an underscore, a dollar sign or a hyphen; stored in upper case.
 //  * GradientColor: a true colour "red,green,blue" with three whole numbers of 0 to 255 (blanks and tabs around a part are allowed, a sign is not);
 //    stored as the three numbers in decimal without leading zeros, separated by commas.
-//  * WorkspaceName: a name of 1 to 63 printable characters (space to tilde) without a comma or a semicolon and without a blank at either end; stored as typed.
 
 #include <string>
 
@@ -47,15 +46,6 @@ inline bool GradientColor(const std::string& in, std::string& out) {
     pos = end + 1;
   }
   out = result;
-  return true;
-}
-
-inline bool WorkspaceName(const std::string& in, std::string& out) {
-  if (in.empty() || in.size() > 63) return false;
-  if (in.front() == ' ' || in.back() == ' ') return false;
-  for (const char c : in)
-    if (c < ' ' || c > '~' || c == ',' || c == ';') return false;
-  out = in;
   return true;
 }
 

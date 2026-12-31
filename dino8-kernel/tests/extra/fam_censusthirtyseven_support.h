@@ -93,7 +93,6 @@ inline bool CallRule(const VarSpec& s, const std::string& in, std::string& out) 
   namespace cs = dino8::kernel::cad2d::censusthirtyseven;
   const std::string name = s.name;
   if (name == "GFCLR1" || name == "GFCLR2") return cs::GradientColor(in, out);
-  if (name == "WSCURRENT") return cs::WorkspaceName(in, out);
   return cs::LinetypeName(in, out);
 }
 
