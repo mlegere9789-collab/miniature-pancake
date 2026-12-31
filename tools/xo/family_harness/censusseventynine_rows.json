@@ -2018,7 +2018,7 @@
   "corpus": "fam_censusseventynine_tests.cpp: dimstyle.suppress_extension_line_1 offered the oracle's accepted and refused texts, saved and reloaded, loaded from 19 settings texts, and walked through an undo and redo script; plus 6 effect cases",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offered text compared exactly; the six accepted words are offered in several letter cases and with blanks, and near misses of each word (one character added, removed or doubled, other digits, empty) are offered and refused; effect numbers equal the oracle's within 1e-12 relative to the larger of 1 and the magnitude, so an error of 0.1 percent of the extension length is caught"
+   "threshold": "canonical text and refusal of every offered text compared exactly; the six accepted words are offered in several letter cases and with blanks, and near misses of each word (one character added, removed or doubled, other digits, empty) are offered and refused; the effect (a layer shown or hidden, an extension line drawn or not) is a yes or no per case, compared exactly with the oracle's"
   },
   "clauses": [
    {
@@ -2063,7 +2063,7 @@
   "corpus": "fam_censusseventynine_tests.cpp: dimstyle.suppress_extension_line_2 offered the oracle's accepted and refused texts, saved and reloaded, loaded from 19 settings texts, and walked through an undo and redo script; plus 6 effect cases",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offered text compared exactly; the six accepted words are offered in several letter cases and with blanks, and near misses of each word (one character added, removed or doubled, other digits, empty) are offered and refused; effect numbers equal the oracle's within 1e-12 relative to the larger of 1 and the magnitude, so an error of 0.1 percent of the extension length is caught"
+   "threshold": "canonical text and refusal of every offered text compared exactly; the six accepted words are offered in several letter cases and with blanks, and near misses of each word (one character added, removed or doubled, other digits, empty) are offered and refused; the effect (a layer shown or hidden, an extension line drawn or not) is a yes or no per case, compared exactly with the oracle's"
   },
   "clauses": [
    {
@@ -2399,7 +2399,7 @@
   "corpus": "fam_censusseventynine_tests.cpp: layers.invert_filter offered the oracle's accepted and refused texts, saved and reloaded, loaded from 19 settings texts, and walked through an undo and redo script; plus 12 effect cases",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offered text compared exactly; the six accepted words are offered in several letter cases and with blanks, and near misses of each word (one character added, removed or doubled, other digits, empty) are offered and refused; effect numbers equal the oracle's within 1e-12 relative to the larger of 1 and the magnitude, so an error of 0.1 percent of the extension length is caught"
+   "threshold": "canonical text and refusal of every offered text compared exactly; the six accepted words are offered in several letter cases and with blanks, and near misses of each word (one character added, removed or doubled, other digits, empty) are offered and refused; the effect (a layer shown or hidden, an extension line drawn or not) is a yes or no per case, compared exactly with the oracle's"
   },
   "clauses": [
    {

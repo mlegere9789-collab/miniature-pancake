@@ -49,6 +49,7 @@ struct RowCase {
   std::vector<const char*> refuse;
   std::vector<Step> script;
   std::vector<LoadCase> loads;
+  std::vector<const char*> words;  // word-list settings: the declared words, in order (empty for the other kinds)
 };
 
 }  // namespace fam_censusseventynine

@@ -201,6 +201,8 @@ def offers(spec):
         for w in par:
             cands += [w, w.upper(), "  " + w.capitalize() + " ", w + "x", w[:-1] if len(w) > 1 else w + "0", w + " " + w, "x" + w]
         cands += ["", "other", " ", "-1", "9"]
+        # one word more than the declared list: a word that is not declared is refused, whichever it is
+        cands += [x for x in ("auto", "all", "both", "custom", "off", "on", "yes", "triple", "inherit") if x not in par]
     elif kind == "i":
         lo, hi = par
         mid = (lo + hi) // 2
@@ -233,9 +235,13 @@ def offers(spec):
                   "0x1p3", "1,5", "1 2", "e5", ".", "+", "1e", "1e+", "--1", "1d2", "1f", "٣", g12(mid) + "e0", g12(mid) + "E+0", g12(mid) + "e-0", g12(mid) + "e00", g12(mid / 10.0) + "e1", g12(mid * 10.0) + "e-1", "\t" + g12(mid), g12(mid) + "\t"]
     elif kind == "k":
         cands = ["#a1B2c3", "a1B2c3", "#000000", "#FFFFFF", " #ff00ff ", "123456", "#abcdef", "ABCDEF", "", "#fff", "#12345", "#1234567", "#GGGGGG", "##112233", "12 456", "#12345g", "rgb(1,2,3)", "#", "0x112233", "#12-456"]
+        # three, four, eight and nine digits, with and without the #
+        cands += ["123", "#123", "1234", "#1234", "12345678", "#12345678", "123456789", "#123456789", "1234567890", "aBcDeF12", "#aBcDeF12"]
     elif kind == "t":
         mx, empty = par
         cands = ["x", "  padded  ", "a b", "a" * mx, "a" * (mx + 1), "", "   ", "tab\tinside", "line\nbreak", "ctl\001", "del\177", "\tlead", "trail \t", " ", "\t", "\t\t", "caf\u00e9", "\u00e9" * (mx // 2), "\u00e9" * (mx // 2 + 1), "a" * (mx - 1) + " "]
+        # the control-character bounds: 0x1f is refused (also first, inside, last), 0x20 and 0x7e are accepted, 0x7f is refused (also inside)
+        cands += ["\x1f", "a\x1fb", "a\x1f", "\x1fa", "a\x01b", "a\x20b", "a~b", "~", "a\x7eb", "a\x7fb", "\x7f", "a\x7f", "a\x1e", "a\x0b", "a\x0c"]
     acc, rej, seen = [], [], set()
     for c in cands:
         if c in seen:
@@ -518,8 +524,10 @@ def tolerance(spec, eff):
         tail = "both ends of the range and values 0.1 percent of the range inside and outside each end are offered, an excluded end is refused, the stored text is the number printed with ten significant digits so inputs with more digits are rounded as the oracle says"
     else:
         tail = "texts of exactly the length limit and one byte more (in bytes, with multi-byte letters), with blanks and tabs around, a control character inside and the empty text are offered"
-    if eff:
+    if eff == "extend":
         tail += "; effect numbers equal the oracle's within 1e-12 relative to the larger of 1 and the magnitude, so an error of 0.1 percent of the extension length is caught"
+    elif eff:
+        tail += "; the effect (a layer shown or hidden, an extension line drawn or not) is a yes or no per case, compared exactly with the oracle's"
     return {"class": "EXACT", "threshold": "%s; %s" % (head, tail)}
 
 
@@ -555,7 +563,8 @@ def emit(reg):
         D.append("     {" + ", ".join("{%s, %s}" % (q(a), q(c)) for a, c in acc) + "},")
         D.append("     {" + ", ".join(q(x) for x in rej) + "},")
         D.append("     {" + ", ".join("{'%s', %s, %s, %s, %d, %d}" % (o, q(t), "true" if ok else "false", q(v), u, rd) for o, t, ok, v, u, rd in script) + "},")
-        D.append("     {" + ", ".join("{%s, %d, %s}" % (q(t), b, q(v)) for t, b, v in lc) + "}},")
+        D.append("     {" + ", ".join("{%s, %d, %s}" % (q(t), b, q(v)) for t, b, v in lc) + "},")
+        D.append("     {" + (", ".join(q(w) for w in spec[4]) if spec[2] == "c" else "") + "}},")
     D.append("};")
     D.append("")
     D.append("}  // namespace fam_censusseventynine")

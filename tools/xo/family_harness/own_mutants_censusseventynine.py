@@ -155,6 +155,12 @@ def main():
         if m:
             return l.replace(", %s, %s)" % (m.group(4), m.group(5)), ", %s, %s)" % (m.group(4), "false" if m.group(5) == "true" else "true"))
         return None
+    def word_added(l, k):
+        m = re.match(r'(\s+)MkChoice\("([^"]+)", \{(.*)\}, "([^"]+)"\)', l)
+        if m:
+            return l.replace("{" + m.group(3) + "}", "{" + m.group(3) + ', "zzextra"}')
+        return None
+    rnd("one word added", word_added)
     rnd("default changed", default_changed)
     rnd("key renamed", key_changed)
     rnd("lower bound raised", lower_up)
@@ -176,6 +182,27 @@ def main():
         new_lines = list(lines38)
         new_lines[pn[0]] = lines38[pn[0]].replace("%.10g", lit)
         rounds.append((name, new_lines, {rid: (pn[0] + 1, lines38[pn[0]].strip(), new_lines[pn[0]].strip()) for rid in real_rows}, H38))
+    # the control-character bounds of Text and the digit count of Colour (string-free expressions of model_settings_table.h that the table rounds above do not reach)
+    def kind_rows(letter):
+        return [rid for k, ids in key_rows.items() if re.search(r'^\s+Mk%s\("%s",' % (letter, re.escape(k)), lines[idx[k]]) for rid in ids]
+    text_rows, colour_rows = kind_rows("Text"), kind_rows("Colour")
+
+    def h38_round(name, needle, repl, rids):
+        ln = [n for n, l in enumerate(lines38) if needle in l]
+        assert len(ln) == 1, (needle, ln)
+        nl = list(lines38)
+        nl[ln[0]] = lines38[ln[0]].replace(needle, repl)
+        assert nl[ln[0]] != lines38[ln[0]]
+        rounds.append((name, nl, {rid: (ln[0] + 1, lines38[ln[0]].strip(), nl[ln[0]].strip()) for rid in rids}, H38))
+    h38_round("control-character bound lowered", "< 0x20", "< 0x1f", text_rows)
+    h38_round("control-character bound raised", "< 0x20", "< 0x21", text_rows)
+    h38_round("delete bound moved", "c == 0x7f", "c == 0x7e", text_rows)
+    h38_round("delete bound dropped", "|| c == 0x7f", "|| c == 0x7f + 256", text_rows)
+    h38_round("colour length also eight", "h.size() != 6", "h.size() != 6 && h.size() != 8", colour_rows)
+    h38_round("colour length also five", "h.size() != 6", "h.size() != 6 && h.size() != 5", colour_rows)
+    h38_round("colour length also seven", "h.size() != 6", "h.size() != 6 && h.size() != 7", colour_rows)
+    h38_round("colour length at least six", "h.size() != 6", "h.size() < 6", colour_rows)
+    h38_round("colour length at most six", "h.size() != 6", "h.size() > 6", colour_rows)
     per_row = {r["id"]: [] for r in rows}
     ovl = os.path.join(scratch, "ovl")
     for name, new, meta, hfile in rounds:

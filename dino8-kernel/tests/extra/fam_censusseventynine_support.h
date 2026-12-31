@@ -80,6 +80,11 @@ inline void CheckDeclared(const char* row) {
     Ck(KindLetter(sp->kind) == c.kind, row, c.key, std::string("kind letter ") + c.kind);
     Ck(sp->def == c.def, row, c.key, "default " + std::string(c.def) + ", got " + sp->def);
   }
+  if (sp) {
+    // the declared word list equals the oracle's list exactly: no word added, none dropped, none changed
+    Ck(sp->words.size() == c.words.size(), row, c.key, "the word list holds " + std::to_string(c.words.size()) + " words, got " + std::to_string(sp->words.size()));
+    for (size_t i = 0; i < sp->words.size() && i < c.words.size(); ++i) Ck(sp->words[i] == c.words[i], row, c.key, "word " + std::to_string(i) + " is " + c.words[i] + ", got " + sp->words[i]);
+  }
   Ck(cs::FindSpec(std::string(c.key) + "x") == nullptr, row, c.key, "a longer key is not declared");
   Ck(cs::FindSpec(std::string(c.key).substr(1)) == nullptr, row, c.key, "a shorter key is not declared");
   Ck(m.Has(c.key) && !m.Has("nosuch.key"), row, c.key, "a new model has the setting and no unknown one");
