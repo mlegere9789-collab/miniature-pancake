@@ -1,0 +1,1206 @@
+{
+ "batch_id": "p2-census76",
+ "branch": "w0-p2-census76",
+ "scope_note": "These credits cover 30 SketchUp census rows (styles panel tabs, model info, preferences panels, reset commands, the seven standard camera views, the camera history and the styles list commands): each row is rewritten into a measurable clause set and pinned by tables from independent Python models (typed option kinds with undo and group reset, standard view vectors and a visit history, a dictionary model of named styles); none claims equality with the reference application",
+ "claim_map": {
+  "file": "dino8-kernel/include/dino8/kernel/view_options_table.h",
+  "note": "Claimed code: the whole options and camera and style header from BuildRegistry to the end of StyleSet (BuildRegistry builders, Registry, FindSpec, InGroup, Options Has/Get/Number/Set/ResetGroup/Apply/Undo/Redo/UndoDepth/RedoDepth/Save/Load/Reset/Push, Dot, Unit, SameView, StandardView, ViewHistory, IsStyleKey, IsStyleGroup, StyleSet Create/Update/Select/Mix/AssignScene/PurgeUnused/Names/Current/SceneStyle/Snapshot/Find), lines 28-440 of view_options_table.h, every mutant the tool generates (--max-per-line 100, --max 3000, above the candidate count), plus the relied-on typed settings rule of model_settings_table.h (TrimBlanks, Lower, the Mk builders, RealText, AllDigits, Canonical, lines 36-110 and 184-267). The Mk... initialiser lines of BuildRegistry (keys, defaults, bounds, words, limits) are string and call initialisers that the generated gate does not mutate; they are covered by own mutants (tools/xo/family_harness/own_mutants_censusseventysix.py). The Model class of model_settings_table.h (line 269 on) and its BuildRegistry/Registry/FindSpec are not used by these rows and are not claimed.",
+  "tests_run": "all 30 tests of the family",
+  "groups": [
+   {
+    "gate": "parity/qc/w0_p2_census76_gate/view.json",
+    "file": "dino8-kernel/include/dino8/kernel/view_options_table.h",
+    "lines": "28-440",
+    "what": "options, camera views and history, style set",
+    "excluded": "nothing",
+    "rows": [
+     "D8-SKETCHUP-CENSUS-0362",
+     "D8-SKETCHUP-CENSUS-0363",
+     "D8-SKETCHUP-CENSUS-0364",
+     "D8-SKETCHUP-CENSUS-0366",
+     "D8-SKETCHUP-CENSUS-0208",
+     "D8-SKETCHUP-CENSUS-0221",
+     "D8-SKETCHUP-CENSUS-0242",
+     "D8-SKETCHUP-CENSUS-0240",
+     "D8-SKETCHUP-CENSUS-0256",
+     "D8-SKETCHUP-CENSUS-0262",
+     "D8-SKETCHUP-CENSUS-0275",
+     "D8-SKETCHUP-CENSUS-0248",
+     "D8-SKETCHUP-CENSUS-0238",
+     "D8-SKETCHUP-CENSUS-0273",
+     "D8-SKETCHUP-CENSUS-0277",
+     "D8-SKETCHUP-CENSUS-0216",
+     "D8-SKETCHUP-CENSUS-0044",
+     "D8-SKETCHUP-CENSUS-0045",
+     "D8-SKETCHUP-CENSUS-0650",
+     "D8-SKETCHUP-CENSUS-0651",
+     "D8-SKETCHUP-CENSUS-0652",
+     "D8-SKETCHUP-CENSUS-0046",
+     "D8-SKETCHUP-CENSUS-0047",
+     "D8-SKETCHUP-CENSUS-0042",
+     "D8-SKETCHUP-CENSUS-0043",
+     "D8-SKETCHUP-CENSUS-0354",
+     "D8-SKETCHUP-CENSUS-0355",
+     "D8-SKETCHUP-CENSUS-0347",
+     "D8-SKETCHUP-CENSUS-0359",
+     "D8-SKETCHUP-CENSUS-0348"
+    ]
+   },
+   {
+    "gate": "parity/qc/w0_p2_census76_gate/settings.json",
+    "file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+    "lines": "36-110,184-267",
+    "what": "the typed settings rule the options rely on (trim, lower, builders, digits, Canonical)",
+    "excluded": "nothing; the Model class and the census38 registry (lines 111-183, 269-354) are not used by these rows",
+    "rows": [
+     "D8-SKETCHUP-CENSUS-0362",
+     "D8-SKETCHUP-CENSUS-0363",
+     "D8-SKETCHUP-CENSUS-0364",
+     "D8-SKETCHUP-CENSUS-0366",
+     "D8-SKETCHUP-CENSUS-0208",
+     "D8-SKETCHUP-CENSUS-0221",
+     "D8-SKETCHUP-CENSUS-0242",
+     "D8-SKETCHUP-CENSUS-0240",
+     "D8-SKETCHUP-CENSUS-0256",
+     "D8-SKETCHUP-CENSUS-0262",
+     "D8-SKETCHUP-CENSUS-0275",
+     "D8-SKETCHUP-CENSUS-0248",
+     "D8-SKETCHUP-CENSUS-0238",
+     "D8-SKETCHUP-CENSUS-0273",
+     "D8-SKETCHUP-CENSUS-0277",
+     "D8-SKETCHUP-CENSUS-0216",
+     "D8-SKETCHUP-CENSUS-0044",
+     "D8-SKETCHUP-CENSUS-0045",
+     "D8-SKETCHUP-CENSUS-0650",
+     "D8-SKETCHUP-CENSUS-0651",
+     "D8-SKETCHUP-CENSUS-0652",
+     "D8-SKETCHUP-CENSUS-0046",
+     "D8-SKETCHUP-CENSUS-0047",
+     "D8-SKETCHUP-CENSUS-0042",
+     "D8-SKETCHUP-CENSUS-0043",
+     "D8-SKETCHUP-CENSUS-0354",
+     "D8-SKETCHUP-CENSUS-0355",
+     "D8-SKETCHUP-CENSUS-0347",
+     "D8-SKETCHUP-CENSUS-0359",
+     "D8-SKETCHUP-CENSUS-0348"
+    ]
+   }
+  ]
+ },
+ "rows": [
+  {
+   "id": "D8-SKETCHUP-CENSUS-0362",
+   "tests": [
+    "extra::FamCensusSeventySixEdgeOptions"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "each option of the group is declared with its kind and default, listed with all the other declared options in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the option, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other option at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading options text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    },
+    {
+     "id": "c7",
+     "text": "putting the group back to its defaults is one undo step that reports how many options changed, leaves the options of every other group alone, reports 0 and adds no undo entry when nothing differs, and matches only whole group names"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census76_gate/view.json",
+    "parity/qc/w0_p2_census76_gate/settings.json"
+   ],
+   "own_mutants": 6,
+   "own_killed": 6,
+   "split_rows": [
+    "D8-SKETCHUP-SPLITB-0001"
+   ]
+  },
+  {
+   "id": "D8-SKETCHUP-CENSUS-0363",
+   "tests": [
+    "extra::FamCensusSeventySixFaceOptions"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "each option of the group is declared with its kind and default, listed with all the other declared options in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the option, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other option at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading options text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    },
+    {
+     "id": "c7",
+     "text": "putting the group back to its defaults is one undo step that reports how many options changed, leaves the options of every other group alone, reports 0 and adds no undo entry when nothing differs, and matches only whole group names"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census76_gate/view.json",
+    "parity/qc/w0_p2_census76_gate/settings.json"
+   ],
+   "own_mutants": 4,
+   "own_killed": 4,
+   "split_rows": [
+    "D8-SKETCHUP-SPLITB-0002"
+   ]
+  },
+  {
+   "id": "D8-SKETCHUP-CENSUS-0364",
+   "tests": [
+    "extra::FamCensusSeventySixBackdropOptions"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "each option of the group is declared with its kind and default, listed with all the other declared options in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the option, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other option at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading options text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    },
+    {
+     "id": "c7",
+     "text": "putting the group back to its defaults is one undo step that reports how many options changed, leaves the options of every other group alone, reports 0 and adds no undo entry when nothing differs, and matches only whole group names"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census76_gate/view.json",
+    "parity/qc/w0_p2_census76_gate/settings.json"
+   ],
+   "own_mutants": 10,
+   "own_killed": 10,
+   "split_rows": [
+    "D8-SKETCHUP-SPLITB-0003"
+   ]
+  },
+  {
+   "id": "D8-SKETCHUP-CENSUS-0366",
+   "tests": [
+    "extra::FamCensusSeventySixModelingOptions"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "each option of the group is declared with its kind and default, listed with all the other declared options in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the option, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other option at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading options text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    },
+    {
+     "id": "c7",
+     "text": "putting the group back to its defaults is one undo step that reports how many options changed, leaves the options of every other group alone, reports 0 and adds no undo entry when nothing differs, and matches only whole group names"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census76_gate/view.json",
+    "parity/qc/w0_p2_census76_gate/settings.json"
+   ],
+   "own_mutants": 2,
+   "own_killed": 2,
+   "split_rows": [
+    "D8-SKETCHUP-SPLITB-0004"
+   ]
+  },
+  {
+   "id": "D8-SKETCHUP-CENSUS-0208",
+   "tests": [
+    "extra::FamCensusSeventySixAnimationOptions"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "each option of the group is declared with its kind and default, listed with all the other declared options in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the option, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other option at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading options text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    },
+    {
+     "id": "c7",
+     "text": "putting the group back to its defaults is one undo step that reports how many options changed, leaves the options of every other group alone, reports 0 and adds no undo entry when nothing differs, and matches only whole group names"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census76_gate/view.json",
+    "parity/qc/w0_p2_census76_gate/settings.json"
+   ],
+   "own_mutants": 10,
+   "own_killed": 10,
+   "split_rows": [
+    "D8-SKETCHUP-SPLITB-0005"
+   ]
+  },
+  {
+   "id": "D8-SKETCHUP-CENSUS-0221",
+   "tests": [
+    "extra::FamCensusSeventySixGeoLocationOptions"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "each option of the group is declared with its kind and default, listed with all the other declared options in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the option, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other option at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading options text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    },
+    {
+     "id": "c7",
+     "text": "putting the group back to its defaults is one undo step that reports how many options changed, leaves the options of every other group alone, reports 0 and adds no undo entry when nothing differs, and matches only whole group names"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census76_gate/view.json",
+    "parity/qc/w0_p2_census76_gate/settings.json"
+   ],
+   "own_mutants": 10,
+   "own_killed": 10,
+   "split_rows": [
+    "D8-SKETCHUP-SPLITB-0006"
+   ]
+  },
+  {
+   "id": "D8-SKETCHUP-CENSUS-0242",
+   "tests": [
+    "extra::FamCensusSeventySixDrawingOptions"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "each option of the group is declared with its kind and default, listed with all the other declared options in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the option, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other option at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading options text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    },
+    {
+     "id": "c7",
+     "text": "putting the group back to its defaults is one undo step that reports how many options changed, leaves the options of every other group alone, reports 0 and adds no undo entry when nothing differs, and matches only whole group names"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census76_gate/view.json",
+    "parity/qc/w0_p2_census76_gate/settings.json"
+   ],
+   "own_mutants": 6,
+   "own_killed": 6,
+   "split_rows": [
+    "D8-SKETCHUP-SPLITB-0007"
+   ]
+  },
+  {
+   "id": "D8-SKETCHUP-CENSUS-0240",
+   "tests": [
+    "extra::FamCensusSeventySixCompatibilityOptions"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "each option of the group is declared with its kind and default, listed with all the other declared options in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the option, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other option at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading options text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    },
+    {
+     "id": "c7",
+     "text": "putting the group back to its defaults is one undo step that reports how many options changed, leaves the options of every other group alone, reports 0 and adds no undo entry when nothing differs, and matches only whole group names"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census76_gate/view.json",
+    "parity/qc/w0_p2_census76_gate/settings.json"
+   ],
+   "own_mutants": 8,
+   "own_killed": 8,
+   "split_rows": [
+    "D8-SKETCHUP-SPLITB-0008"
+   ]
+  },
+  {
+   "id": "D8-SKETCHUP-CENSUS-0256",
+   "tests": [
+    "extra::FamCensusSeventySixGeneralOptions"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "each option of the group is declared with its kind and default, listed with all the other declared options in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the option, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other option at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading options text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    },
+    {
+     "id": "c7",
+     "text": "putting the group back to its defaults is one undo step that reports how many options changed, leaves the options of every other group alone, reports 0 and adds no undo entry when nothing differs, and matches only whole group names"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census76_gate/view.json",
+    "parity/qc/w0_p2_census76_gate/settings.json"
+   ],
+   "own_mutants": 6,
+   "own_killed": 6,
+   "split_rows": [
+    "D8-SKETCHUP-SPLITB-0009"
+   ]
+  },
+  {
+   "id": "D8-SKETCHUP-CENSUS-0262",
+   "tests": [
+    "extra::FamCensusSeventySixGraphicsOptions"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "each option of the group is declared with its kind and default, listed with all the other declared options in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the option, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other option at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading options text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    },
+    {
+     "id": "c7",
+     "text": "putting the group back to its defaults is one undo step that reports how many options changed, leaves the options of every other group alone, reports 0 and adds no undo entry when nothing differs, and matches only whole group names"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census76_gate/view.json",
+    "parity/qc/w0_p2_census76_gate/settings.json"
+   ],
+   "own_mutants": 8,
+   "own_killed": 8,
+   "split_rows": [
+    "D8-SKETCHUP-SPLITB-0010"
+   ]
+  },
+  {
+   "id": "D8-SKETCHUP-CENSUS-0275",
+   "tests": [
+    "extra::FamCensusSeventySixWorkspaceOptions"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "each option of the group is declared with its kind and default, listed with all the other declared options in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the option, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other option at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading options text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    },
+    {
+     "id": "c7",
+     "text": "putting the group back to its defaults is one undo step that reports how many options changed, leaves the options of every other group alone, reports 0 and adds no undo entry when nothing differs, and matches only whole group names"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census76_gate/view.json",
+    "parity/qc/w0_p2_census76_gate/settings.json"
+   ],
+   "own_mutants": 8,
+   "own_killed": 8,
+   "split_rows": [
+    "D8-SKETCHUP-SPLITB-0011"
+   ]
+  },
+  {
+   "id": "D8-SKETCHUP-CENSUS-0248",
+   "tests": [
+    "extra::FamCensusSeventySixFolderOptions"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "each option of the group is declared with its kind and default, listed with all the other declared options in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the option, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other option at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading options text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    },
+    {
+     "id": "c7",
+     "text": "putting the group back to its defaults is one undo step that reports how many options changed, leaves the options of every other group alone, reports 0 and adds no undo entry when nothing differs, and matches only whole group names"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census76_gate/view.json",
+    "parity/qc/w0_p2_census76_gate/settings.json"
+   ],
+   "own_mutants": 5,
+   "own_killed": 5,
+   "split_rows": [
+    "D8-SKETCHUP-SPLITB-0012"
+   ]
+  },
+  {
+   "id": "D8-SKETCHUP-CENSUS-0238",
+   "tests": [
+    "extra::FamCensusSeventySixApplicationOptions"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "each option of the group is declared with its kind and default, listed with all the other declared options in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the option, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other option at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading options text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    },
+    {
+     "id": "c7",
+     "text": "putting the group back to its defaults is one undo step that reports how many options changed, leaves the options of every other group alone, reports 0 and adds no undo entry when nothing differs, and matches only whole group names"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census76_gate/view.json",
+    "parity/qc/w0_p2_census76_gate/settings.json"
+   ],
+   "own_mutants": 5,
+   "own_killed": 5,
+   "split_rows": [
+    "D8-SKETCHUP-SPLITB-0013"
+   ]
+  },
+  {
+   "id": "D8-SKETCHUP-CENSUS-0273",
+   "tests": [
+    "extra::FamCensusSeventySixTemplateOptions"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "each option of the group is declared with its kind and default, listed with all the other declared options in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the option, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other option at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading options text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    },
+    {
+     "id": "c7",
+     "text": "putting the group back to its defaults is one undo step that reports how many options changed, leaves the options of every other group alone, reports 0 and adds no undo entry when nothing differs, and matches only whole group names"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census76_gate/view.json",
+    "parity/qc/w0_p2_census76_gate/settings.json"
+   ],
+   "own_mutants": 5,
+   "own_killed": 5,
+   "split_rows": [
+    "D8-SKETCHUP-SPLITB-0014"
+   ]
+  },
+  {
+   "id": "D8-SKETCHUP-CENSUS-0277",
+   "tests": [
+    "extra::FamCensusSeventySixResetWorkspace"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "each option of the group is declared with its kind and default, listed with all the other declared options in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c7",
+     "text": "putting the group back to its defaults is one undo step that reports how many options changed, leaves the options of every other group alone, reports 0 and adds no undo entry when nothing differs, and matches only whole group names"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census76_gate/view.json",
+    "parity/qc/w0_p2_census76_gate/settings.json"
+   ],
+   "own_mutants": 2,
+   "own_killed": 2,
+   "split_rows": [
+    "D8-SKETCHUP-SPLITB-0015"
+   ]
+  },
+  {
+   "id": "D8-SKETCHUP-CENSUS-0216",
+   "tests": [
+    "extra::FamCensusSeventySixCancelCredit"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "each option of the group is declared with its kind and default, listed with all the other declared options in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c7",
+     "text": "putting the group back to its defaults is one undo step that reports how many options changed, leaves the options of every other group alone, reports 0 and adds no undo entry when nothing differs, and matches only whole group names"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census76_gate/view.json",
+    "parity/qc/w0_p2_census76_gate/settings.json"
+   ],
+   "own_mutants": 2,
+   "own_killed": 2,
+   "split_rows": [
+    "D8-SKETCHUP-SPLITB-0016"
+   ]
+  },
+  {
+   "id": "D8-SKETCHUP-CENSUS-0044",
+   "tests": [
+    "extra::FamCensusSeventySixViewTop"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the view looks along the direction (0.0, 0.0, -1.0) with screen-up (0.0, 1.0, 0.0) (exact unit axis vectors, or the isometric pair within 1e-12)"
+    },
+    {
+     "id": "c2",
+     "text": "the look direction and the up direction are unit length and perpendicular within 1e-12"
+    },
+    {
+     "id": "c3",
+     "text": "the projection stays as it was (perspective stays perspective, parallel stays parallel)"
+    },
+    {
+     "id": "c4",
+     "text": "the view differs from each of the other six standard views, and two requests for it give the same view"
+    },
+    {
+     "id": "c5",
+     "text": "visiting the view after another view and stepping back returns to the other view, stepping forward returns to this one"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census76_gate/view.json",
+    "parity/qc/w0_p2_census76_gate/settings.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-SKETCHUP-SPLITB-0017"
+   ]
+  },
+  {
+   "id": "D8-SKETCHUP-CENSUS-0045",
+   "tests": [
+    "extra::FamCensusSeventySixViewBottom"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the view looks along the direction (0.0, 0.0, 1.0) with screen-up (0.0, 1.0, 0.0) (exact unit axis vectors, or the isometric pair within 1e-12)"
+    },
+    {
+     "id": "c2",
+     "text": "the look direction and the up direction are unit length and perpendicular within 1e-12"
+    },
+    {
+     "id": "c3",
+     "text": "the projection stays as it was (perspective stays perspective, parallel stays parallel)"
+    },
+    {
+     "id": "c4",
+     "text": "the view differs from each of the other six standard views, and two requests for it give the same view"
+    },
+    {
+     "id": "c5",
+     "text": "visiting the view after another view and stepping back returns to the other view, stepping forward returns to this one"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census76_gate/view.json",
+    "parity/qc/w0_p2_census76_gate/settings.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-SKETCHUP-SPLITB-0018"
+   ]
+  },
+  {
+   "id": "D8-SKETCHUP-CENSUS-0650",
+   "tests": [
+    "extra::FamCensusSeventySixViewFront"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the view looks along the direction (0.0, 1.0, 0.0) with screen-up (0.0, 0.0, 1.0) (exact unit axis vectors, or the isometric pair within 1e-12)"
+    },
+    {
+     "id": "c2",
+     "text": "the look direction and the up direction are unit length and perpendicular within 1e-12"
+    },
+    {
+     "id": "c3",
+     "text": "the projection stays as it was (perspective stays perspective, parallel stays parallel)"
+    },
+    {
+     "id": "c4",
+     "text": "the view differs from each of the other six standard views, and two requests for it give the same view"
+    },
+    {
+     "id": "c5",
+     "text": "visiting the view after another view and stepping back returns to the other view, stepping forward returns to this one"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census76_gate/view.json",
+    "parity/qc/w0_p2_census76_gate/settings.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-SKETCHUP-SPLITB-0019"
+   ]
+  },
+  {
+   "id": "D8-SKETCHUP-CENSUS-0651",
+   "tests": [
+    "extra::FamCensusSeventySixViewBack"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the view looks along the direction (0.0, -1.0, 0.0) with screen-up (0.0, 0.0, 1.0) (exact unit axis vectors, or the isometric pair within 1e-12)"
+    },
+    {
+     "id": "c2",
+     "text": "the look direction and the up direction are unit length and perpendicular within 1e-12"
+    },
+    {
+     "id": "c3",
+     "text": "the projection stays as it was (perspective stays perspective, parallel stays parallel)"
+    },
+    {
+     "id": "c4",
+     "text": "the view differs from each of the other six standard views, and two requests for it give the same view"
+    },
+    {
+     "id": "c5",
+     "text": "visiting the view after another view and stepping back returns to the other view, stepping forward returns to this one"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census76_gate/view.json",
+    "parity/qc/w0_p2_census76_gate/settings.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-SKETCHUP-SPLITB-0020"
+   ]
+  },
+  {
+   "id": "D8-SKETCHUP-CENSUS-0652",
+   "tests": [
+    "extra::FamCensusSeventySixViewLeft"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the view looks along the direction (1.0, 0.0, 0.0) with screen-up (0.0, 0.0, 1.0) (exact unit axis vectors, or the isometric pair within 1e-12)"
+    },
+    {
+     "id": "c2",
+     "text": "the look direction and the up direction are unit length and perpendicular within 1e-12"
+    },
+    {
+     "id": "c3",
+     "text": "the projection stays as it was (perspective stays perspective, parallel stays parallel)"
+    },
+    {
+     "id": "c4",
+     "text": "the view differs from each of the other six standard views, and two requests for it give the same view"
+    },
+    {
+     "id": "c5",
+     "text": "visiting the view after another view and stepping back returns to the other view, stepping forward returns to this one"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census76_gate/view.json",
+    "parity/qc/w0_p2_census76_gate/settings.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-SKETCHUP-SPLITB-0021"
+   ]
+  },
+  {
+   "id": "D8-SKETCHUP-CENSUS-0046",
+   "tests": [
+    "extra::FamCensusSeventySixViewRight"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the view looks along the direction (-1.0, 0.0, 0.0) with screen-up (0.0, 0.0, 1.0) (exact unit axis vectors, or the isometric pair within 1e-12)"
+    },
+    {
+     "id": "c2",
+     "text": "the look direction and the up direction are unit length and perpendicular within 1e-12"
+    },
+    {
+     "id": "c3",
+     "text": "the projection stays as it was (perspective stays perspective, parallel stays parallel)"
+    },
+    {
+     "id": "c4",
+     "text": "the view differs from each of the other six standard views, and two requests for it give the same view"
+    },
+    {
+     "id": "c5",
+     "text": "visiting the view after another view and stepping back returns to the other view, stepping forward returns to this one"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census76_gate/view.json",
+    "parity/qc/w0_p2_census76_gate/settings.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-SKETCHUP-SPLITB-0022"
+   ]
+  },
+  {
+   "id": "D8-SKETCHUP-CENSUS-0047",
+   "tests": [
+    "extra::FamCensusSeventySixViewIso"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the view looks along the direction (-0.57735, 0.57735, -0.57735) with screen-up (-0.408248, 0.408248, 0.816497) (exact unit axis vectors, or the isometric pair within 1e-12)"
+    },
+    {
+     "id": "c2",
+     "text": "the look direction and the up direction are unit length and perpendicular within 1e-12"
+    },
+    {
+     "id": "c3",
+     "text": "the view is parallel whether the projection was perspective or parallel before"
+    },
+    {
+     "id": "c4",
+     "text": "the view differs from each of the other six standard views, and two requests for it give the same view"
+    },
+    {
+     "id": "c5",
+     "text": "visiting the view after another view and stepping back returns to the other view, stepping forward returns to this one"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census76_gate/view.json",
+    "parity/qc/w0_p2_census76_gate/settings.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-SKETCHUP-SPLITB-0023"
+   ]
+  },
+  {
+   "id": "D8-SKETCHUP-CENSUS-0042",
+   "tests": [
+    "extra::FamCensusSeventySixHistoryPrevious"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "a history with no view, or at its first view, answers Previous with false and stays; otherwise Previous steps back one view and answers true"
+    },
+    {
+     "id": "c2",
+     "text": "Previous never changes the list of views, only the position; visiting a view after stepping back drops the later views; visiting the view already current adds nothing; a view with the other projection counts as a different view"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census76_gate/view.json",
+    "parity/qc/w0_p2_census76_gate/settings.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-SKETCHUP-SPLITB-0024"
+   ]
+  },
+  {
+   "id": "D8-SKETCHUP-CENSUS-0043",
+   "tests": [
+    "extra::FamCensusSeventySixHistoryNext"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "a history with no view, or at its last view, answers Next with false and stays; otherwise Next steps forward one view and answers true"
+    },
+    {
+     "id": "c2",
+     "text": "Next never changes the list of views, only the position; a visit after stepping back drops the later views, so Next is false right after a visit; visiting the view already current adds nothing"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census76_gate/view.json",
+    "parity/qc/w0_p2_census76_gate/settings.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-SKETCHUP-SPLITB-0025"
+   ]
+  },
+  {
+   "id": "D8-SKETCHUP-CENSUS-0354",
+   "tests": [
+    "extra::FamCensusSeventySixStyleCreate"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "a new style takes a copy of the current style options and becomes the selected style; the name has blanks around it removed, is 1 to 64 bytes, has no control character and does not match an existing name in any letter case; otherwise it is refused with a message and nothing changes"
+    },
+    {
+     "id": "c2",
+     "text": "the styles list is the names in byte order and the selected style is the last created; selecting a style puts its saved values back as one undo step, which undo reverts"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census76_gate/view.json",
+    "parity/qc/w0_p2_census76_gate/settings.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-SKETCHUP-SPLITB-0026"
+   ]
+  },
+  {
+   "id": "D8-SKETCHUP-CENSUS-0355",
+   "tests": [
+    "extra::FamCensusSeventySixStyleUpdate"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "updating writes the current style options into the named style (found ignoring letter case and blanks) and selects it; an unknown name is refused with a message and nothing changes"
+    },
+    {
+     "id": "c2",
+     "text": "selecting a style afterwards restores exactly the updated values, other styles keep their older values"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census76_gate/view.json",
+    "parity/qc/w0_p2_census76_gate/settings.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-SKETCHUP-SPLITB-0027"
+   ]
+  },
+  {
+   "id": "D8-SKETCHUP-CENSUS-0347",
+   "tests": [
+    "extra::FamCensusSeventySixStyleMix"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "mixing copies the saved values of one group (edges, faces, backdrop or modeling) of the named style into the current options as one undo step and leaves the selected style and all other options unchanged"
+    },
+    {
+     "id": "c2",
+     "text": "an unknown style or a group name that is not exactly one of the four is refused with a message and nothing changes; mixing values already equal adds no undo step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census76_gate/view.json",
+    "parity/qc/w0_p2_census76_gate/settings.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-SKETCHUP-SPLITB-0028"
+   ]
+  },
+  {
+   "id": "D8-SKETCHUP-CENSUS-0359",
+   "tests": [
+    "extra::FamCensusSeventySixStylePurge"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "purging removes every style that is neither the selected style nor used by a scene and answers how many it removed; a second purge removes none"
+    },
+    {
+     "id": "c2",
+     "text": "a scene assignment names an existing style (found ignoring letter case) or is refused; reassigning a scene releases its old style for the next purge"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census76_gate/view.json",
+    "parity/qc/w0_p2_census76_gate/settings.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-SKETCHUP-SPLITB-0029"
+   ]
+  },
+  {
+   "id": "D8-SKETCHUP-CENSUS-0348",
+   "tests": [
+    "extra::FamCensusSeventySixStyleInModel"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the styles list holds the names in byte order, always including the selected style, with each name as it was created; Default exists in a new model"
+    },
+    {
+     "id": "c2",
+     "text": "each scene reports the style it was assigned (its stored name, whatever letter case was typed) or an empty name when unassigned"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census76_gate/view.json",
+    "parity/qc/w0_p2_census76_gate/settings.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-SKETCHUP-SPLITB-0030"
+   ]
+  }
+ ]
+}

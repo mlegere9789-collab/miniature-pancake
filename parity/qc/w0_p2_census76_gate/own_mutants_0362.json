@@ -1,0 +1,50 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/view_options_table.h",
+"line": 46,
+"original": "MkSwitch(\"edges.jitter\", false),",
+"mutated": "MkSwitch(\"edges.jitter\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/view_options_table.h",
+"line": 46,
+"original": "MkSwitch(\"edges.jitter\", false),",
+"mutated": "MkSwitch(\"edges.jitterx\", false),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/view_options_table.h",
+"line": 44,
+"original": "MkWhole(\"edges.extension_length\", 6, 1, 100),",
+"mutated": "MkWhole(\"edges.extension_length\", 6, 2, 100),",
+"status": "killed",
+"round": "lower bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/view_options_table.h",
+"line": 44,
+"original": "MkWhole(\"edges.extension_length\", 6, 1, 100),",
+"mutated": "MkWhole(\"edges.extension_length\", 6, 0, 100),",
+"status": "killed",
+"round": "lower bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/view_options_table.h",
+"line": 44,
+"original": "MkWhole(\"edges.extension_length\", 6, 1, 100),",
+"mutated": "MkWhole(\"edges.extension_length\", 6, 1, 101),",
+"status": "killed",
+"round": "upper bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/view_options_table.h",
+"line": 44,
+"original": "MkWhole(\"edges.extension_length\", 6, 1, 100),",
+"mutated": "MkWhole(\"edges.extension_length\", 6, 1, 99),",
+"status": "killed",
+"round": "upper bound lowered"
+}
+]
