@@ -1480,8 +1480,8 @@
   "split_id": "D8-AUTOCAD-SPLITB-9076",
   "test": "extra::FamCensusNinetySixAttributeTextHeight",
   "program": "autocad",
-  "op": "the model setting attribute.text_height as a decimal number above 0 up to 10000 (bounds compared to double precision), default 2.5",
-  "statement": "Dino 8 keeps the Attribute Text settings setting (justification, style, height and rotation) as the model setting attribute.text_height, a decimal number above 0 up to 10000 (bounds compared to double precision), default 2.5: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "op": "the model setting attribute.text_height as a decimal number above 0.1 up to 10000 (bounds compared to double precision), default 2.5",
+  "statement": "Dino 8 keeps the Attribute Text settings setting (justification, style, height and rotation) as the model setting attribute.text_height, a decimal number above 0.1 up to 10000 (bounds compared to double precision), default 2.5: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
   "corpus": "fam_censusninetysix_tests.cpp: attribute.text_height offered the oracle's accepted and refused texts, saved and reloaded, loaded from 21 settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
@@ -1514,7 +1514,7 @@
    }
   ],
   "rest": "what the setting does in the application (justification, style, height and rotation), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census96 2026-12-31: test extra::FamCensusNinetySixAttributeTextHeight in dino8-kernel/tests/extra/fam_censusninetysix_tests.cpp, tables from tools/xo/family_harness/gen_censusninetysix.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting attribute.text_height as a decimal number above 0 up to 10000 (bounds compared to double precision), default 2.5, remainder in open row D8-AUTOCAD-SPLITB-9076"
+  "notes": "P2 census96 2026-12-31: test extra::FamCensusNinetySixAttributeTextHeight in dino8-kernel/tests/extra/fam_censusninetysix_tests.cpp, tables from tools/xo/family_harness/gen_censusninetysix.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting attribute.text_height as a decimal number above 0.1 up to 10000 (bounds compared to double precision), default 2.5, remainder in open row D8-AUTOCAD-SPLITB-9076"
  },
  {
   "id": "D8-AUTOCAD-CENSUS-1221",
@@ -1808,8 +1808,8 @@
   "split_id": "D8-AUTOCAD-SPLITB-9084",
   "test": "extra::FamCensusNinetySixDynblockGripRotationStepDeg",
   "program": "autocad",
-  "op": "the model setting dynblock.grip_rotation.step_deg as a decimal number above 0 up to 360 (bounds compared to double precision), default 15",
-  "statement": "Dino 8 keeps the Dynamic block grip rotation setting (circular grip rotating) as the model setting dynblock.grip_rotation.step_deg, a decimal number above 0 up to 360 (bounds compared to double precision), default 15: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "op": "the model setting dynblock.grip_rotation.step_deg as a decimal number from 0.5 up to 180 (bounds compared to double precision), default 15",
+  "statement": "Dino 8 keeps the Dynamic block grip rotation setting (circular grip rotating) as the model setting dynblock.grip_rotation.step_deg, a decimal number from 0.5 up to 180 (bounds compared to double precision), default 15: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
   "corpus": "fam_censusninetysix_tests.cpp: dynblock.grip_rotation.step_deg offered the oracle's accepted and refused texts, saved and reloaded, loaded from 21 settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
@@ -1842,7 +1842,7 @@
    }
   ],
   "rest": "what the setting does in the application (circular grip rotating), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census96 2026-12-31: test extra::FamCensusNinetySixDynblockGripRotationStepDeg in dino8-kernel/tests/extra/fam_censusninetysix_tests.cpp, tables from tools/xo/family_harness/gen_censusninetysix.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting dynblock.grip_rotation.step_deg as a decimal number above 0 up to 360 (bounds compared to double precision), default 15, remainder in open row D8-AUTOCAD-SPLITB-9084"
+  "notes": "P2 census96 2026-12-31: test extra::FamCensusNinetySixDynblockGripRotationStepDeg in dino8-kernel/tests/extra/fam_censusninetysix_tests.cpp, tables from tools/xo/family_harness/gen_censusninetysix.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting dynblock.grip_rotation.step_deg as a decimal number from 0.5 up to 180 (bounds compared to double precision), default 15, remainder in open row D8-AUTOCAD-SPLITB-9084"
  },
  {
   "id": "D8-AUTOCAD-CENSUS-1229",

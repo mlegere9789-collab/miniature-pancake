@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Writes the presubmit manifest and the QC mutants record of the censusninetysix family (MEP and structural analysis rows) from censusninetysix_rows.json and the mutation-gate JSONs.
+"""Writes the presubmit manifest and the QC mutants record of the censusninetysix family (AutoCAD block, xref, attribute and hatch rows) from censusninetysix_rows.json and the mutation-gate JSONs.
 
     python3 tools/xo/family_harness/make_manifest_censusninetysix.py --gate normals=S/g/normals.json --gate rings=S/g/rings.json ...
         [--claims claims.json] [--justify TEXT ...] [--scope TEXT]
@@ -62,7 +62,7 @@ def row_gates(rid):
 
 
 manifest = {"batch_id": a.batch_id, "branch": a.branch,
-            "scope_note": "These credits cover 60 Revit census rows of mechanical, piping, electrical and structural analysis options (load combinations, analytical model options, boundary supports, duct, pipe, cable tray and conduit options, analysis display options) whose feature the kernel has as a typed settings table; each row is rewritten into a measurable clause set (declared kind and default, accepted and refused texts, save and reload, load counting, undo and redo) and pinned by tables from an independent Python model; none claims equality with the reference application.",
+            "scope_note": "These credits cover 54 AutoCAD census rows of block, external reference, attribute, hatch and annotative options (hatch type and gradient options, xref and in-place reference editing options, block insertion, write block and attribute options, dynamic block grip options, proxy and constraint display options) whose feature the kernel has as a typed settings table; each row is rewritten into a measurable clause set (declared kind and default, accepted and refused texts, save and reload, load counting, undo and redo) and pinned by tables from an independent Python model; none claims equality with the reference application.",
             "claim_map": claims, "rows": []}
 lines = []
 for r in rows:
