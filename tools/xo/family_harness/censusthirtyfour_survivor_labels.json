@@ -1,0 +1,56 @@
+[
+ {
+  "gate": "settings",
+  "file": "dino8-kernel/include/dino8/kernel/sq34_setting_tables.h",
+  "line": 43,
+  "operator": "literal-int",
+  "mutation": "0 -> 1",
+  "label": "equivalent",
+  "reason": "FlagSpec: lo and hi are only read for the kinds Count and Real (Normalise, branches for those kinds); a Flag spec never reads them, so 0 or 1 behaves the same"
+ },
+ {
+  "gate": "settings",
+  "file": "dino8-kernel/include/dino8/kernel/sq34_setting_tables.h",
+  "line": 43,
+  "operator": "literal-int",
+  "mutation": "0 -> 1",
+  "label": "equivalent",
+  "reason": "FlagSpec: lo and hi are only read for the kinds Count and Real (Normalise, branches for those kinds); a Flag spec never reads them, so 0 or 1 behaves the same"
+ },
+ {
+  "gate": "settings",
+  "file": "dino8-kernel/include/dino8/kernel/sq34_setting_tables.h",
+  "line": 49,
+  "operator": "literal-int",
+  "mutation": "0 -> 1",
+  "label": "equivalent",
+  "reason": "ChoiceSpec: lo and hi are only read for the kinds Count and Real (Normalise, branches for those kinds); a Choice spec never reads them, so 0 or 1 behaves the same"
+ },
+ {
+  "gate": "settings",
+  "file": "dino8-kernel/include/dino8/kernel/sq34_setting_tables.h",
+  "line": 49,
+  "operator": "literal-int",
+  "mutation": "0 -> 1",
+  "label": "equivalent",
+  "reason": "ChoiceSpec: lo and hi are only read for the kinds Count and Real (Normalise, branches for those kinds); a Choice spec never reads them, so 0 or 1 behaves the same"
+ },
+ {
+  "gate": "settings",
+  "file": "dino8-kernel/include/dino8/kernel/sq34_setting_tables.h",
+  "line": 79,
+  "operator": "literal-int",
+  "mutation": "0 -> 1",
+  "label": "equivalent",
+  "reason": "Normalise, Count branch: v is only read after ParseWhole returned true, and ParseWhole assigns *out on every path that returns true, so the initial value is never observed"
+ },
+ {
+  "gate": "settings",
+  "file": "dino8-kernel/include/dino8/kernel/sq34_setting_tables.h",
+  "line": 83,
+  "operator": "literal-int",
+  "mutation": "0 -> 1",
+  "label": "equivalent",
+  "reason": "Normalise, Real branch: v is only read after ParseReal returned true, and ParseReal assigns *out on every path that returns true, so the initial value is never observed"
+ }
+]
