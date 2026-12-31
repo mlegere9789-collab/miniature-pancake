@@ -60,7 +60,7 @@ if stale:
     print("labels without a survivor in these gate files:", stale)
     sys.exit(1)
 
-out = {"note": "Survivors of the mutgate2 runs at the branch tip%s. Every survivor is either provably equivalent (proof given), outside what the rows claim (reason given), or an out-of-range loop bound that is undefined behaviour and was killed in a sanitizer run (AddressSanitizer, abort = kill). Nothing is excluded from the gated ranges; counts per label are taken from the gate files." % ((" (seed %s)" % a.seed) if a.seed else ""),
+out = {"note": "Survivors of the mutgate2 runs at the branch tip%s. Every survivor is either provably equivalent (proof given), outside what the rows claim (reason given), or an out-of-range loop bound that is undefined behaviour and was killed in a run with -fsanitize=address,undefined plus -D_GLIBCXX_ASSERTIONS (the library assertion abort is the kill; plain AddressSanitizer does not detect it). Nothing is excluded from the gated ranges; counts per label are taken from the gate files." % ((" (seed %s)" % a.seed) if a.seed else ""),
        "gate_groups": groups,
        "sanitizer_runs": [],
        "equivalent": [], "outside_claim": []}
@@ -77,8 +77,9 @@ for grp, s in asan_used:
     run = [r for r in asan_runs if (os.path.basename(r["file"]), r["line"], r["mutated"].strip()) == key and r.get("status", "").startswith("killed")][0]
     run = dict(run)
     run["group"] = grp
-    run["method"] = ("the mutated file compiled with -fsanitize=address and linked with the family tests; the out-of-range read is inside an uninstrumented library call, so the run adds -D_GLIBCXX_ASSERTIONS and the vector index check aborts"
-                     if "assertion" in run["status"] else "the mutated file compiled with -fsanitize=address and linked with the family tests (abort = kill)")
+    run["method"] = ("the mutated file compiled with -fsanitize=address,undefined -D_GLIBCXX_ASSERTIONS and linked with the family tests; the mutant reads s[-1] of an empty std::string. "
+                     "Plain -fsanitize=address alone does NOT abort on it (checked: exit 0, no report), because the read happens through an uninstrumented library accessor; "
+                     "the kill is the libstdc++ assertion in basic_string::operator[], enabled by -D_GLIBCXX_ASSERTIONS, so the claim depends on that flag")
     out["sanitizer_runs"].append(run)
 os.makedirs(os.path.dirname(a.out), exist_ok=True)
 with open(a.out, "w", encoding="utf-8", newline="\n") as f:

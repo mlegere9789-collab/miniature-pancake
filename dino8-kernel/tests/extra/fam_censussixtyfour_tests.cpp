@@ -109,21 +109,6 @@ D8_EXTRA_TEST(FamCensusSixtyFourVarDyntooltips) {
   fam_censussixtyfour::CheckUndoRedo("D8-AUTOCAD-CENSUS-0339");
 }
 
-D8_EXTRA_TEST(FamCensusSixtyFourVarErhighlight) {
-  // clause: D8-AUTOCAD-CENSUS-0342 c1
-  fam_censussixtyfour::CheckDeclared("D8-AUTOCAD-CENSUS-0342");
-  // clause: D8-AUTOCAD-CENSUS-0342 c2
-  fam_censussixtyfour::CheckAccepts("D8-AUTOCAD-CENSUS-0342");
-  // clause: D8-AUTOCAD-CENSUS-0342 c3
-  fam_censussixtyfour::CheckRefuses("D8-AUTOCAD-CENSUS-0342");
-  // clause: D8-AUTOCAD-CENSUS-0342 c4
-  fam_censussixtyfour::CheckSaveReload("D8-AUTOCAD-CENSUS-0342");
-  // clause: D8-AUTOCAD-CENSUS-0342 c5
-  fam_censussixtyfour::CheckLoad("D8-AUTOCAD-CENSUS-0342");
-  // clause: D8-AUTOCAD-CENSUS-0342 c6
-  fam_censussixtyfour::CheckUndoRedo("D8-AUTOCAD-CENSUS-0342");
-}
-
 D8_EXTRA_TEST(FamCensusSixtyFourVarFaceterprimitivemode) {
   // clause: D8-AUTOCAD-CENSUS-0356 c1
   fam_censussixtyfour::CheckDeclared("D8-AUTOCAD-CENSUS-0356");
@@ -567,21 +552,6 @@ D8_EXTRA_TEST(FamCensusSixtyFourVarScreenboxes) {
   fam_censussixtyfour::CheckUndoRedo("D8-AUTOCAD-CENSUS-0516");
 }
 
-D8_EXTRA_TEST(FamCensusSixtyFourVarDimtzin) {
-  // clause: D8-AUTOCAD-CENSUS-0323 c1
-  fam_censussixtyfour::CheckDeclared("D8-AUTOCAD-CENSUS-0323");
-  // clause: D8-AUTOCAD-CENSUS-0323 c2
-  fam_censussixtyfour::CheckAccepts("D8-AUTOCAD-CENSUS-0323");
-  // clause: D8-AUTOCAD-CENSUS-0323 c3
-  fam_censussixtyfour::CheckRefuses("D8-AUTOCAD-CENSUS-0323");
-  // clause: D8-AUTOCAD-CENSUS-0323 c4
-  fam_censussixtyfour::CheckSaveReload("D8-AUTOCAD-CENSUS-0323");
-  // clause: D8-AUTOCAD-CENSUS-0323 c5
-  fam_censussixtyfour::CheckLoad("D8-AUTOCAD-CENSUS-0323");
-  // clause: D8-AUTOCAD-CENSUS-0323 c6
-  fam_censussixtyfour::CheckUndoRedo("D8-AUTOCAD-CENSUS-0323");
-}
-
 D8_EXTRA_TEST(FamCensusSixtyFourVarDimunit) {
   // clause: D8-AUTOCAD-CENSUS-0324 c1
   fam_censussixtyfour::CheckDeclared("D8-AUTOCAD-CENSUS-0324");
@@ -670,21 +640,6 @@ D8_EXTRA_TEST(FamCensusSixtyFourVarMsolescale) {
   fam_censussixtyfour::CheckLoad("D8-AUTOCAD-CENSUS-0443");
   // clause: D8-AUTOCAD-CENSUS-0443 c6
   fam_censussixtyfour::CheckUndoRedo("D8-AUTOCAD-CENSUS-0443");
-}
-
-D8_EXTRA_TEST(FamCensusSixtyFourVarTracewid) {
-  // clause: D8-AUTOCAD-CENSUS-0570 c1
-  fam_censussixtyfour::CheckDeclared("D8-AUTOCAD-CENSUS-0570");
-  // clause: D8-AUTOCAD-CENSUS-0570 c2
-  fam_censussixtyfour::CheckAccepts("D8-AUTOCAD-CENSUS-0570");
-  // clause: D8-AUTOCAD-CENSUS-0570 c3
-  fam_censussixtyfour::CheckRefuses("D8-AUTOCAD-CENSUS-0570");
-  // clause: D8-AUTOCAD-CENSUS-0570 c4
-  fam_censussixtyfour::CheckSaveReload("D8-AUTOCAD-CENSUS-0570");
-  // clause: D8-AUTOCAD-CENSUS-0570 c5
-  fam_censussixtyfour::CheckLoad("D8-AUTOCAD-CENSUS-0570");
-  // clause: D8-AUTOCAD-CENSUS-0570 c6
-  fam_censussixtyfour::CheckUndoRedo("D8-AUTOCAD-CENSUS-0570");
 }
 
 D8_EXTRA_TEST(FamCensusSixtyFourVarLoftmag2) {

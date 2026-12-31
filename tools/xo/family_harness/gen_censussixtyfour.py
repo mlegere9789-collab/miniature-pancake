@@ -85,6 +85,9 @@ SPEC = [
     ("0498", "var.pucsbase", "t", "", (64, True)),
     ("0266", "var.defplstyle", "t", "default", (64, False)),
 ]
+# rows withdrawn from this batch (already edited in the base by an earlier squad: Sq23 tests for DIMTZIN, ERHIGHLIGHT, TRACEWID); their keys stay in the
+# declared table because the registry holds them, but no row, test, claim or remainder row is made for them
+DROPPED = {"0323", "0342", "0570"}
 # rows whose own word of the choice is pinned by an extra clause
 TOKEN = {"0252": "strict", "0340": "extend", "0391": "region", "0494": "named"}
 
@@ -389,6 +392,8 @@ def build_rows(reg):
     }
     for idx, spec in enumerate(SPEC):
         suffix, key = spec[0], spec[1]
+        if suffix in DROPPED:
+            continue
         name, does = feature(reg, suffix)
         tok = TOKEN.get(suffix)
         cl = dict(CL)
