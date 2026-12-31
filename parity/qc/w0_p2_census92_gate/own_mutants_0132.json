@@ -1,0 +1,11 @@
+[
+ {
+  "file": "dino8-kernel/include/dino8/kernel/censusninetytwo_outline.h",
+  "original": "context_.empty() ? 0 : context_.back()",
+  "mutated": "context_.empty() ? 0 : context_.front()",
+  "why": "edit_component checks against the outermost open level",
+  "test": "extra::FamCensusNinetyTwoEditComponent",
+  "status": "killed",
+  "first_failing_check": "FAILED: D8-SKETCHUP-CENSUS-0132 [depth_two_enter_child_of_the_inner#9 edit_component 3] reply ok flag is true, message 'edit_component: node 3 is not directly inside the current edit context'"
+ }
+]
