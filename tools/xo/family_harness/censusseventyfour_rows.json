@@ -1417,8 +1417,8 @@
   "split_id": "D8-BLENDER-SPLITB-0234",
   "test": "extra::FamCensusSeventyFourPhysicsParticlesCount",
   "program": "blender",
-  "op": "the model setting physics.particles.count as a whole number from 0 to 10000000, default 1000",
-  "statement": "Dino 8 keeps the Particle Emission setting (number, timing and source of particles) as the model setting physics.particles.count, a whole number from 0 to 10000000, default 1000: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "op": "the model setting physics.particles.count as a whole number from 1 to 10000000, default 1000",
+  "statement": "Dino 8 keeps the Particle Emission setting (number, timing and source of particles) as the model setting physics.particles.count, a whole number from 1 to 10000000, default 1000: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
   "corpus": "fam_censusseventyfour_tests.cpp: physics.particles.count offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
@@ -1451,7 +1451,7 @@
    }
   ],
   "rest": "what the setting does in the application (number, timing and source of particles), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census74 2026-12-30: test extra::FamCensusSeventyFourPhysicsParticlesCount in dino8-kernel/tests/extra/fam_censusseventyfour_tests.cpp, tables from tools/xo/family_harness/gen_censusseventyfour.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting physics.particles.count as a whole number from 0 to 10000000, default 1000, remainder in open row D8-BLENDER-SPLITB-0234"
+  "notes": "P2 census74 2026-12-30: test extra::FamCensusSeventyFourPhysicsParticlesCount in dino8-kernel/tests/extra/fam_censusseventyfour_tests.cpp, tables from tools/xo/family_harness/gen_censusseventyfour.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting physics.particles.count as a whole number from 1 to 10000000, default 1000, remainder in open row D8-BLENDER-SPLITB-0234"
  },
  {
   "id": "D8-BLENDER-CENSUS-0362",
