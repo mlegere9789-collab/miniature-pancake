@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+"line": 148,
+"original": "MkSwitch(\"prefs.large_buttons\", false),",
+"mutated": "MkSwitch(\"prefs.large_buttons\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+"line": 148,
+"original": "MkSwitch(\"prefs.large_buttons\", false),",
+"mutated": "MkSwitch(\"prefs.large_buttonsx\", false),",
+"status": "killed",
+"round": "key renamed"
+}
+]

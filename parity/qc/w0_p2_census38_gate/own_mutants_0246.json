@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+"line": 139,
+"original": "MkSwitch(\"prefs.crosshairs\", true),",
+"mutated": "MkSwitch(\"prefs.crosshairs\", false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+"line": 139,
+"original": "MkSwitch(\"prefs.crosshairs\", true),",
+"mutated": "MkSwitch(\"prefs.crosshairsx\", true),",
+"status": "killed",
+"round": "key renamed"
+}
+]
