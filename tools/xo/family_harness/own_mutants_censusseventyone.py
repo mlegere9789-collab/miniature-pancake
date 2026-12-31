@@ -26,7 +26,7 @@ def main():
     rows = json.load(open(os.path.join(wt, "tools", "xo", "family_harness", "censusseventyone_rows.json"), encoding="utf-8"))
     key_rows = {}
     for r in rows:
-        m = re.search(r"as the model setting (\S+),", r["statement"])
+        m = re.search(r"the model setting (\S+),", r["statement"])
         key_rows.setdefault(m.group(1), []).append(r["id"])
     base = ["c++", "-std=gnu++17", "-O1", "-I" + wt + "/dino8-kernel/tests", "-I" + wt + "/dino8-kernel/tests/extra"]
     reg, mini = os.path.join(scratch, "reg.o"), os.path.join(scratch, "m.o")
