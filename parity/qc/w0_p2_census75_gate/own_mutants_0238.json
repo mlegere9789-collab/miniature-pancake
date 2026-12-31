@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_library_options.h",
+"line": 53,
+"original": "MkText(\"favorites.folder_name\", \"Favorites\", 48, false),",
+"mutated": "MkText(\"favorites.folder_name\", \"FavoritesX\", 48, false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_library_options.h",
+"line": 53,
+"original": "MkText(\"favorites.folder_name\", \"Favorites\", 48, false),",
+"mutated": "MkText(\"favorites.folder_namex\", \"Favorites\", 48, false),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_library_options.h",
+"line": 53,
+"original": "MkText(\"favorites.folder_name\", \"Favorites\", 48, false),",
+"mutated": "MkText(\"favorites.folder_name\", \"Favorites\", 49, false),",
+"status": "killed",
+"round": "text length limit raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_library_options.h",
+"line": 53,
+"original": "MkText(\"favorites.folder_name\", \"Favorites\", 48, false),",
+"mutated": "MkText(\"favorites.folder_name\", \"Favorites\", 47, false),",
+"status": "killed",
+"round": "text length limit lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_library_options.h",
+"line": 53,
+"original": "MkText(\"favorites.folder_name\", \"Favorites\", 48, false),",
+"mutated": "MkText(\"favorites.folder_name\", \"Favorites\", 48, true),",
+"status": "killed",
+"round": "empty text flag flipped"
+}
+]

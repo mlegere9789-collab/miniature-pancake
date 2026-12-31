@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_library_options.h",
+"line": 58,
+"original": "MkText(\"render.scene_name\", \"Scene 1\", 48, false),",
+"mutated": "MkText(\"render.scene_name\", \"Scene 1X\", 48, false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_library_options.h",
+"line": 58,
+"original": "MkText(\"render.scene_name\", \"Scene 1\", 48, false),",
+"mutated": "MkText(\"render.scene_namex\", \"Scene 1\", 48, false),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_library_options.h",
+"line": 58,
+"original": "MkText(\"render.scene_name\", \"Scene 1\", 48, false),",
+"mutated": "MkText(\"render.scene_name\", \"Scene 1\", 49, false),",
+"status": "killed",
+"round": "text length limit raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_library_options.h",
+"line": 58,
+"original": "MkText(\"render.scene_name\", \"Scene 1\", 48, false),",
+"mutated": "MkText(\"render.scene_name\", \"Scene 1\", 47, false),",
+"status": "killed",
+"round": "text length limit lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_library_options.h",
+"line": 58,
+"original": "MkText(\"render.scene_name\", \"Scene 1\", 48, false),",
+"mutated": "MkText(\"render.scene_name\", \"Scene 1\", 48, true),",
+"status": "killed",
+"round": "empty text flag flipped"
+}
+]
