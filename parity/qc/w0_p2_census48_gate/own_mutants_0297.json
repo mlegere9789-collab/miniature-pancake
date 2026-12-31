@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_more.h",
+"line": 34,
+"original": "ms::MkSwitch(\"material.use_texture_image\", false),",
+"mutated": "ms::MkSwitch(\"material.use_texture_image\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_more.h",
+"line": 34,
+"original": "ms::MkSwitch(\"material.use_texture_image\", false),",
+"mutated": "ms::MkSwitch(\"material.use_texture_imagex\", false),",
+"status": "killed",
+"round": "key renamed"
+}
+]
