@@ -1,0 +1,1218 @@
+[
+ {
+  "id": "D8-GH-CENSUS-0052",
+  "base_name": "New Document",
+  "base_what": "open a blank definition",
+  "split_id": "D8-GH-SPLITB-3710",
+  "test": "extra::FamCensusEightyThreeFileNew",
+  "program": "grasshopper",
+  "op": "the typed model of canvas_doc_censuseightythree.h",
+  "statement": "Dino 8 provides New Document (canvas command) as the canvas document command new of its document model: new empties the document: no objects, wires, groups, saved views, selection or clipboard, name untitled, format text, solution counter 0 and no undo history, and objects are created with a unique name of a lower-case letter and up to 15 lower-case letters, digits or underscores and two decimal coordinates (sign, digits, point with digits, exponent; at most 24 characters; absolute value at most 1e9); the text grammar, messages and limits are this model's own choice, pinned by the tests, and no statement about any other program.",
+  "corpus": "fam_censuseightythree_tests.cpp with data/fam_censuseightythree_data.h (gen_censuseightythree.py): 9 scripted command-line cases (accepted forms with the expected document or option text, refused forms with the expected messages and unchanged state, undo and redo scripts), each also saved and reloaded",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "result words, messages, saved and dumped texts, counts equal exactly; numbers are compared as the %.10g text of the oracle's value"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the command words of the row are in the model's command list"
+   },
+   {
+    "id": "c2",
+    "text": "the accepted forms give exactly the expected state text (and, for documents, selection and clipboard), numbers in the %.10g form, from the independent oracle"
+   },
+   {
+    "id": "c3",
+    "text": "every refused form gets the stated message and leaves the whole state unchanged (for load texts: the count of bad lines and an unchanged state)"
+   },
+   {
+    "id": "c4",
+    "text": "the saved text of every scripted state reloads to the same text and the reloaded model has no undo or redo history"
+   },
+   {
+    "id": "c5",
+    "text": "undo and redo walk the changes of the row's commands, a new change clears redo, and the selection keeps only objects that still exist"
+   }
+  ],
+  "rest": "the reference application's own definition of this feature, equality of its results with the reference application's for the same input, its dialogs and hotkeys, its exact wording of messages, and its own limits on name length, parameter count and view count",
+  "notes": "P2 census83 2026-12-31: test extra::FamCensusEightyThreeFileNew in dino8-kernel/tests/extra/fam_censuseightythree_tests.cpp, tables from tools/xo/family_harness/gen_censuseightythree.py (an independent Python model written from the convention text: dictionaries and regular expressions, its own view-fit arithmetic); the claim is the typed model of canvas_doc_censuseightythree.h only, equality with the reference application is the open remainder row D8-GH-SPLITB-3710."
+ },
+ {
+  "id": "D8-GH-CENSUS-0053",
+  "base_name": "Open Document",
+  "base_what": "open a saved definition",
+  "split_id": "D8-GH-SPLITB-3711",
+  "test": "extra::FamCensusEightyThreeFileOpen",
+  "program": "grasshopper",
+  "op": "the typed model of canvas_doc_censuseightythree.h",
+  "statement": "Dino 8 provides Open Document (canvas command) as the canvas document command open of its document model: a saved document text is read back to the same document (objects of every kind with their parameters, items and members, wires, groups, named views, view, solution counter, name and format), replacing the previous content, selection, clipboard and undo history, and a text with any bad line (unknown line kind, wrong field count, invalid name, kind, number, format or counter, parameter or item or member line before any object, repeated object name, a member name equal to an object name) is refused as a whole with the count of its bad lines and leaves the document unchanged; the text grammar, messages and limits are this model's own choice, pinned by the tests, and no statement about any other program.",
+  "corpus": "fam_censuseightythree_tests.cpp with data/fam_censuseightythree_data.h (gen_censuseightythree.py): 1 scripted command-line cases (accepted forms with the expected document or option text, refused forms with the expected messages and unchanged state, undo and redo scripts), 30 load texts with their bad-line counts, each also saved and reloaded",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "result words, messages, saved and dumped texts, counts equal exactly; numbers are compared as the %.10g text of the oracle's value"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the command words of the row are in the model's command list"
+   },
+   {
+    "id": "c2",
+    "text": "the accepted forms give exactly the expected state text (and, for documents, selection and clipboard), numbers in the %.10g form, from the independent oracle"
+   },
+   {
+    "id": "c3",
+    "text": "every refused form gets the stated message and leaves the whole state unchanged (for load texts: the count of bad lines and an unchanged state)"
+   },
+   {
+    "id": "c4",
+    "text": "the saved text of every scripted state reloads to the same text and the reloaded model has no undo or redo history"
+   }
+  ],
+  "rest": "the reference application's own definition of this feature, equality of its results with the reference application's for the same input, its dialogs and hotkeys, its exact wording of messages, and its own limits on name length, parameter count and view count",
+  "notes": "P2 census83 2026-12-31: test extra::FamCensusEightyThreeFileOpen in dino8-kernel/tests/extra/fam_censuseightythree_tests.cpp, tables from tools/xo/family_harness/gen_censuseightythree.py (an independent Python model written from the convention text: dictionaries and regular expressions, its own view-fit arithmetic); the claim is the typed model of canvas_doc_censuseightythree.h only, equality with the reference application is the open remainder row D8-GH-SPLITB-3711."
+ },
+ {
+  "id": "D8-GH-CENSUS-0055",
+  "base_name": "Save Document",
+  "base_what": "save the current definition",
+  "split_id": "D8-GH-SPLITB-3712",
+  "test": "extra::FamCensusEightyThreeFileSave",
+  "program": "grasshopper",
+  "op": "the typed model of canvas_doc_censuseightythree.h",
+  "statement": "Dino 8 provides Save Document (canvas command) as the canvas document command save of its document model: the document is written as lines in a fixed order (doc, view, named views in name order, each object with its parameter, item and member lines, then the wires) with numbers in the %.10g form, and the written text reads back to the same text; the text grammar, messages and limits are this model's own choice, pinned by the tests, and no statement about any other program.",
+  "corpus": "fam_censuseightythree_tests.cpp with data/fam_censuseightythree_data.h (gen_censuseightythree.py): 5 scripted command-line cases (accepted forms with the expected document or option text, refused forms with the expected messages and unchanged state, undo and redo scripts), each also saved and reloaded",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "result words, messages, saved and dumped texts, counts equal exactly; numbers are compared as the %.10g text of the oracle's value"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the command words of the row are in the model's command list"
+   },
+   {
+    "id": "c2",
+    "text": "the accepted forms give exactly the expected state text (and, for documents, selection and clipboard), numbers in the %.10g form, from the independent oracle"
+   },
+   {
+    "id": "c4",
+    "text": "the saved text of every scripted state reloads to the same text and the reloaded model has no undo or redo history"
+   },
+   {
+    "id": "c5",
+    "text": "undo and redo walk the changes of the row's commands, a new change clears redo, and the selection keeps only objects that still exist"
+   }
+  ],
+  "rest": "the reference application's own definition of this feature, equality of its results with the reference application's for the same input, its dialogs and hotkeys, its exact wording of messages, and its own limits on name length, parameter count and view count",
+  "notes": "P2 census83 2026-12-31: test extra::FamCensusEightyThreeFileSave in dino8-kernel/tests/extra/fam_censuseightythree_tests.cpp, tables from tools/xo/family_harness/gen_censuseightythree.py (an independent Python model written from the convention text: dictionaries and regular expressions, its own view-fit arithmetic); the claim is the typed model of canvas_doc_censuseightythree.h only, equality with the reference application is the open remainder row D8-GH-SPLITB-3712."
+ },
+ {
+  "id": "D8-GH-CENSUS-0056",
+  "base_name": "Save Document As",
+  "base_what": "save under a new name or format",
+  "split_id": "D8-GH-SPLITB-3713",
+  "test": "extra::FamCensusEightyThreeFileSaveAs",
+  "program": "grasshopper",
+  "op": "the typed model of canvas_doc_censuseightythree.h",
+  "statement": "Dino 8 provides Save Document As (canvas command) as the canvas document command saveas of its document model: saveas takes a valid name and one of the formats text or compact, sets both, refuses any other name or format with a message and changes nothing, and is not part of the undo history; the text grammar, messages and limits are this model's own choice, pinned by the tests, and no statement about any other program.",
+  "corpus": "fam_censuseightythree_tests.cpp with data/fam_censuseightythree_data.h (gen_censuseightythree.py): 3 scripted command-line cases (accepted forms with the expected document or option text, refused forms with the expected messages and unchanged state, undo and redo scripts), each also saved and reloaded",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "result words, messages, saved and dumped texts, counts equal exactly; numbers are compared as the %.10g text of the oracle's value"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the command words of the row are in the model's command list"
+   },
+   {
+    "id": "c2",
+    "text": "the accepted forms give exactly the expected state text (and, for documents, selection and clipboard), numbers in the %.10g form, from the independent oracle"
+   },
+   {
+    "id": "c3",
+    "text": "every refused form gets the stated message and leaves the whole state unchanged (for load texts: the count of bad lines and an unchanged state)"
+   },
+   {
+    "id": "c4",
+    "text": "the saved text of every scripted state reloads to the same text and the reloaded model has no undo or redo history"
+   }
+  ],
+  "rest": "the reference application's own definition of this feature, equality of its results with the reference application's for the same input, its dialogs and hotkeys, its exact wording of messages, and its own limits on name length, parameter count and view count",
+  "notes": "P2 census83 2026-12-31: test extra::FamCensusEightyThreeFileSaveAs in dino8-kernel/tests/extra/fam_censuseightythree_tests.cpp, tables from tools/xo/family_harness/gen_censuseightythree.py (an independent Python model written from the convention text: dictionaries and regular expressions, its own view-fit arithmetic); the claim is the typed model of canvas_doc_censuseightythree.h only, equality with the reference application is the open remainder row D8-GH-SPLITB-3713."
+ },
+ {
+  "id": "D8-GH-CENSUS-0063",
+  "base_name": "Cut",
+  "base_what": "remove selection to clipboard",
+  "split_id": "D8-GH-SPLITB-3714",
+  "test": "extra::FamCensusEightyThreeEditCut",
+  "program": "grasshopper",
+  "op": "the typed model of canvas_doc_censuseightythree.h",
+  "statement": "Dino 8 provides Cut (canvas command) as the canvas document command cut of its document model: cut moves the selected objects to the clipboard in document order, removes every wire that touches them and clears the selection, paste puts the clipboard objects back at the end of the document with their positions, no group and a zero run mark and selects them, and both are refused with a message when nothing is selected, the clipboard is empty or a pasted name is in use; the text grammar, messages and limits are this model's own choice, pinned by the tests, and no statement about any other program.",
+  "corpus": "fam_censuseightythree_tests.cpp with data/fam_censuseightythree_data.h (gen_censuseightythree.py): 7 scripted command-line cases (accepted forms with the expected document or option text, refused forms with the expected messages and unchanged state, undo and redo scripts), each also saved and reloaded",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "result words, messages, saved and dumped texts, counts equal exactly; numbers are compared as the %.10g text of the oracle's value"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the command words of the row are in the model's command list"
+   },
+   {
+    "id": "c2",
+    "text": "the accepted forms give exactly the expected state text (and, for documents, selection and clipboard), numbers in the %.10g form, from the independent oracle"
+   },
+   {
+    "id": "c3",
+    "text": "every refused form gets the stated message and leaves the whole state unchanged (for load texts: the count of bad lines and an unchanged state)"
+   },
+   {
+    "id": "c4",
+    "text": "the saved text of every scripted state reloads to the same text and the reloaded model has no undo or redo history"
+   },
+   {
+    "id": "c5",
+    "text": "undo and redo walk the changes of the row's commands, a new change clears redo, and the selection keeps only objects that still exist"
+   }
+  ],
+  "rest": "the reference application's own definition of this feature, equality of its results with the reference application's for the same input, its dialogs and hotkeys, its exact wording of messages, and its own limits on name length, parameter count and view count",
+  "notes": "P2 census83 2026-12-31: test extra::FamCensusEightyThreeEditCut in dino8-kernel/tests/extra/fam_censuseightythree_tests.cpp, tables from tools/xo/family_harness/gen_censuseightythree.py (an independent Python model written from the convention text: dictionaries and regular expressions, its own view-fit arithmetic); the claim is the typed model of canvas_doc_censuseightythree.h only, equality with the reference application is the open remainder row D8-GH-SPLITB-3714."
+ },
+ {
+  "id": "D8-GH-CENSUS-0064",
+  "base_name": "Delete",
+  "base_what": "delete selected objects",
+  "split_id": "D8-GH-SPLITB-3715",
+  "test": "extra::FamCensusEightyThreeEditDelete",
+  "program": "grasshopper",
+  "op": "the typed model of canvas_doc_censuseightythree.h",
+  "statement": "Dino 8 provides Delete (canvas command) as the canvas document command delete of its document model: delete removes the selected objects and every wire that touches them, clears the selection and leaves the clipboard alone, and is refused with a message when nothing is selected; the text grammar, messages and limits are this model's own choice, pinned by the tests, and no statement about any other program.",
+  "corpus": "fam_censuseightythree_tests.cpp with data/fam_censuseightythree_data.h (gen_censuseightythree.py): 7 scripted command-line cases (accepted forms with the expected document or option text, refused forms with the expected messages and unchanged state, undo and redo scripts), each also saved and reloaded",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "result words, messages, saved and dumped texts, counts equal exactly; numbers are compared as the %.10g text of the oracle's value"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the command words of the row are in the model's command list"
+   },
+   {
+    "id": "c2",
+    "text": "the accepted forms give exactly the expected state text (and, for documents, selection and clipboard), numbers in the %.10g form, from the independent oracle"
+   },
+   {
+    "id": "c3",
+    "text": "every refused form gets the stated message and leaves the whole state unchanged (for load texts: the count of bad lines and an unchanged state)"
+   },
+   {
+    "id": "c4",
+    "text": "the saved text of every scripted state reloads to the same text and the reloaded model has no undo or redo history"
+   },
+   {
+    "id": "c5",
+    "text": "undo and redo walk the changes of the row's commands, a new change clears redo, and the selection keeps only objects that still exist"
+   }
+  ],
+  "rest": "the reference application's own definition of this feature, equality of its results with the reference application's for the same input, its dialogs and hotkeys, its exact wording of messages, and its own limits on name length, parameter count and view count",
+  "notes": "P2 census83 2026-12-31: test extra::FamCensusEightyThreeEditDelete in dino8-kernel/tests/extra/fam_censuseightythree_tests.cpp, tables from tools/xo/family_harness/gen_censuseightythree.py (an independent Python model written from the convention text: dictionaries and regular expressions, its own view-fit arithmetic); the claim is the typed model of canvas_doc_censuseightythree.h only, equality with the reference application is the open remainder row D8-GH-SPLITB-3715."
+ },
+ {
+  "id": "D8-GH-CENSUS-0065",
+  "base_name": "Select All",
+  "base_what": "select every object on the canvas",
+  "split_id": "D8-GH-SPLITB-3716",
+  "test": "extra::FamCensusEightyThreeEditSelectAll",
+  "program": "grasshopper",
+  "op": "the typed model of canvas_doc_censuseightythree.h",
+  "statement": "Dino 8 provides Select All (canvas command) as the canvas document command select-all of its document model: select-all selects every object in document order (an empty selection on an empty document), and select replaces the selection by the listed existing names, once each in first-mention order, and refuses an unknown name with a message and keeps the old selection; the text grammar, messages and limits are this model's own choice, pinned by the tests, and no statement about any other program.",
+  "corpus": "fam_censuseightythree_tests.cpp with data/fam_censuseightythree_data.h (gen_censuseightythree.py): 5 scripted command-line cases (accepted forms with the expected document or option text, refused forms with the expected messages and unchanged state, undo and redo scripts), each also saved and reloaded",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "result words, messages, saved and dumped texts, counts equal exactly; numbers are compared as the %.10g text of the oracle's value"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the command words of the row are in the model's command list"
+   },
+   {
+    "id": "c2",
+    "text": "the accepted forms give exactly the expected state text (and, for documents, selection and clipboard), numbers in the %.10g form, from the independent oracle"
+   },
+   {
+    "id": "c3",
+    "text": "every refused form gets the stated message and leaves the whole state unchanged (for load texts: the count of bad lines and an unchanged state)"
+   },
+   {
+    "id": "c4",
+    "text": "the saved text of every scripted state reloads to the same text and the reloaded model has no undo or redo history"
+   }
+  ],
+  "rest": "the reference application's own definition of this feature, equality of its results with the reference application's for the same input, its dialogs and hotkeys, its exact wording of messages, and its own limits on name length, parameter count and view count",
+  "notes": "P2 census83 2026-12-31: test extra::FamCensusEightyThreeEditSelectAll in dino8-kernel/tests/extra/fam_censuseightythree_tests.cpp, tables from tools/xo/family_harness/gen_censuseightythree.py (an independent Python model written from the convention text: dictionaries and regular expressions, its own view-fit arithmetic); the claim is the typed model of canvas_doc_censuseightythree.h only, equality with the reference application is the open remainder row D8-GH-SPLITB-3716."
+ },
+ {
+  "id": "D8-GH-CENSUS-0066",
+  "base_name": "Zoom Extents",
+  "base_what": "fit all objects in the window",
+  "split_id": "D8-GH-SPLITB-3717",
+  "test": "extra::FamCensusEightyThreeViewZoomExtents",
+  "program": "grasshopper",
+  "op": "the typed model of canvas_doc_censuseightythree.h",
+  "statement": "Dino 8 provides Zoom Extents (canvas command) as the canvas document command zoom-extents of its document model: zoom-extents centres the view on the middle of the bounding box of all objects with scale = the smaller of 800/(1.2 w) and 600/(1.2 h) over the box sides that are above zero (scale 1 when the box is a point), and is refused on an empty document; the text grammar, messages and limits are this model's own choice, pinned by the tests, and no statement about any other program.",
+  "corpus": "fam_censuseightythree_tests.cpp with data/fam_censuseightythree_data.h (gen_censuseightythree.py): 12 scripted command-line cases (accepted forms with the expected document or option text, refused forms with the expected messages and unchanged state, undo and redo scripts), each also saved and reloaded",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "result words, messages, saved and dumped texts, counts equal exactly; numbers are compared as the %.10g text of the oracle's value"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the command words of the row are in the model's command list"
+   },
+   {
+    "id": "c2",
+    "text": "the accepted forms give exactly the expected state text (and, for documents, selection and clipboard), numbers in the %.10g form, from the independent oracle"
+   },
+   {
+    "id": "c3",
+    "text": "every refused form gets the stated message and leaves the whole state unchanged (for load texts: the count of bad lines and an unchanged state)"
+   },
+   {
+    "id": "c4",
+    "text": "the saved text of every scripted state reloads to the same text and the reloaded model has no undo or redo history"
+   }
+  ],
+  "rest": "the reference application's own definition of this feature, equality of its results with the reference application's for the same input, its dialogs and hotkeys, its exact wording of messages, and its own limits on name length, parameter count and view count",
+  "notes": "P2 census83 2026-12-31: test extra::FamCensusEightyThreeViewZoomExtents in dino8-kernel/tests/extra/fam_censuseightythree_tests.cpp, tables from tools/xo/family_harness/gen_censuseightythree.py (an independent Python model written from the convention text: dictionaries and regular expressions, its own view-fit arithmetic); the claim is the typed model of canvas_doc_censuseightythree.h only, equality with the reference application is the open remainder row D8-GH-SPLITB-3717."
+ },
+ {
+  "id": "D8-GH-CENSUS-0067",
+  "base_name": "Zoom Selected",
+  "base_what": "fit the selection in the window",
+  "split_id": "D8-GH-SPLITB-3718",
+  "test": "extra::FamCensusEightyThreeViewZoomSelected",
+  "program": "grasshopper",
+  "op": "the typed model of canvas_doc_censuseightythree.h",
+  "statement": "Dino 8 provides Zoom Selected (canvas command) as the canvas document command zoom-selected of its document model: zoom-selected fits the view to the selected objects with the same closed form as zoom-extents, and is refused with a message when nothing is selected; the text grammar, messages and limits are this model's own choice, pinned by the tests, and no statement about any other program.",
+  "corpus": "fam_censuseightythree_tests.cpp with data/fam_censuseightythree_data.h (gen_censuseightythree.py): 8 scripted command-line cases (accepted forms with the expected document or option text, refused forms with the expected messages and unchanged state, undo and redo scripts), each also saved and reloaded",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "result words, messages, saved and dumped texts, counts equal exactly; numbers are compared as the %.10g text of the oracle's value"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the command words of the row are in the model's command list"
+   },
+   {
+    "id": "c2",
+    "text": "the accepted forms give exactly the expected state text (and, for documents, selection and clipboard), numbers in the %.10g form, from the independent oracle"
+   },
+   {
+    "id": "c3",
+    "text": "every refused form gets the stated message and leaves the whole state unchanged (for load texts: the count of bad lines and an unchanged state)"
+   },
+   {
+    "id": "c4",
+    "text": "the saved text of every scripted state reloads to the same text and the reloaded model has no undo or redo history"
+   }
+  ],
+  "rest": "the reference application's own definition of this feature, equality of its results with the reference application's for the same input, its dialogs and hotkeys, its exact wording of messages, and its own limits on name length, parameter count and view count",
+  "notes": "P2 census83 2026-12-31: test extra::FamCensusEightyThreeViewZoomSelected in dino8-kernel/tests/extra/fam_censuseightythree_tests.cpp, tables from tools/xo/family_harness/gen_censuseightythree.py (an independent Python model written from the convention text: dictionaries and regular expressions, its own view-fit arithmetic); the claim is the typed model of canvas_doc_censuseightythree.h only, equality with the reference application is the open remainder row D8-GH-SPLITB-3718."
+ },
+ {
+  "id": "D8-GH-CENSUS-0068",
+  "base_name": "Zoom Region",
+  "base_what": "zoom to a dragged rectangle",
+  "split_id": "D8-GH-SPLITB-3719",
+  "test": "extra::FamCensusEightyThreeViewZoomRegion",
+  "program": "grasshopper",
+  "op": "the typed model of canvas_doc_censuseightythree.h",
+  "statement": "Dino 8 provides Zoom Region (canvas command) as the canvas document command zoom-region of its document model: zoom-region centres the view on the middle of two corners with scale = the smaller of 800/dx and 600/dy for the absolute differences dx and dy of the corners, in either corner order, and refuses a region with a zero side, a wrong count of words or a number outside the number form; the text grammar, messages and limits are this model's own choice, pinned by the tests, and no statement about any other program.",
+  "corpus": "fam_censuseightythree_tests.cpp with data/fam_censuseightythree_data.h (gen_censuseightythree.py): 5 scripted command-line cases (accepted forms with the expected document or option text, refused forms with the expected messages and unchanged state, undo and redo scripts), each also saved and reloaded",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "result words, messages, saved and dumped texts, counts equal exactly; numbers are compared as the %.10g text of the oracle's value"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the command words of the row are in the model's command list"
+   },
+   {
+    "id": "c2",
+    "text": "the accepted forms give exactly the expected state text (and, for documents, selection and clipboard), numbers in the %.10g form, from the independent oracle"
+   },
+   {
+    "id": "c3",
+    "text": "every refused form gets the stated message and leaves the whole state unchanged (for load texts: the count of bad lines and an unchanged state)"
+   },
+   {
+    "id": "c4",
+    "text": "the saved text of every scripted state reloads to the same text and the reloaded model has no undo or redo history"
+   }
+  ],
+  "rest": "the reference application's own definition of this feature, equality of its results with the reference application's for the same input, its dialogs and hotkeys, its exact wording of messages, and its own limits on name length, parameter count and view count",
+  "notes": "P2 census83 2026-12-31: test extra::FamCensusEightyThreeViewZoomRegion in dino8-kernel/tests/extra/fam_censuseightythree_tests.cpp, tables from tools/xo/family_harness/gen_censuseightythree.py (an independent Python model written from the convention text: dictionaries and regular expressions, its own view-fit arithmetic); the claim is the typed model of canvas_doc_censuseightythree.h only, equality with the reference application is the open remainder row D8-GH-SPLITB-3719."
+ },
+ {
+  "id": "D8-GH-CENSUS-0069",
+  "base_name": "Named Views",
+  "base_what": "save and recall canvas views",
+  "split_id": "D8-GH-SPLITB-3720",
+  "test": "extra::FamCensusEightyThreeViewNamedViews",
+  "program": "grasshopper",
+  "op": "the typed model of canvas_doc_censuseightythree.h",
+  "statement": "Dino 8 provides Named Views (canvas command) as the canvas document command view-save of its document model: view-save keeps the current view under a valid name (replacing a view of that name, at most 8 names), view-recall sets the view to it, view-delete forgets it, unknown names and a ninth name are refused with a message, and saving and deleting (not recalling) are undoable; the text grammar, messages and limits are this model's own choice, pinned by the tests, and no statement about any other program.",
+  "corpus": "fam_censuseightythree_tests.cpp with data/fam_censuseightythree_data.h (gen_censuseightythree.py): 7 scripted command-line cases (accepted forms with the expected document or option text, refused forms with the expected messages and unchanged state, undo and redo scripts), each also saved and reloaded",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "result words, messages, saved and dumped texts, counts equal exactly; numbers are compared as the %.10g text of the oracle's value"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the command words of the row are in the model's command list"
+   },
+   {
+    "id": "c2",
+    "text": "the accepted forms give exactly the expected state text (and, for documents, selection and clipboard), numbers in the %.10g form, from the independent oracle"
+   },
+   {
+    "id": "c3",
+    "text": "every refused form gets the stated message and leaves the whole state unchanged (for load texts: the count of bad lines and an unchanged state)"
+   },
+   {
+    "id": "c4",
+    "text": "the saved text of every scripted state reloads to the same text and the reloaded model has no undo or redo history"
+   },
+   {
+    "id": "c5",
+    "text": "undo and redo walk the changes of the row's commands, a new change clears redo, and the selection keeps only objects that still exist"
+   }
+  ],
+  "rest": "the reference application's own definition of this feature, equality of its results with the reference application's for the same input, its dialogs and hotkeys, its exact wording of messages, and its own limits on name length, parameter count and view count",
+  "notes": "P2 census83 2026-12-31: test extra::FamCensusEightyThreeViewNamedViews in dino8-kernel/tests/extra/fam_censuseightythree_tests.cpp, tables from tools/xo/family_harness/gen_censuseightythree.py (an independent Python model written from the convention text: dictionaries and regular expressions, its own view-fit arithmetic); the claim is the typed model of canvas_doc_censuseightythree.h only, equality with the reference application is the open remainder row D8-GH-SPLITB-3720."
+ },
+ {
+  "id": "D8-GH-CENSUS-0079",
+  "base_name": "Recompute",
+  "base_what": "force the whole solution to expire and recompute",
+  "split_id": "D8-GH-SPLITB-3721",
+  "test": "extra::FamCensusEightyThreeSolutionRecompute",
+  "program": "grasshopper",
+  "op": "the typed model of canvas_doc_censuseightythree.h",
+  "statement": "Dino 8 provides Recompute (canvas command) as the canvas document command recompute of its document model: recompute adds 1 to the solution counter and gives every object that counter as its run mark, objects created later start at run mark 0, and it takes no argument; the text grammar, messages and limits are this model's own choice, pinned by the tests, and no statement about any other program.",
+  "corpus": "fam_censuseightythree_tests.cpp with data/fam_censuseightythree_data.h (gen_censuseightythree.py): 6 scripted command-line cases (accepted forms with the expected document or option text, refused forms with the expected messages and unchanged state, undo and redo scripts), each also saved and reloaded",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "result words, messages, saved and dumped texts, counts equal exactly; numbers are compared as the %.10g text of the oracle's value"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the command words of the row are in the model's command list"
+   },
+   {
+    "id": "c2",
+    "text": "the accepted forms give exactly the expected state text (and, for documents, selection and clipboard), numbers in the %.10g form, from the independent oracle"
+   },
+   {
+    "id": "c3",
+    "text": "every refused form gets the stated message and leaves the whole state unchanged (for load texts: the count of bad lines and an unchanged state)"
+   },
+   {
+    "id": "c4",
+    "text": "the saved text of every scripted state reloads to the same text and the reloaded model has no undo or redo history"
+   }
+  ],
+  "rest": "the reference application's own definition of this feature, equality of its results with the reference application's for the same input, its dialogs and hotkeys, its exact wording of messages, and its own limits on name length, parameter count and view count",
+  "notes": "P2 census83 2026-12-31: test extra::FamCensusEightyThreeSolutionRecompute in dino8-kernel/tests/extra/fam_censuseightythree_tests.cpp, tables from tools/xo/family_harness/gen_censuseightythree.py (an independent Python model written from the convention text: dictionaries and regular expressions, its own view-fit arithmetic); the claim is the typed model of canvas_doc_censuseightythree.h only, equality with the reference application is the open remainder row D8-GH-SPLITB-3721."
+ },
+ {
+  "id": "D8-GH-CENSUS-0085",
+  "base_name": "Wire Add",
+  "base_what": "shift-drag to attach extra wires",
+  "split_id": "D8-GH-SPLITB-3722",
+  "test": "extra::FamCensusEightyThreeWireAdd",
+  "program": "grasshopper",
+  "op": "the typed model of canvas_doc_censuseightythree.h",
+  "statement": "Dino 8 provides Wire Add (canvas command) as the canvas document command wire of its document model: wire joins two different existing objects in the order given, any number of wires may end at one object, both directions between two objects are separate wires, and a repeated wire, a wire from an object to itself and an unknown object are refused with a message; the text grammar, messages and limits are this model's own choice, pinned by the tests, and no statement about any other program.",
+  "corpus": "fam_censuseightythree_tests.cpp with data/fam_censuseightythree_data.h (gen_censuseightythree.py): 5 scripted command-line cases (accepted forms with the expected document or option text, refused forms with the expected messages and unchanged state, undo and redo scripts), each also saved and reloaded",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "result words, messages, saved and dumped texts, counts equal exactly; numbers are compared as the %.10g text of the oracle's value"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the command words of the row are in the model's command list"
+   },
+   {
+    "id": "c2",
+    "text": "the accepted forms give exactly the expected state text (and, for documents, selection and clipboard), numbers in the %.10g form, from the independent oracle"
+   },
+   {
+    "id": "c3",
+    "text": "every refused form gets the stated message and leaves the whole state unchanged (for load texts: the count of bad lines and an unchanged state)"
+   },
+   {
+    "id": "c4",
+    "text": "the saved text of every scripted state reloads to the same text and the reloaded model has no undo or redo history"
+   },
+   {
+    "id": "c5",
+    "text": "undo and redo walk the changes of the row's commands, a new change clears redo, and the selection keeps only objects that still exist"
+   }
+  ],
+  "rest": "the reference application's own definition of this feature, equality of its results with the reference application's for the same input, its dialogs and hotkeys, its exact wording of messages, and its own limits on name length, parameter count and view count",
+  "notes": "P2 census83 2026-12-31: test extra::FamCensusEightyThreeWireAdd in dino8-kernel/tests/extra/fam_censuseightythree_tests.cpp, tables from tools/xo/family_harness/gen_censuseightythree.py (an independent Python model written from the convention text: dictionaries and regular expressions, its own view-fit arithmetic); the claim is the typed model of canvas_doc_censuseightythree.h only, equality with the reference application is the open remainder row D8-GH-SPLITB-3722."
+ },
+ {
+  "id": "D8-GH-CENSUS-0086",
+  "base_name": "Wire Remove",
+  "base_what": "control-drag to detach a wire",
+  "split_id": "D8-GH-SPLITB-3723",
+  "test": "extra::FamCensusEightyThreeWireRemove",
+  "program": "grasshopper",
+  "op": "the typed model of canvas_doc_censuseightythree.h",
+  "statement": "Dino 8 provides Wire Remove (canvas command) as the canvas document command unwire of its document model: unwire removes exactly the named wire (a to b is not b to a), keeps the order of the others, and refuses a wire that does not exist with a message; the text grammar, messages and limits are this model's own choice, pinned by the tests, and no statement about any other program.",
+  "corpus": "fam_censuseightythree_tests.cpp with data/fam_censuseightythree_data.h (gen_censuseightythree.py): 5 scripted command-line cases (accepted forms with the expected document or option text, refused forms with the expected messages and unchanged state, undo and redo scripts), each also saved and reloaded",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "result words, messages, saved and dumped texts, counts equal exactly; numbers are compared as the %.10g text of the oracle's value"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the command words of the row are in the model's command list"
+   },
+   {
+    "id": "c2",
+    "text": "the accepted forms give exactly the expected state text (and, for documents, selection and clipboard), numbers in the %.10g form, from the independent oracle"
+   },
+   {
+    "id": "c3",
+    "text": "every refused form gets the stated message and leaves the whole state unchanged (for load texts: the count of bad lines and an unchanged state)"
+   },
+   {
+    "id": "c4",
+    "text": "the saved text of every scripted state reloads to the same text and the reloaded model has no undo or redo history"
+   },
+   {
+    "id": "c5",
+    "text": "undo and redo walk the changes of the row's commands, a new change clears redo, and the selection keeps only objects that still exist"
+   }
+  ],
+  "rest": "the reference application's own definition of this feature, equality of its results with the reference application's for the same input, its dialogs and hotkeys, its exact wording of messages, and its own limits on name length, parameter count and view count",
+  "notes": "P2 census83 2026-12-31: test extra::FamCensusEightyThreeWireRemove in dino8-kernel/tests/extra/fam_censuseightythree_tests.cpp, tables from tools/xo/family_harness/gen_censuseightythree.py (an independent Python model written from the convention text: dictionaries and regular expressions, its own view-fit arithmetic); the claim is the typed model of canvas_doc_censuseightythree.h only, equality with the reference application is the open remainder row D8-GH-SPLITB-3723."
+ },
+ {
+  "id": "D8-GH-CENSUS-0087",
+  "base_name": "Ungroup",
+  "base_what": "dissolve a group",
+  "split_id": "D8-GH-SPLITB-3724",
+  "test": "extra::FamCensusEightyThreeUngroup",
+  "program": "grasshopper",
+  "op": "the typed model of canvas_doc_censuseightythree.h",
+  "statement": "Dino 8 provides Ungroup (canvas command) as the canvas document command ungroup of its document model: group gives every listed object the group name (each object is in at most one group, the names are checked before anything changes), ungroup clears the group name of its members and keeps the objects, and unknown or repeated or reused names are refused with a message; the text grammar, messages and limits are this model's own choice, pinned by the tests, and no statement about any other program.",
+  "corpus": "fam_censuseightythree_tests.cpp with data/fam_censuseightythree_data.h (gen_censuseightythree.py): 6 scripted command-line cases (accepted forms with the expected document or option text, refused forms with the expected messages and unchanged state, undo and redo scripts), each also saved and reloaded",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "result words, messages, saved and dumped texts, counts equal exactly; numbers are compared as the %.10g text of the oracle's value"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the command words of the row are in the model's command list"
+   },
+   {
+    "id": "c2",
+    "text": "the accepted forms give exactly the expected state text (and, for documents, selection and clipboard), numbers in the %.10g form, from the independent oracle"
+   },
+   {
+    "id": "c3",
+    "text": "every refused form gets the stated message and leaves the whole state unchanged (for load texts: the count of bad lines and an unchanged state)"
+   },
+   {
+    "id": "c4",
+    "text": "the saved text of every scripted state reloads to the same text and the reloaded model has no undo or redo history"
+   },
+   {
+    "id": "c5",
+    "text": "undo and redo walk the changes of the row's commands, a new change clears redo, and the selection keeps only objects that still exist"
+   }
+  ],
+  "rest": "the reference application's own definition of this feature, equality of its results with the reference application's for the same input, its dialogs and hotkeys, its exact wording of messages, and its own limits on name length, parameter count and view count",
+  "notes": "P2 census83 2026-12-31: test extra::FamCensusEightyThreeUngroup in dino8-kernel/tests/extra/fam_censuseightythree_tests.cpp, tables from tools/xo/family_harness/gen_censuseightythree.py (an independent Python model written from the convention text: dictionaries and regular expressions, its own view-fit arithmetic); the claim is the typed model of canvas_doc_censuseightythree.h only, equality with the reference application is the open remainder row D8-GH-SPLITB-3724."
+ },
+ {
+  "id": "D8-GH-CENSUS-0112",
+  "base_name": "Value List Edit Items",
+  "base_what": "edit names and values",
+  "split_id": "D8-GH-SPLITB-3725",
+  "test": "extra::FamCensusEightyThreeValueListEditItems",
+  "program": "grasshopper",
+  "op": "the typed model of canvas_doc_censuseightythree.h",
+  "statement": "Dino 8 provides Value List Edit Items (canvas command) as the canvas document command vlist-edit of its document model: vlist-item appends an item (unique label, number value written in the %.10g form, at most 12 items) and vlist-edit replaces the label and value of the item at a whole-number position (a label may stay the same, not take another item's label), refusing a bad position, label, value or object kind with a message; the text grammar, messages and limits are this model's own choice, pinned by the tests, and no statement about any other program.",
+  "corpus": "fam_censuseightythree_tests.cpp with data/fam_censuseightythree_data.h (gen_censuseightythree.py): 7 scripted command-line cases (accepted forms with the expected document or option text, refused forms with the expected messages and unchanged state, undo and redo scripts), each also saved and reloaded",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "result words, messages, saved and dumped texts, counts equal exactly; numbers are compared as the %.10g text of the oracle's value"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the command words of the row are in the model's command list"
+   },
+   {
+    "id": "c2",
+    "text": "the accepted forms give exactly the expected state text (and, for documents, selection and clipboard), numbers in the %.10g form, from the independent oracle"
+   },
+   {
+    "id": "c3",
+    "text": "every refused form gets the stated message and leaves the whole state unchanged (for load texts: the count of bad lines and an unchanged state)"
+   },
+   {
+    "id": "c4",
+    "text": "the saved text of every scripted state reloads to the same text and the reloaded model has no undo or redo history"
+   },
+   {
+    "id": "c5",
+    "text": "undo and redo walk the changes of the row's commands, a new change clears redo, and the selection keeps only objects that still exist"
+   }
+  ],
+  "rest": "the reference application's own definition of this feature, equality of its results with the reference application's for the same input, its dialogs and hotkeys, its exact wording of messages, and its own limits on name length, parameter count and view count",
+  "notes": "P2 census83 2026-12-31: test extra::FamCensusEightyThreeValueListEditItems in dino8-kernel/tests/extra/fam_censuseightythree_tests.cpp, tables from tools/xo/family_harness/gen_censuseightythree.py (an independent Python model written from the convention text: dictionaries and regular expressions, its own view-fit arithmetic); the claim is the typed model of canvas_doc_censuseightythree.h only, equality with the reference application is the open remainder row D8-GH-SPLITB-3725."
+ },
+ {
+  "id": "D8-GH-CENSUS-0113",
+  "base_name": "Explode Cluster",
+  "base_what": "unpack cluster contents back to the canvas",
+  "split_id": "D8-GH-SPLITB-3726",
+  "test": "extra::FamCensusEightyThreeExplodeCluster",
+  "program": "grasshopper",
+  "op": "the typed model of canvas_doc_censuseightythree.h",
+  "statement": "Dino 8 provides Explode Cluster (canvas command) as the canvas document command explode of its document model: cluster replaces the listed plain nodes by one cluster object at the place of the first of them in the document, positioned at the mean of their coordinates and remembering them in the order listed, explode puts them back at their own positions in that order in place of the cluster and selects them, and non-nodes, grouped, repeated, unknown or name-clashing members and non-clusters are refused with a message; the text grammar, messages and limits are this model's own choice, pinned by the tests, and no statement about any other program.",
+  "corpus": "fam_censuseightythree_tests.cpp with data/fam_censuseightythree_data.h (gen_censuseightythree.py): 9 scripted command-line cases (accepted forms with the expected document or option text, refused forms with the expected messages and unchanged state, undo and redo scripts), each also saved and reloaded",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "result words, messages, saved and dumped texts, counts equal exactly; numbers are compared as the %.10g text of the oracle's value"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the command words of the row are in the model's command list"
+   },
+   {
+    "id": "c2",
+    "text": "the accepted forms give exactly the expected state text (and, for documents, selection and clipboard), numbers in the %.10g form, from the independent oracle"
+   },
+   {
+    "id": "c3",
+    "text": "every refused form gets the stated message and leaves the whole state unchanged (for load texts: the count of bad lines and an unchanged state)"
+   },
+   {
+    "id": "c4",
+    "text": "the saved text of every scripted state reloads to the same text and the reloaded model has no undo or redo history"
+   },
+   {
+    "id": "c5",
+    "text": "undo and redo walk the changes of the row's commands, a new change clears redo, and the selection keeps only objects that still exist"
+   }
+  ],
+  "rest": "the reference application's own definition of this feature, equality of its results with the reference application's for the same input, its dialogs and hotkeys, its exact wording of messages, and its own limits on name length, parameter count and view count",
+  "notes": "P2 census83 2026-12-31: test extra::FamCensusEightyThreeExplodeCluster in dino8-kernel/tests/extra/fam_censuseightythree_tests.cpp, tables from tools/xo/family_harness/gen_censuseightythree.py (an independent Python model written from the convention text: dictionaries and regular expressions, its own view-fit arithmetic); the claim is the typed model of canvas_doc_censuseightythree.h only, equality with the reference application is the open remainder row D8-GH-SPLITB-3726."
+ },
+ {
+  "id": "D8-GH-CENSUS-0125",
+  "base_name": "Hops Input Definition",
+  "base_what": "define Hops function inputs",
+  "split_id": "D8-GH-SPLITB-3727",
+  "test": "extra::FamCensusEightyThreeHopsInput",
+  "program": "grasshopper",
+  "op": "the typed model of canvas_doc_censuseightythree.h",
+  "statement": "Dino 8 provides Hops Input Definition (canvas command) as the canvas document command hops-input of its document model: hops-input adds a parameter (valid name unique over both sides of the component, a type of generic, number, integer, text, point, curve or boolean, default generic, and an access of item, list or tree, default item; at most 8 on each side) to a hops component, in order, and refuses an unknown component, another component kind, a bad name, a repeated name, an unknown type or access, a ninth parameter on the side or a wrong number of words with a message; the text grammar, messages and limits are this model's own choice, pinned by the tests, and no statement about any other program.",
+  "corpus": "fam_censuseightythree_tests.cpp with data/fam_censuseightythree_data.h (gen_censuseightythree.py): 7 scripted command-line cases (accepted forms with the expected document or option text, refused forms with the expected messages and unchanged state, undo and redo scripts), each also saved and reloaded",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "result words, messages, saved and dumped texts, counts equal exactly; numbers are compared as the %.10g text of the oracle's value"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the command words of the row are in the model's command list"
+   },
+   {
+    "id": "c2",
+    "text": "the accepted forms give exactly the expected state text (and, for documents, selection and clipboard), numbers in the %.10g form, from the independent oracle"
+   },
+   {
+    "id": "c3",
+    "text": "every refused form gets the stated message and leaves the whole state unchanged (for load texts: the count of bad lines and an unchanged state)"
+   },
+   {
+    "id": "c4",
+    "text": "the saved text of every scripted state reloads to the same text and the reloaded model has no undo or redo history"
+   },
+   {
+    "id": "c5",
+    "text": "undo and redo walk the changes of the row's commands, a new change clears redo, and the selection keeps only objects that still exist"
+   }
+  ],
+  "rest": "the reference application's own definition of this feature, equality of its results with the reference application's for the same input, its dialogs and hotkeys, its exact wording of messages, and its own limits on name length, parameter count and view count",
+  "notes": "P2 census83 2026-12-31: test extra::FamCensusEightyThreeHopsInput in dino8-kernel/tests/extra/fam_censuseightythree_tests.cpp, tables from tools/xo/family_harness/gen_censuseightythree.py (an independent Python model written from the convention text: dictionaries and regular expressions, its own view-fit arithmetic); the claim is the typed model of canvas_doc_censuseightythree.h only, equality with the reference application is the open remainder row D8-GH-SPLITB-3727."
+ },
+ {
+  "id": "D8-GH-CENSUS-0126",
+  "base_name": "Hops Output Definition",
+  "base_what": "define Hops function outputs",
+  "split_id": "D8-GH-SPLITB-3728",
+  "test": "extra::FamCensusEightyThreeHopsOutput",
+  "program": "grasshopper",
+  "op": "the typed model of canvas_doc_censuseightythree.h",
+  "statement": "Dino 8 provides Hops Output Definition (canvas command) as the canvas document command hops-output of its document model: hops-output adds a parameter (valid name unique over both sides of the component, a type of generic, number, integer, text, point, curve or boolean, default generic, and an access of item, list or tree, default item; at most 8 on each side) to a hops component, in order, and refuses an unknown component, another component kind, a bad name, a repeated name, an unknown type or access, a ninth parameter on the side or a wrong number of words with a message; the text grammar, messages and limits are this model's own choice, pinned by the tests, and no statement about any other program.",
+  "corpus": "fam_censuseightythree_tests.cpp with data/fam_censuseightythree_data.h (gen_censuseightythree.py): 7 scripted command-line cases (accepted forms with the expected document or option text, refused forms with the expected messages and unchanged state, undo and redo scripts), each also saved and reloaded",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "result words, messages, saved and dumped texts, counts equal exactly; numbers are compared as the %.10g text of the oracle's value"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the command words of the row are in the model's command list"
+   },
+   {
+    "id": "c2",
+    "text": "the accepted forms give exactly the expected state text (and, for documents, selection and clipboard), numbers in the %.10g form, from the independent oracle"
+   },
+   {
+    "id": "c3",
+    "text": "every refused form gets the stated message and leaves the whole state unchanged (for load texts: the count of bad lines and an unchanged state)"
+   },
+   {
+    "id": "c4",
+    "text": "the saved text of every scripted state reloads to the same text and the reloaded model has no undo or redo history"
+   },
+   {
+    "id": "c5",
+    "text": "undo and redo walk the changes of the row's commands, a new change clears redo, and the selection keeps only objects that still exist"
+   }
+  ],
+  "rest": "the reference application's own definition of this feature, equality of its results with the reference application's for the same input, its dialogs and hotkeys, its exact wording of messages, and its own limits on name length, parameter count and view count",
+  "notes": "P2 census83 2026-12-31: test extra::FamCensusEightyThreeHopsOutput in dino8-kernel/tests/extra/fam_censuseightythree_tests.cpp, tables from tools/xo/family_harness/gen_censuseightythree.py (an independent Python model written from the convention text: dictionaries and regular expressions, its own view-fit arithmetic); the claim is the typed model of canvas_doc_censuseightythree.h only, equality with the reference application is the open remainder row D8-GH-SPLITB-3728."
+ },
+ {
+  "id": "D8-GH-CENSUS-0127",
+  "base_name": "Script Add Input",
+  "base_what": "add an input parameter to a script component",
+  "split_id": "D8-GH-SPLITB-3729",
+  "test": "extra::FamCensusEightyThreeScriptAddInput",
+  "program": "grasshopper",
+  "op": "the typed model of canvas_doc_censuseightythree.h",
+  "statement": "Dino 8 provides Script Add Input (canvas command) as the canvas document command script-input of its document model: script-input adds a parameter (valid name unique over both sides of the component, a type of generic, number, integer, text, point, curve or boolean, default generic; at most 8 on each side) to a script component, in order, and refuses an unknown component, another component kind, a bad name, a repeated name, an unknown type, a ninth parameter on the side or a wrong number of words with a message; the text grammar, messages and limits are this model's own choice, pinned by the tests, and no statement about any other program.",
+  "corpus": "fam_censuseightythree_tests.cpp with data/fam_censuseightythree_data.h (gen_censuseightythree.py): 6 scripted command-line cases (accepted forms with the expected document or option text, refused forms with the expected messages and unchanged state, undo and redo scripts), each also saved and reloaded",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "result words, messages, saved and dumped texts, counts equal exactly; numbers are compared as the %.10g text of the oracle's value"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the command words of the row are in the model's command list"
+   },
+   {
+    "id": "c2",
+    "text": "the accepted forms give exactly the expected state text (and, for documents, selection and clipboard), numbers in the %.10g form, from the independent oracle"
+   },
+   {
+    "id": "c3",
+    "text": "every refused form gets the stated message and leaves the whole state unchanged (for load texts: the count of bad lines and an unchanged state)"
+   },
+   {
+    "id": "c4",
+    "text": "the saved text of every scripted state reloads to the same text and the reloaded model has no undo or redo history"
+   },
+   {
+    "id": "c5",
+    "text": "undo and redo walk the changes of the row's commands, a new change clears redo, and the selection keeps only objects that still exist"
+   }
+  ],
+  "rest": "the reference application's own definition of this feature, equality of its results with the reference application's for the same input, its dialogs and hotkeys, its exact wording of messages, and its own limits on name length, parameter count and view count",
+  "notes": "P2 census83 2026-12-31: test extra::FamCensusEightyThreeScriptAddInput in dino8-kernel/tests/extra/fam_censuseightythree_tests.cpp, tables from tools/xo/family_harness/gen_censuseightythree.py (an independent Python model written from the convention text: dictionaries and regular expressions, its own view-fit arithmetic); the claim is the typed model of canvas_doc_censuseightythree.h only, equality with the reference application is the open remainder row D8-GH-SPLITB-3729."
+ },
+ {
+  "id": "D8-GH-CENSUS-0128",
+  "base_name": "Script Add Output",
+  "base_what": "add an output parameter to a script component",
+  "split_id": "D8-GH-SPLITB-3730",
+  "test": "extra::FamCensusEightyThreeScriptAddOutput",
+  "program": "grasshopper",
+  "op": "the typed model of canvas_doc_censuseightythree.h",
+  "statement": "Dino 8 provides Script Add Output (canvas command) as the canvas document command script-output of its document model: script-output adds a parameter (valid name unique over both sides of the component, a type of generic, number, integer, text, point, curve or boolean, default generic; at most 8 on each side) to a script component, in order, and refuses an unknown component, another component kind, a bad name, a repeated name, an unknown type, a ninth parameter on the side or a wrong number of words with a message; the text grammar, messages and limits are this model's own choice, pinned by the tests, and no statement about any other program.",
+  "corpus": "fam_censuseightythree_tests.cpp with data/fam_censuseightythree_data.h (gen_censuseightythree.py): 6 scripted command-line cases (accepted forms with the expected document or option text, refused forms with the expected messages and unchanged state, undo and redo scripts), each also saved and reloaded",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "result words, messages, saved and dumped texts, counts equal exactly; numbers are compared as the %.10g text of the oracle's value"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the command words of the row are in the model's command list"
+   },
+   {
+    "id": "c2",
+    "text": "the accepted forms give exactly the expected state text (and, for documents, selection and clipboard), numbers in the %.10g form, from the independent oracle"
+   },
+   {
+    "id": "c3",
+    "text": "every refused form gets the stated message and leaves the whole state unchanged (for load texts: the count of bad lines and an unchanged state)"
+   },
+   {
+    "id": "c4",
+    "text": "the saved text of every scripted state reloads to the same text and the reloaded model has no undo or redo history"
+   },
+   {
+    "id": "c5",
+    "text": "undo and redo walk the changes of the row's commands, a new change clears redo, and the selection keeps only objects that still exist"
+   }
+  ],
+  "rest": "the reference application's own definition of this feature, equality of its results with the reference application's for the same input, its dialogs and hotkeys, its exact wording of messages, and its own limits on name length, parameter count and view count",
+  "notes": "P2 census83 2026-12-31: test extra::FamCensusEightyThreeScriptAddOutput in dino8-kernel/tests/extra/fam_censuseightythree_tests.cpp, tables from tools/xo/family_harness/gen_censuseightythree.py (an independent Python model written from the convention text: dictionaries and regular expressions, its own view-fit arithmetic); the claim is the typed model of canvas_doc_censuseightythree.h only, equality with the reference application is the open remainder row D8-GH-SPLITB-3730."
+ },
+ {
+  "id": "D8-RHINO-CENSUS-0163",
+  "base_name": "Rhino.ApplicationSettings",
+  "base_what": "namespace for application settings",
+  "split_id": "D8-RHINO-SPLITB-3731",
+  "test": "extra::FamCensusEightyThreeApplicationSettings",
+  "program": "rhino",
+  "op": "the typed model of canvas_doc_censuseightythree.h",
+  "statement": "Dino 8 provides the Rhino.ApplicationSettings item (namespace for application settings) as a typed option object of its option model: the preset application fills an empty option set with the options AutosaveMinutes, UndoSteps, Language, ShowGrid, BackgroundColour, each with its own kind, default and limits (the table in the generator), whose values accept the declared range edges and words and refuse the values just outside them and wrong shapes with a message that starts with the option name, with pick, reset, undo and redo as for any option; the text grammar, messages and limits are this model's own choice, pinned by the tests, and no statement about any other program.",
+  "corpus": "fam_censuseightythree_tests.cpp with data/fam_censuseightythree_data.h (gen_censuseightythree.py): 8 scripted command-line cases (accepted forms with the expected document or option text, refused forms with the expected messages and unchanged state, undo and redo scripts), each also saved and reloaded",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "result words, messages, saved and dumped texts, counts equal exactly; numbers are compared as the %.10g text of the oracle's value"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the command words of the row are in the model's command list"
+   },
+   {
+    "id": "c2",
+    "text": "the accepted forms give exactly the expected state text (and, for documents, selection and clipboard), numbers in the %.10g form, from the independent oracle"
+   },
+   {
+    "id": "c3",
+    "text": "every refused form gets the stated message and leaves the whole state unchanged (for load texts: the count of bad lines and an unchanged state)"
+   },
+   {
+    "id": "c4",
+    "text": "the saved text of every scripted state reloads to the same text and the reloaded model has no undo or redo history"
+   },
+   {
+    "id": "c5",
+    "text": "undo and redo walk the changes of the row's commands, a new change clears redo, and the selection keeps only objects that still exist"
+   }
+  ],
+  "rest": "the reference application's own definition of this feature, equality of its results with the reference application's for the same input, its dialogs and hotkeys, its exact wording of messages, and its own limits on name length, parameter count and view count",
+  "notes": "P2 census83 2026-12-31: test extra::FamCensusEightyThreeApplicationSettings in dino8-kernel/tests/extra/fam_censuseightythree_tests.cpp, tables from tools/xo/family_harness/gen_censuseightythree.py (an independent Python model written from the convention text: dictionaries and regular expressions, its own view-fit arithmetic); the claim is the typed model of canvas_doc_censuseightythree.h only, equality with the reference application is the open remainder row D8-RHINO-SPLITB-3731."
+ },
+ {
+  "id": "D8-RHINO-CENSUS-0196",
+  "base_name": "MeshingParameters",
+  "base_what": "parameters controlling mesh generation",
+  "split_id": "D8-RHINO-SPLITB-3732",
+  "test": "extra::FamCensusEightyThreeMeshingParameters",
+  "program": "rhino",
+  "op": "the typed model of canvas_doc_censuseightythree.h",
+  "statement": "Dino 8 provides the MeshingParameters item (parameters controlling mesh generation) as a typed option object of its option model: the preset meshing fills an empty option set with the options Density, MinimumEdgeLength, MaximumAngle, RefineMesh, SimplePlanes, GridAspectRatio, each with its own kind, default and limits (the table in the generator), whose values accept the declared range edges and words and refuse the values just outside them and wrong shapes with a message that starts with the option name, with pick, reset, undo and redo as for any option; the text grammar, messages and limits are this model's own choice, pinned by the tests, and no statement about any other program.",
+  "corpus": "fam_censuseightythree_tests.cpp with data/fam_censuseightythree_data.h (gen_censuseightythree.py): 8 scripted command-line cases (accepted forms with the expected document or option text, refused forms with the expected messages and unchanged state, undo and redo scripts), each also saved and reloaded",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "result words, messages, saved and dumped texts, counts equal exactly; numbers are compared as the %.10g text of the oracle's value"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the command words of the row are in the model's command list"
+   },
+   {
+    "id": "c2",
+    "text": "the accepted forms give exactly the expected state text (and, for documents, selection and clipboard), numbers in the %.10g form, from the independent oracle"
+   },
+   {
+    "id": "c3",
+    "text": "every refused form gets the stated message and leaves the whole state unchanged (for load texts: the count of bad lines and an unchanged state)"
+   },
+   {
+    "id": "c4",
+    "text": "the saved text of every scripted state reloads to the same text and the reloaded model has no undo or redo history"
+   },
+   {
+    "id": "c5",
+    "text": "undo and redo walk the changes of the row's commands, a new change clears redo, and the selection keeps only objects that still exist"
+   }
+  ],
+  "rest": "the reference application's own definition of this feature, equality of its results with the reference application's for the same input, its dialogs and hotkeys, its exact wording of messages, and its own limits on name length, parameter count and view count",
+  "notes": "P2 census83 2026-12-31: test extra::FamCensusEightyThreeMeshingParameters in dino8-kernel/tests/extra/fam_censuseightythree_tests.cpp, tables from tools/xo/family_harness/gen_censuseightythree.py (an independent Python model written from the convention text: dictionaries and regular expressions, its own view-fit arithmetic); the claim is the typed model of canvas_doc_censuseightythree.h only, equality with the reference application is the open remainder row D8-RHINO-SPLITB-3732."
+ },
+ {
+  "id": "D8-RHINO-CENSUS-0208",
+  "base_name": "SubDDisplayParameters",
+  "base_what": "display settings for SubD",
+  "split_id": "D8-RHINO-SPLITB-3733",
+  "test": "extra::FamCensusEightyThreeSubDDisplayParameters",
+  "program": "rhino",
+  "op": "the typed model of canvas_doc_censuseightythree.h",
+  "statement": "Dino 8 provides the SubDDisplayParameters item (display settings for SubD) as a typed option object of its option model: the preset subd fills an empty option set with the options Level, Smooth, ShowControlNet, Style, each with its own kind, default and limits (the table in the generator), whose values accept the declared range edges and words and refuse the values just outside them and wrong shapes with a message that starts with the option name, with pick, reset, undo and redo as for any option; the text grammar, messages and limits are this model's own choice, pinned by the tests, and no statement about any other program.",
+  "corpus": "fam_censuseightythree_tests.cpp with data/fam_censuseightythree_data.h (gen_censuseightythree.py): 8 scripted command-line cases (accepted forms with the expected document or option text, refused forms with the expected messages and unchanged state, undo and redo scripts), each also saved and reloaded",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "result words, messages, saved and dumped texts, counts equal exactly; numbers are compared as the %.10g text of the oracle's value"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the command words of the row are in the model's command list"
+   },
+   {
+    "id": "c2",
+    "text": "the accepted forms give exactly the expected state text (and, for documents, selection and clipboard), numbers in the %.10g form, from the independent oracle"
+   },
+   {
+    "id": "c3",
+    "text": "every refused form gets the stated message and leaves the whole state unchanged (for load texts: the count of bad lines and an unchanged state)"
+   },
+   {
+    "id": "c4",
+    "text": "the saved text of every scripted state reloads to the same text and the reloaded model has no undo or redo history"
+   },
+   {
+    "id": "c5",
+    "text": "undo and redo walk the changes of the row's commands, a new change clears redo, and the selection keeps only objects that still exist"
+   }
+  ],
+  "rest": "the reference application's own definition of this feature, equality of its results with the reference application's for the same input, its dialogs and hotkeys, its exact wording of messages, and its own limits on name length, parameter count and view count",
+  "notes": "P2 census83 2026-12-31: test extra::FamCensusEightyThreeSubDDisplayParameters in dino8-kernel/tests/extra/fam_censuseightythree_tests.cpp, tables from tools/xo/family_harness/gen_censuseightythree.py (an independent Python model written from the convention text: dictionaries and regular expressions, its own view-fit arithmetic); the claim is the typed model of canvas_doc_censuseightythree.h only, equality with the reference application is the open remainder row D8-RHINO-SPLITB-3733."
+ },
+ {
+  "id": "D8-RHINO-CENSUS-0295",
+  "base_name": "GetOption",
+  "base_what": "class that prompts for options",
+  "split_id": "D8-RHINO-SPLITB-3734",
+  "test": "extra::FamCensusEightyThreeGetOption",
+  "program": "rhino",
+  "op": "the typed model of canvas_doc_censuseightythree.h",
+  "statement": "Dino 8 provides the GetOption item (class that prompts for options) as a typed option object of its option model: an option set holds up to 12 options in declaration order with unique names (a capital letter then up to 23 letters and digits, compared without letter case), of the kinds switch, whole number, decimal number, colour and word of a list of 2 to 8 words, set and pick change one value with the rules of its kind, pick records the last option picked, reset puts every default back in one undo step, undo and redo walk the value changes, and a definition or value that breaks the rules is refused with a message and changes nothing; the text grammar, messages and limits are this model's own choice, pinned by the tests, and no statement about any other program.",
+  "corpus": "fam_censuseightythree_tests.cpp with data/fam_censuseightythree_data.h (gen_censuseightythree.py): 9 scripted command-line cases (accepted forms with the expected document or option text, refused forms with the expected messages and unchanged state, undo and redo scripts), 10 load texts with their bad-line counts, each also saved and reloaded",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "result words, messages, saved and dumped texts, counts equal exactly; numbers are compared as the %.10g text of the oracle's value"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the command words of the row are in the model's command list"
+   },
+   {
+    "id": "c2",
+    "text": "the accepted forms give exactly the expected state text (and, for documents, selection and clipboard), numbers in the %.10g form, from the independent oracle"
+   },
+   {
+    "id": "c3",
+    "text": "every refused form gets the stated message and leaves the whole state unchanged (for load texts: the count of bad lines and an unchanged state)"
+   },
+   {
+    "id": "c4",
+    "text": "the saved text of every scripted state reloads to the same text and the reloaded model has no undo or redo history"
+   },
+   {
+    "id": "c5",
+    "text": "undo and redo walk the changes of the row's commands, a new change clears redo, and the selection keeps only objects that still exist"
+   }
+  ],
+  "rest": "the reference application's own definition of this feature, equality of its results with the reference application's for the same input, its dialogs and hotkeys, its exact wording of messages, and its own limits on name length, parameter count and view count",
+  "notes": "P2 census83 2026-12-31: test extra::FamCensusEightyThreeGetOption in dino8-kernel/tests/extra/fam_censuseightythree_tests.cpp, tables from tools/xo/family_harness/gen_censuseightythree.py (an independent Python model written from the convention text: dictionaries and regular expressions, its own view-fit arithmetic); the claim is the typed model of canvas_doc_censuseightythree.h only, equality with the reference application is the open remainder row D8-RHINO-SPLITB-3734."
+ },
+ {
+  "id": "D8-RHINO-CENSUS-0297",
+  "base_name": "OptionToggle",
+  "base_what": "toggle option",
+  "split_id": "D8-RHINO-SPLITB-3735",
+  "test": "extra::FamCensusEightyThreeOptionToggle",
+  "program": "rhino",
+  "op": "the typed model of canvas_doc_censuseightythree.h",
+  "statement": "Dino 8 provides the OptionToggle item (toggle option) as a typed option object of its option model: a switch option is defined with a name and a default of on or off (also true, false, 1, 0 in any letter case), set accepts the same words and stores on or off, pick without a value flips it and with a value sets it, and any other word is refused with a message that starts with the option name; the text grammar, messages and limits are this model's own choice, pinned by the tests, and no statement about any other program.",
+  "corpus": "fam_censuseightythree_tests.cpp with data/fam_censuseightythree_data.h (gen_censuseightythree.py): 6 scripted command-line cases (accepted forms with the expected document or option text, refused forms with the expected messages and unchanged state, undo and redo scripts), each also saved and reloaded",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "result words, messages, saved and dumped texts, counts equal exactly; numbers are compared as the %.10g text of the oracle's value"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the command words of the row are in the model's command list"
+   },
+   {
+    "id": "c2",
+    "text": "the accepted forms give exactly the expected state text (and, for documents, selection and clipboard), numbers in the %.10g form, from the independent oracle"
+   },
+   {
+    "id": "c3",
+    "text": "every refused form gets the stated message and leaves the whole state unchanged (for load texts: the count of bad lines and an unchanged state)"
+   },
+   {
+    "id": "c4",
+    "text": "the saved text of every scripted state reloads to the same text and the reloaded model has no undo or redo history"
+   },
+   {
+    "id": "c5",
+    "text": "undo and redo walk the changes of the row's commands, a new change clears redo, and the selection keeps only objects that still exist"
+   }
+  ],
+  "rest": "the reference application's own definition of this feature, equality of its results with the reference application's for the same input, its dialogs and hotkeys, its exact wording of messages, and its own limits on name length, parameter count and view count",
+  "notes": "P2 census83 2026-12-31: test extra::FamCensusEightyThreeOptionToggle in dino8-kernel/tests/extra/fam_censuseightythree_tests.cpp, tables from tools/xo/family_harness/gen_censuseightythree.py (an independent Python model written from the convention text: dictionaries and regular expressions, its own view-fit arithmetic); the claim is the typed model of canvas_doc_censuseightythree.h only, equality with the reference application is the open remainder row D8-RHINO-SPLITB-3735."
+ },
+ {
+  "id": "D8-RHINO-CENSUS-0298",
+  "base_name": "OptionDouble",
+  "base_what": "numeric option",
+  "split_id": "D8-RHINO-SPLITB-3736",
+  "test": "extra::FamCensusEightyThreeOptionDouble",
+  "program": "rhino",
+  "op": "the typed model of canvas_doc_censuseightythree.h",
+  "statement": "Dino 8 provides the OptionDouble item (numeric option) as a typed option object of its option model: a decimal option is defined with a name, a default and inclusive limits (number form, limits in order, default inside), set accepts a number inside the limits and stores it in the %.10g form, pick needs a value, and a number outside the limits or a text that is not a number is refused with a message that starts with the option name; the text grammar, messages and limits are this model's own choice, pinned by the tests, and no statement about any other program.",
+  "corpus": "fam_censuseightythree_tests.cpp with data/fam_censuseightythree_data.h (gen_censuseightythree.py): 8 scripted command-line cases (accepted forms with the expected document or option text, refused forms with the expected messages and unchanged state, undo and redo scripts), each also saved and reloaded",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "result words, messages, saved and dumped texts, counts equal exactly; numbers are compared as the %.10g text of the oracle's value"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the command words of the row are in the model's command list"
+   },
+   {
+    "id": "c2",
+    "text": "the accepted forms give exactly the expected state text (and, for documents, selection and clipboard), numbers in the %.10g form, from the independent oracle"
+   },
+   {
+    "id": "c3",
+    "text": "every refused form gets the stated message and leaves the whole state unchanged (for load texts: the count of bad lines and an unchanged state)"
+   },
+   {
+    "id": "c4",
+    "text": "the saved text of every scripted state reloads to the same text and the reloaded model has no undo or redo history"
+   },
+   {
+    "id": "c5",
+    "text": "undo and redo walk the changes of the row's commands, a new change clears redo, and the selection keeps only objects that still exist"
+   }
+  ],
+  "rest": "the reference application's own definition of this feature, equality of its results with the reference application's for the same input, its dialogs and hotkeys, its exact wording of messages, and its own limits on name length, parameter count and view count",
+  "notes": "P2 census83 2026-12-31: test extra::FamCensusEightyThreeOptionDouble in dino8-kernel/tests/extra/fam_censuseightythree_tests.cpp, tables from tools/xo/family_harness/gen_censuseightythree.py (an independent Python model written from the convention text: dictionaries and regular expressions, its own view-fit arithmetic); the claim is the typed model of canvas_doc_censuseightythree.h only, equality with the reference application is the open remainder row D8-RHINO-SPLITB-3736."
+ },
+ {
+  "id": "D8-RHINO-CENSUS-0299",
+  "base_name": "OptionInteger",
+  "base_what": "integer option",
+  "split_id": "D8-RHINO-SPLITB-3737",
+  "test": "extra::FamCensusEightyThreeOptionInteger",
+  "program": "rhino",
+  "op": "the typed model of canvas_doc_censuseightythree.h",
+  "statement": "Dino 8 provides the OptionInteger item (integer option) as a typed option object of its option model: a whole-number option is defined with a name, a default and inclusive limits, set accepts an optional sign and 1 to 9 digits inside the limits and stores the canonical number, pick needs a value, and a larger digit count, a fraction, any other text or a value outside the limits is refused with a message that starts with the option name; the text grammar, messages and limits are this model's own choice, pinned by the tests, and no statement about any other program.",
+  "corpus": "fam_censuseightythree_tests.cpp with data/fam_censuseightythree_data.h (gen_censuseightythree.py): 9 scripted command-line cases (accepted forms with the expected document or option text, refused forms with the expected messages and unchanged state, undo and redo scripts), each also saved and reloaded",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "result words, messages, saved and dumped texts, counts equal exactly; numbers are compared as the %.10g text of the oracle's value"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the command words of the row are in the model's command list"
+   },
+   {
+    "id": "c2",
+    "text": "the accepted forms give exactly the expected state text (and, for documents, selection and clipboard), numbers in the %.10g form, from the independent oracle"
+   },
+   {
+    "id": "c3",
+    "text": "every refused form gets the stated message and leaves the whole state unchanged (for load texts: the count of bad lines and an unchanged state)"
+   },
+   {
+    "id": "c4",
+    "text": "the saved text of every scripted state reloads to the same text and the reloaded model has no undo or redo history"
+   },
+   {
+    "id": "c5",
+    "text": "undo and redo walk the changes of the row's commands, a new change clears redo, and the selection keeps only objects that still exist"
+   }
+  ],
+  "rest": "the reference application's own definition of this feature, equality of its results with the reference application's for the same input, its dialogs and hotkeys, its exact wording of messages, and its own limits on name length, parameter count and view count",
+  "notes": "P2 census83 2026-12-31: test extra::FamCensusEightyThreeOptionInteger in dino8-kernel/tests/extra/fam_censuseightythree_tests.cpp, tables from tools/xo/family_harness/gen_censuseightythree.py (an independent Python model written from the convention text: dictionaries and regular expressions, its own view-fit arithmetic); the claim is the typed model of canvas_doc_censuseightythree.h only, equality with the reference application is the open remainder row D8-RHINO-SPLITB-3737."
+ },
+ {
+  "id": "D8-RHINO-CENSUS-0300",
+  "base_name": "OptionColor",
+  "base_what": "colour option",
+  "split_id": "D8-RHINO-SPLITB-3738",
+  "test": "extra::FamCensusEightyThreeOptionColor",
+  "program": "rhino",
+  "op": "the typed model of canvas_doc_censuseightythree.h",
+  "statement": "Dino 8 provides the OptionColor item (colour option) as a typed option object of its option model: a colour option is defined with a name and a default of six hexadecimal digits with an optional leading #, set accepts the same form and stores # followed by six upper-case digits, pick needs a value, and any other text is refused with a message that starts with the option name; the text grammar, messages and limits are this model's own choice, pinned by the tests, and no statement about any other program.",
+  "corpus": "fam_censuseightythree_tests.cpp with data/fam_censuseightythree_data.h (gen_censuseightythree.py): 7 scripted command-line cases (accepted forms with the expected document or option text, refused forms with the expected messages and unchanged state, undo and redo scripts), each also saved and reloaded",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "result words, messages, saved and dumped texts, counts equal exactly; numbers are compared as the %.10g text of the oracle's value"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the command words of the row are in the model's command list"
+   },
+   {
+    "id": "c2",
+    "text": "the accepted forms give exactly the expected state text (and, for documents, selection and clipboard), numbers in the %.10g form, from the independent oracle"
+   },
+   {
+    "id": "c3",
+    "text": "every refused form gets the stated message and leaves the whole state unchanged (for load texts: the count of bad lines and an unchanged state)"
+   },
+   {
+    "id": "c4",
+    "text": "the saved text of every scripted state reloads to the same text and the reloaded model has no undo or redo history"
+   },
+   {
+    "id": "c5",
+    "text": "undo and redo walk the changes of the row's commands, a new change clears redo, and the selection keeps only objects that still exist"
+   }
+  ],
+  "rest": "the reference application's own definition of this feature, equality of its results with the reference application's for the same input, its dialogs and hotkeys, its exact wording of messages, and its own limits on name length, parameter count and view count",
+  "notes": "P2 census83 2026-12-31: test extra::FamCensusEightyThreeOptionColor in dino8-kernel/tests/extra/fam_censuseightythree_tests.cpp, tables from tools/xo/family_harness/gen_censuseightythree.py (an independent Python model written from the convention text: dictionaries and regular expressions, its own view-fit arithmetic); the claim is the typed model of canvas_doc_censuseightythree.h only, equality with the reference application is the open remainder row D8-RHINO-SPLITB-3738."
+ },
+ {
+  "id": "D8-RHINO-CENSUS-0320",
+  "base_name": "File3dmWriteOptions",
+  "base_what": "options for writing 3dm",
+  "split_id": "D8-RHINO-SPLITB-3739",
+  "test": "extra::FamCensusEightyThreeFile3dmWriteOptions",
+  "program": "rhino",
+  "op": "the typed model of canvas_doc_censuseightythree.h",
+  "statement": "Dino 8 provides the File3dmWriteOptions item (options for writing 3dm) as a typed option object of its option model: the preset write3d fills an empty option set with the options Version, SaveSmall, SaveTextures, SaveNotes, each with its own kind, default and limits (the table in the generator), whose values accept the declared range edges and words and refuse the values just outside them and wrong shapes with a message that starts with the option name, with pick, reset, undo and redo as for any option; the text grammar, messages and limits are this model's own choice, pinned by the tests, and no statement about any other program.",
+  "corpus": "fam_censuseightythree_tests.cpp with data/fam_censuseightythree_data.h (gen_censuseightythree.py): 8 scripted command-line cases (accepted forms with the expected document or option text, refused forms with the expected messages and unchanged state, undo and redo scripts), each also saved and reloaded",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "result words, messages, saved and dumped texts, counts equal exactly; numbers are compared as the %.10g text of the oracle's value"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the command words of the row are in the model's command list"
+   },
+   {
+    "id": "c2",
+    "text": "the accepted forms give exactly the expected state text (and, for documents, selection and clipboard), numbers in the %.10g form, from the independent oracle"
+   },
+   {
+    "id": "c3",
+    "text": "every refused form gets the stated message and leaves the whole state unchanged (for load texts: the count of bad lines and an unchanged state)"
+   },
+   {
+    "id": "c4",
+    "text": "the saved text of every scripted state reloads to the same text and the reloaded model has no undo or redo history"
+   },
+   {
+    "id": "c5",
+    "text": "undo and redo walk the changes of the row's commands, a new change clears redo, and the selection keeps only objects that still exist"
+   }
+  ],
+  "rest": "the reference application's own definition of this feature, equality of its results with the reference application's for the same input, its dialogs and hotkeys, its exact wording of messages, and its own limits on name length, parameter count and view count",
+  "notes": "P2 census83 2026-12-31: test extra::FamCensusEightyThreeFile3dmWriteOptions in dino8-kernel/tests/extra/fam_censuseightythree_tests.cpp, tables from tools/xo/family_harness/gen_censuseightythree.py (an independent Python model written from the convention text: dictionaries and regular expressions, its own view-fit arithmetic); the claim is the typed model of canvas_doc_censuseightythree.h only, equality with the reference application is the open remainder row D8-RHINO-SPLITB-3739."
+ },
+ {
+  "id": "D8-RHINO-CENSUS-0321",
+  "base_name": "FileReadOptions",
+  "base_what": "options for reading files",
+  "split_id": "D8-RHINO-SPLITB-3740",
+  "test": "extra::FamCensusEightyThreeFileReadOptions",
+  "program": "rhino",
+  "op": "the typed model of canvas_doc_censuseightythree.h",
+  "statement": "Dino 8 provides the FileReadOptions item (options for reading files) as a typed option object of its option model: the preset read fills an empty option set with the options ImportMode, UpdateLayers, ReadViews, UnitScale, each with its own kind, default and limits (the table in the generator), whose values accept the declared range edges and words and refuse the values just outside them and wrong shapes with a message that starts with the option name, with pick, reset, undo and redo as for any option; the text grammar, messages and limits are this model's own choice, pinned by the tests, and no statement about any other program.",
+  "corpus": "fam_censuseightythree_tests.cpp with data/fam_censuseightythree_data.h (gen_censuseightythree.py): 8 scripted command-line cases (accepted forms with the expected document or option text, refused forms with the expected messages and unchanged state, undo and redo scripts), each also saved and reloaded",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "result words, messages, saved and dumped texts, counts equal exactly; numbers are compared as the %.10g text of the oracle's value"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the command words of the row are in the model's command list"
+   },
+   {
+    "id": "c2",
+    "text": "the accepted forms give exactly the expected state text (and, for documents, selection and clipboard), numbers in the %.10g form, from the independent oracle"
+   },
+   {
+    "id": "c3",
+    "text": "every refused form gets the stated message and leaves the whole state unchanged (for load texts: the count of bad lines and an unchanged state)"
+   },
+   {
+    "id": "c4",
+    "text": "the saved text of every scripted state reloads to the same text and the reloaded model has no undo or redo history"
+   },
+   {
+    "id": "c5",
+    "text": "undo and redo walk the changes of the row's commands, a new change clears redo, and the selection keeps only objects that still exist"
+   }
+  ],
+  "rest": "the reference application's own definition of this feature, equality of its results with the reference application's for the same input, its dialogs and hotkeys, its exact wording of messages, and its own limits on name length, parameter count and view count",
+  "notes": "P2 census83 2026-12-31: test extra::FamCensusEightyThreeFileReadOptions in dino8-kernel/tests/extra/fam_censuseightythree_tests.cpp, tables from tools/xo/family_harness/gen_censuseightythree.py (an independent Python model written from the convention text: dictionaries and regular expressions, its own view-fit arithmetic); the claim is the typed model of canvas_doc_censuseightythree.h only, equality with the reference application is the open remainder row D8-RHINO-SPLITB-3740."
+ },
+ {
+  "id": "D8-RHINO-CENSUS-0322",
+  "base_name": "FileWriteOptions",
+  "base_what": "options for writing files",
+  "split_id": "D8-RHINO-SPLITB-3741",
+  "test": "extra::FamCensusEightyThreeFileWriteOptions",
+  "program": "rhino",
+  "op": "the typed model of canvas_doc_censuseightythree.h",
+  "statement": "Dino 8 provides the FileWriteOptions item (options for writing files) as a typed option object of its option model: the preset write fills an empty option set with the options SelectedOnly, Compress, Precision, Format, each with its own kind, default and limits (the table in the generator), whose values accept the declared range edges and words and refuse the values just outside them and wrong shapes with a message that starts with the option name, with pick, reset, undo and redo as for any option; the text grammar, messages and limits are this model's own choice, pinned by the tests, and no statement about any other program.",
+  "corpus": "fam_censuseightythree_tests.cpp with data/fam_censuseightythree_data.h (gen_censuseightythree.py): 8 scripted command-line cases (accepted forms with the expected document or option text, refused forms with the expected messages and unchanged state, undo and redo scripts), each also saved and reloaded",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "result words, messages, saved and dumped texts, counts equal exactly; numbers are compared as the %.10g text of the oracle's value"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the command words of the row are in the model's command list"
+   },
+   {
+    "id": "c2",
+    "text": "the accepted forms give exactly the expected state text (and, for documents, selection and clipboard), numbers in the %.10g form, from the independent oracle"
+   },
+   {
+    "id": "c3",
+    "text": "every refused form gets the stated message and leaves the whole state unchanged (for load texts: the count of bad lines and an unchanged state)"
+   },
+   {
+    "id": "c4",
+    "text": "the saved text of every scripted state reloads to the same text and the reloaded model has no undo or redo history"
+   },
+   {
+    "id": "c5",
+    "text": "undo and redo walk the changes of the row's commands, a new change clears redo, and the selection keeps only objects that still exist"
+   }
+  ],
+  "rest": "the reference application's own definition of this feature, equality of its results with the reference application's for the same input, its dialogs and hotkeys, its exact wording of messages, and its own limits on name length, parameter count and view count",
+  "notes": "P2 census83 2026-12-31: test extra::FamCensusEightyThreeFileWriteOptions in dino8-kernel/tests/extra/fam_censuseightythree_tests.cpp, tables from tools/xo/family_harness/gen_censuseightythree.py (an independent Python model written from the convention text: dictionaries and regular expressions, its own view-fit arithmetic); the claim is the typed model of canvas_doc_censuseightythree.h only, equality with the reference application is the open remainder row D8-RHINO-SPLITB-3741."
+ }
+]
