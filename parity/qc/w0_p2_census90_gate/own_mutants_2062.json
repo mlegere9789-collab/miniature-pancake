@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/render_quality_settings_census90.h",
+"line": 77,
+"original": "MkSwitch(\"render.metadata_display\", false),",
+"mutated": "MkSwitch(\"render.metadata_display\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_quality_settings_census90.h",
+"line": 77,
+"original": "MkSwitch(\"render.metadata_display\", false),",
+"mutated": "MkSwitch(\"render.metadata_displayx\", false),",
+"status": "killed",
+"round": "key renamed"
+}
+]

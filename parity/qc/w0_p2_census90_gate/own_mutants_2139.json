@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/render_quality_settings_census90.h",
+"line": 85,
+"original": "MkSwitch(\"render.light_linking\", false),",
+"mutated": "MkSwitch(\"render.light_linking\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_quality_settings_census90.h",
+"line": 85,
+"original": "MkSwitch(\"render.light_linking\", false),",
+"mutated": "MkSwitch(\"render.light_linkingx\", false),",
+"status": "killed",
+"round": "key renamed"
+}
+]

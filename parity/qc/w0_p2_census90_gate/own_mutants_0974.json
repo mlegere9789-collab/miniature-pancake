@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/render_quality_settings_census90.h",
+"line": 33,
+"original": "MkSwitch(\"render.object.visibility_holdout\", false),",
+"mutated": "MkSwitch(\"render.object.visibility_holdout\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_quality_settings_census90.h",
+"line": 33,
+"original": "MkSwitch(\"render.object.visibility_holdout\", false),",
+"mutated": "MkSwitch(\"render.object.visibility_holdoutx\", false),",
+"status": "killed",
+"round": "key renamed"
+}
+]

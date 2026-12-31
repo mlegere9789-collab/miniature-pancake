@@ -1,0 +1,34 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/render_quality_settings_census90.h",
+"line": 31,
+"original": "MkChoice(\"render.bake.multires_kind\", {\"displacement\", \"normals\"}, \"normals\"),",
+"mutated": "MkChoice(\"render.bake.multires_kind\", {\"displacement\", \"normals\"}, \"displacement\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_quality_settings_census90.h",
+"line": 31,
+"original": "MkChoice(\"render.bake.multires_kind\", {\"displacement\", \"normals\"}, \"normals\"),",
+"mutated": "MkChoice(\"render.bake.multires_kindx\", {\"displacement\", \"normals\"}, \"normals\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_quality_settings_census90.h",
+"line": 31,
+"original": "MkChoice(\"render.bake.multires_kind\", {\"displacement\", \"normals\"}, \"normals\"),",
+"mutated": "MkChoice(\"render.bake.multires_kind\", {\"displacementz\", \"normals\"}, \"normals\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_quality_settings_census90.h",
+"line": 31,
+"original": "MkChoice(\"render.bake.multires_kind\", {\"displacement\", \"normals\"}, \"normals\"),",
+"mutated": "MkChoice(\"render.bake.multires_kind\", {\"normals\"}, \"normals\"),",
+"status": "killed",
+"round": "last word dropped"
+}
+]

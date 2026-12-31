@@ -1,0 +1,34 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/render_quality_settings_census90.h",
+"line": 48,
+"original": "MkChoice(\"render.hair.model\", {\"chiang\", \"huang\"}, \"chiang\"),",
+"mutated": "MkChoice(\"render.hair.model\", {\"chiang\", \"huang\"}, \"huang\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_quality_settings_census90.h",
+"line": 48,
+"original": "MkChoice(\"render.hair.model\", {\"chiang\", \"huang\"}, \"chiang\"),",
+"mutated": "MkChoice(\"render.hair.modelx\", {\"chiang\", \"huang\"}, \"chiang\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_quality_settings_census90.h",
+"line": 48,
+"original": "MkChoice(\"render.hair.model\", {\"chiang\", \"huang\"}, \"chiang\"),",
+"mutated": "MkChoice(\"render.hair.model\", {\"chiangz\", \"huang\"}, \"chiang\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_quality_settings_census90.h",
+"line": 48,
+"original": "MkChoice(\"render.hair.model\", {\"chiang\", \"huang\"}, \"chiang\"),",
+"mutated": "MkChoice(\"render.hair.model\", {\"chiang\"}, \"chiang\"),",
+"status": "killed",
+"round": "last word dropped"
+}
+]

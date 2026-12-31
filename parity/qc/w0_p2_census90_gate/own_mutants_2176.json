@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/render_quality_settings_census90.h",
+"line": 61,
+"original": "MkSwitch(\"render.eevee.screen_space_tracing\", false),",
+"mutated": "MkSwitch(\"render.eevee.screen_space_tracing\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_quality_settings_census90.h",
+"line": 61,
+"original": "MkSwitch(\"render.eevee.screen_space_tracing\", false),",
+"mutated": "MkSwitch(\"render.eevee.screen_space_tracingx\", false),",
+"status": "killed",
+"round": "key renamed"
+}
+]

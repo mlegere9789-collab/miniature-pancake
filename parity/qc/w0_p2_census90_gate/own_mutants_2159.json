@@ -1,0 +1,34 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/render_quality_settings_census90.h",
+"line": 51,
+"original": "MkChoice(\"render.hair.shape\", {\"ribbon\", \"thick\"}, \"ribbon\"),",
+"mutated": "MkChoice(\"render.hair.shape\", {\"ribbon\", \"thick\"}, \"thick\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_quality_settings_census90.h",
+"line": 51,
+"original": "MkChoice(\"render.hair.shape\", {\"ribbon\", \"thick\"}, \"ribbon\"),",
+"mutated": "MkChoice(\"render.hair.shapex\", {\"ribbon\", \"thick\"}, \"ribbon\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_quality_settings_census90.h",
+"line": 51,
+"original": "MkChoice(\"render.hair.shape\", {\"ribbon\", \"thick\"}, \"ribbon\"),",
+"mutated": "MkChoice(\"render.hair.shape\", {\"ribbonz\", \"thick\"}, \"ribbon\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_quality_settings_census90.h",
+"line": 51,
+"original": "MkChoice(\"render.hair.shape\", {\"ribbon\", \"thick\"}, \"ribbon\"),",
+"mutated": "MkChoice(\"render.hair.shape\", {\"ribbon\"}, \"ribbon\"),",
+"status": "killed",
+"round": "last word dropped"
+}
+]
