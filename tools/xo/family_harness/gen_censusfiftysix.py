@@ -400,6 +400,27 @@ def range_text(key):
     return "three decimal numbers x,y,z, each " + left + right
 
 
+GRAMMAR_INT = "a minus sign is allowed, a plus sign is not, leading zeros are accepted but at most 9 digits are read (so 0000000001 is refused although its value is 1), and no space, point or exponent is allowed"
+GRAMMAR_REAL = ("digits with an optional plus or minus sign, a decimal point and an exponent letter e or E are accepted (so 1e2 is read as 100), a space, a comma, nan, inf, a hexadecimal form "
+                "or a value that overflows is refused, and the stored text is the value written with 15 significant digits")
+
+
+def grammar_text(key):
+    """the text grammar of an entry, stated because the tests pin it: it is this model's own grammar, not a fact about any other program"""
+    kind = SPEC[key][0]
+    if kind == BOOL:
+        return "only the two lower-case words are read"
+    if kind == CHOICE:
+        return "only the exact lower-case words are read"
+    if kind == INT:
+        return GRAMMAR_INT
+    if kind == REAL:
+        return GRAMMAR_REAL
+    if kind == COLOR:
+        return "the three numbers follow the whole-number grammar (" + GRAMMAR_INT + "), separated by single commas"
+    return "the three numbers follow the decimal grammar (" + GRAMMAR_REAL + "), separated by single commas"
+
+
 EFFECT_TEXT = {
     "f0": ("the reflectance at normal incidence is 0.04 for metallic 0, the base color channel for metallic 1 and the straight mix 0.04(1-m)+c m between",
            "0.04(1-m)+c m for the stored metallic value m and base channels c of the table (metallic 0 and 1 included)"),
@@ -431,8 +452,9 @@ def build():
                 "and stores them in a canonical text, refuses every other value with a message that names the entry and leaves the stored value, "
                 "the saved text and the history unchanged, writes it into the saved settings text so that a reload gives the same value, "
                 "and restores it by undo and redo" % (name, what, main, range_text(main), SPEC[main][6]))
+        stmt += "; the text grammar below is this model's own choice, pinned by the tests, and is no statement about any other program: for %s %s" % (main, grammar_text(main))
         if len(keys) > 1:
-            stmt += "; the companion entry %s (%s, default %s) is held the same way" % (keys[1], range_text(keys[1]), SPEC[keys[1]][6])
+            stmt += "; the companion entry %s (%s, default %s) is held the same way, with the grammar: %s" % (keys[1], range_text(keys[1]), SPEC[keys[1]][6], grammar_text(keys[1]))
         clauses = [("c1", "the entry exists with the declared kind, range or words and default, the default is a valid canonical value and a fresh store holds it"),
                    ("c2", "every accepted input is stored in its canonical text and changes no other entry, at both range edges and just inside them"),
                    ("c3", "every refused input (just outside both edges, wrong shapes, wrong digit counts, other letter case) is refused with a message that starts with the entry name and leaves value, saved text and history unchanged"),
@@ -553,8 +575,24 @@ def emit_rows(rows, keycases):
         if r["kind"] == "setting":
             nv = sum(len(keycases[k][0]) for k in r["keys"])
             ni = sum(len(keycases[k][1]) for k in r["keys"])
-            corpus = ("fam_censusfiftysix_tests.cpp with data/fam_censusfiftysix_data.h (gen_censusfiftysix.py): for %s %d accepted and %d refused inputs from the "
-                      "range edges, word near misses and digit-count limits, saved-text round trips, bad-text refusals and undo/redo scripts" % (", ".join(r["keys"]), nv, ni))
+            kinds = [SPEC[k][0] for k in r["keys"]]
+            head = "fam_censusfiftysix_tests.cpp with data/fam_censusfiftysix_data.h (gen_censusfiftysix.py): for %s %d accepted and %d refused inputs: " % (", ".join(r["keys"]), nv, ni)
+            parts = []
+            for k in r["keys"]:
+                kd = SPEC[k][0]
+                if kd == BOOL:
+                    parts.append("the two words on and off, and the 9 refused spellings On, ON, true, 1, empty, on with a trailing space, yes, off,on, 0")
+                elif kd == CHOICE:
+                    parts.append("the %d words of the entry and the near misses (upper case, trailing or leading space, shortened or extended spelling, empty, unknown word, two words joined)" % len(SPEC[k][5].split("|")))
+                elif kd == INT:
+                    parts.append("the range edges and the values just inside and outside them, leading-zero and 9-digit and 10-digit texts and wrong shapes")
+                elif kd == REAL:
+                    parts.append("the range edges and values just inside and outside them, 17-digit texts, exponent and plus-sign forms and wrong shapes")
+                elif kd == COLOR:
+                    parts.append("the channel edges 0 and 255 and values just outside them, leading-zero and wrong-count and wrong-shape texts")
+                else:
+                    parts.append("the range edges per coordinate and values just outside them, 17-digit and exponent forms and wrong-count and wrong-shape texts")
+            corpus = head + "; ".join(parts) + "; saved-text round trips, bad-text refusals and undo/redo scripts"
             if r["effects"]:
                 corpus += "; effect table %s" % r["effects"][0]
         else:
