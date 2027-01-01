@@ -19,6 +19,21 @@ D8_EXTRA_TEST(FamCensusOneHundredFourteenSupportSearchPath) {
   fam_censusonehundredfourteen::CheckUndoRedo("D8-AUTOCAD-CENSUS-0198");
 }
 
+D8_EXTRA_TEST(FamCensusOneHundredFourteenSessionCalendarDate) {
+  // clause: D8-AUTOCAD-CENSUS-0231 c1
+  fam_censusonehundredfourteen::CheckDeclared("D8-AUTOCAD-CENSUS-0231");
+  // clause: D8-AUTOCAD-CENSUS-0231 c2
+  fam_censusonehundredfourteen::CheckAccepts("D8-AUTOCAD-CENSUS-0231");
+  // clause: D8-AUTOCAD-CENSUS-0231 c3
+  fam_censusonehundredfourteen::CheckRefuses("D8-AUTOCAD-CENSUS-0231");
+  // clause: D8-AUTOCAD-CENSUS-0231 c4
+  fam_censusonehundredfourteen::CheckSaveReload("D8-AUTOCAD-CENSUS-0231");
+  // clause: D8-AUTOCAD-CENSUS-0231 c5
+  fam_censusonehundredfourteen::CheckLoad("D8-AUTOCAD-CENSUS-0231");
+  // clause: D8-AUTOCAD-CENSUS-0231 c6
+  fam_censusonehundredfourteen::CheckUndoRedo("D8-AUTOCAD-CENSUS-0231");
+}
+
 D8_EXTRA_TEST(FamCensusOneHundredFourteenCommandActiveKinds) {
   // clause: D8-AUTOCAD-CENSUS-0241 c1
   fam_censusonehundredfourteen::CheckDeclared("D8-AUTOCAD-CENSUS-0241");

@@ -27,6 +27,7 @@ BASE_REF = "origin/claude/pdf-audit-i2bvwm"
 # parameter the row text talks about; what the row says beyond that (what the application does with it) stays in the open remainder row.
 SPEC = [
     ('D8-AUTOCAD-CENSUS-0198', 'support.search_path', 't', '', (1024, True), 'ACADPREFIX system variable', 'the search path list taken from the environment'),
+    ('D8-AUTOCAD-CENSUS-0231', 'session.calendar_date', 'r', 20000101.0, (10101.0, 99991231.5, False), 'CDATE system variable', 'the calendar date and time as one decimal number, year month day before the point'),
     ('D8-AUTOCAD-CENSUS-0241', 'command.active_kinds', 'i', 0, (0, 127), 'CMDACTIVE system variable', 'a bit set naming the kinds of command that are running, one bit per kind, seven kinds'),
     ('D8-AUTOCAD-CENSUS-0243', 'command.active_names', 't', '', (256, True), 'CMDNAMES system variable', 'the names of the active commands and transparent commands'),
     ('D8-AUTOCAD-CENSUS-0261', 'database_connect.manager_loaded', 'b', False, None, 'DBCSTATUS system variable', 'whether the database connection manager is loaded'),
@@ -34,7 +35,7 @@ SPEC = [
     ('D8-AUTOCAD-CENSUS-0478', 'session.platform_name', 't', 'Dino 8 host', (64, False), 'PLATFORM system variable', 'the operating system platform'),
     ('D8-AUTOCAD-CENSUS-0490', 'session.program_name', 't', 'Dino 8', (64, False), 'PROGRAM system variable', 'the program name'),
     ('D8-AUTOCAD-CENSUS-0515', 'drawing.saved_path', 't', '', (260, True), 'SAVENAME system variable', 'the name and path of the saved drawing'),
-    ('D8-AUTOCAD-CENSUS-0559', 'drawing.last_update_julian', 'r', 0, (0, 10000000, False), 'TDUPDATE system variable', 'the local time of the last update as a Julian date number'),
+    ('D8-AUTOCAD-CENSUS-0559', 'drawing.last_update_julian', 'r', 2451544.5, (0, 10000000, True), 'TDUPDATE system variable', 'the local time of the last update as a Julian date number'),
     ('D8-AUTOCAD-CENSUS-0855', 'files.help_location', 't', '', (260, True), 'Help and Miscellaneous File Names options', 'the help location'),
     ('D8-AUTOCAD-CENSUS-0856', 'files.text_editor', 't', '', (260, True), 'Text Editor, Dictionary and Font File Names options', 'the text editor program'),
     ('D8-AUTOCAD-CENSUS-0884', 'layout.show_paper_background', 'b', True, None, 'Layout elements options', 'whether a layout shows its paper background'),

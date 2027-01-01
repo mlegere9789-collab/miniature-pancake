@@ -28,6 +28,7 @@ using ms::Spec;
 inline std::vector<Spec> BuildRegistry() {
   return {
       ms::MkText("support.search_path", "", 1024, true),
+      ms::MkReal("session.calendar_date", 20000101.0, 10101.0, 99991231.5, false),
       ms::MkWhole("command.active_kinds", 0, 0, 127),
       ms::MkText("command.active_names", "", 256, true),
       ms::MkSwitch("database_connect.manager_loaded", false),
@@ -35,7 +36,7 @@ inline std::vector<Spec> BuildRegistry() {
       ms::MkText("session.platform_name", "Dino 8 host", 64, false),
       ms::MkText("session.program_name", "Dino 8", 64, false),
       ms::MkText("drawing.saved_path", "", 260, true),
-      ms::MkReal("drawing.last_update_julian", 0.0, 0.0, 10000000.0, false),
+      ms::MkReal("drawing.last_update_julian", 2451544.5, 0.0, 10000000.0, true),
       ms::MkText("files.help_location", "", 260, true),
       ms::MkText("files.text_editor", "", 260, true),
       ms::MkSwitch("layout.show_paper_background", true),
