@@ -15,6 +15,12 @@ def classify(s):
         return ('equivalent','Lowering the lowest accepted viewport number of the O line to 0 or -1 changes nothing: the next test needs the number to be in the set of viewports, and that set only ever holds numbers of 1 or more (AddViewport and the V lines use the lowest bound 1).')
     if 'n.current > at) --n.current' in o and '>=' in m:
         return ('equivalent','The branch before it (n.current == at) already handled equality, so in the else-branch n.current >= at and n.current > at are the same condition.')
+    if 'at < to && c > at && c <= to' in o and 'c >= at' in m:
+        return ('equivalent','Equality c == at was taken by the branch before it, so in this else-branch c >= at and c > at are the same condition.')
+    if 'at > to && c >= to && c < at' in o and 'c <= at' in m:
+        return ('equivalent','Equality c == at was taken by the branch before it, so in this else-branch c <= at and c < at are the same condition.')
+    if 'while (a < b' in o and 'a + 1 < b' in m:
+        return ('equivalent','The loop stops one place early only on the last character: if that character is a blank or tab the second loop (trailing blanks) removes it, and if it is not, the original loop stops there too, so the trimmed text is the same.')
     if 'at < to && c > at && c <= to' in o and ('at <= to' in m):
         return ('equivalent','When at == to the range (at, to] is empty, so requiring at < to or at <= to selects the same layouts.')
     if 'at > to && c >= to && c < at' in o and ('at >= to &&' in m or 'at > to ||' in m and False):

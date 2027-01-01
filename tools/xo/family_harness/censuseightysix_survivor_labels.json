@@ -1,0 +1,206 @@
+[
+ {
+  "file": "plot_layout_model_censuseightysix.h",
+  "line": 112,
+  "kind": "equivalent",
+  "reason": "return {} for a pointer result value-initialises the pointer, which is a null pointer: the same value as nullptr."
+ },
+ {
+  "file": "plot_layout_model_censuseightysix.h",
+  "line": 131,
+  "kind": "equivalent",
+  "reason": "The initial value of this local is always overwritten before any read: every path that reads it first calls a function that assigns it (a path on which that function fails returns before the read), so no input can observe the initial value."
+ },
+ {
+  "file": "plot_layout_model_censuseightysix.h",
+  "line": 142,
+  "kind": "equivalent",
+  "reason": "The initial value of this local is always overwritten before any read: every path that reads it first calls a function that assigns it (a path on which that function fails returns before the read), so no input can observe the initial value."
+ },
+ {
+  "file": "plot_layout_model_censuseightysix.h",
+  "line": 158,
+  "kind": "equivalent",
+  "reason": "The initial value of this local is always overwritten before any read: every path that reads it first calls a function that assigns it (a path on which that function fails returns before the read), so no input can observe the initial value."
+ },
+ {
+  "file": "plot_layout_model_censuseightysix.h",
+  "line": 172,
+  "kind": "equivalent",
+  "reason": "The initial value of this local is always overwritten before any read: every path that reads it first calls a function that assigns it (a path on which that function fails returns before the read), so no input can observe the initial value."
+ },
+ {
+  "file": "plot_layout_model_censuseightysix.h",
+  "line": 189,
+  "kind": "equivalent",
+  "reason": "The initial value of this local is always overwritten before any read: every path that reads it first calls a function that assigns it (a path on which that function fails returns before the read), so no input can observe the initial value."
+ },
+ {
+  "file": "plot_layout_model_censuseightysix.h",
+  "line": 201,
+  "kind": "equivalent",
+  "reason": "The initial value of this local is always overwritten before any read: every path that reads it first calls a function that assigns it (a path on which that function fails returns before the read), so no input can observe the initial value."
+ },
+ {
+  "file": "plot_layout_model_censuseightysix.h",
+  "line": 275,
+  "kind": "equivalent",
+  "reason": "The initial value of this local is always overwritten before any read: every path that reads it first calls a function that assigns it (a path on which that function fails returns before the read), so no input can observe the initial value."
+ },
+ {
+  "file": "plot_layout_model_censuseightysix.h",
+  "line": 278,
+  "kind": "equivalent",
+  "reason": "The initial value of this local is always overwritten before any read: every path that reads it first calls a function that assigns it (a path on which that function fails returns before the read), so no input can observe the initial value."
+ },
+ {
+  "file": "plot_layout_model_censuseightysix.h",
+  "line": 281,
+  "kind": "equivalent",
+  "reason": "Lowering the lowest accepted viewport number of the O line to 0 or -1 changes nothing: the next test needs the number to be in the set of viewports, and that set only ever holds numbers of 1 or more (AddViewport and the V lines use the lowest bound 1)."
+ },
+ {
+  "file": "plot_layout_model_censuseightysix.h",
+  "line": 361,
+  "kind": "equivalent",
+  "reason": "The initial value of this local is always overwritten before any read: every path that reads it first calls a function that assigns it (a path on which that function fails returns before the read), so no input can observe the initial value."
+ },
+ {
+  "file": "plot_layout_model_censuseightysix.h",
+  "line": 374,
+  "kind": "equivalent",
+  "reason": "The initial value of this local is always overwritten before any read: every path that reads it first calls a function that assigns it (a path on which that function fails returns before the read), so no input can observe the initial value."
+ },
+ {
+  "file": "plot_layout_model_censuseightysix.h",
+  "line": 380,
+  "kind": "equivalent",
+  "reason": "The branch before it (n.current == at) already handled equality, so in the else-branch n.current >= at and n.current > at are the same condition."
+ },
+ {
+  "file": "plot_layout_model_censuseightysix.h",
+  "line": 387,
+  "kind": "equivalent",
+  "reason": "The initial value of this local is always overwritten before any read: every path that reads it first calls a function that assigns it (a path on which that function fails returns before the read), so no input can observe the initial value."
+ },
+ {
+  "file": "plot_layout_model_censuseightysix.h",
+  "line": 401,
+  "kind": "equivalent",
+  "reason": "Equality c == at was taken by the branch before it, so in this else-branch c >= at and c > at are the same condition."
+ },
+ {
+  "file": "plot_layout_model_censuseightysix.h",
+  "line": 402,
+  "kind": "equivalent",
+  "reason": "Equality c == at was taken by the branch before it, so in this else-branch c <= at and c < at are the same condition."
+ },
+ {
+  "file": "plot_layout_model_censuseightysix.h",
+  "line": 410,
+  "kind": "equivalent",
+  "reason": "The initial value of this local is always overwritten before any read: every path that reads it first calls a function that assigns it (a path on which that function fails returns before the read), so no input can observe the initial value."
+ },
+ {
+  "file": "plot_layout_model_censuseightysix.h",
+  "line": 554,
+  "kind": "equivalent",
+  "reason": "return {} for a pointer result value-initialises the pointer, which is a null pointer: the same value as nullptr."
+ },
+ {
+  "file": "plot_layout_model_censuseightysix.h",
+  "line": 559,
+  "kind": "equivalent",
+  "reason": "The initial value of this local is always overwritten before any read: every path that reads it first calls a function that assigns it (a path on which that function fails returns before the read), so no input can observe the initial value."
+ },
+ {
+  "file": "plot_layout_model_censuseightysix.h",
+  "line": 581,
+  "kind": "equivalent",
+  "reason": "The initial value of this local is always overwritten before any read: every path that reads it first calls a function that assigns it (a path on which that function fails returns before the read), so no input can observe the initial value."
+ },
+ {
+  "file": "plot_layout_model_censuseightysix.h",
+  "line": 590,
+  "kind": "equivalent",
+  "reason": "The initial value of this local is always overwritten before any read: every path that reads it first calls a function that assigns it (a path on which that function fails returns before the read), so no input can observe the initial value."
+ },
+ {
+  "file": "plot_layout_model_censuseightysix.h",
+  "line": 594,
+  "kind": "equivalent",
+  "reason": "The initial value of this local is always overwritten before any read: every path that reads it first calls a function that assigns it (a path on which that function fails returns before the read), so no input can observe the initial value."
+ },
+ {
+  "file": "plot_layout_model_censuseightysix.h",
+  "line": 604,
+  "kind": "equivalent",
+  "reason": "The initial value of this local is always overwritten before any read: every path that reads it first calls a function that assigns it (a path on which that function fails returns before the read), so no input can observe the initial value."
+ },
+ {
+  "file": "plot_layout_model_censuseightysix.h",
+  "line": 618,
+  "kind": "equivalent",
+  "reason": "The initial value of this local is always overwritten before any read: every path that reads it first calls a function that assigns it (a path on which that function fails returns before the read), so no input can observe the initial value."
+ },
+ {
+  "file": "plot_layout_model_censuseightysix.h",
+  "line": 628,
+  "kind": "equivalent",
+  "reason": "The initial value of this local is always overwritten before any read: every path that reads it first calls a function that assigns it (a path on which that function fails returns before the read), so no input can observe the initial value."
+ },
+ {
+  "file": "plot_layout_model_censuseightysix.h",
+  "line": 632,
+  "kind": "equivalent",
+  "reason": "The initial value of this local is always overwritten before any read: every path that reads it first calls a function that assigns it (a path on which that function fails returns before the read), so no input can observe the initial value."
+ },
+ {
+  "file": "plot_layout_model_censuseightysix.h",
+  "line": 641,
+  "kind": "equivalent",
+  "reason": "The initial value of this local is always overwritten before any read: every path that reads it first calls a function that assigns it (a path on which that function fails returns before the read), so no input can observe the initial value."
+ },
+ {
+  "file": "plot_layout_model_censuseightysix.h",
+  "line": 693,
+  "kind": "equivalent",
+  "reason": "The initial value of this local is always overwritten before any read: every path that reads it first calls a function that assigns it (a path on which that function fails returns before the read), so no input can observe the initial value."
+ },
+ {
+  "file": "model_settings_table.h",
+  "line": 38,
+  "kind": "equivalent",
+  "reason": "At a == b the index is the size of the string (the first loop starts with b = size), and s[size()] is the terminating zero character, which is neither a blank nor a tab, so the loop ends at the same place."
+ },
+ {
+  "file": "model_settings_table.h",
+  "line": 106,
+  "kind": "outside_claim",
+  "reason": "No text setting of this batch accepts an empty text (the only text property, layer.linetype, is declared with allow_empty false, which is also the default of the flag), so removing the assignment cannot be seen here; the flag itself is claimed by the rows of the lane that declares empty-accepting text settings."
+ },
+ {
+  "file": "model_settings_table.h",
+  "line": 226,
+  "kind": "equivalent",
+  "reason": "At i == t.size() the test reads t[size()], the terminating zero character of the string (defined for std::string), which is none of the characters the tests look for, so the condition gives the same answer as i < t.size()."
+ },
+ {
+  "file": "model_settings_table.h",
+  "line": 228,
+  "kind": "equivalent",
+  "reason": "At i == t.size() the test reads t[size()], the terminating zero character of the string (defined for std::string), which is none of the characters the tests look for, so the condition gives the same answer as i < t.size()."
+ },
+ {
+  "file": "model_settings_table.h",
+  "line": 233,
+  "kind": "equivalent",
+  "reason": "At i == t.size() the test reads t[size()], the terminating zero character of the string (defined for std::string), which is none of the characters the tests look for, so the condition gives the same answer as i < t.size()."
+ },
+ {
+  "file": "model_settings_table.h",
+  "line": 235,
+  "kind": "equivalent",
+  "reason": "At i == t.size() the test reads t[size()], the terminating zero character of the string (defined for std::string), which is none of the characters the tests look for, so the condition gives the same answer as i < t.size()."
+ }
+]

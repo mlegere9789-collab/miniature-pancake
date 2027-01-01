@@ -63,7 +63,7 @@ def row_gates(rid):
 
 manifest = {"batch_id": a.batch_id, "branch": a.branch,
             "scope_note": "These credits cover 10 AutoCAD census rows on layer overrides per layout viewport (colour, line type, line weight, transparency), the list of layouts, layout names, adding and scaling and locking paper space viewports; each row is rewritten into a measurable clause set (typed values with declared ranges, refusals that leave all state unchanged, closed-form maps, save and reload, undo and redo) and pinned by scripted scenarios from an independent Python model; none claims equality with the reference application.",
-            "claim_map": claims, "rows": []}
+            "claim_map": claims, "split_rows": [r["split_id"] for r in rows], "rows": []}
 lines = []
 for r in rows:
     rg = row_gates(r["id"])
