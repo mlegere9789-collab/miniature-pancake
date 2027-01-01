@@ -1,0 +1,50 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/interaction_limit_settings_censusonehundredtwentyone.h",
+"line": 43,
+"original": "ms::MkWhole(\"search.result_count\", 5, 1, 50),",
+"mutated": "ms::MkWhole(\"search.result_count\", 6, 1, 50),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/interaction_limit_settings_censusonehundredtwentyone.h",
+"line": 43,
+"original": "ms::MkWhole(\"search.result_count\", 5, 1, 50),",
+"mutated": "ms::MkWhole(\"search.result_countx\", 5, 1, 50),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/interaction_limit_settings_censusonehundredtwentyone.h",
+"line": 43,
+"original": "ms::MkWhole(\"search.result_count\", 5, 1, 50),",
+"mutated": "ms::MkWhole(\"search.result_count\", 5, 2, 50),",
+"status": "killed",
+"round": "lower bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/interaction_limit_settings_censusonehundredtwentyone.h",
+"line": 43,
+"original": "ms::MkWhole(\"search.result_count\", 5, 1, 50),",
+"mutated": "ms::MkWhole(\"search.result_count\", 5, 0, 50),",
+"status": "killed",
+"round": "lower bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/interaction_limit_settings_censusonehundredtwentyone.h",
+"line": 43,
+"original": "ms::MkWhole(\"search.result_count\", 5, 1, 50),",
+"mutated": "ms::MkWhole(\"search.result_count\", 5, 1, 51),",
+"status": "killed",
+"round": "upper bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/interaction_limit_settings_censusonehundredtwentyone.h",
+"line": 43,
+"original": "ms::MkWhole(\"search.result_count\", 5, 1, 50),",
+"mutated": "ms::MkWhole(\"search.result_count\", 5, 1, 49),",
+"status": "killed",
+"round": "upper bound lowered"
+}
+]

@@ -1,0 +1,58 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/filetransfer_settings_censusonehundrednine.h",
+"line": 45,
+"original": "ms::MkText(\"lock.details_text\", \"\", 128, true),",
+"mutated": "ms::MkText(\"lock.details_text\", \"X\", 128, true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/filetransfer_settings_censusonehundrednine.h",
+"line": 45,
+"original": "ms::MkText(\"lock.details_text\", \"\", 128, true),",
+"mutated": "ms::MkText(\"lock.details_textx\", \"\", 128, true),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/filetransfer_settings_censusonehundrednine.h",
+"line": 45,
+"original": "ms::MkText(\"lock.details_text\", \"\", 128, true),",
+"mutated": "ms::MkText(\"lock.details_text\", \"\", 129, true),",
+"status": "killed",
+"round": "text length limit raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/filetransfer_settings_censusonehundrednine.h",
+"line": 45,
+"original": "ms::MkText(\"lock.details_text\", \"\", 128, true),",
+"mutated": "ms::MkText(\"lock.details_text\", \"\", 127, true),",
+"status": "killed",
+"round": "text length limit lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/filetransfer_settings_censusonehundrednine.h",
+"line": 45,
+"original": "ms::MkText(\"lock.details_text\", \"\", 128, true),",
+"mutated": "ms::MkText(\"lock.details_text\", \"\", 128, false),",
+"status": "killed",
+"round": "empty text flag flipped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/filetransfer_settings_censusonehundrednine.h",
+"line": 169,
+"original": "values_[sp->key] = canon;",
+"mutated": "if (values_[sp->key] == sp->def) values_[sp->key] = canon;",
+"status": "killed",
+"round": "load first valid line wins"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/filetransfer_settings_censusonehundrednine.h",
+"line": 169,
+"original": "values_[sp->key] = canon;",
+"mutated": "if (canon != sp->def) values_[sp->key] = canon;",
+"status": "killed",
+"round": "load skips a line equal to the default"
+}
+]

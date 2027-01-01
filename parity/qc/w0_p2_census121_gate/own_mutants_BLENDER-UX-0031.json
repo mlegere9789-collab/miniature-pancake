@@ -1,0 +1,50 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/interaction_limit_settings_censusonehundredtwentyone.h",
+"line": 79,
+"original": "ms::MkWhole(\"ux.common_actions_count\", 20, 1, 200),",
+"mutated": "ms::MkWhole(\"ux.common_actions_count\", 21, 1, 200),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/interaction_limit_settings_censusonehundredtwentyone.h",
+"line": 79,
+"original": "ms::MkWhole(\"ux.common_actions_count\", 20, 1, 200),",
+"mutated": "ms::MkWhole(\"ux.common_actions_countx\", 20, 1, 200),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/interaction_limit_settings_censusonehundredtwentyone.h",
+"line": 79,
+"original": "ms::MkWhole(\"ux.common_actions_count\", 20, 1, 200),",
+"mutated": "ms::MkWhole(\"ux.common_actions_count\", 20, 2, 200),",
+"status": "killed",
+"round": "lower bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/interaction_limit_settings_censusonehundredtwentyone.h",
+"line": 79,
+"original": "ms::MkWhole(\"ux.common_actions_count\", 20, 1, 200),",
+"mutated": "ms::MkWhole(\"ux.common_actions_count\", 20, 0, 200),",
+"status": "killed",
+"round": "lower bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/interaction_limit_settings_censusonehundredtwentyone.h",
+"line": 79,
+"original": "ms::MkWhole(\"ux.common_actions_count\", 20, 1, 200),",
+"mutated": "ms::MkWhole(\"ux.common_actions_count\", 20, 1, 201),",
+"status": "killed",
+"round": "upper bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/interaction_limit_settings_censusonehundredtwentyone.h",
+"line": 79,
+"original": "ms::MkWhole(\"ux.common_actions_count\", 20, 1, 200),",
+"mutated": "ms::MkWhole(\"ux.common_actions_count\", 20, 1, 199),",
+"status": "killed",
+"round": "upper bound lowered"
+}
+]

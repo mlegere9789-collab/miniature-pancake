@@ -1,0 +1,50 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/interaction_limit_settings_censusonehundredtwentyone.h",
+"line": 65,
+"original": "ms::MkWhole(\"blend.control_point_limit\", 150, 2, 10000),",
+"mutated": "ms::MkWhole(\"blend.control_point_limit\", 151, 2, 10000),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/interaction_limit_settings_censusonehundredtwentyone.h",
+"line": 65,
+"original": "ms::MkWhole(\"blend.control_point_limit\", 150, 2, 10000),",
+"mutated": "ms::MkWhole(\"blend.control_point_limitx\", 150, 2, 10000),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/interaction_limit_settings_censusonehundredtwentyone.h",
+"line": 65,
+"original": "ms::MkWhole(\"blend.control_point_limit\", 150, 2, 10000),",
+"mutated": "ms::MkWhole(\"blend.control_point_limit\", 150, 3, 10000),",
+"status": "killed",
+"round": "lower bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/interaction_limit_settings_censusonehundredtwentyone.h",
+"line": 65,
+"original": "ms::MkWhole(\"blend.control_point_limit\", 150, 2, 10000),",
+"mutated": "ms::MkWhole(\"blend.control_point_limit\", 150, 1, 10000),",
+"status": "killed",
+"round": "lower bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/interaction_limit_settings_censusonehundredtwentyone.h",
+"line": 65,
+"original": "ms::MkWhole(\"blend.control_point_limit\", 150, 2, 10000),",
+"mutated": "ms::MkWhole(\"blend.control_point_limit\", 150, 2, 10001),",
+"status": "killed",
+"round": "upper bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/interaction_limit_settings_censusonehundredtwentyone.h",
+"line": 65,
+"original": "ms::MkWhole(\"blend.control_point_limit\", 150, 2, 10000),",
+"mutated": "ms::MkWhole(\"blend.control_point_limit\", 150, 2, 9999),",
+"status": "killed",
+"round": "upper bound lowered"
+}
+]

@@ -1,0 +1,50 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/interaction_limit_settings_censusonehundredtwentyone.h",
+"line": 33,
+"original": "ms::MkWhole(\"canvas.min_frames_per_second\", 60, 1, 240),",
+"mutated": "ms::MkWhole(\"canvas.min_frames_per_second\", 61, 1, 240),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/interaction_limit_settings_censusonehundredtwentyone.h",
+"line": 33,
+"original": "ms::MkWhole(\"canvas.min_frames_per_second\", 60, 1, 240),",
+"mutated": "ms::MkWhole(\"canvas.min_frames_per_secondx\", 60, 1, 240),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/interaction_limit_settings_censusonehundredtwentyone.h",
+"line": 33,
+"original": "ms::MkWhole(\"canvas.min_frames_per_second\", 60, 1, 240),",
+"mutated": "ms::MkWhole(\"canvas.min_frames_per_second\", 60, 2, 240),",
+"status": "killed",
+"round": "lower bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/interaction_limit_settings_censusonehundredtwentyone.h",
+"line": 33,
+"original": "ms::MkWhole(\"canvas.min_frames_per_second\", 60, 1, 240),",
+"mutated": "ms::MkWhole(\"canvas.min_frames_per_second\", 60, 0, 240),",
+"status": "killed",
+"round": "lower bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/interaction_limit_settings_censusonehundredtwentyone.h",
+"line": 33,
+"original": "ms::MkWhole(\"canvas.min_frames_per_second\", 60, 1, 240),",
+"mutated": "ms::MkWhole(\"canvas.min_frames_per_second\", 60, 1, 241),",
+"status": "killed",
+"round": "upper bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/interaction_limit_settings_censusonehundredtwentyone.h",
+"line": 33,
+"original": "ms::MkWhole(\"canvas.min_frames_per_second\", 60, 1, 240),",
+"mutated": "ms::MkWhole(\"canvas.min_frames_per_second\", 60, 1, 239),",
+"status": "killed",
+"round": "upper bound lowered"
+}
+]

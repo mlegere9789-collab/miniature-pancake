@@ -1,0 +1,66 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/rhino_item_settings_censusonehundredtwenty.h",
+"line": 75,
+"original": "ms::MkWhole(\"rtree.node_capacity\", 8, 2, 64),",
+"mutated": "ms::MkWhole(\"rtree.node_capacity\", 9, 2, 64),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/rhino_item_settings_censusonehundredtwenty.h",
+"line": 75,
+"original": "ms::MkWhole(\"rtree.node_capacity\", 8, 2, 64),",
+"mutated": "ms::MkWhole(\"rtree.node_capacityx\", 8, 2, 64),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/rhino_item_settings_censusonehundredtwenty.h",
+"line": 75,
+"original": "ms::MkWhole(\"rtree.node_capacity\", 8, 2, 64),",
+"mutated": "ms::MkWhole(\"rtree.node_capacity\", 8, 3, 64),",
+"status": "killed",
+"round": "lower bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/rhino_item_settings_censusonehundredtwenty.h",
+"line": 75,
+"original": "ms::MkWhole(\"rtree.node_capacity\", 8, 2, 64),",
+"mutated": "ms::MkWhole(\"rtree.node_capacity\", 8, 1, 64),",
+"status": "killed",
+"round": "lower bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/rhino_item_settings_censusonehundredtwenty.h",
+"line": 75,
+"original": "ms::MkWhole(\"rtree.node_capacity\", 8, 2, 64),",
+"mutated": "ms::MkWhole(\"rtree.node_capacity\", 8, 2, 65),",
+"status": "killed",
+"round": "upper bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/rhino_item_settings_censusonehundredtwenty.h",
+"line": 75,
+"original": "ms::MkWhole(\"rtree.node_capacity\", 8, 2, 64),",
+"mutated": "ms::MkWhole(\"rtree.node_capacity\", 8, 2, 63),",
+"status": "killed",
+"round": "upper bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/rhino_item_settings_censusonehundredtwenty.h",
+"line": 170,
+"original": "values_[sp->key] = canon;",
+"mutated": "if (values_[sp->key] == sp->def) values_[sp->key] = canon;",
+"status": "killed",
+"round": "load first valid line wins"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/rhino_item_settings_censusonehundredtwenty.h",
+"line": 170,
+"original": "values_[sp->key] = canon;",
+"mutated": "if (canon != sp->def) values_[sp->key] = canon;",
+"status": "killed",
+"round": "load skips a line equal to the default"
+}
+]

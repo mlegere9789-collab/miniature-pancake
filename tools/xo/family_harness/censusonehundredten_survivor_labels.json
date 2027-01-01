@@ -1,0 +1,56 @@
+[
+ {
+  "gate": "family",
+  "file": "dino8-kernel/src/gh_censusonehundredten.cpp",
+  "line": 15,
+  "operator": "unary-minus",
+  "mutation": "insert unary minus before 4",
+  "label": "equivalent",
+  "reason": "x % -k has the same magnitude as x % k for every x (C++ truncating remainder), so the tests == 0 and != 0 give the same truth value"
+ },
+ {
+  "gate": "family",
+  "file": "dino8-kernel/src/gh_censusonehundredten.cpp",
+  "line": 15,
+  "operator": "unary-minus",
+  "mutation": "insert unary minus before 100",
+  "label": "equivalent",
+  "reason": "x % -k has the same magnitude as x % k for every x (C++ truncating remainder), so the tests == 0 and != 0 give the same truth value"
+ },
+ {
+  "gate": "family",
+  "file": "dino8-kernel/src/gh_censusonehundredten.cpp",
+  "line": 15,
+  "operator": "unary-minus",
+  "mutation": "insert unary minus before 400",
+  "label": "equivalent",
+  "reason": "x % -k has the same magnitude as x % k for every x (C++ truncating remainder), so the tests == 0 and != 0 give the same truth value"
+ },
+ {
+  "gate": "family",
+  "file": "dino8-kernel/src/gh_censusonehundredten.cpp",
+  "line": 130,
+  "operator": "relational",
+  "mutation": "<= -> <",
+  "label": "equivalent",
+  "reason": "for equal first and last characters the upward and the downward loop both give the one character, so the branch taken does not change the result"
+ },
+ {
+  "gate": "family",
+  "file": "dino8-kernel/src/gh_censusonehundredten.cpp",
+  "line": 144,
+  "operator": "return-default",
+  "mutation": "return <expr> -> return {}",
+  "label": "equivalent",
+  "reason": "the function returns int and the value is 0 in both forms"
+ },
+ {
+  "gate": "family",
+  "file": "dino8-kernel/src/gh_censusonehundredten.cpp",
+  "line": 195,
+  "operator": "return-default",
+  "mutation": "return <expr> -> return {}",
+  "label": "equivalent",
+  "reason": "the returned vector is the empty vector out in both forms"
+ }
+]

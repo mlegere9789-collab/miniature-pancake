@@ -1,0 +1,34 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/measurement_settings_censusonehundredeight.h",
+"line": 73,
+"original": "ms::MkSwitch(\"measure.show_total_length\", false),",
+"mutated": "ms::MkSwitch(\"measure.show_total_length\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/measurement_settings_censusonehundredeight.h",
+"line": 73,
+"original": "ms::MkSwitch(\"measure.show_total_length\", false),",
+"mutated": "ms::MkSwitch(\"measure.show_total_lengthx\", false),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/measurement_settings_censusonehundredeight.h",
+"line": 163,
+"original": "values_[sp->key] = canon;",
+"mutated": "if (values_[sp->key] == sp->def) values_[sp->key] = canon;",
+"status": "killed",
+"round": "load first valid line wins"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/measurement_settings_censusonehundredeight.h",
+"line": 163,
+"original": "values_[sp->key] = canon;",
+"mutated": "if (canon != sp->def) values_[sp->key] = canon;",
+"status": "killed",
+"round": "load skips a line equal to the default"
+}
+]
