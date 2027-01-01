@@ -1,0 +1,66 @@
+[
+ {
+  "file": "dino8-kernel/src/gh_censusonehundredtwentynine.cpp",
+  "line": 170,
+  "original": "if (v.size() != corners * 3) return corners == 3 ? \"a triangle needs 9 numbers\" : \"a quad needs 12 numbers\";",
+  "mutated": "if (v.size() != corners * 3) return corners == 3 ? \"a triangle needs 9 numbersx\" : \"a quad needs 12 numbers\";",
+  "status": "killed",
+  "round": "message or word text lengthened by one character"
+ },
+ {
+  "file": "dino8-kernel/src/gh_censusonehundredtwentynine.cpp",
+  "line": 170,
+  "original": "if (v.size() != corners * 3) return corners == 3 ? \"a triangle needs 9 numbers\" : \"a quad needs 12 numbers\";",
+  "mutated": "if (v.size() != corners * 3) return corners == 3 ? \"Z triangle needs 9 numbers\" : \"a quad needs 12 numbers\";",
+  "status": "killed",
+  "round": "first character of the text changed"
+ },
+ {
+  "file": "dino8-kernel/src/gh_censusonehundredtwentynine.cpp",
+  "line": 170,
+  "original": "if (v.size() != corners * 3) return corners == 3 ? \"a triangle needs 9 numbers\" : \"a quad needs 12 numbers\";",
+  "mutated": "if (v.size() != corners * 3) return corners == 3 ? \"a triangle needs 9 numbers\" : \"a quad needs 12 numbersx\";",
+  "status": "killed",
+  "round": "message or word text lengthened by one character"
+ },
+ {
+  "file": "dino8-kernel/src/gh_censusonehundredtwentynine.cpp",
+  "line": 170,
+  "original": "if (v.size() != corners * 3) return corners == 3 ? \"a triangle needs 9 numbers\" : \"a quad needs 12 numbers\";",
+  "mutated": "if (v.size() != corners * 3) return corners == 3 ? \"a triangle needs 9 numbers\" : \"Z quad needs 12 numbers\";",
+  "status": "killed",
+  "round": "first character of the text changed"
+ },
+ {
+  "file": "dino8-kernel/src/gh_censusonehundredtwentynine.cpp",
+  "line": 172,
+  "original": "if (!Good(x)) return \"corner coordinates must be finite numbers\";",
+  "mutated": "if (!Good(x)) return \"corner coordinates must be finite numbersx\";",
+  "status": "killed",
+  "round": "message or word text lengthened by one character"
+ },
+ {
+  "file": "dino8-kernel/src/gh_censusonehundredtwentynine.cpp",
+  "line": 172,
+  "original": "if (!Good(x)) return \"corner coordinates must be finite numbers\";",
+  "mutated": "if (!Good(x)) return \"Zorner coordinates must be finite numbers\";",
+  "status": "killed",
+  "round": "first character of the text changed"
+ },
+ {
+  "file": "dino8-kernel/src/gh_censusonehundredtwentynine.cpp",
+  "line": 175,
+  "original": "if (v[3 * i] == v[3 * j] && v[3 * i + 1] == v[3 * j + 1] && v[3 * i + 2] == v[3 * j + 2]) return \"neighbouring corners must differ\";",
+  "mutated": "if (v[3 * i] == v[3 * j] && v[3 * i + 1] == v[3 * j + 1] && v[3 * i + 2] == v[3 * j + 2]) return \"neighbouring corners must differx\";",
+  "status": "killed",
+  "round": "message or word text lengthened by one character"
+ },
+ {
+  "file": "dino8-kernel/src/gh_censusonehundredtwentynine.cpp",
+  "line": 175,
+  "original": "if (v[3 * i] == v[3 * j] && v[3 * i + 1] == v[3 * j + 1] && v[3 * i + 2] == v[3 * j + 2]) return \"neighbouring corners must differ\";",
+  "mutated": "if (v[3 * i] == v[3 * j] && v[3 * i + 1] == v[3 * j + 1] && v[3 * i + 2] == v[3 * j + 2]) return \"Zeighbouring corners must differ\";",
+  "status": "killed",
+  "round": "first character of the text changed"
+ }
+]

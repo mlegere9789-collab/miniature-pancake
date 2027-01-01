@@ -1,0 +1,66 @@
+[
+ {
+  "file": "dino8-kernel/src/gh_censusonehundredtwentynine.cpp",
+  "line": 352,
+  "original": "if (p.size() != 3) return std::string(what) + \" needs 3 numbers\";",
+  "mutated": "if (p.size() != 3) return std::string(what) + \" needs 3 numbersx\";",
+  "status": "killed",
+  "round": "message or word text lengthened by one character"
+ },
+ {
+  "file": "dino8-kernel/src/gh_censusonehundredtwentynine.cpp",
+  "line": 354,
+  "original": "if (!Good(x)) return std::string(what) + \" must be finite numbers\";",
+  "mutated": "if (!Good(x)) return std::string(what) + \" must be finite numbersx\";",
+  "status": "killed",
+  "round": "message or word text lengthened by one character"
+ },
+ {
+  "file": "dino8-kernel/src/gh_censusonehundredtwentynine.cpp",
+  "line": 400,
+  "original": "const std::string e = CheckPoint(direction, \"the direction\");",
+  "mutated": "const std::string e = CheckPoint(direction, \"the directionx\");",
+  "status": "killed",
+  "round": "message or word text lengthened by one character"
+ },
+ {
+  "file": "dino8-kernel/src/gh_censusonehundredtwentynine.cpp",
+  "line": 400,
+  "original": "const std::string e = CheckPoint(direction, \"the direction\");",
+  "mutated": "const std::string e = CheckPoint(direction, \"Zhe direction\");",
+  "status": "killed",
+  "round": "first character of the text changed"
+ },
+ {
+  "file": "dino8-kernel/src/gh_censusonehundredtwentynine.cpp",
+  "line": 402,
+  "original": "if (!Good(magnitude)) return \"magnitude must be a finite number\";",
+  "mutated": "if (!Good(magnitude)) return \"magnitude must be a finite numberx\";",
+  "status": "killed",
+  "round": "message or word text lengthened by one character"
+ },
+ {
+  "file": "dino8-kernel/src/gh_censusonehundredtwentynine.cpp",
+  "line": 402,
+  "original": "if (!Good(magnitude)) return \"magnitude must be a finite number\";",
+  "mutated": "if (!Good(magnitude)) return \"Zagnitude must be a finite number\";",
+  "status": "killed",
+  "round": "first character of the text changed"
+ },
+ {
+  "file": "dino8-kernel/src/gh_censusonehundredtwentynine.cpp",
+  "line": 404,
+  "original": "if (!(len > 0)) return \"the direction must not be zero\";",
+  "mutated": "if (!(len > 0)) return \"the direction must not be zerox\";",
+  "status": "killed",
+  "round": "message or word text lengthened by one character"
+ },
+ {
+  "file": "dino8-kernel/src/gh_censusonehundredtwentynine.cpp",
+  "line": 404,
+  "original": "if (!(len > 0)) return \"the direction must not be zero\";",
+  "mutated": "if (!(len > 0)) return \"Zhe direction must not be zero\";",
+  "status": "killed",
+  "round": "first character of the text changed"
+ }
+]

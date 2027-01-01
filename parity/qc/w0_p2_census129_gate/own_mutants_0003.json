@@ -1,0 +1,50 @@
+[
+ {
+  "file": "dino8-kernel/src/gh_censusonehundredtwentynine.cpp",
+  "line": 44,
+  "original": "if (year < 1 || year > 9999) return \"year must be 1 to 9999\";",
+  "mutated": "if (year < 1 || year > 9999) return \"year must be 1 to 9999x\";",
+  "status": "killed",
+  "round": "message or word text lengthened by one character"
+ },
+ {
+  "file": "dino8-kernel/src/gh_censusonehundredtwentynine.cpp",
+  "line": 44,
+  "original": "if (year < 1 || year > 9999) return \"year must be 1 to 9999\";",
+  "mutated": "if (year < 1 || year > 9999) return \"Zear must be 1 to 9999\";",
+  "status": "killed",
+  "round": "first character of the text changed"
+ },
+ {
+  "file": "dino8-kernel/src/gh_censusonehundredtwentynine.cpp",
+  "line": 45,
+  "original": "if (month < 1 || month > 12) return \"month must be 1 to 12\";",
+  "mutated": "if (month < 1 || month > 12) return \"month must be 1 to 12x\";",
+  "status": "killed",
+  "round": "message or word text lengthened by one character"
+ },
+ {
+  "file": "dino8-kernel/src/gh_censusonehundredtwentynine.cpp",
+  "line": 45,
+  "original": "if (month < 1 || month > 12) return \"month must be 1 to 12\";",
+  "mutated": "if (month < 1 || month > 12) return \"Zonth must be 1 to 12\";",
+  "status": "killed",
+  "round": "first character of the text changed"
+ },
+ {
+  "file": "dino8-kernel/src/gh_censusonehundredtwentynine.cpp",
+  "line": 48,
+  "original": "if (day < 1 || day > len) return \"day must be 1 to the length of the month\";",
+  "mutated": "if (day < 1 || day > len) return \"day must be 1 to the length of the monthx\";",
+  "status": "killed",
+  "round": "message or word text lengthened by one character"
+ },
+ {
+  "file": "dino8-kernel/src/gh_censusonehundredtwentynine.cpp",
+  "line": 48,
+  "original": "if (day < 1 || day > len) return \"day must be 1 to the length of the month\";",
+  "mutated": "if (day < 1 || day > len) return \"Zay must be 1 to the length of the month\";",
+  "status": "killed",
+  "round": "first character of the text changed"
+ }
+]

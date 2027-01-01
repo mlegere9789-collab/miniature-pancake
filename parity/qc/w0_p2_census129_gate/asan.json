@@ -1,0 +1,47 @@
+[
+ {
+  "file": "dino8-kernel/src/gh_censusonehundredtwentynine.cpp",
+  "line": 90,
+  "original": "  for (std::size_t i = 0; i < w.size(); ++i)",
+  "mutated": "  for (std::size_t i = 0; i <= w.size(); ++i)",
+  "operator": "relational",
+  "status": "killed (sanitizer or library assertion abort)",
+  "abort": "ok: D8-GH-CENSUS-0205 [conductivity -0.1] message: got <conductivity must be a number above 0>, want <co/usr/include/c++/13/bits/stl_vector.h:1147: std::vector<_Tp, _Alloc>::const_reference std::vector<_Tp, _Alloc>::operator[](size_type) const [with _Tp = std::__cxx11::basic_string<char>; _Alloc = s"
+ },
+ {
+  "file": "dino8-kernel/src/gh_censusonehundredtwentynine.cpp",
+  "line": 173,
+  "original": "  for (std::size_t i = 0; i < corners; ++i) {",
+  "mutated": "  for (std::size_t i = 0; i <= corners; ++i) {",
+  "operator": "relational",
+  "status": "killed (sanitizer or library assertion abort)",
+  "abort": "ok: D8-GH-CENSUS-01/usr/include/c++/13/bits/stl_vector.h:1147: std::vector<_Tp, _Alloc>::const_reference std::vector<_Tp, _Alloc>::operator[](size_type) const [with _Tp = double; _Alloc = std::allocator<double>; const_reference = const double&; size_type = long unsigned int]: Assertion '__n < this->"
+ },
+ {
+  "file": "dino8-kernel/src/gh_censusonehundredtwentynine.cpp",
+  "line": 186,
+  "original": "  for (int k = 0; k < 3; ++k) g[k] = (tri[k] + tri[3 + k] + tri[6 + k]) / 3;",
+  "mutated": "  for (int k = 0; k < 4; ++k) g[k] = (tri[k] + tri[3 + k] + tri[6 + k]) / 3;",
+  "operator": "literal-int",
+  "status": "killed (sanitizer or library assertion abort)",
+  "abort": "ok: D8-GH-CENSUS-0231 [corners 2 and 3 the same] messag/usr/include/c++/13/bits/stl_vector.h:1147: std::vector<_Tp, _Alloc>::const_reference std::vector<_Tp, _Alloc>::operator[](size_type) const [with _Tp = double; _Alloc = std::allocator<double>; const_reference = const double&; size_type = long un"
+ },
+ {
+  "file": "dino8-kernel/src/gh_censusonehundredtwentynine.cpp",
+  "line": 186,
+  "original": "  for (int k = 0; k < 3; ++k) g[k] = (tri[k] + tri[3 + k] + tri[6 + k]) / 3;",
+  "mutated": "  for (int k = 0; k <= 3; ++k) g[k] = (tri[k] + tri[3 + k] + tri[6 + k]) / 3;",
+  "operator": "relational",
+  "status": "killed (sanitizer or library assertion abort)",
+  "abort": "ok: D8-GH-CENSUS-0231 [corners 2 and 3 the same] messag/usr/include/c++/13/bits/stl_vector.h:1147: std::vector<_Tp, _Alloc>::const_reference std::vector<_Tp, _Alloc>::operator[](size_type) const [with _Tp = double; _Alloc = std::allocator<double>; const_reference = const double&; size_type = long un"
+ },
+ {
+  "file": "dino8-kernel/src/gh_censusonehundredtwentynine.cpp",
+  "line": 226,
+  "original": "    for (int i = 0; i < 3; ++i) m[i][k] = (tri[3 * i + k] + tri[3 * ((i + 1) % 3) + k]) / 2;",
+  "mutated": "    for (int i = 0; i <= 3; ++i) m[i][k] = (tri[3 * i + k] + tri[3 * ((i + 1) % 3) + k]) / 2;",
+  "operator": "relational",
+  "status": "killed (sanitizer or library assertion abort)",
+  "abort": "ok: D8-GH-CENSUS-01/usr/include/c++/13/bits/stl_vector.h:1147: std::vector<_Tp, _Alloc>::const_reference std::vector<_Tp, _Alloc>::operator[](size_type) const [with _Tp = double; _Alloc = std::allocator<double>; const_reference = const double&; size_type = long unsigned int]: Assertion '__n < this->"
+ }
+]

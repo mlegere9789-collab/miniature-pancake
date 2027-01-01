@@ -1,0 +1,573 @@
+[
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the default period is the whole 365-day year, every hour, one step per hour: 8760 steps, and each value may be changed alone, the end day defaulting to the last day of the end month"
+   },
+   {
+    "id": "c2",
+    "text": "the step count is days times hours of the daily window times steps per hour, for periods inside a year and for one-day and one-hour periods"
+   },
+   {
+    "id": "c3",
+    "text": "an end day before the start day wraps over the year end and an end hour before the start hour wraps over midnight"
+   },
+   {
+    "id": "c4",
+    "text": "a month outside 1 to 12, a day outside the month (no 29 February), an hour outside 0 to 23 or an unlisted timestep is refused with a message naming the value"
+   },
+   {
+    "id": "c5",
+    "text": "every whole number from -1 to 61 that is in the timestep list is accepted and every one outside it is refused"
+   },
+   {
+    "id": "c6",
+    "text": "the declared list of timestep choices is exactly 1, 2, 3, 4, 5, 6, 10, 12, 15, 20, 30, 60"
+   }
+  ],
+  "corpus": "fam_censusonehundredtwentynine_tests.cpp with data/fam_censusonehundredtwentynine_data.h (gen_censusonehundredtwentynine.py): 210 cases (c1 10, c2 55, c3 9, c4 72, c5 63, c6 1), of which 98 refusals with an exact message and an unchanged result; expected values from an independent Python oracle",
+  "id": "D8-GH-CENSUS-0184",
+  "notes": "P2 census129 2027-01-01: test extra::FamCensusOneHundredTwentyNineAnalysisPeriod in dino8-kernel/tests/extra/fam_censusonehundredtwentynine_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredtwentynine.py (oracle: Python: calendar and day counting, exact fractions, coordinate lists, vector algebra); narrowed to the clauses c1: the default period is the whole 365-day year, every hour, one step per hour: 8760 steps, and each value may be changed alone, the end day defaulting to the last day of the end month; c2: the step count is days times hours of the daily window times steps per hour, for periods inside a year and for one-day and one-hour periods; c3: an end day before the start day wraps over the year end and an end hour before the start hour wraps over midnight; c4: a month outside 1 to 12, a day outside the month (no 29 February), an hour outside 0 to 23 or an unlisted timestep is refused with a message naming the value; c5: every whole number from -1 to 61 that is in the timestep list is accepted and every one outside it is refused; c6: the declared list of timestep choices is exactly 1, 2, 3, 4, 5, 6, 10, 12, 15, 20, 30, 60; this model's own definition, no equality with any other program claimed; remainder in open row D8-GH-SPLITB-6050",
+  "op": "LB Analysis Period",
+  "program": "grasshopper",
+  "rest": "the component's own ports (time zone, leap-year flag, the list of hours of the year behind the period) and its behaviour in the reference application's own calendar",
+  "split_id": "D8-GH-SPLITB-6050",
+  "statement": "Dino 8 provides LB Analysis Period (Plugin Ladybug > Weather and Sun): an analysis period is given by start month, start day, start hour, end month, end day, end hour and timesteps per hour in a 365-day year; with nothing given it is the whole year, hours 0 to 23, one step per hour (8760 steps), each value may be changed alone and an end day of 0 or none means the last day of the end month; the step count is the number of days, counted inclusively, times the number of hours of the daily window times the timesteps, where an end day before the start day wraps over the end of the year and an end hour before the start hour wraps over midnight; a month outside 1 to 12, a day outside its month (there is no 29 February), an hour outside 0 to 23 or a timestep other than 1, 2, 3, 4, 5, 6, 10, 12, 15, 20, 30 or 60 is refused with a message that names the value and leaves the result unchanged.",
+  "test": "extra::FamCensusOneHundredTwentyNineAnalysisPeriod",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "step counts, choice list and messages equal exactly"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "a Julian calendar year, month and day gives the proleptic Gregorian date of the same day"
+   },
+   {
+    "id": "c2",
+    "text": "Julian leap days follow the every-fourth-year rule with no century exception, so 29 February exists in the years 100, 1900 and 2100"
+   },
+   {
+    "id": "c3",
+    "text": "a year outside 1 to 9999, a month outside 1 to 12 or a day outside the month is refused with a message naming the value"
+   },
+   {
+    "id": "c4",
+    "text": "the Julian dates of 28 February and 1 March of every Gregorian century year 100 to 9900, of 29 February of each 400th one and of 1 January and 31 December of every 300th year give back exactly those Gregorian dates"
+   }
+  ],
+  "corpus": "fam_censusonehundredtwentynine_tests.cpp with data/fam_censusonehundredtwentynine_data.h (gen_censusonehundredtwentynine.py): 387 cases (c1 31, c2 14, c3 42, c4 300), of which 30 refusals with an exact message and an unchanged result; expected values from an independent Python oracle",
+  "id": "D8-GH-CENSUS-0003",
+  "notes": "P2 census129 2027-01-01: test extra::FamCensusOneHundredTwentyNineExoticDate in dino8-kernel/tests/extra/fam_censusonehundredtwentynine_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredtwentynine.py (oracle: Python: calendar and day counting, exact fractions, coordinate lists, vector algebra); narrowed to the clauses c1: a Julian calendar year, month and day gives the proleptic Gregorian date of the same day; c2: Julian leap days follow the every-fourth-year rule with no century exception, so 29 February exists in the years 100, 1900 and 2100; c3: a year outside 1 to 9999, a month outside 1 to 12 or a day outside the month is refused with a message naming the value; c4: the Julian dates of 28 February and 1 March of every Gregorian century year 100 to 9900, of 29 February of each 400th one and of 1 January and 31 December of every 300th year give back exactly those Gregorian dates; this model's own definition, no equality with any other program claimed; remainder in open row D8-GH-SPLITB-6051",
+  "op": "Construct Exotic Date",
+  "program": "grasshopper",
+  "rest": "the other calendars of the component (Hebrew, Islamic, Persian and so on), dates before year 1 or after year 9999, and the component's own port types",
+  "split_id": "D8-GH-SPLITB-6051",
+  "statement": "Dino 8 provides Construct Exotic Date (Maths > Time) restricted to the Julian calendar: a Julian year (1 to 9999), month and day give the proleptic Gregorian year, month and day of the same day; Julian years divisible by 4 have 29 February with no century exception; a year, month or day outside its range is refused with a message that names the value and leaves the result unchanged.",
+  "test": "extra::FamCensusOneHundredTwentyNineExoticDate",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "year, month and day equal exactly"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the shear modulus is E/(2(1+nu)), the bulk modulus E/(3(1-2nu)) and the first Lame constant E nu/((1+nu)(1-2nu))"
+   },
+   {
+    "id": "c2",
+    "text": "Poisson's ratio 0 is accepted and gives shear E/2, bulk E/3 and Lame 0; values just below 0.5 are accepted"
+   },
+   {
+    "id": "c3",
+    "text": "Young's modulus not above 0 or not finite, and Poisson's ratio below 0, at or above 0.5 or not finite, are refused with a message naming the value"
+   }
+  ],
+  "corpus": "fam_censusonehundredtwentynine_tests.cpp with data/fam_censusonehundredtwentynine_data.h (gen_censusonehundredtwentynine.py): 25 cases (c1 8, c2 3, c3 14), of which 14 refusals with an exact message and an unchanged result; expected values from an independent Python oracle",
+  "id": "D8-GH-CENSUS-0163",
+  "notes": "P2 census129 2027-01-01: test extra::FamCensusOneHundredTwentyNineMaterialProperties in dino8-kernel/tests/extra/fam_censusonehundredtwentynine_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredtwentynine.py (oracle: Python: calendar and day counting, exact fractions, coordinate lists, vector algebra); narrowed to the clauses c1: the shear modulus is E/(2(1+nu)), the bulk modulus E/(3(1-2nu)) and the first Lame constant E nu/((1+nu)(1-2nu)); c2: Poisson's ratio 0 is accepted and gives shear E/2, bulk E/3 and Lame 0; values just below 0.5 are accepted; c3: Young's modulus not above 0 or not finite, and Poisson's ratio below 0, at or above 0.5 or not finite, are refused with a message naming the value; this model's own definition, no equality with any other program claimed; remainder in open row D8-GH-SPLITB-6052",
+  "op": "Material Properties (Karamba3D)",
+  "program": "grasshopper",
+  "rest": "the component's own ports (density, yield strength, shear modulus inputs, family and name), anisotropic and unit-dependent behaviour, and the reference application's material library",
+  "split_id": "D8-GH-SPLITB-6052",
+  "statement": "Dino 8 provides Material Properties (Karamba3D) in the isotropic case: from Young's modulus E (above 0) and Poisson's ratio nu (at least 0 and below 0.5) it gives the shear modulus E/(2(1+nu)), the bulk modulus E/(3(1-2nu)) and the first Lame constant E nu/((1+nu)(1-2nu)); an E not above 0 or not finite, or a nu outside the range or not finite, is refused with a message that names the value and leaves the result unchanged.",
+  "test": "extra::FamCensusOneHundredTwentyNineMaterialProperties",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "each constant within a relative 1e-13 of the exact fraction (1e-6 for Poisson's ratio within 1e-3 of 0.5, where 1-2nu cancels)"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the thermal resistance is thickness divided by conductivity (m2 K/W)"
+   },
+   {
+    "id": "c2",
+    "text": "the mass per area is density times thickness and the heat capacity per area is density times specific heat times thickness"
+   },
+   {
+    "id": "c3",
+    "text": "a thickness, conductivity, density or specific heat that is not above 0 or not finite is refused with a message naming the quantity"
+   },
+   {
+    "id": "c4",
+    "text": "the roughness is exactly one of the lower-case words rough, medium, smooth (list pinned), gives index 0, 1, 2, and every other text (case changes, padding with blank, tab, CR, FF, NUL or 0xA0, empty, near misses) is refused"
+   }
+  ],
+  "corpus": "fam_censusonehundredtwentynine_tests.cpp with data/fam_censusonehundredtwentynine_data.h (gen_censusonehundredtwentynine.py): 65 cases (c1 7, c2 7, c3 20, c4 31), of which 47 refusals with an exact message and an unchanged result; expected values from an independent Python oracle",
+  "id": "D8-GH-CENSUS-0205",
+  "notes": "P2 census129 2027-01-01: test extra::FamCensusOneHundredTwentyNineOpaqueMaterial in dino8-kernel/tests/extra/fam_censusonehundredtwentynine_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredtwentynine.py (oracle: Python: calendar and day counting, exact fractions, coordinate lists, vector algebra); narrowed to the clauses c1: the thermal resistance is thickness divided by conductivity (m2 K/W); c2: the mass per area is density times thickness and the heat capacity per area is density times specific heat times thickness; c3: a thickness, conductivity, density or specific heat that is not above 0 or not finite is refused with a message naming the quantity; c4: the roughness is exactly one of the lower-case words rough, medium, smooth (list pinned), gives index 0, 1, 2, and every other text (case changes, padding with blank, tab, CR, FF, NUL or 0xA0, empty, near misses) is refused; this model's own definition, no equality with any other program claimed; remainder in open row D8-GH-SPLITB-6053",
+  "op": "HB Opaque Material",
+  "program": "grasshopper",
+  "rest": "the material's other fields (emissivities, absorptances, the reference application's roughness list and default), units other than metres and kilograms, and library materials",
+  "split_id": "D8-GH-SPLITB-6053",
+  "statement": "Dino 8 provides HB Opaque Material (Plugin Honeybee > Model) in a minimal thermal form: from a thickness in metres, a conductivity in W/(m K), a density in kg/m3 and a specific heat in J/(kg K), all above 0, it gives the resistance thickness/conductivity, the mass per area density times thickness and the heat capacity per area density times specific heat times thickness; a non-positive or non-finite value is refused with a message naming the quantity; the roughness is one of the words rough, medium, smooth, written exactly in lower case (every other text, including padded, differently cased or empty text, is refused with a message listing the words), and the result is left unchanged on refusal.",
+  "test": "extra::FamCensusOneHundredTwentyNineOpaqueMaterial",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "values within a relative 1e-13 of the exact fraction; words and messages equal exactly"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the total resistance is the sum of the layer resistances plus the inside and outside film resistances, and the transmittance is its reciprocal"
+   },
+   {
+    "id": "c2",
+    "text": "the film resistances default to 0.13 inside and 0.04 outside (m2 K/W) and either may be 0 or changed alone"
+   },
+   {
+    "id": "c3",
+    "text": "no layers, a layer resistance not above 0 or not finite, or a film resistance below 0 or not finite is refused with a message naming the quantity"
+   }
+  ],
+  "corpus": "fam_censusonehundredtwentynine_tests.cpp with data/fam_censusonehundredtwentynine_data.h (gen_censusonehundredtwentynine.py): 36 cases (c1 5, c2 10, c3 21), of which 21 refusals with an exact message and an unchanged result; expected values from an independent Python oracle",
+  "id": "D8-GH-CENSUS-0203",
+  "notes": "P2 census129 2027-01-01: test extra::FamCensusOneHundredTwentyNineOpaqueConstruction in dino8-kernel/tests/extra/fam_censusonehundredtwentynine_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredtwentynine.py (oracle: Python: calendar and day counting, exact fractions, coordinate lists, vector algebra); narrowed to the clauses c1: the total resistance is the sum of the layer resistances plus the inside and outside film resistances, and the transmittance is its reciprocal; c2: the film resistances default to 0.13 inside and 0.04 outside (m2 K/W) and either may be 0 or changed alone; c3: no layers, a layer resistance not above 0 or not finite, or a film resistance below 0 or not finite is refused with a message naming the quantity; this model's own definition, no equality with any other program claimed; remainder in open row D8-GH-SPLITB-6054",
+  "op": "HB Opaque Construction",
+  "program": "grasshopper",
+  "rest": "the component's own name and material inputs, layer ordering conventions, and surface films derived from surface orientation",
+  "split_id": "D8-GH-SPLITB-6054",
+  "statement": "Dino 8 provides HB Opaque Construction (Plugin Honeybee > Model) in a minimal thermal form: from a list of layer resistances in m2 K/W (each above 0) and the inside and outside film resistances (default 0.13 and 0.04, each 0 or more) it gives the total resistance, the sum of all of them, and the transmittance, its reciprocal; an empty list, a non-positive or non-finite layer, or a negative or non-finite film is refused with a message naming the quantity and the result is left unchanged.",
+  "test": "extra::FamCensusOneHundredTwentyNineOpaqueConstruction",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "total and transmittance within a relative 1e-13 of the exact fraction; messages equal exactly"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the free thermal strain is alpha times the temperature change and the axial force of a bar held at both ends is minus E A alpha dT (tension positive)"
+   },
+   {
+    "id": "c2",
+    "text": "a zero temperature change or a zero expansion coefficient gives zero strain and zero force, a cooling gives tension and a negative coefficient reverses the signs"
+   },
+   {
+    "id": "c3",
+    "text": "Young's modulus or area not above 0 or not finite, and a non-finite coefficient or temperature change, are refused with a message naming the quantity"
+   }
+  ],
+  "corpus": "fam_censusonehundredtwentynine_tests.cpp with data/fam_censusonehundredtwentynine_data.h (gen_censusonehundredtwentynine.py): 26 cases (c1 5, c2 4, c3 17), of which 17 refusals with an exact message and an unchanged result; expected values from an independent Python oracle",
+  "id": "D8-GH-CENSUS-0169",
+  "notes": "P2 census129 2027-01-01: test extra::FamCensusOneHundredTwentyNineTemperatureLoad in dino8-kernel/tests/extra/fam_censusonehundredtwentynine_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredtwentynine.py (oracle: Python: calendar and day counting, exact fractions, coordinate lists, vector algebra); narrowed to the clauses c1: the free thermal strain is alpha times the temperature change and the axial force of a bar held at both ends is minus E A alpha dT (tension positive); c2: a zero temperature change or a zero expansion coefficient gives zero strain and zero force, a cooling gives tension and a negative coefficient reverses the signs; c3: Young's modulus or area not above 0 or not finite, and a non-finite coefficient or temperature change, are refused with a message naming the quantity; this model's own definition, no equality with any other program claimed; remainder in open row D8-GH-SPLITB-6055",
+  "op": "Temperature Load (Karamba3D)",
+  "program": "grasshopper",
+  "rest": "the component's own ports (element selection, load case, local or global axis), shells and beams under a gradient, and the reference application's sign conventions",
+  "split_id": "D8-GH-SPLITB-6055",
+  "statement": "Dino 8 provides Temperature Load (Karamba3D) for one bar held at both ends: from Young's modulus E (above 0), the area A (above 0), the expansion coefficient alpha and the temperature change dT (both finite, either sign) it gives the free strain alpha dT and the axial force -E A alpha dT, tension positive; a non-positive or non-finite E or A, or a non-finite alpha or dT, is refused with a message naming the quantity and the result is left unchanged.",
+  "test": "extra::FamCensusOneHundredTwentyNineTemperatureLoad",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "strain and force within a relative 1e-13 of the exact fraction (absolute 1e-12 for zero)"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "a grid of nx by ny cells gives nx*ny points at the cell centres ((i+1/2) sx, (j+1/2) sy), rows by y then x, at height equal to the offset"
+   },
+   {
+    "id": "c2",
+    "text": "one cell gives the single point (sx/2, sy/2, offset) and the largest accepted grid, 100 by 100, gives 10000 points"
+   },
+   {
+    "id": "c3",
+    "text": "a cell count outside 1 to 100, a cell size not above 0 or not finite, or a non-finite offset is refused with a message naming the value"
+   }
+  ],
+  "corpus": "fam_censusonehundredtwentynine_tests.cpp with data/fam_censusonehundredtwentynine_data.h (gen_censusonehundredtwentynine.py): 31 cases (c1 6, c2 2, c3 23), of which 23 refusals with an exact message and an unchanged result; expected values from an independent Python oracle",
+  "id": "D8-GH-CENSUS-0190",
+  "notes": "P2 census129 2027-01-01: test extra::FamCensusOneHundredTwentyNinePointGrid in dino8-kernel/tests/extra/fam_censusonehundredtwentynine_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredtwentynine.py (oracle: Python: calendar and day counting, exact fractions, coordinate lists, vector algebra); narrowed to the clauses c1: a grid of nx by ny cells gives nx*ny points at the cell centres ((i+1/2) sx, (j+1/2) sy), rows by y then x, at height equal to the offset; c2: one cell gives the single point (sx/2, sy/2, offset) and the largest accepted grid, 100 by 100, gives 10000 points; c3: a cell count outside 1 to 100, a cell size not above 0 or not finite, or a non-finite offset is refused with a message naming the value; this model's own definition, no equality with any other program claimed; remainder in open row D8-GH-SPLITB-6056",
+  "op": "LB Generate Point Grid",
+  "program": "grasshopper",
+  "rest": "placing the grid on an arbitrary surface or mesh (normals, trimming, the reference application's point selection) and the component's own ports",
+  "split_id": "D8-GH-SPLITB-6056",
+  "statement": "Dino 8 provides LB Generate Point Grid (Plugin Ladybug > Weather and Sun) on a flat rectangle: nx by ny cells (each count 1 to 100) of size sx by sy (each above 0) give the nx*ny cell centres ((i+1/2)sx, (j+1/2)sy, offset), listed row by row in rising y and then rising x; a count outside 1 to 100, a size not above 0 or not finite, or a non-finite offset is refused with a message naming the value and the result is left unchanged.",
+  "test": "extra::FamCensusOneHundredTwentyNinePointGrid",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "coordinates within an absolute 1e-12 (relative 1e-13 for the large grid); counts and messages exactly"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "low, high and a segment count n give n+1 equally spaced break values from low to high, ends exactly low and high"
+   },
+   {
+    "id": "c2",
+    "text": "with no count, or count 0, the default of 10 segments is used; counts 1 and 256 are accepted"
+   },
+   {
+    "id": "c3",
+    "text": "low not below high, a non-finite bound or a count outside 1 to 256 is refused with a message naming the value"
+   }
+  ],
+  "corpus": "fam_censusonehundredtwentynine_tests.cpp with data/fam_censusonehundredtwentynine_data.h (gen_censusonehundredtwentynine.py): 26 cases (c1 7, c2 5, c3 14), of which 13 refusals with an exact message and an unchanged result; expected values from an independent Python oracle",
+  "id": "D8-GH-CENSUS-0185",
+  "notes": "P2 census129 2027-01-01: test extra::FamCensusOneHundredTwentyNineLegendParameters in dino8-kernel/tests/extra/fam_censusonehundredtwentynine_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredtwentynine.py (oracle: Python: calendar and day counting, exact fractions, coordinate lists, vector algebra); narrowed to the clauses c1: low, high and a segment count n give n+1 equally spaced break values from low to high, ends exactly low and high; c2: with no count, or count 0, the default of 10 segments is used; counts 1 and 256 are accepted; c3: low not below high, a non-finite bound or a count outside 1 to 256 is refused with a message naming the value; this model's own definition, no equality with any other program claimed; remainder in open row D8-GH-SPLITB-6057",
+  "op": "LB Legend Parameters",
+  "program": "grasshopper",
+  "rest": "colour sets, legend position and text settings, the reference application's default count and number formatting, and ordering of reversed ranges",
+  "split_id": "D8-GH-SPLITB-6057",
+  "statement": "Dino 8 provides LB Legend Parameters (Plugin Ladybug > Weather and Sun) for the numeric part of a legend: from a low, a high above it and a segment count (default 10 when none or 0 is given, at least 1 and at most 256) it gives the count plus one equally spaced break values from low to high; a low not below the high, a non-finite bound or a count outside 1 to 256 is refused with a message naming the value and the result is left unchanged.",
+  "test": "extra::FamCensusOneHundredTwentyNineLegendParameters",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "break values within a relative 1e-13 (absolute 1e-12 near zero); messages equal exactly"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the values are cut into consecutive runs of the block length and each run gives its plain mean, in order"
+   },
+   {
+    "id": "c2",
+    "text": "block 0 or no block means one run over all values; a block equal to the count gives that one mean; a block of 1 returns the values"
+   },
+   {
+    "id": "c3",
+    "text": "an empty list, a negative block or a count that is not a multiple of the block is refused with a message naming the problem"
+   }
+  ],
+  "corpus": "fam_censusonehundredtwentynine_tests.cpp with data/fam_censusonehundredtwentynine_data.h (gen_censusonehundredtwentynine.py): 19 cases (c1 7, c2 4, c3 8), of which 7 refusals with an exact message and an unchanged result; expected values from an independent Python oracle",
+  "id": "D8-GH-CENSUS-0189",
+  "notes": "P2 census129 2027-01-01: test extra::FamCensusOneHundredTwentyNineAverageData in dino8-kernel/tests/extra/fam_censusonehundredtwentynine_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredtwentynine.py (oracle: Python: calendar and day counting, exact fractions, coordinate lists, vector algebra); narrowed to the clauses c1: the values are cut into consecutive runs of the block length and each run gives its plain mean, in order; c2: block 0 or no block means one run over all values; a block equal to the count gives that one mean; a block of 1 returns the values; c3: an empty list, a negative block or a count that is not a multiple of the block is refused with a message naming the problem; this model's own definition, no equality with any other program claimed; remainder in open row D8-GH-SPLITB-6058",
+  "op": "LB Average Data",
+  "program": "grasshopper",
+  "rest": "the reference application's data-collection types (header, period, unit), monthly and daily grouping by calendar, and missing values",
+  "split_id": "D8-GH-SPLITB-6058",
+  "statement": "Dino 8 provides LB Average Data (Plugin Ladybug > Weather and Sun) for a plain list of numbers: the values are cut into consecutive runs of the given block length (0 or none means one run over all of them) and each run gives its mean, in order; an empty list, a negative block or a count that is not a multiple of the block is refused with a message naming the problem and the result is left unchanged.",
+  "test": "extra::FamCensusOneHundredTwentyNineAverageData",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "means within an absolute 1e-12; messages equal exactly"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "a triangle split at its centroid gives three triangles (Vi, Vi+1, centroid), each a flat list of corner coordinates in the stated order, with the new corners at the stated means"
+   },
+   {
+    "id": "c2",
+    "text": "the areas of the new faces add up to the area of the original polygon for flat and for tilted polygons, and a polygon listed from its next corner gives the faces of that start"
+   },
+   {
+    "id": "c3",
+    "text": "a list of the wrong length, a non-finite coordinate, or two neighbouring corners (the last with the first) at the same place is refused with a message"
+   }
+  ],
+  "corpus": "fam_censusonehundredtwentynine_tests.cpp with data/fam_censusonehundredtwentynine_data.h (gen_censusonehundredtwentynine.py): 21 cases (c1 5, c2 8, c3 8), of which 8 refusals with an exact message and an unchanged result; expected values from an independent Python oracle",
+  "id": "D8-GH-CENSUS-0232",
+  "notes": "P2 census129 2027-01-01: test extra::FamCensusOneHundredTwentyNineSplitTriangle in dino8-kernel/tests/extra/fam_censusonehundredtwentynine_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredtwentynine.py (oracle: Python: calendar and day counting, exact fractions, coordinate lists, vector algebra); narrowed to the clauses c1: a triangle split at its centroid gives three triangles (Vi, Vi+1, centroid), each a flat list of corner coordinates in the stated order, with the new corners at the stated means; c2: the areas of the new faces add up to the area of the original polygon for flat and for tilted polygons, and a polygon listed from its next corner gives the faces of that start; c3: a list of the wrong length, a non-finite coordinate, or two neighbouring corners (the last with the first) at the same place is refused with a message; this model's own definition, no equality with any other program claimed; remainder in open row D8-GH-SPLITB-6059",
+  "op": "Weaverbird's Split Triangle",
+  "program": "grasshopper",
+  "rest": "the mesh types of the reference application (vertex welding, normals, colours, n-gon input, whole-mesh input and boundary handling) and its face and vertex ordering",
+  "split_id": "D8-GH-SPLITB-6059",
+  "statement": "Dino 8 provides Weaverbird's Split Triangle (Plugin Weaverbird > Subdivision) for one triangle: the triangle with corners V0, V1, V2 is cut at its centroid G (the mean of the corners) into the three triangles (V0,V1,G), (V1,V2,G), (V2,V0,G), in that order, each a flat list of corner coordinates; the three areas add up to the original area; a list of other than 9 numbers, a non-finite coordinate or two neighbouring corners at one place is refused with a message and the result is left unchanged.",
+  "test": "extra::FamCensusOneHundredTwentyNineSplitTriangle",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "coordinates within an absolute 1e-12 (scaled by 1e-13 of the largest coordinate); area sums within a relative 1e-12; messages equal exactly"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "a quad split through its edge midpoints and centre gives four quads (Vi, midpoint i, centre, midpoint i-1), each a flat list of corner coordinates in the stated order, with the new corners at the stated means"
+   },
+   {
+    "id": "c2",
+    "text": "the areas of the new faces add up to the area of the original polygon for flat and for tilted polygons, and a polygon listed from its next corner gives the faces of that start"
+   },
+   {
+    "id": "c3",
+    "text": "a list of the wrong length, a non-finite coordinate, or two neighbouring corners (the last with the first) at the same place is refused with a message"
+   }
+  ],
+  "corpus": "fam_censusonehundredtwentynine_tests.cpp with data/fam_censusonehundredtwentynine_data.h (gen_censusonehundredtwentynine.py): 22 cases (c1 5, c2 8, c3 9), of which 9 refusals with an exact message and an unchanged result; expected values from an independent Python oracle",
+  "id": "D8-GH-CENSUS-0231",
+  "notes": "P2 census129 2027-01-01: test extra::FamCensusOneHundredTwentyNineSplitQuad in dino8-kernel/tests/extra/fam_censusonehundredtwentynine_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredtwentynine.py (oracle: Python: calendar and day counting, exact fractions, coordinate lists, vector algebra); narrowed to the clauses c1: a quad split through its edge midpoints and centre gives four quads (Vi, midpoint i, centre, midpoint i-1), each a flat list of corner coordinates in the stated order, with the new corners at the stated means; c2: the areas of the new faces add up to the area of the original polygon for flat and for tilted polygons, and a polygon listed from its next corner gives the faces of that start; c3: a list of the wrong length, a non-finite coordinate, or two neighbouring corners (the last with the first) at the same place is refused with a message; this model's own definition, no equality with any other program claimed; remainder in open row D8-GH-SPLITB-6060",
+  "op": "Weaverbird's Split Quad",
+  "program": "grasshopper",
+  "rest": "the mesh types of the reference application (vertex welding, normals, colours, n-gon input, whole-mesh input and boundary handling) and its face and vertex ordering",
+  "split_id": "D8-GH-SPLITB-6060",
+  "statement": "Dino 8 provides Weaverbird's Split Quad (Plugin Weaverbird > Subdivision) for one quad: the quad with corners V0 to V3 and edge midpoints M0 (of V0,V1) to M3 (of V3,V0) and centre C (the mean of the corners) is cut into the four quads (Vi, Mi, C, M(i-1)), in the order i = 0 to 3, each a flat list of corner coordinates; the four areas add up to the original area for flat and for tilted planar quads; a list of other than 12 numbers, a non-finite coordinate or two neighbouring corners at one place is refused with a message and the result is left unchanged.",
+  "test": "extra::FamCensusOneHundredTwentyNineSplitQuad",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "coordinates within an absolute 1e-12 (scaled by 1e-13 of the largest coordinate); area sums within a relative 1e-12; messages equal exactly"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "a triangle cut along its midpoint triangle gives four triangles (three corner triangles, then the middle one), each a flat list of corner coordinates in the stated order, with the new corners at the stated means"
+   },
+   {
+    "id": "c2",
+    "text": "the areas of the new faces add up to the area of the original polygon for flat and for tilted polygons, and a polygon listed from its next corner gives the faces of that start"
+   },
+   {
+    "id": "c3",
+    "text": "a list of the wrong length, a non-finite coordinate, or two neighbouring corners (the last with the first) at the same place is refused with a message"
+   }
+  ],
+  "corpus": "fam_censusonehundredtwentynine_tests.cpp with data/fam_censusonehundredtwentynine_data.h (gen_censusonehundredtwentynine.py): 21 cases (c1 5, c2 8, c3 8), of which 8 refusals with an exact message and an unchanged result; expected values from an independent Python oracle",
+  "id": "D8-GH-CENSUS-0233",
+  "notes": "P2 census129 2027-01-01: test extra::FamCensusOneHundredTwentyNineMidEdgeSubdivision in dino8-kernel/tests/extra/fam_censusonehundredtwentynine_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredtwentynine.py (oracle: Python: calendar and day counting, exact fractions, coordinate lists, vector algebra); narrowed to the clauses c1: a triangle cut along its midpoint triangle gives four triangles (three corner triangles, then the middle one), each a flat list of corner coordinates in the stated order, with the new corners at the stated means; c2: the areas of the new faces add up to the area of the original polygon for flat and for tilted polygons, and a polygon listed from its next corner gives the faces of that start; c3: a list of the wrong length, a non-finite coordinate, or two neighbouring corners (the last with the first) at the same place is refused with a message; this model's own definition, no equality with any other program claimed; remainder in open row D8-GH-SPLITB-6061",
+  "op": "Weaverbird's Midedge Subdivision",
+  "program": "grasshopper",
+  "rest": "the mesh types of the reference application (vertex welding, normals, colours, n-gon input, whole-mesh input and boundary handling) and its face and vertex ordering",
+  "split_id": "D8-GH-SPLITB-6061",
+  "statement": "Dino 8 provides Weaverbird's Midedge Subdivision (Plugin Weaverbird > Subdivision) for one triangle: with corners V0, V1, V2 and edge midpoints M0 (of V0,V1), M1 (of V1,V2), M2 (of V2,V0) it gives the four triangles (V0,M0,M2), (V1,M1,M0), (V2,M2,M1) and then (M0,M1,M2), each a flat list of corner coordinates; the four areas add up to the original area; a list of other than 9 numbers, a non-finite coordinate or two neighbouring corners at one place is refused with a message and the result is left unchanged.",
+  "test": "extra::FamCensusOneHundredTwentyNineMidEdgeSubdivision",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "coordinates within an absolute 1e-12 (scaled by 1e-13 of the largest coordinate); area sums within a relative 1e-12; messages equal exactly"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the quad panels are the grid cells for an accepted rectangle, each panel a flat list of corner coordinates in the stated order, rows by v then u, in the plane z=0"
+   },
+   {
+    "id": "c2",
+    "text": "the number of panels is nu times nv and the panel areas add up to the whole area of the rectangle"
+   },
+   {
+    "id": "c3",
+    "text": "a width or height not above 0 or not finite, or a cell count outside 1 to 100, is refused with a message naming the value, and 1 and 100 are accepted"
+   }
+  ],
+  "corpus": "fam_censusonehundredtwentynine_tests.cpp with data/fam_censusonehundredtwentynine_data.h (gen_censusonehundredtwentynine.py): 32 cases (c1 8, c2 5, c3 19), of which 17 refusals with an exact message and an unchanged result; expected values from an independent Python oracle",
+  "id": "D8-GH-CENSUS-0216",
+  "notes": "P2 census129 2027-01-01: test extra::FamCensusOneHundredTwentyNineQuadPanels in dino8-kernel/tests/extra/fam_censusonehundredtwentynine_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredtwentynine.py (oracle: Python: calendar and day counting, exact fractions, coordinate lists, vector algebra); narrowed to the clauses c1: the quad panels are the grid cells for an accepted rectangle, each panel a flat list of corner coordinates in the stated order, rows by v then u, in the plane z=0; c2: the number of panels is nu times nv and the panel areas add up to the whole area of the rectangle; c3: a width or height not above 0 or not finite, or a cell count outside 1 to 100, is refused with a message naming the value, and 1 and 100 are accepted; this model's own definition, no equality with any other program claimed; remainder in open row D8-GH-SPLITB-6062",
+  "op": "Quad Panels",
+  "program": "grasshopper",
+  "rest": "panelling an arbitrary surface (trimmed, curved, with its own parameter domain), the reference application's panel ordering and its extra options",
+  "split_id": "D8-GH-SPLITB-6062",
+  "statement": "Dino 8 provides Quad Panels (Plugin LunchBox > Panels) on a flat rectangle of width w and height h (both above 0) with nu by nv cells (each 1 to 100): it gives the nu*nv rectangular panels, each a flat list of its four corners counter-clockwise from the lower left, rows by rising y and then rising x, in the plane z=0; the panel areas add up to w*h; a width or height not above 0 or not finite, or a count outside 1 to 100, is refused with a message naming the value and the result is left unchanged.",
+  "test": "extra::FamCensusOneHundredTwentyNineQuadPanels",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "coordinates within an absolute 1e-12 (scaled by 1e-13 of the largest coordinate); counts, area sums within a relative 1e-12; messages equal exactly"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "each cell gives its lower right then its upper left triangle for an accepted rectangle, each panel a flat list of corner coordinates in the stated order, rows by v then u, in the plane z=0"
+   },
+   {
+    "id": "c2",
+    "text": "the number of panels is 2 nu nv and the panel areas add up to the whole area of the rectangle"
+   },
+   {
+    "id": "c3",
+    "text": "a width or height not above 0 or not finite, or a cell count outside 1 to 100, is refused with a message naming the value, and 1 and 100 are accepted"
+   }
+  ],
+  "corpus": "fam_censusonehundredtwentynine_tests.cpp with data/fam_censusonehundredtwentynine_data.h (gen_censusonehundredtwentynine.py): 32 cases (c1 8, c2 5, c3 19), of which 17 refusals with an exact message and an unchanged result; expected values from an independent Python oracle",
+  "id": "D8-GH-CENSUS-0218",
+  "notes": "P2 census129 2027-01-01: test extra::FamCensusOneHundredTwentyNineTrianglePanels in dino8-kernel/tests/extra/fam_censusonehundredtwentynine_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredtwentynine.py (oracle: Python: calendar and day counting, exact fractions, coordinate lists, vector algebra); narrowed to the clauses c1: each cell gives its lower right then its upper left triangle for an accepted rectangle, each panel a flat list of corner coordinates in the stated order, rows by v then u, in the plane z=0; c2: the number of panels is 2 nu nv and the panel areas add up to the whole area of the rectangle; c3: a width or height not above 0 or not finite, or a cell count outside 1 to 100, is refused with a message naming the value, and 1 and 100 are accepted; this model's own definition, no equality with any other program claimed; remainder in open row D8-GH-SPLITB-6063",
+  "op": "Triangle Panels",
+  "program": "grasshopper",
+  "rest": "panelling an arbitrary surface (trimmed, curved, with its own parameter domain), the reference application's panel ordering and its extra options",
+  "split_id": "D8-GH-SPLITB-6063",
+  "statement": "Dino 8 provides Triangle Panels (Plugin LunchBox > Panels) on a flat rectangle of width w and height h (both above 0) with nu by nv cells (each 1 to 100): every cell is cut along its rising diagonal into two triangles, first the lower right one (lower left, lower right, upper right corner) and then the upper left one (lower left, upper right, upper left corner), giving 2*nu*nv triangles listed cell by cell with rows by rising y and then rising x, in the plane z=0; the triangle areas add up to w*h; a width or height not above 0 or not finite, or a count outside 1 to 100, is refused with a message naming the value and the result is left unchanged.",
+  "test": "extra::FamCensusOneHundredTwentyNineTrianglePanels",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "coordinates within an absolute 1e-12 (scaled by 1e-13 of the largest coordinate); counts, area sums within a relative 1e-12; messages equal exactly"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "each cell gives the diamond on its side midpoints for an accepted rectangle, each panel a flat list of corner coordinates in the stated order, rows by v then u, in the plane z=0"
+   },
+   {
+    "id": "c2",
+    "text": "the number of panels is nu times nv and the panel areas add up to half the area of the rectangle"
+   },
+   {
+    "id": "c3",
+    "text": "a width or height not above 0 or not finite, or a cell count outside 1 to 100, is refused with a message naming the value, and 1 and 100 are accepted"
+   }
+  ],
+  "corpus": "fam_censusonehundredtwentynine_tests.cpp with data/fam_censusonehundredtwentynine_data.h (gen_censusonehundredtwentynine.py): 32 cases (c1 8, c2 5, c3 19), of which 17 refusals with an exact message and an unchanged result; expected values from an independent Python oracle",
+  "id": "D8-GH-CENSUS-0217",
+  "notes": "P2 census129 2027-01-01: test extra::FamCensusOneHundredTwentyNineDiamondPanels in dino8-kernel/tests/extra/fam_censusonehundredtwentynine_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredtwentynine.py (oracle: Python: calendar and day counting, exact fractions, coordinate lists, vector algebra); narrowed to the clauses c1: each cell gives the diamond on its side midpoints for an accepted rectangle, each panel a flat list of corner coordinates in the stated order, rows by v then u, in the plane z=0; c2: the number of panels is nu times nv and the panel areas add up to half the area of the rectangle; c3: a width or height not above 0 or not finite, or a cell count outside 1 to 100, is refused with a message naming the value, and 1 and 100 are accepted; this model's own definition, no equality with any other program claimed; remainder in open row D8-GH-SPLITB-6064",
+  "op": "Diamond Panels",
+  "program": "grasshopper",
+  "rest": "panelling an arbitrary surface (trimmed, curved, with its own parameter domain), the reference application's panel ordering and its extra options",
+  "split_id": "D8-GH-SPLITB-6064",
+  "statement": "Dino 8 provides Diamond Panels (Plugin LunchBox > Panels) on a flat rectangle of width w and height h (both above 0) with nu by nv cells (each 1 to 100): each cell gives the diamond through the midpoints of its four sides, listed bottom, right, top, left, rows by rising y and then rising x, in the plane z=0; the nu*nv diamond areas add up to w*h/2; a width or height not above 0 or not finite, or a count outside 1 to 100, is refused with a message naming the value and the result is left unchanged.",
+  "test": "extra::FamCensusOneHundredTwentyNineDiamondPanels",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "coordinates within an absolute 1e-12 (scaled by 1e-13 of the largest coordinate); counts, area sums within a relative 1e-12; messages equal exactly"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the even rows are plain cells and the odd rows start and end with half panels for an accepted rectangle, each panel a flat list of corner coordinates in the stated order, rows by v then u, in the plane z=0"
+   },
+   {
+    "id": "c2",
+    "text": "the number of panels is nu per even row and nu+1 per odd row (counting rows from 0) and the panel areas add up to the whole area of the rectangle"
+   },
+   {
+    "id": "c3",
+    "text": "a width or height not above 0 or not finite, or a cell count outside 1 to 100, is refused with a message naming the value, and 1 and 100 are accepted"
+   }
+  ],
+  "corpus": "fam_censusonehundredtwentynine_tests.cpp with data/fam_censusonehundredtwentynine_data.h (gen_censusonehundredtwentynine.py): 32 cases (c1 8, c2 5, c3 19), of which 17 refusals with an exact message and an unchanged result; expected values from an independent Python oracle",
+  "id": "D8-GH-CENSUS-0223",
+  "notes": "P2 census129 2027-01-01: test extra::FamCensusOneHundredTwentyNineStaggeredPanels in dino8-kernel/tests/extra/fam_censusonehundredtwentynine_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredtwentynine.py (oracle: Python: calendar and day counting, exact fractions, coordinate lists, vector algebra); narrowed to the clauses c1: the even rows are plain cells and the odd rows start and end with half panels for an accepted rectangle, each panel a flat list of corner coordinates in the stated order, rows by v then u, in the plane z=0; c2: the number of panels is nu per even row and nu+1 per odd row (counting rows from 0) and the panel areas add up to the whole area of the rectangle; c3: a width or height not above 0 or not finite, or a cell count outside 1 to 100, is refused with a message naming the value, and 1 and 100 are accepted; this model's own definition, no equality with any other program claimed; remainder in open row D8-GH-SPLITB-6065",
+  "op": "Staggered Quad Panels",
+  "program": "grasshopper",
+  "rest": "panelling an arbitrary surface (trimmed, curved, with its own parameter domain), the reference application's panel ordering and its extra options",
+  "split_id": "D8-GH-SPLITB-6065",
+  "statement": "Dino 8 provides Staggered Quad Panels (Plugin LunchBox > Panels) on a flat rectangle of width w and height h (both above 0) with nu by nv cells (each 1 to 100): rows from the bottom (row 0) alternate between nu full-width panels and, in every odd row, a brick offset of half a cell, which gives a half-width panel at each end and nu-1 full panels between them (nu+1 panels); each panel is a flat list of its four corners counter-clockwise from the lower left, in the plane z=0; the areas add up to w*h; a width or height not above 0 or not finite, or a count outside 1 to 100, is refused with a message naming the value and the result is left unchanged.",
+  "test": "extra::FamCensusOneHundredTwentyNineStaggeredPanels",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "coordinates within an absolute 1e-12 (scaled by 1e-13 of the largest coordinate); counts, area sums within a relative 1e-12; messages equal exactly"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "each end moves along the line by half of the difference between the current length and the target, towards each other when too long and apart when too short, and the weight is the strength"
+   },
+   {
+    "id": "c2",
+    "text": "a line already at the target length gives zero moves, a target of 0 closes the line to its middle point, and moves are independent of the line's position and direction"
+   },
+   {
+    "id": "c3",
+    "text": "a point without 3 finite numbers, a target below 0 or not finite, a strength not above 0 or not finite, or two coincident points is refused with a message naming the value"
+   }
+  ],
+  "corpus": "fam_censusonehundredtwentynine_tests.cpp with data/fam_censusonehundredtwentynine_data.h (gen_censusonehundredtwentynine.py): 30 cases (c1 6, c2 4, c3 20), of which 20 refusals with an exact message and an unchanged result; expected values from an independent Python oracle",
+  "id": "D8-GH-CENSUS-0133",
+  "notes": "P2 census129 2027-01-01: test extra::FamCensusOneHundredTwentyNineLengthLine in dino8-kernel/tests/extra/fam_censusonehundredtwentynine_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredtwentynine.py (oracle: Python: calendar and day counting, exact fractions, coordinate lists, vector algebra); narrowed to the clauses c1: each end moves along the line by half of the difference between the current length and the target, towards each other when too long and apart when too short, and the weight is the strength; c2: a line already at the target length gives zero moves, a target of 0 closes the line to its middle point, and moves are independent of the line's position and direction; c3: a point without 3 finite numbers, a target below 0 or not finite, a strength not above 0 or not finite, or two coincident points is refused with a message naming the value; this model's own definition, no equality with any other program claimed; remainder in open row D8-GH-SPLITB-6066",
+  "op": "Length (Line) (Kangaroo2)",
+  "program": "grasshopper",
+  "rest": "the reference application's solver loop, the weighting of goals against one another, its particle indexing and the component's own ports",
+  "split_id": "D8-GH-SPLITB-6066",
+  "statement": "Dino 8 provides Length (Line) (Kangaroo2) as the closed-form move of a length goal: for a line from p0 to p1 of current length L, a target length T (0 or more) and a strength s (above 0) the end p0 moves by (L-T)/2 along the unit vector from p0 to p1, p1 moves by the opposite vector, and the weight is s; so a too long line shortens and a too short one lengthens, a line already at T does not move; a point without three finite coordinates, a negative or non-finite target, a non-positive or non-finite strength, or two coincident points is refused with a message naming the value and the result is left unchanged.",
+  "test": "extra::FamCensusOneHundredTwentyNineLengthLine",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "moves within an absolute 1e-12 (relative 1e-13 of the largest); messages equal exactly"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the force on the first current point is k (L - L0) along the unit vector towards the second, the force on the second is the opposite vector, and the energy is k (L - L0)^2 / 2, where L0 is the length of the source line and L the current distance"
+   },
+   {
+    "id": "c2",
+    "text": "a current distance equal to the rest length gives zero force and zero energy, a compressed spring pushes the points apart, and doubling the stiffness doubles the force and the energy"
+   },
+   {
+    "id": "c3",
+    "text": "a point without 3 finite numbers, a stiffness not above 0 or not finite, a source line of no length or two coincident current points is refused with a message naming the value"
+   }
+  ],
+  "corpus": "fam_censusonehundredtwentynine_tests.cpp with data/fam_censusonehundredtwentynine_data.h (gen_censusonehundredtwentynine.py): 24 cases (c1 5, c2 3, c3 16), of which 16 refusals with an exact message and an unchanged result; expected values from an independent Python oracle",
+  "id": "D8-GH-CENSUS-0143",
+  "notes": "P2 census129 2027-01-01: test extra::FamCensusOneHundredTwentyNineSpringFromLine in dino8-kernel/tests/extra/fam_censusonehundredtwentynine_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredtwentynine.py (oracle: Python: calendar and day counting, exact fractions, coordinate lists, vector algebra); narrowed to the clauses c1: the force on the first current point is k (L - L0) along the unit vector towards the second, the force on the second is the opposite vector, and the energy is k (L - L0)^2 / 2, where L0 is the length of the source line and L the current distance; c2: a current distance equal to the rest length gives zero force and zero energy, a compressed spring pushes the points apart, and doubling the stiffness doubles the force and the energy; c3: a point without 3 finite numbers, a stiffness not above 0 or not finite, a source line of no length or two coincident current points is refused with a message naming the value; this model's own definition, no equality with any other program claimed; remainder in open row D8-GH-SPLITB-6067",
+  "op": "Spring From Line (Kangaroo2)",
+  "program": "grasshopper",
+  "rest": "the reference application's solver loop and unit conversions, the component's own ports (line lists, rest-length factors) and its particle indexing",
+  "split_id": "D8-GH-SPLITB-6067",
+  "statement": "Dino 8 provides Spring From Line (Kangaroo2) as the closed-form Hooke law of one spring: the rest length L0 is the length of the source line a0-a1 (above 0), the current points are q0 and q1 at distance L (above 0) and the stiffness is k (above 0); the force on q0 is k(L-L0) times the unit vector from q0 to q1, the force on q1 is its negative, and the stored energy is k(L-L0)^2/2; a point without three finite coordinates, a non-positive or non-finite stiffness, a source line of zero length or coincident current points is refused with a message naming the value and the result is left unchanged.",
+  "test": "extra::FamCensusOneHundredTwentyNineSpringFromLine",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "forces and energy within an absolute 1e-12 (relative 1e-13 of the largest); messages equal exactly"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the force is the magnitude times the unit vector of the direction, so its length is the absolute magnitude and it does not depend on the length of the direction"
+   },
+   {
+    "id": "c2",
+    "text": "a negative magnitude reverses the force and magnitude 0 gives the zero vector"
+   },
+   {
+    "id": "c3",
+    "text": "a direction without 3 finite numbers or of zero length, or a non-finite magnitude, is refused with a message naming the value"
+   }
+  ],
+  "corpus": "fam_censusonehundredtwentynine_tests.cpp with data/fam_censusonehundredtwentynine_data.h (gen_censusonehundredtwentynine.py): 20 cases (c1 7, c2 2, c3 11), of which 11 refusals with an exact message and an unchanged result; expected values from an independent Python oracle",
+  "id": "D8-GH-CENSUS-0144",
+  "notes": "P2 census129 2027-01-01: test extra::FamCensusOneHundredTwentyNineUnaryForce in dino8-kernel/tests/extra/fam_censusonehundredtwentynine_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredtwentynine.py (oracle: Python: calendar and day counting, exact fractions, coordinate lists, vector algebra); narrowed to the clauses c1: the force is the magnitude times the unit vector of the direction, so its length is the absolute magnitude and it does not depend on the length of the direction; c2: a negative magnitude reverses the force and magnitude 0 gives the zero vector; c3: a direction without 3 finite numbers or of zero length, or a non-finite magnitude, is refused with a message naming the value; this model's own definition, no equality with any other program claimed; remainder in open row D8-GH-SPLITB-6068",
+  "op": "Unary Force (Kangaroo2)",
+  "program": "grasshopper",
+  "rest": "the reference application's solver loop, its per-particle lists, weights and the component's own ports",
+  "split_id": "D8-GH-SPLITB-6068",
+  "statement": "Dino 8 provides Unary Force (Kangaroo2) as the closed-form force of one goal: the direction (three finite numbers, not all zero) and a finite magnitude give the vector magnitude times the direction divided by its length, so a negative magnitude reverses it, magnitude 0 gives zero and the length of the direction does not matter; a direction of other than three finite numbers or of zero length, or a non-finite magnitude, is refused with a message naming the value and the result is left unchanged.",
+  "test": "extra::FamCensusOneHundredTwentyNineUnaryForce",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "components within an absolute 1e-12 (relative 1e-13 of the largest); messages equal exactly"
+  }
+ }
+]
