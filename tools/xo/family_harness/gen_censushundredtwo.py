@@ -374,13 +374,13 @@ ROWS = [
     ("0526", "arrange.align_bottom", "arrange", "moves every rectangle up or down so that its bottom edge sits at the lowest bottom edge of the set"),
     ("0527", "arrange.align_centres_across", "arrange", "moves every rectangle sideways so that its centre sits on the vertical line through the middle of the set's bounding box"),
     ("0528", "arrange.align_centres_up", "arrange", "moves every rectangle up or down so that its centre sits on the horizontal line through the middle of the set's bounding box"),
-    ("0529", "arrange.distribute_across", "arrange", "keeps the leftmost and rightmost rectangles where they are and spaces the others, in order of their left edges (ties by list order), so that all gaps between neighbours are equal; fewer than three rectangles stay as they are"),
-    ("0530", "arrange.distribute_up", "arrange", "keeps the lowest and highest rectangles where they are and spaces the others, in order of their bottom edges (ties by list order), so that all vertical gaps between neighbours are equal; fewer than three rectangles stay as they are"),
+    ("0529", "arrange.distribute_across", "arrange", "keeps the leftmost and rightmost rectangles where they are (bit for bit when every number involved is a small dyadic rational, otherwise to within 1e-12 relative) and spaces the others, in order of their left edges (ties by list order), so that all gaps between neighbours are equal; fewer than three rectangles stay as they are"),
+    ("0530", "arrange.distribute_up", "arrange", "keeps the lowest and highest rectangles where they are (bit for bit when every number involved is a small dyadic rational, otherwise to within 1e-12 relative) and spaces the others, in order of their bottom edges (ties by list order), so that all vertical gaps between neighbours are equal; fewer than three rectangles stay as they are"),
     ("0521", "arrange.flip_left_right", "arrange", "mirrors every rectangle about the vertical line through the middle of the set's bounding box (the set keeps its bounding box)"),
     ("0522", "arrange.flip_top_bottom", "arrange", "mirrors every rectangle about the horizontal line through the middle of the set's bounding box"),
     ("0517", "stack.to_front", "stack", "moves the chosen identifiers to the top of the stacking list (the end), keeping their order and the order of the others"),
-    ("0518", "stack.forward", "stack", "moves each chosen identifier one place towards the top, a chosen identifier directly below another chosen one waits for it, and nothing passes the top"),
-    ("0519", "stack.backward", "stack", "moves each chosen identifier one place towards the bottom, a chosen identifier directly above another chosen one waits for it, and nothing passes the bottom"),
+    ("0518", "stack.forward", "stack", "moves the chosen identifiers one place towards the top: a run of chosen identifiers next to each other moves together as a block (so [1,2,3,4,5] with {1,2} chosen gives [3,1,2,4,5]), and a chosen run already at the top stays there"),
+    ("0519", "stack.backward", "stack", "moves the chosen identifiers one place towards the bottom: a run of chosen identifiers next to each other moves together as a block, and a chosen run already at the bottom stays there"),
     ("0520", "stack.to_back", "stack", "moves the chosen identifiers to the bottom of the stacking list (the start), keeping their order and the order of the others"),
     ("0095", "select.add", "select", "adds the clicked identifier to the current selection (already present stays), the result listed in ascending order without repeats"),
     ("0096", "select.toggle", "select", "adds the clicked identifier when it is not in the selection and removes it when it is, the result listed in ascending order without repeats"),
@@ -483,7 +483,9 @@ def cases_for(op):
         bad += [[], [1, 2, 3, 4, 5], [1, 2, 3, 4, 5, 6, 7]]
     elif op == "lock.edge":
         fixed = [[0, 0, 0, 1, 0, 0, 2, 3, 4], [0, 0, 0, 0, 2, 0, 5, 1, 7], [1, 1, 1, 1, 1, 4, -3, 2, 9], [0, 0, 0, 1, 1, 0, 0, 1, 0], [0, 0, 0, 3, 4, 0, 6, 8, 5],
-                 [2, 0, 0, 0, 2, 0, 0, 0, 0], [-1, -2, -3, 1, 2, 3, 0, 0, 0], [1, 2, 3, 2, 4, 6, 0, 0, 0], [0, 0, 0, 0, 0, 1, 7, 7, 3], [4, 4, 4, 2, 2, 2, 4, 4, 5]]
+                 [2, 0, 0, 0, 2, 0, 0, 0, 0], [-1, -2, -3, 1, 2, 3, 0, 0, 0], [1, 2, 3, 2, 4, 6, 0, 0, 0], [0, 0, 0, 0, 0, 1, 7, 7, 3], [4, 4, 4, 2, 2, 2, 4, 4, 5],
+                 # very short but non-zero edges (squared length 1e-12 and smaller): accepted and projected like any other
+                 [0, 0, 0, 1e-6, 0, 0, 3e-7, 2, 5], [1, 2, 3, 1, 2, 3 + 1e-6, 4, 5, 6], [0, 0, 0, 1e-6, 1e-6, 0, 1e-6, 0, 7], [-2, 1, 0, -2, 1 + 1e-5, 0, 3, 3, 3], [0, 0, 0, 0, 0, 1e-8, 2, 2, 5e-9]]
         ok += [[float(x) for x in c] for c in fixed]
         for _ in range(8):
             ok.append([eighth(-9, 9) for _ in range(9)])
@@ -491,7 +493,9 @@ def cases_for(op):
     elif op == "lock.face":
         fixed = [[0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 4, 5], [0, 0, 0, 1, 0, 0, 0, 0, 1, 2, 3, 4], [0, 0, 0, 0, 1, 0, 0, 0, 1, -2, 3, 4], [0, 0, 1, 1, 0, 1, 0, 1, 1, 5, 6, 7],
                  [1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0], [1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 1, 1], [0, 0, 0, 2, 0, 0, 0, 2, 0, 1, 1, 1], [0, 0, 0, 0, 2, 0, 2, 0, 0, 1, 1, 1],
-                 [0, 0, 0, 1, 1, 0, 1, 0, 1, 2, -1, 0.5]]
+                 [0, 0, 0, 1, 1, 0, 1, 0, 1, 2, -1, 0.5],
+                 # faces with a tiny but non-zero normal (squared length 1e-12 and smaller): accepted and projected like any other
+                 [0, 0, 0, 1, 0, 0, 2, 1e-6, 0, 0.5, 0.5, 3], [0, 0, 0, 1e-4, 0, 0, 0, 1e-4, 0, 3, 4, 5], [1, 1, 1, 1, 1 + 1e-5, 1, 1 + 1e-5, 1, 1, 0, 2, 0.5], [0, 0, 0, 1e-6, 0, 0, 0, 0, 1e-6, -1, 2, 3]]
         ok += [[float(x) for x in c] for c in fixed]
         for _ in range(8):
             ok.append([eighth(-6, 6) for _ in range(12)])
@@ -515,9 +519,15 @@ def cases_for(op):
             for a, b in ((0.5, 1), (0.25, 0.5), (0.75, 0.75), (1, 1), (0, 0.5), (0.5, 0), (1, 0.25), (0.125, 0.875)):
                 v = [float(h), a, b]
                 out = oracle(op, v)
-                vals = [F(x) for x in v]
-                if out is not None and not tie_in(op, v):
+                if out is not None and tie_in(op, v) in (None, "exact"):
                     ok.append(v)
+        # exact rounding ties (a channel value of exactly one half, 127.5 levels): the double arithmetic is exact there, so half must round up
+        for h in (0, 15, 30, 45, 60, 90, 120, 150, 180, 210, 240, 270, 300, 330, 360):
+            for a, b in TIE_PAIRS:
+                v = [float(h), a, b]
+                if tie_in(op, v) == "exact" and v not in ok:
+                    ok.append(v)
+        ok += near_boundary_cases(op)
         bad += [[], [1, 0.5], [1, 0.5, 0.5, 0.5], [-0.125, 0.5, 0.5], [360.125, 0.5, 0.5], [0, -0.125, 0.5], [0, 1.125, 0.5], [0, 0.5, -0.125], [0, 0.5, 1.125], [1e9, 0, 0]]
     elif op == "colour.pack_rgb":
         ok += [[0.0, 0.0, 0.0], [255.0, 255.0, 255.0], [1.0, 2.0, 3.0], [255.0, 0.0, 0.0], [0.0, 255.0, 0.0], [0.0, 0.0, 255.0], [128.0, 64.0, 32.0], [0.0, 1.0, 0.0], [0.0, 0.0, 1.0], [1.0, 0.0, 0.0], [10.0, 20.0, 30.0]]
@@ -558,8 +568,11 @@ def cases_for(op):
     return ok, bad
 
 
-def tie_in(op, v):
-    """True when a colour channel of the exact value lies within 1e-7 of a rounding tie (the oracle and the double arithmetic could differ)"""
+TIE_PAIRS = [(a / 8.0, b / 8.0) for a in range(9) for b in range(9)]
+
+
+def terms(op, v):
+    """(chroma, secondary, offset, sector-position) exact values of the colour construction"""
     h, s2, s3 = [F(x) for x in v]
     if op == "colour.from_hls":
         c = (1 - abs(2 * s2 - 1)) * s3
@@ -570,7 +583,75 @@ def tie_in(op, v):
     hh = (h if h != 360 else F(0)) / 60
     sector = int(math.floor(hh))
     xx = c * (1 - abs(hh - 2 * (sector // 2) - 1))
-    return near_tie([c + m, xx + m, m])
+    return c, xx, m, hh
+
+
+def tie_in(op, v):
+    """None when no channel value is near a rounding tie; 'exact' when a channel is exactly a tie and every intermediate value is a small dyadic rational
+    (double arithmetic is then exact, so the result must be the rounded-up value); 'near' for a near-tie that is not exact (dropped from the corpus)"""
+    c, xx, m, hh = terms(op, v)
+    vals = [c + m, xx + m, m]
+    hit = [x for x in vals if abs((x * 255) % 1 - Fr(1, 2)) < Fr(1, 10 ** 7)]
+    if not hit:
+        return None
+    exact_tie = all((x * 255) % 1 == Fr(1, 2) or abs((x * 255) % 1 - Fr(1, 2)) >= Fr(1, 10 ** 7) for x in vals)
+    if exact_tie and all(dyadic(t) for t in (c, xx, m, hh)) and all(dyadic(F(x)) for x in v[1:]) and dyadic(F(v[0]) / 60):
+        return "exact"
+    return "near"
+
+
+def boundary_margins(op, v):
+    """channel values (exact) under perturbations of 0.1 percent of one term: list of (kind, sign, [three channel levels])"""
+    c, xx, m, hh = terms(op, v)
+    out = []
+    for sg in (1, -1):
+        k = 1 + sg * Fr(1, 1000)
+        sector = int(math.floor(hh if F(v[0]) != 360 else 0))
+        base = [(c, xx, 0), (xx, c, 0), (0, c, xx), (0, xx, c), (xx, 0, c), (c, 0, xx)][sector]
+        sec = [(1, 0), (0, 1), (0, 1), (1, 0), (1, 0), (0, 1)]
+        def chans(cc, xs, mm):
+            rgb = [(cc, xs, 0), (xs, cc, 0), (0, cc, xs), (0, xs, cc), (xs, 0, cc), (cc, 0, xs)][sector]
+            return [r + mm for r in rgb]
+        out.append(("chroma", sg, chans(c * k, xx * k, m)))
+        if op == "colour.from_hls":
+            cp = c * k
+            out.append(("chroma_offset", sg, chans(cp, xx * k, F(v[1]) - cp / 2)))
+        else:
+            cp = c * k
+            out.append(("chroma_offset", sg, chans(cp, xx * k, F(v[2]) - cp)))
+        out.append(("offset", sg, chans(c, xx, m * k)))
+        out.append(("secondary", sg, chans(c, xx * k, m)))
+    return out
+
+
+def near_boundary_cases(op):
+    """inputs whose channels lie 0.01 to 0.2 levels from a rounding boundary, chosen so that each single 0.1 percent error of the chroma, the
+    chroma with its dependent offset, the offset or the secondary term, in either direction, changes a whole channel value; three per kind and direction"""
+    need = {(k, sg): 0 for k in ("chroma", "chroma_offset", "offset", "secondary") for sg in (1, -1)}
+    chosen = []
+    cand = []
+    for h in (0, 30, 60, 90, 120, 150, 180, 210, 240, 270, 300, 330, 15, 45, 75, 105, 135, 165, 195, 225, 255, 285, 315, 345):
+        for a in range(1, 101):
+            for b in range(1, 101):
+                cand.append([float(h), a / 100.0, b / 100.0])
+    for v in cand:
+        if min(need.values()) >= 3:
+            break
+        if tie_in(op, v) is not None or oracle(op, v) is None:
+            continue
+        base = oracle(op, v)
+        got = False
+        for kind, sg, ch in boundary_margins(op, v):
+            if need[(kind, sg)] >= 3:
+                continue
+            if [float(int(math.floor(x * 255 + Fr(1, 2)))) for x in ch] == base:
+                continue
+            need[(kind, sg)] += 1
+            got = True
+        if got:
+            chosen.append(v)
+    assert min(need.values()) >= 3, (op, need)
+    return chosen
 
 
 EXACT_OPS = {"arrange.align_left", "arrange.align_right", "arrange.align_top", "arrange.align_bottom", "arrange.align_centres_across", "arrange.align_centres_up",
