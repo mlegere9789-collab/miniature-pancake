@@ -36,7 +36,7 @@ inline std::vector<Spec> BuildRegistry() {
       ms::MkReal("platform.spread_percent", 20.0, 0.0, 100.0, false),
       ms::MkWhole("lowspec.min_fps", 30, 1, 240),
       ms::MkWhole("cancel.latency_ms", 500, 1, 60000),
-      ms::MkWhole("gpu.device_max", 8, 1, 64),
+      ms::MkWhole("gpu.device_error_max", 0, 0, 64),
       ms::MkReal("pen.pressure_error_percent", 2.0, 0.0, 100.0, false),
       ms::MkReal("pen.stroke_deviation_px", 0.5, 0.0, 50.0, true),
       ms::MkReal("addon.pass_percent", 95.0, 0.0, 100.0, false),

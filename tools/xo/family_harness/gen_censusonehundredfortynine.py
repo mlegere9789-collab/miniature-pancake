@@ -34,7 +34,7 @@ SPEC = [
     ('D8-BLENDER-PAIN-0023', 'platform.spread_percent', 'r', 20, (0, 100, False), 'Platform Spread Limit', 'the largest spread in percent of the results of one benchmark across the supported platforms'),
     ('D8-BLENDER-PAIN-0024', 'lowspec.min_fps', 'i', 30, (1, 240), 'Low Spec Frame Rate', 'the lowest frame rate per second that a low-specification machine must keep'),
     ('D8-BLENDER-PAIN-0028', 'cancel.latency_ms', 'i', 500, (1, 60000), 'Cancel Latency', 'the longest time in milliseconds between a cancel request and the stop of a long operation'),
-    ('D8-BLENDER-PAIN-0033', 'gpu.device_max', 'i', 8, (1, 64), 'Render Device Limit', 'the most graphics devices that are enumerated and used at the same time'),
+    ('D8-BLENDER-PAIN-0033', 'gpu.device_error_max', 'i', 0, (0, 64), 'Render Device Error Limit', 'the most device errors that the graphics devices of a mixed-vendor two-GPU rig may report while they render'),
     ('D8-BLENDER-PAIN-0035', 'pen.pressure_error_percent', 'r', 2, (0, 100, False), 'Pen Pressure Error', 'the largest error in percent of a reported pen pressure'),
     ('D8-BLENDER-PAIN-0036', 'pen.stroke_deviation_px', 'r', 0.5, (0, 50, True), 'Stroke Deviation', 'the largest deviation in pixels of a smoothed pen stroke from the raw stroke'),
     ('D8-BLENDER-PAIN-0038', 'addon.pass_percent', 'r', 95, (0, 100, False), 'Add-on Pass Share', 'the least share in percent of the add-ons of a test set that must keep working after an interface version step'),

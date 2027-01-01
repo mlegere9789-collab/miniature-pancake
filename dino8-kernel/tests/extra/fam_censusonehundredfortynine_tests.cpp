@@ -139,7 +139,7 @@ D8_EXTRA_TEST(FamCensusOneHundredFortyNineCancelLatencyMs) {
   fam_censusonehundredfortynine::CheckUndoRedo("D8-BLENDER-PAIN-0028");
 }
 
-D8_EXTRA_TEST(FamCensusOneHundredFortyNineGpuDeviceMax) {
+D8_EXTRA_TEST(FamCensusOneHundredFortyNineGpuDeviceErrorMax) {
   // clause: D8-BLENDER-PAIN-0033 c1
   fam_censusonehundredfortynine::CheckDeclared("D8-BLENDER-PAIN-0033");
   // clause: D8-BLENDER-PAIN-0033 c2
