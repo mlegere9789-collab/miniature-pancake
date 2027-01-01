@@ -1,0 +1,162 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_limit_settings_censusonehundredfortynine.h",
+"line": 54,
+"original": "ms::MkReal(\"material.furnace_ratio\", 1.001, 1.0, 2.0, true),",
+"mutated": "ms::MkReal(\"material.furnace_ratio\", 1.501, 1.0, 2.0, true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_limit_settings_censusonehundredfortynine.h",
+"line": 54,
+"original": "ms::MkReal(\"material.furnace_ratio\", 1.001, 1.0, 2.0, true),",
+"mutated": "ms::MkReal(\"material.furnace_ratiox\", 1.001, 1.0, 2.0, true),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_limit_settings_censusonehundredfortynine.h",
+"line": 54,
+"original": "ms::MkReal(\"material.furnace_ratio\", 1.001, 1.0, 2.0, true),",
+"mutated": "ms::MkReal(\"material.furnace_ratio\", 1.001, 1.001, 2.0, true),",
+"status": "killed",
+"round": "lower bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_limit_settings_censusonehundredfortynine.h",
+"line": 54,
+"original": "ms::MkReal(\"material.furnace_ratio\", 1.001, 1.0, 2.0, true),",
+"mutated": "ms::MkReal(\"material.furnace_ratio\", 1.001, 0.999, 2.0, true),",
+"status": "killed",
+"round": "lower bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_limit_settings_censusonehundredfortynine.h",
+"line": 54,
+"original": "ms::MkReal(\"material.furnace_ratio\", 1.001, 1.0, 2.0, true),",
+"mutated": "ms::MkReal(\"material.furnace_ratio\", 1.001, 1.0, 2.002, true),",
+"status": "killed",
+"round": "upper bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_limit_settings_censusonehundredfortynine.h",
+"line": 54,
+"original": "ms::MkReal(\"material.furnace_ratio\", 1.001, 1.0, 2.0, true),",
+"mutated": "ms::MkReal(\"material.furnace_ratio\", 1.001, 1.0, 1.998, true),",
+"status": "killed",
+"round": "upper bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_limit_settings_censusonehundredfortynine.h",
+"line": 54,
+"original": "ms::MkReal(\"material.furnace_ratio\", 1.001, 1.0, 2.0, true),",
+"mutated": "ms::MkReal(\"material.furnace_ratio\", 1.001, 1.0, 2.0, false),",
+"status": "killed",
+"round": "exclusive bound flag flipped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+"line": 77,
+"original": "std::snprintf(b, sizeof b, \"%.10g\", v);",
+"mutated": "std::snprintf(b, sizeof b, \"%.11g\", v);",
+"status": "killed",
+"round": "real text precision raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+"line": 77,
+"original": "std::snprintf(b, sizeof b, \"%.10g\", v);",
+"mutated": "std::snprintf(b, sizeof b, \"%.9g\", v);",
+"status": "killed",
+"round": "real text precision lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+"line": 77,
+"original": "std::snprintf(b, sizeof b, \"%.10g\", v);",
+"mutated": "std::snprintf(b, sizeof b, \"%.17g\", v);",
+"status": "killed",
+"round": "real text precision raised far"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+"line": 242,
+"original": "if (v < sp.lo || (sp.lo_excl && v == sp.lo) || v > sp.hi) { msg = sp.key + \": outside the allowed range\"; return false; }",
+"mutated": "if (v < sp.lo || (sp.lo_excl && v == sp.lo) || v > sp.hi * (1 + 1e-12)) { msg = sp.key + \": outside the allowed range\"; return false; }",
+"status": "killed",
+"round": "real upper compare loosened by a relative 1e-12"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+"line": 242,
+"original": "if (v < sp.lo || (sp.lo_excl && v == sp.lo) || v > sp.hi) { msg = sp.key + \": outside the allowed range\"; return false; }",
+"mutated": "if (v < sp.lo - 1e-12 * std::fabs(sp.lo) || (sp.lo_excl && v == sp.lo) || v > sp.hi) { msg = sp.key + \": outside the allowed range\"; return false; }",
+"status": "killed",
+"round": "real lower compare loosened by a relative 1e-12"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+"line": 242,
+"original": "if (v < sp.lo || (sp.lo_excl && v == sp.lo) || v > sp.hi) { msg = sp.key + \": outside the allowed range\"; return false; }",
+"mutated": "if (v < sp.lo || (sp.lo_excl && v <= sp.lo + 1e-15) || v > sp.hi) { msg = sp.key + \": outside the allowed range\"; return false; }",
+"status": "killed",
+"round": "real exclusive lower bound also refuses up to lo + 1e-15"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+"line": 242,
+"original": "if (v < sp.lo || (sp.lo_excl && v == sp.lo) || v > sp.hi) { msg = sp.key + \": outside the allowed range\"; return false; }",
+"mutated": "if (v < sp.lo || (sp.lo_excl && v == sp.lo) || v > sp.hi * (1 - 1e-12)) { msg = sp.key + \": outside the allowed range\"; return false; }",
+"status": "killed",
+"round": "real upper compare tightened by a relative 1e-12"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+"line": 242,
+"original": "if (v < sp.lo || (sp.lo_excl && v == sp.lo) || v > sp.hi) { msg = sp.key + \": outside the allowed range\"; return false; }",
+"mutated": "if (v < sp.lo + 1e-12 * std::fabs(sp.lo) || (sp.lo_excl && v == sp.lo) || v > sp.hi) { msg = sp.key + \": outside the allowed range\"; return false; }",
+"status": "killed",
+"round": "real lower compare tightened by a relative 1e-12"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_limit_settings_censusonehundredfortynine.h",
+"line": 54,
+"original": "ms::MkReal(\"material.furnace_ratio\", 1.001, 1.0, 2.0, true),",
+"mutated": "ms::MkReal(\"material.furnace_ratio\", 1.001, 1.0000000000000002, 2.0, true),",
+"status": "killed",
+"round": "registry lower bound one double up"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_limit_settings_censusonehundredfortynine.h",
+"line": 54,
+"original": "ms::MkReal(\"material.furnace_ratio\", 1.001, 1.0, 2.0, true),",
+"mutated": "ms::MkReal(\"material.furnace_ratio\", 1.001, 0.9999999999999999, 2.0, true),",
+"status": "killed",
+"round": "registry lower bound one double down"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_limit_settings_censusonehundredfortynine.h",
+"line": 54,
+"original": "ms::MkReal(\"material.furnace_ratio\", 1.001, 1.0, 2.0, true),",
+"mutated": "ms::MkReal(\"material.furnace_ratio\", 1.001, 1.0, 2.0000000000000004, true),",
+"status": "killed",
+"round": "registry upper bound one double up"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_limit_settings_censusonehundredfortynine.h",
+"line": 54,
+"original": "ms::MkReal(\"material.furnace_ratio\", 1.001, 1.0, 2.0, true),",
+"mutated": "ms::MkReal(\"material.furnace_ratio\", 1.001, 1.0, 1.9999999999999998, true),",
+"status": "killed",
+"round": "registry upper bound one double down"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_limit_settings_censusonehundredfortynine.h",
+"line": 54,
+"original": "ms::MkReal(\"material.furnace_ratio\", 1.001, 1.0, 2.0, true),",
+"mutated": "ms::MkReal(\"material.furnace_ratio\", 1.001, 1.0, 2.000000000002, true),",
+"status": "killed",
+"round": "registry upper bound raised by a relative 1e-12"
+}
+]
