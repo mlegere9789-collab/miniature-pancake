@@ -48,7 +48,7 @@ def main():
         txt = r.stdout
         san = [ln for ln in txt.split("\n") if "ERROR: AddressSanitizer" in ln or "runtime error" in ln or "Assertion" in ln]
         failed = [ln for ln in txt.split("\n") if ln.startswith("FAILED:")]
-        status = "killed (sanitizer or library assertion abort)" if (san or (r.returncode not in (0, 1))) else ("killed (test)" if failed or r.returncode else "survived")
+        status = "killed (library assertion abort)" if (san or (r.returncode not in (0, 1))) else ("killed (test)" if failed or r.returncode else "survived")
         rec = {"file": path, "line": line, "original": s["original"], "mutated": s["mutated"], "operator": s["operator"], "status": status}
         if san:
             rec["abort"] = san[0].strip()[:300]

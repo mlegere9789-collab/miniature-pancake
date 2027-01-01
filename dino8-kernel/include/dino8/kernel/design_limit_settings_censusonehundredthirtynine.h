@@ -6,7 +6,7 @@
 // model_settings_table.h; this file declares the settings registry and a Model over it that behaves the same way: Set takes the text a person
 // types, checks it against the setting's declared rules, stores the canonical spelling and refuses anything else with a message that
 // names the setting, leaving the stored value as it was; every change that alters a value is journaled for Undo and Redo; Save writes one
-// "key=value" line per setting in key order and Load reads such text back, counting the lines it could not apply.
+// "key=value" line per setting in key order and Load reads such text back, counting the lines it could not apply. NOTE: the gated Model below is a copy of the Model class of model_settings_table.h; the table's own Model (its line 269 onward) is unused here and outside the claim.
 
 #include <cstddef>
 #include <cstdlib>
