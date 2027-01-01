@@ -40,7 +40,7 @@ GUARDS = [("ArgbOf", "v < 0 || v > kMaxColor", "v < 0", "upper colour bound remo
           ("Show", "%.15g", "%.10g", "fifteen digits cut to ten"),
           ("Mesh", "10000", "10001", "vertex count limit moved by one"),
           ("Mesh", "20000", "20001", "triangle count limit moved by one"),
-          ("Mesh", "if (++n > 1)", "if (++n > 2)", "same-direction edge test loosened"),
+          ("Mesh", "++edges[e] > 1", "++edges[e] > 2", "same-direction edge test loosened"),
           ("ColorAtParameter", "2, 32", "2, 33", "stop count limit moved by one"),
           ("ColorAtParameter", "p < 0 || p > 1", "p < 0", "upper stop parameter bound removed"),
           ("ColorAtParameter", "std::floor(a + (b - a) * u + 0.5)", "std::floor(a + (b - a) * u)", "rounding half up replaced by truncation"),
@@ -75,7 +75,7 @@ def main():
     lines = open(os.path.join(wt, SRC)).read().split("\n")
     cur, owner = None, {}
     for n, l in enumerate(lines):
-        m = re.match(r"^(?:const std::vector<\w+>&|std::string|bool|void|double|int) (\w+)\(", l)
+        m = re.match(r"^(?:const std::vector<\w+>&|std::string|bool|void|double|int|Moments) (\w+)\(", l)
         if m:
             cur = m.group(1)
         owner[n] = cur

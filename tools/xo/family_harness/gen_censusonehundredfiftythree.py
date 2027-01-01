@@ -158,6 +158,7 @@ for rid, key, fn, nm, pl in [("D8-REVIT-CENSUS-1685", "planexy", "PlaneXY", "Pla
     for n in (1, 2, 4, 6):
         r.add("c3", "%d numbers" % n, [1.0] * n, err="a plane origin needs 3 numbers, got %d" % n)
     r.add("c3", "infinite origin", [0.0, INF, 0.0], err=fin_msg("the origin", INF))
+    r.add("c3", "not a number first number of the origin", [NAN, 0.0, 0.0], err=fin_msg("the origin", NAN))
     r.add("c3", "not a number origin", [0.0, 0.0, NAN], err=fin_msg("the origin", NAN))
     ROWS.append(r)
 
@@ -185,6 +186,7 @@ for rid, key, fn, nm, hi in [("D8-REVIT-CENSUS-1696", "bboxmin", "BoundingBoxMin
         r.add("c3", "%d numbers" % n, [1.0] * n, err="a point list needs 3 numbers per point and at least one point, got %d numbers" % n)
     r.add("c3", "infinite in the second point", [0.0, 0.0, 0.0, 0.0, INF, 0.0], err=fin_msg("a point", INF))
     r.add("c3", "not a number in the first point", [NAN, 0.0, 0.0], err=fin_msg("a point", NAN))
+    r.add("c3", "infinite last number", [0.0, 0.0, 0.0, 1.0, 1.0, INF], err=fin_msg("a point", INF))
     ROWS.append(r)
 
 # ================================================================ colours
@@ -245,7 +247,7 @@ for rid, key, fn, nm, pick, what, test in [("D8-REVIT-CENSUS-1728", "brightness"
         r.add("c1", "colour %s" % (c,), [argb(*c)], [hsl(c)[pick]], tol=1e-12)
     for c in [(0, 40, 80, 120), (255, 40, 80, 120), (13, 40, 80, 120)]:
         r.add("c2", "alpha %d" % c[0], [argb(*c)], [hsl(c)[pick]], tol=1e-12)
-    for c in [(255, 0, 0, 0), (255, 255, 255, 255), (255, 100, 100, 100), (255, 255, 0, 0), (255, 0, 255, 0), (255, 0, 0, 255), (255, 255, 254, 254), (255, 254, 255, 255), (255, 1, 0, 0), (255, 255, 255, 0)]:
+    for c in [(255, 0, 0, 0), (255, 255, 255, 255), (255, 100, 100, 100), (255, 255, 0, 0), (255, 0, 255, 0), (255, 0, 0, 255), (255, 255, 254, 254), (255, 254, 255, 255), (255, 1, 0, 0), (255, 255, 255, 0), (255, 255, 1, 1), (255, 254, 0, 0), (255, 200, 54, 54), (255, 128, 127, 127), (255, 128, 128, 127)]:
         r.add("c2", "special %s" % (c,), [argb(*c)], [hsl(c)[pick]], tol=1e-12)
     for v, lab in BADCOL:
         r.add("c3", lab, [v], err=COLMSG(v))
@@ -459,6 +461,20 @@ def mesh_refusals(r, vol):
     good = pack(tv, tt)
     r.add("c3", "no numbers", [], err=cnt_msg("a solid", 2, 0))
     r.add("c3", "one number", [4.0], err=cnt_msg("a solid", 2, 1))
+    r.add("c3", "two numbers only", [4.0, 4.0], err="a solid of 4 vertices and 4 triangles needs 26 numbers, got 2")
+    r.add("c3", "three numbers only", [4.0, 4.0, 0.0], err="a solid of 4 vertices and 4 triangles needs 26 numbers, got 3")
+    bad = list(good)
+    bad[2] = NAN
+    r.add("c3", "not a number first coordinate", bad, err=fin_msg("a vertex", NAN))
+    bad = list(good)
+    bad[2 + 11] = INF
+    r.add("c3", "infinite last coordinate", bad, err=fin_msg("a vertex", INF))
+    bad = list(good)
+    bad[2 + 12] = NAN
+    r.add("c3", "not a number first index", bad, err=whole_msg("a vertex index", 0, 3, NAN))
+    bad = list(good)
+    bad[2 + 12] = INF
+    r.add("c3", "infinite first index", bad, err=whole_msg("a vertex index", 0, 3, INF))
     for v in [3.0, 10001.0, 4.5, -4.0, NAN, INF] + WRAP:
         r.add("c3", "vertex count %s" % show(v), [v, 4.0] + good[2:], err=whole_msg("the vertex count", 4, 10000, v))
     for v in [3.0, 20001.0, 4.5, -4.0, NAN, INF] + WRAP:
@@ -607,6 +623,7 @@ for n in (1, 3, 4, 5, 7, 8):
     r.add("c3", "%d numbers" % n, [1.0] * n, err="a polyline needs 3 numbers per point and at least 2 points, got %d numbers" % n)
 r.add("c3", "infinite coordinate", poly([0.0, 0.0, 0.0], [0.0, INF, 0.0]), err=fin_msg("a point", INF))
 r.add("c3", "not a number in the last point", poly([0.0, 0.0, 0.0], [0.0, 1.0, 0.0], [0.0, 0.0, NAN]), err=fin_msg("a point", NAN))
+r.add("c3", "not a number first number", poly([NAN, 0.0, 0.0], [0.0, 1.0, 0.0], [0.0, 0.0, 0.0]), err=fin_msg("a point", NAN))
 ROWS.append(r)
 
 
@@ -645,6 +662,9 @@ for k_ in (2, 4, 8, 1):
     r.add("c2", "corner at %d parts" % k_ if k_ == 2 else "%d parts of an L" % k_, [float(k_)] + poly(*P4), e, tol=1e-12)
 P5 = [[0.0, 0.0, 0.0], [0.0, 0.0, 0.0], [6.0, 0.0, 0.0], [6.0, 0.0, 0.0], [6.0, 6.0, 0.0]]
 r.add("c2", "repeated points", [3.0] + poly(*P5), divide(3, [[0.0, 0.0, 0.0], [6.0, 0.0, 0.0], [6.0, 6.0, 0.0]]), tol=1e-12)
+P6 = [[0.0, 0.0, 0.0], [0.5, 0.0, 0.0]]
+r.add("c2", "a polyline shorter than 1", [2.0] + poly(*P6), divide(2, P6), tol=1e-12)
+r.add("c2", "a very short polyline", [3.0] + poly([0.0, 0.0, 0.0], [1e-7, 0.0, 0.0]), divide(3, [[0.0, 0.0, 0.0], [1e-7, 0.0, 0.0]]), tol=1e-12)
 r.add("c2", "one part", [1.0] + poly(*P3), poly(P3[0], P3[-1]), tol=1e-12)
 r.add("c3", "empty", [], err=cnt_msg("a division", 7, 0))
 for v in [0.0, 1001.0, 2.5, -1.0, NAN, INF] + WRAP:
@@ -655,6 +675,8 @@ for n in (1, 3, 4, 5, 7):
     r.add("c3", "%d polyline numbers" % n, [4.0] + [1.0] * n, err="a polyline needs 3 numbers per point and at least 2 points, got %d numbers" % n)
 r.add("c3", "infinite coordinate", [2.0] + poly([0.0, 0.0, 0.0], [INF, 0.0, 0.0]), err=fin_msg("a point", INF))
 r.add("c3", "not a number coordinate", [2.0] + poly([0.0, 0.0, 0.0], [0.0, NAN, 0.0]), err=fin_msg("a point", NAN))
+r.add("c3", "not a number first number", [2.0] + poly([NAN, 0.0, 0.0], [0.0, 1.0, 0.0]), err=fin_msg("a point", NAN))
+r.add("c3", "infinite last number", [2.0] + poly([0.0, 0.0, 0.0], [0.0, 1.0, INF]), err=fin_msg("a point", INF))
 r.add("c3", "polyline of no length", [2.0] + poly([1.0, 1.0, 1.0], [1.0, 1.0, 1.0]), err="the polyline has no length")
 r.add("c3", "bad count named before a bad polyline", [0.0, 1.0], err=whole_msg("the part count", 1, 1000, 0.0))
 ROWS.append(r)
@@ -684,6 +706,8 @@ for n in (0, 6, 8):
     r.add("c3", "%d numbers" % n, [1.0] * n, err=cnt_msg("two points and a tolerance", 7, n))
 r.add("c3", "infinite in the first point", [INF, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0], err=fin_msg("a point", INF))
 r.add("c3", "not a number in the second point", [0.0, 0.0, 0.0, 0.0, NAN, 0.0, 1.0], err=fin_msg("a point", NAN))
+r.add("c3", "infinite last number of the second point", [0.0, 0.0, 0.0, 0.0, 0.0, INF, 1.0], err=fin_msg("a point", INF))
+r.add("c3", "not a number first number", [NAN, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0], err=fin_msg("a point", NAN))
 for v in (-1e-12, -1.0, INF, NAN, -1.23456789012, -0.7654321098765, -0.1 - 0.2):
     r.add("c3", "tolerance %s" % show(v), [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, v], err="the tolerance must be a finite number of 0 or more, got %s" % show(v))
 ROWS.append(r)

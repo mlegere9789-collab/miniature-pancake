@@ -57,6 +57,7 @@ inline const std::vector<Case> k_planexy = {
     {"4 numbers", "c3", {1.0, 1.0, 1.0, 1.0}, "a plane origin needs 3 numbers, got 4", {}, 0.0},
     {"6 numbers", "c3", {1.0, 1.0, 1.0, 1.0, 1.0, 1.0}, "a plane origin needs 3 numbers, got 6", {}, 0.0},
     {"infinite origin", "c3", {0.0, std::numeric_limits<double>::infinity(), 0.0}, "the origin must be finite numbers, got inf", {}, 0.0},
+    {"not a number first number of the origin", "c3", {std::numeric_limits<double>::quiet_NaN(), 0.0, 0.0}, "the origin must be finite numbers, got nan", {}, 0.0},
     {"not a number origin", "c3", {0.0, 0.0, std::numeric_limits<double>::quiet_NaN()}, "the origin must be finite numbers, got nan", {}, 0.0},
 };
 
@@ -69,6 +70,7 @@ inline const std::vector<Case> k_planexz = {
     {"4 numbers", "c3", {1.0, 1.0, 1.0, 1.0}, "a plane origin needs 3 numbers, got 4", {}, 0.0},
     {"6 numbers", "c3", {1.0, 1.0, 1.0, 1.0, 1.0, 1.0}, "a plane origin needs 3 numbers, got 6", {}, 0.0},
     {"infinite origin", "c3", {0.0, std::numeric_limits<double>::infinity(), 0.0}, "the origin must be finite numbers, got inf", {}, 0.0},
+    {"not a number first number of the origin", "c3", {std::numeric_limits<double>::quiet_NaN(), 0.0, 0.0}, "the origin must be finite numbers, got nan", {}, 0.0},
     {"not a number origin", "c3", {0.0, 0.0, std::numeric_limits<double>::quiet_NaN()}, "the origin must be finite numbers, got nan", {}, 0.0},
 };
 
@@ -81,6 +83,7 @@ inline const std::vector<Case> k_planeyz = {
     {"4 numbers", "c3", {1.0, 1.0, 1.0, 1.0}, "a plane origin needs 3 numbers, got 4", {}, 0.0},
     {"6 numbers", "c3", {1.0, 1.0, 1.0, 1.0, 1.0, 1.0}, "a plane origin needs 3 numbers, got 6", {}, 0.0},
     {"infinite origin", "c3", {0.0, std::numeric_limits<double>::infinity(), 0.0}, "the origin must be finite numbers, got inf", {}, 0.0},
+    {"not a number first number of the origin", "c3", {std::numeric_limits<double>::quiet_NaN(), 0.0, 0.0}, "the origin must be finite numbers, got nan", {}, 0.0},
     {"not a number origin", "c3", {0.0, 0.0, std::numeric_limits<double>::quiet_NaN()}, "the origin must be finite numbers, got nan", {}, 0.0},
 };
 
@@ -99,6 +102,7 @@ inline const std::vector<Case> k_bboxmin = {
     {"7 numbers", "c3", {1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0}, "a point list needs 3 numbers per point and at least one point, got 7 numbers", {}, 0.0},
     {"infinite in the second point", "c3", {0.0, 0.0, 0.0, 0.0, std::numeric_limits<double>::infinity(), 0.0}, "a point must be finite numbers, got inf", {}, 0.0},
     {"not a number in the first point", "c3", {std::numeric_limits<double>::quiet_NaN(), 0.0, 0.0}, "a point must be finite numbers, got nan", {}, 0.0},
+    {"infinite last number", "c3", {0.0, 0.0, 0.0, 1.0, 1.0, std::numeric_limits<double>::infinity()}, "a point must be finite numbers, got inf", {}, 0.0},
 };
 
 inline const std::vector<Case> k_bboxmax = {
@@ -116,6 +120,7 @@ inline const std::vector<Case> k_bboxmax = {
     {"7 numbers", "c3", {1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0}, "a point list needs 3 numbers per point and at least one point, got 7 numbers", {}, 0.0},
     {"infinite in the second point", "c3", {0.0, 0.0, 0.0, 0.0, std::numeric_limits<double>::infinity(), 0.0}, "a point must be finite numbers, got inf", {}, 0.0},
     {"not a number in the first point", "c3", {std::numeric_limits<double>::quiet_NaN(), 0.0, 0.0}, "a point must be finite numbers, got nan", {}, 0.0},
+    {"infinite last number", "c3", {0.0, 0.0, 0.0, 1.0, 1.0, std::numeric_limits<double>::infinity()}, "a point must be finite numbers, got inf", {}, 0.0},
 };
 
 inline const std::vector<Case> k_alpha = {
@@ -303,6 +308,11 @@ inline const std::vector<Case> k_brightness = {
     {"special (255, 254, 255, 255)", "c2", {4294901759.0}, "", {0.9980392156862745}, 1e-12},
     {"special (255, 1, 0, 0)", "c2", {4278255616.0}, "", {0.00196078431372549}, 1e-12},
     {"special (255, 255, 255, 0)", "c2", {4294967040.0}, "", {0.5}, 1e-12},
+    {"special (255, 255, 1, 1)", "c2", {4294902017.0}, "", {0.5019607843137255}, 1e-12},
+    {"special (255, 254, 0, 0)", "c2", {4294836224.0}, "", {0.4980392156862745}, 1e-12},
+    {"special (255, 200, 54, 54)", "c2", {4291311158.0}, "", {0.4980392156862745}, 1e-12},
+    {"special (255, 128, 127, 127)", "c2", {4286611327.0}, "", {0.5}, 1e-12},
+    {"special (255, 128, 128, 127)", "c2", {4286611583.0}, "", {0.5}, 1e-12},
     {"-1", "c3", {-1.0}, "the colour must be 0 to 4294967295, got -1", {}, 0.0},
     {"one past the largest", "c3", {4294967296.0}, "the colour must be 0 to 4294967295, got 4294967296", {}, 0.0},
     {"one more", "c3", {4294967297.0}, "the colour must be 0 to 4294967295, got 4294967297", {}, 0.0},
@@ -347,6 +357,11 @@ inline const std::vector<Case> k_saturation = {
     {"special (255, 254, 255, 255)", "c2", {4294901759.0}, "", {1.0}, 1e-12},
     {"special (255, 1, 0, 0)", "c2", {4278255616.0}, "", {1.0}, 1e-12},
     {"special (255, 255, 255, 0)", "c2", {4294967040.0}, "", {1.0}, 1e-12},
+    {"special (255, 255, 1, 1)", "c2", {4294902017.0}, "", {1.0}, 1e-12},
+    {"special (255, 254, 0, 0)", "c2", {4294836224.0}, "", {1.0}, 1e-12},
+    {"special (255, 200, 54, 54)", "c2", {4291311158.0}, "", {0.5748031496062992}, 1e-12},
+    {"special (255, 128, 127, 127)", "c2", {4286611327.0}, "", {0.0039215686274509665}, 1e-12},
+    {"special (255, 128, 128, 127)", "c2", {4286611583.0}, "", {0.0039215686274509665}, 1e-12},
     {"-1", "c3", {-1.0}, "the colour must be 0 to 4294967295, got -1", {}, 0.0},
     {"one past the largest", "c3", {4294967296.0}, "the colour must be 0 to 4294967295, got 4294967296", {}, 0.0},
     {"one more", "c3", {4294967297.0}, "the colour must be 0 to 4294967295, got 4294967297", {}, 0.0},
@@ -506,6 +521,12 @@ inline const std::vector<Case> k_solidvolume = {
     {"closed mesh enclosing no space", "c2", {4.0, 4.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 1.0, 1.0, 0.0, 0.0, 1.0, 0.0, 0.0, 1.0, 2.0, 0.0, 2.0, 3.0, 0.0, 3.0, 1.0, 1.0, 3.0, 2.0}, "", {0.0}, 0.0},
     {"no numbers", "c3", {}, "a solid needs 2 numbers, got 0", {}, 0.0},
     {"one number", "c3", {4.0}, "a solid needs 2 numbers, got 1", {}, 0.0},
+    {"two numbers only", "c3", {4.0, 4.0}, "a solid of 4 vertices and 4 triangles needs 26 numbers, got 2", {}, 0.0},
+    {"three numbers only", "c3", {4.0, 4.0, 0.0}, "a solid of 4 vertices and 4 triangles needs 26 numbers, got 3", {}, 0.0},
+    {"not a number first coordinate", "c3", {4.0, 4.0, std::numeric_limits<double>::quiet_NaN(), 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 2.0, 1.0, 0.0, 1.0, 3.0, 0.0, 3.0, 2.0, 1.0, 2.0, 3.0}, "a vertex must be finite numbers, got nan", {}, 0.0},
+    {"infinite last coordinate", "c3", {4.0, 4.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, std::numeric_limits<double>::infinity(), 0.0, 2.0, 1.0, 0.0, 1.0, 3.0, 0.0, 3.0, 2.0, 1.0, 2.0, 3.0}, "a vertex must be finite numbers, got inf", {}, 0.0},
+    {"not a number first index", "c3", {4.0, 4.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, std::numeric_limits<double>::quiet_NaN(), 2.0, 1.0, 0.0, 1.0, 3.0, 0.0, 3.0, 2.0, 1.0, 2.0, 3.0}, "a vertex index must be a whole number, got nan", {}, 0.0},
+    {"infinite first index", "c3", {4.0, 4.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, std::numeric_limits<double>::infinity(), 2.0, 1.0, 0.0, 1.0, 3.0, 0.0, 3.0, 2.0, 1.0, 2.0, 3.0}, "a vertex index must be a whole number, got inf", {}, 0.0},
     {"vertex count 3", "c3", {3.0, 4.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 2.0, 1.0, 0.0, 1.0, 3.0, 0.0, 3.0, 2.0, 1.0, 2.0, 3.0}, "the vertex count must be 4 to 10000, got 3", {}, 0.0},
     {"vertex count 10001", "c3", {10001.0, 4.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 2.0, 1.0, 0.0, 1.0, 3.0, 0.0, 3.0, 2.0, 1.0, 2.0, 3.0}, "the vertex count must be 4 to 10000, got 10001", {}, 0.0},
     {"vertex count 4.5", "c3", {4.5, 4.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 2.0, 1.0, 0.0, 1.0, 3.0, 0.0, 3.0, 2.0, 1.0, 2.0, 3.0}, "the vertex count must be a whole number, got 4.5", {}, 0.0},
@@ -572,6 +593,12 @@ inline const std::vector<Case> k_solidcentroid = {
     {"box moved far away", "c2", {8.0, 12.0, 99.0, -48.0, 75.5, 101.0, -48.0, 75.5, 99.0, -45.0, 75.5, 101.0, -45.0, 75.5, 99.0, -48.0, 79.5, 101.0, -48.0, 79.5, 99.0, -45.0, 79.5, 101.0, -45.0, 79.5, 0.0, 2.0, 3.0, 0.0, 3.0, 1.0, 4.0, 5.0, 7.0, 4.0, 7.0, 6.0, 0.0, 1.0, 5.0, 0.0, 5.0, 4.0, 2.0, 6.0, 7.0, 2.0, 7.0, 3.0, 0.0, 4.0, 6.0, 0.0, 6.0, 2.0, 1.0, 3.0, 7.0, 1.0, 7.0, 5.0}, "", {100.0, -46.5, 77.5}, 1e-08},
     {"no numbers", "c3", {}, "a solid needs 2 numbers, got 0", {}, 0.0},
     {"one number", "c3", {4.0}, "a solid needs 2 numbers, got 1", {}, 0.0},
+    {"two numbers only", "c3", {4.0, 4.0}, "a solid of 4 vertices and 4 triangles needs 26 numbers, got 2", {}, 0.0},
+    {"three numbers only", "c3", {4.0, 4.0, 0.0}, "a solid of 4 vertices and 4 triangles needs 26 numbers, got 3", {}, 0.0},
+    {"not a number first coordinate", "c3", {4.0, 4.0, std::numeric_limits<double>::quiet_NaN(), 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 2.0, 1.0, 0.0, 1.0, 3.0, 0.0, 3.0, 2.0, 1.0, 2.0, 3.0}, "a vertex must be finite numbers, got nan", {}, 0.0},
+    {"infinite last coordinate", "c3", {4.0, 4.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, std::numeric_limits<double>::infinity(), 0.0, 2.0, 1.0, 0.0, 1.0, 3.0, 0.0, 3.0, 2.0, 1.0, 2.0, 3.0}, "a vertex must be finite numbers, got inf", {}, 0.0},
+    {"not a number first index", "c3", {4.0, 4.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, std::numeric_limits<double>::quiet_NaN(), 2.0, 1.0, 0.0, 1.0, 3.0, 0.0, 3.0, 2.0, 1.0, 2.0, 3.0}, "a vertex index must be a whole number, got nan", {}, 0.0},
+    {"infinite first index", "c3", {4.0, 4.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, std::numeric_limits<double>::infinity(), 2.0, 1.0, 0.0, 1.0, 3.0, 0.0, 3.0, 2.0, 1.0, 2.0, 3.0}, "a vertex index must be a whole number, got inf", {}, 0.0},
     {"vertex count 3", "c3", {3.0, 4.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 2.0, 1.0, 0.0, 1.0, 3.0, 0.0, 3.0, 2.0, 1.0, 2.0, 3.0}, "the vertex count must be 4 to 10000, got 3", {}, 0.0},
     {"vertex count 10001", "c3", {10001.0, 4.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 2.0, 1.0, 0.0, 1.0, 3.0, 0.0, 3.0, 2.0, 1.0, 2.0, 3.0}, "the vertex count must be 4 to 10000, got 10001", {}, 0.0},
     {"vertex count 4.5", "c3", {4.5, 4.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 2.0, 1.0, 0.0, 1.0, 3.0, 0.0, 3.0, 2.0, 1.0, 2.0, 3.0}, "the vertex count must be a whole number, got 4.5", {}, 0.0},
@@ -662,6 +689,7 @@ inline const std::vector<Case> k_isclosed = {
     {"8 numbers", "c3", {1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0}, "a polyline needs 3 numbers per point and at least 2 points, got 8 numbers", {}, 0.0},
     {"infinite coordinate", "c3", {0.0, 0.0, 0.0, 0.0, std::numeric_limits<double>::infinity(), 0.0}, "a point must be finite numbers, got inf", {}, 0.0},
     {"not a number in the last point", "c3", {0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, std::numeric_limits<double>::quiet_NaN()}, "a point must be finite numbers, got nan", {}, 0.0},
+    {"not a number first number", "c3", {std::numeric_limits<double>::quiet_NaN(), 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0}, "a point must be finite numbers, got nan", {}, 0.0},
 };
 
 inline const std::vector<Case> k_divide = {
@@ -677,6 +705,8 @@ inline const std::vector<Case> k_divide = {
     {"8 parts of an L", "c2", {8.0, 0.0, 0.0, 0.0, 4.0, 0.0, 0.0, 4.0, 4.0, 0.0}, "", {0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 2.0, 0.0, 0.0, 3.0, 0.0, 0.0, 4.0, 0.0, 0.0, 4.0, 1.0, 0.0, 4.0, 2.0, 0.0, 4.0, 3.0, 0.0, 4.0, 4.0, 0.0}, 1e-12},
     {"1 parts of an L", "c2", {1.0, 0.0, 0.0, 0.0, 4.0, 0.0, 0.0, 4.0, 4.0, 0.0}, "", {0.0, 0.0, 0.0, 4.0, 4.0, 0.0}, 1e-12},
     {"repeated points", "c2", {3.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 6.0, 0.0, 0.0, 6.0, 0.0, 0.0, 6.0, 6.0, 0.0}, "", {0.0, 0.0, 0.0, 4.0, 0.0, 0.0, 6.0, 2.0, 0.0, 6.0, 6.0, 0.0}, 1e-12},
+    {"a polyline shorter than 1", "c2", {2.0, 0.0, 0.0, 0.0, 0.5, 0.0, 0.0}, "", {0.0, 0.0, 0.0, 0.25, 0.0, 0.0, 0.5, 0.0, 0.0}, 1e-12},
+    {"a very short polyline", "c2", {3.0, 0.0, 0.0, 0.0, 1e-07, 0.0, 0.0}, "", {0.0, 0.0, 0.0, 3.3333333333333334e-08, 0.0, 0.0, 6.666666666666667e-08, 0.0, 0.0, 1e-07, 0.0, 0.0}, 1e-12},
     {"one part", "c2", {1.0, 1.0, 1.0, 1.0, 2.0, 3.0, 4.0, -1.0, 5.0, 0.0, 6.0, -2.0, 2.0}, "", {1.0, 1.0, 1.0, 6.0, -2.0, 2.0}, 1e-12},
     {"empty", "c3", {}, "a division needs 7 numbers, got 0", {}, 0.0},
     {"part count 0", "c3", {0.0, 0.0, 0.0, 0.0, 10.0, 0.0, 0.0}, "the part count must be 1 to 1000, got 0", {}, 0.0},
@@ -699,6 +729,8 @@ inline const std::vector<Case> k_divide = {
     {"7 polyline numbers", "c3", {4.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0}, "a polyline needs 3 numbers per point and at least 2 points, got 7 numbers", {}, 0.0},
     {"infinite coordinate", "c3", {2.0, 0.0, 0.0, 0.0, std::numeric_limits<double>::infinity(), 0.0, 0.0}, "a point must be finite numbers, got inf", {}, 0.0},
     {"not a number coordinate", "c3", {2.0, 0.0, 0.0, 0.0, 0.0, std::numeric_limits<double>::quiet_NaN(), 0.0}, "a point must be finite numbers, got nan", {}, 0.0},
+    {"not a number first number", "c3", {2.0, std::numeric_limits<double>::quiet_NaN(), 0.0, 0.0, 0.0, 1.0, 0.0}, "a point must be finite numbers, got nan", {}, 0.0},
+    {"infinite last number", "c3", {2.0, 0.0, 0.0, 0.0, 0.0, 1.0, std::numeric_limits<double>::infinity()}, "a point must be finite numbers, got inf", {}, 0.0},
     {"polyline of no length", "c3", {2.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0}, "the polyline has no length", {}, 0.0},
     {"bad count named before a bad polyline", "c3", {0.0, 1.0}, "the part count must be 1 to 1000, got 0", {}, 0.0},
 };
@@ -722,6 +754,8 @@ inline const std::vector<Case> k_almostequal = {
     {"8 numbers", "c3", {1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0}, "two points and a tolerance needs 7 numbers, got 8", {}, 0.0},
     {"infinite in the first point", "c3", {std::numeric_limits<double>::infinity(), 0.0, 0.0, 0.0, 0.0, 0.0, 1.0}, "a point must be finite numbers, got inf", {}, 0.0},
     {"not a number in the second point", "c3", {0.0, 0.0, 0.0, 0.0, std::numeric_limits<double>::quiet_NaN(), 0.0, 1.0}, "a point must be finite numbers, got nan", {}, 0.0},
+    {"infinite last number of the second point", "c3", {0.0, 0.0, 0.0, 0.0, 0.0, std::numeric_limits<double>::infinity(), 1.0}, "a point must be finite numbers, got inf", {}, 0.0},
+    {"not a number first number", "c3", {std::numeric_limits<double>::quiet_NaN(), 0.0, 0.0, 0.0, 0.0, 0.0, 1.0}, "a point must be finite numbers, got nan", {}, 0.0},
     {"tolerance -1e-12", "c3", {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, -1e-12}, "the tolerance must be a finite number of 0 or more, got -1e-12", {}, 0.0},
     {"tolerance -1", "c3", {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, -1.0}, "the tolerance must be a finite number of 0 or more, got -1", {}, 0.0},
     {"tolerance inf", "c3", {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, std::numeric_limits<double>::infinity()}, "the tolerance must be a finite number of 0 or more, got inf", {}, 0.0},
