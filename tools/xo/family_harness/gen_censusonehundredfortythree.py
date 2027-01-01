@@ -34,7 +34,7 @@ SPEC = [
     ('D8-REVIT-COLLAB-0011', 'detach.worksets', 'c', 'keep', ['keep', 'discard'], 'Detach Workset Handling', 'whether worksets are kept or discarded when a workshared file is opened detached from the central'),
     ('D8-REVIT-COLLAB-0019', 'cloud.open_mode', 'c', 'plain', ['plain', 'worksets', 'audit'], 'Cloud Open Mode', 'how a cloud model is opened: plainly, with worksets or with an audit'),
     ('D8-REVIT-COLLAB-0022', 'collab.save_reminder_minutes', 'i', 30, (1, 600), 'Save Reminder Interval', 'the number of minutes between save reminders'),
-    ('D8-REVIT-COLLAB-0024', 'link.transparency_percent', 'i', 0, (0, 100), 'Coordination Link Transparency', 'the transparency in percent of a linked coordination model'),
+    ('D8-REVIT-COLLAB-0024', 'link.transparency_percent', 'r', 0, (0, 100, False), 'Coordination Link Transparency', 'the transparency in percent of a linked coordination model'),
     ('D8-ARCHICAD-IFC-0001', 'ifc.schema', 'c', 'ifc4', ['ifc2x3', 'ifc4', 'ifc4x3'], 'Export Schema', 'the schema an IFC export is written in: IFC2x3, IFC4 or IFC4.3'),
     ('D8-ARCHICAD-IFC-0004', 'ifc.geometry_mode', 'c', 'parametric_with_brep', ['brep_all', 'parametric', 'parametric_with_brep'], 'Element Geometry Mode', 'how element geometry is exported: boundary representation for all, parametric extrusions and revolutions, or parametric with boundary representation exceptions'),
     ('D8-ARCHICAD-IFC-0008', 'ifc.space_boundaries', 'b', False, None, 'Export Space Boundaries', 'whether zones export their space boundary geometry'),

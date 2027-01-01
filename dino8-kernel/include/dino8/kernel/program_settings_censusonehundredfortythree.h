@@ -1,7 +1,7 @@
 #pragma once
 
 // Typed settings of the option rows of two programs' IFC, collaboration, team, hotlink, properties, navigation, graphic, 2D, MEP and renovation groups
-// (word lists, switches, whole numbers and two real numbers)
+// (word lists, switches, whole numbers and real numbers)
 // (header only, namespace dino8::kernel::programsettingscensusonehundredfortythree). The setting kinds, their text rules (Spec, Canonical) come from
 // model_settings_table.h; this file declares the settings registry and a Model over it that behaves the same way: Set takes the text a person
 // types, checks it against the setting's declared rules, stores the canonical spelling and refuses anything else with a message that
@@ -36,7 +36,7 @@ inline std::vector<Spec> BuildRegistry() {
       ms::MkChoice("detach.worksets", {"keep", "discard"}, "keep"),
       ms::MkChoice("cloud.open_mode", {"plain", "worksets", "audit"}, "plain"),
       ms::MkWhole("collab.save_reminder_minutes", 30, 1, 600),
-      ms::MkWhole("link.transparency_percent", 0, 0, 100),
+      ms::MkReal("link.transparency_percent", 0, 0, 100, false),
       ms::MkChoice("ifc.schema", {"ifc2x3", "ifc4", "ifc4x3"}, "ifc4"),
       ms::MkChoice("ifc.geometry_mode", {"brep_all", "parametric", "parametric_with_brep"}, "parametric_with_brep"),
       ms::MkSwitch("ifc.space_boundaries", false),
