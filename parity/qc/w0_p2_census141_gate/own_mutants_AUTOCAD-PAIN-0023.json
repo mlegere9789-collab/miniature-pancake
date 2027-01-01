@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/crossprogram_limit_settings_censusonehundredfortyone.h",
+"line": 37,
+"original": "ms::MkChoice(\"licence.lapsed_file_access\", {\"view\", \"edit\", \"none\"}, \"edit\"),",
+"mutated": "ms::MkChoice(\"licence.lapsed_file_access\", {\"view\", \"edit\", \"none\"}, \"view\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/crossprogram_limit_settings_censusonehundredfortyone.h",
+"line": 37,
+"original": "ms::MkChoice(\"licence.lapsed_file_access\", {\"view\", \"edit\", \"none\"}, \"edit\"),",
+"mutated": "ms::MkChoice(\"licence.lapsed_file_accessx\", {\"view\", \"edit\", \"none\"}, \"edit\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/crossprogram_limit_settings_censusonehundredfortyone.h",
+"line": 37,
+"original": "ms::MkChoice(\"licence.lapsed_file_access\", {\"view\", \"edit\", \"none\"}, \"edit\"),",
+"mutated": "ms::MkChoice(\"licence.lapsed_file_access\", {\"viewz\", \"edit\", \"none\"}, \"edit\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/crossprogram_limit_settings_censusonehundredfortyone.h",
+"line": 37,
+"original": "ms::MkChoice(\"licence.lapsed_file_access\", {\"view\", \"edit\", \"none\"}, \"edit\"),",
+"mutated": "ms::MkChoice(\"licence.lapsed_file_access\", {\"view\", \"edit\"}, \"edit\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/crossprogram_limit_settings_censusonehundredfortyone.h",
+"line": 37,
+"original": "ms::MkChoice(\"licence.lapsed_file_access\", {\"view\", \"edit\", \"none\"}, \"edit\"),",
+"mutated": "ms::MkChoice(\"licence.lapsed_file_access\", {\"view\", \"edit\", \"none\", \"zz\"}, \"edit\"),",
+"status": "killed",
+"round": "word added"
+}
+]

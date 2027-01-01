@@ -1,0 +1,50 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/design_limit_settings_censusonehundredthirtynine.h",
+"line": 38,
+"original": "ms::MkWhole(\"edition.install_minutes\", 5, 1, 120),",
+"mutated": "ms::MkWhole(\"edition.install_minutes\", 6, 1, 120),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/design_limit_settings_censusonehundredthirtynine.h",
+"line": 38,
+"original": "ms::MkWhole(\"edition.install_minutes\", 5, 1, 120),",
+"mutated": "ms::MkWhole(\"edition.install_minutesx\", 5, 1, 120),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/design_limit_settings_censusonehundredthirtynine.h",
+"line": 38,
+"original": "ms::MkWhole(\"edition.install_minutes\", 5, 1, 120),",
+"mutated": "ms::MkWhole(\"edition.install_minutes\", 5, 2, 120),",
+"status": "killed",
+"round": "lower bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/design_limit_settings_censusonehundredthirtynine.h",
+"line": 38,
+"original": "ms::MkWhole(\"edition.install_minutes\", 5, 1, 120),",
+"mutated": "ms::MkWhole(\"edition.install_minutes\", 5, 0, 120),",
+"status": "killed",
+"round": "lower bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/design_limit_settings_censusonehundredthirtynine.h",
+"line": 38,
+"original": "ms::MkWhole(\"edition.install_minutes\", 5, 1, 120),",
+"mutated": "ms::MkWhole(\"edition.install_minutes\", 5, 1, 121),",
+"status": "killed",
+"round": "upper bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/design_limit_settings_censusonehundredthirtynine.h",
+"line": 38,
+"original": "ms::MkWhole(\"edition.install_minutes\", 5, 1, 120),",
+"mutated": "ms::MkWhole(\"edition.install_minutes\", 5, 1, 119),",
+"status": "killed",
+"round": "upper bound lowered"
+}
+]

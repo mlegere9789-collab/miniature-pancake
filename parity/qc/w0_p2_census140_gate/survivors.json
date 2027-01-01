@@ -1,0 +1,100 @@
+{
+ "note": "Survivors of the mutgate2 runs at the branch tip (seed 40211). Every survivor is either provably equivalent (proof given), outside what the rows claim (reason given), or an out-of-range loop bound that is undefined behaviour and was killed in a sanitizer run (the family tests built with the standard library assertions, -D_GLIBCXX_ASSERTIONS, plus the address and undefined-behaviour sanitizers; abort = kill; plain -fsanitize=address alone does NOT kill the mutant of TrimBlanks line 39, the assertion does). Nothing is excluded from the gated ranges; counts per label are taken from the gate files.",
+ "gate_groups": {
+  "registry": {
+   "tried": 81,
+   "killed": 74,
+   "survived": 2,
+   "compile_failed": 5,
+   "kill_rate": 0.9737,
+   "seed": "40211"
+  },
+  "helpers": {
+   "tried": 57,
+   "killed": 53,
+   "survived": 4,
+   "compile_failed": 0,
+   "kill_rate": 0.9298,
+   "seed": "40211"
+  },
+  "canon": {
+   "tried": 200,
+   "killed": 180,
+   "survived": 4,
+   "compile_failed": 16,
+   "kill_rate": 0.9783,
+   "seed": "40211"
+  }
+ },
+ "sanitizer_runs": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+   "line": 39,
+   "original": "  while (b > a && (s[b - 1] == ' ' || s[b - 1] == '\\t')) --b;",
+   "mutated": "  while (b >= a && (s[b - 1] == ' ' || s[b - 1] == '\\t')) --b;",
+   "operator": "relational",
+   "status": "killed (sanitizer or library assertion abort)",
+   "abort": "ok: D8-GH-CENSUS-0207 [trail ?] the undo list holds 1 en/usr/include/c++/13/bits/basic_string.h:1238: std::__cxx11::basic_string<_CharT, _Traits, _Alloc>::const_reference std::__cxx11::basic_string<_CharT, _Traits, _Alloc>::operator[](size_type) const [with _CharT = char; _Traits = std::char_traits<",
+   "group": "helpers",
+   "method": "the mutated file compiled with -D_GLIBCXX_ASSERTIONS and -fsanitize=address,undefined and linked with the family tests; the out-of-range read of an empty string is inside an uninstrumented library call, so plain -fsanitize=address alone does not kill it (checked: the family tests pass with rc=0 under it); the vector/string index assertion aborts it (rc=134)"
+  }
+ ],
+ "equivalent": [
+  {
+   "file": "model_family_settings_censusonehundredforty.h",
+   "line": 99,
+   "mutants": 1,
+   "reason": "FindSpec returns a pointer; 'return {}' of a pointer type is the null pointer, the same value as 'return nullptr'"
+  },
+  {
+   "file": "model_family_settings_censusonehundredforty.h",
+   "line": 155,
+   "mutants": 1,
+   "reason": "Load line loop: with 'pos <= size' the extra pass happens only when pos == size; there find returns npos, nl becomes size, the line is the empty text, which the loop skips as a blank line, and pos then exceeds size and the loop ends; the returned count and the stored values are the same"
+  },
+  {
+   "file": "model_settings_table.h",
+   "line": 38,
+   "mutants": 2,
+   "reason": "TrimBlanks leading-blank loop: with 'a <= b' the extra step is at a == b, where s[a] is the terminating NUL of the string (always valid for a std::string, not a blank), so the loop stops as before; with 'a + 1 < b' the loop stops one blank early only when the single remaining position is a blank that is also the last character, and the trailing-blank loop that follows removes it, so the returned text is the same"
+  },
+  {
+   "file": "model_settings_table.h",
+   "line": 51,
+   "mutants": 1,
+   "reason": "MkSwitch sets kind = Switch, which is also the default member initialiser of Spec::kind, so deleting the assignment changes nothing"
+  },
+  {
+   "file": "model_settings_table.h",
+   "line": 226,
+   "mutants": 1,
+   "reason": "Real-number branch of Canonical: with 'i <= t.size()' the extra evaluation is at i == size, where t[i] is the terminating NUL of the std::string (a valid read for a std::string), which equals none of the characters tested ('+', '-', digits, '.', 'e', 'E'), so the condition is false exactly as before"
+  },
+  {
+   "file": "model_settings_table.h",
+   "line": 228,
+   "mutants": 1,
+   "reason": "Real-number branch of Canonical: with 'i <= t.size()' the extra evaluation is at i == size, where t[i] is the terminating NUL of the std::string (a valid read for a std::string), which equals none of the characters tested ('+', '-', digits, '.', 'e', 'E'), so the condition is false exactly as before"
+  },
+  {
+   "file": "model_settings_table.h",
+   "line": 233,
+   "mutants": 1,
+   "reason": "Real-number branch of Canonical: with 'i <= t.size()' the extra evaluation is at i == size, where t[i] is the terminating NUL of the std::string (a valid read for a std::string), which equals none of the characters tested ('+', '-', digits, '.', 'e', 'E'), so the condition is false exactly as before"
+  },
+  {
+   "file": "model_settings_table.h",
+   "line": 235,
+   "mutants": 1,
+   "reason": "Real-number branch of Canonical: with 'i <= t.size()' the extra evaluation is at i == size, where t[i] is the terminating NUL of the std::string (a valid read for a std::string), which equals none of the characters tested ('+', '-', digits, '.', 'e', 'E'), so the condition is false exactly as before"
+  }
+ ],
+ "outside_claim": [],
+ "not_pinned": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+   "line": 241,
+   "text": "the 'expected a finite number' message of the real branch is not pinned and no row claims it: the isfinite check is a dead branch, because a text that reads as an infinite value (for example 1e999) is refused by the upper bound of every real setting anyway, with the 'outside the allowed range' message; the tests pin that such texts are refused and name the setting, not which of the two messages says so"
+  }
+ ]
+}

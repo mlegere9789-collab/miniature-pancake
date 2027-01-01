@@ -1,0 +1,50 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/design_limit_settings_censusonehundredthirtynine.h",
+"line": 39,
+"original": "ms::MkWhole(\"extension.idle_flag_months\", 12, 1, 120),",
+"mutated": "ms::MkWhole(\"extension.idle_flag_months\", 13, 1, 120),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/design_limit_settings_censusonehundredthirtynine.h",
+"line": 39,
+"original": "ms::MkWhole(\"extension.idle_flag_months\", 12, 1, 120),",
+"mutated": "ms::MkWhole(\"extension.idle_flag_monthsx\", 12, 1, 120),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/design_limit_settings_censusonehundredthirtynine.h",
+"line": 39,
+"original": "ms::MkWhole(\"extension.idle_flag_months\", 12, 1, 120),",
+"mutated": "ms::MkWhole(\"extension.idle_flag_months\", 12, 2, 120),",
+"status": "killed",
+"round": "lower bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/design_limit_settings_censusonehundredthirtynine.h",
+"line": 39,
+"original": "ms::MkWhole(\"extension.idle_flag_months\", 12, 1, 120),",
+"mutated": "ms::MkWhole(\"extension.idle_flag_months\", 12, 0, 120),",
+"status": "killed",
+"round": "lower bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/design_limit_settings_censusonehundredthirtynine.h",
+"line": 39,
+"original": "ms::MkWhole(\"extension.idle_flag_months\", 12, 1, 120),",
+"mutated": "ms::MkWhole(\"extension.idle_flag_months\", 12, 1, 121),",
+"status": "killed",
+"round": "upper bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/design_limit_settings_censusonehundredthirtynine.h",
+"line": 39,
+"original": "ms::MkWhole(\"extension.idle_flag_months\", 12, 1, 120),",
+"mutated": "ms::MkWhole(\"extension.idle_flag_months\", 12, 1, 119),",
+"status": "killed",
+"round": "upper bound lowered"
+}
+]

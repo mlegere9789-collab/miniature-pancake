@@ -205,6 +205,10 @@ def offers(spec):
         for p in (1, 2, 3, 4, 5, 6, 9):
             for ch in (".", "-", "+", "/", ",", ":"):
                 cands.append("%d%s" % (p, ch))
+        # wrap-around digit strings above the upper bound (2^64 plus a bound, 2^63 + 1, 2^65 + 1): the model refuses every value above hi
+        for big in (2 ** 64 + lo, 2 ** 64 + mid, 2 ** 64 + hi, 2 ** 63 + 1, 2 ** 65 + 1):
+            if big > hi:
+                cands.append(str(big))
         if lo >= 1:
             cands.append("0")
         if lo <= 0:

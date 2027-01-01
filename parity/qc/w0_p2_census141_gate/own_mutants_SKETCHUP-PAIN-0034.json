@@ -1,0 +1,50 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/crossprogram_limit_settings_censusonehundredfortyone.h",
+"line": 75,
+"original": "ms::MkWhole(\"autosave.interval_seconds\", 60, 1, 3600),",
+"mutated": "ms::MkWhole(\"autosave.interval_seconds\", 61, 1, 3600),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/crossprogram_limit_settings_censusonehundredfortyone.h",
+"line": 75,
+"original": "ms::MkWhole(\"autosave.interval_seconds\", 60, 1, 3600),",
+"mutated": "ms::MkWhole(\"autosave.interval_secondsx\", 60, 1, 3600),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/crossprogram_limit_settings_censusonehundredfortyone.h",
+"line": 75,
+"original": "ms::MkWhole(\"autosave.interval_seconds\", 60, 1, 3600),",
+"mutated": "ms::MkWhole(\"autosave.interval_seconds\", 60, 2, 3600),",
+"status": "killed",
+"round": "lower bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/crossprogram_limit_settings_censusonehundredfortyone.h",
+"line": 75,
+"original": "ms::MkWhole(\"autosave.interval_seconds\", 60, 1, 3600),",
+"mutated": "ms::MkWhole(\"autosave.interval_seconds\", 60, 0, 3600),",
+"status": "killed",
+"round": "lower bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/crossprogram_limit_settings_censusonehundredfortyone.h",
+"line": 75,
+"original": "ms::MkWhole(\"autosave.interval_seconds\", 60, 1, 3600),",
+"mutated": "ms::MkWhole(\"autosave.interval_seconds\", 60, 1, 3601),",
+"status": "killed",
+"round": "upper bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/crossprogram_limit_settings_censusonehundredfortyone.h",
+"line": 75,
+"original": "ms::MkWhole(\"autosave.interval_seconds\", 60, 1, 3600),",
+"mutated": "ms::MkWhole(\"autosave.interval_seconds\", 60, 1, 3599),",
+"status": "killed",
+"round": "upper bound lowered"
+}
+]

@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/crossprogram_limit_settings_censusonehundredfortyone.h",
+"line": 55,
+"original": "ms::MkSwitch(\"print.preview_first\", true),",
+"mutated": "ms::MkSwitch(\"print.preview_first\", false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/crossprogram_limit_settings_censusonehundredfortyone.h",
+"line": 55,
+"original": "ms::MkSwitch(\"print.preview_first\", true),",
+"mutated": "ms::MkSwitch(\"print.preview_firstx\", true),",
+"status": "killed",
+"round": "key renamed"
+}
+]

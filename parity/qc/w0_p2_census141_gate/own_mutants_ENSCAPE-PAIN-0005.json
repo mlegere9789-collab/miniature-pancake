@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/crossprogram_limit_settings_censusonehundredfortyone.h",
+"line": 81,
+"original": "ms::MkSwitch(\"renderer.safe_path_on_fault\", true),",
+"mutated": "ms::MkSwitch(\"renderer.safe_path_on_fault\", false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/crossprogram_limit_settings_censusonehundredfortyone.h",
+"line": 81,
+"original": "ms::MkSwitch(\"renderer.safe_path_on_fault\", true),",
+"mutated": "ms::MkSwitch(\"renderer.safe_path_on_faultx\", true),",
+"status": "killed",
+"round": "key renamed"
+}
+]

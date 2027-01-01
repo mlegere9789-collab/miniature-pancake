@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/design_limit_settings_censusonehundredthirtynine.h",
+"line": 86,
+"original": "ms::MkSwitch(\"icons.category_colour\", false),",
+"mutated": "ms::MkSwitch(\"icons.category_colour\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/design_limit_settings_censusonehundredthirtynine.h",
+"line": 86,
+"original": "ms::MkSwitch(\"icons.category_colour\", false),",
+"mutated": "ms::MkSwitch(\"icons.category_colourx\", false),",
+"status": "killed",
+"round": "key renamed"
+}
+]

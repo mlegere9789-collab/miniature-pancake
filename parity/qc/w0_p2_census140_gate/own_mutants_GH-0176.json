@@ -1,0 +1,74 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/model_family_settings_censusonehundredforty.h",
+"line": 36,
+"original": "ms::MkReal(\"psychrometric_chart.pressure\", 101.325, 1, 200, false),",
+"mutated": "ms::MkReal(\"psychrometric_chart.pressure\", 101.825, 1, 200, false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_family_settings_censusonehundredforty.h",
+"line": 36,
+"original": "ms::MkReal(\"psychrometric_chart.pressure\", 101.325, 1, 200, false),",
+"mutated": "ms::MkReal(\"psychrometric_chart.pressurex\", 101.325, 1, 200, false),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_family_settings_censusonehundredforty.h",
+"line": 36,
+"original": "ms::MkReal(\"psychrometric_chart.pressure\", 101.325, 1, 200, false),",
+"mutated": "ms::MkReal(\"psychrometric_chart.pressure\", 101.325, 1.001, 200, false),",
+"status": "killed",
+"round": "lower bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_family_settings_censusonehundredforty.h",
+"line": 36,
+"original": "ms::MkReal(\"psychrometric_chart.pressure\", 101.325, 1, 200, false),",
+"mutated": "ms::MkReal(\"psychrometric_chart.pressure\", 101.325, 0.999, 200, false),",
+"status": "killed",
+"round": "lower bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_family_settings_censusonehundredforty.h",
+"line": 36,
+"original": "ms::MkReal(\"psychrometric_chart.pressure\", 101.325, 1, 200, false),",
+"mutated": "ms::MkReal(\"psychrometric_chart.pressure\", 101.325, 1, 200.2, false),",
+"status": "killed",
+"round": "upper bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_family_settings_censusonehundredforty.h",
+"line": 36,
+"original": "ms::MkReal(\"psychrometric_chart.pressure\", 101.325, 1, 200, false),",
+"mutated": "ms::MkReal(\"psychrometric_chart.pressure\", 101.325, 1, 199.8, false),",
+"status": "killed",
+"round": "upper bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_family_settings_censusonehundredforty.h",
+"line": 36,
+"original": "ms::MkReal(\"psychrometric_chart.pressure\", 101.325, 1, 200, false),",
+"mutated": "ms::MkReal(\"psychrometric_chart.pressure\", 101.325, 1, 200, true),",
+"status": "killed",
+"round": "exclusive bound flag flipped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_family_settings_censusonehundredforty.h",
+"line": 168,
+"original": "values_[sp->key] = canon;",
+"mutated": "if (values_[sp->key] == sp->def) values_[sp->key] = canon;",
+"status": "killed",
+"round": "load first valid line wins"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_family_settings_censusonehundredforty.h",
+"line": 168,
+"original": "values_[sp->key] = canon;",
+"mutated": "if (canon != sp->def) values_[sp->key] = canon;",
+"status": "killed",
+"round": "load skips a line equal to the default"
+}
+]

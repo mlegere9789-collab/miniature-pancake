@@ -1,0 +1,50 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_remainder_settings_censusonehundredthirtyeight.h",
+"line": 35,
+"original": "ms::MkWhole(\"parallel.worker_count\", 8, 1, 256),",
+"mutated": "ms::MkWhole(\"parallel.worker_count\", 9, 1, 256),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_remainder_settings_censusonehundredthirtyeight.h",
+"line": 35,
+"original": "ms::MkWhole(\"parallel.worker_count\", 8, 1, 256),",
+"mutated": "ms::MkWhole(\"parallel.worker_countx\", 8, 1, 256),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_remainder_settings_censusonehundredthirtyeight.h",
+"line": 35,
+"original": "ms::MkWhole(\"parallel.worker_count\", 8, 1, 256),",
+"mutated": "ms::MkWhole(\"parallel.worker_count\", 8, 2, 256),",
+"status": "killed",
+"round": "lower bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_remainder_settings_censusonehundredthirtyeight.h",
+"line": 35,
+"original": "ms::MkWhole(\"parallel.worker_count\", 8, 1, 256),",
+"mutated": "ms::MkWhole(\"parallel.worker_count\", 8, 0, 256),",
+"status": "killed",
+"round": "lower bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_remainder_settings_censusonehundredthirtyeight.h",
+"line": 35,
+"original": "ms::MkWhole(\"parallel.worker_count\", 8, 1, 256),",
+"mutated": "ms::MkWhole(\"parallel.worker_count\", 8, 1, 257),",
+"status": "killed",
+"round": "upper bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_remainder_settings_censusonehundredthirtyeight.h",
+"line": 35,
+"original": "ms::MkWhole(\"parallel.worker_count\", 8, 1, 256),",
+"mutated": "ms::MkWhole(\"parallel.worker_count\", 8, 1, 255),",
+"status": "killed",
+"round": "upper bound lowered"
+}
+]
