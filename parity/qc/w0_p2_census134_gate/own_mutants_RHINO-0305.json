@@ -1,0 +1,58 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/rhino_api_remainder_settings_censusonehundredthirtyfour.h",
+"line": 55,
+"original": "ms::MkText(\"display_mode_description.name\", \"Shaded\", 48, false),",
+"mutated": "ms::MkText(\"display_mode_description.name\", \"ShadedX\", 48, false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/rhino_api_remainder_settings_censusonehundredthirtyfour.h",
+"line": 55,
+"original": "ms::MkText(\"display_mode_description.name\", \"Shaded\", 48, false),",
+"mutated": "ms::MkText(\"display_mode_description.namex\", \"Shaded\", 48, false),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/rhino_api_remainder_settings_censusonehundredthirtyfour.h",
+"line": 55,
+"original": "ms::MkText(\"display_mode_description.name\", \"Shaded\", 48, false),",
+"mutated": "ms::MkText(\"display_mode_description.name\", \"Shaded\", 49, false),",
+"status": "killed",
+"round": "text length limit raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/rhino_api_remainder_settings_censusonehundredthirtyfour.h",
+"line": 55,
+"original": "ms::MkText(\"display_mode_description.name\", \"Shaded\", 48, false),",
+"mutated": "ms::MkText(\"display_mode_description.name\", \"Shaded\", 47, false),",
+"status": "killed",
+"round": "text length limit lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/rhino_api_remainder_settings_censusonehundredthirtyfour.h",
+"line": 55,
+"original": "ms::MkText(\"display_mode_description.name\", \"Shaded\", 48, false),",
+"mutated": "ms::MkText(\"display_mode_description.name\", \"Shaded\", 48, true),",
+"status": "killed",
+"round": "empty text flag flipped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/rhino_api_remainder_settings_censusonehundredthirtyfour.h",
+"line": 155,
+"original": "values_[sp->key] = canon;",
+"mutated": "if (values_[sp->key] == sp->def) values_[sp->key] = canon;",
+"status": "killed",
+"round": "load first valid line wins"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/rhino_api_remainder_settings_censusonehundredthirtyfour.h",
+"line": 155,
+"original": "values_[sp->key] = canon;",
+"mutated": "if (canon != sp->def) values_[sp->key] = canon;",
+"status": "killed",
+"round": "load skips a line equal to the default"
+}
+]

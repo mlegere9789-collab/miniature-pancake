@@ -1,0 +1,58 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/rhino_api_remainder_settings_censusonehundredthirtyfour.h",
+"line": 60,
+"original": "ms::MkChoice(\"render_plugin.quality\", {\"draft\", \"normal\", \"high\"}, \"normal\"),",
+"mutated": "ms::MkChoice(\"render_plugin.quality\", {\"draft\", \"normal\", \"high\"}, \"draft\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/rhino_api_remainder_settings_censusonehundredthirtyfour.h",
+"line": 60,
+"original": "ms::MkChoice(\"render_plugin.quality\", {\"draft\", \"normal\", \"high\"}, \"normal\"),",
+"mutated": "ms::MkChoice(\"render_plugin.qualityx\", {\"draft\", \"normal\", \"high\"}, \"normal\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/rhino_api_remainder_settings_censusonehundredthirtyfour.h",
+"line": 60,
+"original": "ms::MkChoice(\"render_plugin.quality\", {\"draft\", \"normal\", \"high\"}, \"normal\"),",
+"mutated": "ms::MkChoice(\"render_plugin.quality\", {\"draftz\", \"normal\", \"high\"}, \"normal\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/rhino_api_remainder_settings_censusonehundredthirtyfour.h",
+"line": 60,
+"original": "ms::MkChoice(\"render_plugin.quality\", {\"draft\", \"normal\", \"high\"}, \"normal\"),",
+"mutated": "ms::MkChoice(\"render_plugin.quality\", {\"draft\", \"normal\"}, \"normal\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/rhino_api_remainder_settings_censusonehundredthirtyfour.h",
+"line": 60,
+"original": "ms::MkChoice(\"render_plugin.quality\", {\"draft\", \"normal\", \"high\"}, \"normal\"),",
+"mutated": "ms::MkChoice(\"render_plugin.quality\", {\"draft\", \"normal\", \"high\", \"zz\"}, \"normal\"),",
+"status": "killed",
+"round": "word added"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/rhino_api_remainder_settings_censusonehundredthirtyfour.h",
+"line": 155,
+"original": "values_[sp->key] = canon;",
+"mutated": "if (values_[sp->key] == sp->def) values_[sp->key] = canon;",
+"status": "killed",
+"round": "load first valid line wins"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/rhino_api_remainder_settings_censusonehundredthirtyfour.h",
+"line": 155,
+"original": "values_[sp->key] = canon;",
+"mutated": "if (canon != sp->def) values_[sp->key] = canon;",
+"status": "killed",
+"round": "load skips a line equal to the default"
+}
+]
