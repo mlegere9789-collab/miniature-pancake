@@ -66,6 +66,16 @@
     "D8-BLENDER-CENSUS-2554",
     "D8-BLENDER-CENSUS-2556"
    ]
+  },
+  {
+   "gate": "parity/qc/w0_p2_census107_gate/fixed.json",
+   "file": "dino8-kernel/include/dino8/kernel/stroke_layer_doc_census107.h",
+   "lines": "846-852",
+   "what": "focused rerun at the branch tip on the function FrameDelete after one more test case was added (the header bytes are identical to the main run)",
+   "excluded": "nothing",
+   "rows": [
+    "D8-BLENDER-CENSUS-2438"
+   ]
   }
  ]
 }

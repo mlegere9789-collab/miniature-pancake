@@ -21,6 +21,7 @@ ap.add_argument("--asan", action="append", default=[])
 ap.add_argument("--labels", default=os.path.join(ROOT, "tools", "xo", "family_harness", "censusonehundredseven_survivor_labels.json"))
 ap.add_argument("--out", default=os.path.join(ROOT, "parity", "qc", "w0_p2_census107_gate", "survivors.json"))
 ap.add_argument("--seed", default="")
+ap.add_argument("--closed", action="append", default=[], help="NAME=PATH of a later mutgate2 run (same header bytes, more tests) whose kills close survivors of the main run")
 a = ap.parse_args()
 
 labels = json.load(open(a.labels, encoding="utf-8"))
@@ -33,6 +34,13 @@ for p in a.asan:
         asan_runs.append(r)
 killed_asan = {(os.path.basename(r["file"]), r["line"], r["mutated"].strip()) for r in asan_runs if r.get("status", "").startswith("killed")}
 
+closed_kills = {}
+for spec in a.closed:
+    cname, cpath = spec.split("=", 1)
+    cg = json.load(open(cpath, encoding="utf-8"))
+    for kk in cg["kills"]:
+        closed_kills[(os.path.basename(kk["file"]), kk["line"], kk["mutated"].strip())] = (cname, cg["commit"], cg["seed"])
+closed_used = []
 counts = {}
 unaccounted = []
 asan_used = []
@@ -46,6 +54,11 @@ for spec in a.gate:
         key = (base, s["line"])
         if (base, s["line"], s["mutated"].strip()) in killed_asan:
             asan_used.append((name, s))
+            continue
+        if (base, s["line"], s["mutated"].strip()) in closed_kills:
+            closed_used.append({"file": base, "line": s["line"], "mutated": s["mutated"].strip(), "killed_in_run": closed_kills[(base, s["line"], s["mutated"].strip())][0],
+                                "run_commit": closed_kills[(base, s["line"], s["mutated"].strip())][1], "run_seed": closed_kills[(base, s["line"], s["mutated"].strip())][2],
+                                "reason": "the test data was extended after the main run with a case that deletes a later frame; the same mutant is killed in the focused rerun on the function's lines at the branch tip (the header bytes are identical)"})
             continue
         if key in by_key:
             counts[key] = counts.get(key, 0) + 1
@@ -63,6 +76,7 @@ if stale:
 out = {"note": "Survivors of the mutgate2 runs at the branch tip%s. Every survivor is either provably equivalent (proof given), outside what the rows claim (reason given), or an out-of-range loop bound that is undefined behaviour and was killed in a sanitizer run (AddressSanitizer, abort = kill). Nothing is excluded from the gated ranges; counts per label are taken from the gate files." % ((" (seed %s)" % a.seed) if a.seed else ""),
        "gate_groups": groups,
        "sanitizer_runs": [],
+       "closed_by_later_run": closed_used,
        "equivalent": [], "outside_claim": []}
 for key in sorted(by_key, key=lambda k: (k[0], k[1])):
     lab = by_key[key]

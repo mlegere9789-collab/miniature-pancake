@@ -1,0 +1,311 @@
+{
+ "tool": "mutgate2 2.0",
+ "tests": [
+  "FamCensusOneHundredSeven"
+ ],
+ "control": null,
+ "lines": [
+  "dino8-kernel/include/dino8/kernel/stroke_layer_doc_census107.h:846-852"
+ ],
+ "files": [
+  "dino8-kernel/include/dino8/kernel/stroke_layer_doc_census107.h"
+ ],
+ "commit": "d1796652a53a389759f703c321504b46b8faecc4",
+ "seed": "5107",
+ "executed_line_count": 6,
+ "candidate_mutants": 6,
+ "baseline": {
+  "FamCensusOneHundredSeven": {
+   "seconds": 1.39,
+   "checks_ok": 324450,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamCensusOneHundredSevenBlenderBlankFrameAdd",
+    "extra::FamCensusOneHundredSevenBlenderDelete",
+    "extra::FamCensusOneHundredSevenBlenderDuplicate",
+    "extra::FamCensusOneHundredSevenBlenderDuplicateMove",
+    "extra::FamCensusOneHundredSevenBlenderFrameCleanDuplicate",
+    "extra::FamCensusOneHundredSevenBlenderFrameCleanLoose",
+    "extra::FamCensusOneHundredSevenBlenderFrameDelete",
+    "extra::FamCensusOneHundredSevenBlenderFrameDuplicate",
+    "extra::FamCensusOneHundredSevenBlenderHide",
+    "extra::FamCensusOneHundredSevenBlenderLayerActive",
+    "extra::FamCensusOneHundredSevenBlenderLayerAdd",
+    "extra::FamCensusOneHundredSevenBlenderLayerDuplicate",
+    "extra::FamCensusOneHundredSevenBlenderLayerDuplicateObject",
+    "extra::FamCensusOneHundredSevenBlenderLayerIsolate",
+    "extra::FamCensusOneHundredSevenBlenderLayerLockAll",
+    "extra::FamCensusOneHundredSevenBlenderLayerMaskAdd",
+    "extra::FamCensusOneHundredSevenBlenderLayerMaskRemove",
+    "extra::FamCensusOneHundredSevenBlenderLayerMerge",
+    "extra::FamCensusOneHundredSevenBlenderLayerMove",
+    "extra::FamCensusOneHundredSevenBlenderLayerRemove",
+    "extra::FamCensusOneHundredSevenBlenderMaterialHide",
+    "extra::FamCensusOneHundredSevenBlenderMaterialIsolate",
+    "extra::FamCensusOneHundredSevenBlenderMaterialLockAll",
+    "extra::FamCensusOneHundredSevenBlenderMaterialLockUnused",
+    "extra::FamCensusOneHundredSevenBlenderMaterialReveal",
+    "extra::FamCensusOneHundredSevenBlenderMaterialSelect",
+    "extra::FamCensusOneHundredSevenBlenderMaterialSet",
+    "extra::FamCensusOneHundredSevenBlenderMaterialUnlockAll",
+    "extra::FamCensusOneHundredSevenBlenderMirror",
+    "extra::FamCensusOneHundredSevenBlenderModAdd",
+    "extra::FamCensusOneHundredSevenBlenderModApply",
+    "extra::FamCensusOneHundredSevenBlenderModCopy",
+    "extra::FamCensusOneHundredSevenBlenderModDown",
+    "extra::FamCensusOneHundredSevenBlenderModRemove",
+    "extra::FamCensusOneHundredSevenBlenderModUp",
+    "extra::FamCensusOneHundredSevenBlenderMoveToLayer",
+    "extra::FamCensusOneHundredSevenBlenderObjAdd",
+    "extra::FamCensusOneHundredSevenBlenderReveal",
+    "extra::FamCensusOneHundredSevenBlenderSelectAll",
+    "extra::FamCensusOneHundredSevenBlenderSnapCursorToSelected",
+    "extra::FamCensusOneHundredSevenBlenderSnapToCursor",
+    "extra::FamCensusOneHundredSevenBlenderSnapToGrid",
+    "extra::FamCensusOneHundredSevenBlenderStrokeArrange",
+    "extra::FamCensusOneHundredSevenBlenderStrokeCyclicalSet",
+    "extra::FamCensusOneHundredSevenBlenderStrokeFlip",
+    "extra::FamCensusOneHundredSevenBlenderStrokeJoin",
+    "extra::FamCensusOneHundredSevenBlenderStrokeMergeByDistance",
+    "extra::FamCensusOneHundredSevenBlenderStrokeSeparate",
+    "extra::FamCensusOneHundredSevenBlenderStrokeSimplifyFixed",
+    "extra::FamCensusOneHundredSevenBlenderStrokeSmooth",
+    "extra::FamCensusOneHundredSevenBlenderStrokeSubdivide",
+    "extra::FamCensusOneHundredSevenBlenderVertexColorInvert",
+    "extra::FamCensusOneHundredSevenBlenderVertexColorSet",
+    "extra::FamCensusOneHundredSevenBlenderVertexGroupAssign",
+    "extra::FamCensusOneHundredSevenBlenderVertexGroupInvert",
+    "extra::FamCensusOneHundredSevenLoadCorpus"
+   ],
+   "ok_hash": "8b76def2bf6a05b5"
+  }
+ },
+ "mutants_tried": 6,
+ "killed": 3,
+ "survived": 0,
+ "compile_failed": 3,
+ "timeout_killed": 0,
+ "crash_killed": 1,
+ "kill_rate": 1.0,
+ "survivors": [],
+ "kills": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/stroke_layer_doc_census107.h",
+   "line": 850,
+   "function": "dino8::kernel::strokelayerdoc::Document::FrameDelete[abi:cxx11]()",
+   "original": "    l.frames.erase(l.frames.begin() + (&f - l.frames.data()));",
+   "mutated": "    ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-BLENDER-CENSUS-2438 [case 0 step 8 (12 bytes) 'frame_delete'] leaves the document text the model gives",
+   "killed_by": "FamCensusOneHundredSeven"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/stroke_layer_doc_census107.h",
+   "line": 850,
+   "function": "dino8::kernel::strokelayerdoc::Document::FrameDelete[abi:cxx11]()",
+   "original": "    l.frames.erase(l.frames.begin() + (&f - l.frames.data()));",
+   "mutated": "    l.frames.erase(l.frames.begin() - (&f - l.frames.data()));",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "killed_by": "FamCensusOneHundredSeven"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/stroke_layer_doc_census107.h",
+   "line": 851,
+   "function": "dino8::kernel::strokelayerdoc::Document::FrameDelete[abi:cxx11]()",
+   "original": "    return \"frame \" + Num(frame_) + \" deleted\";",
+   "mutated": "    return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-BLENDER-CENSUS-2438 [case 0 step 8 (12 bytes) 'frame_delete'] answers the model's message",
+   "killed_by": "FamCensusOneHundredSeven"
+  }
+ ],
+ "compile_failures": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/stroke_layer_doc_census107.h",
+   "line": 850,
+   "operator": "arith",
+   "desc": "- -> +",
+   "mutated": "    l.frames.erase(l.frames.begin() + (&f + l.frames.data()));",
+   "message": "../src/dino8-kernel/include/dino8/kernel/stroke_layer_doc_census107.h:850:43: error: invalid operands of types \u2018dino8::kernel::strokelayerdoc::Frame*\u2019 and \u2018dino8::kernel::strokelayerdoc::Frame*\u2019 to binary \u2018operator+\u2019"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/stroke_layer_doc_census107.h",
+   "line": 851,
+   "operator": "arith",
+   "desc": "+ -> -",
+   "mutated": "    return \"frame \" + Num(frame_) - \" deleted\";",
+   "message": "../src/dino8-kernel/include/dino8/kernel/stroke_layer_doc_census107.h:851:35: error: no match for \u2018operator-\u2019 (operand types are \u2018std::__cxx11::basic_string<char>\u2019 and \u2018const char [9]\u2019)"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/stroke_layer_doc_census107.h",
+   "line": 851,
+   "operator": "arith",
+   "desc": "+ -> -",
+   "mutated": "    return \"frame \" - Num(frame_) + \" deleted\";",
+   "message": "../src/dino8-kernel/include/dino8/kernel/stroke_layer_doc_census107.h:851:21: error: no match for \u2018operator-\u2019 (operand types are \u2018const char [7]\u2019 and \u2018std::string\u2019 {aka \u2018std::__cxx11::basic_string<char>\u2019})"
+  }
+ ],
+ "by_operator": {
+  "delete-statement": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "arith": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 3
+  },
+  "return-default": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-kernel/include/dino8/kernel/stroke_layer_doc_census107.h :: dino8::kernel::strokelayerdoc::Document::FrameDelete[abi:cxx11]()": {
+   "killed": 3,
+   "survived": 0,
+   "compile_failed": 3
+  }
+ },
+ "seconds": {
+  "wall_total": 30.1,
+  "per_mutant_wall": 5.02,
+  "per_mutant_worker_mean": 1.86,
+  "build_mean": 2.3,
+  "test_mean": 1.16,
+  "baseline_tests": 1.4,
+  "jobs": 2,
+  "schemata_build_total": 19.0,
+  "end_to_end": 70.0
+ },
+ "jobs": 2,
+ "max": 6000,
+ "paths": {
+  "schemata": 3,
+  "fallback_rebuild": 3,
+  "syntax_check_compile_failed": 0,
+  "fallback_compile_failed": 3,
+  "fallback_reasons": {
+   "guarded form did not compile": 3
+  }
+ },
+ "schemata": {
+  "enabled": true,
+  "generations": 1,
+  "builds": 2,
+  "planned_in_pool": 3,
+  "rejected_in_pool": 3
+ },
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/stroke_layer_doc_census107.h",
+   "line": 850,
+   "function": "dino8::kernel::strokelayerdoc::Document::FrameDelete[abi:cxx11]()",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "    l.frames.erase(l.frames.begin() + (&f - l.frames.data()));",
+   "mutated": "    ;",
+   "mutant_id": 2,
+   "path": "schemata",
+   "killed_by": "FamCensusOneHundredSeven",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-BLENDER-CENSUS-2438 [case 0 step 8 (12 bytes) 'frame_delete'] leaves the document text the model gives",
+   "test_seconds": 1.61,
+   "seconds": 2.0
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/stroke_layer_doc_census107.h",
+   "line": 850,
+   "function": "dino8::kernel::strokelayerdoc::Document::FrameDelete[abi:cxx11]()",
+   "operator": "arith",
+   "desc": "- -> +",
+   "original": "    l.frames.erase(l.frames.begin() + (&f - l.frames.data()));",
+   "mutated": "    l.frames.erase(l.frames.begin() + (&f + l.frames.data()));",
+   "mutant_id": 4,
+   "path": "fallback",
+   "fallback_reason": "guarded form did not compile",
+   "build_seconds": 2.39,
+   "status": "compile_failed",
+   "message": "../src/dino8-kernel/include/dino8/kernel/stroke_layer_doc_census107.h:850:43: error: invalid operands of types \u2018dino8::kernel::strokelayerdoc::Frame*\u2019 and \u2018dino8::kernel::strokelayerdoc::Frame*\u2019 to binary \u2018operator+\u2019",
+   "seconds": 2.45
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/stroke_layer_doc_census107.h",
+   "line": 850,
+   "function": "dino8::kernel::strokelayerdoc::Document::FrameDelete[abi:cxx11]()",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "original": "    l.frames.erase(l.frames.begin() + (&f - l.frames.data()));",
+   "mutated": "    l.frames.erase(l.frames.begin() - (&f - l.frames.data()));",
+   "mutant_id": 6,
+   "path": "schemata",
+   "killed_by": "FamCensusOneHundredSeven",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "test_seconds": 0.15,
+   "seconds": 0.16
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/stroke_layer_doc_census107.h",
+   "line": 851,
+   "function": "dino8::kernel::strokelayerdoc::Document::FrameDelete[abi:cxx11]()",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "original": "    return \"frame \" + Num(frame_) + \" deleted\";",
+   "mutated": "    return \"frame \" + Num(frame_) - \" deleted\";",
+   "mutant_id": 1,
+   "path": "fallback",
+   "fallback_reason": "guarded form did not compile",
+   "build_seconds": 2.44,
+   "status": "compile_failed",
+   "message": "../src/dino8-kernel/include/dino8/kernel/stroke_layer_doc_census107.h:851:35: error: no match for \u2018operator-\u2019 (operand types are \u2018std::__cxx11::basic_string<char>\u2019 and \u2018const char [9]\u2019)",
+   "seconds": 2.47
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/stroke_layer_doc_census107.h",
+   "line": 851,
+   "function": "dino8::kernel::strokelayerdoc::Document::FrameDelete[abi:cxx11]()",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "    return \"frame \" + Num(frame_) + \" deleted\";",
+   "mutated": "    return {};",
+   "mutant_id": 3,
+   "path": "schemata",
+   "killed_by": "FamCensusOneHundredSeven",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-BLENDER-CENSUS-2438 [case 0 step 8 (12 bytes) 'frame_delete'] answers the model's message",
+   "test_seconds": 1.73,
+   "seconds": 1.98
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/stroke_layer_doc_census107.h",
+   "line": 851,
+   "function": "dino8::kernel::strokelayerdoc::Document::FrameDelete[abi:cxx11]()",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "original": "    return \"frame \" + Num(frame_) + \" deleted\";",
+   "mutated": "    return \"frame \" - Num(frame_) + \" deleted\";",
+   "mutant_id": 5,
+   "path": "fallback",
+   "fallback_reason": "guarded form did not compile",
+   "build_seconds": 2.07,
+   "status": "compile_failed",
+   "message": "../src/dino8-kernel/include/dino8/kernel/stroke_layer_doc_census107.h:851:21: error: no match for \u2018operator-\u2019 (operand types are \u2018const char [7]\u2019 and \u2018std::string\u2019 {aka \u2018std::__cxx11::basic_string<char>\u2019})",
+   "seconds": 2.12
+  }
+ ]
+}

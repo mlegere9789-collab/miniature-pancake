@@ -1,0 +1,2124 @@
+{
+ "batch_id": "p2-census107",
+ "branch": "w0-p2-census107",
+ "scope_note": "These credits cover 55 Blender operator rows (grease pencil layers, frames, strokes, materials and modifiers) with a document-state effect on a small own line-layer drawing document (up to 4 objects with layers, frames, strokes, modifiers and material slots) with undo, redo, save and load: add, delete, duplicate, join, separate, mirror, move, snap, merge, apply and related commands; each is rewritten into a measurable clause set (accepted calls and the resulting closed-form document text, refusals with their message, undo and redo depths and round trip, save and load with bad lines, all 256 byte values around the command name) and pinned by tables from an independent Python model; none claims equality with the reference application; its own behaviour stays in the open remainder rows.",
+ "claim_map": {
+  "file": "dino8-kernel/include/dino8/kernel/stroke_layer_doc_census107.h",
+  "note": "Claimed code: the new header in full, every mutant the tool generates (--max-per-line 100, --max 6000, above the candidate count, nothing sampled out): lines 1-1378 (whole-number parsing, floor division, name and range helpers, the text dump and the loader with its line checks, the command splitter, argument parser and dispatcher, every command, undo and redo). The commands that no row names (stroke_new, obj_select, cursor_set, frame_goto) are relied on by every row's setup and are gated and tested in the same corpus. Gate runs at the branch tip with a seed different from the tuning runs; the standard library index checks are on in the family test file, so an out-of-range index aborts (kill).",
+  "tests_run": "all 55 row tests and the shared load corpus test of the family",
+  "groups": [
+   {
+    "gate": "parity/qc/w0_p2_census107_gate/doc.json",
+    "file": "dino8-kernel/include/dino8/kernel/stroke_layer_doc_census107.h",
+    "lines": "1-1378",
+    "what": "the whole line-layer drawing document model",
+    "excluded": "nothing",
+    "rows": [
+     "D8-BLENDER-CENSUS-2564",
+     "D8-BLENDER-CENSUS-2565",
+     "D8-BLENDER-CENSUS-2570",
+     "D8-BLENDER-CENSUS-2567",
+     "D8-BLENDER-CENSUS-2569",
+     "D8-BLENDER-CENSUS-2568",
+     "D8-BLENDER-CENSUS-2566",
+     "D8-BLENDER-CENSUS-2467",
+     "D8-BLENDER-CENSUS-2476",
+     "D8-BLENDER-CENSUS-2468",
+     "D8-BLENDER-CENSUS-2475",
+     "D8-BLENDER-CENSUS-2466",
+     "D8-BLENDER-CENSUS-2470",
+     "D8-BLENDER-CENSUS-2471",
+     "D8-BLENDER-CENSUS-2461",
+     "D8-BLENDER-CENSUS-2499",
+     "D8-BLENDER-CENSUS-2474",
+     "D8-BLENDER-CENSUS-2472",
+     "D8-BLENDER-CENSUS-2473",
+     "D8-BLENDER-CENSUS-2469",
+     "D8-BLENDER-CENSUS-2441",
+     "D8-BLENDER-CENSUS-2438",
+     "D8-BLENDER-CENSUS-2459",
+     "D8-BLENDER-CENSUS-2456",
+     "D8-BLENDER-CENSUS-2458",
+     "D8-BLENDER-CENSUS-2503",
+     "D8-BLENDER-CENSUS-2446",
+     "D8-BLENDER-CENSUS-2449",
+     "D8-BLENDER-CENSUS-2450",
+     "D8-BLENDER-CENSUS-2487",
+     "D8-BLENDER-CENSUS-2530",
+     "D8-BLENDER-CENSUS-2527",
+     "D8-BLENDER-CENSUS-2531",
+     "D8-BLENDER-CENSUS-2539",
+     "D8-BLENDER-CENSUS-2488",
+     "D8-BLENDER-CENSUS-2521",
+     "D8-BLENDER-CENSUS-2520",
+     "D8-BLENDER-CENSUS-2519",
+     "D8-BLENDER-CENSUS-2523",
+     "D8-BLENDER-CENSUS-2533",
+     "D8-BLENDER-CENSUS-2541",
+     "D8-BLENDER-CENSUS-2544",
+     "D8-BLENDER-CENSUS-2542",
+     "D8-BLENDER-CENSUS-2485",
+     "D8-BLENDER-CENSUS-2481",
+     "D8-BLENDER-CENSUS-2486",
+     "D8-BLENDER-CENSUS-2482",
+     "D8-BLENDER-CENSUS-2479",
+     "D8-BLENDER-CENSUS-2483",
+     "D8-BLENDER-CENSUS-2480",
+     "D8-BLENDER-CENSUS-2484",
+     "D8-BLENDER-CENSUS-2553",
+     "D8-BLENDER-CENSUS-2551",
+     "D8-BLENDER-CENSUS-2554",
+     "D8-BLENDER-CENSUS-2556"
+    ]
+   },
+   {
+    "gate": "parity/qc/w0_p2_census107_gate/fixed.json",
+    "file": "dino8-kernel/include/dino8/kernel/stroke_layer_doc_census107.h",
+    "lines": "846-852",
+    "what": "focused rerun at the branch tip on the function FrameDelete after one more test case was added (the header bytes are identical to the main run)",
+    "excluded": "nothing",
+    "rows": [
+     "D8-BLENDER-CENSUS-2438"
+    ]
+   }
+  ]
+ },
+ "rows": [
+  {
+   "id": "D8-BLENDER-CENSUS-2564",
+   "tests": [
+    "extra::FamCensusOneHundredSevenBlenderObjAdd",
+    "extra::FamCensusOneHundredSevenLoadCorpus"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every scripted call of the command and its setup that the declared grammar accepts succeeds, leaves the document exactly as the independent model's text says (objects, modifiers, layers, frames, strokes with points, flags, material, colour and weight, cursor, current frame) and answers the model's message with its closed-form number"
+    },
+    {
+     "id": "c2",
+     "text": "every scripted call that is refused (guards, argument near misses, padding, bad bytes, unknown names, limits) is refused with exactly the model's message and the document text and both depths stay as they were"
+    },
+    {
+     "id": "c3",
+     "text": "after every call the undo and redo depths equal the model's; for a call that is an undo step one undo restores the text from before it and one redo the text from after it, with an edit made while redo steps are pending clearing them; a call that is not an undo step leaves both depths as they were"
+    },
+    {
+     "id": "c4",
+     "text": "loading the saved text of the document gives the same text and empty undo and redo lists, also from a state with redo steps pending, and a text with a bad line (field, count, stray line, range, missing newline, order) is refused with the model's line message leaving document and lists as they were"
+    },
+    {
+     "id": "c5",
+     "text": "with each of the 256 byte values put after or before the command name the model's refusal is given (bad character, empty word or empty command, unknown command)"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census107_gate/doc.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-1820"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-2565",
+   "tests": [
+    "extra::FamCensusOneHundredSevenBlenderModAdd",
+    "extra::FamCensusOneHundredSevenLoadCorpus"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every scripted call of the command and its setup that the declared grammar accepts succeeds, leaves the document exactly as the independent model's text says (objects, modifiers, layers, frames, strokes with points, flags, material, colour and weight, cursor, current frame) and answers the model's message with its closed-form number"
+    },
+    {
+     "id": "c2",
+     "text": "every scripted call that is refused (guards, argument near misses, padding, bad bytes, unknown names, limits) is refused with exactly the model's message and the document text and both depths stay as they were"
+    },
+    {
+     "id": "c3",
+     "text": "after every call the undo and redo depths equal the model's; for a call that is an undo step one undo restores the text from before it and one redo the text from after it, with an edit made while redo steps are pending clearing them; a call that is not an undo step leaves both depths as they were"
+    },
+    {
+     "id": "c4",
+     "text": "loading the saved text of the document gives the same text and empty undo and redo lists, also from a state with redo steps pending, and a text with a bad line (field, count, stray line, range, missing newline, order) is refused with the model's line message leaving document and lists as they were"
+    },
+    {
+     "id": "c5",
+     "text": "with each of the 256 byte values put after or before the command name the model's refusal is given (bad character, empty word or empty command, unknown command)"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census107_gate/doc.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-1821"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-2570",
+   "tests": [
+    "extra::FamCensusOneHundredSevenBlenderModRemove",
+    "extra::FamCensusOneHundredSevenLoadCorpus"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every scripted call of the command and its setup that the declared grammar accepts succeeds, leaves the document exactly as the independent model's text says (objects, modifiers, layers, frames, strokes with points, flags, material, colour and weight, cursor, current frame) and answers the model's message with its closed-form number"
+    },
+    {
+     "id": "c2",
+     "text": "every scripted call that is refused (guards, argument near misses, padding, bad bytes, unknown names, limits) is refused with exactly the model's message and the document text and both depths stay as they were"
+    },
+    {
+     "id": "c3",
+     "text": "after every call the undo and redo depths equal the model's; for a call that is an undo step one undo restores the text from before it and one redo the text from after it, with an edit made while redo steps are pending clearing them; a call that is not an undo step leaves both depths as they were"
+    },
+    {
+     "id": "c4",
+     "text": "loading the saved text of the document gives the same text and empty undo and redo lists, also from a state with redo steps pending, and a text with a bad line (field, count, stray line, range, missing newline, order) is refused with the model's line message leaving document and lists as they were"
+    },
+    {
+     "id": "c5",
+     "text": "with each of the 256 byte values put after or before the command name the model's refusal is given (bad character, empty word or empty command, unknown command)"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census107_gate/doc.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-1822"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-2567",
+   "tests": [
+    "extra::FamCensusOneHundredSevenBlenderModCopy",
+    "extra::FamCensusOneHundredSevenLoadCorpus"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every scripted call of the command and its setup that the declared grammar accepts succeeds, leaves the document exactly as the independent model's text says (objects, modifiers, layers, frames, strokes with points, flags, material, colour and weight, cursor, current frame) and answers the model's message with its closed-form number"
+    },
+    {
+     "id": "c2",
+     "text": "every scripted call that is refused (guards, argument near misses, padding, bad bytes, unknown names, limits) is refused with exactly the model's message and the document text and both depths stay as they were"
+    },
+    {
+     "id": "c3",
+     "text": "after every call the undo and redo depths equal the model's; for a call that is an undo step one undo restores the text from before it and one redo the text from after it, with an edit made while redo steps are pending clearing them; a call that is not an undo step leaves both depths as they were"
+    },
+    {
+     "id": "c4",
+     "text": "loading the saved text of the document gives the same text and empty undo and redo lists, also from a state with redo steps pending, and a text with a bad line (field, count, stray line, range, missing newline, order) is refused with the model's line message leaving document and lists as they were"
+    },
+    {
+     "id": "c5",
+     "text": "with each of the 256 byte values put after or before the command name the model's refusal is given (bad character, empty word or empty command, unknown command)"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census107_gate/doc.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-1823"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-2569",
+   "tests": [
+    "extra::FamCensusOneHundredSevenBlenderModUp",
+    "extra::FamCensusOneHundredSevenLoadCorpus"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every scripted call of the command and its setup that the declared grammar accepts succeeds, leaves the document exactly as the independent model's text says (objects, modifiers, layers, frames, strokes with points, flags, material, colour and weight, cursor, current frame) and answers the model's message with its closed-form number"
+    },
+    {
+     "id": "c2",
+     "text": "every scripted call that is refused (guards, argument near misses, padding, bad bytes, unknown names, limits) is refused with exactly the model's message and the document text and both depths stay as they were"
+    },
+    {
+     "id": "c3",
+     "text": "after every call the undo and redo depths equal the model's; for a call that is an undo step one undo restores the text from before it and one redo the text from after it, with an edit made while redo steps are pending clearing them; a call that is not an undo step leaves both depths as they were"
+    },
+    {
+     "id": "c4",
+     "text": "loading the saved text of the document gives the same text and empty undo and redo lists, also from a state with redo steps pending, and a text with a bad line (field, count, stray line, range, missing newline, order) is refused with the model's line message leaving document and lists as they were"
+    },
+    {
+     "id": "c5",
+     "text": "with each of the 256 byte values put after or before the command name the model's refusal is given (bad character, empty word or empty command, unknown command)"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census107_gate/doc.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-1824"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-2568",
+   "tests": [
+    "extra::FamCensusOneHundredSevenBlenderModDown",
+    "extra::FamCensusOneHundredSevenLoadCorpus"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every scripted call of the command and its setup that the declared grammar accepts succeeds, leaves the document exactly as the independent model's text says (objects, modifiers, layers, frames, strokes with points, flags, material, colour and weight, cursor, current frame) and answers the model's message with its closed-form number"
+    },
+    {
+     "id": "c2",
+     "text": "every scripted call that is refused (guards, argument near misses, padding, bad bytes, unknown names, limits) is refused with exactly the model's message and the document text and both depths stay as they were"
+    },
+    {
+     "id": "c3",
+     "text": "after every call the undo and redo depths equal the model's; for a call that is an undo step one undo restores the text from before it and one redo the text from after it, with an edit made while redo steps are pending clearing them; a call that is not an undo step leaves both depths as they were"
+    },
+    {
+     "id": "c4",
+     "text": "loading the saved text of the document gives the same text and empty undo and redo lists, also from a state with redo steps pending, and a text with a bad line (field, count, stray line, range, missing newline, order) is refused with the model's line message leaving document and lists as they were"
+    },
+    {
+     "id": "c5",
+     "text": "with each of the 256 byte values put after or before the command name the model's refusal is given (bad character, empty word or empty command, unknown command)"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census107_gate/doc.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-1825"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-2566",
+   "tests": [
+    "extra::FamCensusOneHundredSevenBlenderModApply",
+    "extra::FamCensusOneHundredSevenLoadCorpus"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every scripted call of the command and its setup that the declared grammar accepts succeeds, leaves the document exactly as the independent model's text says (objects, modifiers, layers, frames, strokes with points, flags, material, colour and weight, cursor, current frame) and answers the model's message with its closed-form number"
+    },
+    {
+     "id": "c2",
+     "text": "every scripted call that is refused (guards, argument near misses, padding, bad bytes, unknown names, limits) is refused with exactly the model's message and the document text and both depths stay as they were"
+    },
+    {
+     "id": "c3",
+     "text": "after every call the undo and redo depths equal the model's; for a call that is an undo step one undo restores the text from before it and one redo the text from after it, with an edit made while redo steps are pending clearing them; a call that is not an undo step leaves both depths as they were"
+    },
+    {
+     "id": "c4",
+     "text": "loading the saved text of the document gives the same text and empty undo and redo lists, also from a state with redo steps pending, and a text with a bad line (field, count, stray line, range, missing newline, order) is refused with the model's line message leaving document and lists as they were"
+    },
+    {
+     "id": "c5",
+     "text": "with each of the 256 byte values put after or before the command name the model's refusal is given (bad character, empty word or empty command, unknown command)"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census107_gate/doc.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-1826"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-2467",
+   "tests": [
+    "extra::FamCensusOneHundredSevenBlenderLayerAdd",
+    "extra::FamCensusOneHundredSevenLoadCorpus"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every scripted call of the command and its setup that the declared grammar accepts succeeds, leaves the document exactly as the independent model's text says (objects, modifiers, layers, frames, strokes with points, flags, material, colour and weight, cursor, current frame) and answers the model's message with its closed-form number"
+    },
+    {
+     "id": "c2",
+     "text": "every scripted call that is refused (guards, argument near misses, padding, bad bytes, unknown names, limits) is refused with exactly the model's message and the document text and both depths stay as they were"
+    },
+    {
+     "id": "c3",
+     "text": "after every call the undo and redo depths equal the model's; for a call that is an undo step one undo restores the text from before it and one redo the text from after it, with an edit made while redo steps are pending clearing them; a call that is not an undo step leaves both depths as they were"
+    },
+    {
+     "id": "c4",
+     "text": "loading the saved text of the document gives the same text and empty undo and redo lists, also from a state with redo steps pending, and a text with a bad line (field, count, stray line, range, missing newline, order) is refused with the model's line message leaving document and lists as they were"
+    },
+    {
+     "id": "c5",
+     "text": "with each of the 256 byte values put after or before the command name the model's refusal is given (bad character, empty word or empty command, unknown command)"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census107_gate/doc.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-1827"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-2476",
+   "tests": [
+    "extra::FamCensusOneHundredSevenBlenderLayerRemove",
+    "extra::FamCensusOneHundredSevenLoadCorpus"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every scripted call of the command and its setup that the declared grammar accepts succeeds, leaves the document exactly as the independent model's text says (objects, modifiers, layers, frames, strokes with points, flags, material, colour and weight, cursor, current frame) and answers the model's message with its closed-form number"
+    },
+    {
+     "id": "c2",
+     "text": "every scripted call that is refused (guards, argument near misses, padding, bad bytes, unknown names, limits) is refused with exactly the model's message and the document text and both depths stay as they were"
+    },
+    {
+     "id": "c3",
+     "text": "after every call the undo and redo depths equal the model's; for a call that is an undo step one undo restores the text from before it and one redo the text from after it, with an edit made while redo steps are pending clearing them; a call that is not an undo step leaves both depths as they were"
+    },
+    {
+     "id": "c4",
+     "text": "loading the saved text of the document gives the same text and empty undo and redo lists, also from a state with redo steps pending, and a text with a bad line (field, count, stray line, range, missing newline, order) is refused with the model's line message leaving document and lists as they were"
+    },
+    {
+     "id": "c5",
+     "text": "with each of the 256 byte values put after or before the command name the model's refusal is given (bad character, empty word or empty command, unknown command)"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census107_gate/doc.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-1828"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-2468",
+   "tests": [
+    "extra::FamCensusOneHundredSevenBlenderLayerDuplicate",
+    "extra::FamCensusOneHundredSevenLoadCorpus"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every scripted call of the command and its setup that the declared grammar accepts succeeds, leaves the document exactly as the independent model's text says (objects, modifiers, layers, frames, strokes with points, flags, material, colour and weight, cursor, current frame) and answers the model's message with its closed-form number"
+    },
+    {
+     "id": "c2",
+     "text": "every scripted call that is refused (guards, argument near misses, padding, bad bytes, unknown names, limits) is refused with exactly the model's message and the document text and both depths stay as they were"
+    },
+    {
+     "id": "c3",
+     "text": "after every call the undo and redo depths equal the model's; for a call that is an undo step one undo restores the text from before it and one redo the text from after it, with an edit made while redo steps are pending clearing them; a call that is not an undo step leaves both depths as they were"
+    },
+    {
+     "id": "c4",
+     "text": "loading the saved text of the document gives the same text and empty undo and redo lists, also from a state with redo steps pending, and a text with a bad line (field, count, stray line, range, missing newline, order) is refused with the model's line message leaving document and lists as they were"
+    },
+    {
+     "id": "c5",
+     "text": "with each of the 256 byte values put after or before the command name the model's refusal is given (bad character, empty word or empty command, unknown command)"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census107_gate/doc.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-1829"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-2475",
+   "tests": [
+    "extra::FamCensusOneHundredSevenBlenderLayerMove",
+    "extra::FamCensusOneHundredSevenLoadCorpus"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every scripted call of the command and its setup that the declared grammar accepts succeeds, leaves the document exactly as the independent model's text says (objects, modifiers, layers, frames, strokes with points, flags, material, colour and weight, cursor, current frame) and answers the model's message with its closed-form number"
+    },
+    {
+     "id": "c2",
+     "text": "every scripted call that is refused (guards, argument near misses, padding, bad bytes, unknown names, limits) is refused with exactly the model's message and the document text and both depths stay as they were"
+    },
+    {
+     "id": "c3",
+     "text": "after every call the undo and redo depths equal the model's; for a call that is an undo step one undo restores the text from before it and one redo the text from after it, with an edit made while redo steps are pending clearing them; a call that is not an undo step leaves both depths as they were"
+    },
+    {
+     "id": "c4",
+     "text": "loading the saved text of the document gives the same text and empty undo and redo lists, also from a state with redo steps pending, and a text with a bad line (field, count, stray line, range, missing newline, order) is refused with the model's line message leaving document and lists as they were"
+    },
+    {
+     "id": "c5",
+     "text": "with each of the 256 byte values put after or before the command name the model's refusal is given (bad character, empty word or empty command, unknown command)"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census107_gate/doc.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-1830"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-2466",
+   "tests": [
+    "extra::FamCensusOneHundredSevenBlenderLayerActive",
+    "extra::FamCensusOneHundredSevenLoadCorpus"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every scripted call of the command and its setup that the declared grammar accepts succeeds, leaves the document exactly as the independent model's text says (objects, modifiers, layers, frames, strokes with points, flags, material, colour and weight, cursor, current frame) and answers the model's message with its closed-form number"
+    },
+    {
+     "id": "c2",
+     "text": "every scripted call that is refused (guards, argument near misses, padding, bad bytes, unknown names, limits) is refused with exactly the model's message and the document text and both depths stay as they were"
+    },
+    {
+     "id": "c3",
+     "text": "after every call the undo and redo depths equal the model's; for a call that is an undo step one undo restores the text from before it and one redo the text from after it, with an edit made while redo steps are pending clearing them; a call that is not an undo step leaves both depths as they were"
+    },
+    {
+     "id": "c4",
+     "text": "loading the saved text of the document gives the same text and empty undo and redo lists, also from a state with redo steps pending, and a text with a bad line (field, count, stray line, range, missing newline, order) is refused with the model's line message leaving document and lists as they were"
+    },
+    {
+     "id": "c5",
+     "text": "with each of the 256 byte values put after or before the command name the model's refusal is given (bad character, empty word or empty command, unknown command)"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census107_gate/doc.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-1831"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-2470",
+   "tests": [
+    "extra::FamCensusOneHundredSevenBlenderLayerIsolate",
+    "extra::FamCensusOneHundredSevenLoadCorpus"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every scripted call of the command and its setup that the declared grammar accepts succeeds, leaves the document exactly as the independent model's text says (objects, modifiers, layers, frames, strokes with points, flags, material, colour and weight, cursor, current frame) and answers the model's message with its closed-form number"
+    },
+    {
+     "id": "c2",
+     "text": "every scripted call that is refused (guards, argument near misses, padding, bad bytes, unknown names, limits) is refused with exactly the model's message and the document text and both depths stay as they were"
+    },
+    {
+     "id": "c3",
+     "text": "after every call the undo and redo depths equal the model's; for a call that is an undo step one undo restores the text from before it and one redo the text from after it, with an edit made while redo steps are pending clearing them; a call that is not an undo step leaves both depths as they were"
+    },
+    {
+     "id": "c4",
+     "text": "loading the saved text of the document gives the same text and empty undo and redo lists, also from a state with redo steps pending, and a text with a bad line (field, count, stray line, range, missing newline, order) is refused with the model's line message leaving document and lists as they were"
+    },
+    {
+     "id": "c5",
+     "text": "with each of the 256 byte values put after or before the command name the model's refusal is given (bad character, empty word or empty command, unknown command)"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census107_gate/doc.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-1832"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-2471",
+   "tests": [
+    "extra::FamCensusOneHundredSevenBlenderLayerLockAll",
+    "extra::FamCensusOneHundredSevenLoadCorpus"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every scripted call of the command and its setup that the declared grammar accepts succeeds, leaves the document exactly as the independent model's text says (objects, modifiers, layers, frames, strokes with points, flags, material, colour and weight, cursor, current frame) and answers the model's message with its closed-form number"
+    },
+    {
+     "id": "c2",
+     "text": "every scripted call that is refused (guards, argument near misses, padding, bad bytes, unknown names, limits) is refused with exactly the model's message and the document text and both depths stay as they were"
+    },
+    {
+     "id": "c3",
+     "text": "after every call the undo and redo depths equal the model's; for a call that is an undo step one undo restores the text from before it and one redo the text from after it, with an edit made while redo steps are pending clearing them; a call that is not an undo step leaves both depths as they were"
+    },
+    {
+     "id": "c4",
+     "text": "loading the saved text of the document gives the same text and empty undo and redo lists, also from a state with redo steps pending, and a text with a bad line (field, count, stray line, range, missing newline, order) is refused with the model's line message leaving document and lists as they were"
+    },
+    {
+     "id": "c5",
+     "text": "with each of the 256 byte values put after or before the command name the model's refusal is given (bad character, empty word or empty command, unknown command)"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census107_gate/doc.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-1833"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-2461",
+   "tests": [
+    "extra::FamCensusOneHundredSevenBlenderHide",
+    "extra::FamCensusOneHundredSevenLoadCorpus"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every scripted call of the command and its setup that the declared grammar accepts succeeds, leaves the document exactly as the independent model's text says (objects, modifiers, layers, frames, strokes with points, flags, material, colour and weight, cursor, current frame) and answers the model's message with its closed-form number"
+    },
+    {
+     "id": "c2",
+     "text": "every scripted call that is refused (guards, argument near misses, padding, bad bytes, unknown names, limits) is refused with exactly the model's message and the document text and both depths stay as they were"
+    },
+    {
+     "id": "c3",
+     "text": "after every call the undo and redo depths equal the model's; for a call that is an undo step one undo restores the text from before it and one redo the text from after it, with an edit made while redo steps are pending clearing them; a call that is not an undo step leaves both depths as they were"
+    },
+    {
+     "id": "c4",
+     "text": "loading the saved text of the document gives the same text and empty undo and redo lists, also from a state with redo steps pending, and a text with a bad line (field, count, stray line, range, missing newline, order) is refused with the model's line message leaving document and lists as they were"
+    },
+    {
+     "id": "c5",
+     "text": "with each of the 256 byte values put after or before the command name the model's refusal is given (bad character, empty word or empty command, unknown command)"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census107_gate/doc.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-1834"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-2499",
+   "tests": [
+    "extra::FamCensusOneHundredSevenBlenderReveal",
+    "extra::FamCensusOneHundredSevenLoadCorpus"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every scripted call of the command and its setup that the declared grammar accepts succeeds, leaves the document exactly as the independent model's text says (objects, modifiers, layers, frames, strokes with points, flags, material, colour and weight, cursor, current frame) and answers the model's message with its closed-form number"
+    },
+    {
+     "id": "c2",
+     "text": "every scripted call that is refused (guards, argument near misses, padding, bad bytes, unknown names, limits) is refused with exactly the model's message and the document text and both depths stay as they were"
+    },
+    {
+     "id": "c3",
+     "text": "after every call the undo and redo depths equal the model's; for a call that is an undo step one undo restores the text from before it and one redo the text from after it, with an edit made while redo steps are pending clearing them; a call that is not an undo step leaves both depths as they were"
+    },
+    {
+     "id": "c4",
+     "text": "loading the saved text of the document gives the same text and empty undo and redo lists, also from a state with redo steps pending, and a text with a bad line (field, count, stray line, range, missing newline, order) is refused with the model's line message leaving document and lists as they were"
+    },
+    {
+     "id": "c5",
+     "text": "with each of the 256 byte values put after or before the command name the model's refusal is given (bad character, empty word or empty command, unknown command)"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census107_gate/doc.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-1835"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-2474",
+   "tests": [
+    "extra::FamCensusOneHundredSevenBlenderLayerMerge",
+    "extra::FamCensusOneHundredSevenLoadCorpus"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every scripted call of the command and its setup that the declared grammar accepts succeeds, leaves the document exactly as the independent model's text says (objects, modifiers, layers, frames, strokes with points, flags, material, colour and weight, cursor, current frame) and answers the model's message with its closed-form number"
+    },
+    {
+     "id": "c2",
+     "text": "every scripted call that is refused (guards, argument near misses, padding, bad bytes, unknown names, limits) is refused with exactly the model's message and the document text and both depths stay as they were"
+    },
+    {
+     "id": "c3",
+     "text": "after every call the undo and redo depths equal the model's; for a call that is an undo step one undo restores the text from before it and one redo the text from after it, with an edit made while redo steps are pending clearing them; a call that is not an undo step leaves both depths as they were"
+    },
+    {
+     "id": "c4",
+     "text": "loading the saved text of the document gives the same text and empty undo and redo lists, also from a state with redo steps pending, and a text with a bad line (field, count, stray line, range, missing newline, order) is refused with the model's line message leaving document and lists as they were"
+    },
+    {
+     "id": "c5",
+     "text": "with each of the 256 byte values put after or before the command name the model's refusal is given (bad character, empty word or empty command, unknown command)"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census107_gate/doc.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-1836"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-2472",
+   "tests": [
+    "extra::FamCensusOneHundredSevenBlenderLayerMaskAdd",
+    "extra::FamCensusOneHundredSevenLoadCorpus"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every scripted call of the command and its setup that the declared grammar accepts succeeds, leaves the document exactly as the independent model's text says (objects, modifiers, layers, frames, strokes with points, flags, material, colour and weight, cursor, current frame) and answers the model's message with its closed-form number"
+    },
+    {
+     "id": "c2",
+     "text": "every scripted call that is refused (guards, argument near misses, padding, bad bytes, unknown names, limits) is refused with exactly the model's message and the document text and both depths stay as they were"
+    },
+    {
+     "id": "c3",
+     "text": "after every call the undo and redo depths equal the model's; for a call that is an undo step one undo restores the text from before it and one redo the text from after it, with an edit made while redo steps are pending clearing them; a call that is not an undo step leaves both depths as they were"
+    },
+    {
+     "id": "c4",
+     "text": "loading the saved text of the document gives the same text and empty undo and redo lists, also from a state with redo steps pending, and a text with a bad line (field, count, stray line, range, missing newline, order) is refused with the model's line message leaving document and lists as they were"
+    },
+    {
+     "id": "c5",
+     "text": "with each of the 256 byte values put after or before the command name the model's refusal is given (bad character, empty word or empty command, unknown command)"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census107_gate/doc.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-1837"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-2473",
+   "tests": [
+    "extra::FamCensusOneHundredSevenBlenderLayerMaskRemove",
+    "extra::FamCensusOneHundredSevenLoadCorpus"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every scripted call of the command and its setup that the declared grammar accepts succeeds, leaves the document exactly as the independent model's text says (objects, modifiers, layers, frames, strokes with points, flags, material, colour and weight, cursor, current frame) and answers the model's message with its closed-form number"
+    },
+    {
+     "id": "c2",
+     "text": "every scripted call that is refused (guards, argument near misses, padding, bad bytes, unknown names, limits) is refused with exactly the model's message and the document text and both depths stay as they were"
+    },
+    {
+     "id": "c3",
+     "text": "after every call the undo and redo depths equal the model's; for a call that is an undo step one undo restores the text from before it and one redo the text from after it, with an edit made while redo steps are pending clearing them; a call that is not an undo step leaves both depths as they were"
+    },
+    {
+     "id": "c4",
+     "text": "loading the saved text of the document gives the same text and empty undo and redo lists, also from a state with redo steps pending, and a text with a bad line (field, count, stray line, range, missing newline, order) is refused with the model's line message leaving document and lists as they were"
+    },
+    {
+     "id": "c5",
+     "text": "with each of the 256 byte values put after or before the command name the model's refusal is given (bad character, empty word or empty command, unknown command)"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census107_gate/doc.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-1838"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-2469",
+   "tests": [
+    "extra::FamCensusOneHundredSevenBlenderLayerDuplicateObject",
+    "extra::FamCensusOneHundredSevenLoadCorpus"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every scripted call of the command and its setup that the declared grammar accepts succeeds, leaves the document exactly as the independent model's text says (objects, modifiers, layers, frames, strokes with points, flags, material, colour and weight, cursor, current frame) and answers the model's message with its closed-form number"
+    },
+    {
+     "id": "c2",
+     "text": "every scripted call that is refused (guards, argument near misses, padding, bad bytes, unknown names, limits) is refused with exactly the model's message and the document text and both depths stay as they were"
+    },
+    {
+     "id": "c3",
+     "text": "after every call the undo and redo depths equal the model's; for a call that is an undo step one undo restores the text from before it and one redo the text from after it, with an edit made while redo steps are pending clearing them; a call that is not an undo step leaves both depths as they were"
+    },
+    {
+     "id": "c4",
+     "text": "loading the saved text of the document gives the same text and empty undo and redo lists, also from a state with redo steps pending, and a text with a bad line (field, count, stray line, range, missing newline, order) is refused with the model's line message leaving document and lists as they were"
+    },
+    {
+     "id": "c5",
+     "text": "with each of the 256 byte values put after or before the command name the model's refusal is given (bad character, empty word or empty command, unknown command)"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census107_gate/doc.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-1839"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-2441",
+   "tests": [
+    "extra::FamCensusOneHundredSevenBlenderBlankFrameAdd",
+    "extra::FamCensusOneHundredSevenLoadCorpus"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every scripted call of the command and its setup that the declared grammar accepts succeeds, leaves the document exactly as the independent model's text says (objects, modifiers, layers, frames, strokes with points, flags, material, colour and weight, cursor, current frame) and answers the model's message with its closed-form number"
+    },
+    {
+     "id": "c2",
+     "text": "every scripted call that is refused (guards, argument near misses, padding, bad bytes, unknown names, limits) is refused with exactly the model's message and the document text and both depths stay as they were"
+    },
+    {
+     "id": "c3",
+     "text": "after every call the undo and redo depths equal the model's; for a call that is an undo step one undo restores the text from before it and one redo the text from after it, with an edit made while redo steps are pending clearing them; a call that is not an undo step leaves both depths as they were"
+    },
+    {
+     "id": "c4",
+     "text": "loading the saved text of the document gives the same text and empty undo and redo lists, also from a state with redo steps pending, and a text with a bad line (field, count, stray line, range, missing newline, order) is refused with the model's line message leaving document and lists as they were"
+    },
+    {
+     "id": "c5",
+     "text": "with each of the 256 byte values put after or before the command name the model's refusal is given (bad character, empty word or empty command, unknown command)"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census107_gate/doc.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-1840"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-2438",
+   "tests": [
+    "extra::FamCensusOneHundredSevenBlenderFrameDelete",
+    "extra::FamCensusOneHundredSevenLoadCorpus"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every scripted call of the command and its setup that the declared grammar accepts succeeds, leaves the document exactly as the independent model's text says (objects, modifiers, layers, frames, strokes with points, flags, material, colour and weight, cursor, current frame) and answers the model's message with its closed-form number"
+    },
+    {
+     "id": "c2",
+     "text": "every scripted call that is refused (guards, argument near misses, padding, bad bytes, unknown names, limits) is refused with exactly the model's message and the document text and both depths stay as they were"
+    },
+    {
+     "id": "c3",
+     "text": "after every call the undo and redo depths equal the model's; for a call that is an undo step one undo restores the text from before it and one redo the text from after it, with an edit made while redo steps are pending clearing them; a call that is not an undo step leaves both depths as they were"
+    },
+    {
+     "id": "c4",
+     "text": "loading the saved text of the document gives the same text and empty undo and redo lists, also from a state with redo steps pending, and a text with a bad line (field, count, stray line, range, missing newline, order) is refused with the model's line message leaving document and lists as they were"
+    },
+    {
+     "id": "c5",
+     "text": "with each of the 256 byte values put after or before the command name the model's refusal is given (bad character, empty word or empty command, unknown command)"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census107_gate/doc.json",
+    "parity/qc/w0_p2_census107_gate/fixed.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-1841"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-2459",
+   "tests": [
+    "extra::FamCensusOneHundredSevenBlenderFrameDuplicate",
+    "extra::FamCensusOneHundredSevenLoadCorpus"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every scripted call of the command and its setup that the declared grammar accepts succeeds, leaves the document exactly as the independent model's text says (objects, modifiers, layers, frames, strokes with points, flags, material, colour and weight, cursor, current frame) and answers the model's message with its closed-form number"
+    },
+    {
+     "id": "c2",
+     "text": "every scripted call that is refused (guards, argument near misses, padding, bad bytes, unknown names, limits) is refused with exactly the model's message and the document text and both depths stay as they were"
+    },
+    {
+     "id": "c3",
+     "text": "after every call the undo and redo depths equal the model's; for a call that is an undo step one undo restores the text from before it and one redo the text from after it, with an edit made while redo steps are pending clearing them; a call that is not an undo step leaves both depths as they were"
+    },
+    {
+     "id": "c4",
+     "text": "loading the saved text of the document gives the same text and empty undo and redo lists, also from a state with redo steps pending, and a text with a bad line (field, count, stray line, range, missing newline, order) is refused with the model's line message leaving document and lists as they were"
+    },
+    {
+     "id": "c5",
+     "text": "with each of the 256 byte values put after or before the command name the model's refusal is given (bad character, empty word or empty command, unknown command)"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census107_gate/doc.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-1842"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-2456",
+   "tests": [
+    "extra::FamCensusOneHundredSevenBlenderFrameCleanDuplicate",
+    "extra::FamCensusOneHundredSevenLoadCorpus"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every scripted call of the command and its setup that the declared grammar accepts succeeds, leaves the document exactly as the independent model's text says (objects, modifiers, layers, frames, strokes with points, flags, material, colour and weight, cursor, current frame) and answers the model's message with its closed-form number"
+    },
+    {
+     "id": "c2",
+     "text": "every scripted call that is refused (guards, argument near misses, padding, bad bytes, unknown names, limits) is refused with exactly the model's message and the document text and both depths stay as they were"
+    },
+    {
+     "id": "c3",
+     "text": "after every call the undo and redo depths equal the model's; for a call that is an undo step one undo restores the text from before it and one redo the text from after it, with an edit made while redo steps are pending clearing them; a call that is not an undo step leaves both depths as they were"
+    },
+    {
+     "id": "c4",
+     "text": "loading the saved text of the document gives the same text and empty undo and redo lists, also from a state with redo steps pending, and a text with a bad line (field, count, stray line, range, missing newline, order) is refused with the model's line message leaving document and lists as they were"
+    },
+    {
+     "id": "c5",
+     "text": "with each of the 256 byte values put after or before the command name the model's refusal is given (bad character, empty word or empty command, unknown command)"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census107_gate/doc.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-1843"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-2458",
+   "tests": [
+    "extra::FamCensusOneHundredSevenBlenderFrameCleanLoose",
+    "extra::FamCensusOneHundredSevenLoadCorpus"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every scripted call of the command and its setup that the declared grammar accepts succeeds, leaves the document exactly as the independent model's text says (objects, modifiers, layers, frames, strokes with points, flags, material, colour and weight, cursor, current frame) and answers the model's message with its closed-form number"
+    },
+    {
+     "id": "c2",
+     "text": "every scripted call that is refused (guards, argument near misses, padding, bad bytes, unknown names, limits) is refused with exactly the model's message and the document text and both depths stay as they were"
+    },
+    {
+     "id": "c3",
+     "text": "after every call the undo and redo depths equal the model's; for a call that is an undo step one undo restores the text from before it and one redo the text from after it, with an edit made while redo steps are pending clearing them; a call that is not an undo step leaves both depths as they were"
+    },
+    {
+     "id": "c4",
+     "text": "loading the saved text of the document gives the same text and empty undo and redo lists, also from a state with redo steps pending, and a text with a bad line (field, count, stray line, range, missing newline, order) is refused with the model's line message leaving document and lists as they were"
+    },
+    {
+     "id": "c5",
+     "text": "with each of the 256 byte values put after or before the command name the model's refusal is given (bad character, empty word or empty command, unknown command)"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census107_gate/doc.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-1844"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-2503",
+   "tests": [
+    "extra::FamCensusOneHundredSevenBlenderSelectAll",
+    "extra::FamCensusOneHundredSevenLoadCorpus"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every scripted call of the command and its setup that the declared grammar accepts succeeds, leaves the document exactly as the independent model's text says (objects, modifiers, layers, frames, strokes with points, flags, material, colour and weight, cursor, current frame) and answers the model's message with its closed-form number"
+    },
+    {
+     "id": "c2",
+     "text": "every scripted call that is refused (guards, argument near misses, padding, bad bytes, unknown names, limits) is refused with exactly the model's message and the document text and both depths stay as they were"
+    },
+    {
+     "id": "c3",
+     "text": "after every call the undo and redo depths equal the model's; for a call that is an undo step one undo restores the text from before it and one redo the text from after it, with an edit made while redo steps are pending clearing them; a call that is not an undo step leaves both depths as they were"
+    },
+    {
+     "id": "c4",
+     "text": "loading the saved text of the document gives the same text and empty undo and redo lists, also from a state with redo steps pending, and a text with a bad line (field, count, stray line, range, missing newline, order) is refused with the model's line message leaving document and lists as they were"
+    },
+    {
+     "id": "c5",
+     "text": "with each of the 256 byte values put after or before the command name the model's refusal is given (bad character, empty word or empty command, unknown command)"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census107_gate/doc.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-1845"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-2446",
+   "tests": [
+    "extra::FamCensusOneHundredSevenBlenderDelete",
+    "extra::FamCensusOneHundredSevenLoadCorpus"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every scripted call of the command and its setup that the declared grammar accepts succeeds, leaves the document exactly as the independent model's text says (objects, modifiers, layers, frames, strokes with points, flags, material, colour and weight, cursor, current frame) and answers the model's message with its closed-form number"
+    },
+    {
+     "id": "c2",
+     "text": "every scripted call that is refused (guards, argument near misses, padding, bad bytes, unknown names, limits) is refused with exactly the model's message and the document text and both depths stay as they were"
+    },
+    {
+     "id": "c3",
+     "text": "after every call the undo and redo depths equal the model's; for a call that is an undo step one undo restores the text from before it and one redo the text from after it, with an edit made while redo steps are pending clearing them; a call that is not an undo step leaves both depths as they were"
+    },
+    {
+     "id": "c4",
+     "text": "loading the saved text of the document gives the same text and empty undo and redo lists, also from a state with redo steps pending, and a text with a bad line (field, count, stray line, range, missing newline, order) is refused with the model's line message leaving document and lists as they were"
+    },
+    {
+     "id": "c5",
+     "text": "with each of the 256 byte values put after or before the command name the model's refusal is given (bad character, empty word or empty command, unknown command)"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census107_gate/doc.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-1846"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-2449",
+   "tests": [
+    "extra::FamCensusOneHundredSevenBlenderDuplicate",
+    "extra::FamCensusOneHundredSevenLoadCorpus"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every scripted call of the command and its setup that the declared grammar accepts succeeds, leaves the document exactly as the independent model's text says (objects, modifiers, layers, frames, strokes with points, flags, material, colour and weight, cursor, current frame) and answers the model's message with its closed-form number"
+    },
+    {
+     "id": "c2",
+     "text": "every scripted call that is refused (guards, argument near misses, padding, bad bytes, unknown names, limits) is refused with exactly the model's message and the document text and both depths stay as they were"
+    },
+    {
+     "id": "c3",
+     "text": "after every call the undo and redo depths equal the model's; for a call that is an undo step one undo restores the text from before it and one redo the text from after it, with an edit made while redo steps are pending clearing them; a call that is not an undo step leaves both depths as they were"
+    },
+    {
+     "id": "c4",
+     "text": "loading the saved text of the document gives the same text and empty undo and redo lists, also from a state with redo steps pending, and a text with a bad line (field, count, stray line, range, missing newline, order) is refused with the model's line message leaving document and lists as they were"
+    },
+    {
+     "id": "c5",
+     "text": "with each of the 256 byte values put after or before the command name the model's refusal is given (bad character, empty word or empty command, unknown command)"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census107_gate/doc.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-1847"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-2450",
+   "tests": [
+    "extra::FamCensusOneHundredSevenBlenderDuplicateMove",
+    "extra::FamCensusOneHundredSevenLoadCorpus"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every scripted call of the command and its setup that the declared grammar accepts succeeds, leaves the document exactly as the independent model's text says (objects, modifiers, layers, frames, strokes with points, flags, material, colour and weight, cursor, current frame) and answers the model's message with its closed-form number"
+    },
+    {
+     "id": "c2",
+     "text": "every scripted call that is refused (guards, argument near misses, padding, bad bytes, unknown names, limits) is refused with exactly the model's message and the document text and both depths stay as they were"
+    },
+    {
+     "id": "c3",
+     "text": "after every call the undo and redo depths equal the model's; for a call that is an undo step one undo restores the text from before it and one redo the text from after it, with an edit made while redo steps are pending clearing them; a call that is not an undo step leaves both depths as they were"
+    },
+    {
+     "id": "c4",
+     "text": "loading the saved text of the document gives the same text and empty undo and redo lists, also from a state with redo steps pending, and a text with a bad line (field, count, stray line, range, missing newline, order) is refused with the model's line message leaving document and lists as they were"
+    },
+    {
+     "id": "c5",
+     "text": "with each of the 256 byte values put after or before the command name the model's refusal is given (bad character, empty word or empty command, unknown command)"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census107_gate/doc.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-1848"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-2487",
+   "tests": [
+    "extra::FamCensusOneHundredSevenBlenderMirror",
+    "extra::FamCensusOneHundredSevenLoadCorpus"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every scripted call of the command and its setup that the declared grammar accepts succeeds, leaves the document exactly as the independent model's text says (objects, modifiers, layers, frames, strokes with points, flags, material, colour and weight, cursor, current frame) and answers the model's message with its closed-form number"
+    },
+    {
+     "id": "c2",
+     "text": "every scripted call that is refused (guards, argument near misses, padding, bad bytes, unknown names, limits) is refused with exactly the model's message and the document text and both depths stay as they were"
+    },
+    {
+     "id": "c3",
+     "text": "after every call the undo and redo depths equal the model's; for a call that is an undo step one undo restores the text from before it and one redo the text from after it, with an edit made while redo steps are pending clearing them; a call that is not an undo step leaves both depths as they were"
+    },
+    {
+     "id": "c4",
+     "text": "loading the saved text of the document gives the same text and empty undo and redo lists, also from a state with redo steps pending, and a text with a bad line (field, count, stray line, range, missing newline, order) is refused with the model's line message leaving document and lists as they were"
+    },
+    {
+     "id": "c5",
+     "text": "with each of the 256 byte values put after or before the command name the model's refusal is given (bad character, empty word or empty command, unknown command)"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census107_gate/doc.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-1849"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-2530",
+   "tests": [
+    "extra::FamCensusOneHundredSevenBlenderStrokeFlip",
+    "extra::FamCensusOneHundredSevenLoadCorpus"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every scripted call of the command and its setup that the declared grammar accepts succeeds, leaves the document exactly as the independent model's text says (objects, modifiers, layers, frames, strokes with points, flags, material, colour and weight, cursor, current frame) and answers the model's message with its closed-form number"
+    },
+    {
+     "id": "c2",
+     "text": "every scripted call that is refused (guards, argument near misses, padding, bad bytes, unknown names, limits) is refused with exactly the model's message and the document text and both depths stay as they were"
+    },
+    {
+     "id": "c3",
+     "text": "after every call the undo and redo depths equal the model's; for a call that is an undo step one undo restores the text from before it and one redo the text from after it, with an edit made while redo steps are pending clearing them; a call that is not an undo step leaves both depths as they were"
+    },
+    {
+     "id": "c4",
+     "text": "loading the saved text of the document gives the same text and empty undo and redo lists, also from a state with redo steps pending, and a text with a bad line (field, count, stray line, range, missing newline, order) is refused with the model's line message leaving document and lists as they were"
+    },
+    {
+     "id": "c5",
+     "text": "with each of the 256 byte values put after or before the command name the model's refusal is given (bad character, empty word or empty command, unknown command)"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census107_gate/doc.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-1850"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-2527",
+   "tests": [
+    "extra::FamCensusOneHundredSevenBlenderStrokeCyclicalSet",
+    "extra::FamCensusOneHundredSevenLoadCorpus"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every scripted call of the command and its setup that the declared grammar accepts succeeds, leaves the document exactly as the independent model's text says (objects, modifiers, layers, frames, strokes with points, flags, material, colour and weight, cursor, current frame) and answers the model's message with its closed-form number"
+    },
+    {
+     "id": "c2",
+     "text": "every scripted call that is refused (guards, argument near misses, padding, bad bytes, unknown names, limits) is refused with exactly the model's message and the document text and both depths stay as they were"
+    },
+    {
+     "id": "c3",
+     "text": "after every call the undo and redo depths equal the model's; for a call that is an undo step one undo restores the text from before it and one redo the text from after it, with an edit made while redo steps are pending clearing them; a call that is not an undo step leaves both depths as they were"
+    },
+    {
+     "id": "c4",
+     "text": "loading the saved text of the document gives the same text and empty undo and redo lists, also from a state with redo steps pending, and a text with a bad line (field, count, stray line, range, missing newline, order) is refused with the model's line message leaving document and lists as they were"
+    },
+    {
+     "id": "c5",
+     "text": "with each of the 256 byte values put after or before the command name the model's refusal is given (bad character, empty word or empty command, unknown command)"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census107_gate/doc.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-1851"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-2531",
+   "tests": [
+    "extra::FamCensusOneHundredSevenBlenderStrokeJoin",
+    "extra::FamCensusOneHundredSevenLoadCorpus"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every scripted call of the command and its setup that the declared grammar accepts succeeds, leaves the document exactly as the independent model's text says (objects, modifiers, layers, frames, strokes with points, flags, material, colour and weight, cursor, current frame) and answers the model's message with its closed-form number"
+    },
+    {
+     "id": "c2",
+     "text": "every scripted call that is refused (guards, argument near misses, padding, bad bytes, unknown names, limits) is refused with exactly the model's message and the document text and both depths stay as they were"
+    },
+    {
+     "id": "c3",
+     "text": "after every call the undo and redo depths equal the model's; for a call that is an undo step one undo restores the text from before it and one redo the text from after it, with an edit made while redo steps are pending clearing them; a call that is not an undo step leaves both depths as they were"
+    },
+    {
+     "id": "c4",
+     "text": "loading the saved text of the document gives the same text and empty undo and redo lists, also from a state with redo steps pending, and a text with a bad line (field, count, stray line, range, missing newline, order) is refused with the model's line message leaving document and lists as they were"
+    },
+    {
+     "id": "c5",
+     "text": "with each of the 256 byte values put after or before the command name the model's refusal is given (bad character, empty word or empty command, unknown command)"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census107_gate/doc.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-1852"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-2539",
+   "tests": [
+    "extra::FamCensusOneHundredSevenBlenderStrokeSeparate",
+    "extra::FamCensusOneHundredSevenLoadCorpus"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every scripted call of the command and its setup that the declared grammar accepts succeeds, leaves the document exactly as the independent model's text says (objects, modifiers, layers, frames, strokes with points, flags, material, colour and weight, cursor, current frame) and answers the model's message with its closed-form number"
+    },
+    {
+     "id": "c2",
+     "text": "every scripted call that is refused (guards, argument near misses, padding, bad bytes, unknown names, limits) is refused with exactly the model's message and the document text and both depths stay as they were"
+    },
+    {
+     "id": "c3",
+     "text": "after every call the undo and redo depths equal the model's; for a call that is an undo step one undo restores the text from before it and one redo the text from after it, with an edit made while redo steps are pending clearing them; a call that is not an undo step leaves both depths as they were"
+    },
+    {
+     "id": "c4",
+     "text": "loading the saved text of the document gives the same text and empty undo and redo lists, also from a state with redo steps pending, and a text with a bad line (field, count, stray line, range, missing newline, order) is refused with the model's line message leaving document and lists as they were"
+    },
+    {
+     "id": "c5",
+     "text": "with each of the 256 byte values put after or before the command name the model's refusal is given (bad character, empty word or empty command, unknown command)"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census107_gate/doc.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-1853"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-2488",
+   "tests": [
+    "extra::FamCensusOneHundredSevenBlenderMoveToLayer",
+    "extra::FamCensusOneHundredSevenLoadCorpus"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every scripted call of the command and its setup that the declared grammar accepts succeeds, leaves the document exactly as the independent model's text says (objects, modifiers, layers, frames, strokes with points, flags, material, colour and weight, cursor, current frame) and answers the model's message with its closed-form number"
+    },
+    {
+     "id": "c2",
+     "text": "every scripted call that is refused (guards, argument near misses, padding, bad bytes, unknown names, limits) is refused with exactly the model's message and the document text and both depths stay as they were"
+    },
+    {
+     "id": "c3",
+     "text": "after every call the undo and redo depths equal the model's; for a call that is an undo step one undo restores the text from before it and one redo the text from after it, with an edit made while redo steps are pending clearing them; a call that is not an undo step leaves both depths as they were"
+    },
+    {
+     "id": "c4",
+     "text": "loading the saved text of the document gives the same text and empty undo and redo lists, also from a state with redo steps pending, and a text with a bad line (field, count, stray line, range, missing newline, order) is refused with the model's line message leaving document and lists as they were"
+    },
+    {
+     "id": "c5",
+     "text": "with each of the 256 byte values put after or before the command name the model's refusal is given (bad character, empty word or empty command, unknown command)"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census107_gate/doc.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-1854"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-2521",
+   "tests": [
+    "extra::FamCensusOneHundredSevenBlenderSnapToGrid",
+    "extra::FamCensusOneHundredSevenLoadCorpus"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every scripted call of the command and its setup that the declared grammar accepts succeeds, leaves the document exactly as the independent model's text says (objects, modifiers, layers, frames, strokes with points, flags, material, colour and weight, cursor, current frame) and answers the model's message with its closed-form number"
+    },
+    {
+     "id": "c2",
+     "text": "every scripted call that is refused (guards, argument near misses, padding, bad bytes, unknown names, limits) is refused with exactly the model's message and the document text and both depths stay as they were"
+    },
+    {
+     "id": "c3",
+     "text": "after every call the undo and redo depths equal the model's; for a call that is an undo step one undo restores the text from before it and one redo the text from after it, with an edit made while redo steps are pending clearing them; a call that is not an undo step leaves both depths as they were"
+    },
+    {
+     "id": "c4",
+     "text": "loading the saved text of the document gives the same text and empty undo and redo lists, also from a state with redo steps pending, and a text with a bad line (field, count, stray line, range, missing newline, order) is refused with the model's line message leaving document and lists as they were"
+    },
+    {
+     "id": "c5",
+     "text": "with each of the 256 byte values put after or before the command name the model's refusal is given (bad character, empty word or empty command, unknown command)"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census107_gate/doc.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-1855"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-2520",
+   "tests": [
+    "extra::FamCensusOneHundredSevenBlenderSnapToCursor",
+    "extra::FamCensusOneHundredSevenLoadCorpus"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every scripted call of the command and its setup that the declared grammar accepts succeeds, leaves the document exactly as the independent model's text says (objects, modifiers, layers, frames, strokes with points, flags, material, colour and weight, cursor, current frame) and answers the model's message with its closed-form number"
+    },
+    {
+     "id": "c2",
+     "text": "every scripted call that is refused (guards, argument near misses, padding, bad bytes, unknown names, limits) is refused with exactly the model's message and the document text and both depths stay as they were"
+    },
+    {
+     "id": "c3",
+     "text": "after every call the undo and redo depths equal the model's; for a call that is an undo step one undo restores the text from before it and one redo the text from after it, with an edit made while redo steps are pending clearing them; a call that is not an undo step leaves both depths as they were"
+    },
+    {
+     "id": "c4",
+     "text": "loading the saved text of the document gives the same text and empty undo and redo lists, also from a state with redo steps pending, and a text with a bad line (field, count, stray line, range, missing newline, order) is refused with the model's line message leaving document and lists as they were"
+    },
+    {
+     "id": "c5",
+     "text": "with each of the 256 byte values put after or before the command name the model's refusal is given (bad character, empty word or empty command, unknown command)"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census107_gate/doc.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-1856"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-2519",
+   "tests": [
+    "extra::FamCensusOneHundredSevenBlenderSnapCursorToSelected",
+    "extra::FamCensusOneHundredSevenLoadCorpus"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every scripted call of the command and its setup that the declared grammar accepts succeeds, leaves the document exactly as the independent model's text says (objects, modifiers, layers, frames, strokes with points, flags, material, colour and weight, cursor, current frame) and answers the model's message with its closed-form number"
+    },
+    {
+     "id": "c2",
+     "text": "every scripted call that is refused (guards, argument near misses, padding, bad bytes, unknown names, limits) is refused with exactly the model's message and the document text and both depths stay as they were"
+    },
+    {
+     "id": "c3",
+     "text": "after every call the undo and redo depths equal the model's; for a call that is an undo step one undo restores the text from before it and one redo the text from after it, with an edit made while redo steps are pending clearing them; a call that is not an undo step leaves both depths as they were"
+    },
+    {
+     "id": "c4",
+     "text": "loading the saved text of the document gives the same text and empty undo and redo lists, also from a state with redo steps pending, and a text with a bad line (field, count, stray line, range, missing newline, order) is refused with the model's line message leaving document and lists as they were"
+    },
+    {
+     "id": "c5",
+     "text": "with each of the 256 byte values put after or before the command name the model's refusal is given (bad character, empty word or empty command, unknown command)"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census107_gate/doc.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-1857"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-2523",
+   "tests": [
+    "extra::FamCensusOneHundredSevenBlenderStrokeArrange",
+    "extra::FamCensusOneHundredSevenLoadCorpus"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every scripted call of the command and its setup that the declared grammar accepts succeeds, leaves the document exactly as the independent model's text says (objects, modifiers, layers, frames, strokes with points, flags, material, colour and weight, cursor, current frame) and answers the model's message with its closed-form number"
+    },
+    {
+     "id": "c2",
+     "text": "every scripted call that is refused (guards, argument near misses, padding, bad bytes, unknown names, limits) is refused with exactly the model's message and the document text and both depths stay as they were"
+    },
+    {
+     "id": "c3",
+     "text": "after every call the undo and redo depths equal the model's; for a call that is an undo step one undo restores the text from before it and one redo the text from after it, with an edit made while redo steps are pending clearing them; a call that is not an undo step leaves both depths as they were"
+    },
+    {
+     "id": "c4",
+     "text": "loading the saved text of the document gives the same text and empty undo and redo lists, also from a state with redo steps pending, and a text with a bad line (field, count, stray line, range, missing newline, order) is refused with the model's line message leaving document and lists as they were"
+    },
+    {
+     "id": "c5",
+     "text": "with each of the 256 byte values put after or before the command name the model's refusal is given (bad character, empty word or empty command, unknown command)"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census107_gate/doc.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-1858"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-2533",
+   "tests": [
+    "extra::FamCensusOneHundredSevenBlenderStrokeMergeByDistance",
+    "extra::FamCensusOneHundredSevenLoadCorpus"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every scripted call of the command and its setup that the declared grammar accepts succeeds, leaves the document exactly as the independent model's text says (objects, modifiers, layers, frames, strokes with points, flags, material, colour and weight, cursor, current frame) and answers the model's message with its closed-form number"
+    },
+    {
+     "id": "c2",
+     "text": "every scripted call that is refused (guards, argument near misses, padding, bad bytes, unknown names, limits) is refused with exactly the model's message and the document text and both depths stay as they were"
+    },
+    {
+     "id": "c3",
+     "text": "after every call the undo and redo depths equal the model's; for a call that is an undo step one undo restores the text from before it and one redo the text from after it, with an edit made while redo steps are pending clearing them; a call that is not an undo step leaves both depths as they were"
+    },
+    {
+     "id": "c4",
+     "text": "loading the saved text of the document gives the same text and empty undo and redo lists, also from a state with redo steps pending, and a text with a bad line (field, count, stray line, range, missing newline, order) is refused with the model's line message leaving document and lists as they were"
+    },
+    {
+     "id": "c5",
+     "text": "with each of the 256 byte values put after or before the command name the model's refusal is given (bad character, empty word or empty command, unknown command)"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census107_gate/doc.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-1859"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-2541",
+   "tests": [
+    "extra::FamCensusOneHundredSevenBlenderStrokeSimplifyFixed",
+    "extra::FamCensusOneHundredSevenLoadCorpus"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every scripted call of the command and its setup that the declared grammar accepts succeeds, leaves the document exactly as the independent model's text says (objects, modifiers, layers, frames, strokes with points, flags, material, colour and weight, cursor, current frame) and answers the model's message with its closed-form number"
+    },
+    {
+     "id": "c2",
+     "text": "every scripted call that is refused (guards, argument near misses, padding, bad bytes, unknown names, limits) is refused with exactly the model's message and the document text and both depths stay as they were"
+    },
+    {
+     "id": "c3",
+     "text": "after every call the undo and redo depths equal the model's; for a call that is an undo step one undo restores the text from before it and one redo the text from after it, with an edit made while redo steps are pending clearing them; a call that is not an undo step leaves both depths as they were"
+    },
+    {
+     "id": "c4",
+     "text": "loading the saved text of the document gives the same text and empty undo and redo lists, also from a state with redo steps pending, and a text with a bad line (field, count, stray line, range, missing newline, order) is refused with the model's line message leaving document and lists as they were"
+    },
+    {
+     "id": "c5",
+     "text": "with each of the 256 byte values put after or before the command name the model's refusal is given (bad character, empty word or empty command, unknown command)"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census107_gate/doc.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-1860"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-2544",
+   "tests": [
+    "extra::FamCensusOneHundredSevenBlenderStrokeSubdivide",
+    "extra::FamCensusOneHundredSevenLoadCorpus"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every scripted call of the command and its setup that the declared grammar accepts succeeds, leaves the document exactly as the independent model's text says (objects, modifiers, layers, frames, strokes with points, flags, material, colour and weight, cursor, current frame) and answers the model's message with its closed-form number"
+    },
+    {
+     "id": "c2",
+     "text": "every scripted call that is refused (guards, argument near misses, padding, bad bytes, unknown names, limits) is refused with exactly the model's message and the document text and both depths stay as they were"
+    },
+    {
+     "id": "c3",
+     "text": "after every call the undo and redo depths equal the model's; for a call that is an undo step one undo restores the text from before it and one redo the text from after it, with an edit made while redo steps are pending clearing them; a call that is not an undo step leaves both depths as they were"
+    },
+    {
+     "id": "c4",
+     "text": "loading the saved text of the document gives the same text and empty undo and redo lists, also from a state with redo steps pending, and a text with a bad line (field, count, stray line, range, missing newline, order) is refused with the model's line message leaving document and lists as they were"
+    },
+    {
+     "id": "c5",
+     "text": "with each of the 256 byte values put after or before the command name the model's refusal is given (bad character, empty word or empty command, unknown command)"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census107_gate/doc.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-1861"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-2542",
+   "tests": [
+    "extra::FamCensusOneHundredSevenBlenderStrokeSmooth",
+    "extra::FamCensusOneHundredSevenLoadCorpus"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every scripted call of the command and its setup that the declared grammar accepts succeeds, leaves the document exactly as the independent model's text says (objects, modifiers, layers, frames, strokes with points, flags, material, colour and weight, cursor, current frame) and answers the model's message with its closed-form number"
+    },
+    {
+     "id": "c2",
+     "text": "every scripted call that is refused (guards, argument near misses, padding, bad bytes, unknown names, limits) is refused with exactly the model's message and the document text and both depths stay as they were"
+    },
+    {
+     "id": "c3",
+     "text": "after every call the undo and redo depths equal the model's; for a call that is an undo step one undo restores the text from before it and one redo the text from after it, with an edit made while redo steps are pending clearing them; a call that is not an undo step leaves both depths as they were"
+    },
+    {
+     "id": "c4",
+     "text": "loading the saved text of the document gives the same text and empty undo and redo lists, also from a state with redo steps pending, and a text with a bad line (field, count, stray line, range, missing newline, order) is refused with the model's line message leaving document and lists as they were"
+    },
+    {
+     "id": "c5",
+     "text": "with each of the 256 byte values put after or before the command name the model's refusal is given (bad character, empty word or empty command, unknown command)"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census107_gate/doc.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-1862"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-2485",
+   "tests": [
+    "extra::FamCensusOneHundredSevenBlenderMaterialSet",
+    "extra::FamCensusOneHundredSevenLoadCorpus"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every scripted call of the command and its setup that the declared grammar accepts succeeds, leaves the document exactly as the independent model's text says (objects, modifiers, layers, frames, strokes with points, flags, material, colour and weight, cursor, current frame) and answers the model's message with its closed-form number"
+    },
+    {
+     "id": "c2",
+     "text": "every scripted call that is refused (guards, argument near misses, padding, bad bytes, unknown names, limits) is refused with exactly the model's message and the document text and both depths stay as they were"
+    },
+    {
+     "id": "c3",
+     "text": "after every call the undo and redo depths equal the model's; for a call that is an undo step one undo restores the text from before it and one redo the text from after it, with an edit made while redo steps are pending clearing them; a call that is not an undo step leaves both depths as they were"
+    },
+    {
+     "id": "c4",
+     "text": "loading the saved text of the document gives the same text and empty undo and redo lists, also from a state with redo steps pending, and a text with a bad line (field, count, stray line, range, missing newline, order) is refused with the model's line message leaving document and lists as they were"
+    },
+    {
+     "id": "c5",
+     "text": "with each of the 256 byte values put after or before the command name the model's refusal is given (bad character, empty word or empty command, unknown command)"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census107_gate/doc.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-1863"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-2481",
+   "tests": [
+    "extra::FamCensusOneHundredSevenBlenderMaterialLockAll",
+    "extra::FamCensusOneHundredSevenLoadCorpus"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every scripted call of the command and its setup that the declared grammar accepts succeeds, leaves the document exactly as the independent model's text says (objects, modifiers, layers, frames, strokes with points, flags, material, colour and weight, cursor, current frame) and answers the model's message with its closed-form number"
+    },
+    {
+     "id": "c2",
+     "text": "every scripted call that is refused (guards, argument near misses, padding, bad bytes, unknown names, limits) is refused with exactly the model's message and the document text and both depths stay as they were"
+    },
+    {
+     "id": "c3",
+     "text": "after every call the undo and redo depths equal the model's; for a call that is an undo step one undo restores the text from before it and one redo the text from after it, with an edit made while redo steps are pending clearing them; a call that is not an undo step leaves both depths as they were"
+    },
+    {
+     "id": "c4",
+     "text": "loading the saved text of the document gives the same text and empty undo and redo lists, also from a state with redo steps pending, and a text with a bad line (field, count, stray line, range, missing newline, order) is refused with the model's line message leaving document and lists as they were"
+    },
+    {
+     "id": "c5",
+     "text": "with each of the 256 byte values put after or before the command name the model's refusal is given (bad character, empty word or empty command, unknown command)"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census107_gate/doc.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-1864"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-2486",
+   "tests": [
+    "extra::FamCensusOneHundredSevenBlenderMaterialUnlockAll",
+    "extra::FamCensusOneHundredSevenLoadCorpus"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every scripted call of the command and its setup that the declared grammar accepts succeeds, leaves the document exactly as the independent model's text says (objects, modifiers, layers, frames, strokes with points, flags, material, colour and weight, cursor, current frame) and answers the model's message with its closed-form number"
+    },
+    {
+     "id": "c2",
+     "text": "every scripted call that is refused (guards, argument near misses, padding, bad bytes, unknown names, limits) is refused with exactly the model's message and the document text and both depths stay as they were"
+    },
+    {
+     "id": "c3",
+     "text": "after every call the undo and redo depths equal the model's; for a call that is an undo step one undo restores the text from before it and one redo the text from after it, with an edit made while redo steps are pending clearing them; a call that is not an undo step leaves both depths as they were"
+    },
+    {
+     "id": "c4",
+     "text": "loading the saved text of the document gives the same text and empty undo and redo lists, also from a state with redo steps pending, and a text with a bad line (field, count, stray line, range, missing newline, order) is refused with the model's line message leaving document and lists as they were"
+    },
+    {
+     "id": "c5",
+     "text": "with each of the 256 byte values put after or before the command name the model's refusal is given (bad character, empty word or empty command, unknown command)"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census107_gate/doc.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-1865"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-2482",
+   "tests": [
+    "extra::FamCensusOneHundredSevenBlenderMaterialLockUnused",
+    "extra::FamCensusOneHundredSevenLoadCorpus"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every scripted call of the command and its setup that the declared grammar accepts succeeds, leaves the document exactly as the independent model's text says (objects, modifiers, layers, frames, strokes with points, flags, material, colour and weight, cursor, current frame) and answers the model's message with its closed-form number"
+    },
+    {
+     "id": "c2",
+     "text": "every scripted call that is refused (guards, argument near misses, padding, bad bytes, unknown names, limits) is refused with exactly the model's message and the document text and both depths stay as they were"
+    },
+    {
+     "id": "c3",
+     "text": "after every call the undo and redo depths equal the model's; for a call that is an undo step one undo restores the text from before it and one redo the text from after it, with an edit made while redo steps are pending clearing them; a call that is not an undo step leaves both depths as they were"
+    },
+    {
+     "id": "c4",
+     "text": "loading the saved text of the document gives the same text and empty undo and redo lists, also from a state with redo steps pending, and a text with a bad line (field, count, stray line, range, missing newline, order) is refused with the model's line message leaving document and lists as they were"
+    },
+    {
+     "id": "c5",
+     "text": "with each of the 256 byte values put after or before the command name the model's refusal is given (bad character, empty word or empty command, unknown command)"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census107_gate/doc.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-1866"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-2479",
+   "tests": [
+    "extra::FamCensusOneHundredSevenBlenderMaterialHide",
+    "extra::FamCensusOneHundredSevenLoadCorpus"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every scripted call of the command and its setup that the declared grammar accepts succeeds, leaves the document exactly as the independent model's text says (objects, modifiers, layers, frames, strokes with points, flags, material, colour and weight, cursor, current frame) and answers the model's message with its closed-form number"
+    },
+    {
+     "id": "c2",
+     "text": "every scripted call that is refused (guards, argument near misses, padding, bad bytes, unknown names, limits) is refused with exactly the model's message and the document text and both depths stay as they were"
+    },
+    {
+     "id": "c3",
+     "text": "after every call the undo and redo depths equal the model's; for a call that is an undo step one undo restores the text from before it and one redo the text from after it, with an edit made while redo steps are pending clearing them; a call that is not an undo step leaves both depths as they were"
+    },
+    {
+     "id": "c4",
+     "text": "loading the saved text of the document gives the same text and empty undo and redo lists, also from a state with redo steps pending, and a text with a bad line (field, count, stray line, range, missing newline, order) is refused with the model's line message leaving document and lists as they were"
+    },
+    {
+     "id": "c5",
+     "text": "with each of the 256 byte values put after or before the command name the model's refusal is given (bad character, empty word or empty command, unknown command)"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census107_gate/doc.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-1867"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-2483",
+   "tests": [
+    "extra::FamCensusOneHundredSevenBlenderMaterialReveal",
+    "extra::FamCensusOneHundredSevenLoadCorpus"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every scripted call of the command and its setup that the declared grammar accepts succeeds, leaves the document exactly as the independent model's text says (objects, modifiers, layers, frames, strokes with points, flags, material, colour and weight, cursor, current frame) and answers the model's message with its closed-form number"
+    },
+    {
+     "id": "c2",
+     "text": "every scripted call that is refused (guards, argument near misses, padding, bad bytes, unknown names, limits) is refused with exactly the model's message and the document text and both depths stay as they were"
+    },
+    {
+     "id": "c3",
+     "text": "after every call the undo and redo depths equal the model's; for a call that is an undo step one undo restores the text from before it and one redo the text from after it, with an edit made while redo steps are pending clearing them; a call that is not an undo step leaves both depths as they were"
+    },
+    {
+     "id": "c4",
+     "text": "loading the saved text of the document gives the same text and empty undo and redo lists, also from a state with redo steps pending, and a text with a bad line (field, count, stray line, range, missing newline, order) is refused with the model's line message leaving document and lists as they were"
+    },
+    {
+     "id": "c5",
+     "text": "with each of the 256 byte values put after or before the command name the model's refusal is given (bad character, empty word or empty command, unknown command)"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census107_gate/doc.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-1868"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-2480",
+   "tests": [
+    "extra::FamCensusOneHundredSevenBlenderMaterialIsolate",
+    "extra::FamCensusOneHundredSevenLoadCorpus"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every scripted call of the command and its setup that the declared grammar accepts succeeds, leaves the document exactly as the independent model's text says (objects, modifiers, layers, frames, strokes with points, flags, material, colour and weight, cursor, current frame) and answers the model's message with its closed-form number"
+    },
+    {
+     "id": "c2",
+     "text": "every scripted call that is refused (guards, argument near misses, padding, bad bytes, unknown names, limits) is refused with exactly the model's message and the document text and both depths stay as they were"
+    },
+    {
+     "id": "c3",
+     "text": "after every call the undo and redo depths equal the model's; for a call that is an undo step one undo restores the text from before it and one redo the text from after it, with an edit made while redo steps are pending clearing them; a call that is not an undo step leaves both depths as they were"
+    },
+    {
+     "id": "c4",
+     "text": "loading the saved text of the document gives the same text and empty undo and redo lists, also from a state with redo steps pending, and a text with a bad line (field, count, stray line, range, missing newline, order) is refused with the model's line message leaving document and lists as they were"
+    },
+    {
+     "id": "c5",
+     "text": "with each of the 256 byte values put after or before the command name the model's refusal is given (bad character, empty word or empty command, unknown command)"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census107_gate/doc.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-1869"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-2484",
+   "tests": [
+    "extra::FamCensusOneHundredSevenBlenderMaterialSelect",
+    "extra::FamCensusOneHundredSevenLoadCorpus"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every scripted call of the command and its setup that the declared grammar accepts succeeds, leaves the document exactly as the independent model's text says (objects, modifiers, layers, frames, strokes with points, flags, material, colour and weight, cursor, current frame) and answers the model's message with its closed-form number"
+    },
+    {
+     "id": "c2",
+     "text": "every scripted call that is refused (guards, argument near misses, padding, bad bytes, unknown names, limits) is refused with exactly the model's message and the document text and both depths stay as they were"
+    },
+    {
+     "id": "c3",
+     "text": "after every call the undo and redo depths equal the model's; for a call that is an undo step one undo restores the text from before it and one redo the text from after it, with an edit made while redo steps are pending clearing them; a call that is not an undo step leaves both depths as they were"
+    },
+    {
+     "id": "c4",
+     "text": "loading the saved text of the document gives the same text and empty undo and redo lists, also from a state with redo steps pending, and a text with a bad line (field, count, stray line, range, missing newline, order) is refused with the model's line message leaving document and lists as they were"
+    },
+    {
+     "id": "c5",
+     "text": "with each of the 256 byte values put after or before the command name the model's refusal is given (bad character, empty word or empty command, unknown command)"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census107_gate/doc.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-1870"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-2553",
+   "tests": [
+    "extra::FamCensusOneHundredSevenBlenderVertexColorSet",
+    "extra::FamCensusOneHundredSevenLoadCorpus"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every scripted call of the command and its setup that the declared grammar accepts succeeds, leaves the document exactly as the independent model's text says (objects, modifiers, layers, frames, strokes with points, flags, material, colour and weight, cursor, current frame) and answers the model's message with its closed-form number"
+    },
+    {
+     "id": "c2",
+     "text": "every scripted call that is refused (guards, argument near misses, padding, bad bytes, unknown names, limits) is refused with exactly the model's message and the document text and both depths stay as they were"
+    },
+    {
+     "id": "c3",
+     "text": "after every call the undo and redo depths equal the model's; for a call that is an undo step one undo restores the text from before it and one redo the text from after it, with an edit made while redo steps are pending clearing them; a call that is not an undo step leaves both depths as they were"
+    },
+    {
+     "id": "c4",
+     "text": "loading the saved text of the document gives the same text and empty undo and redo lists, also from a state with redo steps pending, and a text with a bad line (field, count, stray line, range, missing newline, order) is refused with the model's line message leaving document and lists as they were"
+    },
+    {
+     "id": "c5",
+     "text": "with each of the 256 byte values put after or before the command name the model's refusal is given (bad character, empty word or empty command, unknown command)"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census107_gate/doc.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-1871"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-2551",
+   "tests": [
+    "extra::FamCensusOneHundredSevenBlenderVertexColorInvert",
+    "extra::FamCensusOneHundredSevenLoadCorpus"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every scripted call of the command and its setup that the declared grammar accepts succeeds, leaves the document exactly as the independent model's text says (objects, modifiers, layers, frames, strokes with points, flags, material, colour and weight, cursor, current frame) and answers the model's message with its closed-form number"
+    },
+    {
+     "id": "c2",
+     "text": "every scripted call that is refused (guards, argument near misses, padding, bad bytes, unknown names, limits) is refused with exactly the model's message and the document text and both depths stay as they were"
+    },
+    {
+     "id": "c3",
+     "text": "after every call the undo and redo depths equal the model's; for a call that is an undo step one undo restores the text from before it and one redo the text from after it, with an edit made while redo steps are pending clearing them; a call that is not an undo step leaves both depths as they were"
+    },
+    {
+     "id": "c4",
+     "text": "loading the saved text of the document gives the same text and empty undo and redo lists, also from a state with redo steps pending, and a text with a bad line (field, count, stray line, range, missing newline, order) is refused with the model's line message leaving document and lists as they were"
+    },
+    {
+     "id": "c5",
+     "text": "with each of the 256 byte values put after or before the command name the model's refusal is given (bad character, empty word or empty command, unknown command)"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census107_gate/doc.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-1872"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-2554",
+   "tests": [
+    "extra::FamCensusOneHundredSevenBlenderVertexGroupAssign",
+    "extra::FamCensusOneHundredSevenLoadCorpus"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every scripted call of the command and its setup that the declared grammar accepts succeeds, leaves the document exactly as the independent model's text says (objects, modifiers, layers, frames, strokes with points, flags, material, colour and weight, cursor, current frame) and answers the model's message with its closed-form number"
+    },
+    {
+     "id": "c2",
+     "text": "every scripted call that is refused (guards, argument near misses, padding, bad bytes, unknown names, limits) is refused with exactly the model's message and the document text and both depths stay as they were"
+    },
+    {
+     "id": "c3",
+     "text": "after every call the undo and redo depths equal the model's; for a call that is an undo step one undo restores the text from before it and one redo the text from after it, with an edit made while redo steps are pending clearing them; a call that is not an undo step leaves both depths as they were"
+    },
+    {
+     "id": "c4",
+     "text": "loading the saved text of the document gives the same text and empty undo and redo lists, also from a state with redo steps pending, and a text with a bad line (field, count, stray line, range, missing newline, order) is refused with the model's line message leaving document and lists as they were"
+    },
+    {
+     "id": "c5",
+     "text": "with each of the 256 byte values put after or before the command name the model's refusal is given (bad character, empty word or empty command, unknown command)"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census107_gate/doc.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-1873"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-2556",
+   "tests": [
+    "extra::FamCensusOneHundredSevenBlenderVertexGroupInvert",
+    "extra::FamCensusOneHundredSevenLoadCorpus"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every scripted call of the command and its setup that the declared grammar accepts succeeds, leaves the document exactly as the independent model's text says (objects, modifiers, layers, frames, strokes with points, flags, material, colour and weight, cursor, current frame) and answers the model's message with its closed-form number"
+    },
+    {
+     "id": "c2",
+     "text": "every scripted call that is refused (guards, argument near misses, padding, bad bytes, unknown names, limits) is refused with exactly the model's message and the document text and both depths stay as they were"
+    },
+    {
+     "id": "c3",
+     "text": "after every call the undo and redo depths equal the model's; for a call that is an undo step one undo restores the text from before it and one redo the text from after it, with an edit made while redo steps are pending clearing them; a call that is not an undo step leaves both depths as they were"
+    },
+    {
+     "id": "c4",
+     "text": "loading the saved text of the document gives the same text and empty undo and redo lists, also from a state with redo steps pending, and a text with a bad line (field, count, stray line, range, missing newline, order) is refused with the model's line message leaving document and lists as they were"
+    },
+    {
+     "id": "c5",
+     "text": "with each of the 256 byte values put after or before the command name the model's refusal is given (bad character, empty word or empty command, unknown command)"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census107_gate/doc.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-1874"
+   ]
+  }
+ ]
+}
