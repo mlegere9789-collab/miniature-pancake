@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/sketchup_parameter_settings_censusonehundredfortyeight.h",
+"line": 35,
+"original": "ms::MkSwitch(\"paint.fill_adjacent\", false),",
+"mutated": "ms::MkSwitch(\"paint.fill_adjacent\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/sketchup_parameter_settings_censusonehundredfortyeight.h",
+"line": 35,
+"original": "ms::MkSwitch(\"paint.fill_adjacent\", false),",
+"mutated": "ms::MkSwitch(\"paint.fill_adjacentx\", false),",
+"status": "killed",
+"round": "key renamed"
+}
+]

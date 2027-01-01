@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/sketchup_parameter_settings_censusonehundredfortyeight.h",
+"line": 38,
+"original": "ms::MkSwitch(\"eraser.hide_instead\", false),",
+"mutated": "ms::MkSwitch(\"eraser.hide_instead\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/sketchup_parameter_settings_censusonehundredfortyeight.h",
+"line": 38,
+"original": "ms::MkSwitch(\"eraser.hide_instead\", false),",
+"mutated": "ms::MkSwitch(\"eraser.hide_insteadx\", false),",
+"status": "killed",
+"round": "key renamed"
+}
+]

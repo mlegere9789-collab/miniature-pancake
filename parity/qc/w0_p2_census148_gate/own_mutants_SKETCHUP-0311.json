@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/sketchup_parameter_settings_censusonehundredfortyeight.h",
+"line": 61,
+"original": "ms::MkText(\"components.search_text\", \"\", 128, true),",
+"mutated": "ms::MkText(\"components.search_text\", \"X\", 128, true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/sketchup_parameter_settings_censusonehundredfortyeight.h",
+"line": 61,
+"original": "ms::MkText(\"components.search_text\", \"\", 128, true),",
+"mutated": "ms::MkText(\"components.search_textx\", \"\", 128, true),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/sketchup_parameter_settings_censusonehundredfortyeight.h",
+"line": 61,
+"original": "ms::MkText(\"components.search_text\", \"\", 128, true),",
+"mutated": "ms::MkText(\"components.search_text\", \"\", 129, true),",
+"status": "killed",
+"round": "text length limit raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/sketchup_parameter_settings_censusonehundredfortyeight.h",
+"line": 61,
+"original": "ms::MkText(\"components.search_text\", \"\", 128, true),",
+"mutated": "ms::MkText(\"components.search_text\", \"\", 127, true),",
+"status": "killed",
+"round": "text length limit lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/sketchup_parameter_settings_censusonehundredfortyeight.h",
+"line": 61,
+"original": "ms::MkText(\"components.search_text\", \"\", 128, true),",
+"mutated": "ms::MkText(\"components.search_text\", \"\", 128, false),",
+"status": "killed",
+"round": "empty text flag flipped"
+}
+]

@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/sketchup_parameter_settings_censusonehundredfortyeight.h",
+"line": 68,
+"original": "ms::MkSwitch(\"layout.tab_cycles_overlapping\", true),",
+"mutated": "ms::MkSwitch(\"layout.tab_cycles_overlapping\", false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/sketchup_parameter_settings_censusonehundredfortyeight.h",
+"line": 68,
+"original": "ms::MkSwitch(\"layout.tab_cycles_overlapping\", true),",
+"mutated": "ms::MkSwitch(\"layout.tab_cycles_overlappingx\", true),",
+"status": "killed",
+"round": "key renamed"
+}
+]
