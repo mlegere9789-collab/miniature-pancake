@@ -1,0 +1,430 @@
+{
+ "D8-AUTOCAD-CENSUS-1025": {
+  "cases": 37,
+  "clauses": [
+   "c1",
+   "c2",
+   "c3",
+   "c4",
+   "c5"
+  ],
+  "test": "FamCensusOneHundredTwelveMtextParagraphCode"
+ },
+ "D8-AUTOCAD-CENSUS-1026": {
+  "cases": 34,
+  "clauses": [
+   "c1",
+   "c2",
+   "c3",
+   "c4",
+   "c5"
+  ],
+  "test": "FamCensusOneHundredTwelveMtextUnderlineCode"
+ },
+ "D8-AUTOCAD-CENSUS-1027": {
+  "cases": 34,
+  "clauses": [
+   "c1",
+   "c2",
+   "c3",
+   "c4",
+   "c5"
+  ],
+  "test": "FamCensusOneHundredTwelveMtextOverlineCode"
+ },
+ "D8-AUTOCAD-CENSUS-1028": {
+  "cases": 34,
+  "clauses": [
+   "c1",
+   "c2",
+   "c3",
+   "c4",
+   "c5"
+  ],
+  "test": "FamCensusOneHundredTwelveMtextStrikeCode"
+ },
+ "D8-AUTOCAD-CENSUS-1029": {
+  "cases": 43,
+  "clauses": [
+   "c1",
+   "c2",
+   "c3",
+   "c4",
+   "c5"
+  ],
+  "test": "FamCensusOneHundredTwelveMtextFontCode"
+ },
+ "D8-AUTOCAD-CENSUS-1030": {
+  "cases": 64,
+  "clauses": [
+   "c1",
+   "c2",
+   "c3",
+   "c4",
+   "c5"
+  ],
+  "test": "FamCensusOneHundredTwelveMtextHeightCode"
+ },
+ "D8-AUTOCAD-CENSUS-1031": {
+  "cases": 64,
+  "clauses": [
+   "c1",
+   "c2",
+   "c3",
+   "c4",
+   "c5"
+  ],
+  "test": "FamCensusOneHundredTwelveMtextWidthCode"
+ },
+ "D8-AUTOCAD-CENSUS-1033": {
+  "cases": 52,
+  "clauses": [
+   "c1",
+   "c2",
+   "c3",
+   "c4",
+   "c5"
+  ],
+  "test": "FamCensusOneHundredTwelveMtextTrackingCode"
+ },
+ "D8-AUTOCAD-CENSUS-1034": {
+  "cases": 39,
+  "clauses": [
+   "c1",
+   "c2",
+   "c3",
+   "c4",
+   "c5"
+  ],
+  "test": "FamCensusOneHundredTwelveMtextAlignCode"
+ },
+ "D8-AUTOCAD-CENSUS-1035": {
+  "cases": 56,
+  "clauses": [
+   "c1",
+   "c2",
+   "c3",
+   "c4",
+   "c5"
+  ],
+  "test": "FamCensusOneHundredTwelveMtextColourCode"
+ },
+ "D8-AUTOCAD-CENSUS-1036": {
+  "cases": 41,
+  "clauses": [
+   "c1",
+   "c2",
+   "c3"
+  ],
+  "test": "FamCensusOneHundredTwelveUnicodeEscape"
+ },
+ "D8-AUTOCAD-CENSUS-1037": {
+  "cases": 27,
+  "clauses": [
+   "c1",
+   "c2",
+   "c3"
+  ],
+  "test": "FamCensusOneHundredTwelvePercentDegree"
+ },
+ "D8-AUTOCAD-CENSUS-1038": {
+  "cases": 27,
+  "clauses": [
+   "c1",
+   "c2",
+   "c3"
+  ],
+  "test": "FamCensusOneHundredTwelvePercentPlusMinus"
+ },
+ "D8-AUTOCAD-CENSUS-1039": {
+  "cases": 27,
+  "clauses": [
+   "c1",
+   "c2",
+   "c3"
+  ],
+  "test": "FamCensusOneHundredTwelvePercentDiameter"
+ },
+ "D8-AUTOCAD-CENSUS-1040": {
+  "cases": 24,
+  "clauses": [
+   "c1",
+   "c2",
+   "c3"
+  ],
+  "test": "FamCensusOneHundredTwelvePercentOverline"
+ },
+ "D8-AUTOCAD-CENSUS-1041": {
+  "cases": 24,
+  "clauses": [
+   "c1",
+   "c2",
+   "c3"
+  ],
+  "test": "FamCensusOneHundredTwelvePercentUnderline"
+ },
+ "D8-AUTOCAD-CENSUS-1127": {
+  "cases": 91,
+  "clauses": [
+   "c1",
+   "c2",
+   "c3",
+   "c4",
+   "c5",
+   "c6"
+  ],
+  "test": "FamCensusOneHundredTwelveLinetypeBorder"
+ },
+ "D8-AUTOCAD-CENSUS-1128": {
+  "cases": 57,
+  "clauses": [
+   "c1",
+   "c2",
+   "c3",
+   "c4",
+   "c5",
+   "c6"
+  ],
+  "test": "FamCensusOneHundredTwelveLinetypeBorder2"
+ },
+ "D8-AUTOCAD-CENSUS-1129": {
+  "cases": 57,
+  "clauses": [
+   "c1",
+   "c2",
+   "c3",
+   "c4",
+   "c5",
+   "c6"
+  ],
+  "test": "FamCensusOneHundredTwelveLinetypeBorderx2"
+ },
+ "D8-AUTOCAD-CENSUS-1130": {
+  "cases": 57,
+  "clauses": [
+   "c1",
+   "c2",
+   "c3",
+   "c4",
+   "c5",
+   "c6"
+  ],
+  "test": "FamCensusOneHundredTwelveLinetypeCenter2"
+ },
+ "D8-AUTOCAD-CENSUS-1131": {
+  "cases": 57,
+  "clauses": [
+   "c1",
+   "c2",
+   "c3",
+   "c4",
+   "c5",
+   "c6"
+  ],
+  "test": "FamCensusOneHundredTwelveLinetypeCenterx2"
+ },
+ "D8-AUTOCAD-CENSUS-1132": {
+  "cases": 60,
+  "clauses": [
+   "c1",
+   "c2",
+   "c3",
+   "c4",
+   "c5",
+   "c6"
+  ],
+  "test": "FamCensusOneHundredTwelveLinetypeDashdot"
+ },
+ "D8-AUTOCAD-CENSUS-1133": {
+  "cases": 57,
+  "clauses": [
+   "c1",
+   "c2",
+   "c3",
+   "c4",
+   "c5",
+   "c6"
+  ],
+  "test": "FamCensusOneHundredTwelveLinetypeDashdot2"
+ },
+ "D8-AUTOCAD-CENSUS-1134": {
+  "cases": 57,
+  "clauses": [
+   "c1",
+   "c2",
+   "c3",
+   "c4",
+   "c5",
+   "c6"
+  ],
+  "test": "FamCensusOneHundredTwelveLinetypeDashdotx2"
+ },
+ "D8-AUTOCAD-CENSUS-1135": {
+  "cases": 60,
+  "clauses": [
+   "c1",
+   "c2",
+   "c3",
+   "c4",
+   "c5",
+   "c6"
+  ],
+  "test": "FamCensusOneHundredTwelveLinetypeDashed"
+ },
+ "D8-AUTOCAD-CENSUS-1136": {
+  "cases": 57,
+  "clauses": [
+   "c1",
+   "c2",
+   "c3",
+   "c4",
+   "c5",
+   "c6"
+  ],
+  "test": "FamCensusOneHundredTwelveLinetypeDashed2"
+ },
+ "D8-AUTOCAD-CENSUS-1137": {
+  "cases": 57,
+  "clauses": [
+   "c1",
+   "c2",
+   "c3",
+   "c4",
+   "c5",
+   "c6"
+  ],
+  "test": "FamCensusOneHundredTwelveLinetypeDashedx2"
+ },
+ "D8-AUTOCAD-CENSUS-1138": {
+  "cases": 57,
+  "clauses": [
+   "c1",
+   "c2",
+   "c3",
+   "c4",
+   "c5",
+   "c6"
+  ],
+  "test": "FamCensusOneHundredTwelveLinetypeDivide2"
+ },
+ "D8-AUTOCAD-CENSUS-1139": {
+  "cases": 57,
+  "clauses": [
+   "c1",
+   "c2",
+   "c3",
+   "c4",
+   "c5",
+   "c6"
+  ],
+  "test": "FamCensusOneHundredTwelveLinetypeDividex2"
+ },
+ "D8-AUTOCAD-CENSUS-1140": {
+  "cases": 60,
+  "clauses": [
+   "c1",
+   "c2",
+   "c3",
+   "c4",
+   "c5",
+   "c6"
+  ],
+  "test": "FamCensusOneHundredTwelveLinetypeDot"
+ },
+ "D8-AUTOCAD-CENSUS-1141": {
+  "cases": 57,
+  "clauses": [
+   "c1",
+   "c2",
+   "c3",
+   "c4",
+   "c5",
+   "c6"
+  ],
+  "test": "FamCensusOneHundredTwelveLinetypeDot2"
+ },
+ "D8-AUTOCAD-CENSUS-1142": {
+  "cases": 57,
+  "clauses": [
+   "c1",
+   "c2",
+   "c3",
+   "c4",
+   "c5",
+   "c6"
+  ],
+  "test": "FamCensusOneHundredTwelveLinetypeDotx2"
+ },
+ "D8-AUTOCAD-CENSUS-1143": {
+  "cases": 60,
+  "clauses": [
+   "c1",
+   "c2",
+   "c3",
+   "c4",
+   "c5",
+   "c6"
+  ],
+  "test": "FamCensusOneHundredTwelveLinetypeHidden"
+ },
+ "D8-AUTOCAD-CENSUS-1144": {
+  "cases": 57,
+  "clauses": [
+   "c1",
+   "c2",
+   "c3",
+   "c4",
+   "c5",
+   "c6"
+  ],
+  "test": "FamCensusOneHundredTwelveLinetypeHidden2"
+ },
+ "D8-AUTOCAD-CENSUS-1145": {
+  "cases": 57,
+  "clauses": [
+   "c1",
+   "c2",
+   "c3",
+   "c4",
+   "c5",
+   "c6"
+  ],
+  "test": "FamCensusOneHundredTwelveLinetypeHiddenx2"
+ },
+ "D8-AUTOCAD-CENSUS-1146": {
+  "cases": 60,
+  "clauses": [
+   "c1",
+   "c2",
+   "c3",
+   "c4",
+   "c5",
+   "c6"
+  ],
+  "test": "FamCensusOneHundredTwelveLinetypePhantom"
+ },
+ "D8-AUTOCAD-CENSUS-1147": {
+  "cases": 57,
+  "clauses": [
+   "c1",
+   "c2",
+   "c3",
+   "c4",
+   "c5",
+   "c6"
+  ],
+  "test": "FamCensusOneHundredTwelveLinetypePhantom2"
+ },
+ "D8-AUTOCAD-CENSUS-1148": {
+  "cases": 57,
+  "clauses": [
+   "c1",
+   "c2",
+   "c3",
+   "c4",
+   "c5",
+   "c6"
+  ],
+  "test": "FamCensusOneHundredTwelveLinetypePhantomx2"
+ }
+}
