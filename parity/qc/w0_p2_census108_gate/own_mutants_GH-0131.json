@@ -81,7 +81,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/measurement_settings_censusonehundredeight.h",
-"line": 165,
+"line": 163,
 "original": "values_[sp->key] = canon;",
 "mutated": "if (values_[sp->key] == sp->def) values_[sp->key] = canon;",
 "status": "killed",
@@ -89,7 +89,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/measurement_settings_censusonehundredeight.h",
-"line": 165,
+"line": 163,
 "original": "values_[sp->key] = canon;",
 "mutated": "if (canon != sp->def) values_[sp->key] = canon;",
 "status": "killed",

@@ -1,7 +1,7 @@
 [
 {
 "file": "dino8-kernel/include/dino8/kernel/measurement_settings_censusonehundredeight.h",
-"line": 72,
+"line": 71,
 "original": "ms::MkReal(\"foundation.eccentricity_mm\", 0, -10000, 10000, false),",
 "mutated": "ms::MkReal(\"foundation.eccentricity_mm\", 0.5, -10000, 10000, false),",
 "status": "killed",
@@ -9,7 +9,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/measurement_settings_censusonehundredeight.h",
-"line": 72,
+"line": 71,
 "original": "ms::MkReal(\"foundation.eccentricity_mm\", 0, -10000, 10000, false),",
 "mutated": "ms::MkReal(\"foundation.eccentricity_mmx\", 0, -10000, 10000, false),",
 "status": "killed",
@@ -17,7 +17,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/measurement_settings_censusonehundredeight.h",
-"line": 72,
+"line": 71,
 "original": "ms::MkReal(\"foundation.eccentricity_mm\", 0, -10000, 10000, false),",
 "mutated": "ms::MkReal(\"foundation.eccentricity_mm\", 0, -9999.5, 10000, false),",
 "status": "killed",
@@ -25,7 +25,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/measurement_settings_censusonehundredeight.h",
-"line": 72,
+"line": 71,
 "original": "ms::MkReal(\"foundation.eccentricity_mm\", 0, -10000, 10000, false),",
 "mutated": "ms::MkReal(\"foundation.eccentricity_mm\", 0, -10000.5, 10000, false),",
 "status": "killed",
@@ -33,7 +33,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/measurement_settings_censusonehundredeight.h",
-"line": 72,
+"line": 71,
 "original": "ms::MkReal(\"foundation.eccentricity_mm\", 0, -10000, 10000, false),",
 "mutated": "ms::MkReal(\"foundation.eccentricity_mm\", 0, -10000, 10010.0, false),",
 "status": "killed",
@@ -41,7 +41,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/measurement_settings_censusonehundredeight.h",
-"line": 72,
+"line": 71,
 "original": "ms::MkReal(\"foundation.eccentricity_mm\", 0, -10000, 10000, false),",
 "mutated": "ms::MkReal(\"foundation.eccentricity_mm\", 0, -10000, 9990.0, false),",
 "status": "killed",
@@ -49,7 +49,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/measurement_settings_censusonehundredeight.h",
-"line": 72,
+"line": 71,
 "original": "ms::MkReal(\"foundation.eccentricity_mm\", 0, -10000, 10000, false),",
 "mutated": "ms::MkReal(\"foundation.eccentricity_mm\", 0, -10000, 10000, true),",
 "status": "killed",
@@ -81,7 +81,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/measurement_settings_censusonehundredeight.h",
-"line": 165,
+"line": 163,
 "original": "values_[sp->key] = canon;",
 "mutated": "if (values_[sp->key] == sp->def) values_[sp->key] = canon;",
 "status": "killed",
@@ -89,7 +89,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/measurement_settings_censusonehundredeight.h",
-"line": 165,
+"line": 163,
 "original": "values_[sp->key] = canon;",
 "mutated": "if (canon != sp->def) values_[sp->key] = canon;",
 "status": "killed",
