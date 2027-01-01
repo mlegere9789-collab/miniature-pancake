@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_parameter_settings_censusonehundredfortyfive.h",
+"line": 43,
+"original": "ms::MkSwitch(\"viewlayer.pass_cryptomatte_asset\", false),",
+"mutated": "ms::MkSwitch(\"viewlayer.pass_cryptomatte_asset\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_parameter_settings_censusonehundredfortyfive.h",
+"line": 43,
+"original": "ms::MkSwitch(\"viewlayer.pass_cryptomatte_asset\", false),",
+"mutated": "ms::MkSwitch(\"viewlayer.pass_cryptomatte_assetx\", false),",
+"status": "killed",
+"round": "key renamed"
+}
+]

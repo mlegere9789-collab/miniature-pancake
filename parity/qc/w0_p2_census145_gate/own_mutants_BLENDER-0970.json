@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_parameter_settings_censusonehundredfortyfive.h",
+"line": 52,
+"original": "ms::MkSwitch(\"object.instance_collection\", false),",
+"mutated": "ms::MkSwitch(\"object.instance_collection\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_parameter_settings_censusonehundredfortyfive.h",
+"line": 52,
+"original": "ms::MkSwitch(\"object.instance_collection\", false),",
+"mutated": "ms::MkSwitch(\"object.instance_collectionx\", false),",
+"status": "killed",
+"round": "key renamed"
+}
+]

@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_parameter_settings_censusonehundredfortyfive.h",
+"line": 48,
+"original": "ms::MkChoice(\"object.rotation_mode\", {\"xyz\", \"xzy\", \"yxz\", \"yzx\", \"zxy\", \"zyx\", \"quaternion\", \"axis_angle\"}, \"xyz\"),",
+"mutated": "ms::MkChoice(\"object.rotation_mode\", {\"xyz\", \"xzy\", \"yxz\", \"yzx\", \"zxy\", \"zyx\", \"quaternion\", \"axis_angle\"}, \"xzy\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_parameter_settings_censusonehundredfortyfive.h",
+"line": 48,
+"original": "ms::MkChoice(\"object.rotation_mode\", {\"xyz\", \"xzy\", \"yxz\", \"yzx\", \"zxy\", \"zyx\", \"quaternion\", \"axis_angle\"}, \"xyz\"),",
+"mutated": "ms::MkChoice(\"object.rotation_modex\", {\"xyz\", \"xzy\", \"yxz\", \"yzx\", \"zxy\", \"zyx\", \"quaternion\", \"axis_angle\"}, \"xyz\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_parameter_settings_censusonehundredfortyfive.h",
+"line": 48,
+"original": "ms::MkChoice(\"object.rotation_mode\", {\"xyz\", \"xzy\", \"yxz\", \"yzx\", \"zxy\", \"zyx\", \"quaternion\", \"axis_angle\"}, \"xyz\"),",
+"mutated": "ms::MkChoice(\"object.rotation_mode\", {\"xyzz\", \"xzy\", \"yxz\", \"yzx\", \"zxy\", \"zyx\", \"quaternion\", \"axis_angle\"}, \"xyz\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_parameter_settings_censusonehundredfortyfive.h",
+"line": 48,
+"original": "ms::MkChoice(\"object.rotation_mode\", {\"xyz\", \"xzy\", \"yxz\", \"yzx\", \"zxy\", \"zyx\", \"quaternion\", \"axis_angle\"}, \"xyz\"),",
+"mutated": "ms::MkChoice(\"object.rotation_mode\", {\"xyz\", \"xzy\", \"yxz\", \"yzx\", \"zxy\", \"zyx\", \"quaternion\"}, \"xyz\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_parameter_settings_censusonehundredfortyfive.h",
+"line": 48,
+"original": "ms::MkChoice(\"object.rotation_mode\", {\"xyz\", \"xzy\", \"yxz\", \"yzx\", \"zxy\", \"zyx\", \"quaternion\", \"axis_angle\"}, \"xyz\"),",
+"mutated": "ms::MkChoice(\"object.rotation_mode\", {\"xyz\", \"xzy\", \"yxz\", \"yzx\", \"zxy\", \"zyx\", \"quaternion\", \"axis_angle\", \"zz\"}, \"xyz\"),",
+"status": "killed",
+"round": "word added"
+}
+]
