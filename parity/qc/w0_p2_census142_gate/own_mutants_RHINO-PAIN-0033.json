@@ -78,5 +78,77 @@
 "mutated": "std::snprintf(b, sizeof b, \"%.17g\", v);",
 "status": "killed",
 "round": "real text precision raised far"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+"line": 242,
+"original": "if (v < sp.lo || (sp.lo_excl && v == sp.lo) || v > sp.hi) { msg = sp.key + \": outside the allowed range\"; return false; }",
+"mutated": "if (v < sp.lo || (sp.lo_excl && v == sp.lo) || v > sp.hi * (1 + 1e-12)) { msg = sp.key + \": outside the allowed range\"; return false; }",
+"status": "killed",
+"round": "real upper compare loosened by a relative 1e-12"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+"line": 242,
+"original": "if (v < sp.lo || (sp.lo_excl && v == sp.lo) || v > sp.hi) { msg = sp.key + \": outside the allowed range\"; return false; }",
+"mutated": "if (v < sp.lo || (sp.lo_excl && v <= sp.lo + 1e-15) || v > sp.hi) { msg = sp.key + \": outside the allowed range\"; return false; }",
+"status": "killed",
+"round": "real exclusive lower bound also refuses up to lo + 1e-15"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+"line": 242,
+"original": "if (v < sp.lo || (sp.lo_excl && v == sp.lo) || v > sp.hi) { msg = sp.key + \": outside the allowed range\"; return false; }",
+"mutated": "if (v < sp.lo || (sp.lo_excl && v <= sp.lo + 1e-300) || v > sp.hi) { msg = sp.key + \": outside the allowed range\"; return false; }",
+"status": "killed",
+"round": "real exclusive lower bound also refuses up to lo + 1e-300"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+"line": 242,
+"original": "if (v < sp.lo || (sp.lo_excl && v == sp.lo) || v > sp.hi) { msg = sp.key + \": outside the allowed range\"; return false; }",
+"mutated": "if (v < sp.lo || (sp.lo_excl && v == sp.lo) || v > sp.hi * (1 - 1e-12)) { msg = sp.key + \": outside the allowed range\"; return false; }",
+"status": "killed",
+"round": "real upper compare tightened by a relative 1e-12"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/rhino_limit_settings_censusonehundredfortytwo.h",
+"line": 35,
+"original": "ms::MkReal(\"tolerance.working_mm\", 0.001, 0, 1000, true),",
+"mutated": "ms::MkReal(\"tolerance.working_mm\", 0.001, 5e-324, 1000.0, true),",
+"status": "killed",
+"round": "registry lower bound one double up"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/rhino_limit_settings_censusonehundredfortytwo.h",
+"line": 35,
+"original": "ms::MkReal(\"tolerance.working_mm\", 0.001, 0, 1000, true),",
+"mutated": "ms::MkReal(\"tolerance.working_mm\", 0.001, -5e-324, 1000.0, true),",
+"status": "killed",
+"round": "registry lower bound one double down"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/rhino_limit_settings_censusonehundredfortytwo.h",
+"line": 35,
+"original": "ms::MkReal(\"tolerance.working_mm\", 0.001, 0, 1000, true),",
+"mutated": "ms::MkReal(\"tolerance.working_mm\", 0.001, 0.0, 1000.0000000000001, true),",
+"status": "killed",
+"round": "registry upper bound one double up"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/rhino_limit_settings_censusonehundredfortytwo.h",
+"line": 35,
+"original": "ms::MkReal(\"tolerance.working_mm\", 0.001, 0, 1000, true),",
+"mutated": "ms::MkReal(\"tolerance.working_mm\", 0.001, 0.0, 999.9999999999999, true),",
+"status": "killed",
+"round": "registry upper bound one double down"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/rhino_limit_settings_censusonehundredfortytwo.h",
+"line": 35,
+"original": "ms::MkReal(\"tolerance.working_mm\", 0.001, 0, 1000, true),",
+"mutated": "ms::MkReal(\"tolerance.working_mm\", 0.001, 0, 1000.0000000010001, true),",
+"status": "killed",
+"round": "registry upper bound raised by a relative 1e-12"
 }
 ]

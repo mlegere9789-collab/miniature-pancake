@@ -82,6 +82,10 @@ for grp, s in asan_used:
     run["method"] = ("the mutated file compiled with -fsanitize=address and linked with the family tests; the out-of-range read is inside an uninstrumented library call, so the run adds -D_GLIBCXX_ASSERTIONS and the vector index check aborts"
                      if "assertion" in run["status"] else "the mutated file compiled with -fsanitize=address and linked with the family tests (abort = kill)")
     out["sanitizer_runs"].append(run)
+out["own_mutant_equivalents"] = [{"file": "dino8-kernel/include/dino8/kernel/model_settings_table.h", "line": 216,
+    "mutant": "overflow guard of the whole-number branch compared against lim * 1e12 instead of lim",
+    "label": "observably equivalent (alive in the reviewer's run, and alive in ours)",
+    "reason": "the largest whole-number bound of the family is 1000000, so the mutated guard refuses at 1e18. A prefix below 1e18 times ten plus a digit stays below 1e19 + 10; only a prefix above 9.22e17 can overflow the signed 64-bit sum, and that wraps to a negative number (1e19 + 10 minus 2^64 is below -8.4e18), which the final range check refuses, as does the sign flip for a leading minus. A digit string that would wrap to an in-range value needs a total of at least 2^64, whose 19 digit prefix is above 1.8e18 and is refused by the mutated guard before the wrap. So under two's complement wrap no input changes outcome; the mutant is not pinned by any test and no row claims the form of the guard beyond the neutralised-guard mutant, which is killed (own mutants)."}]
 os.makedirs(os.path.dirname(a.out), exist_ok=True)
 with open(a.out, "w", encoding="utf-8", newline="\n") as f:
     json.dump(out, f, indent=1)

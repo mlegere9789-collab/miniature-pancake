@@ -1,5 +1,5 @@
 {
- "note": "Survivors of the mutgate2 runs at the branch tip (seed 15353). Every survivor is either provably equivalent (proof given), outside what the rows claim (reason given), or an out-of-range loop bound that is undefined behaviour and was killed in a sanitizer run (AddressSanitizer, abort = kill). Nothing is excluded from the gated ranges; counts per label are taken from the gate files.",
+ "note": "Survivors of the mutgate2 runs at the branch tip (seed 20461). Every survivor is either provably equivalent (proof given), outside what the rows claim (reason given), or an out-of-range loop bound that is undefined behaviour and was killed in a sanitizer run (AddressSanitizer, abort = kill). Nothing is excluded from the gated ranges; counts per label are taken from the gate files.",
  "gate_groups": {
   "registry": {
    "tried": 81,
@@ -7,7 +7,7 @@
    "survived": 2,
    "compile_failed": 5,
    "kill_rate": 0.9737,
-   "seed": "15353"
+   "seed": "20461"
   },
   "helpers": {
    "tried": 47,
@@ -15,7 +15,7 @@
    "survived": 4,
    "compile_failed": 0,
    "kill_rate": 0.9149,
-   "seed": "15353"
+   "seed": "20461"
   },
   "canon": {
    "tried": 159,
@@ -23,7 +23,7 @@
    "survived": 4,
    "compile_failed": 10,
    "kill_rate": 0.9732,
-   "seed": "15353"
+   "seed": "20461"
   }
  },
  "sanitizer_runs": [
@@ -95,6 +95,15 @@
    "file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
    "line": 241,
    "text": "the 'expected a finite number' message of the real branch is not pinned and no row claims it: the isfinite check is a dead branch, because a text that reads as an infinite value (for example 1e999) is refused by the upper bound of every real setting anyway, with the 'outside the allowed range' message; the tests pin that such texts are refused and name the setting, not which of the two messages says so"
+  }
+ ],
+ "own_mutant_equivalents": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+   "line": 216,
+   "mutant": "overflow guard of the whole-number branch compared against lim * 1e12 instead of lim",
+   "label": "observably equivalent (alive in the reviewer's run, and alive in ours)",
+   "reason": "the largest whole-number bound of the family is 1000000, so the mutated guard refuses at 1e18. A prefix below 1e18 times ten plus a digit stays below 1e19 + 10; only a prefix above 9.22e17 can overflow the signed 64-bit sum, and that wraps to a negative number (1e19 + 10 minus 2^64 is below -8.4e18), which the final range check refuses, as does the sign flip for a leading minus. A digit string that would wrap to an in-range value needs a total of at least 2^64, whose 19 digit prefix is above 1.8e18 and is refused by the mutated guard before the wrap. So under two's complement wrap no input changes outcome; the mutant is not pinned by any test and no row claims the form of the guard beyond the neutralised-guard mutant, which is killed (own mutants)."
   }
  ]
 }

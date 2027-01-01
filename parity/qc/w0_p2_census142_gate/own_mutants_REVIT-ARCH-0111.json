@@ -1,0 +1,58 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_option_settings_censusonehundredtwentytwo.h",
+"line": 63,
+"original": "ms::MkChoice(\"wall.location_line\", {\"wall_centre\", \"core_centre\", \"finish_exterior\", \"finish_interior\", \"core_exterior\", \"core_interior\"}, \"wall_centre\"),",
+"mutated": "ms::MkChoice(\"wall.location_line\", {\"wall_centre\", \"core_centre\", \"finish_exterior\", \"finish_interior\", \"core_exterior\", \"core_interior\"}, \"core_centre\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_option_settings_censusonehundredtwentytwo.h",
+"line": 63,
+"original": "ms::MkChoice(\"wall.location_line\", {\"wall_centre\", \"core_centre\", \"finish_exterior\", \"finish_interior\", \"core_exterior\", \"core_interior\"}, \"wall_centre\"),",
+"mutated": "ms::MkChoice(\"wall.location_linex\", {\"wall_centre\", \"core_centre\", \"finish_exterior\", \"finish_interior\", \"core_exterior\", \"core_interior\"}, \"wall_centre\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_option_settings_censusonehundredtwentytwo.h",
+"line": 63,
+"original": "ms::MkChoice(\"wall.location_line\", {\"wall_centre\", \"core_centre\", \"finish_exterior\", \"finish_interior\", \"core_exterior\", \"core_interior\"}, \"wall_centre\"),",
+"mutated": "ms::MkChoice(\"wall.location_line\", {\"wall_centrez\", \"core_centre\", \"finish_exterior\", \"finish_interior\", \"core_exterior\", \"core_interior\"}, \"wall_centre\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_option_settings_censusonehundredtwentytwo.h",
+"line": 63,
+"original": "ms::MkChoice(\"wall.location_line\", {\"wall_centre\", \"core_centre\", \"finish_exterior\", \"finish_interior\", \"core_exterior\", \"core_interior\"}, \"wall_centre\"),",
+"mutated": "ms::MkChoice(\"wall.location_line\", {\"wall_centre\", \"core_centre\", \"finish_exterior\", \"finish_interior\", \"core_exterior\"}, \"wall_centre\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_option_settings_censusonehundredtwentytwo.h",
+"line": 63,
+"original": "ms::MkChoice(\"wall.location_line\", {\"wall_centre\", \"core_centre\", \"finish_exterior\", \"finish_interior\", \"core_exterior\", \"core_interior\"}, \"wall_centre\"),",
+"mutated": "ms::MkChoice(\"wall.location_line\", {\"wall_centre\", \"core_centre\", \"finish_exterior\", \"finish_interior\", \"core_exterior\", \"core_interior\", \"zz\"}, \"wall_centre\"),",
+"status": "killed",
+"round": "word added"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_option_settings_censusonehundredtwentytwo.h",
+"line": 171,
+"original": "values_[sp->key] = canon;",
+"mutated": "if (values_[sp->key] == sp->def) values_[sp->key] = canon;",
+"status": "killed",
+"round": "load first valid line wins"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_option_settings_censusonehundredtwentytwo.h",
+"line": 171,
+"original": "values_[sp->key] = canon;",
+"mutated": "if (canon != sp->def) values_[sp->key] = canon;",
+"status": "killed",
+"round": "load skips a line equal to the default"
+}
+]

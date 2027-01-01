@@ -1,0 +1,58 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_option_settings_censusonehundredtwentytwo.h",
+"line": 57,
+"original": "ms::MkChoice(\"brace.plan_symbol\", {\"parallel_line\", \"angled_line\", \"kicker\"}, \"parallel_line\"),",
+"mutated": "ms::MkChoice(\"brace.plan_symbol\", {\"parallel_line\", \"angled_line\", \"kicker\"}, \"angled_line\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_option_settings_censusonehundredtwentytwo.h",
+"line": 57,
+"original": "ms::MkChoice(\"brace.plan_symbol\", {\"parallel_line\", \"angled_line\", \"kicker\"}, \"parallel_line\"),",
+"mutated": "ms::MkChoice(\"brace.plan_symbolx\", {\"parallel_line\", \"angled_line\", \"kicker\"}, \"parallel_line\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_option_settings_censusonehundredtwentytwo.h",
+"line": 57,
+"original": "ms::MkChoice(\"brace.plan_symbol\", {\"parallel_line\", \"angled_line\", \"kicker\"}, \"parallel_line\"),",
+"mutated": "ms::MkChoice(\"brace.plan_symbol\", {\"parallel_linez\", \"angled_line\", \"kicker\"}, \"parallel_line\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_option_settings_censusonehundredtwentytwo.h",
+"line": 57,
+"original": "ms::MkChoice(\"brace.plan_symbol\", {\"parallel_line\", \"angled_line\", \"kicker\"}, \"parallel_line\"),",
+"mutated": "ms::MkChoice(\"brace.plan_symbol\", {\"parallel_line\", \"angled_line\"}, \"parallel_line\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_option_settings_censusonehundredtwentytwo.h",
+"line": 57,
+"original": "ms::MkChoice(\"brace.plan_symbol\", {\"parallel_line\", \"angled_line\", \"kicker\"}, \"parallel_line\"),",
+"mutated": "ms::MkChoice(\"brace.plan_symbol\", {\"parallel_line\", \"angled_line\", \"kicker\", \"zz\"}, \"parallel_line\"),",
+"status": "killed",
+"round": "word added"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_option_settings_censusonehundredtwentytwo.h",
+"line": 171,
+"original": "values_[sp->key] = canon;",
+"mutated": "if (values_[sp->key] == sp->def) values_[sp->key] = canon;",
+"status": "killed",
+"round": "load first valid line wins"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_option_settings_censusonehundredtwentytwo.h",
+"line": 171,
+"original": "values_[sp->key] = canon;",
+"mutated": "if (canon != sp->def) values_[sp->key] = canon;",
+"status": "killed",
+"round": "load skips a line equal to the default"
+}
+]

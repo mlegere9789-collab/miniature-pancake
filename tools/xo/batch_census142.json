@@ -253,8 +253,8 @@
     "parity/qc/w0_p2_census142_gate/helpers.json",
     "parity/qc/w0_p2_census142_gate/canon.json"
    ],
-   "own_mutants": 10,
-   "own_killed": 10,
+   "own_mutants": 17,
+   "own_killed": 17,
    "split_rows": [
     "D8-RHINO-SPLITB-7830"
    ]
@@ -295,8 +295,8 @@
     "parity/qc/w0_p2_census142_gate/helpers.json",
     "parity/qc/w0_p2_census142_gate/canon.json"
    ],
-   "own_mutants": 10,
-   "own_killed": 10,
+   "own_mutants": 17,
+   "own_killed": 17,
    "split_rows": [
     "D8-RHINO-SPLITB-7831"
    ]
@@ -463,8 +463,8 @@
     "parity/qc/w0_p2_census142_gate/helpers.json",
     "parity/qc/w0_p2_census142_gate/canon.json"
    ],
-   "own_mutants": 10,
-   "own_killed": 10,
+   "own_mutants": 19,
+   "own_killed": 19,
    "split_rows": [
     "D8-RHINO-SPLITB-7835"
    ]
@@ -505,8 +505,8 @@
     "parity/qc/w0_p2_census142_gate/helpers.json",
     "parity/qc/w0_p2_census142_gate/canon.json"
    ],
-   "own_mutants": 10,
-   "own_killed": 10,
+   "own_mutants": 19,
+   "own_killed": 19,
    "split_rows": [
     "D8-RHINO-SPLITB-7836"
    ]
@@ -2059,8 +2059,8 @@
     "parity/qc/w0_p2_census142_gate/helpers.json",
     "parity/qc/w0_p2_census142_gate/canon.json"
    ],
-   "own_mutants": 10,
-   "own_killed": 10,
+   "own_mutants": 19,
+   "own_killed": 19,
    "split_rows": [
     "D8-RHINO-SPLITB-7873"
    ]
@@ -2185,8 +2185,8 @@
     "parity/qc/w0_p2_census142_gate/helpers.json",
     "parity/qc/w0_p2_census142_gate/canon.json"
    ],
-   "own_mutants": 10,
-   "own_killed": 10,
+   "own_mutants": 20,
+   "own_killed": 20,
    "split_rows": [
     "D8-RHINO-SPLITB-7876"
    ]
@@ -2353,8 +2353,8 @@
     "parity/qc/w0_p2_census142_gate/helpers.json",
     "parity/qc/w0_p2_census142_gate/canon.json"
    ],
-   "own_mutants": 10,
-   "own_killed": 10,
+   "own_mutants": 19,
+   "own_killed": 19,
    "split_rows": [
     "D8-RHINO-SPLITB-7880"
    ]
