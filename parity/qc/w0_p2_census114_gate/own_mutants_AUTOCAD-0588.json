@@ -1,0 +1,74 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/autocad_options_settings_censusonehundredfourteen.h",
+"line": 40,
+"original": "ms::MkReal(\"ucs.x_direction_component\", 1.0, -1.0, 1.0, false),",
+"mutated": "ms::MkReal(\"ucs.x_direction_component\", 1.5, -1.0, 1.0, false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/autocad_options_settings_censusonehundredfourteen.h",
+"line": 40,
+"original": "ms::MkReal(\"ucs.x_direction_component\", 1.0, -1.0, 1.0, false),",
+"mutated": "ms::MkReal(\"ucs.x_direction_componentx\", 1.0, -1.0, 1.0, false),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/autocad_options_settings_censusonehundredfourteen.h",
+"line": 40,
+"original": "ms::MkReal(\"ucs.x_direction_component\", 1.0, -1.0, 1.0, false),",
+"mutated": "ms::MkReal(\"ucs.x_direction_component\", 1.0, -0.999, 1.0, false),",
+"status": "killed",
+"round": "lower bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/autocad_options_settings_censusonehundredfourteen.h",
+"line": 40,
+"original": "ms::MkReal(\"ucs.x_direction_component\", 1.0, -1.0, 1.0, false),",
+"mutated": "ms::MkReal(\"ucs.x_direction_component\", 1.0, -1.001, 1.0, false),",
+"status": "killed",
+"round": "lower bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/autocad_options_settings_censusonehundredfourteen.h",
+"line": 40,
+"original": "ms::MkReal(\"ucs.x_direction_component\", 1.0, -1.0, 1.0, false),",
+"mutated": "ms::MkReal(\"ucs.x_direction_component\", 1.0, -1.0, 1.001, false),",
+"status": "killed",
+"round": "upper bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/autocad_options_settings_censusonehundredfourteen.h",
+"line": 40,
+"original": "ms::MkReal(\"ucs.x_direction_component\", 1.0, -1.0, 1.0, false),",
+"mutated": "ms::MkReal(\"ucs.x_direction_component\", 1.0, -1.0, 0.999, false),",
+"status": "killed",
+"round": "upper bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/autocad_options_settings_censusonehundredfourteen.h",
+"line": 40,
+"original": "ms::MkReal(\"ucs.x_direction_component\", 1.0, -1.0, 1.0, false),",
+"mutated": "ms::MkReal(\"ucs.x_direction_component\", 1.0, -1.0, 1.0, true),",
+"status": "killed",
+"round": "exclusive bound flag flipped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/autocad_options_settings_censusonehundredfourteen.h",
+"line": 138,
+"original": "values_[sp->key] = canon;",
+"mutated": "if (values_[sp->key] == sp->def) values_[sp->key] = canon;",
+"status": "killed",
+"round": "load first valid line wins"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/autocad_options_settings_censusonehundredfourteen.h",
+"line": 138,
+"original": "values_[sp->key] = canon;",
+"mutated": "if (canon != sp->def) values_[sp->key] = canon;",
+"status": "killed",
+"round": "load skips a line equal to the default"
+}
+]
