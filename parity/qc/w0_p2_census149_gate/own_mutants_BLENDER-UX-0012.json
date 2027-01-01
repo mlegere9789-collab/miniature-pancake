@@ -1,0 +1,58 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_limit_settings_censusonehundredfortynine.h",
+"line": 84,
+"original": "ms::MkWhole(\"ui.polish_score\", 4, 1, 5),",
+"mutated": "ms::MkWhole(\"ui.polish_score\", 5, 1, 5),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_limit_settings_censusonehundredfortynine.h",
+"line": 84,
+"original": "ms::MkWhole(\"ui.polish_score\", 4, 1, 5),",
+"mutated": "ms::MkWhole(\"ui.polish_scorex\", 4, 1, 5),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_limit_settings_censusonehundredfortynine.h",
+"line": 84,
+"original": "ms::MkWhole(\"ui.polish_score\", 4, 1, 5),",
+"mutated": "ms::MkWhole(\"ui.polish_score\", 4, 2, 5),",
+"status": "killed",
+"round": "lower bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_limit_settings_censusonehundredfortynine.h",
+"line": 84,
+"original": "ms::MkWhole(\"ui.polish_score\", 4, 1, 5),",
+"mutated": "ms::MkWhole(\"ui.polish_score\", 4, 0, 5),",
+"status": "killed",
+"round": "lower bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_limit_settings_censusonehundredfortynine.h",
+"line": 84,
+"original": "ms::MkWhole(\"ui.polish_score\", 4, 1, 5),",
+"mutated": "ms::MkWhole(\"ui.polish_score\", 4, 1, 6),",
+"status": "killed",
+"round": "upper bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_limit_settings_censusonehundredfortynine.h",
+"line": 84,
+"original": "ms::MkWhole(\"ui.polish_score\", 4, 1, 5),",
+"mutated": "ms::MkWhole(\"ui.polish_score\", 4, 1, 4),",
+"status": "killed",
+"round": "upper bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+"line": 217,
+"original": "if (v > lim) { msg = sp.key + \": outside the allowed range\"; return false; }",
+"mutated": "if (false) { msg = sp.key + \": outside the allowed range\"; return false; }",
+"status": "killed",
+"round": "overflow guard neutralised"
+}
+]
