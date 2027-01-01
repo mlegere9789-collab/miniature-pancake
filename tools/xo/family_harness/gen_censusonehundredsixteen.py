@@ -17,7 +17,7 @@ import subprocess
 import sys
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", ".."))
-SPLIT0 = 450
+SPLIT0 = 410
 BASE_REF = "origin/claude/pdf-audit-i2bvwm"
 
 # (row id, key, kind, default, params, feature name, what the row says it does)
@@ -422,7 +422,7 @@ def build_rows(reg):
         op = "the model setting %s as %s" % (key, type_text(spec))
         rows.append({
             "id": rid, "program_dir": pdir, "key": key, "token": tok, "test": test, "spec": spec,
-            "op": op, "name": name, "does": does, "clauses": cl, "split": "D8-%s-SPLITB-%d" % (code, SPLIT0 + idx),
+            "op": op, "name": name, "does": does, "clauses": cl, "split": "D8-%s-SPLITB-%04d" % (code, SPLIT0 + idx),
             "statement": "Dino 8 keeps the %s setting (%s) as the model setting %s, %s: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change." % (name, does, key, type_text(spec)),
             "rest": "what the setting does in the application (%s), the reference application's own panel, values, ranges and defaults, and its own file format" % does,
             "corpus": "fam_censusonehundredsixteen_tests.cpp: %s offered the oracle's accepted and refused texts, saved and reloaded, loaded from 22 settings texts, and walked through an undo and redo script" % key,
