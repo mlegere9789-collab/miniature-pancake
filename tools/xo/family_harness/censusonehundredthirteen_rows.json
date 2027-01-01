@@ -289,19 +289,19 @@
  {
   "id": "D8-BLENDER-CENSUS-0256",
   "split_id": "D8-BLENDER-SPLITB-2437",
-  "test": "extra::FamCensusOneHundredThirteenGpmodTimeOffsetMode",
+  "test": "extra::FamCensusOneHundredThirteenGpmodTimeOffsetFrames",
   "program": "blender",
-  "op": "the modifier and constraint setting gpmod.time_offset.mode as one of the words fixed, relative, ping_pong (any letter case), default fixed",
-  "statement": "Dino 8 keeps one parameter of \"Grease Pencil Time Offset\" (offset frames in time) as the modifier and constraint setting gpmod.time_offset.mode, one of the words fixed, relative, ping_pong (any letter case), default fixed: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusonehundredthirteen_tests.cpp: gpmod.time_offset.mode offered the oracle's accepted and refused texts (for a word list: foreign words from the other word rows, auto, none and default, are refused), saved and reloaded, loaded from 23 settings texts (including two lines for the key with distinct values, the later one wanted, and a refused later line), and walked through an undo and redo script; the declared word list compared word for word",
+  "op": "the modifier and constraint setting gpmod.time_offset.frames as a whole number from -1000 to 1000, default 0",
+  "statement": "Dino 8 keeps one parameter of \"Grease Pencil Time Offset\" (offset frames in time) as the modifier and constraint setting gpmod.time_offset.frames, a whole number from -1000 to 1000, default 0: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "corpus": "fam_censusonehundredthirteen_tests.cpp: gpmod.time_offset.frames offered the oracle's accepted and refused texts, saved and reloaded, loaded from 23 settings texts (including two lines for the key with distinct values, the later one wanted, and a refused later line), and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; the declared word list is compared word for word and in order, and words outside it are refused"
+   "threshold": "canonical text and refusal of every offer compared exactly; whole numbers are compared as exact text and both sides of each bound are offered"
   },
   "clauses": [
    {
     "id": "c1",
-    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds, and the declared word list is exactly fixed, relative, ping_pong in that order"
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
    },
    {
     "id": "c2",
@@ -325,7 +325,7 @@
    }
   ],
   "rest": "what the setting does to an animated, rigged or simulated result (offset frames in time), the reference application's own panel, values, ranges, defaults and file format, and equality of any evaluated result with it",
-  "notes": "P2 census113 2027-01-01: test extra::FamCensusOneHundredThirteenGpmodTimeOffsetMode in dino8-kernel/tests/extra/fam_censusonehundredthirteen_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredthirteen.py (oracle: a Python model of the setting kinds: word, whole number and decimal grammar, bounds, the canonical spelling, key=value lines and an undo journal, and exact rational arithmetic for the three effects); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the modifier and constraint setting gpmod.time_offset.mode as one of the words fixed, relative, ping_pong (any letter case), default fixed, remainder in open row D8-BLENDER-SPLITB-2437"
+  "notes": "P2 census113 2027-01-01: test extra::FamCensusOneHundredThirteenGpmodTimeOffsetFrames in dino8-kernel/tests/extra/fam_censusonehundredthirteen_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredthirteen.py (oracle: a Python model of the setting kinds: word, whole number and decimal grammar, bounds, the canonical spelling, key=value lines and an undo journal, and exact rational arithmetic for the three effects); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the modifier and constraint setting gpmod.time_offset.frames as a whole number from -1000 to 1000, default 0, remainder in open row D8-BLENDER-SPLITB-2437"
  },
  {
   "id": "D8-BLENDER-CENSUS-1599",

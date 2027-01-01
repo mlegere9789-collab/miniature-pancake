@@ -35,7 +35,7 @@ inline std::vector<ms::Spec> BuildRegistry() {
       MkWhole("gpmod.outline.thickness", 1, 1, 1000),
       MkChoice("gpmod.shrinkwrap.mode", {"nearest_surface", "project", "nearest_vertex", "target_project"}, "nearest_surface"),
       MkChoice("gpmod.texture.mapping", {"stroke", "fill", "stroke_and_fill"}, "stroke"),
-      MkChoice("gpmod.time_offset.mode", {"fixed", "relative", "ping_pong"}, "fixed"),
+      MkWhole("gpmod.time_offset.frames", 0, -1000, 1000),
       MkSwitch("gpmod.lineart_legacy.use_contour", true),
       MkReal("texture.influence", 1, 0, 1, false),
       MkReal("skin.vertex.radius", 0.25, 0, 1000, true),

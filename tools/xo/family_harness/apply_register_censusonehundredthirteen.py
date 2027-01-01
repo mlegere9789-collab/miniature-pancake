@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Apply censusonehundredthirteen_rows.json (made by gen_censusonehundredthirteen.py) to the Register: narrowed statement, acceptance (real registered test id, corpus, tolerance object) and one
-'P2 census113' notes line on each parent row, plus one open remainder row D8-<PROGRAM>-SPLITB-44nn per narrowed row in parity/register/<program>/SPLIT.jsonl.
+'P2 census113' notes line on each parent row, plus one open remainder row D8-<PROGRAM>-SPLITB-24nn per narrowed row in parity/register/<program>/SPLIT.jsonl.
 Every other line stays byte for byte. Run from the repository root, then parity/tools/normalize_register.py and validate_register.py --strict."""
 import glob
 import json
@@ -51,7 +51,7 @@ for prog in sorted({r["program"] for r in rows.values()}):
                "acceptance": [{"test_id": "T-" + p["split_id"], "corpus": "to be set by the squad that takes the row; the remainder of %s" % rid,
                                "tolerance": {"class": "BEHAVIOURAL", "threshold": "every clause named in the statement gets a test that fails when that behaviour is removed"}}],
                "budget_ref": None, "factory": par.get("factory"), "domain": "SPLIT", "alias_of": None, "status": "open", "evidence": None,
-               "notes": "SPLIT 2026-12-31 by P2 census113: remainder of %s, whose test pins the narrowed statement; this row keeps the clauses named here, which no test exercises yet." % rid}
+               "notes": "SPLIT 2027-01-01 by P2 census113: remainder of %s, whose test pins the narrowed statement; this row keeps the clauses named here, which no test exercises yet." % rid}
         lines.append(json.dumps(new, ensure_ascii=False))
     with open(split_path, "w", encoding="utf-8", newline="") as f:
         f.write("\n".join(lines) + "\n")

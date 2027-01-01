@@ -31,7 +31,7 @@ SPEC = [
     ("0250", "gpmod.outline.thickness", "i", 1, (1, 1000)),
     ("0251", "gpmod.shrinkwrap.mode", "c", "nearest_surface", ["nearest_surface", "project", "nearest_vertex", "target_project"]),
     ("0255", "gpmod.texture.mapping", "c", "stroke", ["stroke", "fill", "stroke_and_fill"]),
-    ("0256", "gpmod.time_offset.mode", "c", "fixed", ["fixed", "relative", "ping_pong"]),
+    ("0256", "gpmod.time_offset.frames", "i", 0, (-1000, 1000)),
     ("1599", "gpmod.lineart_legacy.use_contour", "b", True, None),
     ("1062", "texture.influence", "r", 1.0, (0.0, 1.0, False)),
     ("1308", "skin.vertex.radius", "r", 0.25, (0.0, 1000.0, True)),

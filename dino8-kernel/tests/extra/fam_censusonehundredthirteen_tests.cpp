@@ -109,7 +109,7 @@ D8_EXTRA_TEST(FamCensusOneHundredThirteenGpmodTextureMapping) {
   fam_censusonehundredthirteen::CheckUndoRedo("D8-BLENDER-CENSUS-0255");
 }
 
-D8_EXTRA_TEST(FamCensusOneHundredThirteenGpmodTimeOffsetMode) {
+D8_EXTRA_TEST(FamCensusOneHundredThirteenGpmodTimeOffsetFrames) {
   // clause: D8-BLENDER-CENSUS-0256 c1
   fam_censusonehundredthirteen::CheckDeclared("D8-BLENDER-CENSUS-0256");
   // clause: D8-BLENDER-CENSUS-0256 c2
