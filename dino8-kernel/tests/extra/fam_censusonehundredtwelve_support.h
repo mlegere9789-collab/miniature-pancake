@@ -7,6 +7,7 @@
 #include <cstdio>
 #include <cstdlib>
 #include <string>
+#include <string_view>
 #include <vector>
 
 #include "dino8/kernel/cad2d_censusonehundredtwelve.h"
@@ -81,11 +82,10 @@ inline std::string RenderSegs(const std::vector<ns::TextSeg>& segs) {
 }
 
 inline std::string RenderResolved(const std::string& name) {
-  std::vector<double> base;
-  double factor = 1.0;
-  if (!ns::ResolveLinetype(name, base, factor)) return "NO";
+  const ns::Resolved r = ns::ResolveLinetype(name);
+  if (!r.found) return "NO";
   const std::vector<double> scaled = ns::ScaledPattern(name);
-  std::string o = "OK factor=" + G12(factor) + " scaled=";
+  std::string o = "OK factor=" + G12(r.factor) + " scaled=";
   for (size_t i = 0; i < scaled.size(); ++i) o += (i ? "," : "") + G12(scaled[i]);
   return o;
 }
@@ -103,6 +103,7 @@ inline std::vector<std::string> Split(const std::string& s, char sep) {
 inline void CheckLayout(const char* row, const std::string& label, const s12::LtLayout& lay, const std::string& want) {
   if (want == "REFUSED") {
     famh::CheckBytes(row, label.c_str(), "layout refused", lay.ok ? "accepted" : "REFUSED", "REFUSED");
+    d8test::Check(!lay.error.empty() && lay.pieces.empty(), famh::Where(row, label.c_str(), "a refusal carries a message and no pieces").c_str());
     return;
   }
   famh::CheckBytes(row, label.c_str(), "layout accepted", lay.ok ? "accepted" : "REFUSED", "accepted");
@@ -118,11 +119,16 @@ inline void CheckLayout(const char* row, const std::string& label, const s12::Lt
   }
 }
 
-inline void CheckCase(const Case& c, unsigned index) {
+inline void CheckCase(const Case& cs, unsigned index) {
+  // the table holds string views (some texts contain NUL); the checks below work on copies
+  struct Copy {
+    std::string row, clause, kind, a, b, c, expect;
+  } c = {std::string(cs.row), std::string(cs.clause), std::string(cs.kind), std::string(cs.a), std::string(cs.b), std::string(cs.c), std::string(cs.expect)};
   const std::string label = c.clause + " #" + std::to_string(index) + " " + c.kind;
   const char* row = c.row.c_str();
   if (c.kind == "mtext") {
-    std::vector<s11::MRun> runs;
+    std::vector<s11::MRun> runs(1);  // a reused output list: the parser starts by emptying it
+    runs[0].text = "left over";
     const bool ok = s11::ParseMText(c.a, runs);
     const std::string got = ok ? "OK\n" + RenderRuns(runs) : "FAIL";
     famh::CheckBytes(row, label.c_str(), ("parse of " + EscBytes(c.a)).c_str(), got, c.expect);
@@ -151,7 +157,9 @@ inline void CheckCase(const Case& c, unsigned index) {
     std::vector<double> pat;
     if (!c.a.empty())
       for (const std::string& e : Split(c.a, ',')) pat.push_back(std::strtod(e.c_str(), nullptr));
-    const s12::LtLayout lay = s12::LayoutLinetype(pat, std::strtod(c.b.c_str(), nullptr), std::strtod(c.c.c_str(), nullptr));
+    const double length = std::strtod(c.b.c_str(), nullptr);
+    // an empty scale text stands for the call without the scale argument (its default is 1)
+    const s12::LtLayout lay = c.c.empty() ? s12::LayoutLinetype(pat, length) : s12::LayoutLinetype(pat, length, std::strtod(c.c.c_str(), nullptr));
     CheckLayout(row, label + " [" + c.a + "] L=" + c.b + " s=" + c.c, lay, c.expect);
   } else {
     d8test::Check(false, famh::Where(row, label.c_str(), "unknown case kind").c_str());

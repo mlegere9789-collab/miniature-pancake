@@ -24,6 +24,7 @@ struct TextSeg {
   bool overline = false, underline = false;
 };
 
+// The text is read through std::string's guaranteed terminating NUL, so a percent pair at the very end simply has no third character.
 inline std::vector<TextSeg> ExpandPercentRuns(const std::string& in) {
   std::vector<TextSeg> out;
   bool over = false, under = false;
@@ -37,7 +38,7 @@ inline std::vector<TextSeg> ExpandPercentRuns(const std::string& in) {
   };
   size_t i = 0;
   while (i < in.size()) {
-    if (in[i] == '%' && i + 2 < in.size() && in[i + 1] == '%') {
+    if (in[i] == '%' && in[i + 1] == '%') {
       const char c = static_cast<char>(std::tolower(static_cast<unsigned char>(in[i + 2])));
       if (c == 'o' || c == 'u') {
         flush();
@@ -79,47 +80,55 @@ inline std::string UpperAscii(std::string s) {
   return s;
 }
 
-// Finds a base name or a variant (names compared without regard to letter case). On success `base` is the base pattern and `factor` is 1 for
-// a base name, 0.5 for a name with the suffix 2 and 2 for a name with the suffix X2; otherwise false and the outputs are untouched.
-inline bool ResolveLinetype(const std::string& name, std::vector<double>& base, double& factor) {
-  std::string n = UpperAscii(name);
-  double f = 1.0;
-  if (n.size() > 2 && n.compare(n.size() - 2, 2, "X2") == 0) {
-    f = 2.0;
-    n.resize(n.size() - 2);
-  } else if (n.size() > 1 && n.back() == '2') {
-    f = 0.5;
-    n.pop_back();
-  }
-  for (const NamedLinetype& t : BaseLinetypes()) {
-    if (n == t.name) {
-      base = t.pattern;
-      factor = f;
-      return true;
+// The result of looking a name up: the base pattern and the factor of the variant (1 for a base name, 0.5 for the suffix 2, 2 for the suffix X2).
+struct Resolved {
+  bool found = false;
+  std::vector<double> base;
+  double factor;
+};
+
+// Finds a base name or a variant (names compared without regard to letter case).
+inline Resolved ResolveLinetype(const std::string& name) {
+  struct Variant {
+    const char* suffix;
+    double factor;
+  };
+  static const Variant variants[] = {{"X2", 2.0}, {"2", 0.5}, {"", 1.0}};
+  const std::string n = UpperAscii(name);
+  for (const Variant& v : variants) {
+    const std::string suffix = v.suffix;
+    const size_t at = n.rfind(suffix);
+    if (at == std::string::npos || at + suffix.size() != n.size()) continue;
+    const std::string head = n.substr(0, at);
+    for (const NamedLinetype& t : BaseLinetypes()) {
+      if (head == t.name) {
+        Resolved r;
+        r.found = true;
+        r.base = t.pattern;
+        r.factor = v.factor;
+        return r;
+      }
     }
   }
-  return false;
+  return Resolved();
 }
 
 // The pattern of a named linetype with every length multiplied by the factor of its variant; empty when the name is unknown.
 inline std::vector<double> ScaledPattern(const std::string& name) {
-  std::vector<double> base;
-  double f = 1.0;
-  if (!ResolveLinetype(name, base, f)) return {};
-  for (double& e : base) e *= f;
-  return base;
+  Resolved r = ResolveLinetype(name);
+  for (double& e : r.base) e *= r.factor;
+  return r.base;
 }
 
 // Lays a named linetype (base or variant) along a straight line; `ltscale` is the global linetype scale.
 inline sq12::LtLayout LayoutNamedLinetype(const std::string& name, double length, double ltscale) {
-  std::vector<double> base;
-  double f = 1.0;
-  if (!ResolveLinetype(name, base, f)) {
-    sq12::LtLayout r;
-    r.error = "unknown linetype";
-    return r;
+  const Resolved r = ResolveLinetype(name);
+  if (!r.found) {
+    sq12::LtLayout none;
+    none.error = "unknown linetype";
+    return none;
   }
-  return sq12::LayoutLinetype(base, length, ltscale * f);
+  return sq12::LayoutLinetype(r.base, length, ltscale * r.factor);
 }
 
 }  // namespace dino8::kernel::cad2d::censusonehundredtwelve

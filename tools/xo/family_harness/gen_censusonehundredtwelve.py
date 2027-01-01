@@ -354,29 +354,35 @@ def fr(x):
     return Fraction(x)
 
 
+EPS_END = Fraction(1, 10**12)   # a line this close below one repeat plus the opening dash still counts as reaching it
+EPS_COUNT = Fraction(1, 10**9)  # allowance when the number of whole repeats is worked out
+EPS_JOIN = Fraction(1, 10**12)  # two dashes this close together are one dash
+TIE = Fraction(1, 10**13)       # the table never puts a case this close to a tolerance edge
+
+
 def lt_layout(pattern, length, scale):
-    """Exact layout: pattern entries and length given as Fractions. Returns list of (from, to, dot) or None when refused."""
+    """Layout with the stated tolerances, in exact fractions. Returns a list of (from, to, dot) or None when refused."""
     if not scale > 0 or not length > 0 or not pattern:
         return None
-    if pattern[0] > 0 and any(e < 0 for e in pattern):
-        d0_ = pattern[0] * scale
-        per_ = sum(abs(e) for e in pattern) * scale
-        q = (length - d0_) / per_
-        dist = abs(q - round(q))
-        assert dist == 0 or dist * per_ > Fraction(1, 10**7) or q < 0 and True, (pattern, length, scale)
-        assert abs(length - d0_ - per_) == 0 or abs(length - d0_ - per_) > Fraction(1, 10**8), (pattern, length, scale)
     if not pattern[0] > 0 or not any(e < 0 for e in pattern):
         return None
     d0 = pattern[0] * scale
     period = sum(abs(e) for e in pattern) * scale
-    if length < d0 + period:
+    thr = d0 + period - EPS_END
+    assert abs(length - thr) > TIE, ("tie at the end tolerance", pattern, length, scale)
+    if length < thr:
         return [(Fraction(0), length, False)]
-    reps = int((length - d0) // period)
+    q = (length - d0) / period + EPS_COUNT
+    assert abs(q - round(q)) * period > TIE, ("tie at the count tolerance", pattern, length, scale)
+    reps = int(q // 1)
     pieces = []
     pos = Fraction(0)
 
     def dash(a, b):
-        if pieces and not pieces[-1][2] and pieces[-1][1] == a:
+        gap = abs(pieces[-1][1] - a) if pieces and not pieces[-1][2] else None
+        if gap is not None:
+            assert abs(gap - EPS_JOIN) > TIE, ("tie at the join tolerance", pattern, length, scale)
+        if gap is not None and gap < EPS_JOIN:
             pieces[-1] = (pieces[-1][0], b, False)
         else:
             pieces.append((a, b, False))
@@ -471,7 +477,7 @@ def ltlay(row, clause, name, length, scale):
 
 def ltraw(row, clause, pattern, length, scale):
     p = [fr(x) for x in pattern.split(",")] if pattern else []
-    add(row, clause, "ltraw", pattern, render_pieces(lt_layout(p, fr(length), fr(scale))), b=length, c=scale)
+    add(row, clause, "ltraw", pattern, render_pieces(lt_layout(p, fr(length), fr(scale or "1"))), b=length, c=scale)
 
 
 # --- multiline text rows --------------------------------------------------------------------------------------------------------
@@ -618,6 +624,8 @@ def build_A():
     for v in ["3", "-1", "1.5", "0.5", "", "a", "10", "12", "1 ", "--1"]:
         mt(row, "c2", bs + "A" + v + ";x")
     mt(row, "c2", bs + "A1x")
+    for v in ["1x", "0x", "2x"]:
+        mt(row, "c2", bs + "A" + v + ";a")
     mt(row, "c2", bs + "A")
     mt(row, "c2", bs + "a1;x")
     for s in ["a{" + bs + "A1;b}c", "a{" + bs + "A2;b", "{" + bs + "A1;{" + bs + "A2;b}c}d", "a}", "{" + bs + "A2;a}}", "{" + bs + "A1;}b"]:
@@ -642,6 +650,9 @@ def build_C():
     for v in ["16777216", "-1", "1.5", "", "a", "99999999", "100000000", "16777217"]:
         mt(row, "c2", bs + "c" + v + ";x")
     mt(row, "c2", bs + "C1x")
+    for v in ["1x", "2x", "0x"]:
+        mt(row, "c2", bs + "C" + v + ";a")
+        mt(row, "c2", bs + "c" + v + ";a")
     mt(row, "c2", bs + "C")
     mt(row, "c2", bs + "c")
     for s in ["a{" + bs + "C1;b}c", "a{" + bs + "C1;b", "{" + bs + "C1;{" + bs + "C2;b}c}d", "a}", "{" + bs + "c255;a}}", "{" + bs + "C1;}b"]:
@@ -661,6 +672,10 @@ def build_common_base(row):
     for s in [bs + "Sa/b;", bs + "S1#2;x", bs + "S1^2;", bs + "Sab;", bs + "S;", bs + "S1/2", "x" + bs + "S1/2;y"]:
         mt(row, "c4", s)
     mt_rt(row, "c5", "a" + bs + "~b")
+    mt_rt(row, "c5", bs + "~ab")
+    mt_rt(row, "c5", "ab" + bs + "~")
+    mt_rt(row, "c5", "a\u00a9b")
+    mt_rt(row, "c5", "\u00a9")
     mt_rt(row, "c5", bs + "S1/2;x")
     mt_rt(row, "c5", bs + "S1#2;" + bs + "S3^4;")
 
@@ -669,7 +684,7 @@ def build_common_base(row):
 def build_U():
     row = M + "1036"
     bs = "\\"
-    for hexv in ["0041", "00e9", "00E9", "0080", "007f", "07FF", "0800", "20ac", "FFFF", "2300", "00b0", "0001"]:
+    for hexv in ["00A0", "aAfF", "A000", "0041", "00e9", "00E9", "0080", "007f", "07FF", "0800", "20ac", "FFFF", "2300", "00b0", "0001"]:
         pct(row, "c1", bs + "U+" + hexv)
     pct(row, "c1", "a" + bs + "U+0041" + "b")
     pct(row, "c1", bs + "U+0041" + bs + "U+0042")
@@ -699,7 +714,7 @@ def build_toggle_pct(num, letter, word):
     for s in ["%%" + L, "a%%" + L + "b", "a%%" + L + "b%%" + L + "c", "%%" + L + "a", "a%%" + L, "%%" + L + "%%" + L, "%%" + L.upper() + "a", "a%%" + L.upper() + "b%%" + L + "c",
               "%%" + L + "a%%" + L + "b%%" + L + "c"]:
         pctruns(row, "c1", s)
-    for s in ["%%", "a%%", "%" + L, "%%" + L.upper() + "", "%%x", "%%%" + L + "a", "%%%%" + L + "a", "% %" + L + "a"]:
+    for s in ["%%", "a%%", "%" + L, "%%" + L.upper() + "", "%%x", "%%%" + L + "a", "%%%%" + L + "a", "% %" + L + "a", "%x" + L + "a", "a%y" + L + "%%" + L + "b"]:
         pctruns(row, "c2", s)
     other = "u" if L == "o" else "o"
     for s in ["%%" + L + "a%%" + other + "b", "%%" + L + "%%" + other + "a%%" + L + "b", "a%%" + other + "b%%" + L + "c%%" + other + "d", "%%" + L + "45%%d", "%%" + L + "%%p%%c", "%%" + L + "\\U+0041",
@@ -783,8 +798,21 @@ def build_lt_raw(row):
             add(row, "c6", "ltraw", pat, "REFUSED", b=length, c=scale)
         else:
             ltraw(row, "c6", pat, length, scale)
-    for pat, length, scale in [("", "10", "1"), ("0,-1", "10", "1"), ("1,1", "10", "1"), ("1,-1", "0", "1"), ("1,-1", "10", "0")]:
-        pass
+    # tolerance edges, each side: the end tolerance (1e-12 below one repeat plus the opening dash) and the count allowance (1e-9 of a repeat)
+    for pat, scale in [("1,-1", "1"), ("0.5,-0.25", "1"), ("0.5,-0.25", "2"), ("1,-0.5,0,-0.5", "0.5")]:
+        p_ = [fr(x) for x in pat.split(",")]
+        d0_ = p_[0] * fr(scale)
+        per_ = sum(abs(e) for e in p_) * fr(scale)
+        for delta in (Fraction(5, 10**13), Fraction(2, 10**12)):
+            ltraw(row, "c5", pat, "%.17g" % float(d0_ + per_ - delta), scale)
+        for delta in (Fraction(5, 10**10), Fraction(2, 10**9)):
+            ltraw(row, "c5", pat, "%.17g" % float(d0_ + 2 * per_ - delta * per_), scale)
+    # dashes closer than 1e-12 join, dashes 1e-10 apart do not
+    for pat, length, scale in [("0.5,-5e-13,0.5,-0.25", "5", "1"), ("0.5,-1e-10,0.5,-0.25", "5", "1"), ("0.5,-2e-12,0.5,-0.25", "5", "1"), ("0.5,-0.25,0.5", "5", "1")]:
+        ltraw(row, "c4", pat, length, scale)
+    # the call without the scale argument uses scale 1
+    for pat, length in [("1,-1", "10"), ("0.5,-0.25", "6.3"), ("1,-1", "0"), ("0,-1", "5")]:
+        ltraw(row, "c4" if length not in ("0", "5") else "c6", pat, length, "")
 
 
 ROW_INFO = {}  # row id -> dict(family, name, clauses, summary)
@@ -810,7 +838,8 @@ def build_all():
     build_toggle_pct("1041", "u", "underline")
     for n in LT_ROWS:
         build_lt(n)
-    build_lt_raw(M + "1127")
+    for n in LT_ROWS:
+        build_lt_raw(M + n)
 
 
 # ----------------------------------------------------------------------------------------------------------------------------------
@@ -841,11 +870,11 @@ def main():
             clause_ids[c["row"]].append(c["clause"])
     # data header
     lines = ["// GENERATED by tools/xo/family_harness/gen_censusonehundredtwelve.py - do not edit; regenerate with the script.",
-             "#pragma once", "", "#include <string>", "", "namespace fam_censusonehundredtwelve {", "", "using namespace std::string_literals;", "",
-             "struct Case {", "  std::string row, clause, kind, a, b, c, expect;", "};", "",
+             "#pragma once", "", "#include <string_view>", "", "namespace fam_censusonehundredtwelve {", "", "using namespace std::string_view_literals;", "",
+             "struct Case {", "  std::string_view row, clause, kind, a, b, c, expect;", "};", "",
              "static const Case kCases[] = {"]
     for c in CASES:
-        lines.append('    {"%s"s, "%s"s, "%s"s, "%s"s, "%s"s, "%s"s, "%s"s},' % (c["row"], c["clause"], c["kind"], cesc(c["a"]), cesc(c["b"]), cesc(c["c"]), cesc(c["expect"])))
+        lines.append('    {"%s"sv, "%s"sv, "%s"sv, "%s"sv, "%s"sv, "%s"sv, "%s"sv},' % (c["row"], c["clause"], c["kind"], cesc(c["a"]), cesc(c["b"]), cesc(c["c"]), cesc(c["expect"])))
     lines += ["};", "", "static const unsigned kCaseCount = sizeof(kCases) / sizeof(kCases[0]);", "", "}  // namespace fam_censusonehundredtwelve", ""]
     os.makedirs(os.path.dirname(OUT_DATA), exist_ok=True)
     with open(OUT_DATA, "w", newline="\n") as f:
