@@ -1,0 +1,50 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_remainder_settings_censusonehundredthirtyeight.h",
+"line": 49,
+"original": "ms::MkWhole(\"option.concurrent_editors_max\", 10, 1, 100),",
+"mutated": "ms::MkWhole(\"option.concurrent_editors_max\", 11, 1, 100),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_remainder_settings_censusonehundredthirtyeight.h",
+"line": 49,
+"original": "ms::MkWhole(\"option.concurrent_editors_max\", 10, 1, 100),",
+"mutated": "ms::MkWhole(\"option.concurrent_editors_maxx\", 10, 1, 100),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_remainder_settings_censusonehundredthirtyeight.h",
+"line": 49,
+"original": "ms::MkWhole(\"option.concurrent_editors_max\", 10, 1, 100),",
+"mutated": "ms::MkWhole(\"option.concurrent_editors_max\", 10, 2, 100),",
+"status": "killed",
+"round": "lower bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_remainder_settings_censusonehundredthirtyeight.h",
+"line": 49,
+"original": "ms::MkWhole(\"option.concurrent_editors_max\", 10, 1, 100),",
+"mutated": "ms::MkWhole(\"option.concurrent_editors_max\", 10, 0, 100),",
+"status": "killed",
+"round": "lower bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_remainder_settings_censusonehundredthirtyeight.h",
+"line": 49,
+"original": "ms::MkWhole(\"option.concurrent_editors_max\", 10, 1, 100),",
+"mutated": "ms::MkWhole(\"option.concurrent_editors_max\", 10, 1, 101),",
+"status": "killed",
+"round": "upper bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_remainder_settings_censusonehundredthirtyeight.h",
+"line": 49,
+"original": "ms::MkWhole(\"option.concurrent_editors_max\", 10, 1, 100),",
+"mutated": "ms::MkWhole(\"option.concurrent_editors_max\", 10, 1, 99),",
+"status": "killed",
+"round": "upper bound lowered"
+}
+]

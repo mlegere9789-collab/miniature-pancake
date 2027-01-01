@@ -1,0 +1,50 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_remainder_settings_censusonehundredthirtyeight.h",
+"line": 76,
+"original": "ms::MkWhole(\"interface.scale_percent\", 100, 50, 400),",
+"mutated": "ms::MkWhole(\"interface.scale_percent\", 101, 50, 400),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_remainder_settings_censusonehundredthirtyeight.h",
+"line": 76,
+"original": "ms::MkWhole(\"interface.scale_percent\", 100, 50, 400),",
+"mutated": "ms::MkWhole(\"interface.scale_percentx\", 100, 50, 400),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_remainder_settings_censusonehundredthirtyeight.h",
+"line": 76,
+"original": "ms::MkWhole(\"interface.scale_percent\", 100, 50, 400),",
+"mutated": "ms::MkWhole(\"interface.scale_percent\", 100, 51, 400),",
+"status": "killed",
+"round": "lower bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_remainder_settings_censusonehundredthirtyeight.h",
+"line": 76,
+"original": "ms::MkWhole(\"interface.scale_percent\", 100, 50, 400),",
+"mutated": "ms::MkWhole(\"interface.scale_percent\", 100, 49, 400),",
+"status": "killed",
+"round": "lower bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_remainder_settings_censusonehundredthirtyeight.h",
+"line": 76,
+"original": "ms::MkWhole(\"interface.scale_percent\", 100, 50, 400),",
+"mutated": "ms::MkWhole(\"interface.scale_percent\", 100, 50, 401),",
+"status": "killed",
+"round": "upper bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_remainder_settings_censusonehundredthirtyeight.h",
+"line": 76,
+"original": "ms::MkWhole(\"interface.scale_percent\", 100, 50, 400),",
+"mutated": "ms::MkWhole(\"interface.scale_percent\", 100, 50, 399),",
+"status": "killed",
+"round": "upper bound lowered"
+}
+]

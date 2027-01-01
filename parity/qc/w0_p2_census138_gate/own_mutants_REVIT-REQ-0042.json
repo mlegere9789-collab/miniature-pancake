@@ -1,0 +1,50 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_remainder_settings_censusonehundredthirtyeight.h",
+"line": 66,
+"original": "ms::MkWhole(\"browser.dock_count_max\", 4, 1, 16),",
+"mutated": "ms::MkWhole(\"browser.dock_count_max\", 5, 1, 16),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_remainder_settings_censusonehundredthirtyeight.h",
+"line": 66,
+"original": "ms::MkWhole(\"browser.dock_count_max\", 4, 1, 16),",
+"mutated": "ms::MkWhole(\"browser.dock_count_maxx\", 4, 1, 16),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_remainder_settings_censusonehundredthirtyeight.h",
+"line": 66,
+"original": "ms::MkWhole(\"browser.dock_count_max\", 4, 1, 16),",
+"mutated": "ms::MkWhole(\"browser.dock_count_max\", 4, 2, 16),",
+"status": "killed",
+"round": "lower bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_remainder_settings_censusonehundredthirtyeight.h",
+"line": 66,
+"original": "ms::MkWhole(\"browser.dock_count_max\", 4, 1, 16),",
+"mutated": "ms::MkWhole(\"browser.dock_count_max\", 4, 0, 16),",
+"status": "killed",
+"round": "lower bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_remainder_settings_censusonehundredthirtyeight.h",
+"line": 66,
+"original": "ms::MkWhole(\"browser.dock_count_max\", 4, 1, 16),",
+"mutated": "ms::MkWhole(\"browser.dock_count_max\", 4, 1, 17),",
+"status": "killed",
+"round": "upper bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_remainder_settings_censusonehundredthirtyeight.h",
+"line": 66,
+"original": "ms::MkWhole(\"browser.dock_count_max\", 4, 1, 16),",
+"mutated": "ms::MkWhole(\"browser.dock_count_max\", 4, 1, 15),",
+"status": "killed",
+"round": "upper bound lowered"
+}
+]
