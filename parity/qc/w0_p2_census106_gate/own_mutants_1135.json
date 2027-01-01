@@ -1,0 +1,58 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
+"line": 59,
+"original": "MkChoice(\"dblclick.family_action\", {\"edit\", \"select\", \"none\"}, \"edit\"),",
+"mutated": "MkChoice(\"dblclick.family_action\", {\"edit\", \"select\", \"none\"}, \"select\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
+"line": 59,
+"original": "MkChoice(\"dblclick.family_action\", {\"edit\", \"select\", \"none\"}, \"edit\"),",
+"mutated": "MkChoice(\"dblclick.family_actionx\", {\"edit\", \"select\", \"none\"}, \"edit\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
+"line": 59,
+"original": "MkChoice(\"dblclick.family_action\", {\"edit\", \"select\", \"none\"}, \"edit\"),",
+"mutated": "MkChoice(\"dblclick.family_action\", {\"editz\", \"select\", \"none\"}, \"edit\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
+"line": 59,
+"original": "MkChoice(\"dblclick.family_action\", {\"edit\", \"select\", \"none\"}, \"edit\"),",
+"mutated": "MkChoice(\"dblclick.family_action\", {\"edit\", \"select\"}, \"edit\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
+"line": 59,
+"original": "MkChoice(\"dblclick.family_action\", {\"edit\", \"select\", \"none\"}, \"edit\"),",
+"mutated": "MkChoice(\"dblclick.family_action\", {\"edit\", \"select\", \"none\", \"auto\"}, \"edit\"),",
+"status": "killed",
+"round": "extra word appended"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
+"line": 59,
+"original": "MkChoice(\"dblclick.family_action\", {\"edit\", \"select\", \"none\"}, \"edit\"),",
+"mutated": "MkChoice(\"dblclick.family_action\", {\"none\", \"edit\", \"select\", \"none\"}, \"edit\"),",
+"status": "killed",
+"round": "extra word prepended"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
+"line": 59,
+"original": "MkChoice(\"dblclick.family_action\", {\"edit\", \"select\", \"none\"}, \"edit\"),",
+"mutated": "MkChoice(\"dblclick.family_action\", {\"none\", \"select\", \"edit\"}, \"edit\"),",
+"status": "killed",
+"round": "first and last word swapped"
+}
+]

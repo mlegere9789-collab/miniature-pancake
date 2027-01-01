@@ -1,0 +1,58 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
+"line": 70,
+"original": "MkChoice(\"open.workset_choice\", {\"all\", \"none\", \"last_viewed\"}, \"all\"),",
+"mutated": "MkChoice(\"open.workset_choice\", {\"all\", \"none\", \"last_viewed\"}, \"none\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
+"line": 70,
+"original": "MkChoice(\"open.workset_choice\", {\"all\", \"none\", \"last_viewed\"}, \"all\"),",
+"mutated": "MkChoice(\"open.workset_choicex\", {\"all\", \"none\", \"last_viewed\"}, \"all\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
+"line": 70,
+"original": "MkChoice(\"open.workset_choice\", {\"all\", \"none\", \"last_viewed\"}, \"all\"),",
+"mutated": "MkChoice(\"open.workset_choice\", {\"allz\", \"none\", \"last_viewed\"}, \"all\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
+"line": 70,
+"original": "MkChoice(\"open.workset_choice\", {\"all\", \"none\", \"last_viewed\"}, \"all\"),",
+"mutated": "MkChoice(\"open.workset_choice\", {\"all\", \"none\"}, \"all\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
+"line": 70,
+"original": "MkChoice(\"open.workset_choice\", {\"all\", \"none\", \"last_viewed\"}, \"all\"),",
+"mutated": "MkChoice(\"open.workset_choice\", {\"all\", \"none\", \"last_viewed\", \"auto\"}, \"all\"),",
+"status": "killed",
+"round": "extra word appended"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
+"line": 70,
+"original": "MkChoice(\"open.workset_choice\", {\"all\", \"none\", \"last_viewed\"}, \"all\"),",
+"mutated": "MkChoice(\"open.workset_choice\", {\"none\", \"all\", \"none\", \"last_viewed\"}, \"all\"),",
+"status": "killed",
+"round": "extra word prepended"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
+"line": 70,
+"original": "MkChoice(\"open.workset_choice\", {\"all\", \"none\", \"last_viewed\"}, \"all\"),",
+"mutated": "MkChoice(\"open.workset_choice\", {\"last_viewed\", \"none\", \"all\"}, \"all\"),",
+"status": "killed",
+"round": "first and last word swapped"
+}
+]

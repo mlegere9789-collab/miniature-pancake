@@ -1,0 +1,58 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
+"line": 31,
+"original": "MkChoice(\"wall.insert_wrapping\", {\"do_not_wrap\", \"exterior\", \"interior\", \"both\"}, \"do_not_wrap\"),",
+"mutated": "MkChoice(\"wall.insert_wrapping\", {\"do_not_wrap\", \"exterior\", \"interior\", \"both\"}, \"exterior\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
+"line": 31,
+"original": "MkChoice(\"wall.insert_wrapping\", {\"do_not_wrap\", \"exterior\", \"interior\", \"both\"}, \"do_not_wrap\"),",
+"mutated": "MkChoice(\"wall.insert_wrappingx\", {\"do_not_wrap\", \"exterior\", \"interior\", \"both\"}, \"do_not_wrap\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
+"line": 31,
+"original": "MkChoice(\"wall.insert_wrapping\", {\"do_not_wrap\", \"exterior\", \"interior\", \"both\"}, \"do_not_wrap\"),",
+"mutated": "MkChoice(\"wall.insert_wrapping\", {\"do_not_wrapz\", \"exterior\", \"interior\", \"both\"}, \"do_not_wrap\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
+"line": 31,
+"original": "MkChoice(\"wall.insert_wrapping\", {\"do_not_wrap\", \"exterior\", \"interior\", \"both\"}, \"do_not_wrap\"),",
+"mutated": "MkChoice(\"wall.insert_wrapping\", {\"do_not_wrap\", \"exterior\", \"interior\"}, \"do_not_wrap\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
+"line": 31,
+"original": "MkChoice(\"wall.insert_wrapping\", {\"do_not_wrap\", \"exterior\", \"interior\", \"both\"}, \"do_not_wrap\"),",
+"mutated": "MkChoice(\"wall.insert_wrapping\", {\"do_not_wrap\", \"exterior\", \"interior\", \"both\", \"auto\"}, \"do_not_wrap\"),",
+"status": "killed",
+"round": "extra word appended"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
+"line": 31,
+"original": "MkChoice(\"wall.insert_wrapping\", {\"do_not_wrap\", \"exterior\", \"interior\", \"both\"}, \"do_not_wrap\"),",
+"mutated": "MkChoice(\"wall.insert_wrapping\", {\"none\", \"do_not_wrap\", \"exterior\", \"interior\", \"both\"}, \"do_not_wrap\"),",
+"status": "killed",
+"round": "extra word prepended"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
+"line": 31,
+"original": "MkChoice(\"wall.insert_wrapping\", {\"do_not_wrap\", \"exterior\", \"interior\", \"both\"}, \"do_not_wrap\"),",
+"mutated": "MkChoice(\"wall.insert_wrapping\", {\"both\", \"exterior\", \"interior\", \"do_not_wrap\"}, \"do_not_wrap\"),",
+"status": "killed",
+"round": "first and last word swapped"
+}
+]

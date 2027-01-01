@@ -1,0 +1,58 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
+"line": 34,
+"original": "MkChoice(\"railing.rail_join\", {\"extend\", \"add_segments\"}, \"extend\"),",
+"mutated": "MkChoice(\"railing.rail_join\", {\"extend\", \"add_segments\"}, \"add_segments\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
+"line": 34,
+"original": "MkChoice(\"railing.rail_join\", {\"extend\", \"add_segments\"}, \"extend\"),",
+"mutated": "MkChoice(\"railing.rail_joinx\", {\"extend\", \"add_segments\"}, \"extend\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
+"line": 34,
+"original": "MkChoice(\"railing.rail_join\", {\"extend\", \"add_segments\"}, \"extend\"),",
+"mutated": "MkChoice(\"railing.rail_join\", {\"extendz\", \"add_segments\"}, \"extend\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
+"line": 34,
+"original": "MkChoice(\"railing.rail_join\", {\"extend\", \"add_segments\"}, \"extend\"),",
+"mutated": "MkChoice(\"railing.rail_join\", {\"extend\"}, \"extend\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
+"line": 34,
+"original": "MkChoice(\"railing.rail_join\", {\"extend\", \"add_segments\"}, \"extend\"),",
+"mutated": "MkChoice(\"railing.rail_join\", {\"extend\", \"add_segments\", \"auto\"}, \"extend\"),",
+"status": "killed",
+"round": "extra word appended"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
+"line": 34,
+"original": "MkChoice(\"railing.rail_join\", {\"extend\", \"add_segments\"}, \"extend\"),",
+"mutated": "MkChoice(\"railing.rail_join\", {\"none\", \"extend\", \"add_segments\"}, \"extend\"),",
+"status": "killed",
+"round": "extra word prepended"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
+"line": 34,
+"original": "MkChoice(\"railing.rail_join\", {\"extend\", \"add_segments\"}, \"extend\"),",
+"mutated": "MkChoice(\"railing.rail_join\", {\"add_segments\", \"extend\"}, \"extend\"),",
+"status": "killed",
+"round": "first and last word swapped"
+}
+]

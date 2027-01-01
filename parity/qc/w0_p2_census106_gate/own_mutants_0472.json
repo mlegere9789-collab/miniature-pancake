@@ -1,0 +1,58 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
+"line": 44,
+"original": "MkChoice(\"energy.model_display\", {\"surfaces\", \"shaded\", \"wireframe\"}, \"shaded\"),",
+"mutated": "MkChoice(\"energy.model_display\", {\"surfaces\", \"shaded\", \"wireframe\"}, \"surfaces\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
+"line": 44,
+"original": "MkChoice(\"energy.model_display\", {\"surfaces\", \"shaded\", \"wireframe\"}, \"shaded\"),",
+"mutated": "MkChoice(\"energy.model_displayx\", {\"surfaces\", \"shaded\", \"wireframe\"}, \"shaded\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
+"line": 44,
+"original": "MkChoice(\"energy.model_display\", {\"surfaces\", \"shaded\", \"wireframe\"}, \"shaded\"),",
+"mutated": "MkChoice(\"energy.model_display\", {\"surfacesz\", \"shaded\", \"wireframe\"}, \"shaded\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
+"line": 44,
+"original": "MkChoice(\"energy.model_display\", {\"surfaces\", \"shaded\", \"wireframe\"}, \"shaded\"),",
+"mutated": "MkChoice(\"energy.model_display\", {\"surfaces\", \"shaded\"}, \"shaded\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
+"line": 44,
+"original": "MkChoice(\"energy.model_display\", {\"surfaces\", \"shaded\", \"wireframe\"}, \"shaded\"),",
+"mutated": "MkChoice(\"energy.model_display\", {\"surfaces\", \"shaded\", \"wireframe\", \"auto\"}, \"shaded\"),",
+"status": "killed",
+"round": "extra word appended"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
+"line": 44,
+"original": "MkChoice(\"energy.model_display\", {\"surfaces\", \"shaded\", \"wireframe\"}, \"shaded\"),",
+"mutated": "MkChoice(\"energy.model_display\", {\"none\", \"surfaces\", \"shaded\", \"wireframe\"}, \"shaded\"),",
+"status": "killed",
+"round": "extra word prepended"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
+"line": 44,
+"original": "MkChoice(\"energy.model_display\", {\"surfaces\", \"shaded\", \"wireframe\"}, \"shaded\"),",
+"mutated": "MkChoice(\"energy.model_display\", {\"wireframe\", \"shaded\", \"surfaces\"}, \"shaded\"),",
+"status": "killed",
+"round": "first and last word swapped"
+}
+]

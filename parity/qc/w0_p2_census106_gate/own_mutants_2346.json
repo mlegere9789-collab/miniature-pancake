@@ -1,0 +1,58 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
+"line": 71,
+"original": "MkChoice(\"tempdim.opening_reference\", {\"centre\", \"edges\"}, \"centre\"),",
+"mutated": "MkChoice(\"tempdim.opening_reference\", {\"centre\", \"edges\"}, \"edges\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
+"line": 71,
+"original": "MkChoice(\"tempdim.opening_reference\", {\"centre\", \"edges\"}, \"centre\"),",
+"mutated": "MkChoice(\"tempdim.opening_referencex\", {\"centre\", \"edges\"}, \"centre\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
+"line": 71,
+"original": "MkChoice(\"tempdim.opening_reference\", {\"centre\", \"edges\"}, \"centre\"),",
+"mutated": "MkChoice(\"tempdim.opening_reference\", {\"centrez\", \"edges\"}, \"centre\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
+"line": 71,
+"original": "MkChoice(\"tempdim.opening_reference\", {\"centre\", \"edges\"}, \"centre\"),",
+"mutated": "MkChoice(\"tempdim.opening_reference\", {\"centre\"}, \"centre\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
+"line": 71,
+"original": "MkChoice(\"tempdim.opening_reference\", {\"centre\", \"edges\"}, \"centre\"),",
+"mutated": "MkChoice(\"tempdim.opening_reference\", {\"centre\", \"edges\", \"auto\"}, \"centre\"),",
+"status": "killed",
+"round": "extra word appended"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
+"line": 71,
+"original": "MkChoice(\"tempdim.opening_reference\", {\"centre\", \"edges\"}, \"centre\"),",
+"mutated": "MkChoice(\"tempdim.opening_reference\", {\"none\", \"centre\", \"edges\"}, \"centre\"),",
+"status": "killed",
+"round": "extra word prepended"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
+"line": 71,
+"original": "MkChoice(\"tempdim.opening_reference\", {\"centre\", \"edges\"}, \"centre\"),",
+"mutated": "MkChoice(\"tempdim.opening_reference\", {\"edges\", \"centre\"}, \"centre\"),",
+"status": "killed",
+"round": "first and last word swapped"
+}
+]

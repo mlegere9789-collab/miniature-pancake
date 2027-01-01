@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
+"line": 65,
+"original": "MkSwitch(\"export.fbx_include_textures\", true),",
+"mutated": "MkSwitch(\"export.fbx_include_textures\", false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
+"line": 65,
+"original": "MkSwitch(\"export.fbx_include_textures\", true),",
+"mutated": "MkSwitch(\"export.fbx_include_texturesx\", true),",
+"status": "killed",
+"round": "key renamed"
+}
+]

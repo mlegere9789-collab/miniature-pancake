@@ -1,0 +1,58 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
+"line": 69,
+"original": "MkChoice(\"open.detach_mode\", {\"none\", \"detach_keep_worksets\", \"detach_discard_worksets\"}, \"none\"),",
+"mutated": "MkChoice(\"open.detach_mode\", {\"none\", \"detach_keep_worksets\", \"detach_discard_worksets\"}, \"detach_keep_worksets\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
+"line": 69,
+"original": "MkChoice(\"open.detach_mode\", {\"none\", \"detach_keep_worksets\", \"detach_discard_worksets\"}, \"none\"),",
+"mutated": "MkChoice(\"open.detach_modex\", {\"none\", \"detach_keep_worksets\", \"detach_discard_worksets\"}, \"none\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
+"line": 69,
+"original": "MkChoice(\"open.detach_mode\", {\"none\", \"detach_keep_worksets\", \"detach_discard_worksets\"}, \"none\"),",
+"mutated": "MkChoice(\"open.detach_mode\", {\"nonez\", \"detach_keep_worksets\", \"detach_discard_worksets\"}, \"none\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
+"line": 69,
+"original": "MkChoice(\"open.detach_mode\", {\"none\", \"detach_keep_worksets\", \"detach_discard_worksets\"}, \"none\"),",
+"mutated": "MkChoice(\"open.detach_mode\", {\"none\", \"detach_keep_worksets\"}, \"none\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
+"line": 69,
+"original": "MkChoice(\"open.detach_mode\", {\"none\", \"detach_keep_worksets\", \"detach_discard_worksets\"}, \"none\"),",
+"mutated": "MkChoice(\"open.detach_mode\", {\"none\", \"detach_keep_worksets\", \"detach_discard_worksets\", \"auto\"}, \"none\"),",
+"status": "killed",
+"round": "extra word appended"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
+"line": 69,
+"original": "MkChoice(\"open.detach_mode\", {\"none\", \"detach_keep_worksets\", \"detach_discard_worksets\"}, \"none\"),",
+"mutated": "MkChoice(\"open.detach_mode\", {\"none\", \"none\", \"detach_keep_worksets\", \"detach_discard_worksets\"}, \"none\"),",
+"status": "killed",
+"round": "extra word prepended"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
+"line": 69,
+"original": "MkChoice(\"open.detach_mode\", {\"none\", \"detach_keep_worksets\", \"detach_discard_worksets\"}, \"none\"),",
+"mutated": "MkChoice(\"open.detach_mode\", {\"detach_discard_worksets\", \"detach_keep_worksets\", \"none\"}, \"none\"),",
+"status": "killed",
+"round": "first and last word swapped"
+}
+]
