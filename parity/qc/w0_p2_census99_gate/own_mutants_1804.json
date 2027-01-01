@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/view_workflow_settings_census99.h",
+"line": 69,
+"original": "MkSwitch(\"edit.snap.include_non_edited\", true),",
+"mutated": "MkSwitch(\"edit.snap.include_non_edited\", false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/view_workflow_settings_census99.h",
+"line": 69,
+"original": "MkSwitch(\"edit.snap.include_non_edited\", true),",
+"mutated": "MkSwitch(\"edit.snap.include_non_editedx\", true),",
+"status": "killed",
+"round": "key renamed"
+}
+]

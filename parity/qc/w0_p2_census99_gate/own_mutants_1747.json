@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/view_workflow_settings_census99.h",
+"line": 54,
+"original": "MkSwitch(\"view.overlay.edit_freestyle\", false),",
+"mutated": "MkSwitch(\"view.overlay.edit_freestyle\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/view_workflow_settings_census99.h",
+"line": 54,
+"original": "MkSwitch(\"view.overlay.edit_freestyle\", false),",
+"mutated": "MkSwitch(\"view.overlay.edit_freestylex\", false),",
+"status": "killed",
+"round": "key renamed"
+}
+]

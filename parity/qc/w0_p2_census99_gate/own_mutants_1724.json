@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/view_workflow_settings_census99.h",
+"line": 39,
+"original": "MkSwitch(\"view.overlay.object_origins_all\", false),",
+"mutated": "MkSwitch(\"view.overlay.object_origins_all\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/view_workflow_settings_census99.h",
+"line": 39,
+"original": "MkSwitch(\"view.overlay.object_origins_all\", false),",
+"mutated": "MkSwitch(\"view.overlay.object_origins_allx\", false),",
+"status": "killed",
+"round": "key renamed"
+}
+]

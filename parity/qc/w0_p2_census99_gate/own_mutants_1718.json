@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/view_workflow_settings_census99.h",
+"line": 35,
+"original": "MkSwitch(\"view.overlay.extras\", true),",
+"mutated": "MkSwitch(\"view.overlay.extras\", false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/view_workflow_settings_census99.h",
+"line": 35,
+"original": "MkSwitch(\"view.overlay.extras\", true),",
+"mutated": "MkSwitch(\"view.overlay.extrasx\", true),",
+"status": "killed",
+"round": "key renamed"
+}
+]

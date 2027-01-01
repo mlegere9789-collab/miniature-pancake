@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/view_workflow_settings_census99.h",
+"line": 65,
+"original": "MkSwitch(\"edit.snap.affect_scale\", false),",
+"mutated": "MkSwitch(\"edit.snap.affect_scale\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/view_workflow_settings_census99.h",
+"line": 65,
+"original": "MkSwitch(\"edit.snap.affect_scale\", false),",
+"mutated": "MkSwitch(\"edit.snap.affect_scalex\", false),",
+"status": "killed",
+"round": "key renamed"
+}
+]

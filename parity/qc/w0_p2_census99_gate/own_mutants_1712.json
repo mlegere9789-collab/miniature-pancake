@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/view_workflow_settings_census99.h",
+"line": 29,
+"original": "MkSwitch(\"view.overlay.grid_floor\", true),",
+"mutated": "MkSwitch(\"view.overlay.grid_floor\", false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/view_workflow_settings_census99.h",
+"line": 29,
+"original": "MkSwitch(\"view.overlay.grid_floor\", true),",
+"mutated": "MkSwitch(\"view.overlay.grid_floorx\", true),",
+"status": "killed",
+"round": "key renamed"
+}
+]
