@@ -57,7 +57,7 @@ SPEC = [
     ('D8-SKETCHUP-SCENE-0009', 'face_style.mode', 'c', 'shaded', ['wireframe', 'hidden_line', 'shaded', 'textured', 'monochrome', 'physically_based'], 'Face Style', 'how faces are displayed'),
     ('D8-SKETCHUP-SCENE-0010', 'ambient_occlusion.distance_m', 'r', 1, (0, 1000, True), 'Ambient Occlusion Distance', 'the reach of screen-space occlusion'),
     ('D8-SKETCHUP-SCENE-0011', 'background_style.sky_colour', 'k', '#A0C8F0', None, 'Background Sky Colour', 'the sky colour of a background style'),
-    ('D8-SKETCHUP-SCENE-0012', 'watermark.scale', 'r', 1, (0, 100, True), 'Watermark Scale', 'the scale of an image overlaid on the view'),
+    ('D8-SKETCHUP-SCENE-0012', 'watermark.scale', 'r', 1, (0.01, 100, False), 'Watermark Scale', 'the scale of an image overlaid on the view'),
     ('D8-SKETCHUP-SCENE-0013', 'modeling_colours.inactive_section', 'k', '#909090', None, 'Inactive Section Colour', 'the colour of inactive section items'),
     ('D8-SKETCHUP-SCENE-0014', 'fast_style.disable_edge_effects', 'b', False, None, 'Fast Style Edge Effects', 'edge effects switched off to speed up big models'),
     ('D8-SKETCHUP-SCENE-0015', 'shadow_panel.dark_intensity', 'i', 45, (0, 100), 'Shadow Dark Intensity', 'how dark shadowed surfaces are drawn'),
@@ -68,7 +68,7 @@ SPEC = [
     ('D8-SKETCHUP-UX-0017', 'units.length_unit', 'c', 'metres', ['inches', 'feet', 'millimetres', 'centimetres', 'metres'], 'Length Unit', 'the unit in which lengths of a model are shown'),
     ('D8-SKETCHUP-CENSUS-0417', 'active_tag.name', 't', 'Untagged', (64, False), 'Active Tag', 'the tag used for new geometry'),
     ('D8-SKETCHUP-CENSUS-0578', 'viewport.style_name', 't', 'Default', (64, False), 'Viewport Style', 'the style a layout viewport uses'),
-    ('D8-SKETCHUP-CENSUS-0582', 'viewport.environment_name', 't', 'Default', (64, False), 'Viewport Environment', 'the environment a layout viewport uses'),
+    ('D8-SKETCHUP-CENSUS-0582', 'viewport.environment_name', 't', '', (64, True), 'Viewport Environment', 'the environment a layout viewport uses'),
 ]
 TOKEN = {'D8-REVIT-CENSUS-0679': 'gradient', 'D8-REVIT-CENSUS-0680': 'image', 'D8-REVIT-CENSUS-0681': 'colour',
          'D8-REVIT-CENSUS-0710': 'detail', 'D8-REVIT-CENSUS-0711': 'building', 'D8-REVIT-CENSUS-0712': 'wall'}

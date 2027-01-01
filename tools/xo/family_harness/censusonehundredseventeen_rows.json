@@ -1340,8 +1340,8 @@
   "split_id": "D8-SKETCHUP-SPLITB-4782",
   "test": "extra::FamCensusOneHundredSeventeenWatermarkScale",
   "program": "sketchup",
-  "op": "the model setting watermark.scale as a decimal number above 0 up to 100 (bounds compared to double precision), default 1",
-  "statement": "Dino 8 keeps the Watermark Scale setting (the scale of an image overlaid on the view) as the model setting watermark.scale, a decimal number above 0 up to 100 (bounds compared to double precision), default 1: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "op": "the model setting watermark.scale as a decimal number from 0.01 up to 100 (bounds compared to double precision), default 1",
+  "statement": "Dino 8 keeps the Watermark Scale setting (the scale of an image overlaid on the view) as the model setting watermark.scale, a decimal number from 0.01 up to 100 (bounds compared to double precision), default 1: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
   "corpus": "fam_censusonehundredseventeen_tests.cpp: watermark.scale offered the oracle's accepted and refused texts, saved and reloaded, loaded from 22 settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
@@ -1374,7 +1374,7 @@
    }
   ],
   "rest": "what the setting does in the application (the scale of an image overlaid on the view), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census117 2027-01-01: test extra::FamCensusOneHundredSeventeenWatermarkScale in dino8-kernel/tests/extra/fam_censusonehundredseventeen_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredseventeen.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting watermark.scale as a decimal number above 0 up to 100 (bounds compared to double precision), default 1, remainder in open row D8-SKETCHUP-SPLITB-4782"
+  "notes": "P2 census117 2027-01-01: test extra::FamCensusOneHundredSeventeenWatermarkScale in dino8-kernel/tests/extra/fam_censusonehundredseventeen_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredseventeen.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting watermark.scale as a decimal number from 0.01 up to 100 (bounds compared to double precision), default 1, remainder in open row D8-SKETCHUP-SPLITB-4782"
  },
  {
   "id": "D8-SKETCHUP-SCENE-0013",
@@ -1791,8 +1791,8 @@
   "split_id": "D8-SKETCHUP-SPLITB-4793",
   "test": "extra::FamCensusOneHundredSeventeenViewportEnvironmentName",
   "program": "sketchup",
-  "op": "the model setting viewport.environment_name as text of at most 64 bytes with blanks around it removed, no control characters, an empty text is refused, default \"Default\"",
-  "statement": "Dino 8 keeps the Viewport Environment setting (the environment a layout viewport uses) as the model setting viewport.environment_name, text of at most 64 bytes with blanks around it removed, no control characters, an empty text is refused, default \"Default\": it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "op": "the model setting viewport.environment_name as text of at most 64 bytes with blanks around it removed, no control characters, an empty text is accepted, default \"\"",
+  "statement": "Dino 8 keeps the Viewport Environment setting (the environment a layout viewport uses) as the model setting viewport.environment_name, text of at most 64 bytes with blanks around it removed, no control characters, an empty text is accepted, default \"\": it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
   "corpus": "fam_censusonehundredseventeen_tests.cpp: viewport.environment_name offered the oracle's accepted and refused texts, saved and reloaded, loaded from 22 settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
@@ -1825,6 +1825,6 @@
    }
   ],
   "rest": "what the setting does in the application (the environment a layout viewport uses), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census117 2027-01-01: test extra::FamCensusOneHundredSeventeenViewportEnvironmentName in dino8-kernel/tests/extra/fam_censusonehundredseventeen_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredseventeen.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting viewport.environment_name as text of at most 64 bytes with blanks around it removed, no control characters, an empty text is refused, default \"Default\", remainder in open row D8-SKETCHUP-SPLITB-4793"
+  "notes": "P2 census117 2027-01-01: test extra::FamCensusOneHundredSeventeenViewportEnvironmentName in dino8-kernel/tests/extra/fam_censusonehundredseventeen_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredseventeen.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting viewport.environment_name as text of at most 64 bytes with blanks around it removed, no control characters, an empty text is accepted, default \"\", remainder in open row D8-SKETCHUP-SPLITB-4793"
  }
 ]

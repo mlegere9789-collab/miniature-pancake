@@ -54,7 +54,7 @@ inline std::vector<Spec> BuildRegistry() {
       ms::MkChoice("face_style.mode", {"wireframe", "hidden_line", "shaded", "textured", "monochrome", "physically_based"}, "shaded"),
       ms::MkReal("ambient_occlusion.distance_m", 1.0, 0.0, 1000.0, true),
       ms::MkColour("background_style.sky_colour", "#A0C8F0"),
-      ms::MkReal("watermark.scale", 1.0, 0.0, 100.0, true),
+      ms::MkReal("watermark.scale", 1.0, 0.01, 100.0, false),
       ms::MkColour("modeling_colours.inactive_section", "#909090"),
       ms::MkSwitch("fast_style.disable_edge_effects", false),
       ms::MkWhole("shadow_panel.dark_intensity", 45, 0, 100),
@@ -65,7 +65,7 @@ inline std::vector<Spec> BuildRegistry() {
       ms::MkChoice("units.length_unit", {"inches", "feet", "millimetres", "centimetres", "metres"}, "metres"),
       ms::MkText("active_tag.name", "Untagged", 64, false),
       ms::MkText("viewport.style_name", "Default", 64, false),
-      ms::MkText("viewport.environment_name", "Default", 64, false),
+      ms::MkText("viewport.environment_name", "", 64, true),
   };
 }
 
