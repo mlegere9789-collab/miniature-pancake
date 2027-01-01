@@ -1767,8 +1767,8 @@
   "split_id": "D8-RHINO-SPLITB-7873",
   "test": "extra::FamCensusOneHundredFortyTwoSheetmetalBendFactorPercent",
   "program": "rhino",
-  "op": "the model setting sheetmetal.bend_factor_percent as a decimal number from 0 up to 100 (bounds compared to double precision), default 44",
-  "statement": "Dino 8 keeps the Bend Factor setting (the share in percent of the sheet thickness at which the neutral line of a bend lies) as the model setting sheetmetal.bend_factor_percent, a decimal number from 0 up to 100 (bounds compared to double precision), default 44: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "op": "the model setting sheetmetal.bend_factor_percent as a decimal number from 10 up to 90 (bounds compared to double precision), default 44",
+  "statement": "Dino 8 keeps the Bend Factor setting (the share in percent of the sheet thickness at which the neutral line of a bend lies) as the model setting sheetmetal.bend_factor_percent, a decimal number from 10 up to 90 (bounds compared to double precision), default 44: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
   "corpus": "fam_censusonehundredfortytwo_tests.cpp: sheetmetal.bend_factor_percent offered the oracle's accepted and refused texts, saved and reloaded, loaded from 22 settings texts, refused while redo entries are pending, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
@@ -1801,7 +1801,7 @@
    }
   ],
   "rest": "what the setting does in the application (the share in percent of the sheet thickness at which the neutral line of a bend lies), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census142 2027-01-01: test extra::FamCensusOneHundredFortyTwoSheetmetalBendFactorPercent in dino8-kernel/tests/extra/fam_censusonehundredfortytwo_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfortytwo.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting sheetmetal.bend_factor_percent as a decimal number from 0 up to 100 (bounds compared to double precision), default 44, remainder in open row D8-RHINO-SPLITB-7873"
+  "notes": "P2 census142 2027-01-01: test extra::FamCensusOneHundredFortyTwoSheetmetalBendFactorPercent in dino8-kernel/tests/extra/fam_censusonehundredfortytwo_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfortytwo.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting sheetmetal.bend_factor_percent as a decimal number from 10 up to 90 (bounds compared to double precision), default 44, remainder in open row D8-RHINO-SPLITB-7873"
  },
  {
   "id": "D8-RHINO-PAIN-0113",
@@ -1890,8 +1890,8 @@
   "split_id": "D8-RHINO-SPLITB-7876",
   "test": "extra::FamCensusOneHundredFortyTwoScanFeatureAngleDegrees",
   "program": "rhino",
-  "op": "the model setting scan.feature_angle_degrees as a decimal number above 0 up to 90 (bounds compared to double precision), default 30",
-  "statement": "Dino 8 keeps the Scan Feature Angle setting (the smallest angle in degrees between two faces of a scan mesh for which a feature edge is detected) as the model setting scan.feature_angle_degrees, a decimal number above 0 up to 90 (bounds compared to double precision), default 30: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "op": "the model setting scan.feature_angle_degrees as a decimal number above 5 up to 90 (bounds compared to double precision), default 30",
+  "statement": "Dino 8 keeps the Scan Feature Angle setting (the smallest angle in degrees between two faces of a scan mesh for which a feature edge is detected) as the model setting scan.feature_angle_degrees, a decimal number above 5 up to 90 (bounds compared to double precision), default 30: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
   "corpus": "fam_censusonehundredfortytwo_tests.cpp: scan.feature_angle_degrees offered the oracle's accepted and refused texts, saved and reloaded, loaded from 22 settings texts, refused while redo entries are pending, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
@@ -1924,7 +1924,7 @@
    }
   ],
   "rest": "what the setting does in the application (the smallest angle in degrees between two faces of a scan mesh for which a feature edge is detected), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census142 2027-01-01: test extra::FamCensusOneHundredFortyTwoScanFeatureAngleDegrees in dino8-kernel/tests/extra/fam_censusonehundredfortytwo_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfortytwo.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting scan.feature_angle_degrees as a decimal number above 0 up to 90 (bounds compared to double precision), default 30, remainder in open row D8-RHINO-SPLITB-7876"
+  "notes": "P2 census142 2027-01-01: test extra::FamCensusOneHundredFortyTwoScanFeatureAngleDegrees in dino8-kernel/tests/extra/fam_censusonehundredfortytwo_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfortytwo.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting scan.feature_angle_degrees as a decimal number above 5 up to 90 (bounds compared to double precision), default 30, remainder in open row D8-RHINO-SPLITB-7876"
  },
  {
   "id": "D8-RHINO-UX-0034",
