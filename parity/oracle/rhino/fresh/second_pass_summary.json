@@ -400,5 +400,13 @@
   "pdf",
   "svg",
   "xyz"
- ]
+ ],
+ "menu_pass2": {
+  "ids_pass1": 946,
+  "ids_pass2": 946,
+  "common": 946,
+  "both_ran_a_command": 752,
+  "same_first_command": 713,
+  "crash_markers": 0
+ }
 }
