@@ -442,7 +442,7 @@
   "statement": "Dino 8 keeps the Paste (Modify tab) feature as the command paste of its draft session model: it makes copies of the clipboard elements moved by a whole-number offset (dx, dy, each at most 99999 in absolute value; every moved coordinate must stay within 99999), gives them the next numbers, selects them, answers the count and the first number, in one undo step; it refuses an empty clipboard; it takes only the declared arguments and refuses every other call that has a well-formed command name (no padding, no empty word) with a message that starts with the command name, leaving the document and the undo list as they were.",
   "split_id": "D8-REVIT-SPLITB-3565",
   "rest": "the application's paste modes (aligned, to a level, to selected views), paste of hosted elements and the clipboard shared with other applications",
-  "corpus": "fam_censusonehundredfiftytwo_tests.cpp: 771 scripted calls of the model command paste and its setup (accepted, refused, undone, redone) replayed against the independent model's texts",
+  "corpus": "fam_censusonehundredfiftytwo_tests.cpp: 791 scripted calls of the model command paste and its setup (accepted, refused, undone, redone) replayed against the independent model's texts",
   "tolerance": {
    "class": "EXACT",
    "threshold": "session texts, answer and refusal messages and undo and redo depths compared exactly"
