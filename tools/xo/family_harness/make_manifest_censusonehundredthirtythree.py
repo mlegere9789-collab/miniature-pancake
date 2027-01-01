@@ -62,7 +62,7 @@ def row_gates(rid):
 
 
 manifest = {"batch_id": a.batch_id, "branch": a.branch,
-            "scope_note": "These credits cover 59 Archicad PAIN, REQ and UX rows whose text or acceptance threshold names one measurable limit, default, count, time budget, tolerance or mode (frame times, open, regeneration and export times, tolerances in millimetres and percent, counts, scores, a layer print mode, a pick mode, a canvas colour, switches); each row is rewritten into a measurable clause set on a typed settings table of its own (declared kind, range and default, accepted and refused texts, save and reload, load counting, undo and redo) and pinned by tables from an independent Python model; none claims that the behaviour meets the threshold in the application or equality with any vendor program, and the part of each row that is left is an open remainder row",
+            "scope_note": "These credits cover 60 Rhino and Grasshopper PAIN, REQ and UX rows whose text or acceptance threshold names one measurable limit, default, count, time budget, share, ratio or mode (response, open and regeneration times, frame rates, success and pass shares in percent, counts and depths, a speedup, contrast ratios, a tab position word, an accent colour, a switch); each row is rewritten into a measurable clause set on a typed settings table of its own (declared kind, range and default, accepted and refused texts, save and reload, load counting, undo and redo) and pinned by tables from an independent Python model; none claims that the behaviour meets the threshold in the application or equality with any vendor program, and the part of each row that is left is an open remainder row",
             "claim_map": claims, "rows": []}
 lines = []
 for r in rows:
