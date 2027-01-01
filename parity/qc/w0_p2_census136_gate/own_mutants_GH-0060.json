@@ -1,0 +1,58 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/model_family_settings_censusonehundredthirtysix.h",
+"line": 67,
+"original": "ms::MkText(\"user_object_folder.path\", \"\", 260, true),",
+"mutated": "ms::MkText(\"user_object_folder.path\", \"X\", 260, true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_family_settings_censusonehundredthirtysix.h",
+"line": 67,
+"original": "ms::MkText(\"user_object_folder.path\", \"\", 260, true),",
+"mutated": "ms::MkText(\"user_object_folder.pathx\", \"\", 260, true),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_family_settings_censusonehundredthirtysix.h",
+"line": 67,
+"original": "ms::MkText(\"user_object_folder.path\", \"\", 260, true),",
+"mutated": "ms::MkText(\"user_object_folder.path\", \"\", 261, true),",
+"status": "killed",
+"round": "text length limit raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_family_settings_censusonehundredthirtysix.h",
+"line": 67,
+"original": "ms::MkText(\"user_object_folder.path\", \"\", 260, true),",
+"mutated": "ms::MkText(\"user_object_folder.path\", \"\", 259, true),",
+"status": "killed",
+"round": "text length limit lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_family_settings_censusonehundredthirtysix.h",
+"line": 67,
+"original": "ms::MkText(\"user_object_folder.path\", \"\", 260, true),",
+"mutated": "ms::MkText(\"user_object_folder.path\", \"\", 260, false),",
+"status": "killed",
+"round": "empty text flag flipped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_family_settings_censusonehundredthirtysix.h",
+"line": 170,
+"original": "values_[sp->key] = canon;",
+"mutated": "if (values_[sp->key] == sp->def) values_[sp->key] = canon;",
+"status": "killed",
+"round": "load first valid line wins"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_family_settings_censusonehundredthirtysix.h",
+"line": 170,
+"original": "values_[sp->key] = canon;",
+"mutated": "if (canon != sp->def) values_[sp->key] = canon;",
+"status": "killed",
+"round": "load skips a line equal to the default"
+}
+]
