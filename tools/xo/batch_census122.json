@@ -4,7 +4,7 @@
  "scope_note": "These credits cover 61 census-group-free rows of one program (Revit option rows: terrain, wall, level, window, railing, structural, systems, numbering, array, reminder, print and export options) whose text names one typed option; each row is rewritten into a measurable clause set on a typed settings table of its own (declared kind, range and default, accepted and refused texts, save and reload, load counting, undo and redo) and pinned by tables from an independent Python model; none claims equality with the reference application and the part of each row that is left is an open remainder row.",
  "claim_map": {
   "file": "dino8-kernel/include/dino8/kernel/revit_option_settings_censusonehundredtwentytwo.h; dino8-kernel/include/dino8/kernel/model_settings_table.h",
-  "note": "Claimed code: (1) the whole settings registry header revit_option_settings_censusonehundredtwentytwo.h, lines 1-190 (BuildRegistry, Registry, FindSpec, Model Has/Get/Number/Set/Undo/Redo/UndoDepth/RedoDepth/Save/Load/Reset); (2) the helpers of model_settings_table.h that the registry and Model rely on: TrimBlanks, Lower, RealText and the MkSwitch, MkChoice, MkWhole, MkReal, MkColour and MkText builders, lines 36-109; (3) AllDigits and the whole of Canonical (switch, word list, whole number, real number, colour and text branches), lines 184-267. Not claimed and not gated: BuildRegistry, Registry, FindSpec and Model of model_settings_table.h (lines 111-182 and 269-352), which belong to another lane's settings table and which no row here uses. Every mutant the tool generates is run (--max-per-line 100, --max 3000, above the candidate count, nothing sampled out), at the branch tip, the seed named in each gate file. The Mk builder calls in BuildRegistry (defaults, bounds, words, limits, keys) are additionally covered by hand-made mutants (own_mutants_*.json).",
+  "note": "mutgate2 generates no delete-if-guard mutant, so the gate rate does not cover the overflow guard of the whole-number branch (the early refusal in the digit loop of Canonical); the own mutant overflow guard deleted (six whole-number rows) stands in for it. Claimed code: (1) the whole settings registry header revit_option_settings_censusonehundredtwentytwo.h, lines 1-190 (BuildRegistry, Registry, FindSpec, Model Has/Get/Number/Set/Undo/Redo/UndoDepth/RedoDepth/Save/Load/Reset); (2) the helpers of model_settings_table.h that the registry and Model rely on: TrimBlanks, Lower, RealText and the MkSwitch, MkChoice, MkWhole, MkReal, MkColour and MkText builders, lines 36-109; (3) AllDigits and the whole of Canonical (switch, word list, whole number, real number, colour and text branches), lines 184-267. Not claimed and not gated: BuildRegistry, Registry, FindSpec and Model of model_settings_table.h (lines 111-182 and 269-352), which belong to another lane's settings table and which no row here uses. Every mutant the tool generates is run (--max-per-line 100, --max 3000, above the candidate count, nothing sampled out), at the branch tip, the seed named in each gate file. The Mk builder calls in BuildRegistry (defaults, bounds, words, limits, keys) are additionally covered by hand-made mutants (own_mutants_*.json).",
   "tests_run": "all 61 tests of the family",
   "groups": [
    {
@@ -1096,8 +1096,8 @@
     "parity/qc/w0_p2_census122_gate/helpers.json",
     "parity/qc/w0_p2_census122_gate/canon.json"
    ],
-   "own_mutants": 8,
-   "own_killed": 8,
+   "own_mutants": 9,
+   "own_killed": 9,
    "split_rows": [
     "D8-REVIT-SPLITB-3630"
    ]
@@ -1432,8 +1432,8 @@
     "parity/qc/w0_p2_census122_gate/helpers.json",
     "parity/qc/w0_p2_census122_gate/canon.json"
    ],
-   "own_mutants": 8,
-   "own_killed": 8,
+   "own_mutants": 9,
+   "own_killed": 9,
    "split_rows": [
     "D8-REVIT-SPLITB-3638"
    ]
@@ -1768,8 +1768,8 @@
     "parity/qc/w0_p2_census122_gate/helpers.json",
     "parity/qc/w0_p2_census122_gate/canon.json"
    ],
-   "own_mutants": 8,
-   "own_killed": 8,
+   "own_mutants": 9,
+   "own_killed": 9,
    "split_rows": [
     "D8-REVIT-SPLITB-3646"
    ]
@@ -2020,8 +2020,8 @@
     "parity/qc/w0_p2_census122_gate/helpers.json",
     "parity/qc/w0_p2_census122_gate/canon.json"
    ],
-   "own_mutants": 8,
-   "own_killed": 8,
+   "own_mutants": 9,
+   "own_killed": 9,
    "split_rows": [
     "D8-REVIT-SPLITB-3652"
    ]
@@ -2062,8 +2062,8 @@
     "parity/qc/w0_p2_census122_gate/helpers.json",
     "parity/qc/w0_p2_census122_gate/canon.json"
    ],
-   "own_mutants": 8,
-   "own_killed": 8,
+   "own_mutants": 9,
+   "own_killed": 9,
    "split_rows": [
     "D8-REVIT-SPLITB-3653"
    ]
@@ -2272,8 +2272,8 @@
     "parity/qc/w0_p2_census122_gate/helpers.json",
     "parity/qc/w0_p2_census122_gate/canon.json"
    ],
-   "own_mutants": 8,
-   "own_killed": 8,
+   "own_mutants": 9,
+   "own_killed": 9,
    "split_rows": [
     "D8-REVIT-SPLITB-3658"
    ]

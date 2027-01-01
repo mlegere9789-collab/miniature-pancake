@@ -62,5 +62,13 @@
 "mutated": "if (canon != sp->def) values_[sp->key] = canon;",
 "status": "killed",
 "round": "load skips a line equal to the default"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+"line": 217,
+"original": "if (v > lim) { msg = sp.key + \": outside the allowed range\"; return false; }",
+"mutated": "if (false) { msg = sp.key + \": outside the allowed range\"; return false; }",
+"status": "killed",
+"round": "overflow guard deleted"
 }
 ]

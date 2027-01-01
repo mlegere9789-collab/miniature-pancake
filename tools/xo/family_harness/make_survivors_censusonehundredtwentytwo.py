@@ -65,7 +65,8 @@ out = {"note": "Survivors of the mutgate2 runs at the branch tip%s. Every surviv
        "sanitizer_runs": [],
        "equivalent": [], "outside_claim": [],
        "not_pinned": [{"file": "dino8-kernel/include/dino8/kernel/model_settings_table.h", "line": 241,
-                       "text": "the 'expected a finite number' message of the real branch is not pinned and no row claims it: the isfinite check is a dead branch, because a text that reads as an infinite value (for example 1e999) is refused by the upper bound of every real setting anyway, with the 'outside the allowed range' message; the tests pin that such texts are refused and name the setting, not which of the two messages says so"}]}
+                       "text": "the 'expected a finite number' message of the real branch is not pinned and no row claims it. The isfinite check runs before the range check, so a text such as 1e999 is refused with that message, not with 'outside the allowed range'; the tests pin that such texts are refused and name the setting, not which of the two messages says so"}],
+       "gate_coverage_note": "mutgate2 does not generate a delete-if-guard mutant. The 0.968 gate rate therefore did not cover the overflow guard (the 'if (v > lim)' early refusal in the digit loop of the whole-number branch of Canonical, model_settings_table.h). The own mutant 'overflow guard deleted' (own_mutants_<row>.json, round of own_mutants_censusonehundredtwentytwo.py) stands in for it for the six whole-number rows; it is killed by the wrap-around texts 2^64+lo, 2^64+mid, 2^64+hi, 2^63+1, 2^65+1 and their sign and leading-zero variants. A second variant that only raises the guard limit is behaviourally equivalent (the final range check refuses the value) and is not counted."}
 for key in sorted(by_key, key=lambda k: (k[0], k[1])):
     lab = by_key[key]
     entry = {"file": lab["file"], "line": lab["line"], "mutants": counts[key], "reason": lab["reason"]}

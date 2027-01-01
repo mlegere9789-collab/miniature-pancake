@@ -1,5 +1,5 @@
 {
- "note": "Survivors of the mutgate2 runs at the branch tip (seed 8323). Every survivor is either provably equivalent (proof given), outside what the rows claim (reason given), or an out-of-range loop bound that is undefined behaviour and was killed in a sanitizer run (AddressSanitizer, abort = kill). Nothing is excluded from the gated ranges; counts per label are taken from the gate files.",
+ "note": "Survivors of the mutgate2 runs at the branch tip (seed 9417). Every survivor is either provably equivalent (proof given), outside what the rows claim (reason given), or an out-of-range loop bound that is undefined behaviour and was killed in a sanitizer run (AddressSanitizer, abort = kill). Nothing is excluded from the gated ranges; counts per label are taken from the gate files.",
  "gate_groups": {
   "registry": {
    "tried": 81,
@@ -7,7 +7,7 @@
    "survived": 2,
    "compile_failed": 5,
    "kill_rate": 0.9737,
-   "seed": "8323"
+   "seed": "9417"
   },
   "helpers": {
    "tried": 57,
@@ -15,7 +15,7 @@
    "survived": 4,
    "compile_failed": 0,
    "kill_rate": 0.9298,
-   "seed": "8323"
+   "seed": "9417"
   },
   "canon": {
    "tried": 200,
@@ -23,7 +23,7 @@
    "survived": 4,
    "compile_failed": 16,
    "kill_rate": 0.9783,
-   "seed": "8323"
+   "seed": "9417"
   }
  },
  "sanitizer_runs": [
@@ -94,7 +94,8 @@
   {
    "file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
    "line": 241,
-   "text": "the 'expected a finite number' message of the real branch is not pinned and no row claims it: the isfinite check is a dead branch, because a text that reads as an infinite value (for example 1e999) is refused by the upper bound of every real setting anyway, with the 'outside the allowed range' message; the tests pin that such texts are refused and name the setting, not which of the two messages says so"
+   "text": "the 'expected a finite number' message of the real branch is not pinned and no row claims it. The isfinite check runs before the range check, so a text such as 1e999 is refused with that message, not with 'outside the allowed range'; the tests pin that such texts are refused and name the setting, not which of the two messages says so"
   }
- ]
+ ],
+ "gate_coverage_note": "mutgate2 does not generate a delete-if-guard mutant. The 0.968 gate rate therefore did not cover the overflow guard (the 'if (v > lim)' early refusal in the digit loop of the whole-number branch of Canonical, model_settings_table.h). The own mutant 'overflow guard deleted' (own_mutants_<row>.json, round of own_mutants_censusonehundredtwentytwo.py) stands in for it for the six whole-number rows; it is killed by the wrap-around texts 2^64+lo, 2^64+mid, 2^64+hi, 2^63+1, 2^65+1 and their sign and leading-zero variants. A second variant that only raises the guard limit is behaviourally equivalent (the final range check refuses the value) and is not counted."
 }
