@@ -1,0 +1,50 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/interaction_limit_settings_censusonehundredtwentyone.h",
+"line": 30,
+"original": "ms::MkWhole(\"embed.warn_megabytes\", 10, 1, 1000),",
+"mutated": "ms::MkWhole(\"embed.warn_megabytes\", 11, 1, 1000),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/interaction_limit_settings_censusonehundredtwentyone.h",
+"line": 30,
+"original": "ms::MkWhole(\"embed.warn_megabytes\", 10, 1, 1000),",
+"mutated": "ms::MkWhole(\"embed.warn_megabytesx\", 10, 1, 1000),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/interaction_limit_settings_censusonehundredtwentyone.h",
+"line": 30,
+"original": "ms::MkWhole(\"embed.warn_megabytes\", 10, 1, 1000),",
+"mutated": "ms::MkWhole(\"embed.warn_megabytes\", 10, 2, 1000),",
+"status": "killed",
+"round": "lower bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/interaction_limit_settings_censusonehundredtwentyone.h",
+"line": 30,
+"original": "ms::MkWhole(\"embed.warn_megabytes\", 10, 1, 1000),",
+"mutated": "ms::MkWhole(\"embed.warn_megabytes\", 10, 0, 1000),",
+"status": "killed",
+"round": "lower bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/interaction_limit_settings_censusonehundredtwentyone.h",
+"line": 30,
+"original": "ms::MkWhole(\"embed.warn_megabytes\", 10, 1, 1000),",
+"mutated": "ms::MkWhole(\"embed.warn_megabytes\", 10, 1, 1001),",
+"status": "killed",
+"round": "upper bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/interaction_limit_settings_censusonehundredtwentyone.h",
+"line": 30,
+"original": "ms::MkWhole(\"embed.warn_megabytes\", 10, 1, 1000),",
+"mutated": "ms::MkWhole(\"embed.warn_megabytes\", 10, 1, 999),",
+"status": "killed",
+"round": "upper bound lowered"
+}
+]

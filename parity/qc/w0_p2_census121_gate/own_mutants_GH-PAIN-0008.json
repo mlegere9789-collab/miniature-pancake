@@ -1,0 +1,50 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/interaction_limit_settings_censusonehundredtwentyone.h",
+"line": 39,
+"original": "ms::MkWhole(\"solver.cancel_deadline_ms\", 250, 1, 250),",
+"mutated": "ms::MkWhole(\"solver.cancel_deadline_ms\", 251, 1, 250),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/interaction_limit_settings_censusonehundredtwentyone.h",
+"line": 39,
+"original": "ms::MkWhole(\"solver.cancel_deadline_ms\", 250, 1, 250),",
+"mutated": "ms::MkWhole(\"solver.cancel_deadline_msx\", 250, 1, 250),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/interaction_limit_settings_censusonehundredtwentyone.h",
+"line": 39,
+"original": "ms::MkWhole(\"solver.cancel_deadline_ms\", 250, 1, 250),",
+"mutated": "ms::MkWhole(\"solver.cancel_deadline_ms\", 250, 2, 250),",
+"status": "killed",
+"round": "lower bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/interaction_limit_settings_censusonehundredtwentyone.h",
+"line": 39,
+"original": "ms::MkWhole(\"solver.cancel_deadline_ms\", 250, 1, 250),",
+"mutated": "ms::MkWhole(\"solver.cancel_deadline_ms\", 250, 0, 250),",
+"status": "killed",
+"round": "lower bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/interaction_limit_settings_censusonehundredtwentyone.h",
+"line": 39,
+"original": "ms::MkWhole(\"solver.cancel_deadline_ms\", 250, 1, 250),",
+"mutated": "ms::MkWhole(\"solver.cancel_deadline_ms\", 250, 1, 251),",
+"status": "killed",
+"round": "upper bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/interaction_limit_settings_censusonehundredtwentyone.h",
+"line": 39,
+"original": "ms::MkWhole(\"solver.cancel_deadline_ms\", 250, 1, 250),",
+"mutated": "ms::MkWhole(\"solver.cancel_deadline_ms\", 250, 1, 249),",
+"status": "killed",
+"round": "upper bound lowered"
+}
+]

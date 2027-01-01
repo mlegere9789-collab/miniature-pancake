@@ -1,0 +1,50 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/interaction_limit_settings_censusonehundredtwentyone.h",
+"line": 47,
+"original": "ms::MkWhole(\"hover.explainer_deadline_ms\", 300, 1, 5000),",
+"mutated": "ms::MkWhole(\"hover.explainer_deadline_ms\", 301, 1, 5000),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/interaction_limit_settings_censusonehundredtwentyone.h",
+"line": 47,
+"original": "ms::MkWhole(\"hover.explainer_deadline_ms\", 300, 1, 5000),",
+"mutated": "ms::MkWhole(\"hover.explainer_deadline_msx\", 300, 1, 5000),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/interaction_limit_settings_censusonehundredtwentyone.h",
+"line": 47,
+"original": "ms::MkWhole(\"hover.explainer_deadline_ms\", 300, 1, 5000),",
+"mutated": "ms::MkWhole(\"hover.explainer_deadline_ms\", 300, 2, 5000),",
+"status": "killed",
+"round": "lower bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/interaction_limit_settings_censusonehundredtwentyone.h",
+"line": 47,
+"original": "ms::MkWhole(\"hover.explainer_deadline_ms\", 300, 1, 5000),",
+"mutated": "ms::MkWhole(\"hover.explainer_deadline_ms\", 300, 0, 5000),",
+"status": "killed",
+"round": "lower bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/interaction_limit_settings_censusonehundredtwentyone.h",
+"line": 47,
+"original": "ms::MkWhole(\"hover.explainer_deadline_ms\", 300, 1, 5000),",
+"mutated": "ms::MkWhole(\"hover.explainer_deadline_ms\", 300, 1, 5001),",
+"status": "killed",
+"round": "upper bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/interaction_limit_settings_censusonehundredtwentyone.h",
+"line": 47,
+"original": "ms::MkWhole(\"hover.explainer_deadline_ms\", 300, 1, 5000),",
+"mutated": "ms::MkWhole(\"hover.explainer_deadline_ms\", 300, 1, 4999),",
+"status": "killed",
+"round": "upper bound lowered"
+}
+]

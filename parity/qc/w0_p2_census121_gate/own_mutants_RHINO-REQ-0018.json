@@ -1,0 +1,50 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/interaction_limit_settings_censusonehundredtwentyone.h",
+"line": 68,
+"original": "ms::MkWhole(\"maker_tier.price_cap_percent\", 25, 1, 100),",
+"mutated": "ms::MkWhole(\"maker_tier.price_cap_percent\", 26, 1, 100),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/interaction_limit_settings_censusonehundredtwentyone.h",
+"line": 68,
+"original": "ms::MkWhole(\"maker_tier.price_cap_percent\", 25, 1, 100),",
+"mutated": "ms::MkWhole(\"maker_tier.price_cap_percentx\", 25, 1, 100),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/interaction_limit_settings_censusonehundredtwentyone.h",
+"line": 68,
+"original": "ms::MkWhole(\"maker_tier.price_cap_percent\", 25, 1, 100),",
+"mutated": "ms::MkWhole(\"maker_tier.price_cap_percent\", 25, 2, 100),",
+"status": "killed",
+"round": "lower bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/interaction_limit_settings_censusonehundredtwentyone.h",
+"line": 68,
+"original": "ms::MkWhole(\"maker_tier.price_cap_percent\", 25, 1, 100),",
+"mutated": "ms::MkWhole(\"maker_tier.price_cap_percent\", 25, 0, 100),",
+"status": "killed",
+"round": "lower bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/interaction_limit_settings_censusonehundredtwentyone.h",
+"line": 68,
+"original": "ms::MkWhole(\"maker_tier.price_cap_percent\", 25, 1, 100),",
+"mutated": "ms::MkWhole(\"maker_tier.price_cap_percent\", 25, 1, 101),",
+"status": "killed",
+"round": "upper bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/interaction_limit_settings_censusonehundredtwentyone.h",
+"line": 68,
+"original": "ms::MkWhole(\"maker_tier.price_cap_percent\", 25, 1, 100),",
+"mutated": "ms::MkWhole(\"maker_tier.price_cap_percent\", 25, 1, 99),",
+"status": "killed",
+"round": "upper bound lowered"
+}
+]

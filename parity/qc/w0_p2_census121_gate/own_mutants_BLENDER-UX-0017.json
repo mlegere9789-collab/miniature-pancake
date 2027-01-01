@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/interaction_limit_settings_censusonehundredtwentyone.h",
+"line": 77,
+"original": "ms::MkSwitch(\"sidebar.multiple_sections\", true),",
+"mutated": "ms::MkSwitch(\"sidebar.multiple_sections\", false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/interaction_limit_settings_censusonehundredtwentyone.h",
+"line": 77,
+"original": "ms::MkSwitch(\"sidebar.multiple_sections\", true),",
+"mutated": "ms::MkSwitch(\"sidebar.multiple_sectionsx\", true),",
+"status": "killed",
+"round": "key renamed"
+}
+]
