@@ -170,7 +170,7 @@ def canon(spec, raw):
     raise ValueError(kind)
 
 
-ROUNDTRIP_GAP = set()  # rows whose texts that round onto the excluded bound are left out of the claim and named in the remainder row
+ROUNDTRIP_GAP = {"0229"}  # rows whose texts that round onto the excluded bound are left out of the claim and named in the remainder row
 
 
 def default_text(spec):
