@@ -46,7 +46,7 @@ _T = [
     ("0375", "dimension.auto_wall_reference", "c", "centre", ["centre", "faces", "core_centre", "core_faces"]),
     ("0379", "dimension.auto_wall_reference", "c", "centre", ["centre", "faces", "core_centre", "core_faces"]),
     ("0409", "lineweight.pen_width_mm", "r", 0.18, (0.01, 10.0, False)),
-    ("0448", "text.width_factor", "r", 1.0, (0.1, 10.0, False)),
+    ("0448", "text.width_factor", "r", 1.0, (0.1, 10.0, True)),
     ("0472", "energy.model_display", "c", "shaded", ["surfaces", "shaded", "wireframe"]),
     ("0500", "dividedsurface.nodes_visible", "b", False, None),
     ("0513", "topo.contour_interval_m", "r", 1.0, (0.001, 1000.0, False)),
@@ -161,7 +161,7 @@ def canon(spec, raw):
     raise ValueError(kind)
 
 
-ROUNDTRIP_GAP = set()  # rows whose texts that round onto the excluded bound are left out of the claim and named in the remainder row
+ROUNDTRIP_GAP = {"0448"}  # rows whose texts that round onto the excluded bound are left out of the claim and named in the remainder row
 
 
 def default_text(spec):

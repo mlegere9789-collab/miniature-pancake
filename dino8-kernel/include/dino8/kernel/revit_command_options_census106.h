@@ -40,7 +40,7 @@ inline std::vector<ms::Spec> BuildRegistry() {
       MkText("space.default_building_type", "office", 64, false),
       MkChoice("dimension.auto_wall_reference", {"centre", "faces", "core_centre", "core_faces"}, "centre"),
       MkReal("lineweight.pen_width_mm", 0.18, 0.01, 10.0, false),
-      MkReal("text.width_factor", 1.0, 0.1, 10.0, false),
+      MkReal("text.width_factor", 1.0, 0.1, 10.0, true),
       MkChoice("energy.model_display", {"surfaces", "shaded", "wireframe"}, "shaded"),
       MkSwitch("dividedsurface.nodes_visible", false),
       MkReal("topo.contour_interval_m", 1.0, 0.001, 1000.0, false),

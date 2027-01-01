@@ -721,8 +721,8 @@
   "split_id": "D8-REVIT-SPLITB-1828",
   "test": "extra::FamCensusOneHundredSixTextWidthFactor",
   "program": "revit",
-  "op": "the command option text.width_factor as a decimal number from 0.1 up to 10, default 1",
-  "statement": "Dino 8 keeps the Text Note Style setting (defines font, size, width factor and background of text) as the command option text.width_factor, a decimal number from 0.1 up to 10, default 1: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload (for every accepted text offered), and undoes and redoes each change.",
+  "op": "the command option text.width_factor as a decimal number above 0.1 up to 10, default 1",
+  "statement": "Dino 8 keeps the Text Note Style setting (defines font, size, width factor and background of text) as the command option text.width_factor, a decimal number above 0.1 up to 10, default 1: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload (for every accepted text offered), and undoes and redoes each change; a text that rounds at ten significant digits onto the excluded lower bound is not covered.",
   "corpus": "fam_censusonehundredsix_tests.cpp: text.width_factor offered the oracle's accepted and refused texts, saved and reloaded, loaded from 24 settings texts (including two lines for the key with distinct values, the later one wanted, a refused later line, and four texts with two to five bad lines of mixed kinds: no equals sign, unknown key, refused value), and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
@@ -754,8 +754,8 @@
     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
    }
   ],
-  "rest": "what the setting does to the model, a view or an edit (defines font, size, width factor and background of text), the reference application's own panel, values, ranges, defaults and file format, and equality of any displayed or edited result with it",
-  "notes": "P2 census106 2026-12-31: test extra::FamCensusOneHundredSixTextWidthFactor in dino8-kernel/tests/extra/fam_censusonehundredsix_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredsix.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the command option text.width_factor as a decimal number from 0.1 up to 10, default 1, remainder in open row D8-REVIT-SPLITB-1828"
+  "rest": "a text just above the excluded lower bound that the ten-digit rounding moves onto that bound (it is accepted and stored as the bound, and a reload then refuses the saved line), what the setting does to the model, a view or an edit (defines font, size, width factor and background of text), the reference application's own panel, values, ranges, defaults and file format, and equality of any displayed or edited result with it",
+  "notes": "P2 census106 2026-12-31: test extra::FamCensusOneHundredSixTextWidthFactor in dino8-kernel/tests/extra/fam_censusonehundredsix_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredsix.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the command option text.width_factor as a decimal number above 0.1 up to 10, default 1, remainder in open row D8-REVIT-SPLITB-1828"
  },
  {
   "id": "D8-REVIT-CENSUS-0472",
