@@ -1,0 +1,66 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/model_family_settings_censusonehundredthirtyseven.h",
+"line": 82,
+"original": "ms::MkWhole(\"texture_paint.seam_bleed\", 2, 0, 64),",
+"mutated": "ms::MkWhole(\"texture_paint.seam_bleed\", 3, 0, 64),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_family_settings_censusonehundredthirtyseven.h",
+"line": 82,
+"original": "ms::MkWhole(\"texture_paint.seam_bleed\", 2, 0, 64),",
+"mutated": "ms::MkWhole(\"texture_paint.seam_bleedx\", 2, 0, 64),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_family_settings_censusonehundredthirtyseven.h",
+"line": 82,
+"original": "ms::MkWhole(\"texture_paint.seam_bleed\", 2, 0, 64),",
+"mutated": "ms::MkWhole(\"texture_paint.seam_bleed\", 2, 1, 64),",
+"status": "killed",
+"round": "lower bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_family_settings_censusonehundredthirtyseven.h",
+"line": 82,
+"original": "ms::MkWhole(\"texture_paint.seam_bleed\", 2, 0, 64),",
+"mutated": "ms::MkWhole(\"texture_paint.seam_bleed\", 2, -1, 64),",
+"status": "killed",
+"round": "lower bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_family_settings_censusonehundredthirtyseven.h",
+"line": 82,
+"original": "ms::MkWhole(\"texture_paint.seam_bleed\", 2, 0, 64),",
+"mutated": "ms::MkWhole(\"texture_paint.seam_bleed\", 2, 0, 65),",
+"status": "killed",
+"round": "upper bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_family_settings_censusonehundredthirtyseven.h",
+"line": 82,
+"original": "ms::MkWhole(\"texture_paint.seam_bleed\", 2, 0, 64),",
+"mutated": "ms::MkWhole(\"texture_paint.seam_bleed\", 2, 0, 63),",
+"status": "killed",
+"round": "upper bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_family_settings_censusonehundredthirtyseven.h",
+"line": 170,
+"original": "values_[sp->key] = canon;",
+"mutated": "if (values_[sp->key] == sp->def) values_[sp->key] = canon;",
+"status": "killed",
+"round": "load first valid line wins"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_family_settings_censusonehundredthirtyseven.h",
+"line": 170,
+"original": "values_[sp->key] = canon;",
+"mutated": "if (canon != sp->def) values_[sp->key] = canon;",
+"status": "killed",
+"round": "load skips a line equal to the default"
+}
+]
