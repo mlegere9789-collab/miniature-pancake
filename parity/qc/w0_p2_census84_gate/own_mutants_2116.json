@@ -1,0 +1,26 @@
+[
+ {
+  "file": "dino8-kernel/include/dino8/kernel/solar_site_settings_table.h",
+  "line": 44,
+  "original": "ms::MkSwitch(\"sun.shadows_visible\", false),",
+  "mutated": "ms::MkSwitch(\"sun.shadows_visiblex\", false),",
+  "status": "killed",
+  "round": "key renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/solar_site_settings_table.h",
+  "line": 44,
+  "original": "ms::MkSwitch(\"sun.shadows_visible\", false),",
+  "mutated": "ms::MkSwitch(\"un.shadows_visible\", false),",
+  "status": "killed",
+  "round": "key shortened"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/solar_site_settings_table.h",
+  "line": 44,
+  "original": "ms::MkSwitch(\"sun.shadows_visible\", false),",
+  "mutated": "ms::MkSwitch(\"sun.shadows_visible\", true),",
+  "status": "killed",
+  "round": "default flipped"
+ }
+]

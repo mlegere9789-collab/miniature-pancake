@@ -1,0 +1,42 @@
+[
+ {
+  "file": "dino8-kernel/include/dino8/kernel/vantage_option_settings.h",
+  "line": 53,
+  "original": "ms::MkText(\"asset.search_text\", \"\", 64, true),",
+  "mutated": "ms::MkText(\"asset.search_textx\", \"\", 64, true),",
+  "status": "killed",
+  "round": "key renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/vantage_option_settings.h",
+  "line": 53,
+  "original": "ms::MkText(\"asset.search_text\", \"\", 64, true),",
+  "mutated": "ms::MkText(\"sset.search_text\", \"\", 64, true),",
+  "status": "killed",
+  "round": "key shortened"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/vantage_option_settings.h",
+  "line": 53,
+  "original": "ms::MkText(\"asset.search_text\", \"\", 64, true),",
+  "mutated": "ms::MkText(\"asset.search_text\", \"\", 63, true),",
+  "status": "killed",
+  "round": "max length changed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/vantage_option_settings.h",
+  "line": 53,
+  "original": "ms::MkText(\"asset.search_text\", \"\", 64, true),",
+  "mutated": "ms::MkText(\"asset.search_text\", \"\", 64, false),",
+  "status": "killed",
+  "round": "empty rule flipped"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/vantage_option_settings.h",
+  "line": 53,
+  "original": "ms::MkText(\"asset.search_text\", \"\", 64, true),",
+  "mutated": "ms::MkText(\"asset.search_text\", \"x\", 64, true),",
+  "status": "killed",
+  "round": "default changed"
+ }
+]

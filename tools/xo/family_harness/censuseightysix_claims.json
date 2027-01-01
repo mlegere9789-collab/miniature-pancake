@@ -1,0 +1,121 @@
+{
+ "file": "dino8-kernel/include/dino8/kernel/plot_layout_model_censuseightysix.h; dino8-kernel/include/dino8/kernel/model_settings_table.h",
+ "note": "Claimed code: (1) the whole model header plot_layout_model_censuseightysix.h (four line ranges, nothing excluded: helpers and specs, ViewportLayerStore, LayoutList, the scale text and PaperViewportSet); (2) the helpers of model_settings_table.h that the models rely on: TrimBlanks, Lower, the Mk builders and RealText, lines 36-108; (3) AllDigits and Canonical of the same header, lines 184-267. Every mutant the tool generates is run (--max-per-line 100, --max 3000, above the candidate count, nothing sampled out), at the branch tip, seed 8621. Not claimed: the Registry and Model classes of model_settings_table.h, which no row here uses.",
+ "tests_run": "all 10 tests of the family (filter FamCensusEightySix)",
+ "groups": [
+  {
+   "gate": "parity/qc/w0_p2_census86_gate/shared.json",
+   "file": "dino8-kernel/include/dino8/kernel/plot_layout_model_censuseightysix.h",
+   "lines": "29-91",
+   "what": "the name rule, the text helpers, the range specs, the typed property table",
+   "excluded": "nothing",
+   "rows": [
+    "D8-AUTOCAD-CENSUS-1190",
+    "D8-AUTOCAD-CENSUS-1191",
+    "D8-AUTOCAD-CENSUS-1192",
+    "D8-AUTOCAD-CENSUS-1193",
+    "D8-AUTOCAD-CENSUS-0725",
+    "D8-AUTOCAD-CENSUS-0726",
+    "D8-AUTOCAD-CENSUS-0842",
+    "D8-AUTOCAD-CENSUS-0795",
+    
+    "D8-AUTOCAD-CENSUS-1292"
+   ]
+  },
+  {
+   "gate": "parity/qc/w0_p2_census86_gate/layerstore.json",
+   "file": "dino8-kernel/include/dino8/kernel/plot_layout_model_censuseightysix.h",
+   "lines": "92-341",
+   "what": "ViewportLayerStore: layers, viewports, overrides, effective value, opacity, undo, save, load",
+   "excluded": "nothing",
+   "rows": [
+    "D8-AUTOCAD-CENSUS-1190",
+    "D8-AUTOCAD-CENSUS-1191",
+    "D8-AUTOCAD-CENSUS-1192",
+    "D8-AUTOCAD-CENSUS-1193",
+    "D8-AUTOCAD-CENSUS-0725",
+    "D8-AUTOCAD-CENSUS-0726",
+    "D8-AUTOCAD-CENSUS-0842",
+    "D8-AUTOCAD-CENSUS-0795",
+    
+    "D8-AUTOCAD-CENSUS-1292"
+   ]
+  },
+  {
+   "gate": "parity/qc/w0_p2_census86_gate/layouts.json",
+   "file": "dino8-kernel/include/dino8/kernel/plot_layout_model_censuseightysix.h",
+   "lines": "342-506",
+   "what": "LayoutList: add, rename, remove, move, current, undo, save, load",
+   "excluded": "nothing",
+   "rows": [
+    "D8-AUTOCAD-CENSUS-1190",
+    "D8-AUTOCAD-CENSUS-1191",
+    "D8-AUTOCAD-CENSUS-1192",
+    "D8-AUTOCAD-CENSUS-1193",
+    "D8-AUTOCAD-CENSUS-0725",
+    "D8-AUTOCAD-CENSUS-0726",
+    "D8-AUTOCAD-CENSUS-0842",
+    "D8-AUTOCAD-CENSUS-0795",
+    
+    "D8-AUTOCAD-CENSUS-1292"
+   ]
+  },
+  {
+   "gate": "parity/qc/w0_p2_census86_gate/paperviewports.json",
+   "file": "dino8-kernel/include/dino8/kernel/plot_layout_model_censuseightysix.h",
+   "lines": "507-746",
+   "what": "the scale text, the range specs and PaperViewportSet: add, remove, scale, view, lock, map, containment, undo, save, load",
+   "excluded": "nothing",
+   "rows": [
+    "D8-AUTOCAD-CENSUS-1190",
+    "D8-AUTOCAD-CENSUS-1191",
+    "D8-AUTOCAD-CENSUS-1192",
+    "D8-AUTOCAD-CENSUS-1193",
+    "D8-AUTOCAD-CENSUS-0725",
+    "D8-AUTOCAD-CENSUS-0726",
+    "D8-AUTOCAD-CENSUS-0842",
+    "D8-AUTOCAD-CENSUS-0795",
+    
+    "D8-AUTOCAD-CENSUS-1292"
+   ]
+  },
+  {
+   "gate": "parity/qc/w0_p2_census86_gate/helpers.json",
+   "file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+   "lines": "36-108",
+   "what": "text helpers and the Mk builders of model_settings_table.h",
+   "excluded": "nothing",
+   "rows": [
+    "D8-AUTOCAD-CENSUS-1190",
+    "D8-AUTOCAD-CENSUS-1191",
+    "D8-AUTOCAD-CENSUS-1192",
+    "D8-AUTOCAD-CENSUS-1193",
+    "D8-AUTOCAD-CENSUS-0725",
+    "D8-AUTOCAD-CENSUS-0726",
+    "D8-AUTOCAD-CENSUS-0842",
+    "D8-AUTOCAD-CENSUS-0795",
+    
+    "D8-AUTOCAD-CENSUS-1292"
+   ]
+  },
+  {
+   "gate": "parity/qc/w0_p2_census86_gate/canon.json",
+   "file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+   "lines": "184-267",
+   "what": "AllDigits and Canonical (the kinds the models use)",
+   "excluded": "nothing",
+   "rows": [
+    "D8-AUTOCAD-CENSUS-1190",
+    "D8-AUTOCAD-CENSUS-1191",
+    "D8-AUTOCAD-CENSUS-1192",
+    "D8-AUTOCAD-CENSUS-1193",
+    "D8-AUTOCAD-CENSUS-0725",
+    "D8-AUTOCAD-CENSUS-0726",
+    "D8-AUTOCAD-CENSUS-0842",
+    "D8-AUTOCAD-CENSUS-0795",
+    
+    "D8-AUTOCAD-CENSUS-1292"
+   ]
+  }
+ ]
+}

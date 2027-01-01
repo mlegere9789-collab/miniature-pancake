@@ -1,0 +1,344 @@
+{
+ "tool": "mutgate2 2.0",
+ "tests": [
+  "extra::FamCensusEightyThreeSolutionRecompute"
+ ],
+ "control": null,
+ "lines": [
+  "dino8-kernel/include/dino8/kernel/canvas_doc_censuseightythree.h:201-206"
+ ],
+ "files": [
+  "dino8-kernel/include/dino8/kernel/canvas_doc_censuseightythree.h"
+ ],
+ "commit": "8c80bd5de202723256c2216fff681389d5d5c718",
+ "seed": "6203",
+ "executed_line_count": 5,
+ "candidate_mutants": 8,
+ "baseline": {
+  "extra::FamCensusEightyThreeSolutionRecompute": {
+   "seconds": 0.04,
+   "checks_ok": 80,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamCensusEightyThreeSolutionRecompute"
+   ],
+   "ok_hash": "9a7b9b923e9be4a6"
+  }
+ },
+ "mutants_tried": 8,
+ "killed": 8,
+ "survived": 0,
+ "compile_failed": 0,
+ "timeout_killed": 0,
+ "crash_killed": 0,
+ "kill_rate": 1.0,
+ "survivors": [],
+ "kills": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/canvas_doc_censuseightythree.h",
+   "line": 201,
+   "function": "dino8::kernel::censuseightythree::Doc::Exec(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "    if (c == \"recompute\") {",
+   "mutated": "    if (!(c == \"recompute\")) {",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-GH-CENSUS-0079 [effect#78] line 3 [recompute] gave [error: unknown command], want [ok]",
+   "killed_by": "extra::FamCensusEightyThreeSolutionRecompute"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/canvas_doc_censuseightythree.h",
+   "line": 201,
+   "function": "dino8::kernel::censuseightythree::Doc::Exec(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "    if (c == \"recompute\") {",
+   "mutated": "    if (c != \"recompute\") {",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-GH-CENSUS-0079 [effect#78] line 3 [recompute] gave [error: unknown command], want [ok]",
+   "killed_by": "extra::FamCensusEightyThreeSolutionRecompute"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/canvas_doc_censuseightythree.h",
+   "line": 202,
+   "function": "dino8::kernel::censuseightythree::Doc::Exec(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "      if (n != 0) return Err(\"wrong number of arguments\");",
+   "mutated": "      if (n == 0) return Err(\"wrong number of arguments\");",
+   "operator": "relational",
+   "desc": "!= -> ==",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-GH-CENSUS-0079 [effect#78] line 3 [recompute] gave [error: wrong number of arguments], want [ok]",
+   "killed_by": "extra::FamCensusEightyThreeSolutionRecompute"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/canvas_doc_censuseightythree.h",
+   "line": 202,
+   "function": "dino8::kernel::censuseightythree::Doc::Exec(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "      if (n != 0) return Err(\"wrong number of arguments\");",
+   "mutated": "      if (n != 1) return Err(\"wrong number of arguments\");",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-GH-CENSUS-0079 [effect#78] line 3 [recompute] gave [error: wrong number of arguments], want [ok]",
+   "killed_by": "extra::FamCensusEightyThreeSolutionRecompute"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/canvas_doc_censuseightythree.h",
+   "line": 202,
+   "function": "dino8::kernel::censuseightythree::Doc::Exec(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "      if (n != 0) return Err(\"wrong number of arguments\");",
+   "mutated": "      if (n != 0) return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-GH-CENSUS-0079 [reject#82] line 3 [recompute now] gave [], want [error: wrong number of arguments]",
+   "killed_by": "extra::FamCensusEightyThreeSolutionRecompute"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/canvas_doc_censuseightythree.h",
+   "line": 202,
+   "function": "dino8::kernel::censuseightythree::Doc::Exec(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "      if (n != 0) return Err(\"wrong number of arguments\");",
+   "mutated": "      if (!(n != 0)) return Err(\"wrong number of arguments\");",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-GH-CENSUS-0079 [effect#78] line 3 [recompute] gave [error: wrong number of arguments], want [ok]",
+   "killed_by": "extra::FamCensusEightyThreeSolutionRecompute"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/canvas_doc_censuseightythree.h",
+   "line": 203,
+   "function": "dino8::kernel::censuseightythree::Doc::Exec(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "      ++solution_;",
+   "mutated": "      ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-GH-CENSUS-0079 [effect#78] final state text [doc untitled text 0",
+   "killed_by": "extra::FamCensusEightyThreeSolutionRecompute"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/canvas_doc_censuseightythree.h",
+   "line": 205,
+   "function": "dino8::kernel::censuseightythree::Doc::Exec(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "      return \"ok\";",
+   "mutated": "      return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-GH-CENSUS-0079 [effect#78] line 3 [recompute] gave [], want [ok]",
+   "killed_by": "extra::FamCensusEightyThreeSolutionRecompute"
+  }
+ ],
+ "compile_failures": [],
+ "by_operator": {
+  "negation": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "relational": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "literal-int": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "return-default": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "delete-statement": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-kernel/include/dino8/kernel/canvas_doc_censuseightythree.h :: dino8::kernel::censuseightythree::Doc::Exec(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)": {
+   "killed": 8,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 8.6,
+  "per_mutant_wall": 1.08,
+  "per_mutant_worker_mean": 0.04,
+  "build_mean": null,
+  "test_mean": 0.04,
+  "baseline_tests": 0.0,
+  "jobs": 2,
+  "schemata_build_total": 8.0,
+  "end_to_end": 16.8
+ },
+ "jobs": 2,
+ "max": 3000,
+ "paths": {
+  "schemata": 8,
+  "fallback_rebuild": 0,
+  "syntax_check_compile_failed": 0,
+  "fallback_compile_failed": 0,
+  "fallback_reasons": {}
+ },
+ "schemata": {
+  "enabled": true,
+  "generations": 1,
+  "builds": 1,
+  "planned_in_pool": 8,
+  "rejected_in_pool": 0
+ },
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/canvas_doc_censuseightythree.h",
+   "line": 201,
+   "function": "dino8::kernel::censuseightythree::Doc::Exec(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "    if (c == \"recompute\") {",
+   "mutated": "    if (!(c == \"recompute\")) {",
+   "mutant_id": 4,
+   "path": "schemata",
+   "killed_by": "extra::FamCensusEightyThreeSolutionRecompute",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-GH-CENSUS-0079 [effect#78] line 3 [recompute] gave [error: unknown command], want [ok]",
+   "test_seconds": 0.04,
+   "seconds": 0.04,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/canvas_doc_censuseightythree.h",
+   "line": 201,
+   "function": "dino8::kernel::censuseightythree::Doc::Exec(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "original": "    if (c == \"recompute\") {",
+   "mutated": "    if (c != \"recompute\") {",
+   "mutant_id": 6,
+   "path": "schemata",
+   "killed_by": "extra::FamCensusEightyThreeSolutionRecompute",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-GH-CENSUS-0079 [effect#78] line 3 [recompute] gave [error: unknown command], want [ok]",
+   "test_seconds": 0.04,
+   "seconds": 0.04,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/canvas_doc_censuseightythree.h",
+   "line": 202,
+   "function": "dino8::kernel::censuseightythree::Doc::Exec(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "relational",
+   "desc": "!= -> ==",
+   "original": "      if (n != 0) return Err(\"wrong number of arguments\");",
+   "mutated": "      if (n == 0) return Err(\"wrong number of arguments\");",
+   "mutant_id": 2,
+   "path": "schemata",
+   "killed_by": "extra::FamCensusEightyThreeSolutionRecompute",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-GH-CENSUS-0079 [effect#78] line 3 [recompute] gave [error: wrong number of arguments], want [ok]",
+   "test_seconds": 0.04,
+   "seconds": 0.04,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/canvas_doc_censuseightythree.h",
+   "line": 202,
+   "function": "dino8::kernel::censuseightythree::Doc::Exec(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "      if (n != 0) return Err(\"wrong number of arguments\");",
+   "mutated": "      if (n != 1) return Err(\"wrong number of arguments\");",
+   "mutant_id": 5,
+   "path": "schemata",
+   "killed_by": "extra::FamCensusEightyThreeSolutionRecompute",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-GH-CENSUS-0079 [effect#78] line 3 [recompute] gave [error: wrong number of arguments], want [ok]",
+   "test_seconds": 0.04,
+   "seconds": 0.04,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/canvas_doc_censuseightythree.h",
+   "line": 202,
+   "function": "dino8::kernel::censuseightythree::Doc::Exec(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "      if (n != 0) return Err(\"wrong number of arguments\");",
+   "mutated": "      if (n != 0) return {};",
+   "mutant_id": 7,
+   "path": "schemata",
+   "killed_by": "extra::FamCensusEightyThreeSolutionRecompute",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-GH-CENSUS-0079 [reject#82] line 3 [recompute now] gave [], want [error: wrong number of arguments]",
+   "test_seconds": 0.04,
+   "seconds": 0.04,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/canvas_doc_censuseightythree.h",
+   "line": 202,
+   "function": "dino8::kernel::censuseightythree::Doc::Exec(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "      if (n != 0) return Err(\"wrong number of arguments\");",
+   "mutated": "      if (!(n != 0)) return Err(\"wrong number of arguments\");",
+   "mutant_id": 8,
+   "path": "schemata",
+   "killed_by": "extra::FamCensusEightyThreeSolutionRecompute",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-GH-CENSUS-0079 [effect#78] line 3 [recompute] gave [error: wrong number of arguments], want [ok]",
+   "test_seconds": 0.04,
+   "seconds": 0.04,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/canvas_doc_censuseightythree.h",
+   "line": 203,
+   "function": "dino8::kernel::censuseightythree::Doc::Exec(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "      ++solution_;",
+   "mutated": "      ;",
+   "mutant_id": 3,
+   "path": "schemata",
+   "killed_by": "extra::FamCensusEightyThreeSolutionRecompute",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-GH-CENSUS-0079 [effect#78] final state text [doc untitled text 0",
+   "test_seconds": 0.04,
+   "seconds": 0.04,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/canvas_doc_censuseightythree.h",
+   "line": 205,
+   "function": "dino8::kernel::censuseightythree::Doc::Exec(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "      return \"ok\";",
+   "mutated": "      return {};",
+   "mutant_id": 1,
+   "path": "schemata",
+   "killed_by": "extra::FamCensusEightyThreeSolutionRecompute",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-GH-CENSUS-0079 [effect#78] line 3 [recompute] gave [], want [ok]",
+   "test_seconds": 0.04,
+   "seconds": 0.04,
+   "confirmed_alone": true
+  }
+ ]
+}

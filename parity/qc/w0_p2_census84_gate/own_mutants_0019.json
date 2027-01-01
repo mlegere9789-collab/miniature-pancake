@@ -1,0 +1,50 @@
+[
+ {
+  "file": "dino8-kernel/include/dino8/kernel/solar_site_settings_table.h",
+  "line": 42,
+  "original": "ms::MkReal(\"sky.haze\", 0.2, 0, 1, false),",
+  "mutated": "ms::MkReal(\"sky.hazex\", 0.2, 0, 1, false),",
+  "status": "killed",
+  "round": "key renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/solar_site_settings_table.h",
+  "line": 42,
+  "original": "ms::MkReal(\"sky.haze\", 0.2, 0, 1, false),",
+  "mutated": "ms::MkReal(\"ky.haze\", 0.2, 0, 1, false),",
+  "status": "killed",
+  "round": "key shortened"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/solar_site_settings_table.h",
+  "line": 42,
+  "original": "ms::MkReal(\"sky.haze\", 0.2, 0, 1, false),",
+  "mutated": "ms::MkReal(\"sky.haze\", 0.7, 0, 1, false),",
+  "status": "killed",
+  "round": "argument 1 changed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/solar_site_settings_table.h",
+  "line": 42,
+  "original": "ms::MkReal(\"sky.haze\", 0.2, 0, 1, false),",
+  "mutated": "ms::MkReal(\"sky.haze\", 0.2, 1, 1, false),",
+  "status": "killed",
+  "round": "argument 2 changed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/solar_site_settings_table.h",
+  "line": 42,
+  "original": "ms::MkReal(\"sky.haze\", 0.2, 0, 1, false),",
+  "mutated": "ms::MkReal(\"sky.haze\", 0.2, 0, 2, false),",
+  "status": "killed",
+  "round": "argument 3 changed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/solar_site_settings_table.h",
+  "line": 42,
+  "original": "ms::MkReal(\"sky.haze\", 0.2, 0, 1, false),",
+  "mutated": "ms::MkReal(\"sky.haze\", 0.2, 0, 1, true),",
+  "status": "killed",
+  "round": "argument 4 changed"
+ }
+]

@@ -1,0 +1,74 @@
+[
+ {
+  "file": "dino8-kernel/include/dino8/kernel/vantage_option_settings.h",
+  "line": 71,
+  "original": "ms::MkChoice(\"material.preset\", {\"none\", \"wood\", \"stone\", \"metal\", \"fabric\"}, \"none\"),",
+  "mutated": "ms::MkChoice(\"material.presetx\", {\"none\", \"wood\", \"stone\", \"metal\", \"fabric\"}, \"none\"),",
+  "status": "killed",
+  "round": "key renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/vantage_option_settings.h",
+  "line": 71,
+  "original": "ms::MkChoice(\"material.preset\", {\"none\", \"wood\", \"stone\", \"metal\", \"fabric\"}, \"none\"),",
+  "mutated": "ms::MkChoice(\"aterial.preset\", {\"none\", \"wood\", \"stone\", \"metal\", \"fabric\"}, \"none\"),",
+  "status": "killed",
+  "round": "key shortened"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/vantage_option_settings.h",
+  "line": 71,
+  "original": "ms::MkChoice(\"material.preset\", {\"none\", \"wood\", \"stone\", \"metal\", \"fabric\"}, \"none\"),",
+  "mutated": "ms::MkChoice(\"material.preset\", {\"none\", \"wood\", \"stone\", \"metal\"}, \"none\"),",
+  "status": "killed",
+  "round": "word dropped"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/vantage_option_settings.h",
+  "line": 71,
+  "original": "ms::MkChoice(\"material.preset\", {\"none\", \"wood\", \"stone\", \"metal\", \"fabric\"}, \"none\"),",
+  "mutated": "ms::MkChoice(\"material.preset\", {\"none\", \"wood\", \"stone\", \"metal\", \"fabric\", \"zz\"}, \"none\"),",
+  "status": "killed",
+  "round": "word added"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/vantage_option_settings.h",
+  "line": 71,
+  "original": "ms::MkChoice(\"material.preset\", {\"none\", \"wood\", \"stone\", \"metal\", \"fabric\"}, \"none\"),",
+  "mutated": "ms::MkChoice(\"material.preset\", {\"none\", \"wood\", \"stone\", \"metal\", \"fabric\", \"wood_dark\"}, \"none\"),",
+  "status": "killed",
+  "round": "neighbour word added: wood_dark"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/vantage_option_settings.h",
+  "line": 71,
+  "original": "ms::MkChoice(\"material.preset\", {\"none\", \"wood\", \"stone\", \"metal\", \"fabric\"}, \"none\"),",
+  "mutated": "ms::MkChoice(\"material.preset\", {\"none\", \"wood\", \"stone\", \"metal\", \"fabric\", \"metals\"}, \"none\"),",
+  "status": "killed",
+  "round": "neighbour word added: metals"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/vantage_option_settings.h",
+  "line": 71,
+  "original": "ms::MkChoice(\"material.preset\", {\"none\", \"wood\", \"stone\", \"metal\", \"fabric\"}, \"none\"),",
+  "mutated": "ms::MkChoice(\"material.preset\", {\"none\", \"wood\", \"stone\", \"metal\", \"fabric\", \"stones\"}, \"none\"),",
+  "status": "killed",
+  "round": "neighbour word added: stones"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/vantage_option_settings.h",
+  "line": 71,
+  "original": "ms::MkChoice(\"material.preset\", {\"none\", \"wood\", \"stone\", \"metal\", \"fabric\"}, \"none\"),",
+  "mutated": "ms::MkChoice(\"material.preset\", {\"nonex\", \"wood\", \"stone\", \"metal\", \"fabric\"}, \"none\"),",
+  "status": "killed",
+  "round": "first word renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/vantage_option_settings.h",
+  "line": 71,
+  "original": "ms::MkChoice(\"material.preset\", {\"none\", \"wood\", \"stone\", \"metal\", \"fabric\"}, \"none\"),",
+  "mutated": "ms::MkChoice(\"material.preset\", {\"none\", \"wood\", \"stone\", \"metal\", \"fabric\"}, \"wood\"),",
+  "status": "killed",
+  "round": "default changed"
+ }
+]

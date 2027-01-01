@@ -1,0 +1,74 @@
+[
+ {
+  "file": "dino8-kernel/include/dino8/kernel/solar_site_settings_table.h",
+  "line": 22,
+  "original": "ms::MkChoice(\"cshadow.mode\", {\"cast_and_receive\", \"cast\", \"receive\", \"none\"}, \"cast_and_receive\"),",
+  "mutated": "ms::MkChoice(\"cshadow.modex\", {\"cast_and_receive\", \"cast\", \"receive\", \"none\"}, \"cast_and_receive\"),",
+  "status": "killed",
+  "round": "key renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/solar_site_settings_table.h",
+  "line": 22,
+  "original": "ms::MkChoice(\"cshadow.mode\", {\"cast_and_receive\", \"cast\", \"receive\", \"none\"}, \"cast_and_receive\"),",
+  "mutated": "ms::MkChoice(\"shadow.mode\", {\"cast_and_receive\", \"cast\", \"receive\", \"none\"}, \"cast_and_receive\"),",
+  "status": "killed",
+  "round": "key shortened"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/solar_site_settings_table.h",
+  "line": 22,
+  "original": "ms::MkChoice(\"cshadow.mode\", {\"cast_and_receive\", \"cast\", \"receive\", \"none\"}, \"cast_and_receive\"),",
+  "mutated": "ms::MkChoice(\"cshadow.mode\", {\"cast_and_receive\", \"cast\", \"receive\"}, \"cast_and_receive\"),",
+  "status": "killed",
+  "round": "word dropped"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/solar_site_settings_table.h",
+  "line": 22,
+  "original": "ms::MkChoice(\"cshadow.mode\", {\"cast_and_receive\", \"cast\", \"receive\", \"none\"}, \"cast_and_receive\"),",
+  "mutated": "ms::MkChoice(\"cshadow.mode\", {\"cast_and_receive\", \"cast\", \"receive\", \"none\", \"zz\"}, \"cast_and_receive\"),",
+  "status": "killed",
+  "round": "word added"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/solar_site_settings_table.h",
+  "line": 22,
+  "original": "ms::MkChoice(\"cshadow.mode\", {\"cast_and_receive\", \"cast\", \"receive\", \"none\"}, \"cast_and_receive\"),",
+  "mutated": "ms::MkChoice(\"cshadow.mode\", {\"cast_and_receive\", \"cast\", \"receive\", \"none\", \"cast_receive\"}, \"cast_and_receive\"),",
+  "status": "killed",
+  "round": "neighbour word added: cast_receive"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/solar_site_settings_table.h",
+  "line": 22,
+  "original": "ms::MkChoice(\"cshadow.mode\", {\"cast_and_receive\", \"cast\", \"receive\", \"none\"}, \"cast_and_receive\"),",
+  "mutated": "ms::MkChoice(\"cshadow.mode\", {\"cast_and_receive\", \"cast\", \"receive\", \"none\", \"both\"}, \"cast_and_receive\"),",
+  "status": "killed",
+  "round": "neighbour word added: both"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/solar_site_settings_table.h",
+  "line": 22,
+  "original": "ms::MkChoice(\"cshadow.mode\", {\"cast_and_receive\", \"cast\", \"receive\", \"none\"}, \"cast_and_receive\"),",
+  "mutated": "ms::MkChoice(\"cshadow.mode\", {\"cast_and_receive\", \"cast\", \"receive\", \"none\", \"castandreceive\"}, \"cast_and_receive\"),",
+  "status": "killed",
+  "round": "neighbour word added: castandreceive"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/solar_site_settings_table.h",
+  "line": 22,
+  "original": "ms::MkChoice(\"cshadow.mode\", {\"cast_and_receive\", \"cast\", \"receive\", \"none\"}, \"cast_and_receive\"),",
+  "mutated": "ms::MkChoice(\"cshadow.mode\", {\"cast_and_receivex\", \"cast\", \"receive\", \"none\"}, \"cast_and_receive\"),",
+  "status": "killed",
+  "round": "first word renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/solar_site_settings_table.h",
+  "line": 22,
+  "original": "ms::MkChoice(\"cshadow.mode\", {\"cast_and_receive\", \"cast\", \"receive\", \"none\"}, \"cast_and_receive\"),",
+  "mutated": "ms::MkChoice(\"cshadow.mode\", {\"cast_and_receive\", \"cast\", \"receive\", \"none\"}, \"cast\"),",
+  "status": "killed",
+  "round": "default changed"
+ }
+]

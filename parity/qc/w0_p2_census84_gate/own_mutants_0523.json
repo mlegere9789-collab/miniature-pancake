@@ -1,0 +1,50 @@
+[
+ {
+  "file": "dino8-kernel/include/dino8/kernel/solar_site_settings_table.h",
+  "line": 37,
+  "original": "ms::MkReal(\"site.latitude\", 0, -90, 90, false),",
+  "mutated": "ms::MkReal(\"site.latitudex\", 0, -90, 90, false),",
+  "status": "killed",
+  "round": "key renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/solar_site_settings_table.h",
+  "line": 37,
+  "original": "ms::MkReal(\"site.latitude\", 0, -90, 90, false),",
+  "mutated": "ms::MkReal(\"ite.latitude\", 0, -90, 90, false),",
+  "status": "killed",
+  "round": "key shortened"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/solar_site_settings_table.h",
+  "line": 37,
+  "original": "ms::MkReal(\"site.latitude\", 0, -90, 90, false),",
+  "mutated": "ms::MkReal(\"site.latitude\", 1, -90, 90, false),",
+  "status": "killed",
+  "round": "argument 1 changed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/solar_site_settings_table.h",
+  "line": 37,
+  "original": "ms::MkReal(\"site.latitude\", 0, -90, 90, false),",
+  "mutated": "ms::MkReal(\"site.latitude\", 0, -89, 90, false),",
+  "status": "killed",
+  "round": "argument 2 changed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/solar_site_settings_table.h",
+  "line": 37,
+  "original": "ms::MkReal(\"site.latitude\", 0, -90, 90, false),",
+  "mutated": "ms::MkReal(\"site.latitude\", 0, -90, 91, false),",
+  "status": "killed",
+  "round": "argument 3 changed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/solar_site_settings_table.h",
+  "line": 37,
+  "original": "ms::MkReal(\"site.latitude\", 0, -90, 90, false),",
+  "mutated": "ms::MkReal(\"site.latitude\", 0, -90, 90, true),",
+  "status": "killed",
+  "round": "argument 4 changed"
+ }
+]

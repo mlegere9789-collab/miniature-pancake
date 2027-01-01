@@ -1,0 +1,308 @@
+{
+ "tool": "mutgate2 2.0",
+ "tests": [
+  "extra::FamCensusEightyThreeViewZoomSelected"
+ ],
+ "control": null,
+ "lines": [
+  "dino8-kernel/include/dino8/kernel/canvas_doc_censuseightythree.h:620-627"
+ ],
+ "files": [
+  "dino8-kernel/include/dino8/kernel/canvas_doc_censuseightythree.h"
+ ],
+ "commit": "8c80bd5de202723256c2216fff681389d5d5c718",
+ "seed": "6203",
+ "executed_line_count": 7,
+ "candidate_mutants": 7,
+ "baseline": {
+  "extra::FamCensusEightyThreeViewZoomSelected": {
+   "seconds": 0.04,
+   "checks_ok": 109,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamCensusEightyThreeViewZoomSelected"
+   ],
+   "ok_hash": "73b3570064dc4a4e"
+  }
+ },
+ "mutants_tried": 7,
+ "killed": 7,
+ "survived": 0,
+ "compile_failed": 0,
+ "timeout_killed": 0,
+ "crash_killed": 1,
+ "kill_rate": 1.0,
+ "survivors": [],
+ "kills": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/canvas_doc_censuseightythree.h",
+   "line": 621,
+   "function": "dino8::kernel::censuseightythree::Doc::ZoomSelected[abi:cxx11](unsigned long)",
+   "original": "    if (n != 0) return Err(\"wrong number of arguments\");",
+   "mutated": "    if (n != 0) return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-GH-CENSUS-0067 [reject#65] line 5 [zoom-selected now] gave [], want [error: wrong number of arguments]",
+   "killed_by": "extra::FamCensusEightyThreeViewZoomSelected"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/canvas_doc_censuseightythree.h",
+   "line": 621,
+   "function": "dino8::kernel::censuseightythree::Doc::ZoomSelected[abi:cxx11](unsigned long)",
+   "original": "    if (n != 0) return Err(\"wrong number of arguments\");",
+   "mutated": "    if (!(n != 0)) return Err(\"wrong number of arguments\");",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-GH-CENSUS-0067 [effect#58] line 6 [zoom-selected] gave [error: wrong number of arguments], want [ok]",
+   "killed_by": "extra::FamCensusEightyThreeViewZoomSelected"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/canvas_doc_censuseightythree.h",
+   "line": 621,
+   "function": "dino8::kernel::censuseightythree::Doc::ZoomSelected[abi:cxx11](unsigned long)",
+   "original": "    if (n != 0) return Err(\"wrong number of arguments\");",
+   "mutated": "    if (n != 1) return Err(\"wrong number of arguments\");",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-GH-CENSUS-0067 [effect#58] line 6 [zoom-selected] gave [error: wrong number of arguments], want [ok]",
+   "killed_by": "extra::FamCensusEightyThreeViewZoomSelected"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/canvas_doc_censuseightythree.h",
+   "line": 621,
+   "function": "dino8::kernel::censuseightythree::Doc::ZoomSelected[abi:cxx11](unsigned long)",
+   "original": "    if (n != 0) return Err(\"wrong number of arguments\");",
+   "mutated": "    if (n == 0) return Err(\"wrong number of arguments\");",
+   "operator": "relational",
+   "desc": "!= -> ==",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-GH-CENSUS-0067 [effect#58] line 6 [zoom-selected] gave [error: wrong number of arguments], want [ok]",
+   "killed_by": "extra::FamCensusEightyThreeViewZoomSelected"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/canvas_doc_censuseightythree.h",
+   "line": 622,
+   "function": "dino8::kernel::censuseightythree::Doc::ZoomSelected[abi:cxx11](unsigned long)",
+   "original": "    if (sel_.empty()) return Err(\"nothing selected\");",
+   "mutated": "    if (!(sel_.empty())) return Err(\"nothing selected\");",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: D8-GH-CENSUS-0067 [effect#58] line 6 [zoom-selected] gave [error: nothing selected], want [ok]",
+   "killed_by": "extra::FamCensusEightyThreeViewZoomSelected"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/canvas_doc_censuseightythree.h",
+   "line": 622,
+   "function": "dino8::kernel::censuseightythree::Doc::ZoomSelected[abi:cxx11](unsigned long)",
+   "original": "    if (sel_.empty()) return Err(\"nothing selected\");",
+   "mutated": "    if (sel_.empty()) return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-GH-CENSUS-0067 [reject#65] line 3 [zoom-selected] gave [], want [error: nothing selected]",
+   "killed_by": "extra::FamCensusEightyThreeViewZoomSelected"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/canvas_doc_censuseightythree.h",
+   "line": 625,
+   "function": "dino8::kernel::censuseightythree::Doc::ZoomSelected[abi:cxx11](unsigned long)",
+   "original": "    return Fit(pts);",
+   "mutated": "    return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-GH-CENSUS-0067 [effect#58] line 6 [zoom-selected] gave [], want [ok]",
+   "killed_by": "extra::FamCensusEightyThreeViewZoomSelected"
+  }
+ ],
+ "compile_failures": [],
+ "by_operator": {
+  "return-default": {
+   "killed": 3,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "negation": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "literal-int": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "relational": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-kernel/include/dino8/kernel/canvas_doc_censuseightythree.h :: dino8::kernel::censuseightythree::Doc::ZoomSelected[abi:cxx11](unsigned long)": {
+   "killed": 7,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 8.6,
+  "per_mutant_wall": 1.23,
+  "per_mutant_worker_mean": 0.04,
+  "build_mean": null,
+  "test_mean": 0.04,
+  "baseline_tests": 0.0,
+  "jobs": 2,
+  "schemata_build_total": 8.1,
+  "end_to_end": 15.7
+ },
+ "jobs": 2,
+ "max": 3000,
+ "paths": {
+  "schemata": 7,
+  "fallback_rebuild": 0,
+  "syntax_check_compile_failed": 0,
+  "fallback_compile_failed": 0,
+  "fallback_reasons": {}
+ },
+ "schemata": {
+  "enabled": true,
+  "generations": 1,
+  "builds": 1,
+  "planned_in_pool": 7,
+  "rejected_in_pool": 0
+ },
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/canvas_doc_censuseightythree.h",
+   "line": 621,
+   "function": "dino8::kernel::censuseightythree::Doc::ZoomSelected[abi:cxx11](unsigned long)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "    if (n != 0) return Err(\"wrong number of arguments\");",
+   "mutated": "    if (n != 0) return {};",
+   "mutant_id": 3,
+   "path": "schemata",
+   "killed_by": "extra::FamCensusEightyThreeViewZoomSelected",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-GH-CENSUS-0067 [reject#65] line 5 [zoom-selected now] gave [], want [error: wrong number of arguments]",
+   "test_seconds": 0.04,
+   "seconds": 0.04,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/canvas_doc_censuseightythree.h",
+   "line": 621,
+   "function": "dino8::kernel::censuseightythree::Doc::ZoomSelected[abi:cxx11](unsigned long)",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "    if (n != 0) return Err(\"wrong number of arguments\");",
+   "mutated": "    if (!(n != 0)) return Err(\"wrong number of arguments\");",
+   "mutant_id": 5,
+   "path": "schemata",
+   "killed_by": "extra::FamCensusEightyThreeViewZoomSelected",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-GH-CENSUS-0067 [effect#58] line 6 [zoom-selected] gave [error: wrong number of arguments], want [ok]",
+   "test_seconds": 0.04,
+   "seconds": 0.04,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/canvas_doc_censuseightythree.h",
+   "line": 621,
+   "function": "dino8::kernel::censuseightythree::Doc::ZoomSelected[abi:cxx11](unsigned long)",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "    if (n != 0) return Err(\"wrong number of arguments\");",
+   "mutated": "    if (n != 1) return Err(\"wrong number of arguments\");",
+   "mutant_id": 6,
+   "path": "schemata",
+   "killed_by": "extra::FamCensusEightyThreeViewZoomSelected",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-GH-CENSUS-0067 [effect#58] line 6 [zoom-selected] gave [error: wrong number of arguments], want [ok]",
+   "test_seconds": 0.04,
+   "seconds": 0.04,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/canvas_doc_censuseightythree.h",
+   "line": 621,
+   "function": "dino8::kernel::censuseightythree::Doc::ZoomSelected[abi:cxx11](unsigned long)",
+   "operator": "relational",
+   "desc": "!= -> ==",
+   "original": "    if (n != 0) return Err(\"wrong number of arguments\");",
+   "mutated": "    if (n == 0) return Err(\"wrong number of arguments\");",
+   "mutant_id": 7,
+   "path": "schemata",
+   "killed_by": "extra::FamCensusEightyThreeViewZoomSelected",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-GH-CENSUS-0067 [effect#58] line 6 [zoom-selected] gave [error: wrong number of arguments], want [ok]",
+   "test_seconds": 0.04,
+   "seconds": 0.04,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/canvas_doc_censuseightythree.h",
+   "line": 622,
+   "function": "dino8::kernel::censuseightythree::Doc::ZoomSelected[abi:cxx11](unsigned long)",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "    if (sel_.empty()) return Err(\"nothing selected\");",
+   "mutated": "    if (!(sel_.empty())) return Err(\"nothing selected\");",
+   "mutant_id": 2,
+   "path": "schemata",
+   "killed_by": "extra::FamCensusEightyThreeViewZoomSelected",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: D8-GH-CENSUS-0067 [effect#58] line 6 [zoom-selected] gave [error: nothing selected], want [ok]",
+   "test_seconds": 0.03,
+   "seconds": 0.03
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/canvas_doc_censuseightythree.h",
+   "line": 622,
+   "function": "dino8::kernel::censuseightythree::Doc::ZoomSelected[abi:cxx11](unsigned long)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "    if (sel_.empty()) return Err(\"nothing selected\");",
+   "mutated": "    if (sel_.empty()) return {};",
+   "mutant_id": 4,
+   "path": "schemata",
+   "killed_by": "extra::FamCensusEightyThreeViewZoomSelected",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-GH-CENSUS-0067 [reject#65] line 3 [zoom-selected] gave [], want [error: nothing selected]",
+   "test_seconds": 0.04,
+   "seconds": 0.04,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/canvas_doc_censuseightythree.h",
+   "line": 625,
+   "function": "dino8::kernel::censuseightythree::Doc::ZoomSelected[abi:cxx11](unsigned long)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "    return Fit(pts);",
+   "mutated": "    return {};",
+   "mutant_id": 1,
+   "path": "schemata",
+   "killed_by": "extra::FamCensusEightyThreeViewZoomSelected",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-GH-CENSUS-0067 [effect#58] line 6 [zoom-selected] gave [], want [ok]",
+   "test_seconds": 0.04,
+   "seconds": 0.04,
+   "confirmed_alone": true
+  }
+ ]
+}

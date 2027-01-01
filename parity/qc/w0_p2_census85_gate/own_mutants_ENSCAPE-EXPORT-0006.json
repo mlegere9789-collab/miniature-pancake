@@ -1,0 +1,26 @@
+[
+ {
+  "file": "dino8-kernel/include/dino8/kernel/vantage_option_settings.h",
+  "line": 50,
+  "original": "ms::MkSwitch(\"output.id_unique_colours\", true),",
+  "mutated": "ms::MkSwitch(\"output.id_unique_coloursx\", true),",
+  "status": "killed",
+  "round": "key renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/vantage_option_settings.h",
+  "line": 50,
+  "original": "ms::MkSwitch(\"output.id_unique_colours\", true),",
+  "mutated": "ms::MkSwitch(\"utput.id_unique_colours\", true),",
+  "status": "killed",
+  "round": "key shortened"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/vantage_option_settings.h",
+  "line": 50,
+  "original": "ms::MkSwitch(\"output.id_unique_colours\", true),",
+  "mutated": "ms::MkSwitch(\"output.id_unique_colours\", false),",
+  "status": "killed",
+  "round": "default flipped"
+ }
+]
