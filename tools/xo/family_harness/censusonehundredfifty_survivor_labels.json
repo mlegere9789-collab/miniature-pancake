@@ -15,7 +15,7 @@
   "file": "modeling_edit_commands.h",
   "line": 215,
   "kind": "equivalent",
-  "reason": "the node list has an odd length 1 + 2k, and i runs over the odd numbers; i + 1 < n, i + 1 <= n and i + 0 < n are the same test for odd i and odd n (i never equals n - 1, which is even, and i = n would need i + 1 > n to be rejected by the loop head while i + 0 < n already rejects it), so the loop runs the same k times"
+  "reason": "the node list has an odd length n = 1 + 2k and i runs over the odd numbers 1, 3, 5, ...; for odd i and odd n, i + 1 < n, i + 1 <= n and i + 0 < n are all the same test (each holds exactly when i <= n - 2, because i + 1 is even and n is odd so i + 1 <= n means i + 1 <= n - 1), so the loop runs the same k times"
  },
  {
   "file": "modeling_edit_commands.h",
