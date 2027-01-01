@@ -1,0 +1,66 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/model_family_settings_censusonehundredthirtyfive.h",
+"line": 64,
+"original": "ms::MkWhole(\"wheel_navigation.size\", 64, 16, 256),",
+"mutated": "ms::MkWhole(\"wheel_navigation.size\", 65, 16, 256),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_family_settings_censusonehundredthirtyfive.h",
+"line": 64,
+"original": "ms::MkWhole(\"wheel_navigation.size\", 64, 16, 256),",
+"mutated": "ms::MkWhole(\"wheel_navigation.sizex\", 64, 16, 256),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_family_settings_censusonehundredthirtyfive.h",
+"line": 64,
+"original": "ms::MkWhole(\"wheel_navigation.size\", 64, 16, 256),",
+"mutated": "ms::MkWhole(\"wheel_navigation.size\", 64, 17, 256),",
+"status": "killed",
+"round": "lower bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_family_settings_censusonehundredthirtyfive.h",
+"line": 64,
+"original": "ms::MkWhole(\"wheel_navigation.size\", 64, 16, 256),",
+"mutated": "ms::MkWhole(\"wheel_navigation.size\", 64, 15, 256),",
+"status": "killed",
+"round": "lower bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_family_settings_censusonehundredthirtyfive.h",
+"line": 64,
+"original": "ms::MkWhole(\"wheel_navigation.size\", 64, 16, 256),",
+"mutated": "ms::MkWhole(\"wheel_navigation.size\", 64, 16, 257),",
+"status": "killed",
+"round": "upper bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_family_settings_censusonehundredthirtyfive.h",
+"line": 64,
+"original": "ms::MkWhole(\"wheel_navigation.size\", 64, 16, 256),",
+"mutated": "ms::MkWhole(\"wheel_navigation.size\", 64, 16, 255),",
+"status": "killed",
+"round": "upper bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_family_settings_censusonehundredthirtyfive.h",
+"line": 170,
+"original": "values_[sp->key] = canon;",
+"mutated": "if (values_[sp->key] == sp->def) values_[sp->key] = canon;",
+"status": "killed",
+"round": "load first valid line wins"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_family_settings_censusonehundredthirtyfive.h",
+"line": 170,
+"original": "values_[sp->key] = canon;",
+"mutated": "if (canon != sp->def) values_[sp->key] = canon;",
+"status": "killed",
+"round": "load skips a line equal to the default"
+}
+]
