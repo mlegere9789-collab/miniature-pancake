@@ -32,7 +32,7 @@ S = [
  ("PAIN-0018","window.rescale_on_monitor_change","b",True,None,"Rescale On Monitor Change","re-scales a window live when it is dragged between monitors"),
  ("PAIN-0022","licence.renewal_notice_days","i",90,(90,365),"Renewal Notice Days","shows a renewal notice in the app at least 90 days before renewal"),
  ("PAIN-0024","licence.offline_cache_days","i",30,(1,365),"Offline Licence Cache","starts from a cached licence for offline use"),
- ("PAIN-0032","detection.preview_score_threshold","r",0.9,(0,1,False),"Detection Score Threshold","shows every automatic detection with a confidence score and previews it before applying"),
+ ("PAIN-0032","detection.preview_score_threshold","r",0.9,(0.5,1,True),"Detection Score Threshold","shows every automatic detection with a confidence score and previews it before applying"),
  ("PAIN-0033","annotation.scale_follows_viewport","b",True,None,"Annotation Scale Follows Viewport","ties annotation scale to the viewport scale by default"),
  ("PAIN-0051","board.team_reply_days","i",14,(1,60),"Board Reply Window","gives a written team reply to an idea or bug item within a stated number of days"),
  ("REQ-0002","interface.layout","c","classic",["classic","ribbon","command_first"],"Interface Layout","offers a classic menu-and-toolbar layout, a ribbon layout and a command-first layout, switchable live"),

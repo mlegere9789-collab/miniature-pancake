@@ -37,7 +37,7 @@ inline std::vector<Spec> BuildRegistry() {
       ms::MkSwitch("window.rescale_on_monitor_change", true),
       ms::MkWhole("licence.renewal_notice_days", 90, 90, 365),
       ms::MkWhole("licence.offline_cache_days", 30, 1, 365),
-      ms::MkReal("detection.preview_score_threshold", 0.9, 0.0, 1.0, false),
+      ms::MkReal("detection.preview_score_threshold", 0.9, 0.5, 1.0, true),
       ms::MkSwitch("annotation.scale_follows_viewport", true),
       ms::MkWhole("board.team_reply_days", 14, 1, 60),
       ms::MkChoice("interface.layout", {"classic", "ribbon", "command_first"}, "classic"),

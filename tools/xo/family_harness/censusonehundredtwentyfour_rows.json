@@ -414,8 +414,8 @@
   "split_id": "D8-AUTOCAD-SPLITB-4170",
   "test": "extra::FamCensusOneHundredTwentyFourDetectionPreviewScoreThreshold",
   "program": "autocad",
-  "op": "the model setting detection.preview_score_threshold as a decimal number from 0 up to 1 (bounds compared to double precision), default 0.9",
-  "statement": "Dino 8 keeps the Detection Score Threshold setting (shows every automatic detection with a confidence score and previews it before applying) as the model setting detection.preview_score_threshold, a decimal number from 0 up to 1 (bounds compared to double precision), default 0.9: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "op": "the model setting detection.preview_score_threshold as a decimal number above 0.5 up to 1 (bounds compared to double precision), default 0.9",
+  "statement": "Dino 8 keeps the Detection Score Threshold setting (shows every automatic detection with a confidence score and previews it before applying) as the model setting detection.preview_score_threshold, a decimal number above 0.5 up to 1 (bounds compared to double precision), default 0.9: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
   "corpus": "fam_censusonehundredtwentyfour_tests.cpp: detection.preview_score_threshold offered the oracle's accepted and refused texts, saved and reloaded, loaded from 24 settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
@@ -448,7 +448,7 @@
    }
   ],
   "rest": "what the setting does in the application (shows every automatic detection with a confidence score and previews it before applying), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census124 2027-01-01: test extra::FamCensusOneHundredTwentyFourDetectionPreviewScoreThreshold in dino8-kernel/tests/extra/fam_censusonehundredtwentyfour_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredtwentyfour.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting detection.preview_score_threshold as a decimal number from 0 up to 1 (bounds compared to double precision), default 0.9, remainder in open row D8-AUTOCAD-SPLITB-4170"
+  "notes": "P2 census124 2027-01-01: test extra::FamCensusOneHundredTwentyFourDetectionPreviewScoreThreshold in dino8-kernel/tests/extra/fam_censusonehundredtwentyfour_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredtwentyfour.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting detection.preview_score_threshold as a decimal number above 0.5 up to 1 (bounds compared to double precision), default 0.9, remainder in open row D8-AUTOCAD-SPLITB-4170"
  },
  {
   "id": "D8-AUTOCAD-PAIN-0033",
