@@ -241,7 +241,7 @@ row("D8-REVIT-CENSUS-0839", "RevitSelectPrevious", "select_prev", "Select Previo
      S(E4, LOCK, "select 3", "select_prev x"), S(E4, LOCK, "select 3", " select_prev"), S(E4, LOCK, "select 3", "select_prev "), S(E4, LOCK, "select 3", "SELECT_PREV"), S(E4, LOCK, "select 3", "select_prev\t"),
      S(E4, LOCK, "select 3", "select_prev\xa0"), S(E4, LOCK, "select 3", "select_prev\x00"), S(E4, LOCK, "select 3", "select_prev 1"),
      S(E4, "select 0"), S(E4, "select 5"), S(E4, "select -1"), S(E4, "select 1 5"), S(E4, "select 2147483649"), S(E4, "select 1.5"), S(E4, "select"), S(E4, "select none 1"), S(E4, "select 1 1 2 2"), S(E4, "select 2 1", "select_prev")] +
-    [ur(E4 + [LOCK], "select 3", "rect 0 0 3 3", "circle 0 0 1", "select_prev"), ur(E4 + [LOCK, "select 3"], "rect 0 0 3 3", "circle 0 0 1", "line 0 0 1 1", "select_prev")])
+    junk(E4, "select", ["1", "2"]) + [ur(E4 + [LOCK], "select 3", "rect 0 0 3 3", "circle 0 0 1", "select_prev"), ur(E4 + [LOCK, "select 3"], "rect 0 0 3 3", "circle 0 0 1", "line 0 0 1 1", "select_prev")])
 
 # ------------------------------------------------------------------------------------------------------------------------------ clipboard
 row("D8-REVIT-CENSUS-0856", "RevitCutToClipboard", "cut", "Cut to Clipboard", "removes the selected elements (none of them in a group) from the document and keeps copies in the clipboard (replacing its earlier contents), empties the selection, answers the count, in one undo step (an undo brings the elements back with their numbers; the clipboard is not part of the step)",
@@ -324,7 +324,7 @@ row("D8-REVIT-CENSUS-1343", "RevitScheduleClearCell", "sched_clear", "Schedule: 
      S(SCHF, "sched_clear 2147483649 1"), S(SCHF, "sched_clear 1 2147483649"), S(SCHF, "sched_clear 1 1", "undo"), S(SCHF, "sched_clear 1 1", "undo", "redo"), S(SCHF, "sched_clear 1 1", "undo", "sched_clear 1 1"),
      S(SCHF, "sched_col C", "sched_set 2 3 QQ", "sched_clear 2 3"), S(SCHF, "sched_hide 1", "sched_clear 1 1"), S(SCHF, "sched_set 1 1 " + "t" * 16, "sched_clear 1 1"), S(SCHF, "sched_set 1 1 " + "t" * 17), S(SCHF, "sched_set 1 1 a.b_c-d"), S(SCHF, "sched_set 1 1 0"), S(SCHF, "sched_set 1 1 9"), S(SCHF, "sched_set 1 1 a"), S(SCHF, "sched_set 1 1 z"), S(SCHF, "sched_set 1 1 A"), S(SCHF, "sched_set 1 1 Z"), S(SCHF, "sched_set 1 1 _"), S(SCHF, "sched_set 1 1 -"), S(SCHF, "sched_set 1 1 ."), S(SCHF, "sched_set 1 1 a/b"),
      S(SCHF, "sched_set 1 1"), S(SCHF, "sched_set 1 1 a b"), S(SCHF, "sched_set 3 1 a"), S(SCHF, "sched_set 1 3 a"), S(SCHF, "sched_set 0 1 a"), S(SCHF, "sched_set 1 0 a"), S(SCHF, "sched_set x 1 a"), S(SCHF, "sched_set 1 x a"), S(SCHF, "sched_set 1 1 a\x00"), S(SCHF, "sched_set 1 1 é")] +
-    junk(SCHF, "sched_clear", ["1", "2"]) + [ur(SCHF, "sched_clear 1 1", "sched_clear 1 2", "sched_clear 2 1", "sched_clear 2 2"), ur(SCHF, "sched_clear 1 1", "sched_set 1 1 Q", "sched_clear 1 1", "sched_clear 2 2")])
+    junk(SCHF, "sched_clear", ["1", "2"]) + junk(SCHF, "sched_set", ["1", "2", "Q"], numeric=[0, 1]) + [ur(SCHF, "sched_clear 1 1", "sched_clear 1 2", "sched_clear 2 1", "sched_clear 2 2"), ur(SCHF, "sched_clear 1 1", "sched_set 1 1 Q", "sched_clear 1 1", "sched_clear 2 2")])
 
 row("D8-REVIT-CENSUS-1341", "RevitScheduleUnhideAllColumns", "sched_unhide", "Schedule: Unhide All Columns", "clears the hidden mark of every column of the schedule table (refused when no column is hidden), answers the number of columns shown, in one undo step; sched_hide i gives a column the mark (refused for a missing column, a column already hidden, or when it would leave no visible column)",
     "the formatting of hidden fields and the application's own field dialog",
@@ -333,7 +333,7 @@ row("D8-REVIT-CENSUS-1341", "RevitScheduleUnhideAllColumns", "sched_unhide", "Sc
      S(SCHF, "sched_hide 1", "sched_unhide", "undo"), S(SCHF, "sched_hide 1", "sched_unhide", "undo", "redo"), S(SCHF, "sched_hide 1", "undo", "sched_unhide"), S(SCHF, "sched_hide 1", "sched_col C", "sched_unhide"),
      S(SCHF, "sched_col C", "sched_hide 2", "sched_del_col 2", "sched_unhide"), S(SCHF, "sched_col C", "sched_hide 3", "sched_hide 2", "sched_hide 1"), S(SCHF, "sched_hide 2147483649"), S(SCHF, "sched_hide x"), S(SCHF, "sched_hide"), S(SCHF, "sched_hide 1 2"),
      S(SCHF, "sched_hide 1", "sched_unhide x"), S(SCHF, "sched_hide 1", " sched_unhide"), S(SCHF, "sched_hide 1", "sched_unhide "), S(SCHF, "sched_hide 1", "SCHED_UNHIDE"), S(SCHF, "sched_hide 1", "sched_unhide\t"), S(SCHF, "sched_hide 1", "sched_unhide\xa0"), S(SCHF, "sched_hide 1", "sched_unhide\x00")] +
-    [ur(SCHF + ["sched_col C", "sched_col D"], "sched_hide 1", "sched_hide 2", "sched_hide 3", "sched_unhide"), ur(SCHF + ["sched_col C"], "sched_hide 1", "sched_unhide", "sched_hide 2", "sched_hide 3")])
+    junk(SCHF + ["sched_col C"], "sched_hide", ["1"]) + [ur(SCHF + ["sched_col C", "sched_col D"], "sched_hide 1", "sched_hide 2", "sched_hide 3", "sched_unhide"), ur(SCHF + ["sched_col C"], "sched_hide 1", "sched_unhide", "sched_hide 2", "sched_hide 3")])
 
 # ------------------------------------------------------------------------------------------------------------------------------ zoom
 FIT = S(E4)

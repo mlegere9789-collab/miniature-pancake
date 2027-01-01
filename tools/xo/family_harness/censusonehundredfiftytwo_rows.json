@@ -384,7 +384,7 @@
   "statement": "Dino 8 keeps the Select Previous feature as the command select_prev of its draft session model: it reselects the selection that was held before the latest change of the selection (refused when none of its elements exists), the selection held until then becomes the previous one, answers the count, and is not an undo step; it takes only the declared arguments and refuses every other call that has a well-formed command name (no padding, no empty word) with a message that starts with the command name, leaving the document and the undo list as they were.",
   "split_id": "D8-REVIT-SPLITB-3563",
   "rest": "the application's own pick history and its handling of deleted elements",
-  "corpus": "fam_censusonehundredfiftytwo_tests.cpp: 275 scripted calls of the model command select_prev and its setup (accepted, refused, undone, redone) replayed against the independent model's texts",
+  "corpus": "fam_censusonehundredfiftytwo_tests.cpp: 525 scripted calls of the model command select_prev and its setup (accepted, refused, undone, redone) replayed against the independent model's texts",
   "tolerance": {
    "class": "EXACT",
    "threshold": "session texts, answer and refusal messages and undo and redo depths compared exactly"
@@ -616,7 +616,7 @@
   "statement": "Dino 8 keeps the Schedule: Clear Cell feature as the command sched_clear of its draft session model: it empties the text of the cell at a row and column (counted from 1) of the schedule table (refused for a row or column that does not exist or a cell that is empty already), answers the row and column, in one undo step; it takes only the declared arguments and refuses every other call that has a well-formed command name (no padding, no empty word) with a message that starts with the command name, leaving the document and the undo list as they were.",
   "split_id": "D8-REVIT-SPLITB-3571",
   "rest": "formula-driven cells, read-only cells and the application's own editing of parameter values",
-  "corpus": "fam_censusonehundredfiftytwo_tests.cpp: 696 scripted calls of the model command sched_clear and its setup (accepted, refused, undone, redone) replayed against the independent model's texts",
+  "corpus": "fam_censusonehundredfiftytwo_tests.cpp: 1046 scripted calls of the model command sched_clear and its setup (accepted, refused, undone, redone) replayed against the independent model's texts",
   "tolerance": {
    "class": "EXACT",
    "threshold": "session texts, answer and refusal messages and undo and redo depths compared exactly"
@@ -645,7 +645,7 @@
   "statement": "Dino 8 keeps the Schedule: Unhide All Columns feature as the command sched_unhide of its draft session model: it clears the hidden mark of every column of the schedule table (refused when no column is hidden), answers the number of columns shown, in one undo step; sched_hide i gives a column the mark (refused for a missing column, a column already hidden, or when it would leave no visible column); it takes only the declared arguments and refuses every other call that has a well-formed command name (no padding, no empty word) with a message that starts with the command name, leaving the document and the undo list as they were.",
   "split_id": "D8-REVIT-SPLITB-3572",
   "rest": "the formatting of hidden fields and the application's own field dialog",
-  "corpus": "fam_censusonehundredfiftytwo_tests.cpp: 271 scripted calls of the model command sched_unhide and its setup (accepted, refused, undone, redone) replayed against the independent model's texts",
+  "corpus": "fam_censusonehundredfiftytwo_tests.cpp: 567 scripted calls of the model command sched_unhide and its setup (accepted, refused, undone, redone) replayed against the independent model's texts",
   "tolerance": {
    "class": "EXACT",
    "threshold": "session texts, answer and refusal messages and undo and redo depths compared exactly"
