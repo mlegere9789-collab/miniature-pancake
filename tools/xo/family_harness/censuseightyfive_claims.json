@@ -1,6 +1,6 @@
 {
  "file": "dino8-kernel/include/dino8/kernel/vantage_option_settings.h",
- "note": "Claimed code: the option settings table header vantage_option_settings.h: lines 28-179 (BuildRegistry, Registry, FindSpec and the Model class: Has/Get/Number/Set/ResetKey/Undo/Redo/UndoDepth/RedoDepth/Save/Load/Reset) and lines 181-319 (the closed-form helpers ShutterSeconds, FocalMm, FovDegrees, MotionBlurActive, IdColour, Premultiply, Unpremultiply, PlaceFrame, SnapOffset, LodBlend, MeshFormatOf, FilterAssets, DetailUsed, LensEffectActive, TriplanarWeights, LoopPhase); and the relied-on parts of model_settings_table.h that it reuses (TrimBlanks, Lower, the Mk builders, RealText at lines 36-110, AllDigits and Canonical at lines 184-267; the colour kind is not used by any of these 44 rows, is not run, produced no mutants and is not claimed). Every mutant the tool generates (--max-per-line 100, --max 3000, above the candidate count, nothing sampled out), at the branch tip. The Mk builder calls in BuildRegistry (keys, defaults, bounds, words, limits) are additionally covered by hand-made mutants (own_mutants_*.json; key renamed and shortened, defaults flipped or changed, words dropped, added or renamed, every numeric argument changed, text limits and empty rule changed); all killed or labelled.",
+ "note": "Claimed code: the option settings table header vantage_option_settings.h: lines 28-179 (BuildRegistry, Registry, FindSpec and the Model class: Has/Get/Number/Set/ResetKey/Undo/Redo/UndoDepth/RedoDepth/Save/Load/Reset) and lines 181-323 (the closed-form helpers ShutterSeconds, FocalMm, FovDegrees, MotionBlurActive, IdColour, Premultiply, Unpremultiply, PlaceFrame, SnapOffset, LodBlend, MeshFormatOf, FilterAssets, DetailUsed, LensEffectActive, TriplanarWeights, LoopPhase); and the relied-on parts of model_settings_table.h that it reuses (TrimBlanks, Lower, the Mk builders, RealText at lines 36-110, AllDigits and Canonical at lines 184-267; the colour kind is not used by any of these 44 rows, is not run, produced no mutants and is not claimed). Every mutant the tool generates (--max-per-line 100, --max 3000, above the candidate count, nothing sampled out), at the branch tip. The Mk builder calls in BuildRegistry (keys, defaults, bounds, words, limits) are additionally covered by hand-made mutants (own_mutants_*.json; key renamed and shortened, defaults flipped or changed, words dropped, added or renamed, every numeric argument changed, text limits and empty rule changed); all killed or labelled.",
  "tests_run": "all 44 tests of the family (filter FamCensusEightyFive)",
  "groups": [
   {
@@ -59,7 +59,7 @@
   {
    "gate": "parity/qc/w0_p2_census85_gate/helpers.json",
    "file": "dino8-kernel/include/dino8/kernel/vantage_option_settings.h",
-   "lines": "181-319",
+   "lines": "181-323",
    "what": "the closed-form helpers the options drive",
    "excluded": "nothing",
    "rows": [

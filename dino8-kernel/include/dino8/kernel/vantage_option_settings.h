@@ -200,15 +200,17 @@ inline double FovDegrees(double focal_mm, double sensor_mm) {
 // Whether motion blur is drawn: switched on, a clip (not a still), and something moves (the camera or an asset).
 inline bool MotionBlurActive(bool enabled, bool clip, bool camera_moves, bool assets_move) { return enabled && clip && (camera_moves || assets_move); }
 
-// A flat identifier colour (24 bits) for the object with this index: the index plus one times an odd constant, modulo 2^24. The map from
-// index to colour is one to one for indices below 2^24 - 1 and never gives black.
+// A flat identifier colour (24 bits) for the object with this index: the index plus one times an odd constant, modulo 2^24. Because the
+// constant is odd, the map is one to one and never gives black for indices below 2^24 - 1 (16777215); from that index on the colours wrap
+// (index 2^24 - 1 and index 2^32 - 1 give black, index i + 2^24 repeats the colour of index i).
 inline uint32_t IdColour(uint32_t index) { return static_cast<uint32_t>((static_cast<uint64_t>(index) + 1u) * 2654435761ull) & 0xFFFFFFu; }
 
 inline double Premultiply(double channel, double alpha) { return channel * alpha; }
 inline double Unpremultiply(double channel, double alpha) { return alpha > 0.0 ? channel / alpha : 0.0; }
 
 // The frame of an asset set on a surface: origin at the hit point, up axis (third column) along the normal, reached from the world up axis
-// by the smallest rotation. False for a normal of zero length. axes holds origin(3), x axis(3), y axis(3), up axis(3).
+// by the smallest rotation; for a normal exactly against the world up axis, where no rotation is the smallest, the chosen one is the half
+// turn about the x axis. False for a normal of zero length. axes holds origin(3), x axis(3), y axis(3), up axis(3).
 inline bool PlaceFrame(double px, double py, double pz, double nx, double ny, double nz, std::array<double, 12>& frame) {
   const double len = std::sqrt(nx * nx + ny * ny + nz * nz);
   if (!(len > 0.0)) return false;
@@ -300,8 +302,9 @@ inline bool LensEffectActive(const std::string& kind, const std::string& effect)
 }
 
 // Share of each projection direction when a texture is projected along the three axes: |component|^sharpness over the sum; false when the
-// sum is zero.
+// sum is zero or the sharpness is not above zero (a sharpness of zero would weigh every direction alike and a negative one has no meaning).
 inline bool TriplanarWeights(double nx, double ny, double nz, double sharpness, std::array<double, 3>& w) {
+  if (!(sharpness > 0.0)) return false;
   w[0] = std::pow(std::fabs(nx), sharpness);
   w[1] = std::pow(std::fabs(ny), sharpness);
   w[2] = std::pow(std::fabs(nz), sharpness);

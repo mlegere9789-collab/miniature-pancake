@@ -837,7 +837,7 @@
   "test": "extra::FamCensusEightyFiveOutputIdUniqueColours",
   "program": "enscape",
   "op": "the asset, material, camera, view and output option output.id_unique_colours as a switch (true, false, 1, 0, on or off in any letter case), default true",
-  "statement": "Dino 8 keeps the identifier colour switch (whether identifier images give each object a unique flat colour) as the typed option setting output.id_unique_colours, a switch (true, false, 1, 0, on or off in any letter case), default true: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change; the option also drives the flat identifier colour of the object with a given index, one distinct non-black 24-bit colour per index (the index plus one times 2654435761, modulo 2 to the 24th).",
+  "statement": "Dino 8 keeps the identifier colour switch (whether identifier images give each object a unique flat colour) as the typed option setting output.id_unique_colours, a switch (true, false, 1, 0, on or off in any letter case), default true: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change; separately from the option, and not wired to it, the kernel also provides as a stand-alone closed form the flat identifier colour of the object with a given 32-bit index, the index plus one times 2654435761 modulo 2 to the 24th (as the multiplier is odd, the colours of the indices below 16777215 are all different and never black; from index 16777215 on the colours wrap, index 16777215 itself and index 4294967295 give black, and index i plus 16777216 gives the colour of index i).",
   "corpus": "fam_censuseightyfive_tests.cpp: output.id_unique_colours offered the oracle's accepted and refused texts, saved and reloaded, loaded from its list of settings texts (each load made with a second setting already moved off its default), and walked through an undo and redo script; and the idcolour helper cases computed by the Python oracle",
   "tolerance": {
    "class": "EXACT",
@@ -870,10 +870,10 @@
    },
    {
     "id": "c7",
-    "text": "the identifier colour of an index is the index plus one times 2654435761 modulo 2 to the 24th, and a run of consecutive indices gives all distinct colours and never black"
+    "text": "the identifier colour of an index is the index plus one times 2654435761 modulo 2 to the 24th for every 32-bit index, checked at the wrap points (16777215 and 4294967295 give black, 16777216 and 16777221 repeat the colours of 0 and 5), and runs of consecutive indices below 16777215 give all distinct colours and never black"
    }
   ],
-  "rest": "what the setting does in the renderer and the host (whether identifier images give each object a unique flat colour), the reference application's own panel, values, ranges and defaults, and its own file format; for the helper, the full renderer-level behaviour beyond the closed form stated",
+  "rest": "what the setting does in the renderer and the host (whether identifier images give each object a unique flat colour), the reference application's own panel, values, ranges and defaults, and its own file format; for the helper, the full renderer-level behaviour beyond the closed form stated, and the connection between the option and the helper (what the setting switches or scales in the renderer)",
   "notes": "P2 census85 2026-12-31: test extra::FamCensusEightyFiveOutputIdUniqueColours in dino8-kernel/tests/extra/fam_censuseightyfive_tests.cpp, tables from tools/xo/family_harness/gen_censuseightyfive.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal, and independently written closed-form formulas for the idcolour helper); clauses c1, c2, c3, c4, c5, c6, c7 all asserted; narrowed to the asset, material, camera, view and output option output.id_unique_colours as a switch (true, false, 1, 0, on or off in any letter case), default true, remainder in open row D8-ENSCAPE-SPLITB-5070"
  },
  {
@@ -882,7 +882,7 @@
   "test": "extra::FamCensusEightyFiveOutputAlphaMode",
   "program": "enscape",
   "op": "the asset, material, camera, view and output option output.alpha_mode as one of the words straight, premultiplied (any letter case), default straight",
-  "statement": "Dino 8 keeps the alpha mode (whether the colour channels of an image with alpha are kept straight or multiplied by the alpha) as the typed option setting output.alpha_mode, one of the words straight, premultiplied (any letter case), default straight: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change; the option also drives the conversion between straight and premultiplied colour, the colour channel times the alpha and back (zero where the alpha is zero).",
+  "statement": "Dino 8 keeps the alpha mode (whether the colour channels of an image with alpha are kept straight or multiplied by the alpha) as the typed option setting output.alpha_mode, one of the words straight, premultiplied (any letter case), default straight: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change; separately from the option, and not wired to it, the kernel also provides as a stand-alone closed form the conversion between straight and premultiplied colour, the colour channel times the alpha and back (zero where the alpha is zero).",
   "corpus": "fam_censuseightyfive_tests.cpp: output.alpha_mode offered the oracle's accepted and refused texts, saved and reloaded, loaded from its list of settings texts (each load made with a second setting already moved off its default), and walked through an undo and redo script; and the alpha helper cases computed by the Python oracle",
   "tolerance": {
    "class": "EXACT",
@@ -918,7 +918,7 @@
     "text": "premultiplying multiplies the channel by the alpha and unpremultiplying divides by it, giving zero where the alpha is zero"
    }
   ],
-  "rest": "what the setting does in the renderer and the host (whether the colour channels of an image with alpha are kept straight or multiplied by the alpha), the reference application's own panel, values, ranges and defaults, and its own file format; for the helper, the full renderer-level behaviour beyond the closed form stated",
+  "rest": "what the setting does in the renderer and the host (whether the colour channels of an image with alpha are kept straight or multiplied by the alpha), the reference application's own panel, values, ranges and defaults, and its own file format; for the helper, the full renderer-level behaviour beyond the closed form stated, and the connection between the option and the helper (what the setting switches or scales in the renderer)",
   "notes": "P2 census85 2026-12-31: test extra::FamCensusEightyFiveOutputAlphaMode in dino8-kernel/tests/extra/fam_censuseightyfive_tests.cpp, tables from tools/xo/family_harness/gen_censuseightyfive.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal, and independently written closed-form formulas for the alpha helper); clauses c1, c2, c3, c4, c5, c6, c7 all asserted; narrowed to the asset, material, camera, view and output option output.alpha_mode as one of the words straight, premultiplied (any letter case), default straight, remainder in open row D8-ENSCAPE-SPLITB-5071"
  },
  {
@@ -1013,7 +1013,7 @@
   "test": "extra::FamCensusEightyFiveAssetAlignToNormal",
   "program": "enscape",
   "op": "the asset, material, camera, view and output option asset.align_to_normal as a switch (true, false, 1, 0, on or off in any letter case), default true",
-  "statement": "Dino 8 keeps the asset surface alignment (whether an asset set on a surface takes its up axis from the surface normal) as the typed option setting asset.align_to_normal, a switch (true, false, 1, 0, on or off in any letter case), default true: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change; the option also drives the frame of an asset set on a surface, with its origin at the hit point and its up axis along the unit surface normal, reached from the world up axis by the smallest rotation (a normal of zero length is refused).",
+  "statement": "Dino 8 keeps the asset surface alignment (whether an asset set on a surface takes its up axis from the surface normal) as the typed option setting asset.align_to_normal, a switch (true, false, 1, 0, on or off in any letter case), default true: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change; separately from the option, and not wired to it, the kernel also provides as a stand-alone closed form the frame of an asset set on a surface, with its origin at the hit point and its up axis along the unit surface normal, reached from the world up axis by the smallest rotation (a normal of zero length is refused; for a normal exactly against the world up axis, where no rotation is the smallest, the frame is the half turn about the x axis, which is the choice made here).",
   "corpus": "fam_censuseightyfive_tests.cpp: asset.align_to_normal offered the oracle's accepted and refused texts, saved and reloaded, loaded from its list of settings texts (each load made with a second setting already moved off its default), and walked through an undo and redo script; and the frame helper cases computed by the Python oracle",
   "tolerance": {
    "class": "EXACT",
@@ -1046,10 +1046,10 @@
    },
    {
     "id": "c7",
-    "text": "the placement frame has its origin at the hit point and its up axis along the unit normal, the other two axes orthonormal and reached by the smallest rotation from the world up axis (axis and angle form), and a zero normal fails"
+    "text": "the placement frame has its origin at the hit point and its up axis along the unit normal, the other two axes orthonormal and reached by the smallest rotation from the world up axis (axis and angle form) except that a normal exactly against the up axis gets the half turn about the x axis by choice, and a zero normal fails"
    }
   ],
-  "rest": "what the setting does in the renderer and the host (whether an asset set on a surface takes its up axis from the surface normal), the reference application's own panel, values, ranges and defaults, and its own file format; for the helper, the full renderer-level behaviour beyond the closed form stated",
+  "rest": "what the setting does in the renderer and the host (whether an asset set on a surface takes its up axis from the surface normal), the reference application's own panel, values, ranges and defaults, and its own file format; for the helper, the full renderer-level behaviour beyond the closed form stated, and the connection between the option and the helper (what the setting switches or scales in the renderer)",
   "notes": "P2 census85 2026-12-31: test extra::FamCensusEightyFiveAssetAlignToNormal in dino8-kernel/tests/extra/fam_censuseightyfive_tests.cpp, tables from tools/xo/family_harness/gen_censuseightyfive.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal, and independently written closed-form formulas for the frame helper); clauses c1, c2, c3, c4, c5, c6, c7 all asserted; narrowed to the asset, material, camera, view and output option asset.align_to_normal as a switch (true, false, 1, 0, on or off in any letter case), default true, remainder in open row D8-ENSCAPE-SPLITB-5074"
  },
  {
@@ -1185,7 +1185,7 @@
   "test": "extra::FamCensusEightyFiveAssetSnapToGround",
   "program": "enscape",
   "op": "the asset, material, camera, view and output option asset.snap_to_ground as a switch (true, false, 1, 0, on or off in any letter case), default false",
-  "statement": "Dino 8 keeps the asset ground snapping (whether an asset snaps down so its lowest point sits on the ground) as the typed option setting asset.snap_to_ground, a switch (true, false, 1, 0, on or off in any letter case), default false: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change; the option also drives the shift that puts the lowest point of an asset on the ground height.",
+  "statement": "Dino 8 keeps the asset ground snapping (whether an asset snaps down so its lowest point sits on the ground) as the typed option setting asset.snap_to_ground, a switch (true, false, 1, 0, on or off in any letter case), default false: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change; separately from the option, and not wired to it, the kernel also provides as a stand-alone closed form the shift that puts the lowest point of an asset on the ground height.",
   "corpus": "fam_censuseightyfive_tests.cpp: asset.snap_to_ground offered the oracle's accepted and refused texts, saved and reloaded, loaded from its list of settings texts (each load made with a second setting already moved off its default), and walked through an undo and redo script; and the snap helper cases computed by the Python oracle",
   "tolerance": {
    "class": "EXACT",
@@ -1221,7 +1221,7 @@
     "text": "the ground snapping shift is the ground height minus the lowest point"
    }
   ],
-  "rest": "what the setting does in the renderer and the host (whether an asset snaps down so its lowest point sits on the ground), the reference application's own panel, values, ranges and defaults, and its own file format; for the helper, the full renderer-level behaviour beyond the closed form stated",
+  "rest": "what the setting does in the renderer and the host (whether an asset snaps down so its lowest point sits on the ground), the reference application's own panel, values, ranges and defaults, and its own file format; for the helper, the full renderer-level behaviour beyond the closed form stated, and the connection between the option and the helper (what the setting switches or scales in the renderer)",
   "notes": "P2 census85 2026-12-31: test extra::FamCensusEightyFiveAssetSnapToGround in dino8-kernel/tests/extra/fam_censuseightyfive_tests.cpp, tables from tools/xo/family_harness/gen_censuseightyfive.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal, and independently written closed-form formulas for the snap helper); clauses c1, c2, c3, c4, c5, c6, c7 all asserted; narrowed to the asset, material, camera, view and output option asset.snap_to_ground as a switch (true, false, 1, 0, on or off in any letter case), default false, remainder in open row D8-ENSCAPE-SPLITB-5078"
  },
  {
@@ -1271,7 +1271,7 @@
   "test": "extra::FamCensusEightyFiveAssetMotionLoop",
   "program": "enscape",
   "op": "the asset, material, camera, view and output option asset.motion_loop as a switch (true, false, 1, 0, on or off in any letter case), default true",
-  "statement": "Dino 8 keeps the asset motion loop (whether the motion of an animated asset repeats) as the typed option setting asset.motion_loop, a switch (true, false, 1, 0, on or off in any letter case), default true: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change; the option also drives the position inside a looping motion, the time modulo the loop length (zero for a loop length of zero or less).",
+  "statement": "Dino 8 keeps the asset motion loop (whether the motion of an animated asset repeats) as the typed option setting asset.motion_loop, a switch (true, false, 1, 0, on or off in any letter case), default true: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change; separately from the option, and not wired to it, the kernel also provides as a stand-alone closed form the position inside a looping motion, the time modulo the loop length (zero for a loop length of zero or less).",
   "corpus": "fam_censuseightyfive_tests.cpp: asset.motion_loop offered the oracle's accepted and refused texts, saved and reloaded, loaded from its list of settings texts (each load made with a second setting already moved off its default), and walked through an undo and redo script; and the loop helper cases computed by the Python oracle",
   "tolerance": {
    "class": "EXACT",
@@ -1307,7 +1307,7 @@
     "text": "the position in a loop is the time modulo the loop length, zero when the length is not positive"
    }
   ],
-  "rest": "what the setting does in the renderer and the host (whether the motion of an animated asset repeats), the reference application's own panel, values, ranges and defaults, and its own file format; for the helper, the full renderer-level behaviour beyond the closed form stated",
+  "rest": "what the setting does in the renderer and the host (whether the motion of an animated asset repeats), the reference application's own panel, values, ranges and defaults, and its own file format; for the helper, the full renderer-level behaviour beyond the closed form stated, and the connection between the option and the helper (what the setting switches or scales in the renderer)",
   "notes": "P2 census85 2026-12-31: test extra::FamCensusEightyFiveAssetMotionLoop in dino8-kernel/tests/extra/fam_censuseightyfive_tests.cpp, tables from tools/xo/family_harness/gen_censuseightyfive.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal, and independently written closed-form formulas for the loop helper); clauses c1, c2, c3, c4, c5, c6, c7 all asserted; narrowed to the asset, material, camera, view and output option asset.motion_loop as a switch (true, false, 1, 0, on or off in any letter case), default true, remainder in open row D8-ENSCAPE-SPLITB-5080"
  },
  {
@@ -1402,7 +1402,7 @@
   "test": "extra::FamCensusEightyFiveAssetImportScale",
   "program": "enscape",
   "op": "the asset, material, camera, view and output option asset.import_scale as a decimal number from 0.0001 up to 10000, default 1",
-  "statement": "Dino 8 keeps the import scale (the scale factor applied to an asset imported from a mesh exchange file) as the typed option setting asset.import_scale, a decimal number from 0.0001 up to 10000, default 1: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change; the option also drives the exchange format named by a file extension (obj, fbx, gltf or glb in any letter case) and none for any other name.",
+  "statement": "Dino 8 keeps the import scale (the scale factor applied to an asset imported from a mesh exchange file) as the typed option setting asset.import_scale, a decimal number from 0.0001 up to 10000, default 1: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change; separately from the option, and not wired to it, the kernel also provides as a stand-alone closed form the exchange format named by a file extension (obj, fbx, gltf or glb in any letter case) and none for any other name.",
   "corpus": "fam_censuseightyfive_tests.cpp: asset.import_scale offered the oracle's accepted and refused texts, saved and reloaded, loaded from its list of settings texts (each load made with a second setting already moved off its default), and walked through an undo and redo script; and the meshfmt helper cases computed by the Python oracle",
   "tolerance": {
    "class": "EXACT",
@@ -1438,7 +1438,7 @@
     "text": "the mesh format of a file name comes from its last extension in any letter case: obj, fbx, gltf or glb (as gltf), and is empty for anything else including a name with nothing before the dot"
    }
   ],
-  "rest": "what the setting does in the renderer and the host (the scale factor applied to an asset imported from a mesh exchange file), the reference application's own panel, values, ranges and defaults, and its own file format; for the helper, the full renderer-level behaviour beyond the closed form stated",
+  "rest": "what the setting does in the renderer and the host (the scale factor applied to an asset imported from a mesh exchange file), the reference application's own panel, values, ranges and defaults, and its own file format; for the helper, the full renderer-level behaviour beyond the closed form stated, and the connection between the option and the helper (what the setting switches or scales in the renderer)",
   "notes": "P2 census85 2026-12-31: test extra::FamCensusEightyFiveAssetImportScale in dino8-kernel/tests/extra/fam_censuseightyfive_tests.cpp, tables from tools/xo/family_harness/gen_censuseightyfive.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal, and independently written closed-form formulas for the meshfmt helper); clauses c1, c2, c3, c4, c5, c6, c7 all asserted; narrowed to the asset, material, camera, view and output option asset.import_scale as a decimal number from 0.0001 up to 10000, default 1, remainder in open row D8-ENSCAPE-SPLITB-5083"
  },
  {
@@ -1570,7 +1570,7 @@
   "test": "extra::FamCensusEightyFiveMaterialProjection",
   "program": "enscape",
   "op": "the asset, material, camera, view and output option material.projection as one of the words uv, box, triplanar (any letter case), default uv",
-  "statement": "Dino 8 keeps the texture projection (how a texture is projected onto geometry that has no coordinates of its own) as the typed option setting material.projection, one of the words uv, box, triplanar (any letter case), default uv: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change; the option also drives the three projection weights of a surface normal, each absolute component raised to a sharpness power over their sum (refused for a zero normal).",
+  "statement": "Dino 8 keeps the texture projection (how a texture is projected onto geometry that has no coordinates of its own) as the typed option setting material.projection, one of the words uv, box, triplanar (any letter case), default uv: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change; separately from the option, and not wired to it, the kernel also provides as a stand-alone closed form the three projection weights of a surface normal, each absolute component raised to a sharpness power over their sum for a sharpness above zero (refused for a zero normal and for a sharpness of zero or less).",
   "corpus": "fam_censuseightyfive_tests.cpp: material.projection offered the oracle's accepted and refused texts, saved and reloaded, loaded from its list of settings texts (each load made with a second setting already moved off its default), and walked through an undo and redo script; and the tri helper cases computed by the Python oracle",
   "tolerance": {
    "class": "EXACT",
@@ -1603,10 +1603,10 @@
    },
    {
     "id": "c7",
-    "text": "the three weights are the absolute components raised to the sharpness over their sum, summing to one, and a zero normal is refused"
+    "text": "the three weights are the absolute components raised to the sharpness over their sum, summing to one, for a sharpness above zero; a zero normal is refused, and so is a sharpness of zero or less"
    }
   ],
-  "rest": "what the setting does in the renderer and the host (how a texture is projected onto geometry that has no coordinates of its own), the reference application's own panel, values, ranges and defaults, and its own file format; for the helper, the full renderer-level behaviour beyond the closed form stated",
+  "rest": "what the setting does in the renderer and the host (how a texture is projected onto geometry that has no coordinates of its own), the reference application's own panel, values, ranges and defaults, and its own file format; for the helper, the full renderer-level behaviour beyond the closed form stated, and the connection between the option and the helper (what the setting switches or scales in the renderer)",
   "notes": "P2 census85 2026-12-31: test extra::FamCensusEightyFiveMaterialProjection in dino8-kernel/tests/extra/fam_censuseightyfive_tests.cpp, tables from tools/xo/family_harness/gen_censuseightyfive.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal, and independently written closed-form formulas for the tri helper); clauses c1, c2, c3, c4, c5, c6, c7 all asserted; narrowed to the asset, material, camera, view and output option material.projection as one of the words uv, box, triplanar (any letter case), default uv, remainder in open row D8-ENSCAPE-SPLITB-5087"
  },
  {
@@ -1824,7 +1824,7 @@
   "test": "extra::FamCensusEightyFiveLensSkipInPanorama",
   "program": "enscape",
   "op": "the asset, material, camera, view and output option lens.skip_in_panorama as a switch (true, false, 1, 0, on or off in any letter case), default true",
-  "statement": "Dino 8 keeps the panorama lens effect skipping (whether vignette, flare and glare are left out of panoramas) as the typed option setting lens.skip_in_panorama, a switch (true, false, 1, 0, on or off in any letter case), default true: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change; the option also drives which lens effects are drawn for each output kind: vignette, flare and glare are skipped in panoramas, bloom is not, and an unknown kind or effect is not drawn.",
+  "statement": "Dino 8 keeps the panorama lens effect skipping (whether vignette, flare and glare are left out of panoramas) as the typed option setting lens.skip_in_panorama, a switch (true, false, 1, 0, on or off in any letter case), default true: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change; separately from the option, and not wired to it, the kernel also provides as a stand-alone closed form which lens effects are drawn for each output kind: vignette, flare and glare are skipped in panoramas, bloom is not, and an unknown kind or effect is not drawn.",
   "corpus": "fam_censuseightyfive_tests.cpp: lens.skip_in_panorama offered the oracle's accepted and refused texts, saved and reloaded, loaded from its list of settings texts (each load made with a second setting already moved off its default), and walked through an undo and redo script; and the lenseffects helper cases computed by the Python oracle",
   "tolerance": {
    "class": "EXACT",
@@ -1860,7 +1860,7 @@
     "text": "vignette, flare and glare are drawn for stills and clips but skipped for panoramas, bloom is drawn for all three, and an unknown kind or effect is not drawn"
    }
   ],
-  "rest": "what the setting does in the renderer and the host (whether vignette, flare and glare are left out of panoramas), the reference application's own panel, values, ranges and defaults, and its own file format; for the helper, the full renderer-level behaviour beyond the closed form stated",
+  "rest": "what the setting does in the renderer and the host (whether vignette, flare and glare are left out of panoramas), the reference application's own panel, values, ranges and defaults, and its own file format; for the helper, the full renderer-level behaviour beyond the closed form stated, and the connection between the option and the helper (what the setting switches or scales in the renderer)",
   "notes": "P2 census85 2026-12-31: test extra::FamCensusEightyFiveLensSkipInPanorama in dino8-kernel/tests/extra/fam_censuseightyfive_tests.cpp, tables from tools/xo/family_harness/gen_censuseightyfive.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal, and independently written closed-form formulas for the lenseffects helper); clauses c1, c2, c3, c4, c5, c6, c7 all asserted; narrowed to the asset, material, camera, view and output option lens.skip_in_panorama as a switch (true, false, 1, 0, on or off in any letter case), default true, remainder in open row D8-ENSCAPE-SPLITB-5093"
  }
 ]

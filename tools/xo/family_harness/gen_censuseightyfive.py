@@ -71,6 +71,8 @@ SPEC = [
     ("D8-ENSCAPE-LENS-0014", "lens.skip_in_panorama", "b", True, None, "panorama lens effect skipping", "whether vignette, flare and glare are left out of panoramas", "enscape", "lenseffects"),
 ]
 TOKEN = {}
+# helper groups stated as independent closed forms: the helper does not take the option as an input, so no claim says the option drives it
+STANDALONE = {"lenseffects", "frame", "snap", "loop", "meshfmt", "alpha", "tri", "idcolour"}
 
 
 def q(s):
@@ -397,7 +399,7 @@ def idcol(i):
 
 def f_idcolour():
     out = []
-    for i in (0, 1, 2, 3, 7, 255, 256, 4095, 65535, 65536, 123456, 16777213, 16777214, 4294967295):
+    for i in (0, 1, 2, 3, 5, 7, 255, 256, 4095, 65535, 65536, 123456, 16777213, 16777214, 16777215, 16777216, 16777221, 33554431, 4294967294, 4294967295):
         out.append(("idcolour", [str(i)], ["%06X" % idcol(i)]))
     for first, count in ((0, 50000), (16776900, 315), (1000000, 20000)):
         cols = [idcol(i) for i in range(first, first + count)]
@@ -525,8 +527,8 @@ def f_lenseffects():
 def f_tri():
     out = []
     for nvec in ((0, 0, 1), (1, 0, 0), (0, -1, 0), (1, 1, 1), (0.6, 0.8, 0), (1, 2, 3), (-0.3, 0.4, -0.5), (0.2, 0.2, 0.9), (0, 0, 0), (-1, 0, 0)):
-        for k in (1.0, 2.0, 4.0, 0.5, 8.0):
-            ws = [abs(v) ** k for v in nvec]
+        for k in (1.0, 2.0, 4.0, 0.5, 8.0, 0.001, 0.0, -0.5, -1.0, -4.0):
+            ws = [abs(v) ** k for v in nvec] if k > 0 else [0.0, 0.0, 0.0]
             sm = sum(ws)
             out.append(("tri", [rp(v) for v in nvec] + [rp(k)], ["fail"] if sm <= 0 else [nt(w / sm) for w in ws]))
     return out
@@ -571,14 +573,14 @@ FUNCS = {
              "the focal length of each preset is 18, 35 or 85 millimetres (0 for any other word) and the field of view equals twice the arctangent of half the sensor width over the focal length, to 1e-9 relative"),
     "blur": (f_blur, "whether motion blur is drawn: only when switched on, for a clip, and when the camera or an asset moves",
              "motion blur is drawn exactly when it is switched on, the output is a clip and the camera or an asset moves, over all sixteen combinations"),
-    "idcolour": (f_idcolour, "the flat identifier colour of the object with a given index, one distinct non-black 24-bit colour per index (the index plus one times 2654435761, modulo 2 to the 24th)",
-                 "the identifier colour of an index is the index plus one times 2654435761 modulo 2 to the 24th, and a run of consecutive indices gives all distinct colours and never black"),
+    "idcolour": (f_idcolour, "the flat identifier colour of the object with a given 32-bit index, the index plus one times 2654435761 modulo 2 to the 24th (as the multiplier is odd, the colours of the indices below 16777215 are all different and never black; from index 16777215 on the colours wrap, index 16777215 itself and index 4294967295 give black, and index i plus 16777216 gives the colour of index i)",
+                 "the identifier colour of an index is the index plus one times 2654435761 modulo 2 to the 24th for every 32-bit index, checked at the wrap points (16777215 and 4294967295 give black, 16777216 and 16777221 repeat the colours of 0 and 5), and runs of consecutive indices below 16777215 give all distinct colours and never black"),
     "alpha": (f_alpha, "the conversion between straight and premultiplied colour, the colour channel times the alpha and back (zero where the alpha is zero)",
               "premultiplying multiplies the channel by the alpha and unpremultiplying divides by it, giving zero where the alpha is zero"),
     "filter": (f_filter, "the library search: the entries whose category equals the chosen category and whose name contains the search text, in library order, letter case ignored",
                "the search returns the library indices whose category equals the chosen one (empty chooses all) and whose name contains the text (empty matches all), letter case ignored, in library order"),
-    "frame": (f_frame, "the frame of an asset set on a surface, with its origin at the hit point and its up axis along the unit surface normal, reached from the world up axis by the smallest rotation (a normal of zero length is refused)",
-              "the placement frame has its origin at the hit point and its up axis along the unit normal, the other two axes orthonormal and reached by the smallest rotation from the world up axis (axis and angle form), and a zero normal fails"),
+    "frame": (f_frame, "the frame of an asset set on a surface, with its origin at the hit point and its up axis along the unit surface normal, reached from the world up axis by the smallest rotation (a normal of zero length is refused; for a normal exactly against the world up axis, where no rotation is the smallest, the frame is the half turn about the x axis, which is the choice made here)",
+              "the placement frame has its origin at the hit point and its up axis along the unit normal, the other two axes orthonormal and reached by the smallest rotation from the world up axis (axis and angle form) except that a normal exactly against the up axis gets the half turn about the x axis by choice, and a zero normal fails"),
     "detail": (f_detail, "the representation used, the full asset when rendering and the displayed choice otherwise",
                "the representation used is full when rendering and the display choice otherwise"),
     "snap": (f_snap, "the shift that puts the lowest point of an asset on the ground height",
@@ -589,8 +591,8 @@ FUNCS = {
             "the detail weight is 0 up to half a fade width before the switch distance, 1 from half a fade width after it and a smooth step between, continuous across the whole range, a hard switch for no fade width"),
     "meshfmt": (f_meshfmt, "the exchange format named by a file extension (obj, fbx, gltf or glb in any letter case) and none for any other name",
                 "the mesh format of a file name comes from its last extension in any letter case: obj, fbx, gltf or glb (as gltf), and is empty for anything else including a name with nothing before the dot"),
-    "tri": (f_tri, "the three projection weights of a surface normal, each absolute component raised to a sharpness power over their sum (refused for a zero normal)",
-            "the three weights are the absolute components raised to the sharpness over their sum, summing to one, and a zero normal is refused"),
+    "tri": (f_tri, "the three projection weights of a surface normal, each absolute component raised to a sharpness power over their sum for a sharpness above zero (refused for a zero normal and for a sharpness of zero or less)",
+            "the three weights are the absolute components raised to the sharpness over their sum, summing to one, for a sharpness above zero; a zero normal is refused, and so is a sharpness of zero or less"),
     "reset": (None, "a reset of the setting to its declared default as one undoable change that undo and redo walk back and forth",
               "a reset puts the setting back at its declared default as one journaled change (none when it already is), undo restores the earlier value and redo the default again, and an unknown key is refused"),
     "lenseffects": (f_lenseffects, "which lens effects are drawn for each output kind: vignette, flare and glare are skipped in panoramas, bloom is not, and an unknown kind or effect is not drawn",
@@ -645,12 +647,16 @@ def build_rows():
         test = "FamCensusEightyFive" + camel(key)
         op = "the asset, material, camera, view and output option %s as %s" % (key, type_text(spec))
         stmt = "Dino 8 keeps the %s (%s) as the typed option setting %s, %s: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change" % (name, does, key, type_text(spec))
-        if fdesc:
+        if fdesc and grp in STANDALONE:
+            stmt += "; separately from the option, and not wired to it, the kernel also provides as a stand-alone closed form %s" % fdesc
+        elif fdesc:
             stmt += "; the option also drives %s" % fdesc
         stmt += "."
         rest = "what the setting does in the renderer and the host (%s), the reference application's own panel, values, ranges and defaults, and its own file format" % does
         if grp:
             rest += "; for the helper, the full renderer-level behaviour beyond the closed form stated"
+            if grp in STANDALONE:
+                rest += ", and the connection between the option and the helper (what the setting switches or scales in the renderer)"
         rows.append({
             "id": rid, "program": prog, "key": key, "group": grp, "test": test, "spec": spec,
             "op": op, "name": name, "does": does, "clauses": cl, "split": "D8-%s-SPLITB-%d" % (prog.upper(), SPLIT0 + idx),
