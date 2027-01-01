@@ -229,7 +229,7 @@
   "statement": "Dino 8 keeps the Gpencil Modifier Apply operator of its line-layer drawing document as the command mod_apply: it applies modifier i to every point of every stroke of the active object (offset adds its three numbers, scale multiplies by the percentage and rounds down) and removes it; refused when a result leaves 99999; it answers the number of points; it takes only the declared arguments and refuses every other call that has a well-formed command name (no padding, no empty word) with a message that starts with the command name, leaving the document and the undo list as they were; the saved text of the document loads back to the same text.",
   "split_id": "D8-BLENDER-SPLITB-1826",
   "rest": "the reference application's evaluation of modifiers, its per-layer and per-frame options and its apply flags",
-  "corpus": "fam_censusonehundredseven_tests.cpp: 258 scripted calls of the model command mod_apply and its setup in 16 scripts (accepted, refused, guarded, near-miss arguments, undone, redone, saved and loaded) and a byte loop, replayed against the independent model's texts",
+  "corpus": "fam_censusonehundredseven_tests.cpp: 293 scripted calls of the model command mod_apply and its setup in 19 scripts (accepted, refused, guarded, near-miss arguments, undone, redone, saved and loaded) and a byte loop, replayed against the independent model's texts",
   "tolerance": {
    "class": "EXACT",
    "threshold": "document texts, refusal messages and depths compared exactly"
@@ -599,7 +599,7 @@
   "statement": "Dino 8 keeps the Layer Merge operator of its line-layer drawing document as the command layer_merge: it merges layer i into the layer below it (frames of equal number join with the upper strokes after the lower ones, other frames are added in order, at most 8 frames and 8 strokes a frame), removes layer i from the masks and makes the lower layer active; refused for layer 1 and for a locked layer; it takes only the declared arguments and refuses every other call that has a well-formed command name (no padding, no empty word) with a message that starts with the command name, leaving the document and the undo list as they were; the saved text of the document loads back to the same text.",
   "split_id": "D8-BLENDER-SPLITB-1836",
   "rest": "the reference application's merge of opacity, tint and blend into the result",
-  "corpus": "fam_censusonehundredseven_tests.cpp: 398 scripted calls of the model command layer_merge and its setup in 25 scripts (accepted, refused, guarded, near-miss arguments, undone, redone, saved and loaded) and a byte loop, replayed against the independent model's texts",
+  "corpus": "fam_censusonehundredseven_tests.cpp: 427 scripted calls of the model command layer_merge and its setup in 27 scripts (accepted, refused, guarded, near-miss arguments, undone, redone, saved and loaded) and a byte loop, replayed against the independent model's texts",
   "tolerance": {
    "class": "EXACT",
    "threshold": "document texts, refusal messages and depths compared exactly"
@@ -858,7 +858,7 @@
   "statement": "Dino 8 keeps the Frame Clean Duplicate operator of its line-layer drawing document as the command frame_clean_duplicate: it removes from the active layer every frame whose strokes equal those of the frame before it (points, cyclic flag, material, colour and weight; selection is ignored), refused when there is none; it takes only the declared arguments and refuses every other call that has a well-formed command name (no padding, no empty word) with a message that starts with the command name, leaving the document and the undo list as they were; the saved text of the document loads back to the same text.",
   "split_id": "D8-BLENDER-SPLITB-1843",
   "rest": "the reference application's tolerance and its choice of what to keep",
-  "corpus": "fam_censusonehundredseven_tests.cpp: 288 scripted calls of the model command frame_clean_duplicate and its setup in 21 scripts (accepted, refused, guarded, near-miss arguments, undone, redone, saved and loaded) and a byte loop, replayed against the independent model's texts",
+  "corpus": "fam_censusonehundredseven_tests.cpp: 372 scripted calls of the model command frame_clean_duplicate and its setup in 28 scripts (accepted, refused, guarded, near-miss arguments, undone, redone, saved and loaded) and a byte loop, replayed against the independent model's texts",
   "tolerance": {
    "class": "EXACT",
    "threshold": "document texts, refusal messages and depths compared exactly"
@@ -1265,7 +1265,7 @@
   "statement": "Dino 8 keeps the Move To Layer operator of its line-layer drawing document as the command move_to_layer: it moves the selected strokes to the same frame number of layer j (created when missing, at most 8 frames and 8 strokes there), refused for the active layer itself; the strokes stay selected; it takes only the declared arguments and refuses every other call that has a well-formed command name (no padding, no empty word) with a message that starts with the command name, leaving the document and the undo list as they were; the saved text of the document loads back to the same text.",
   "split_id": "D8-BLENDER-SPLITB-1854",
   "rest": "the reference application's choice of layer by a menu and its keeping of frame data",
-  "corpus": "fam_censusonehundredseven_tests.cpp: 381 scripted calls of the model command move_to_layer and its setup in 25 scripts (accepted, refused, guarded, near-miss arguments, undone, redone, saved and loaded) and a byte loop, replayed against the independent model's texts",
+  "corpus": "fam_censusonehundredseven_tests.cpp: 415 scripted calls of the model command move_to_layer and its setup in 27 scripts (accepted, refused, guarded, near-miss arguments, undone, redone, saved and loaded) and a byte loop, replayed against the independent model's texts",
   "tolerance": {
    "class": "EXACT",
    "threshold": "document texts, refusal messages and depths compared exactly"
@@ -1302,7 +1302,7 @@
   "statement": "Dino 8 keeps the Snap To Grid operator of its line-layer drawing document as the command snap_to_grid: it moves every coordinate of the selected strokes to the nearest multiple of g (1 to 1000), a tie going up, refused when a result leaves 99999; it takes only the declared arguments and refuses every other call that has a well-formed command name (no padding, no empty word) with a message that starts with the command name, leaving the document and the undo list as they were; the saved text of the document loads back to the same text.",
   "split_id": "D8-BLENDER-SPLITB-1855",
   "rest": "the reference application's grid size, units and its snap of the cursor",
-  "corpus": "fam_censusonehundredseven_tests.cpp: 10248 scripted calls of the model command snap_to_grid and its setup in 1020 scripts (accepted, refused, guarded, near-miss arguments, undone, redone, saved and loaded) and a byte loop, replayed against the independent model's texts",
+  "corpus": "fam_censusonehundredseven_tests.cpp: 10260 scripted calls of the model command snap_to_grid and its setup in 1021 scripts (accepted, refused, guarded, near-miss arguments, undone, redone, saved and loaded) and a byte loop, replayed against the independent model's texts",
   "tolerance": {
    "class": "EXACT",
    "threshold": "document texts, refusal messages and depths compared exactly"
@@ -1376,7 +1376,7 @@
   "statement": "Dino 8 keeps the Snap Cursor To Selected operator of its line-layer drawing document as the command snap_cursor_to_selected: it sets the cursor to the mean of all points of the selected strokes, each coordinate rounded down; it is an undo step; it takes only the declared arguments and refuses every other call that has a well-formed command name (no padding, no empty word) with a message that starts with the command name, leaving the document and the undo list as they were; the saved text of the document loads back to the same text.",
   "split_id": "D8-BLENDER-SPLITB-1857",
   "rest": "the reference application's pivot choice (median, bounding box) and selection of points",
-  "corpus": "fam_censusonehundredseven_tests.cpp: 168 scripted calls of the model command snap_cursor_to_selected and its setup in 16 scripts (accepted, refused, guarded, near-miss arguments, undone, redone, saved and loaded) and a byte loop, replayed against the independent model's texts",
+  "corpus": "fam_censusonehundredseven_tests.cpp: 179 scripted calls of the model command snap_cursor_to_selected and its setup in 17 scripts (accepted, refused, guarded, near-miss arguments, undone, redone, saved and loaded) and a byte loop, replayed against the independent model's texts",
   "tolerance": {
    "class": "EXACT",
    "threshold": "document texts, refusal messages and depths compared exactly"
@@ -1413,7 +1413,7 @@
   "statement": "Dino 8 keeps the Stroke Arrange operator of its line-layer drawing document as the command stroke_arrange: it moves the selected strokes of the current frame to the top or bottom of the stack or one step up or down (order of the others kept), refused when the order would not change; it takes only the declared arguments and refuses every other call that has a well-formed command name (no padding, no empty word) with a message that starts with the command name, leaving the document and the undo list as they were; the saved text of the document loads back to the same text.",
   "split_id": "D8-BLENDER-SPLITB-1858",
   "rest": "the reference application's draw order and its effect on fills",
-  "corpus": "fam_censusonehundredseven_tests.cpp: 178 scripted calls of the model command stroke_arrange and its setup in 15 scripts (accepted, refused, guarded, near-miss arguments, undone, redone, saved and loaded) and a byte loop, replayed against the independent model's texts",
+  "corpus": "fam_censusonehundredseven_tests.cpp: 201 scripted calls of the model command stroke_arrange and its setup in 17 scripts (accepted, refused, guarded, near-miss arguments, undone, redone, saved and loaded) and a byte loop, replayed against the independent model's texts",
   "tolerance": {
    "class": "EXACT",
    "threshold": "document texts, refusal messages and depths compared exactly"
@@ -1524,7 +1524,7 @@
   "statement": "Dino 8 keeps the Stroke Subdivide operator of its line-layer drawing document as the command stroke_subdivide: it inserts n points (1 to 4) between every pair of neighbours of each selected stroke (also the closing pair of a cyclic one), on the line at t over n+1 with each coordinate rounded down, refused over 16 points or when nothing is added; it takes only the declared arguments and refuses every other call that has a well-formed command name (no padding, no empty word) with a message that starts with the command name, leaving the document and the undo list as they were; the saved text of the document loads back to the same text.",
   "split_id": "D8-BLENDER-SPLITB-1861",
   "rest": "the reference application's smoothing and pressure interpolation of new points",
-  "corpus": "fam_censusonehundredseven_tests.cpp: 272 scripted calls of the model command stroke_subdivide and its setup in 23 scripts (accepted, refused, guarded, near-miss arguments, undone, redone, saved and loaded) and a byte loop, replayed against the independent model's texts",
+  "corpus": "fam_censusonehundredseven_tests.cpp: 287 scripted calls of the model command stroke_subdivide and its setup in 24 scripts (accepted, refused, guarded, near-miss arguments, undone, redone, saved and loaded) and a byte loop, replayed against the independent model's texts",
   "tolerance": {
    "class": "EXACT",
    "threshold": "document texts, refusal messages and depths compared exactly"
@@ -1820,7 +1820,7 @@
   "statement": "Dino 8 keeps the Material Isolate operator of its line-layer drawing document as the command material_isolate: it hides every material slot except m and shows it (deselecting the strokes of hidden slots); a second call while exactly that slot is visible shows all slots again; it takes only the declared arguments and refuses every other call that has a well-formed command name (no padding, no empty word) with a message that starts with the command name, leaving the document and the undo list as they were; the saved text of the document loads back to the same text.",
   "split_id": "D8-BLENDER-SPLITB-1869",
   "rest": "the reference application's isolate in its viewport and list",
-  "corpus": "fam_censusonehundredseven_tests.cpp: 159 scripted calls of the model command material_isolate and its setup in 9 scripts (accepted, refused, guarded, near-miss arguments, undone, redone, saved and loaded) and a byte loop, replayed against the independent model's texts",
+  "corpus": "fam_censusonehundredseven_tests.cpp: 173 scripted calls of the model command material_isolate and its setup in 10 scripts (accepted, refused, guarded, near-miss arguments, undone, redone, saved and loaded) and a byte loop, replayed against the independent model's texts",
   "tolerance": {
    "class": "EXACT",
    "threshold": "document texts, refusal messages and depths compared exactly"

@@ -346,6 +346,23 @@ EXTRA2 = {
                          (ALL, "material_hide 1;material_hide 2;material_hide 3;material_hide 4;material_hide 5;material_hide 6;material_isolate 7;material_isolate 7")],
     "mod_apply": [(ST + ["mod_add scale 100", "mod_add scale 100", "stroke_new 3 20000 -20000 19999"], "mod_apply 1;mod_apply 1")],
 }
+
+# third round: survivors of the first full gate run
+FIVES = FRM + [S1, S2, S3, S4, "stroke_new 3 1 1 1"]
+EXTRA2["snap_cursor_to_selected"] = EXTRA2.get("snap_cursor_to_selected", []) + [(ST + ["stroke_new 3 0 0 0 1 1 1", "material_select 3"], "snap_cursor_to_selected")]
+EXTRA2["layer_merge"] += [(FIVES + ["layer_add L2", "blank_frame_add"] + ["stroke_new 3 2 2 2"] * 4, "layer_merge 2"),
+                          (FRM + ["layer_add L2", "blank_frame_add", "stroke_new 3 2 2 2", "layer_active 1"] + ["stroke_new 3 2 2 2"] * 4, "layer_merge 2")]
+EXTRA2["move_to_layer"] += [(FIVES + ["layer_add L2", "blank_frame_add"] + ["stroke_new 3 2 2 2"] * 4 + ["layer_active 1", "select_all select"], "move_to_layer 2"),
+                            (FRM + ["stroke_new 3 1 1 %d" % i for i in range(8)] + ["layer_add L2", "layer_active 1", "select_all select"], "move_to_layer 2")]
+EXTRA2["snap_to_grid"] += [(ST + ["stroke_new 3 99999 0 0", "material_select 3"], "snap_to_grid 2;snap_to_grid 1")]
+EXTRA2["frame_clean_duplicate"] += [(FRM + ["stroke_new 5 1 2 3 4 5 6", "stroke_new 1 7 8 9", "frame_duplicate active", "frame_goto 4", "material_select 5", m, "frame_goto 3"], "frame_clean_duplicate")
+                                    for m in ("stroke_flip", "stroke_cyclical_set close", "material_set 4", "vertex_color_set 1 2 3", "vertex_group_assign 5", "delete", "mirror x origin")]
+EXTRA2["stroke_arrange"] += [(M0, "stroke_arrange down;stroke_arrange down"), (M0, "stroke_arrange up;stroke_arrange up;stroke_arrange up")]
+EXTRA2["stroke_subdivide"] += [(ST + ["stroke_new 3 0 0 0 1 0 0 1 1 0", "material_select 3", "stroke_cyclical_set close", "stroke_merge_by_distance 1000"], "stroke_subdivide 1;stroke_smooth;stroke_cyclical_set open")]
+EXTRA2["material_isolate"] += [(ALL, "material_isolate 1;material_reveal;material_isolate 1;material_isolate 1;material_reveal")]
+EXTRA2["mod_apply"] += [(ST + ["stroke_new 3 99999 -99999 99999", "mod_add scale 100"], "mod_apply 1"), (ST + ["stroke_new 3 1 1 20000", "mod_add scale 1000"], "mod_apply 1"),
+                        (ST + ["stroke_new 3 -10010 0 0", "mod_add scale 999", "mod_add scale 998"], "mod_apply 1;mod_apply 1")]
+
 ESSENTIAL_INDEX = ("i", 1)
 
 
@@ -648,6 +665,12 @@ def explicit_edits(t):
                 for part in mk.split(","):
                     spots.append(("mask", base + pos, len(part)))
                     pos += len(part) + 1
+    for o, ln in lines:
+        if ln.startswith("object "):
+            for key in ("hide=", "lock="):
+                at = o + ln.index(key) + 5
+                for rep in ("00000002", "0000000x", "0000000", "000000000", "11111111", "2" * 8):
+                    ed.append((at, 8, rep))
     for kind, st, ln in spots:
         names[kind].append(t[st:st + ln])
         for rep in ("a" * 48, "a" * 49, "Z" * 48, "AZaz09_-.", "a b"[:1] + "+", "z" * 47):
