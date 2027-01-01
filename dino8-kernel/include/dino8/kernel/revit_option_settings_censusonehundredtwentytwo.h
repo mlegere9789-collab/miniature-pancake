@@ -86,6 +86,8 @@ inline std::vector<Spec> BuildRegistry() {
       ms::MkSwitch("macros.enabled", false),
       ms::MkReal("callout_head.corner_radius_mm", 0.0, 0.0, 100.0, false),
       ms::MkSwitch("view.show_hidden_lines", false),
+      ms::MkText("keynote_table.file_name", "keynotes.txt", 128, false),
+      ms::MkText("ifc_export_setup.name", "Setup", 64, false),
   };
 }
 

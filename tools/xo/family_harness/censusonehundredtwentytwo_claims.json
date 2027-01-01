@@ -1,12 +1,12 @@
 {
  "file": "dino8-kernel/include/dino8/kernel/revit_option_settings_censusonehundredtwentytwo.h; dino8-kernel/include/dino8/kernel/model_settings_table.h",
- "note": "Claimed code: (1) the whole settings registry header revit_option_settings_censusonehundredtwentytwo.h, lines 1-188 (BuildRegistry, Registry, FindSpec, Model Has/Get/Number/Set/Undo/Redo/UndoDepth/RedoDepth/Save/Load/Reset); (2) the helpers of model_settings_table.h that the registry and Model rely on: TrimBlanks, Lower, RealText and the MkSwitch, MkChoice, MkWhole, MkReal, MkColour and MkText builders, lines 36-109; (3) AllDigits and the whole of Canonical (switch, word list, whole number, real number, colour and text branches), lines 184-267. Not claimed and not gated: BuildRegistry, Registry, FindSpec and Model of model_settings_table.h (lines 111-182 and 269-352), which belong to another lane's settings table and which no row here uses. Every mutant the tool generates is run (--max-per-line 100, --max 3000, above the candidate count, nothing sampled out), at the branch tip, the seed named in each gate file. The Mk builder calls in BuildRegistry (defaults, bounds, words, limits, keys) are additionally covered by hand-made mutants (own_mutants_*.json).",
- "tests_run": "all 59 tests of the family",
+ "note": "Claimed code: (1) the whole settings registry header revit_option_settings_censusonehundredtwentytwo.h, lines 1-190 (BuildRegistry, Registry, FindSpec, Model Has/Get/Number/Set/Undo/Redo/UndoDepth/RedoDepth/Save/Load/Reset); (2) the helpers of model_settings_table.h that the registry and Model rely on: TrimBlanks, Lower, RealText and the MkSwitch, MkChoice, MkWhole, MkReal, MkColour and MkText builders, lines 36-109; (3) AllDigits and the whole of Canonical (switch, word list, whole number, real number, colour and text branches), lines 184-267. Not claimed and not gated: BuildRegistry, Registry, FindSpec and Model of model_settings_table.h (lines 111-182 and 269-352), which belong to another lane's settings table and which no row here uses. Every mutant the tool generates is run (--max-per-line 100, --max 3000, above the candidate count, nothing sampled out), at the branch tip, the seed named in each gate file. The Mk builder calls in BuildRegistry (defaults, bounds, words, limits, keys) are additionally covered by hand-made mutants (own_mutants_*.json).",
+ "tests_run": "all 61 tests of the family",
  "groups": [
   {
    "gate": "parity/qc/w0_p2_census122_gate/registry.json",
    "file": "dino8-kernel/include/dino8/kernel/revit_option_settings_censusonehundredtwentytwo.h",
-   "lines": "1-188",
+   "lines": "1-190",
    "what": "the settings registry header with its Model",
    "excluded": "nothing",
    "rows": [
@@ -68,7 +68,9 @@
     "D8-REVIT-INTEROP-0017",
     "D8-REVIT-MANAGE-0020",
     "D8-REVIT-MANAGE-0028",
-    "D8-REVIT-VIEW-0033"
+    "D8-REVIT-VIEW-0033",
+    "D8-REVIT-ANNOT-0028",
+    "D8-REVIT-IFC-0002"
    ]
   },
   {
@@ -136,7 +138,9 @@
     "D8-REVIT-INTEROP-0017",
     "D8-REVIT-MANAGE-0020",
     "D8-REVIT-MANAGE-0028",
-    "D8-REVIT-VIEW-0033"
+    "D8-REVIT-VIEW-0033",
+    "D8-REVIT-ANNOT-0028",
+    "D8-REVIT-IFC-0002"
    ]
   },
   {
@@ -204,7 +208,9 @@
     "D8-REVIT-INTEROP-0017",
     "D8-REVIT-MANAGE-0020",
     "D8-REVIT-MANAGE-0028",
-    "D8-REVIT-VIEW-0033"
+    "D8-REVIT-VIEW-0033",
+    "D8-REVIT-ANNOT-0028",
+    "D8-REVIT-IFC-0002"
    ]
   }
  ]

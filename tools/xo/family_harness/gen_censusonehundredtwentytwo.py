@@ -84,6 +84,8 @@ SPEC = [
     ('D8-REVIT-MANAGE-0020', 'macros.enabled', 'b', False, None, 'Application Macros', 'enabling application-level macros'),
     ('D8-REVIT-MANAGE-0028', 'callout_head.corner_radius_mm', 'r', 0.0, (0, 100, False), 'Callout Bubble Corner Radius', 'the bubble corner radius of a callout head'),
     ('D8-REVIT-VIEW-0033', 'view.show_hidden_lines', 'b', False, None, 'Hidden Line Display', 'showing or removing hidden lines in 2D representations'),
+    ('D8-REVIT-ANNOT-0028', 'keynote_table.file_name', 't', 'keynotes.txt', (128, False), 'Keynote Table File', 'the keynote table file that is chosen and reloaded'),
+    ('D8-REVIT-IFC-0002', 'ifc_export_setup.name', 't', 'Setup', (64, False), 'Export Setup Name', 'the name of a saved export setup'),
 ]
 TOKEN = {}
 

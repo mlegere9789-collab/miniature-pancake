@@ -2417,5 +2417,87 @@
   ],
   "rest": "what the setting does in the application (showing or removing hidden lines in 2D representations), the reference application's own panel, values, ranges and defaults, and its own file format",
   "notes": "P2 census122 2027-01-01: test extra::FamCensusOneHundredTwentyTwoViewShowHiddenLines in dino8-kernel/tests/extra/fam_censusonehundredtwentytwo_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredtwentytwo.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting view.show_hidden_lines as a switch (true, false, 1, 0, on or off in any letter case), default false, remainder in open row D8-REVIT-SPLITB-3668"
+ },
+ {
+  "id": "D8-REVIT-ANNOT-0028",
+  "split_id": "D8-REVIT-SPLITB-3669",
+  "test": "extra::FamCensusOneHundredTwentyTwoKeynoteTableFileName",
+  "program": "revit",
+  "op": "the model setting keynote_table.file_name as text of at most 128 bytes with blanks around it removed, no control characters, an empty text is refused, default \"keynotes.txt\"",
+  "statement": "Dino 8 keeps the Keynote Table File setting (the keynote table file that is chosen and reloaded) as the model setting keynote_table.file_name, text of at most 128 bytes with blanks around it removed, no control characters, an empty text is refused, default \"keynotes.txt\": it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "corpus": "fam_censusonehundredtwentytwo_tests.cpp: keynote_table.file_name offered the oracle's accepted and refused texts, saved and reloaded, loaded from 28 settings texts, refused while redo entries are pending, and walked through an undo and redo script",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value, the undo list and the redo list (also while redo entries are pending, which a later redo still applies) stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   }
+  ],
+  "rest": "what the setting does in the application (the keynote table file that is chosen and reloaded), the reference application's own panel, values, ranges and defaults, and its own file format",
+  "notes": "P2 census122 2027-01-01: test extra::FamCensusOneHundredTwentyTwoKeynoteTableFileName in dino8-kernel/tests/extra/fam_censusonehundredtwentytwo_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredtwentytwo.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting keynote_table.file_name as text of at most 128 bytes with blanks around it removed, no control characters, an empty text is refused, default \"keynotes.txt\", remainder in open row D8-REVIT-SPLITB-3669"
+ },
+ {
+  "id": "D8-REVIT-IFC-0002",
+  "split_id": "D8-REVIT-SPLITB-3670",
+  "test": "extra::FamCensusOneHundredTwentyTwoIfcExportSetupName",
+  "program": "revit",
+  "op": "the model setting ifc_export_setup.name as text of at most 64 bytes with blanks around it removed, no control characters, an empty text is refused, default \"Setup\"",
+  "statement": "Dino 8 keeps the Export Setup Name setting (the name of a saved export setup) as the model setting ifc_export_setup.name, text of at most 64 bytes with blanks around it removed, no control characters, an empty text is refused, default \"Setup\": it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "corpus": "fam_censusonehundredtwentytwo_tests.cpp: ifc_export_setup.name offered the oracle's accepted and refused texts, saved and reloaded, loaded from 28 settings texts, refused while redo entries are pending, and walked through an undo and redo script",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value, the undo list and the redo list (also while redo entries are pending, which a later redo still applies) stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   }
+  ],
+  "rest": "what the setting does in the application (the name of a saved export setup), the reference application's own panel, values, ranges and defaults, and its own file format",
+  "notes": "P2 census122 2027-01-01: test extra::FamCensusOneHundredTwentyTwoIfcExportSetupName in dino8-kernel/tests/extra/fam_censusonehundredtwentytwo_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredtwentytwo.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting ifc_export_setup.name as text of at most 64 bytes with blanks around it removed, no control characters, an empty text is refused, default \"Setup\", remainder in open row D8-REVIT-SPLITB-3670"
  }
 ]
