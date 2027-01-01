@@ -1,13 +1,13 @@
 {
- "note": "Survivors of the mutgate2 runs at the branch tip (seed 7713). Every survivor is either provably equivalent (proof given), outside what the rows claim (reason given), or an out-of-range loop bound that is undefined behaviour and was killed in a sanitizer run (AddressSanitizer, abort = kill). Nothing is excluded from the gated ranges; counts per label are taken from the gate files.",
+ "note": "Survivors of the mutgate2 runs at the branch tip (seed 7714). Every survivor is either provably equivalent (proof given), outside what the rows claim (reason given), or an out-of-range loop bound that is undefined behaviour and was killed in a sanitizer run (AddressSanitizer, abort = kill). Nothing is excluded from the gated ranges; counts per label are taken from the gate files.",
  "gate_groups": {
   "family": {
    "tried": 1263,
-   "killed": 1222,
-   "survived": 39,
+   "killed": 1221,
+   "survived": 40,
    "compile_failed": 2,
-   "kill_rate": 0.9691,
-   "seed": "7713"
+   "kill_rate": 0.9683,
+   "seed": "7714"
   }
  },
  "sanitizer_runs": [
@@ -174,7 +174,7 @@
   {
    "file": "gh_censusonehundredtwentynine.cpp",
    "line": 206,
-   "mutants": 1,
+   "mutants": 2,
    "reason": "unary minus inserted before the divisor of %: in C++ the remainder a % -b equals a % b for every a and b (the quotient is truncated towards zero, so only the quotient changes sign), so the result is the same"
   },
   {
