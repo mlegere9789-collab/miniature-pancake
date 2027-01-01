@@ -784,7 +784,7 @@
   "statement": "Dino 8 keeps the Active Frame Delete operator of its line-layer drawing document as the command frame_delete: it deletes the active layer's frame at the current frame number with its strokes (refused when there is none or the layer is hidden or locked); it takes only the declared arguments and refuses every other call that has a well-formed command name (no padding, no empty word) with a message that starts with the command name, leaving the document and the undo list as they were; the saved text of the document loads back to the same text.",
   "split_id": "D8-BLENDER-SPLITB-1841",
   "rest": "the reference application's deletion across layers and its effect on animation keys",
-  "corpus": "fam_censusonehundredseven_tests.cpp: 94 scripted calls of the model command frame_delete and its setup in 11 scripts (accepted, refused, guarded, near-miss arguments, undone, redone, saved and loaded) and a byte loop, replayed against the independent model's texts",
+  "corpus": "fam_censusonehundredseven_tests.cpp: 112 scripted calls of the model command frame_delete and its setup in 12 scripts (accepted, refused, guarded, near-miss arguments, undone, redone, saved and loaded) and a byte loop, replayed against the independent model's texts",
   "tolerance": {
    "class": "EXACT",
    "threshold": "document texts, refusal messages and depths compared exactly"

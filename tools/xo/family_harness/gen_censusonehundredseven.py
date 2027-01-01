@@ -349,6 +349,7 @@ EXTRA2 = {
 
 # third round: survivors of the first full gate run
 FIVES = FRM + [S1, S2, S3, S4, "stroke_new 3 1 1 1"]
+EXTRA2["frame_delete"] = [(ST + ["frame_goto 5", "blank_frame_add", "frame_goto 9", "blank_frame_add", "frame_goto 5"], "frame_delete;frame_goto 9;frame_delete;frame_goto 3;frame_delete")]
 EXTRA2["snap_cursor_to_selected"] = EXTRA2.get("snap_cursor_to_selected", []) + [(ST + ["stroke_new 3 0 0 0 1 1 1", "material_select 3"], "snap_cursor_to_selected")]
 EXTRA2["layer_merge"] += [(FIVES + ["layer_add L2", "blank_frame_add"] + ["stroke_new 3 2 2 2"] * 4, "layer_merge 2"),
                           (FRM + ["layer_add L2", "blank_frame_add", "stroke_new 3 2 2 2", "layer_active 1"] + ["stroke_new 3 2 2 2"] * 4, "layer_merge 2")]
