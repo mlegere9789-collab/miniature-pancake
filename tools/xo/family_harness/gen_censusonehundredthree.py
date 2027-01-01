@@ -563,7 +563,7 @@ def main():
                 "true" if s["rec"] else "false") for s in st) + "}")
         total_steps += nsteps
         data.append((r, cases))
-        stmt = "Dino 8 keeps the %s feature as the command %s of its geometry edit model: it %s; it takes only the declared arguments and refuses every other call with a message that starts with the command name, leaving the document and the undo list as they were." % (
+        stmt = "Dino 8 keeps the %s feature as the command %s of its geometry edit model: it %s; it takes only the declared arguments and refuses every other call that has a well-formed command name (no padding, no empty word) with a message that starts with the command name, leaving the document and the undo list as they were." % (
             r["name"], r["cmd"], r["effect"])
         sid = 2411 + idx
         rows_out.append({"id": r["id"], "test": "extra::FamCensusOneHundredThree" + r["test"], "program": "archicad", "op": "the model command %s: %s" % (r["cmd"], r["effect"]),
