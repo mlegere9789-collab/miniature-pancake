@@ -1201,8 +1201,8 @@
     "parity/qc/w0_p2_census111_gate/helpers.json",
     "parity/qc/w0_p2_census111_gate/canon.json"
    ],
-   "own_mutants": 7,
-   "own_killed": 7,
+   "own_mutants": 8,
+   "own_killed": 8,
    "split_rows": [
     "D8-REVIT-SPLITB-2663"
    ]
@@ -1369,8 +1369,8 @@
     "parity/qc/w0_p2_census111_gate/helpers.json",
     "parity/qc/w0_p2_census111_gate/canon.json"
    ],
-   "own_mutants": 7,
-   "own_killed": 7,
+   "own_mutants": 8,
+   "own_killed": 8,
    "split_rows": [
     "D8-REVIT-SPLITB-2667"
    ]
@@ -1663,8 +1663,8 @@
     "parity/qc/w0_p2_census111_gate/helpers.json",
     "parity/qc/w0_p2_census111_gate/canon.json"
    ],
-   "own_mutants": 7,
-   "own_killed": 7,
+   "own_mutants": 8,
+   "own_killed": 8,
    "split_rows": [
     "D8-REVIT-SPLITB-2674"
    ]

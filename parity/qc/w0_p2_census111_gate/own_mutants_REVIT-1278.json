@@ -54,5 +54,13 @@
 "mutated": "if (canon != sp->def) values_[sp->key] = canon;",
 "status": "killed",
 "round": "load skips a line equal to the default"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/schedule_tag_settings_censusonehundredeleven.h",
+"line": 159,
+"original": "const size_t eq = t.find('=');",
+"mutated": "const size_t eq = t.rfind('=');",
+"status": "killed",
+"round": "load splits at the last equals sign"
 }
 ]
