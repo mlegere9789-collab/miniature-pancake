@@ -1,0 +1,58 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/filetransfer_settings_censusonehundrednine.h",
+"line": 59,
+"original": "ms::MkChoice(\"export.gltf_container\", {\"glb\", \"gltf_separate\", \"gltf_embedded\"}, \"glb\"),",
+"mutated": "ms::MkChoice(\"export.gltf_container\", {\"glb\", \"gltf_separate\", \"gltf_embedded\"}, \"gltf_separate\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/filetransfer_settings_censusonehundrednine.h",
+"line": 59,
+"original": "ms::MkChoice(\"export.gltf_container\", {\"glb\", \"gltf_separate\", \"gltf_embedded\"}, \"glb\"),",
+"mutated": "ms::MkChoice(\"export.gltf_containerx\", {\"glb\", \"gltf_separate\", \"gltf_embedded\"}, \"glb\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/filetransfer_settings_censusonehundrednine.h",
+"line": 59,
+"original": "ms::MkChoice(\"export.gltf_container\", {\"glb\", \"gltf_separate\", \"gltf_embedded\"}, \"glb\"),",
+"mutated": "ms::MkChoice(\"export.gltf_container\", {\"glbz\", \"gltf_separate\", \"gltf_embedded\"}, \"glb\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/filetransfer_settings_censusonehundrednine.h",
+"line": 59,
+"original": "ms::MkChoice(\"export.gltf_container\", {\"glb\", \"gltf_separate\", \"gltf_embedded\"}, \"glb\"),",
+"mutated": "ms::MkChoice(\"export.gltf_container\", {\"glb\", \"gltf_separate\"}, \"glb\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/filetransfer_settings_censusonehundrednine.h",
+"line": 59,
+"original": "ms::MkChoice(\"export.gltf_container\", {\"glb\", \"gltf_separate\", \"gltf_embedded\"}, \"glb\"),",
+"mutated": "ms::MkChoice(\"export.gltf_container\", {\"glb\", \"gltf_separate\", \"gltf_embedded\", \"zz\"}, \"glb\"),",
+"status": "killed",
+"round": "word added"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/filetransfer_settings_censusonehundrednine.h",
+"line": 169,
+"original": "values_[sp->key] = canon;",
+"mutated": "if (values_[sp->key] == sp->def) values_[sp->key] = canon;",
+"status": "killed",
+"round": "load first valid line wins"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/filetransfer_settings_censusonehundrednine.h",
+"line": 169,
+"original": "values_[sp->key] = canon;",
+"mutated": "if (canon != sp->def) values_[sp->key] = canon;",
+"status": "killed",
+"round": "load skips a line equal to the default"
+}
+]

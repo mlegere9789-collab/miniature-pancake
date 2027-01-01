@@ -1,0 +1,58 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/filetransfer_settings_censusonehundrednine.h",
+"line": 60,
+"original": "ms::MkChoice(\"export.ply_encoding\", {\"ascii\", \"binary_little_endian\", \"binary_big_endian\"}, \"binary_little_endian\"),",
+"mutated": "ms::MkChoice(\"export.ply_encoding\", {\"ascii\", \"binary_little_endian\", \"binary_big_endian\"}, \"ascii\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/filetransfer_settings_censusonehundrednine.h",
+"line": 60,
+"original": "ms::MkChoice(\"export.ply_encoding\", {\"ascii\", \"binary_little_endian\", \"binary_big_endian\"}, \"binary_little_endian\"),",
+"mutated": "ms::MkChoice(\"export.ply_encodingx\", {\"ascii\", \"binary_little_endian\", \"binary_big_endian\"}, \"binary_little_endian\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/filetransfer_settings_censusonehundrednine.h",
+"line": 60,
+"original": "ms::MkChoice(\"export.ply_encoding\", {\"ascii\", \"binary_little_endian\", \"binary_big_endian\"}, \"binary_little_endian\"),",
+"mutated": "ms::MkChoice(\"export.ply_encoding\", {\"asciiz\", \"binary_little_endian\", \"binary_big_endian\"}, \"binary_little_endian\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/filetransfer_settings_censusonehundrednine.h",
+"line": 60,
+"original": "ms::MkChoice(\"export.ply_encoding\", {\"ascii\", \"binary_little_endian\", \"binary_big_endian\"}, \"binary_little_endian\"),",
+"mutated": "ms::MkChoice(\"export.ply_encoding\", {\"ascii\", \"binary_little_endian\"}, \"binary_little_endian\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/filetransfer_settings_censusonehundrednine.h",
+"line": 60,
+"original": "ms::MkChoice(\"export.ply_encoding\", {\"ascii\", \"binary_little_endian\", \"binary_big_endian\"}, \"binary_little_endian\"),",
+"mutated": "ms::MkChoice(\"export.ply_encoding\", {\"ascii\", \"binary_little_endian\", \"binary_big_endian\", \"zz\"}, \"binary_little_endian\"),",
+"status": "killed",
+"round": "word added"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/filetransfer_settings_censusonehundrednine.h",
+"line": 169,
+"original": "values_[sp->key] = canon;",
+"mutated": "if (values_[sp->key] == sp->def) values_[sp->key] = canon;",
+"status": "killed",
+"round": "load first valid line wins"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/filetransfer_settings_censusonehundrednine.h",
+"line": 169,
+"original": "values_[sp->key] = canon;",
+"mutated": "if (canon != sp->def) values_[sp->key] = canon;",
+"status": "killed",
+"round": "load skips a line equal to the default"
+}
+]

@@ -1,0 +1,58 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/filetransfer_settings_censusonehundrednine.h",
+"line": 71,
+"original": "ms::MkChoice(\"export.dwf_quality\", {\"draft\", \"standard\", \"high\"}, \"standard\"),",
+"mutated": "ms::MkChoice(\"export.dwf_quality\", {\"draft\", \"standard\", \"high\"}, \"draft\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/filetransfer_settings_censusonehundrednine.h",
+"line": 71,
+"original": "ms::MkChoice(\"export.dwf_quality\", {\"draft\", \"standard\", \"high\"}, \"standard\"),",
+"mutated": "ms::MkChoice(\"export.dwf_qualityx\", {\"draft\", \"standard\", \"high\"}, \"standard\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/filetransfer_settings_censusonehundrednine.h",
+"line": 71,
+"original": "ms::MkChoice(\"export.dwf_quality\", {\"draft\", \"standard\", \"high\"}, \"standard\"),",
+"mutated": "ms::MkChoice(\"export.dwf_quality\", {\"draftz\", \"standard\", \"high\"}, \"standard\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/filetransfer_settings_censusonehundrednine.h",
+"line": 71,
+"original": "ms::MkChoice(\"export.dwf_quality\", {\"draft\", \"standard\", \"high\"}, \"standard\"),",
+"mutated": "ms::MkChoice(\"export.dwf_quality\", {\"draft\", \"standard\"}, \"standard\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/filetransfer_settings_censusonehundrednine.h",
+"line": 71,
+"original": "ms::MkChoice(\"export.dwf_quality\", {\"draft\", \"standard\", \"high\"}, \"standard\"),",
+"mutated": "ms::MkChoice(\"export.dwf_quality\", {\"draft\", \"standard\", \"high\", \"zz\"}, \"standard\"),",
+"status": "killed",
+"round": "word added"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/filetransfer_settings_censusonehundrednine.h",
+"line": 169,
+"original": "values_[sp->key] = canon;",
+"mutated": "if (values_[sp->key] == sp->def) values_[sp->key] = canon;",
+"status": "killed",
+"round": "load first valid line wins"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/filetransfer_settings_censusonehundrednine.h",
+"line": 169,
+"original": "values_[sp->key] = canon;",
+"mutated": "if (canon != sp->def) values_[sp->key] = canon;",
+"status": "killed",
+"round": "load skips a line equal to the default"
+}
+]
