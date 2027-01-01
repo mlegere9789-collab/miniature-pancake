@@ -1,7 +1,7 @@
 [
  {
   "file": "dino8-kernel/src/gh_censusonehundredtwentyseven.cpp",
-  "line": 213,
+  "line": 216,
   "original": "return {\"sum\", \"max\"};",
   "mutated": "return {\"sum\", \"max\", \"min\"};",
   "status": "killed",
@@ -9,7 +9,7 @@
  },
  {
   "file": "dino8-kernel/src/gh_censusonehundredtwentyseven.cpp",
-  "line": 220,
+  "line": 223,
   "original": "if (mode != \"sum\" && mode != \"max\") return false;",
   "mutated": "if (mode != \"sum\" && mode != \"max\" && mode != \"min\") return false;",
   "status": "killed",

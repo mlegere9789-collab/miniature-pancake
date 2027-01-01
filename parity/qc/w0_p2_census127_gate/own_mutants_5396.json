@@ -1,0 +1,18 @@
+[
+ {
+  "file": "dino8-kernel/src/gh_censusonehundredtwentyseven.cpp",
+  "line": 241,
+  "original": "resistances.size() != capacities.size()",
+  "mutated": "resistances.size() < capacities.size()",
+  "status": "killed",
+  "round": "length check refuses only fewer resistances"
+ },
+ {
+  "file": "dino8-kernel/src/gh_censusonehundredtwentyseven.cpp",
+  "line": 241,
+  "original": "resistances.size() != capacities.size()",
+  "mutated": "resistances.size() > capacities.size()",
+  "status": "killed",
+  "round": "length check refuses only more resistances"
+ }
+]

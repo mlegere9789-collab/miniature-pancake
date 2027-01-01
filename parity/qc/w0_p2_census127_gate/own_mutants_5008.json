@@ -1,7 +1,7 @@
 [
  {
   "file": "dino8-kernel/src/gh_censusonehundredtwentyseven.cpp",
-  "line": 380,
+  "line": 383,
   "original": "return {\"average\", \"total\", \"maximum\", \"minimum\"};",
   "mutated": "return {\"average\", \"total\", \"maximum\", \"minimum\", \"median\"};",
   "status": "killed",
@@ -9,7 +9,7 @@
  },
  {
   "file": "dino8-kernel/src/gh_censusonehundredtwentyseven.cpp",
-  "line": 383,
+  "line": 386,
   "original": "if (op != \"average\" && op != \"total\" && op != \"maximum\" && op != \"minimum\") return false;",
   "mutated": "if (op != \"average\" && op != \"total\" && op != \"maximum\" && op != \"minimum\" && op != \"median\") return false;",
   "status": "killed",

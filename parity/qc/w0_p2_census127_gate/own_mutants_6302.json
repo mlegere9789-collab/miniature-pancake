@@ -1,7 +1,7 @@
 [
  {
   "file": "dino8-kernel/src/gh_censusonehundredtwentyseven.cpp",
-  "line": 364,
+  "line": 367,
   "original": "return {\"minimise\", \"maximise\", \"target\"};",
   "mutated": "return {\"minimise\", \"maximise\", \"target\", \"reach\"};",
   "status": "killed",
@@ -9,7 +9,7 @@
  },
  {
   "file": "dino8-kernel/src/gh_censusonehundredtwentyseven.cpp",
-  "line": 372,
+  "line": 375,
   "original": "} else if (word == \"target\") {",
   "mutated": "} else if (word == \"target\" || word == \"reach\") {",
   "status": "killed",

@@ -1,0 +1,18 @@
+[
+ {
+  "file": "dino8-kernel/src/gh_censusonehundredtwentyseven.cpp",
+  "line": 289,
+  "original": "Overlap(ax, bx, cx, dx) && ",
+  "mutated": "",
+  "status": "killed",
+  "round": "x-interval overlap test dropped"
+ },
+ {
+  "file": "dino8-kernel/src/gh_censusonehundredtwentyseven.cpp",
+  "line": 289,
+  "original": "Overlap(ay, by, cy, dy) && ",
+  "mutated": "",
+  "status": "killed",
+  "round": "y-interval overlap test dropped"
+ }
+]

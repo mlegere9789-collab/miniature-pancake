@@ -4,13 +4,13 @@
  "scope_note": "These credits cover 15 Grasshopper census rows (unit conversion, humidity metrics, wind chill and heat index, day length, true-north bearing, local map coordinates, occupant load, outdoor air, opaque layer stacks, glazing-ratio windows, space area and volume, daylight factor, spatial daylight autonomy, objective conversion, grouped aggregation), each rewritten into a measurable clause set and pinned by tables from independent Python oracles; none claims equality with the reference application output.",
  "claim_map": {
   "file": "dino8-kernel/src/gh_censusonehundredtwentyseven.cpp",
-  "note": "Claimed code: every function of gh_censusonehundredtwentyseven.cpp and its helpers (lines 8-421: the anonymous-namespace helpers Fin, In, Pos, the unit table kUnits and FindUnit, the Magnus constants and Saturation, Deg, Rad, Wrap360, the WGS84 constants and LocalRadii, and later Cross, Overlap and SegmentsTouch), gated with every mutant the tool generates (max-per-line 60, max 3000), in three line ranges that together cover the whole implementation, each at the branch tip.",
+  "note": "Claimed code: every function of gh_censusonehundredtwentyseven.cpp and its helpers (lines 8-423: the anonymous-namespace helpers Fin, In, Pos, the unit table kUnits and FindUnit, the Magnus constants and Saturation, Deg, Rad, Wrap360, the WGS84 constants and LocalRadii, and later Cross, Overlap and SegmentsTouch), gated with every mutant the tool generates (max-per-line 60, max 3000), in three line ranges that together cover the whole implementation, each at the branch tip.",
   "tests_run": "all 15 tests of the family",
   "groups": [
    {
     "gate": "parity/qc/w0_p2_census127_gate/g1.json",
     "file": "dino8-kernel/src/gh_censusonehundredtwentyseven.cpp",
-    "lines": "8-140",
+    "lines": "8-143",
     "what": "UnitNames, ConvertUnit, HumidityFromRh, DewPointFromRh, RhFromDewPoint, WindChillC, HeatIndexC, SunDayFacts and the helpers and tables they use",
     "excluded": "nothing inside the listed lines",
     "rows": [
@@ -34,7 +34,7 @@
    {
     "gate": "parity/qc/w0_p2_census127_gate/g2.json",
     "file": "dino8-kernel/src/gh_censusonehundredtwentyseven.cpp",
-    "lines": "141-300",
+    "lines": "144-303",
     "what": "MagneticToTrue, TrueToMagnetic, LocalToLonLat, LonLatToLocal, OccupantLoadOf, OutdoorAirModes, OutdoorAirFlow, MassLayer, LayerStack, WindowCentred, WindowBand and the segment helpers",
     "excluded": "nothing inside the listed lines",
     "rows": [
@@ -58,7 +58,7 @@
    {
     "gate": "parity/qc/w0_p2_census127_gate/g3.json",
     "file": "dino8-kernel/src/gh_censusonehundredtwentyseven.cpp",
-    "lines": "301-439",
+    "lines": "304-423",
     "what": "SpaceOf, DaylightFactors, SpatialDaylightAutonomy, ObjectiveWords, ObjectiveToMinimise, AggregateWords, AggregateGroups",
     "excluded": "nothing inside the listed lines",
     "rows": [
@@ -250,8 +250,8 @@
     "parity/qc/w0_p2_census127_gate/g2.json",
     "parity/qc/w0_p2_census127_gate/g3.json"
    ],
-   "own_mutants": 0,
-   "own_killed": 0,
+   "own_mutants": 1,
+   "own_killed": 1,
    "split_rows": [
     "D8-GH-SPLITB-9465"
    ]
@@ -284,8 +284,8 @@
     "parity/qc/w0_p2_census127_gate/g2.json",
     "parity/qc/w0_p2_census127_gate/g3.json"
    ],
-   "own_mutants": 0,
-   "own_killed": 0,
+   "own_mutants": 1,
+   "own_killed": 1,
    "split_rows": [
     "D8-GH-SPLITB-9466"
    ]
@@ -390,8 +390,8 @@
     "parity/qc/w0_p2_census127_gate/g2.json",
     "parity/qc/w0_p2_census127_gate/g3.json"
    ],
-   "own_mutants": 0,
-   "own_killed": 0,
+   "own_mutants": 2,
+   "own_killed": 2,
    "split_rows": [
     "D8-GH-SPLITB-9469"
    ]
@@ -428,8 +428,8 @@
     "parity/qc/w0_p2_census127_gate/g2.json",
     "parity/qc/w0_p2_census127_gate/g3.json"
    ],
-   "own_mutants": 0,
-   "own_killed": 0,
+   "own_mutants": 2,
+   "own_killed": 2,
    "split_rows": [
     "D8-GH-SPLITB-9470"
    ]
@@ -462,8 +462,8 @@
     "parity/qc/w0_p2_census127_gate/g2.json",
     "parity/qc/w0_p2_census127_gate/g3.json"
    ],
-   "own_mutants": 0,
-   "own_killed": 0,
+   "own_mutants": 2,
+   "own_killed": 2,
    "split_rows": [
     "D8-GH-SPLITB-9471"
    ]
@@ -526,8 +526,8 @@
     "parity/qc/w0_p2_census127_gate/g2.json",
     "parity/qc/w0_p2_census127_gate/g3.json"
    ],
-   "own_mutants": 0,
-   "own_killed": 0,
+   "own_mutants": 6,
+   "own_killed": 6,
    "split_rows": [
     "D8-GH-SPLITB-9473"
    ]

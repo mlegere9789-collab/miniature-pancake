@@ -1,0 +1,10 @@
+[
+ {
+  "file": "dino8-kernel/src/gh_censusonehundredtwentyseven.cpp",
+  "line": 56,
+  "original": "    if (r >= 360.0) r = 0.0;  // a tiny negative sum rounds up to exactly 360\n",
+  "mutated": "",
+  "status": "killed",
+  "round": "no mapping of 360 back to zero"
+ }
+]
