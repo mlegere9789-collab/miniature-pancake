@@ -1,0 +1,11 @@
+[
+ {
+  "file": "dino8-kernel/include/dino8/kernel/censusninetytwo_formula.h",
+  "original": "n >= static_cast<double>(t.size())",
+  "mutated": "n > static_cast<double>(t.size()) + 1",
+  "why": "RIGHT takes the whole text only when n is more than one above its length",
+  "test": "extra::FamCensusNinetyTwoDcRight",
+  "status": "killed",
+  "first_failing_check": "FAILED: extra::FamCensusNinetyTwoDcRight threw an uncaught exception instead of completing (basic_string::substr: __pos (which is 18446744073709551615) > this->size() (which is 3))"
+ }
+]

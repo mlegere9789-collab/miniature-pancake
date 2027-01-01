@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/publish_print_settings_census94.h",
+"line": 37,
+"original": "ms::MkSwitch(\"publish.log_enabled\", true),",
+"mutated": "ms::MkSwitch(\"publish.log_enabled\", false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/publish_print_settings_census94.h",
+"line": 37,
+"original": "ms::MkSwitch(\"publish.log_enabled\", true),",
+"mutated": "ms::MkSwitch(\"publish.log_enabledx\", true),",
+"status": "killed",
+"round": "key renamed"
+}
+]

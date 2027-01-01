@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/mep_analysis_settings_census93.h",
+"line": 81,
+"original": "ms::MkChoice(\"wire.insulation\", {\"thhn\", \"xhhw\", \"tw\", \"bare\"}, \"thhn\"),",
+"mutated": "ms::MkChoice(\"wire.insulation\", {\"thhn\", \"xhhw\", \"tw\", \"bare\"}, \"xhhw\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/mep_analysis_settings_census93.h",
+"line": 81,
+"original": "ms::MkChoice(\"wire.insulation\", {\"thhn\", \"xhhw\", \"tw\", \"bare\"}, \"thhn\"),",
+"mutated": "ms::MkChoice(\"wire.insulationx\", {\"thhn\", \"xhhw\", \"tw\", \"bare\"}, \"thhn\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/mep_analysis_settings_census93.h",
+"line": 81,
+"original": "ms::MkChoice(\"wire.insulation\", {\"thhn\", \"xhhw\", \"tw\", \"bare\"}, \"thhn\"),",
+"mutated": "ms::MkChoice(\"wire.insulation\", {\"thhnz\", \"xhhw\", \"tw\", \"bare\"}, \"thhn\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/mep_analysis_settings_census93.h",
+"line": 81,
+"original": "ms::MkChoice(\"wire.insulation\", {\"thhn\", \"xhhw\", \"tw\", \"bare\"}, \"thhn\"),",
+"mutated": "ms::MkChoice(\"wire.insulation\", {\"thhn\", \"xhhw\", \"tw\"}, \"thhn\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/mep_analysis_settings_census93.h",
+"line": 81,
+"original": "ms::MkChoice(\"wire.insulation\", {\"thhn\", \"xhhw\", \"tw\", \"bare\"}, \"thhn\"),",
+"mutated": "ms::MkChoice(\"wire.insulation\", {\"thhn\", \"xhhw\", \"tw\", \"bare\", \"zz\"}, \"thhn\"),",
+"status": "killed",
+"round": "word added"
+}
+]

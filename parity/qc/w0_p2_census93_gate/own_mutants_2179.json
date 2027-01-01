@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/mep_analysis_settings_census93.h",
+"line": 80,
+"original": "ms::MkChoice(\"conduit.type_material\", {\"emt\", \"rigid\", \"flexible\", \"pvc\"}, \"emt\"),",
+"mutated": "ms::MkChoice(\"conduit.type_material\", {\"emt\", \"rigid\", \"flexible\", \"pvc\"}, \"rigid\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/mep_analysis_settings_census93.h",
+"line": 80,
+"original": "ms::MkChoice(\"conduit.type_material\", {\"emt\", \"rigid\", \"flexible\", \"pvc\"}, \"emt\"),",
+"mutated": "ms::MkChoice(\"conduit.type_materialx\", {\"emt\", \"rigid\", \"flexible\", \"pvc\"}, \"emt\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/mep_analysis_settings_census93.h",
+"line": 80,
+"original": "ms::MkChoice(\"conduit.type_material\", {\"emt\", \"rigid\", \"flexible\", \"pvc\"}, \"emt\"),",
+"mutated": "ms::MkChoice(\"conduit.type_material\", {\"emtz\", \"rigid\", \"flexible\", \"pvc\"}, \"emt\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/mep_analysis_settings_census93.h",
+"line": 80,
+"original": "ms::MkChoice(\"conduit.type_material\", {\"emt\", \"rigid\", \"flexible\", \"pvc\"}, \"emt\"),",
+"mutated": "ms::MkChoice(\"conduit.type_material\", {\"emt\", \"rigid\", \"flexible\"}, \"emt\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/mep_analysis_settings_census93.h",
+"line": 80,
+"original": "ms::MkChoice(\"conduit.type_material\", {\"emt\", \"rigid\", \"flexible\", \"pvc\"}, \"emt\"),",
+"mutated": "ms::MkChoice(\"conduit.type_material\", {\"emt\", \"rigid\", \"flexible\", \"pvc\", \"zz\"}, \"emt\"),",
+"status": "killed",
+"round": "word added"
+}
+]

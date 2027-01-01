@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/mep_analysis_settings_census93.h",
+"line": 43,
+"original": "ms::MkSwitch(\"analytical.categories_visible\", true),",
+"mutated": "ms::MkSwitch(\"analytical.categories_visible\", false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/mep_analysis_settings_census93.h",
+"line": 43,
+"original": "ms::MkSwitch(\"analytical.categories_visible\", true),",
+"mutated": "ms::MkSwitch(\"analytical.categories_visiblex\", true),",
+"status": "killed",
+"round": "key renamed"
+}
+]

@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/publish_print_settings_census94.h",
+"line": 33,
+"original": "ms::MkSwitch(\"plot.use_last_successful\", false),",
+"mutated": "ms::MkSwitch(\"plot.use_last_successful\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/publish_print_settings_census94.h",
+"line": 33,
+"original": "ms::MkSwitch(\"plot.use_last_successful\", false),",
+"mutated": "ms::MkSwitch(\"plot.use_last_successfulx\", false),",
+"status": "killed",
+"round": "key renamed"
+}
+]

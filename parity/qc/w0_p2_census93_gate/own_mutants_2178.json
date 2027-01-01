@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/mep_analysis_settings_census93.h",
+"line": 79,
+"original": "ms::MkChoice(\"cabletray.type_shape\", {\"ladder\", \"channel\", \"solid\", \"wire_mesh\"}, \"ladder\"),",
+"mutated": "ms::MkChoice(\"cabletray.type_shape\", {\"ladder\", \"channel\", \"solid\", \"wire_mesh\"}, \"channel\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/mep_analysis_settings_census93.h",
+"line": 79,
+"original": "ms::MkChoice(\"cabletray.type_shape\", {\"ladder\", \"channel\", \"solid\", \"wire_mesh\"}, \"ladder\"),",
+"mutated": "ms::MkChoice(\"cabletray.type_shapex\", {\"ladder\", \"channel\", \"solid\", \"wire_mesh\"}, \"ladder\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/mep_analysis_settings_census93.h",
+"line": 79,
+"original": "ms::MkChoice(\"cabletray.type_shape\", {\"ladder\", \"channel\", \"solid\", \"wire_mesh\"}, \"ladder\"),",
+"mutated": "ms::MkChoice(\"cabletray.type_shape\", {\"ladderz\", \"channel\", \"solid\", \"wire_mesh\"}, \"ladder\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/mep_analysis_settings_census93.h",
+"line": 79,
+"original": "ms::MkChoice(\"cabletray.type_shape\", {\"ladder\", \"channel\", \"solid\", \"wire_mesh\"}, \"ladder\"),",
+"mutated": "ms::MkChoice(\"cabletray.type_shape\", {\"ladder\", \"channel\", \"solid\"}, \"ladder\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/mep_analysis_settings_census93.h",
+"line": 79,
+"original": "ms::MkChoice(\"cabletray.type_shape\", {\"ladder\", \"channel\", \"solid\", \"wire_mesh\"}, \"ladder\"),",
+"mutated": "ms::MkChoice(\"cabletray.type_shape\", {\"ladder\", \"channel\", \"solid\", \"wire_mesh\", \"zz\"}, \"ladder\"),",
+"status": "killed",
+"round": "word added"
+}
+]

@@ -1,0 +1,50 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/mep_analysis_settings_census93.h",
+"line": 82,
+"original": "ms::MkWhole(\"zone.cooling_setpoint_c\", 24, -10, 40),",
+"mutated": "ms::MkWhole(\"zone.cooling_setpoint_c\", 25, -10, 40),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/mep_analysis_settings_census93.h",
+"line": 82,
+"original": "ms::MkWhole(\"zone.cooling_setpoint_c\", 24, -10, 40),",
+"mutated": "ms::MkWhole(\"zone.cooling_setpoint_cx\", 24, -10, 40),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/mep_analysis_settings_census93.h",
+"line": 82,
+"original": "ms::MkWhole(\"zone.cooling_setpoint_c\", 24, -10, 40),",
+"mutated": "ms::MkWhole(\"zone.cooling_setpoint_c\", 24, -9, 40),",
+"status": "killed",
+"round": "lower bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/mep_analysis_settings_census93.h",
+"line": 82,
+"original": "ms::MkWhole(\"zone.cooling_setpoint_c\", 24, -10, 40),",
+"mutated": "ms::MkWhole(\"zone.cooling_setpoint_c\", 24, -11, 40),",
+"status": "killed",
+"round": "lower bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/mep_analysis_settings_census93.h",
+"line": 82,
+"original": "ms::MkWhole(\"zone.cooling_setpoint_c\", 24, -10, 40),",
+"mutated": "ms::MkWhole(\"zone.cooling_setpoint_c\", 24, -10, 41),",
+"status": "killed",
+"round": "upper bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/mep_analysis_settings_census93.h",
+"line": 82,
+"original": "ms::MkWhole(\"zone.cooling_setpoint_c\", 24, -10, 40),",
+"mutated": "ms::MkWhole(\"zone.cooling_setpoint_c\", 24, -10, 39),",
+"status": "killed",
+"round": "upper bound lowered"
+}
+]

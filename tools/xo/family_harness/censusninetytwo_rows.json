@@ -1,0 +1,1075 @@
+[
+ {
+  "id": "D8-SKETCHUP-CENSUS-0437",
+  "split_id": "D8-SKETCHUP-SPLITB-5868",
+  "test": "extra::FamCensusNinetyTwoDcAcos",
+  "program": "sketchup",
+  "op": "the formula function ACOS (inverse cosine in degrees for arguments from -1 to 1)",
+  "statement": "Dino 8 provides the formula function ACOS of its parametric-component formula language (inverse cosine in degrees for arguments from -1 to 1): the function is declared by name in any letter case, gives the closed-form value for every accepted argument list with angles in degrees, and refuses a wrong argument count, a wrong argument type, a non-finite number or an argument outside its domain with a message that starts with the function name.",
+  "corpus": "fam_censusninetytwo_tests.cpp: ACOS called with the oracle's value cases, spellings, wrong argument counts, wrong types and out-of-domain arguments",
+  "tolerance": {
+   "class": "ABSOLUTE_AND_RELATIVE",
+   "threshold": "1e-12 absolute plus 1e-12 relative on every numeric result (a 0.1 percent error in any term is caught); text results and refusal prefixes compared exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the function is declared in the formula language (listed with the other declared functions in name order, found in any letter case) and gives the value of its definition for each table case, angles in degrees, within one part in 1e12 of the independent value"
+   },
+   {
+    "id": "c2",
+    "text": "the same call written in lower, mixed and upper case gives the same value, and a name that is not declared (such as SINH or a name with a blank) is refused with a message that starts with the name"
+   },
+   {
+    "id": "c3",
+    "text": "a call with the wrong number of arguments is refused with a message that starts with the function name"
+   },
+   {
+    "id": "c4",
+    "text": "an argument of the wrong type (text where a number is wanted, a number where text is wanted) or a number that is not finite is refused with a message that starts with the function name"
+   },
+   {
+    "id": "c5",
+    "text": "every argument outside the domain of the function is refused with a message that starts with the function name, and the arguments at the largest and smallest sizes the function accepts give their values"
+   }
+  ],
+  "rest": "equality of the function with the reference application's own function of that name (its angle unit, rounding and error behaviour), its use in an attribute formula text, and how formulas are entered in its panel",
+  "notes": "P2 census92 2026-12-31: test extra::FamCensusNinetyTwoDcAcos in dino8-kernel/tests/extra/fam_censusninetytwo_tests.cpp, tables from tools/xo/family_harness/gen_censusninetytwo.py (oracle: closed forms and math.* for the formula functions); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the formula function ACOS (inverse cosine in degrees for arguments from -1 to 1), remainder in open row D8-SKETCHUP-SPLITB-5868"
+ },
+ {
+  "id": "D8-SKETCHUP-CENSUS-0438",
+  "split_id": "D8-SKETCHUP-SPLITB-5869",
+  "test": "extra::FamCensusNinetyTwoDcAsin",
+  "program": "sketchup",
+  "op": "the formula function ASIN (inverse sine in degrees for arguments from -1 to 1)",
+  "statement": "Dino 8 provides the formula function ASIN of its parametric-component formula language (inverse sine in degrees for arguments from -1 to 1): the function is declared by name in any letter case, gives the closed-form value for every accepted argument list with angles in degrees, and refuses a wrong argument count, a wrong argument type, a non-finite number or an argument outside its domain with a message that starts with the function name.",
+  "corpus": "fam_censusninetytwo_tests.cpp: ASIN called with the oracle's value cases, spellings, wrong argument counts, wrong types and out-of-domain arguments",
+  "tolerance": {
+   "class": "ABSOLUTE_AND_RELATIVE",
+   "threshold": "1e-12 absolute plus 1e-12 relative on every numeric result (a 0.1 percent error in any term is caught); text results and refusal prefixes compared exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the function is declared in the formula language (listed with the other declared functions in name order, found in any letter case) and gives the value of its definition for each table case, angles in degrees, within one part in 1e12 of the independent value"
+   },
+   {
+    "id": "c2",
+    "text": "the same call written in lower, mixed and upper case gives the same value, and a name that is not declared (such as SINH or a name with a blank) is refused with a message that starts with the name"
+   },
+   {
+    "id": "c3",
+    "text": "a call with the wrong number of arguments is refused with a message that starts with the function name"
+   },
+   {
+    "id": "c4",
+    "text": "an argument of the wrong type (text where a number is wanted, a number where text is wanted) or a number that is not finite is refused with a message that starts with the function name"
+   },
+   {
+    "id": "c5",
+    "text": "every argument outside the domain of the function is refused with a message that starts with the function name, and the arguments at the largest and smallest sizes the function accepts give their values"
+   }
+  ],
+  "rest": "equality of the function with the reference application's own function of that name (its angle unit, rounding and error behaviour), its use in an attribute formula text, and how formulas are entered in its panel",
+  "notes": "P2 census92 2026-12-31: test extra::FamCensusNinetyTwoDcAsin in dino8-kernel/tests/extra/fam_censusninetytwo_tests.cpp, tables from tools/xo/family_harness/gen_censusninetytwo.py (oracle: closed forms and math.* for the formula functions); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the formula function ASIN (inverse sine in degrees for arguments from -1 to 1), remainder in open row D8-SKETCHUP-SPLITB-5869"
+ },
+ {
+  "id": "D8-SKETCHUP-CENSUS-0439",
+  "split_id": "D8-SKETCHUP-SPLITB-5870",
+  "test": "extra::FamCensusNinetyTwoDcAtan",
+  "program": "sketchup",
+  "op": "the formula function ATAN (inverse tangent in degrees)",
+  "statement": "Dino 8 provides the formula function ATAN of its parametric-component formula language (inverse tangent in degrees): the function is declared by name in any letter case, gives the closed-form value for every accepted argument list with angles in degrees, and refuses a wrong argument count, a wrong argument type, a non-finite number or an argument outside its domain with a message that starts with the function name.",
+  "corpus": "fam_censusninetytwo_tests.cpp: ATAN called with the oracle's value cases, spellings, wrong argument counts, wrong types and out-of-domain arguments",
+  "tolerance": {
+   "class": "ABSOLUTE_AND_RELATIVE",
+   "threshold": "1e-12 absolute plus 1e-12 relative on every numeric result (a 0.1 percent error in any term is caught); text results and refusal prefixes compared exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the function is declared in the formula language (listed with the other declared functions in name order, found in any letter case) and gives the value of its definition for each table case, angles in degrees, within one part in 1e12 of the independent value"
+   },
+   {
+    "id": "c2",
+    "text": "the same call written in lower, mixed and upper case gives the same value, and a name that is not declared (such as SINH or a name with a blank) is refused with a message that starts with the name"
+   },
+   {
+    "id": "c3",
+    "text": "a call with the wrong number of arguments is refused with a message that starts with the function name"
+   },
+   {
+    "id": "c4",
+    "text": "an argument of the wrong type (text where a number is wanted, a number where text is wanted) or a number that is not finite is refused with a message that starts with the function name"
+   },
+   {
+    "id": "c5",
+    "text": "every argument outside the domain of the function is refused with a message that starts with the function name, and the arguments at the largest and smallest sizes the function accepts give their values"
+   }
+  ],
+  "rest": "equality of the function with the reference application's own function of that name (its angle unit, rounding and error behaviour), its use in an attribute formula text, and how formulas are entered in its panel",
+  "notes": "P2 census92 2026-12-31: test extra::FamCensusNinetyTwoDcAtan in dino8-kernel/tests/extra/fam_censusninetytwo_tests.cpp, tables from tools/xo/family_harness/gen_censusninetytwo.py (oracle: closed forms and math.* for the formula functions); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the formula function ATAN (inverse tangent in degrees), remainder in open row D8-SKETCHUP-SPLITB-5870"
+ },
+ {
+  "id": "D8-SKETCHUP-CENSUS-0440",
+  "split_id": "D8-SKETCHUP-SPLITB-5871",
+  "test": "extra::FamCensusNinetyTwoDcAtanTwo",
+  "program": "sketchup",
+  "op": "the formula function ATAN2 (two-argument inverse tangent in degrees, from -180 to 180 inclusive (-180 is reached for a negative x with a negative y so small that it underflows))",
+  "statement": "Dino 8 provides the formula function ATAN2 of its parametric-component formula language (two-argument inverse tangent in degrees, from -180 to 180 inclusive (-180 is reached for a negative x with a negative y so small that it underflows)): the function is declared by name in any letter case, gives the closed-form value for every accepted argument list with angles in degrees, and refuses a wrong argument count, a wrong argument type, a non-finite number or an argument outside its domain with a message that starts with the function name.",
+  "corpus": "fam_censusninetytwo_tests.cpp: ATAN2 called with the oracle's value cases, spellings, wrong argument counts, wrong types and out-of-domain arguments",
+  "tolerance": {
+   "class": "ABSOLUTE_AND_RELATIVE",
+   "threshold": "1e-12 absolute plus 1e-12 relative on every numeric result (a 0.1 percent error in any term is caught); text results and refusal prefixes compared exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the function is declared in the formula language (listed with the other declared functions in name order, found in any letter case) and gives the value of its definition for each table case, angles in degrees, within one part in 1e12 of the independent value"
+   },
+   {
+    "id": "c2",
+    "text": "the same call written in lower, mixed and upper case gives the same value, and a name that is not declared (such as SINH or a name with a blank) is refused with a message that starts with the name"
+   },
+   {
+    "id": "c3",
+    "text": "a call with the wrong number of arguments is refused with a message that starts with the function name"
+   },
+   {
+    "id": "c4",
+    "text": "an argument of the wrong type (text where a number is wanted, a number where text is wanted) or a number that is not finite is refused with a message that starts with the function name"
+   },
+   {
+    "id": "c5",
+    "text": "every argument outside the domain of the function is refused with a message that starts with the function name, and the arguments at the largest and smallest sizes the function accepts give their values"
+   }
+  ],
+  "rest": "equality of the function with the reference application's own function of that name (its angle unit, rounding and error behaviour), its use in an attribute formula text, and how formulas are entered in its panel",
+  "notes": "P2 census92 2026-12-31: test extra::FamCensusNinetyTwoDcAtanTwo in dino8-kernel/tests/extra/fam_censusninetytwo_tests.cpp, tables from tools/xo/family_harness/gen_censusninetytwo.py (oracle: closed forms and math.* for the formula functions); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the formula function ATAN2 (two-argument inverse tangent in degrees, from -180 to 180 inclusive (-180 is reached for a negative x with a negative y so small that it underflows)), remainder in open row D8-SKETCHUP-SPLITB-5871"
+ },
+ {
+  "id": "D8-SKETCHUP-CENSUS-0441",
+  "split_id": "D8-SKETCHUP-SPLITB-5872",
+  "test": "extra::FamCensusNinetyTwoDcCos",
+  "program": "sketchup",
+  "op": "the formula function COS (cosine of an angle in degrees)",
+  "statement": "Dino 8 provides the formula function COS of its parametric-component formula language (cosine of an angle in degrees): the function is declared by name in any letter case, gives the closed-form value for every accepted argument list with angles in degrees, and refuses a wrong argument count, a wrong argument type, a non-finite number or an argument outside its domain with a message that starts with the function name.",
+  "corpus": "fam_censusninetytwo_tests.cpp: COS called with the oracle's value cases, spellings, wrong argument counts, wrong types and out-of-domain arguments",
+  "tolerance": {
+   "class": "ABSOLUTE_AND_RELATIVE",
+   "threshold": "1e-12 absolute plus 1e-12 relative on every numeric result (a 0.1 percent error in any term is caught); text results and refusal prefixes compared exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the function is declared in the formula language (listed with the other declared functions in name order, found in any letter case) and gives the value of its definition for each table case, angles in degrees, within one part in 1e12 of the independent value"
+   },
+   {
+    "id": "c2",
+    "text": "the same call written in lower, mixed and upper case gives the same value, and a name that is not declared (such as SINH or a name with a blank) is refused with a message that starts with the name"
+   },
+   {
+    "id": "c3",
+    "text": "a call with the wrong number of arguments is refused with a message that starts with the function name"
+   },
+   {
+    "id": "c4",
+    "text": "an argument of the wrong type (text where a number is wanted, a number where text is wanted) or a number that is not finite is refused with a message that starts with the function name"
+   },
+   {
+    "id": "c5",
+    "text": "every argument outside the domain of the function is refused with a message that starts with the function name, and the arguments at the largest and smallest sizes the function accepts give their values"
+   }
+  ],
+  "rest": "equality of the function with the reference application's own function of that name (its angle unit, rounding and error behaviour), its use in an attribute formula text, and how formulas are entered in its panel",
+  "notes": "P2 census92 2026-12-31: test extra::FamCensusNinetyTwoDcCos in dino8-kernel/tests/extra/fam_censusninetytwo_tests.cpp, tables from tools/xo/family_harness/gen_censusninetytwo.py (oracle: closed forms and math.* for the formula functions); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the formula function COS (cosine of an angle in degrees), remainder in open row D8-SKETCHUP-SPLITB-5872"
+ },
+ {
+  "id": "D8-SKETCHUP-CENSUS-0442",
+  "split_id": "D8-SKETCHUP-SPLITB-5873",
+  "test": "extra::FamCensusNinetyTwoDcDegrees",
+  "program": "sketchup",
+  "op": "the formula function DEGREES (radians to degrees)",
+  "statement": "Dino 8 provides the formula function DEGREES of its parametric-component formula language (radians to degrees): the function is declared by name in any letter case, gives the closed-form value for every accepted argument list with angles in degrees, and refuses a wrong argument count, a wrong argument type, a non-finite number or an argument outside its domain with a message that starts with the function name.",
+  "corpus": "fam_censusninetytwo_tests.cpp: DEGREES called with the oracle's value cases, spellings, wrong argument counts, wrong types and out-of-domain arguments",
+  "tolerance": {
+   "class": "ABSOLUTE_AND_RELATIVE",
+   "threshold": "1e-12 absolute plus 1e-12 relative on every numeric result (a 0.1 percent error in any term is caught); text results and refusal prefixes compared exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the function is declared in the formula language (listed with the other declared functions in name order, found in any letter case) and gives the value of its definition for each table case, angles in degrees, within one part in 1e12 of the independent value"
+   },
+   {
+    "id": "c2",
+    "text": "the same call written in lower, mixed and upper case gives the same value, and a name that is not declared (such as SINH or a name with a blank) is refused with a message that starts with the name"
+   },
+   {
+    "id": "c3",
+    "text": "a call with the wrong number of arguments is refused with a message that starts with the function name"
+   },
+   {
+    "id": "c4",
+    "text": "an argument of the wrong type (text where a number is wanted, a number where text is wanted) or a number that is not finite is refused with a message that starts with the function name"
+   },
+   {
+    "id": "c5",
+    "text": "every argument outside the domain of the function is refused with a message that starts with the function name, and the arguments at the largest and smallest sizes the function accepts give their values"
+   }
+  ],
+  "rest": "equality of the function with the reference application's own function of that name (its angle unit, rounding and error behaviour), its use in an attribute formula text, and how formulas are entered in its panel",
+  "notes": "P2 census92 2026-12-31: test extra::FamCensusNinetyTwoDcDegrees in dino8-kernel/tests/extra/fam_censusninetytwo_tests.cpp, tables from tools/xo/family_harness/gen_censusninetytwo.py (oracle: closed forms and math.* for the formula functions); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the formula function DEGREES (radians to degrees), remainder in open row D8-SKETCHUP-SPLITB-5873"
+ },
+ {
+  "id": "D8-SKETCHUP-CENSUS-0443",
+  "split_id": "D8-SKETCHUP-SPLITB-5874",
+  "test": "extra::FamCensusNinetyTwoDcLog",
+  "program": "sketchup",
+  "op": "the formula function LOG (natural logarithm of a number above 0)",
+  "statement": "Dino 8 provides the formula function LOG of its parametric-component formula language (natural logarithm of a number above 0): the function is declared by name in any letter case, gives the closed-form value for every accepted argument list with angles in degrees, and refuses a wrong argument count, a wrong argument type, a non-finite number or an argument outside its domain with a message that starts with the function name.",
+  "corpus": "fam_censusninetytwo_tests.cpp: LOG called with the oracle's value cases, spellings, wrong argument counts, wrong types and out-of-domain arguments",
+  "tolerance": {
+   "class": "ABSOLUTE_AND_RELATIVE",
+   "threshold": "1e-12 absolute plus 1e-12 relative on every numeric result (a 0.1 percent error in any term is caught); text results and refusal prefixes compared exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the function is declared in the formula language (listed with the other declared functions in name order, found in any letter case) and gives the value of its definition for each table case, angles in degrees, within one part in 1e12 of the independent value"
+   },
+   {
+    "id": "c2",
+    "text": "the same call written in lower, mixed and upper case gives the same value, and a name that is not declared (such as SINH or a name with a blank) is refused with a message that starts with the name"
+   },
+   {
+    "id": "c3",
+    "text": "a call with the wrong number of arguments is refused with a message that starts with the function name"
+   },
+   {
+    "id": "c4",
+    "text": "an argument of the wrong type (text where a number is wanted, a number where text is wanted) or a number that is not finite is refused with a message that starts with the function name"
+   },
+   {
+    "id": "c5",
+    "text": "every argument outside the domain of the function is refused with a message that starts with the function name, and the arguments at the largest and smallest sizes the function accepts give their values"
+   }
+  ],
+  "rest": "equality of the function with the reference application's own function of that name (its angle unit, rounding and error behaviour), its use in an attribute formula text, and how formulas are entered in its panel",
+  "notes": "P2 census92 2026-12-31: test extra::FamCensusNinetyTwoDcLog in dino8-kernel/tests/extra/fam_censusninetytwo_tests.cpp, tables from tools/xo/family_harness/gen_censusninetytwo.py (oracle: closed forms and math.* for the formula functions); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the formula function LOG (natural logarithm of a number above 0), remainder in open row D8-SKETCHUP-SPLITB-5874"
+ },
+ {
+  "id": "D8-SKETCHUP-CENSUS-0444",
+  "split_id": "D8-SKETCHUP-SPLITB-5875",
+  "test": "extra::FamCensusNinetyTwoDcMax",
+  "program": "sketchup",
+  "op": "the formula function MAX (largest of one or more numbers)",
+  "statement": "Dino 8 provides the formula function MAX of its parametric-component formula language (largest of one or more numbers): the function is declared by name in any letter case, gives the closed-form value for every accepted argument list with angles in degrees, and refuses a wrong argument count, a wrong argument type, a non-finite number or an argument outside its domain with a message that starts with the function name.",
+  "corpus": "fam_censusninetytwo_tests.cpp: MAX called with the oracle's value cases, spellings, wrong argument counts, wrong types and out-of-domain arguments",
+  "tolerance": {
+   "class": "ABSOLUTE_AND_RELATIVE",
+   "threshold": "1e-12 absolute plus 1e-12 relative on every numeric result (a 0.1 percent error in any term is caught); text results and refusal prefixes compared exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the function is declared in the formula language (listed with the other declared functions in name order, found in any letter case) and gives the value of its definition for each table case, angles in degrees, within one part in 1e12 of the independent value"
+   },
+   {
+    "id": "c2",
+    "text": "the same call written in lower, mixed and upper case gives the same value, and a name that is not declared (such as SINH or a name with a blank) is refused with a message that starts with the name"
+   },
+   {
+    "id": "c3",
+    "text": "a call with the wrong number of arguments is refused with a message that starts with the function name"
+   },
+   {
+    "id": "c4",
+    "text": "an argument of the wrong type (text where a number is wanted, a number where text is wanted) or a number that is not finite is refused with a message that starts with the function name"
+   },
+   {
+    "id": "c5",
+    "text": "every argument outside the domain of the function is refused with a message that starts with the function name, and the arguments at the largest and smallest sizes the function accepts give their values"
+   }
+  ],
+  "rest": "equality of the function with the reference application's own function of that name (its angle unit, rounding and error behaviour), its use in an attribute formula text, and how formulas are entered in its panel",
+  "notes": "P2 census92 2026-12-31: test extra::FamCensusNinetyTwoDcMax in dino8-kernel/tests/extra/fam_censusninetytwo_tests.cpp, tables from tools/xo/family_harness/gen_censusninetytwo.py (oracle: closed forms and math.* for the formula functions); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the formula function MAX (largest of one or more numbers), remainder in open row D8-SKETCHUP-SPLITB-5875"
+ },
+ {
+  "id": "D8-SKETCHUP-CENSUS-0445",
+  "split_id": "D8-SKETCHUP-SPLITB-5876",
+  "test": "extra::FamCensusNinetyTwoDcMin",
+  "program": "sketchup",
+  "op": "the formula function MIN (smallest of one or more numbers)",
+  "statement": "Dino 8 provides the formula function MIN of its parametric-component formula language (smallest of one or more numbers): the function is declared by name in any letter case, gives the closed-form value for every accepted argument list with angles in degrees, and refuses a wrong argument count, a wrong argument type, a non-finite number or an argument outside its domain with a message that starts with the function name.",
+  "corpus": "fam_censusninetytwo_tests.cpp: MIN called with the oracle's value cases, spellings, wrong argument counts, wrong types and out-of-domain arguments",
+  "tolerance": {
+   "class": "ABSOLUTE_AND_RELATIVE",
+   "threshold": "1e-12 absolute plus 1e-12 relative on every numeric result (a 0.1 percent error in any term is caught); text results and refusal prefixes compared exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the function is declared in the formula language (listed with the other declared functions in name order, found in any letter case) and gives the value of its definition for each table case, angles in degrees, within one part in 1e12 of the independent value"
+   },
+   {
+    "id": "c2",
+    "text": "the same call written in lower, mixed and upper case gives the same value, and a name that is not declared (such as SINH or a name with a blank) is refused with a message that starts with the name"
+   },
+   {
+    "id": "c3",
+    "text": "a call with the wrong number of arguments is refused with a message that starts with the function name"
+   },
+   {
+    "id": "c4",
+    "text": "an argument of the wrong type (text where a number is wanted, a number where text is wanted) or a number that is not finite is refused with a message that starts with the function name"
+   },
+   {
+    "id": "c5",
+    "text": "every argument outside the domain of the function is refused with a message that starts with the function name, and the arguments at the largest and smallest sizes the function accepts give their values"
+   }
+  ],
+  "rest": "equality of the function with the reference application's own function of that name (its angle unit, rounding and error behaviour), its use in an attribute formula text, and how formulas are entered in its panel",
+  "notes": "P2 census92 2026-12-31: test extra::FamCensusNinetyTwoDcMin in dino8-kernel/tests/extra/fam_censusninetytwo_tests.cpp, tables from tools/xo/family_harness/gen_censusninetytwo.py (oracle: closed forms and math.* for the formula functions); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the formula function MIN (smallest of one or more numbers), remainder in open row D8-SKETCHUP-SPLITB-5876"
+ },
+ {
+  "id": "D8-SKETCHUP-CENSUS-0446",
+  "split_id": "D8-SKETCHUP-SPLITB-5877",
+  "test": "extra::FamCensusNinetyTwoDcRadians",
+  "program": "sketchup",
+  "op": "the formula function RADIANS (degrees to radians)",
+  "statement": "Dino 8 provides the formula function RADIANS of its parametric-component formula language (degrees to radians): the function is declared by name in any letter case, gives the closed-form value for every accepted argument list with angles in degrees, and refuses a wrong argument count, a wrong argument type, a non-finite number or an argument outside its domain with a message that starts with the function name.",
+  "corpus": "fam_censusninetytwo_tests.cpp: RADIANS called with the oracle's value cases, spellings, wrong argument counts, wrong types and out-of-domain arguments",
+  "tolerance": {
+   "class": "ABSOLUTE_AND_RELATIVE",
+   "threshold": "1e-12 absolute plus 1e-12 relative on every numeric result (a 0.1 percent error in any term is caught); text results and refusal prefixes compared exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the function is declared in the formula language (listed with the other declared functions in name order, found in any letter case) and gives the value of its definition for each table case, angles in degrees, within one part in 1e12 of the independent value"
+   },
+   {
+    "id": "c2",
+    "text": "the same call written in lower, mixed and upper case gives the same value, and a name that is not declared (such as SINH or a name with a blank) is refused with a message that starts with the name"
+   },
+   {
+    "id": "c3",
+    "text": "a call with the wrong number of arguments is refused with a message that starts with the function name"
+   },
+   {
+    "id": "c4",
+    "text": "an argument of the wrong type (text where a number is wanted, a number where text is wanted) or a number that is not finite is refused with a message that starts with the function name"
+   },
+   {
+    "id": "c5",
+    "text": "every argument outside the domain of the function is refused with a message that starts with the function name, and the arguments at the largest and smallest sizes the function accepts give their values"
+   }
+  ],
+  "rest": "equality of the function with the reference application's own function of that name (its angle unit, rounding and error behaviour), its use in an attribute formula text, and how formulas are entered in its panel",
+  "notes": "P2 census92 2026-12-31: test extra::FamCensusNinetyTwoDcRadians in dino8-kernel/tests/extra/fam_censusninetytwo_tests.cpp, tables from tools/xo/family_harness/gen_censusninetytwo.py (oracle: closed forms and math.* for the formula functions); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the formula function RADIANS (degrees to radians), remainder in open row D8-SKETCHUP-SPLITB-5877"
+ },
+ {
+  "id": "D8-SKETCHUP-CENSUS-0447",
+  "split_id": "D8-SKETCHUP-SPLITB-5878",
+  "test": "extra::FamCensusNinetyTwoDcRight",
+  "program": "sketchup",
+  "op": "the formula function RIGHT (the last characters of ASCII text)",
+  "statement": "Dino 8 provides the formula function RIGHT of its parametric-component formula language (the last characters of ASCII text): the function is declared by name in any letter case, gives the closed-form value for every accepted argument list with angles in degrees, and refuses a wrong argument count, a wrong argument type, a non-finite number or an argument outside its domain with a message that starts with the function name.",
+  "corpus": "fam_censusninetytwo_tests.cpp: RIGHT called with the oracle's value cases, spellings, wrong argument counts, wrong types and out-of-domain arguments",
+  "tolerance": {
+   "class": "ABSOLUTE_AND_RELATIVE",
+   "threshold": "1e-12 absolute plus 1e-12 relative on every numeric result (a 0.1 percent error in any term is caught); text results and refusal prefixes compared exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the function is declared in the formula language (listed with the other declared functions in name order, found in any letter case) and gives the value of its definition for each table case, angles in degrees, within one part in 1e12 of the independent value"
+   },
+   {
+    "id": "c2",
+    "text": "the same call written in lower, mixed and upper case gives the same value, and a name that is not declared (such as SINH or a name with a blank) is refused with a message that starts with the name"
+   },
+   {
+    "id": "c3",
+    "text": "a call with the wrong number of arguments is refused with a message that starts with the function name"
+   },
+   {
+    "id": "c4",
+    "text": "an argument of the wrong type (text where a number is wanted, a number where text is wanted) or a number that is not finite is refused with a message that starts with the function name"
+   },
+   {
+    "id": "c5",
+    "text": "every argument outside the domain of the function is refused with a message that starts with the function name, and the arguments at the largest and smallest sizes the function accepts give their values"
+   }
+  ],
+  "rest": "equality of the function with the reference application's own function of that name (its angle unit, rounding and error behaviour), its use in an attribute formula text, and how formulas are entered in its panel",
+  "notes": "P2 census92 2026-12-31: test extra::FamCensusNinetyTwoDcRight in dino8-kernel/tests/extra/fam_censusninetytwo_tests.cpp, tables from tools/xo/family_harness/gen_censusninetytwo.py (oracle: closed forms and math.* for the formula functions); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the formula function RIGHT (the last characters of ASCII text), remainder in open row D8-SKETCHUP-SPLITB-5878"
+ },
+ {
+  "id": "D8-SKETCHUP-CENSUS-0448",
+  "split_id": "D8-SKETCHUP-SPLITB-5879",
+  "test": "extra::FamCensusNinetyTwoDcSin",
+  "program": "sketchup",
+  "op": "the formula function SIN (sine of an angle in degrees)",
+  "statement": "Dino 8 provides the formula function SIN of its parametric-component formula language (sine of an angle in degrees): the function is declared by name in any letter case, gives the closed-form value for every accepted argument list with angles in degrees, and refuses a wrong argument count, a wrong argument type, a non-finite number or an argument outside its domain with a message that starts with the function name.",
+  "corpus": "fam_censusninetytwo_tests.cpp: SIN called with the oracle's value cases, spellings, wrong argument counts, wrong types and out-of-domain arguments",
+  "tolerance": {
+   "class": "ABSOLUTE_AND_RELATIVE",
+   "threshold": "1e-12 absolute plus 1e-12 relative on every numeric result (a 0.1 percent error in any term is caught); text results and refusal prefixes compared exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the function is declared in the formula language (listed with the other declared functions in name order, found in any letter case) and gives the value of its definition for each table case, angles in degrees, within one part in 1e12 of the independent value"
+   },
+   {
+    "id": "c2",
+    "text": "the same call written in lower, mixed and upper case gives the same value, and a name that is not declared (such as SINH or a name with a blank) is refused with a message that starts with the name"
+   },
+   {
+    "id": "c3",
+    "text": "a call with the wrong number of arguments is refused with a message that starts with the function name"
+   },
+   {
+    "id": "c4",
+    "text": "an argument of the wrong type (text where a number is wanted, a number where text is wanted) or a number that is not finite is refused with a message that starts with the function name"
+   },
+   {
+    "id": "c5",
+    "text": "every argument outside the domain of the function is refused with a message that starts with the function name, and the arguments at the largest and smallest sizes the function accepts give their values"
+   }
+  ],
+  "rest": "equality of the function with the reference application's own function of that name (its angle unit, rounding and error behaviour), its use in an attribute formula text, and how formulas are entered in its panel",
+  "notes": "P2 census92 2026-12-31: test extra::FamCensusNinetyTwoDcSin in dino8-kernel/tests/extra/fam_censusninetytwo_tests.cpp, tables from tools/xo/family_harness/gen_censusninetytwo.py (oracle: closed forms and math.* for the formula functions); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the formula function SIN (sine of an angle in degrees), remainder in open row D8-SKETCHUP-SPLITB-5879"
+ },
+ {
+  "id": "D8-SKETCHUP-CENSUS-0449",
+  "split_id": "D8-SKETCHUP-SPLITB-5880",
+  "test": "extra::FamCensusNinetyTwoDcTan",
+  "program": "sketchup",
+  "op": "the formula function TAN (tangent of an angle in degrees, refused at odd multiples of 90)",
+  "statement": "Dino 8 provides the formula function TAN of its parametric-component formula language (tangent of an angle in degrees, refused at odd multiples of 90): the function is declared by name in any letter case, gives the closed-form value for every accepted argument list with angles in degrees, and refuses a wrong argument count, a wrong argument type, a non-finite number or an argument outside its domain with a message that starts with the function name.",
+  "corpus": "fam_censusninetytwo_tests.cpp: TAN called with the oracle's value cases, spellings, wrong argument counts, wrong types and out-of-domain arguments",
+  "tolerance": {
+   "class": "ABSOLUTE_AND_RELATIVE",
+   "threshold": "1e-12 absolute plus 1e-12 relative on every numeric result (a 0.1 percent error in any term is caught); text results and refusal prefixes compared exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the function is declared in the formula language (listed with the other declared functions in name order, found in any letter case) and gives the value of its definition for each table case, angles in degrees, within one part in 1e12 of the independent value"
+   },
+   {
+    "id": "c2",
+    "text": "the same call written in lower, mixed and upper case gives the same value, and a name that is not declared (such as SINH or a name with a blank) is refused with a message that starts with the name"
+   },
+   {
+    "id": "c3",
+    "text": "a call with the wrong number of arguments is refused with a message that starts with the function name"
+   },
+   {
+    "id": "c4",
+    "text": "an argument of the wrong type (text where a number is wanted, a number where text is wanted) or a number that is not finite is refused with a message that starts with the function name"
+   },
+   {
+    "id": "c5",
+    "text": "every argument outside the domain of the function is refused with a message that starts with the function name, and the arguments at the largest and smallest sizes the function accepts give their values"
+   }
+  ],
+  "rest": "equality of the function with the reference application's own function of that name (its angle unit, rounding and error behaviour), its use in an attribute formula text, and how formulas are entered in its panel",
+  "notes": "P2 census92 2026-12-31: test extra::FamCensusNinetyTwoDcTan in dino8-kernel/tests/extra/fam_censusninetytwo_tests.cpp, tables from tools/xo/family_harness/gen_censusninetytwo.py (oracle: closed forms and math.* for the formula functions); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the formula function TAN (tangent of an angle in degrees, refused at odd multiples of 90), remainder in open row D8-SKETCHUP-SPLITB-5880"
+ },
+ {
+  "id": "D8-SKETCHUP-CENSUS-0450",
+  "split_id": "D8-SKETCHUP-SPLITB-5881",
+  "test": "extra::FamCensusNinetyTwoDcTrunc",
+  "program": "sketchup",
+  "op": "the formula function TRUNC (the whole part of a number, cut towards zero)",
+  "statement": "Dino 8 provides the formula function TRUNC of its parametric-component formula language (the whole part of a number, cut towards zero): the function is declared by name in any letter case, gives the closed-form value for every accepted argument list with angles in degrees, and refuses a wrong argument count, a wrong argument type, a non-finite number or an argument outside its domain with a message that starts with the function name.",
+  "corpus": "fam_censusninetytwo_tests.cpp: TRUNC called with the oracle's value cases, spellings, wrong argument counts, wrong types and out-of-domain arguments",
+  "tolerance": {
+   "class": "ABSOLUTE_AND_RELATIVE",
+   "threshold": "1e-12 absolute plus 1e-12 relative on every numeric result (a 0.1 percent error in any term is caught); text results and refusal prefixes compared exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the function is declared in the formula language (listed with the other declared functions in name order, found in any letter case) and gives the value of its definition for each table case, angles in degrees, within one part in 1e12 of the independent value"
+   },
+   {
+    "id": "c2",
+    "text": "the same call written in lower, mixed and upper case gives the same value, and a name that is not declared (such as SINH or a name with a blank) is refused with a message that starts with the name"
+   },
+   {
+    "id": "c3",
+    "text": "a call with the wrong number of arguments is refused with a message that starts with the function name"
+   },
+   {
+    "id": "c4",
+    "text": "an argument of the wrong type (text where a number is wanted, a number where text is wanted) or a number that is not finite is refused with a message that starts with the function name"
+   },
+   {
+    "id": "c5",
+    "text": "every argument outside the domain of the function is refused with a message that starts with the function name, and the arguments at the largest and smallest sizes the function accepts give their values"
+   }
+  ],
+  "rest": "equality of the function with the reference application's own function of that name (its angle unit, rounding and error behaviour), its use in an attribute formula text, and how formulas are entered in its panel",
+  "notes": "P2 census92 2026-12-31: test extra::FamCensusNinetyTwoDcTrunc in dino8-kernel/tests/extra/fam_censusninetytwo_tests.cpp, tables from tools/xo/family_harness/gen_censusninetytwo.py (oracle: closed forms and math.* for the formula functions); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the formula function TRUNC (the whole part of a number, cut towards zero), remainder in open row D8-SKETCHUP-SPLITB-5881"
+ },
+ {
+  "id": "D8-SKETCHUP-CENSUS-0123",
+  "split_id": "D8-SKETCHUP-SPLITB-5882",
+  "test": "extra::FamCensusNinetyTwoFlipGroupRed",
+  "program": "sketchup",
+  "op": "the instance-model command flip_group along red",
+  "statement": "Dino 8 provides Flip Along Group's Red along the red axis of a group in its instance model (command flip_group <id> red): the x vector of the node's placement is negated, the origin and the other two axes stay, the local points stay, so the geometry is mirrored in the plane of the other two axes; a node of the other kind, an unknown axis, a locked node and a wrong argument list are refused with a message that starts with the command name and change nothing; the change is one undo step and the model text round trips.",
+  "corpus": "fam_censusninetytwo_tests.cpp: flip_group along red run in effect, refusal and undo scripts on a model whose expected text comes from the oracle's exact-fraction reference model",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "replies and the whole model text compared byte for byte; reals are printed with nine significant digits and values below 5e-10 as 0"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "each effect script, run on a fresh model, gives for every step the declared reply and the exact model text (all nodes, flags, placements, local points and the edit context) of the independent reference model"
+   },
+   {
+    "id": "c2",
+    "text": "each refusal script ends in a refused command whose message starts with the command name, and the model text, the undo list and the redo list are exactly as before that command"
+   },
+   {
+    "id": "c3",
+    "text": "undo restores the model text of before the recorded command, redo applies it again, view commands add no undo entry, and a refused undo or redo changes nothing"
+   },
+   {
+    "id": "c4",
+    "text": "the model text written after each step of the effect scripts loads into a fresh model that writes the same text back, and holds the same edit context"
+   },
+   {
+    "id": "c5",
+    "text": "text that is not a model text (a missing field, a bad number, a bad id, a point with two numbers) is refused by load and leaves the model it was offered to unchanged"
+   }
+  ],
+  "rest": "the reference application's own definition of this flip (its context menu, the mirror of its internal geometry, and equality of the result with it), the live preview and the interactive axis choice, and flipping several nodes at once",
+  "notes": "P2 census92 2026-12-31: test extra::FamCensusNinetyTwoFlipGroupRed in dino8-kernel/tests/extra/fam_censusninetytwo_tests.cpp, tables from tools/xo/family_harness/gen_censusninetytwo.py (oracle: a separate exact-fraction Python model of the instance tree); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the instance-model command flip_group along red, remainder in open row D8-SKETCHUP-SPLITB-5882"
+ },
+ {
+  "id": "D8-SKETCHUP-CENSUS-0124",
+  "split_id": "D8-SKETCHUP-SPLITB-5883",
+  "test": "extra::FamCensusNinetyTwoFlipGroupGreen",
+  "program": "sketchup",
+  "op": "the instance-model command flip_group along green",
+  "statement": "Dino 8 provides Flip Along Group's Green along the green axis of a group in its instance model (command flip_group <id> green): the y vector of the node's placement is negated, the origin and the other two axes stay, the local points stay, so the geometry is mirrored in the plane of the other two axes; a node of the other kind, an unknown axis, a locked node and a wrong argument list are refused with a message that starts with the command name and change nothing; the change is one undo step and the model text round trips.",
+  "corpus": "fam_censusninetytwo_tests.cpp: flip_group along green run in effect, refusal and undo scripts on a model whose expected text comes from the oracle's exact-fraction reference model",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "replies and the whole model text compared byte for byte; reals are printed with nine significant digits and values below 5e-10 as 0"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "each effect script, run on a fresh model, gives for every step the declared reply and the exact model text (all nodes, flags, placements, local points and the edit context) of the independent reference model"
+   },
+   {
+    "id": "c2",
+    "text": "each refusal script ends in a refused command whose message starts with the command name, and the model text, the undo list and the redo list are exactly as before that command"
+   },
+   {
+    "id": "c3",
+    "text": "undo restores the model text of before the recorded command, redo applies it again, view commands add no undo entry, and a refused undo or redo changes nothing"
+   },
+   {
+    "id": "c4",
+    "text": "the model text written after each step of the effect scripts loads into a fresh model that writes the same text back, and holds the same edit context"
+   },
+   {
+    "id": "c5",
+    "text": "text that is not a model text (a missing field, a bad number, a bad id, a point with two numbers) is refused by load and leaves the model it was offered to unchanged"
+   }
+  ],
+  "rest": "the reference application's own definition of this flip (its context menu, the mirror of its internal geometry, and equality of the result with it), the live preview and the interactive axis choice, and flipping several nodes at once",
+  "notes": "P2 census92 2026-12-31: test extra::FamCensusNinetyTwoFlipGroupGreen in dino8-kernel/tests/extra/fam_censusninetytwo_tests.cpp, tables from tools/xo/family_harness/gen_censusninetytwo.py (oracle: a separate exact-fraction Python model of the instance tree); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the instance-model command flip_group along green, remainder in open row D8-SKETCHUP-SPLITB-5883"
+ },
+ {
+  "id": "D8-SKETCHUP-CENSUS-0125",
+  "split_id": "D8-SKETCHUP-SPLITB-5884",
+  "test": "extra::FamCensusNinetyTwoFlipGroupBlue",
+  "program": "sketchup",
+  "op": "the instance-model command flip_group along blue",
+  "statement": "Dino 8 provides Flip Along Group's Blue along the blue axis of a group in its instance model (command flip_group <id> blue): the z vector of the node's placement is negated, the origin and the other two axes stay, the local points stay, so the geometry is mirrored in the plane of the other two axes; a node of the other kind, an unknown axis, a locked node and a wrong argument list are refused with a message that starts with the command name and change nothing; the change is one undo step and the model text round trips.",
+  "corpus": "fam_censusninetytwo_tests.cpp: flip_group along blue run in effect, refusal and undo scripts on a model whose expected text comes from the oracle's exact-fraction reference model",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "replies and the whole model text compared byte for byte; reals are printed with nine significant digits and values below 5e-10 as 0"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "each effect script, run on a fresh model, gives for every step the declared reply and the exact model text (all nodes, flags, placements, local points and the edit context) of the independent reference model"
+   },
+   {
+    "id": "c2",
+    "text": "each refusal script ends in a refused command whose message starts with the command name, and the model text, the undo list and the redo list are exactly as before that command"
+   },
+   {
+    "id": "c3",
+    "text": "undo restores the model text of before the recorded command, redo applies it again, view commands add no undo entry, and a refused undo or redo changes nothing"
+   },
+   {
+    "id": "c4",
+    "text": "the model text written after each step of the effect scripts loads into a fresh model that writes the same text back, and holds the same edit context"
+   },
+   {
+    "id": "c5",
+    "text": "text that is not a model text (a missing field, a bad number, a bad id, a point with two numbers) is refused by load and leaves the model it was offered to unchanged"
+   }
+  ],
+  "rest": "the reference application's own definition of this flip (its context menu, the mirror of its internal geometry, and equality of the result with it), the live preview and the interactive axis choice, and flipping several nodes at once",
+  "notes": "P2 census92 2026-12-31: test extra::FamCensusNinetyTwoFlipGroupBlue in dino8-kernel/tests/extra/fam_censusninetytwo_tests.cpp, tables from tools/xo/family_harness/gen_censusninetytwo.py (oracle: a separate exact-fraction Python model of the instance tree); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the instance-model command flip_group along blue, remainder in open row D8-SKETCHUP-SPLITB-5884"
+ },
+ {
+  "id": "D8-SKETCHUP-CENSUS-0126",
+  "split_id": "D8-SKETCHUP-SPLITB-5885",
+  "test": "extra::FamCensusNinetyTwoFlipComponentRed",
+  "program": "sketchup",
+  "op": "the instance-model command flip_component along red",
+  "statement": "Dino 8 provides Flip Along Component's Red along the red axis of a component in its instance model (command flip_component <id> red): the x vector of the node's placement is negated, the origin and the other two axes stay, the local points stay, so the geometry is mirrored in the plane of the other two axes; a node of the other kind, an unknown axis, a locked node and a wrong argument list are refused with a message that starts with the command name and change nothing; the change is one undo step and the model text round trips.",
+  "corpus": "fam_censusninetytwo_tests.cpp: flip_component along red run in effect, refusal and undo scripts on a model whose expected text comes from the oracle's exact-fraction reference model",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "replies and the whole model text compared byte for byte; reals are printed with nine significant digits and values below 5e-10 as 0"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "each effect script, run on a fresh model, gives for every step the declared reply and the exact model text (all nodes, flags, placements, local points and the edit context) of the independent reference model"
+   },
+   {
+    "id": "c2",
+    "text": "each refusal script ends in a refused command whose message starts with the command name, and the model text, the undo list and the redo list are exactly as before that command"
+   },
+   {
+    "id": "c3",
+    "text": "undo restores the model text of before the recorded command, redo applies it again, view commands add no undo entry, and a refused undo or redo changes nothing"
+   },
+   {
+    "id": "c4",
+    "text": "the model text written after each step of the effect scripts loads into a fresh model that writes the same text back, and holds the same edit context"
+   },
+   {
+    "id": "c5",
+    "text": "text that is not a model text (a missing field, a bad number, a bad id, a point with two numbers) is refused by load and leaves the model it was offered to unchanged"
+   }
+  ],
+  "rest": "the reference application's own definition of this flip (its context menu, the mirror of its internal geometry, and equality of the result with it), the live preview and the interactive axis choice, and flipping several nodes at once",
+  "notes": "P2 census92 2026-12-31: test extra::FamCensusNinetyTwoFlipComponentRed in dino8-kernel/tests/extra/fam_censusninetytwo_tests.cpp, tables from tools/xo/family_harness/gen_censusninetytwo.py (oracle: a separate exact-fraction Python model of the instance tree); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the instance-model command flip_component along red, remainder in open row D8-SKETCHUP-SPLITB-5885"
+ },
+ {
+  "id": "D8-SKETCHUP-CENSUS-0127",
+  "split_id": "D8-SKETCHUP-SPLITB-5886",
+  "test": "extra::FamCensusNinetyTwoFlipComponentGreen",
+  "program": "sketchup",
+  "op": "the instance-model command flip_component along green",
+  "statement": "Dino 8 provides Flip Along Component's Green along the green axis of a component in its instance model (command flip_component <id> green): the y vector of the node's placement is negated, the origin and the other two axes stay, the local points stay, so the geometry is mirrored in the plane of the other two axes; a node of the other kind, an unknown axis, a locked node and a wrong argument list are refused with a message that starts with the command name and change nothing; the change is one undo step and the model text round trips.",
+  "corpus": "fam_censusninetytwo_tests.cpp: flip_component along green run in effect, refusal and undo scripts on a model whose expected text comes from the oracle's exact-fraction reference model",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "replies and the whole model text compared byte for byte; reals are printed with nine significant digits and values below 5e-10 as 0"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "each effect script, run on a fresh model, gives for every step the declared reply and the exact model text (all nodes, flags, placements, local points and the edit context) of the independent reference model"
+   },
+   {
+    "id": "c2",
+    "text": "each refusal script ends in a refused command whose message starts with the command name, and the model text, the undo list and the redo list are exactly as before that command"
+   },
+   {
+    "id": "c3",
+    "text": "undo restores the model text of before the recorded command, redo applies it again, view commands add no undo entry, and a refused undo or redo changes nothing"
+   },
+   {
+    "id": "c4",
+    "text": "the model text written after each step of the effect scripts loads into a fresh model that writes the same text back, and holds the same edit context"
+   },
+   {
+    "id": "c5",
+    "text": "text that is not a model text (a missing field, a bad number, a bad id, a point with two numbers) is refused by load and leaves the model it was offered to unchanged"
+   }
+  ],
+  "rest": "the reference application's own definition of this flip (its context menu, the mirror of its internal geometry, and equality of the result with it), the live preview and the interactive axis choice, and flipping several nodes at once",
+  "notes": "P2 census92 2026-12-31: test extra::FamCensusNinetyTwoFlipComponentGreen in dino8-kernel/tests/extra/fam_censusninetytwo_tests.cpp, tables from tools/xo/family_harness/gen_censusninetytwo.py (oracle: a separate exact-fraction Python model of the instance tree); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the instance-model command flip_component along green, remainder in open row D8-SKETCHUP-SPLITB-5886"
+ },
+ {
+  "id": "D8-SKETCHUP-CENSUS-0128",
+  "split_id": "D8-SKETCHUP-SPLITB-5887",
+  "test": "extra::FamCensusNinetyTwoFlipComponentBlue",
+  "program": "sketchup",
+  "op": "the instance-model command flip_component along blue",
+  "statement": "Dino 8 provides Flip Along Component's Blue along the blue axis of a component in its instance model (command flip_component <id> blue): the z vector of the node's placement is negated, the origin and the other two axes stay, the local points stay, so the geometry is mirrored in the plane of the other two axes; a node of the other kind, an unknown axis, a locked node and a wrong argument list are refused with a message that starts with the command name and change nothing; the change is one undo step and the model text round trips.",
+  "corpus": "fam_censusninetytwo_tests.cpp: flip_component along blue run in effect, refusal and undo scripts on a model whose expected text comes from the oracle's exact-fraction reference model",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "replies and the whole model text compared byte for byte; reals are printed with nine significant digits and values below 5e-10 as 0"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "each effect script, run on a fresh model, gives for every step the declared reply and the exact model text (all nodes, flags, placements, local points and the edit context) of the independent reference model"
+   },
+   {
+    "id": "c2",
+    "text": "each refusal script ends in a refused command whose message starts with the command name, and the model text, the undo list and the redo list are exactly as before that command"
+   },
+   {
+    "id": "c3",
+    "text": "undo restores the model text of before the recorded command, redo applies it again, view commands add no undo entry, and a refused undo or redo changes nothing"
+   },
+   {
+    "id": "c4",
+    "text": "the model text written after each step of the effect scripts loads into a fresh model that writes the same text back, and holds the same edit context"
+   },
+   {
+    "id": "c5",
+    "text": "text that is not a model text (a missing field, a bad number, a bad id, a point with two numbers) is refused by load and leaves the model it was offered to unchanged"
+   }
+  ],
+  "rest": "the reference application's own definition of this flip (its context menu, the mirror of its internal geometry, and equality of the result with it), the live preview and the interactive axis choice, and flipping several nodes at once",
+  "notes": "P2 census92 2026-12-31: test extra::FamCensusNinetyTwoFlipComponentBlue in dino8-kernel/tests/extra/fam_censusninetytwo_tests.cpp, tables from tools/xo/family_harness/gen_censusninetytwo.py (oracle: a separate exact-fraction Python model of the instance tree); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the instance-model command flip_component along blue, remainder in open row D8-SKETCHUP-SPLITB-5887"
+ },
+ {
+  "id": "D8-SKETCHUP-CENSUS-0132",
+  "split_id": "D8-SKETCHUP-SPLITB-5888",
+  "test": "extra::FamCensusNinetyTwoEditComponent",
+  "program": "sketchup",
+  "op": "the instance-model command edit_component",
+  "statement": "Dino 8 provides Edit Component as the command edit_component <id> of its instance model: it enters a component that is directly inside the current edit context (a top-level component when none is open); a group, an edge, a locked node, a node deeper in the tree and a bad argument list are refused with a message that starts with the command name and change nothing; entering is a view change that adds no undo step and the edit context is part of the saved model text.",
+  "corpus": "fam_censusninetytwo_tests.cpp: edit_component run in effect, refusal and undo scripts on a model whose expected text comes from the oracle's exact-fraction reference model",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "replies and the whole model text compared byte for byte; reals are printed with nine significant digits and values below 5e-10 as 0"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "each effect script, run on a fresh model, gives for every step the declared reply and the exact model text (all nodes, flags, placements, local points and the edit context) of the independent reference model"
+   },
+   {
+    "id": "c2",
+    "text": "each refusal script ends in a refused command whose message starts with the command name, and the model text, the undo list and the redo list are exactly as before that command"
+   },
+   {
+    "id": "c3",
+    "text": "undo restores the model text of before the recorded command, redo applies it again, view commands add no undo entry, and a refused undo or redo changes nothing"
+   },
+   {
+    "id": "c4",
+    "text": "the model text written after each step of the effect scripts loads into a fresh model that writes the same text back, and holds the same edit context"
+   },
+   {
+    "id": "c5",
+    "text": "text that is not a model text (a missing field, a bad number, a bad id, a point with two numbers) is refused by load and leaves the model it was offered to unchanged"
+   }
+  ],
+  "rest": "what entering a component does in the application (dimming, selection, the nested editing display) and its own panel and double-click entry",
+  "notes": "P2 census92 2026-12-31: test extra::FamCensusNinetyTwoEditComponent in dino8-kernel/tests/extra/fam_censusninetytwo_tests.cpp, tables from tools/xo/family_harness/gen_censusninetytwo.py (oracle: a separate exact-fraction Python model of the instance tree); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the instance-model command edit_component, remainder in open row D8-SKETCHUP-SPLITB-5888"
+ },
+ {
+  "id": "D8-SKETCHUP-CENSUS-0029",
+  "split_id": "D8-SKETCHUP-SPLITB-5889",
+  "test": "extra::FamCensusNinetyTwoCloseContext",
+  "program": "sketchup",
+  "op": "the instance-model command close",
+  "statement": "Dino 8 provides Close Group/Component as the command close of its instance model: it leaves the innermost open edit context (the context list loses its last entry, one level per call, the outer levels stay open and can be left by further calls), is refused with a message that starts with the command name when nothing is open or an argument is given, adds no undo step and leaves the model nodes and the undo and redo lists unchanged.",
+  "corpus": "fam_censusninetytwo_tests.cpp: close run in effect, refusal and undo scripts on a model whose expected text comes from the oracle's exact-fraction reference model",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "replies and the whole model text compared byte for byte; reals are printed with nine significant digits and values below 5e-10 as 0"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "each effect script, run on a fresh model, gives for every step the declared reply and the exact model text (all nodes, flags, placements, local points and the edit context) of the independent reference model"
+   },
+   {
+    "id": "c2",
+    "text": "each refusal script ends in a refused command whose message starts with the command name, and the model text, the undo list and the redo list are exactly as before that command"
+   },
+   {
+    "id": "c3",
+    "text": "undo restores the model text of before the recorded command, redo applies it again, view commands add no undo entry, and a refused undo or redo changes nothing"
+   },
+   {
+    "id": "c4",
+    "text": "the model text written after each step of the effect scripts loads into a fresh model that writes the same text back, and holds the same edit context"
+   },
+   {
+    "id": "c5",
+    "text": "text that is not a model text (a missing field, a bad number, a bad id, a point with two numbers) is refused by load and leaves the model it was offered to unchanged"
+   }
+  ],
+  "rest": "the exit by clicking outside the edit area, the escape key, and what the application shows after leaving",
+  "notes": "P2 census92 2026-12-31: test extra::FamCensusNinetyTwoCloseContext in dino8-kernel/tests/extra/fam_censusninetytwo_tests.cpp, tables from tools/xo/family_harness/gen_censusninetytwo.py (oracle: a separate exact-fraction Python model of the instance tree); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the instance-model command close, remainder in open row D8-SKETCHUP-SPLITB-5889"
+ },
+ {
+  "id": "D8-SKETCHUP-CENSUS-0133",
+  "split_id": "D8-SKETCHUP-SPLITB-5890",
+  "test": "extra::FamCensusNinetyTwoChangeAxes",
+  "program": "sketchup",
+  "op": "the instance-model command change_axes",
+  "statement": "Dino 8 provides Change Axes as the command change_axes <id> <x> <y> <z> of its instance model: it moves the origin of a group or component to the given point and shifts every local point by the inverse of the node's axes applied to the old minus new origin, so the points keep their place in the parent space; flat axes, an edge or face, a locked node, a bad or oversized number and a wrong argument list are refused with a message that starts with the command name and change nothing; one undo step.",
+  "corpus": "fam_censusninetytwo_tests.cpp: change_axes run in effect, refusal and undo scripts on a model whose expected text comes from the oracle's exact-fraction reference model",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "replies and the whole model text compared byte for byte; reals are printed with nine significant digits and values below 5e-10 as 0"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "each effect script, run on a fresh model, gives for every step the declared reply and the exact model text (all nodes, flags, placements, local points and the edit context) of the independent reference model"
+   },
+   {
+    "id": "c2",
+    "text": "each refusal script ends in a refused command whose message starts with the command name, and the model text, the undo list and the redo list are exactly as before that command"
+   },
+   {
+    "id": "c3",
+    "text": "undo restores the model text of before the recorded command, redo applies it again, view commands add no undo entry, and a refused undo or redo changes nothing"
+   },
+   {
+    "id": "c4",
+    "text": "the model text written after each step of the effect scripts loads into a fresh model that writes the same text back, and holds the same edit context"
+   },
+   {
+    "id": "c5",
+    "text": "text that is not a model text (a missing field, a bad number, a bad id, a point with two numbers) is refused by load and leaves the model it was offered to unchanged"
+   }
+  ],
+  "rest": "the interactive axes tool with its placement and orientation steps, rotating or scaling the axes (only the origin moves here) and the reference application's own result for the same change",
+  "notes": "P2 census92 2026-12-31: test extra::FamCensusNinetyTwoChangeAxes in dino8-kernel/tests/extra/fam_censusninetytwo_tests.cpp, tables from tools/xo/family_harness/gen_censusninetytwo.py (oracle: a separate exact-fraction Python model of the instance tree); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the instance-model command change_axes, remainder in open row D8-SKETCHUP-SPLITB-5890"
+ },
+ {
+  "id": "D8-SKETCHUP-CENSUS-0426",
+  "split_id": "D8-SKETCHUP-SPLITB-5891",
+  "test": "extra::FamCensusNinetyTwoUnglue",
+  "program": "sketchup",
+  "op": "the instance-model command unglue",
+  "statement": "Dino 8 provides Unglue as the command unglue <id> of its instance model: it clears the glued flag of a glued component and keeps its placement; a component that is not glued, a group, a missing node and a bad argument list are refused with a message that starts with the command name and change nothing; one undo step.",
+  "corpus": "fam_censusninetytwo_tests.cpp: unglue run in effect, refusal and undo scripts on a model whose expected text comes from the oracle's exact-fraction reference model",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "replies and the whole model text compared byte for byte; reals are printed with nine significant digits and values below 5e-10 as 0"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "each effect script, run on a fresh model, gives for every step the declared reply and the exact model text (all nodes, flags, placements, local points and the edit context) of the independent reference model"
+   },
+   {
+    "id": "c2",
+    "text": "each refusal script ends in a refused command whose message starts with the command name, and the model text, the undo list and the redo list are exactly as before that command"
+   },
+   {
+    "id": "c3",
+    "text": "undo restores the model text of before the recorded command, redo applies it again, view commands add no undo entry, and a refused undo or redo changes nothing"
+   },
+   {
+    "id": "c4",
+    "text": "the model text written after each step of the effect scripts loads into a fresh model that writes the same text back, and holds the same edit context"
+   },
+   {
+    "id": "c5",
+    "text": "text that is not a model text (a missing field, a bad number, a bad id, a point with two numbers) is refused by load and leaves the model it was offered to unchanged"
+   }
+  ],
+  "rest": "the glue plane choice, detaching from a particular face of the host geometry and the reference application's context menu entry",
+  "notes": "P2 census92 2026-12-31: test extra::FamCensusNinetyTwoUnglue in dino8-kernel/tests/extra/fam_censusninetytwo_tests.cpp, tables from tools/xo/family_harness/gen_censusninetytwo.py (oracle: a separate exact-fraction Python model of the instance tree); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the instance-model command unglue, remainder in open row D8-SKETCHUP-SPLITB-5891"
+ },
+ {
+  "id": "D8-SKETCHUP-CENSUS-0421",
+  "split_id": "D8-SKETCHUP-SPLITB-5892",
+  "test": "extra::FamCensusNinetyTwoOutlinerCollapseAll",
+  "program": "sketchup",
+  "op": "the instance-model command collapse_all",
+  "statement": "Dino 8 provides Outliner Collapse All as the command collapse_all of its instance model: every node that has children is folded, leaves keep their flag, and the rows view then lists only the top-level nodes; an argument is refused with a message that starts with the command name; it is a view change with no undo step and the folds are part of the saved model text.",
+  "corpus": "fam_censusninetytwo_tests.cpp: collapse_all run in effect, refusal and undo scripts on a model whose expected text comes from the oracle's exact-fraction reference model",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "replies and the whole model text compared byte for byte; reals are printed with nine significant digits and values below 5e-10 as 0"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "each effect script, run on a fresh model, gives for every step the declared reply and the exact model text (all nodes, flags, placements, local points and the edit context) of the independent reference model"
+   },
+   {
+    "id": "c2",
+    "text": "each refusal script ends in a refused command whose message starts with the command name, and the model text, the undo list and the redo list are exactly as before that command"
+   },
+   {
+    "id": "c3",
+    "text": "undo restores the model text of before the recorded command, redo applies it again, view commands add no undo entry, and a refused undo or redo changes nothing"
+   },
+   {
+    "id": "c4",
+    "text": "the model text written after each step of the effect scripts loads into a fresh model that writes the same text back, and holds the same edit context"
+   },
+   {
+    "id": "c5",
+    "text": "text that is not a model text (a missing field, a bad number, a bad id, a point with two numbers) is refused by load and leaves the model it was offered to unchanged"
+   }
+  ],
+  "rest": "the buttons and keyboard of the application's outliner and its own animation of the fold",
+  "notes": "P2 census92 2026-12-31: test extra::FamCensusNinetyTwoOutlinerCollapseAll in dino8-kernel/tests/extra/fam_censusninetytwo_tests.cpp, tables from tools/xo/family_harness/gen_censusninetytwo.py (oracle: a separate exact-fraction Python model of the instance tree); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the instance-model command collapse_all, remainder in open row D8-SKETCHUP-SPLITB-5892"
+ },
+ {
+  "id": "D8-SKETCHUP-CENSUS-0422",
+  "split_id": "D8-SKETCHUP-SPLITB-5893",
+  "test": "extra::FamCensusNinetyTwoOutlinerExpandAll",
+  "program": "sketchup",
+  "op": "the instance-model command expand_all",
+  "statement": "Dino 8 provides Outliner Expand All as the command expand_all of its instance model: every node that has children is opened and the rows view lists the whole tree depth-first with its depths; an argument is refused with a message that starts with the command name; it is a view change with no undo step and the opened flags are part of the saved model text.",
+  "corpus": "fam_censusninetytwo_tests.cpp: expand_all run in effect, refusal and undo scripts on a model whose expected text comes from the oracle's exact-fraction reference model",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "replies and the whole model text compared byte for byte; reals are printed with nine significant digits and values below 5e-10 as 0"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "each effect script, run on a fresh model, gives for every step the declared reply and the exact model text (all nodes, flags, placements, local points and the edit context) of the independent reference model"
+   },
+   {
+    "id": "c2",
+    "text": "each refusal script ends in a refused command whose message starts with the command name, and the model text, the undo list and the redo list are exactly as before that command"
+   },
+   {
+    "id": "c3",
+    "text": "undo restores the model text of before the recorded command, redo applies it again, view commands add no undo entry, and a refused undo or redo changes nothing"
+   },
+   {
+    "id": "c4",
+    "text": "the model text written after each step of the effect scripts loads into a fresh model that writes the same text back, and holds the same edit context"
+   },
+   {
+    "id": "c5",
+    "text": "text that is not a model text (a missing field, a bad number, a bad id, a point with two numbers) is refused by load and leaves the model it was offered to unchanged"
+   }
+  ],
+  "rest": "the buttons and keyboard of the application's outliner and its own animation of the unfold",
+  "notes": "P2 census92 2026-12-31: test extra::FamCensusNinetyTwoOutlinerExpandAll in dino8-kernel/tests/extra/fam_censusninetytwo_tests.cpp, tables from tools/xo/family_harness/gen_censusninetytwo.py (oracle: a separate exact-fraction Python model of the instance tree); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the instance-model command expand_all, remainder in open row D8-SKETCHUP-SPLITB-5893"
+ },
+ {
+  "id": "D8-SKETCHUP-CENSUS-0420",
+  "split_id": "D8-SKETCHUP-SPLITB-5894",
+  "test": "extra::FamCensusNinetyTwoOutlinerFilter",
+  "program": "sketchup",
+  "op": "the instance-model command filter",
+  "statement": "Dino 8 provides the Outliner filter as the command filter <text> of its instance model: it lists, depth-first with their depths, the nodes whose name contains the text in any letter case together with all their ancestors, whether folded, hidden or locked, and \"-\" when nothing matches; a missing or a second text is refused with a message that starts with the command name; it changes nothing (not the nodes and their flags, not the open edit contexts, not the undo and redo lists) and adds no undo step, also while one or two components are open.",
+  "corpus": "fam_censusninetytwo_tests.cpp: filter run in effect, refusal and undo scripts on a model whose expected text comes from the oracle's exact-fraction reference model",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "replies and the whole model text compared byte for byte; reals are printed with nine significant digits and values below 5e-10 as 0"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "each effect script, run on a fresh model, gives for every step the declared reply and the exact model text (all nodes, flags, placements, local points and the edit context) of the independent reference model"
+   },
+   {
+    "id": "c2",
+    "text": "each refusal script ends in a refused command whose message starts with the command name, and the model text, the undo list and the redo list are exactly as before that command"
+   },
+   {
+    "id": "c3",
+    "text": "undo restores the model text of before the recorded command, redo applies it again, view commands add no undo entry, and a refused undo or redo changes nothing"
+   },
+   {
+    "id": "c4",
+    "text": "the model text written after each step of the effect scripts loads into a fresh model that writes the same text back, and holds the same edit context"
+   },
+   {
+    "id": "c5",
+    "text": "text that is not a model text (a missing field, a bad number, a bad id, a point with two numbers) is refused by load and leaves the model it was offered to unchanged"
+   }
+  ],
+  "rest": "the application's search field, its live update while typing, highlight of the matched text and its handling of non-ASCII names and wildcard characters",
+  "notes": "P2 census92 2026-12-31: test extra::FamCensusNinetyTwoOutlinerFilter in dino8-kernel/tests/extra/fam_censusninetytwo_tests.cpp, tables from tools/xo/family_harness/gen_censusninetytwo.py (oracle: a separate exact-fraction Python model of the instance tree); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the instance-model command filter, remainder in open row D8-SKETCHUP-SPLITB-5894"
+ },
+ {
+  "id": "D8-SKETCHUP-CENSUS-0423",
+  "split_id": "D8-SKETCHUP-SPLITB-5895",
+  "test": "extra::FamCensusNinetyTwoOutlinerVisibility",
+  "program": "sketchup",
+  "op": "the instance-model command toggle_hidden",
+  "statement": "Dino 8 provides the Outliner visibility icon as the command toggle_hidden <id> of its instance model: it flips the hidden flag of that node only, the node stays in the rows view; a missing node, a bad id and a wrong argument list are refused with a message that starts with the command name and change nothing; one undo step.",
+  "corpus": "fam_censusninetytwo_tests.cpp: toggle_hidden run in effect, refusal and undo scripts on a model whose expected text comes from the oracle's exact-fraction reference model",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "replies and the whole model text compared byte for byte; reals are printed with nine significant digits and values below 5e-10 as 0"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "each effect script, run on a fresh model, gives for every step the declared reply and the exact model text (all nodes, flags, placements, local points and the edit context) of the independent reference model"
+   },
+   {
+    "id": "c2",
+    "text": "each refusal script ends in a refused command whose message starts with the command name, and the model text, the undo list and the redo list are exactly as before that command"
+   },
+   {
+    "id": "c3",
+    "text": "undo restores the model text of before the recorded command, redo applies it again, view commands add no undo entry, and a refused undo or redo changes nothing"
+   },
+   {
+    "id": "c4",
+    "text": "the model text written after each step of the effect scripts loads into a fresh model that writes the same text back, and holds the same edit context"
+   },
+   {
+    "id": "c5",
+    "text": "text that is not a model text (a missing field, a bad number, a bad id, a point with two numbers) is refused by load and leaves the model it was offered to unchanged"
+   }
+  ],
+  "rest": "hiding the children of a hidden node, the effect on the drawing and the reference application's own eye icon behaviour",
+  "notes": "P2 census92 2026-12-31: test extra::FamCensusNinetyTwoOutlinerVisibility in dino8-kernel/tests/extra/fam_censusninetytwo_tests.cpp, tables from tools/xo/family_harness/gen_censusninetytwo.py (oracle: a separate exact-fraction Python model of the instance tree); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the instance-model command toggle_hidden, remainder in open row D8-SKETCHUP-SPLITB-5895"
+ },
+ {
+  "id": "D8-SKETCHUP-CENSUS-0424",
+  "split_id": "D8-SKETCHUP-SPLITB-5896",
+  "test": "extra::FamCensusNinetyTwoOutlinerLock",
+  "program": "sketchup",
+  "op": "the instance-model command toggle_locked",
+  "statement": "Dino 8 provides the Outliner lock icon as the command toggle_locked <id> of its instance model: it flips the locked flag of that node only, the node stays in the rows view, and while locked the node is refused by flip, change_axes and edit_component; a missing node, a bad id and a wrong argument list are refused with a message that starts with the command name and change nothing; one undo step.",
+  "corpus": "fam_censusninetytwo_tests.cpp: toggle_locked run in effect, refusal and undo scripts on a model whose expected text comes from the oracle's exact-fraction reference model",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "replies and the whole model text compared byte for byte; reals are printed with nine significant digits and values below 5e-10 as 0"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "each effect script, run on a fresh model, gives for every step the declared reply and the exact model text (all nodes, flags, placements, local points and the edit context) of the independent reference model"
+   },
+   {
+    "id": "c2",
+    "text": "each refusal script ends in a refused command whose message starts with the command name, and the model text, the undo list and the redo list are exactly as before that command"
+   },
+   {
+    "id": "c3",
+    "text": "undo restores the model text of before the recorded command, redo applies it again, view commands add no undo entry, and a refused undo or redo changes nothing"
+   },
+   {
+    "id": "c4",
+    "text": "the model text written after each step of the effect scripts loads into a fresh model that writes the same text back, and holds the same edit context"
+   },
+   {
+    "id": "c5",
+    "text": "text that is not a model text (a missing field, a bad number, a bad id, a point with two numbers) is refused by load and leaves the model it was offered to unchanged"
+   }
+  ],
+  "rest": "locked state of children, the reference application's padlock icon, selection and its handling of locked groups in tools other than those named here",
+  "notes": "P2 census92 2026-12-31: test extra::FamCensusNinetyTwoOutlinerLock in dino8-kernel/tests/extra/fam_censusninetytwo_tests.cpp, tables from tools/xo/family_harness/gen_censusninetytwo.py (oracle: a separate exact-fraction Python model of the instance tree); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the instance-model command toggle_locked, remainder in open row D8-SKETCHUP-SPLITB-5896"
+ }
+]
