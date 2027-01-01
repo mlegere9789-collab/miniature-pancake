@@ -91,10 +91,13 @@ inline void CheckBuilders(const char* row) {
   run(w, "whole", {{"3", "3"}, {"9", "9"}, {"5", "5"}, {"2", nullptr}, {"10", nullptr}, {"-3", nullptr}, {"0", nullptr}, {"+4", "4"}, {"x", nullptr}});
   const mk::Spec rin = mk::MkReal("r.k", 1.5, -5.0, 5.0, false);
   Ck(rin.kind == mk::Kind::Real && rin.def == "1.5" && rin.lo == -5.0 && rin.hi == 5.0 && !rin.lo_excl, row, "real", "the real builder keeps kind, default, bounds and inclusion");
-  run(rin, "real", {{"-5", "-5"}, {"5", "5"}, {"0", "0"}, {"-0", "0"}, {"-0.0", "0"}, {"0.25", "0.25"}, {"-5.0001", nullptr}, {"5.0001", nullptr}, {".", nullptr}, {"+", nullptr}, {"-", nullptr}, {"e5", nullptr}, {"", nullptr}, {"1e", nullptr}, {"1.5.2", nullptr}, {"2.", "2"}, {".5", "0.5"}});
+  run(rin, "real", {{"-5", "-5"}, {"5", "5"}, {"0", "0"}, {"-0", "0"}, {"-0.0", "0"}, {"0.25", "0.25"}, {"-5.0001", nullptr}, {"5.0001", nullptr}, {".", nullptr}, {"+", nullptr}, {"-", nullptr}, {"e5", nullptr}, {"", nullptr}, {"1e", nullptr}, {"1.5.2", nullptr}, {"2.", "2"}, {".5", "0.5"},
+                        // the nearest doubles around each bound and 5e-13 of the bound beyond it (17 digit texts parse to exactly that double; canonical text is ten digits)
+                        {"-5.000000000000001", nullptr}, {"-4.999999999999999", "-5"}, {"-5.0000000000025", nullptr}, {"5.000000000000001", nullptr}, {"4.999999999999999", "5"}, {"5.0000000000025", nullptr}});
   const mk::Spec rex = mk::MkReal("x.k", 2, 0.5, 2.5, true);
   Ck(rex.def == "2" && rex.lo == 0.5 && rex.hi == 2.5 && rex.lo_excl, row, "real", "the exclusive real builder keeps its bounds and exclusion");
-  run(rex, "real above", {{"0.5", nullptr}, {"0.50001", "0.50001"}, {"2.5", "2.5"}, {"2.50001", nullptr}, {"0", nullptr}});
+  run(rex, "real above", {{"0.5", nullptr}, {"0.50001", "0.50001"}, {"2.5", "2.5"}, {"2.50001", nullptr}, {"0", nullptr},
+                              {"0.5000000000000001", "0.5"}, {"0.49999999999999994", nullptr}, {"0.49999999999975", nullptr}, {"2.5000000000000004", nullptr}, {"2.4999999999999996", "2.5"}, {"2.50000000000125", nullptr}});
   const mk::Spec tx = mk::MkText("t.k", "dflt", 5, false);
   Ck(tx.kind == mk::Kind::Text && tx.def == "dflt" && tx.max_len == 5 && !tx.allow_empty, row, "text", "the text builder keeps kind, default, length and emptiness");
   run(tx, "text", {{"abcde", "abcde"}, {"abcdef", nullptr}, {"", nullptr}, {"  ", nullptr}, {" ab ", "ab"}, {"a\001", nullptr}, {"a\177", nullptr}, {"a b", "a b"}});

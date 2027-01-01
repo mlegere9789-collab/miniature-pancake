@@ -242,6 +242,20 @@ def probes(spec):
         refuse.append("%g" % (lo - 0.001 * (hi - lo)))
         if ex:
             refuse.append("%g" % lo)
+        # nearest doubles around each bound, printed with repr (17 significant digits) so each text parses to exactly that double; the model compares the parsed value to the bounds
+        # exactly, so the neighbour inside a bound is accepted and the neighbour outside is refused, and an excluded lower bound itself is refused; a bound of 0 also gets the smallest
+        # positive double and 1e-300, a bound away from 0 also gets offsets of 5e-13 of its magnitude on both sides
+        edge = [lo, hi, math.nextafter(lo, -math.inf), math.nextafter(lo, math.inf), math.nextafter(hi, math.inf), math.nextafter(hi, -math.inf), lo * (1 - 5e-13), hi * (1 + 5e-13)]
+        for b in (lo, hi):
+            if b == 0:
+                edge += [5e-324, -5e-324, 1e-300, -1e-300]
+            else:
+                edge += [b - 5e-13 * abs(b), b + 5e-13 * abs(b)]
+        for v in edge:
+            t = repr(v)
+            if t in acc or t in refuse:
+                continue
+            (acc if M.canon(key, "r", par, t)[0] else refuse).append(t)
         return acc, refuse
     if kd == "k":
         return ["#a1b2c3", "A1B2C3", " #00ff7f ", "000000", "#FFFFFF"], ["", "#12345", "#1234567", "12345g", "#GGGGGG", "##123456", "12 3456"]

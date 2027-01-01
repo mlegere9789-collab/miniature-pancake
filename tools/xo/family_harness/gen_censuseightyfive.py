@@ -216,6 +216,16 @@ def offers(spec):
         span = max(abs(lo), abs(hi), 1.0)
         for v in (lo, hi, mid, lo + 0.001 * span, hi - 0.001 * span, lo - 0.001 * span, hi + 0.001 * span, lo - 1e-9 * span, hi + 1e-9 * span, lo + 1e-9 * span, hi - 1e-9 * span):
             cands += [repr(v)]
+        # nearest doubles around each bound, printed with repr (17 significant digits) so each text parses to exactly that double; the model compares the parsed value to the bounds
+        # exactly, so the neighbour inside a bound is accepted (canonical text from the model) and the neighbour outside is refused, and an excluded lower bound itself is refused;
+        # a bound of 0 also gets the smallest positive double and 1e-300, a bound away from 0 also gets offsets of 5e-13 of its magnitude on both sides
+        edge = [lo, hi, math.nextafter(lo, -math.inf), math.nextafter(lo, math.inf), math.nextafter(hi, math.inf), math.nextafter(hi, -math.inf), lo * (1 - 5e-13), hi * (1 + 5e-13)]
+        for b in (lo, hi):
+            if b == 0:
+                edge += [5e-324, -5e-324, 1e-300, -1e-300]
+            else:
+                edge += [b - 5e-13 * abs(b), b + 5e-13 * abs(b)]
+        cands += [repr(v) for v in edge]
         # more than ten significant digits: canonical real text is a ten digit rounding (kills a wider precision), 11 digits just above the limit
         for e in (-2, -1, 0, 1, 2, 4, 5):
             for sgn in ("", "-"):
