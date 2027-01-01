@@ -1,0 +1,58 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
+"line": 41,
+"original": "MkChoice(\"dimension.auto_wall_reference\", {\"centre\", \"faces\", \"core_centre\", \"core_faces\"}, \"centre\"),",
+"mutated": "MkChoice(\"dimension.auto_wall_reference\", {\"centre\", \"faces\", \"core_centre\", \"core_faces\"}, \"faces\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
+"line": 41,
+"original": "MkChoice(\"dimension.auto_wall_reference\", {\"centre\", \"faces\", \"core_centre\", \"core_faces\"}, \"centre\"),",
+"mutated": "MkChoice(\"dimension.auto_wall_referencex\", {\"centre\", \"faces\", \"core_centre\", \"core_faces\"}, \"centre\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
+"line": 41,
+"original": "MkChoice(\"dimension.auto_wall_reference\", {\"centre\", \"faces\", \"core_centre\", \"core_faces\"}, \"centre\"),",
+"mutated": "MkChoice(\"dimension.auto_wall_reference\", {\"centrez\", \"faces\", \"core_centre\", \"core_faces\"}, \"centre\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
+"line": 41,
+"original": "MkChoice(\"dimension.auto_wall_reference\", {\"centre\", \"faces\", \"core_centre\", \"core_faces\"}, \"centre\"),",
+"mutated": "MkChoice(\"dimension.auto_wall_reference\", {\"centre\", \"faces\", \"core_centre\"}, \"centre\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
+"line": 41,
+"original": "MkChoice(\"dimension.auto_wall_reference\", {\"centre\", \"faces\", \"core_centre\", \"core_faces\"}, \"centre\"),",
+"mutated": "MkChoice(\"dimension.auto_wall_reference\", {\"centre\", \"faces\", \"core_centre\", \"core_faces\", \"auto\"}, \"centre\"),",
+"status": "killed",
+"round": "extra word appended"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
+"line": 41,
+"original": "MkChoice(\"dimension.auto_wall_reference\", {\"centre\", \"faces\", \"core_centre\", \"core_faces\"}, \"centre\"),",
+"mutated": "MkChoice(\"dimension.auto_wall_reference\", {\"none\", \"centre\", \"faces\", \"core_centre\", \"core_faces\"}, \"centre\"),",
+"status": "killed",
+"round": "extra word prepended"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
+"line": 41,
+"original": "MkChoice(\"dimension.auto_wall_reference\", {\"centre\", \"faces\", \"core_centre\", \"core_faces\"}, \"centre\"),",
+"mutated": "MkChoice(\"dimension.auto_wall_reference\", {\"core_faces\", \"faces\", \"core_centre\", \"centre\"}, \"centre\"),",
+"status": "killed",
+"round": "first and last word swapped"
+}
+]

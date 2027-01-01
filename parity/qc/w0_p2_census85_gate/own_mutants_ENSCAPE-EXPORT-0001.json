@@ -1,0 +1,42 @@
+[
+ {
+  "file": "dino8-kernel/include/dino8/kernel/vantage_option_settings.h",
+  "line": 48,
+  "original": "ms::MkWhole(\"output.width\", 1920, 16, 16384),",
+  "mutated": "ms::MkWhole(\"output.widthx\", 1920, 16, 16384),",
+  "status": "killed",
+  "round": "key renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/vantage_option_settings.h",
+  "line": 48,
+  "original": "ms::MkWhole(\"output.width\", 1920, 16, 16384),",
+  "mutated": "ms::MkWhole(\"utput.width\", 1920, 16, 16384),",
+  "status": "killed",
+  "round": "key shortened"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/vantage_option_settings.h",
+  "line": 48,
+  "original": "ms::MkWhole(\"output.width\", 1920, 16, 16384),",
+  "mutated": "ms::MkWhole(\"output.width\", 1921, 16, 16384),",
+  "status": "killed",
+  "round": "argument 1 changed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/vantage_option_settings.h",
+  "line": 48,
+  "original": "ms::MkWhole(\"output.width\", 1920, 16, 16384),",
+  "mutated": "ms::MkWhole(\"output.width\", 1920, 17, 16384),",
+  "status": "killed",
+  "round": "argument 2 changed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/vantage_option_settings.h",
+  "line": 48,
+  "original": "ms::MkWhole(\"output.width\", 1920, 16, 16384),",
+  "mutated": "ms::MkWhole(\"output.width\", 1920, 16, 16385),",
+  "status": "killed",
+  "round": "argument 3 changed"
+ }
+]

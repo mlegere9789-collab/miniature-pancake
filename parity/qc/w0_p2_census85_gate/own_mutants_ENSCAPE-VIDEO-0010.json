@@ -1,0 +1,42 @@
+[
+ {
+  "file": "dino8-kernel/include/dino8/kernel/vantage_option_settings.h",
+  "line": 44,
+  "original": "ms::MkWhole(\"video.quality\", 75, 1, 100),",
+  "mutated": "ms::MkWhole(\"video.qualityx\", 75, 1, 100),",
+  "status": "killed",
+  "round": "key renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/vantage_option_settings.h",
+  "line": 44,
+  "original": "ms::MkWhole(\"video.quality\", 75, 1, 100),",
+  "mutated": "ms::MkWhole(\"ideo.quality\", 75, 1, 100),",
+  "status": "killed",
+  "round": "key shortened"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/vantage_option_settings.h",
+  "line": 44,
+  "original": "ms::MkWhole(\"video.quality\", 75, 1, 100),",
+  "mutated": "ms::MkWhole(\"video.quality\", 76, 1, 100),",
+  "status": "killed",
+  "round": "argument 1 changed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/vantage_option_settings.h",
+  "line": 44,
+  "original": "ms::MkWhole(\"video.quality\", 75, 1, 100),",
+  "mutated": "ms::MkWhole(\"video.quality\", 75, 2, 100),",
+  "status": "killed",
+  "round": "argument 2 changed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/vantage_option_settings.h",
+  "line": 44,
+  "original": "ms::MkWhole(\"video.quality\", 75, 1, 100),",
+  "mutated": "ms::MkWhole(\"video.quality\", 75, 1, 101),",
+  "status": "killed",
+  "round": "argument 3 changed"
+ }
+]

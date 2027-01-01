@@ -1,0 +1,74 @@
+[
+ {
+  "file": "dino8-kernel/include/dino8/kernel/vantage_option_settings.h",
+  "line": 41,
+  "original": "ms::MkChoice(\"camera.lens_preset\", {\"wide\", \"normal\", \"telephoto\"}, \"normal\"),",
+  "mutated": "ms::MkChoice(\"camera.lens_presetx\", {\"wide\", \"normal\", \"telephoto\"}, \"normal\"),",
+  "status": "killed",
+  "round": "key renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/vantage_option_settings.h",
+  "line": 41,
+  "original": "ms::MkChoice(\"camera.lens_preset\", {\"wide\", \"normal\", \"telephoto\"}, \"normal\"),",
+  "mutated": "ms::MkChoice(\"amera.lens_preset\", {\"wide\", \"normal\", \"telephoto\"}, \"normal\"),",
+  "status": "killed",
+  "round": "key shortened"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/vantage_option_settings.h",
+  "line": 41,
+  "original": "ms::MkChoice(\"camera.lens_preset\", {\"wide\", \"normal\", \"telephoto\"}, \"normal\"),",
+  "mutated": "ms::MkChoice(\"camera.lens_preset\", {\"wide\", \"normal\"}, \"normal\"),",
+  "status": "killed",
+  "round": "word dropped"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/vantage_option_settings.h",
+  "line": 41,
+  "original": "ms::MkChoice(\"camera.lens_preset\", {\"wide\", \"normal\", \"telephoto\"}, \"normal\"),",
+  "mutated": "ms::MkChoice(\"camera.lens_preset\", {\"wide\", \"normal\", \"telephoto\", \"zz\"}, \"normal\"),",
+  "status": "killed",
+  "round": "word added"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/vantage_option_settings.h",
+  "line": 41,
+  "original": "ms::MkChoice(\"camera.lens_preset\", {\"wide\", \"normal\", \"telephoto\"}, \"normal\"),",
+  "mutated": "ms::MkChoice(\"camera.lens_preset\", {\"wide\", \"normal\", \"telephoto\", \"tele\"}, \"normal\"),",
+  "status": "killed",
+  "round": "neighbour word added: tele"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/vantage_option_settings.h",
+  "line": 41,
+  "original": "ms::MkChoice(\"camera.lens_preset\", {\"wide\", \"normal\", \"telephoto\"}, \"normal\"),",
+  "mutated": "ms::MkChoice(\"camera.lens_preset\", {\"wide\", \"normal\", \"telephoto\", \"standard\"}, \"normal\"),",
+  "status": "killed",
+  "round": "neighbour word added: standard"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/vantage_option_settings.h",
+  "line": 41,
+  "original": "ms::MkChoice(\"camera.lens_preset\", {\"wide\", \"normal\", \"telephoto\"}, \"normal\"),",
+  "mutated": "ms::MkChoice(\"camera.lens_preset\", {\"wide\", \"normal\", \"telephoto\", \"wide_angle\"}, \"normal\"),",
+  "status": "killed",
+  "round": "neighbour word added: wide_angle"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/vantage_option_settings.h",
+  "line": 41,
+  "original": "ms::MkChoice(\"camera.lens_preset\", {\"wide\", \"normal\", \"telephoto\"}, \"normal\"),",
+  "mutated": "ms::MkChoice(\"camera.lens_preset\", {\"widex\", \"normal\", \"telephoto\"}, \"normal\"),",
+  "status": "killed",
+  "round": "first word renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/vantage_option_settings.h",
+  "line": 41,
+  "original": "ms::MkChoice(\"camera.lens_preset\", {\"wide\", \"normal\", \"telephoto\"}, \"normal\"),",
+  "mutated": "ms::MkChoice(\"camera.lens_preset\", {\"wide\", \"normal\", \"telephoto\"}, \"wide\"),",
+  "status": "killed",
+  "round": "default changed"
+ }
+]

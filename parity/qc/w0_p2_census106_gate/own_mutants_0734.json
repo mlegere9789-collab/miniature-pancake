@@ -1,0 +1,50 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
+"line": 49,
+"original": "MkWhole(\"guidegrid.spacing_mm\", 1000, 10, 100000),",
+"mutated": "MkWhole(\"guidegrid.spacing_mm\", 1001, 10, 100000),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
+"line": 49,
+"original": "MkWhole(\"guidegrid.spacing_mm\", 1000, 10, 100000),",
+"mutated": "MkWhole(\"guidegrid.spacing_mmx\", 1000, 10, 100000),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
+"line": 49,
+"original": "MkWhole(\"guidegrid.spacing_mm\", 1000, 10, 100000),",
+"mutated": "MkWhole(\"guidegrid.spacing_mm\", 1000, 11, 100000),",
+"status": "killed",
+"round": "lower bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
+"line": 49,
+"original": "MkWhole(\"guidegrid.spacing_mm\", 1000, 10, 100000),",
+"mutated": "MkWhole(\"guidegrid.spacing_mm\", 1000, 9, 100000),",
+"status": "killed",
+"round": "lower bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
+"line": 49,
+"original": "MkWhole(\"guidegrid.spacing_mm\", 1000, 10, 100000),",
+"mutated": "MkWhole(\"guidegrid.spacing_mm\", 1000, 10, 100001),",
+"status": "killed",
+"round": "upper bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
+"line": 49,
+"original": "MkWhole(\"guidegrid.spacing_mm\", 1000, 10, 100000),",
+"mutated": "MkWhole(\"guidegrid.spacing_mm\", 1000, 10, 99999),",
+"status": "killed",
+"round": "upper bound lowered"
+}
+]

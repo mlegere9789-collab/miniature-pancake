@@ -1,0 +1,50 @@
+[
+ {
+  "file": "dino8-kernel/include/dino8/kernel/vantage_option_settings.h",
+  "line": 68,
+  "original": "ms::MkReal(\"material.emission_luminance\", 0, 0, 100000, false),",
+  "mutated": "ms::MkReal(\"material.emission_luminancex\", 0, 0, 100000, false),",
+  "status": "killed",
+  "round": "key renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/vantage_option_settings.h",
+  "line": 68,
+  "original": "ms::MkReal(\"material.emission_luminance\", 0, 0, 100000, false),",
+  "mutated": "ms::MkReal(\"aterial.emission_luminance\", 0, 0, 100000, false),",
+  "status": "killed",
+  "round": "key shortened"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/vantage_option_settings.h",
+  "line": 68,
+  "original": "ms::MkReal(\"material.emission_luminance\", 0, 0, 100000, false),",
+  "mutated": "ms::MkReal(\"material.emission_luminance\", 1, 0, 100000, false),",
+  "status": "killed",
+  "round": "argument 1 changed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/vantage_option_settings.h",
+  "line": 68,
+  "original": "ms::MkReal(\"material.emission_luminance\", 0, 0, 100000, false),",
+  "mutated": "ms::MkReal(\"material.emission_luminance\", 0, 1, 100000, false),",
+  "status": "killed",
+  "round": "argument 2 changed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/vantage_option_settings.h",
+  "line": 68,
+  "original": "ms::MkReal(\"material.emission_luminance\", 0, 0, 100000, false),",
+  "mutated": "ms::MkReal(\"material.emission_luminance\", 0, 0, 100001, false),",
+  "status": "killed",
+  "round": "argument 3 changed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/vantage_option_settings.h",
+  "line": 68,
+  "original": "ms::MkReal(\"material.emission_luminance\", 0, 0, 100000, false),",
+  "mutated": "ms::MkReal(\"material.emission_luminance\", 0, 0, 100000, true),",
+  "status": "killed",
+  "round": "argument 4 changed"
+ }
+]

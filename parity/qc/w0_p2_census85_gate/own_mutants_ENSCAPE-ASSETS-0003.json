@@ -1,0 +1,26 @@
+[
+ {
+  "file": "dino8-kernel/include/dino8/kernel/vantage_option_settings.h",
+  "line": 54,
+  "original": "ms::MkSwitch(\"asset.align_to_normal\", true),",
+  "mutated": "ms::MkSwitch(\"asset.align_to_normalx\", true),",
+  "status": "killed",
+  "round": "key renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/vantage_option_settings.h",
+  "line": 54,
+  "original": "ms::MkSwitch(\"asset.align_to_normal\", true),",
+  "mutated": "ms::MkSwitch(\"sset.align_to_normal\", true),",
+  "status": "killed",
+  "round": "key shortened"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/vantage_option_settings.h",
+  "line": 54,
+  "original": "ms::MkSwitch(\"asset.align_to_normal\", true),",
+  "mutated": "ms::MkSwitch(\"asset.align_to_normal\", false),",
+  "status": "killed",
+  "round": "default flipped"
+ }
+]

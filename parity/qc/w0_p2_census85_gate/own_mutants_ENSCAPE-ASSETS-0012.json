@@ -1,0 +1,42 @@
+[
+ {
+  "file": "dino8-kernel/include/dino8/kernel/vantage_option_settings.h",
+  "line": 61,
+  "original": "ms::MkWhole(\"asset.growth_stage\", 1, 1, 8),",
+  "mutated": "ms::MkWhole(\"asset.growth_stagex\", 1, 1, 8),",
+  "status": "killed",
+  "round": "key renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/vantage_option_settings.h",
+  "line": 61,
+  "original": "ms::MkWhole(\"asset.growth_stage\", 1, 1, 8),",
+  "mutated": "ms::MkWhole(\"sset.growth_stage\", 1, 1, 8),",
+  "status": "killed",
+  "round": "key shortened"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/vantage_option_settings.h",
+  "line": 61,
+  "original": "ms::MkWhole(\"asset.growth_stage\", 1, 1, 8),",
+  "mutated": "ms::MkWhole(\"asset.growth_stage\", 2, 1, 8),",
+  "status": "killed",
+  "round": "argument 1 changed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/vantage_option_settings.h",
+  "line": 61,
+  "original": "ms::MkWhole(\"asset.growth_stage\", 1, 1, 8),",
+  "mutated": "ms::MkWhole(\"asset.growth_stage\", 1, 2, 8),",
+  "status": "killed",
+  "round": "argument 2 changed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/vantage_option_settings.h",
+  "line": 61,
+  "original": "ms::MkWhole(\"asset.growth_stage\", 1, 1, 8),",
+  "mutated": "ms::MkWhole(\"asset.growth_stage\", 1, 1, 9),",
+  "status": "killed",
+  "round": "argument 3 changed"
+ }
+]

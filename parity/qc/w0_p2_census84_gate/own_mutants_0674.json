@@ -1,0 +1,42 @@
+[
+ {
+  "file": "dino8-kernel/include/dino8/kernel/solar_site_settings_table.h",
+  "line": 33,
+  "original": "ms::MkWhole(\"shadow.intensity\", 50, 1, 100),",
+  "mutated": "ms::MkWhole(\"shadow.intensityx\", 50, 1, 100),",
+  "status": "killed",
+  "round": "key renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/solar_site_settings_table.h",
+  "line": 33,
+  "original": "ms::MkWhole(\"shadow.intensity\", 50, 1, 100),",
+  "mutated": "ms::MkWhole(\"hadow.intensity\", 50, 1, 100),",
+  "status": "killed",
+  "round": "key shortened"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/solar_site_settings_table.h",
+  "line": 33,
+  "original": "ms::MkWhole(\"shadow.intensity\", 50, 1, 100),",
+  "mutated": "ms::MkWhole(\"shadow.intensity\", 51, 1, 100),",
+  "status": "killed",
+  "round": "argument 1 changed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/solar_site_settings_table.h",
+  "line": 33,
+  "original": "ms::MkWhole(\"shadow.intensity\", 50, 1, 100),",
+  "mutated": "ms::MkWhole(\"shadow.intensity\", 50, 2, 100),",
+  "status": "killed",
+  "round": "argument 2 changed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/solar_site_settings_table.h",
+  "line": 33,
+  "original": "ms::MkWhole(\"shadow.intensity\", 50, 1, 100),",
+  "mutated": "ms::MkWhole(\"shadow.intensity\", 50, 1, 101),",
+  "status": "killed",
+  "round": "argument 3 changed"
+ }
+]

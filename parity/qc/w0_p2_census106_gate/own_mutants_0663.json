@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
+"line": 48,
+"original": "MkSwitch(\"shadows.cast_enabled\", false),",
+"mutated": "MkSwitch(\"shadows.cast_enabled\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
+"line": 48,
+"original": "MkSwitch(\"shadows.cast_enabled\", false),",
+"mutated": "MkSwitch(\"shadows.cast_enabledx\", false),",
+"status": "killed",
+"round": "key renamed"
+}
+]

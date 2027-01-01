@@ -1,0 +1,82 @@
+[
+ {
+  "file": "dino8-kernel/include/dino8/kernel/solar_site_settings_table.h",
+  "line": 41,
+  "original": "ms::MkText(\"site.weather_station\", \"unset\", 64, false),",
+  "mutated": "ms::MkText(\"site.weather_stationx\", \"unset\", 64, false),",
+  "status": "killed",
+  "round": "key renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/solar_site_settings_table.h",
+  "line": 41,
+  "original": "ms::MkText(\"site.weather_station\", \"unset\", 64, false),",
+  "mutated": "ms::MkText(\"ite.weather_station\", \"unset\", 64, false),",
+  "status": "killed",
+  "round": "key shortened"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/solar_site_settings_table.h",
+  "line": 41,
+  "original": "ms::MkText(\"site.weather_station\", \"unset\", 64, false),",
+  "mutated": "ms::MkText(\"site.weather_station\", \"unset\", 63, false),",
+  "status": "killed",
+  "round": "max length changed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/solar_site_settings_table.h",
+  "line": 41,
+  "original": "ms::MkText(\"site.weather_station\", \"unset\", 64, false),",
+  "mutated": "ms::MkText(\"site.weather_station\", \"unset\", 64, true),",
+  "status": "killed",
+  "round": "empty rule flipped"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/solar_site_settings_table.h",
+  "line": 41,
+  "original": "ms::MkText(\"site.weather_station\", \"unset\", 64, false),",
+  "mutated": "ms::MkText(\"site.weather_station\", \"unsetx\", 64, false),",
+  "status": "killed",
+  "round": "default changed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+  "line": 259,
+  "original": "if (static_cast<unsigned char>(c) < 0x20 || c == 0x7f) { msg = sp.key + \": control characters are not allowed\"; return false; }",
+  "mutated": "if (static_cast<unsigned char>(c) < 0x1f || c == 0x7f) { msg = sp.key + \": control characters are not allowed\"; return false; }",
+  "status": "killed",
+  "round": "control limit 0x20 -> 0x1f"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+  "line": 259,
+  "original": "if (static_cast<unsigned char>(c) < 0x20 || c == 0x7f) { msg = sp.key + \": control characters are not allowed\"; return false; }",
+  "mutated": "if (static_cast<unsigned char>(c) < 0x21 || c == 0x7f) { msg = sp.key + \": control characters are not allowed\"; return false; }",
+  "status": "killed",
+  "round": "control limit 0x20 -> 0x21"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+  "line": 259,
+  "original": "if (static_cast<unsigned char>(c) < 0x20 || c == 0x7f) { msg = sp.key + \": control characters are not allowed\"; return false; }",
+  "mutated": "if (static_cast<unsigned char>(c) < 0x20 || c == 0x7f || c == 0x7e) { msg = sp.key + \": control characters are not allowed\"; return false; }",
+  "status": "killed",
+  "round": "extra refused character ~"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+  "line": 259,
+  "original": "if (static_cast<unsigned char>(c) < 0x20 || c == 0x7f) { msg = sp.key + \": control characters are not allowed\"; return false; }",
+  "mutated": "if (static_cast<unsigned char>(c) < 0x20 || c == 0x7e) { msg = sp.key + \": control characters are not allowed\"; return false; }",
+  "status": "killed",
+  "round": "DEL accepted, ~ refused"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/solar_site_settings_table.h",
+  "line": 125,
+  "original": "const size_t eq = t.find('=');",
+  "mutated": "const size_t eq = t.rfind('=');",
+  "status": "killed",
+  "round": "Load splits at the last equals sign"
+ }
+]

@@ -1,0 +1,74 @@
+[
+ {
+  "file": "dino8-kernel/include/dino8/kernel/vantage_option_settings.h",
+  "line": 56,
+  "original": "ms::MkChoice(\"asset.display\", {\"proxy\", \"full\"}, \"proxy\"),",
+  "mutated": "ms::MkChoice(\"asset.displayx\", {\"proxy\", \"full\"}, \"proxy\"),",
+  "status": "killed",
+  "round": "key renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/vantage_option_settings.h",
+  "line": 56,
+  "original": "ms::MkChoice(\"asset.display\", {\"proxy\", \"full\"}, \"proxy\"),",
+  "mutated": "ms::MkChoice(\"sset.display\", {\"proxy\", \"full\"}, \"proxy\"),",
+  "status": "killed",
+  "round": "key shortened"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/vantage_option_settings.h",
+  "line": 56,
+  "original": "ms::MkChoice(\"asset.display\", {\"proxy\", \"full\"}, \"proxy\"),",
+  "mutated": "ms::MkChoice(\"asset.display\", {\"proxy\"}, \"proxy\"),",
+  "status": "killed",
+  "round": "word dropped"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/vantage_option_settings.h",
+  "line": 56,
+  "original": "ms::MkChoice(\"asset.display\", {\"proxy\", \"full\"}, \"proxy\"),",
+  "mutated": "ms::MkChoice(\"asset.display\", {\"proxy\", \"full\", \"zz\"}, \"proxy\"),",
+  "status": "killed",
+  "round": "word added"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/vantage_option_settings.h",
+  "line": 56,
+  "original": "ms::MkChoice(\"asset.display\", {\"proxy\", \"full\"}, \"proxy\"),",
+  "mutated": "ms::MkChoice(\"asset.display\", {\"proxy\", \"full\", \"proxy_full\"}, \"proxy\"),",
+  "status": "killed",
+  "round": "neighbour word added: proxy_full"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/vantage_option_settings.h",
+  "line": 56,
+  "original": "ms::MkChoice(\"asset.display\", {\"proxy\", \"full\"}, \"proxy\"),",
+  "mutated": "ms::MkChoice(\"asset.display\", {\"proxy\", \"full\", \"low\"}, \"proxy\"),",
+  "status": "killed",
+  "round": "neighbour word added: low"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/vantage_option_settings.h",
+  "line": 56,
+  "original": "ms::MkChoice(\"asset.display\", {\"proxy\", \"full\"}, \"proxy\"),",
+  "mutated": "ms::MkChoice(\"asset.display\", {\"proxy\", \"full\", \"fullproxy\"}, \"proxy\"),",
+  "status": "killed",
+  "round": "neighbour word added: fullproxy"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/vantage_option_settings.h",
+  "line": 56,
+  "original": "ms::MkChoice(\"asset.display\", {\"proxy\", \"full\"}, \"proxy\"),",
+  "mutated": "ms::MkChoice(\"asset.display\", {\"proxyx\", \"full\"}, \"proxy\"),",
+  "status": "killed",
+  "round": "first word renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/vantage_option_settings.h",
+  "line": 56,
+  "original": "ms::MkChoice(\"asset.display\", {\"proxy\", \"full\"}, \"proxy\"),",
+  "mutated": "ms::MkChoice(\"asset.display\", {\"proxy\", \"full\"}, \"full\"),",
+  "status": "killed",
+  "round": "default changed"
+ }
+]

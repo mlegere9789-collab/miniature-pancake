@@ -1,0 +1,58 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
+"line": 32,
+"original": "MkChoice(\"roof.rafter_cut\", {\"plumb\", \"two_plumb\", \"square\"}, \"plumb\"),",
+"mutated": "MkChoice(\"roof.rafter_cut\", {\"plumb\", \"two_plumb\", \"square\"}, \"two_plumb\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
+"line": 32,
+"original": "MkChoice(\"roof.rafter_cut\", {\"plumb\", \"two_plumb\", \"square\"}, \"plumb\"),",
+"mutated": "MkChoice(\"roof.rafter_cutx\", {\"plumb\", \"two_plumb\", \"square\"}, \"plumb\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
+"line": 32,
+"original": "MkChoice(\"roof.rafter_cut\", {\"plumb\", \"two_plumb\", \"square\"}, \"plumb\"),",
+"mutated": "MkChoice(\"roof.rafter_cut\", {\"plumbz\", \"two_plumb\", \"square\"}, \"plumb\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
+"line": 32,
+"original": "MkChoice(\"roof.rafter_cut\", {\"plumb\", \"two_plumb\", \"square\"}, \"plumb\"),",
+"mutated": "MkChoice(\"roof.rafter_cut\", {\"plumb\", \"two_plumb\"}, \"plumb\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
+"line": 32,
+"original": "MkChoice(\"roof.rafter_cut\", {\"plumb\", \"two_plumb\", \"square\"}, \"plumb\"),",
+"mutated": "MkChoice(\"roof.rafter_cut\", {\"plumb\", \"two_plumb\", \"square\", \"auto\"}, \"plumb\"),",
+"status": "killed",
+"round": "extra word appended"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
+"line": 32,
+"original": "MkChoice(\"roof.rafter_cut\", {\"plumb\", \"two_plumb\", \"square\"}, \"plumb\"),",
+"mutated": "MkChoice(\"roof.rafter_cut\", {\"none\", \"plumb\", \"two_plumb\", \"square\"}, \"plumb\"),",
+"status": "killed",
+"round": "extra word prepended"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
+"line": 32,
+"original": "MkChoice(\"roof.rafter_cut\", {\"plumb\", \"two_plumb\", \"square\"}, \"plumb\"),",
+"mutated": "MkChoice(\"roof.rafter_cut\", {\"square\", \"two_plumb\", \"plumb\"}, \"plumb\"),",
+"status": "killed",
+"round": "first and last word swapped"
+}
+]
