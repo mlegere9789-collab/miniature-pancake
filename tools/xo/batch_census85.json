@@ -4,7 +4,7 @@
  "scope_note": "These credits cover 44 Enscape rows (assets, materials, cameras, saved views, lens, video and image output) whose feature the kernel has as a typed option settings table and, for 15 of them, a small closed-form helper; each row is rewritten into a measurable clause set (declared kind and default, accepted and refused texts, save and reload, load counting, undo and redo, and the helper formula where one exists) and pinned by tables from an independent Python model and independently written formulas; none claims equality with the reference application, and every remainder is an open SPLITB row.",
  "claim_map": {
   "file": "dino8-kernel/include/dino8/kernel/vantage_option_settings.h",
-  "note": "Claimed code: the option settings table header vantage_option_settings.h: lines 28-179 (BuildRegistry, Registry, FindSpec and the Model class: Has/Get/Number/Set/ResetKey/Undo/Redo/UndoDepth/RedoDepth/Save/Load/Reset) and lines 181-319 (the closed-form helpers ShutterSeconds, FocalMm, FovDegrees, MotionBlurActive, IdColour, Premultiply, Unpremultiply, PlaceFrame, SnapOffset, LodBlend, MeshFormatOf, FilterAssets, DetailUsed, LensEffectActive, TriplanarWeights, LoopPhase); and the relied-on parts of model_settings_table.h that it reuses (TrimBlanks, Lower, the Mk builders, RealText at lines 36-110, AllDigits and Canonical at lines 184-267; the colour kind is not used by any of these 44 rows, is not run, produced no mutants and is not claimed). Every mutant the tool generates (--max-per-line 100, --max 3000, above the candidate count, nothing sampled out), at the branch tip. The Mk builder calls in BuildRegistry (keys, defaults, bounds, words, limits) are additionally covered by hand-made mutants (own_mutants_*.json; key renamed and shortened, defaults flipped or changed, words dropped, added or renamed, every numeric argument changed, text limits and empty rule changed); all killed or labelled.",
+  "note": "Claimed code: the option settings table header vantage_option_settings.h: lines 28-179 (BuildRegistry, Registry, FindSpec and the Model class: Has/Get/Number/Set/ResetKey/Undo/Redo/UndoDepth/RedoDepth/Save/Load/Reset) and lines 181-323 (the closed-form helpers ShutterSeconds, FocalMm, FovDegrees, MotionBlurActive, IdColour, Premultiply, Unpremultiply, PlaceFrame, SnapOffset, LodBlend, MeshFormatOf, FilterAssets, DetailUsed, LensEffectActive, TriplanarWeights, LoopPhase); and the relied-on parts of model_settings_table.h that it reuses (TrimBlanks, Lower, the Mk builders, RealText at lines 36-110, AllDigits and Canonical at lines 184-267; the colour kind is not used by any of these 44 rows, is not run, produced no mutants and is not claimed). Every mutant the tool generates (--max-per-line 100, --max 3000, above the candidate count, nothing sampled out), at the branch tip. The Mk builder calls in BuildRegistry (keys, defaults, bounds, words, limits) are additionally covered by hand-made mutants (own_mutants_*.json; key renamed and shortened, defaults flipped or changed, words dropped, added or renamed, every numeric argument changed, text limits and empty rule changed); all killed or labelled.",
   "tests_run": "all 44 tests of the family (filter FamCensusEightyFive)",
   "groups": [
    {
@@ -63,7 +63,7 @@
    {
     "gate": "parity/qc/w0_p2_census85_gate/helpers.json",
     "file": "dino8-kernel/include/dino8/kernel/vantage_option_settings.h",
-    "lines": "181-319",
+    "lines": "181-323",
     "what": "the closed-form helpers the options drive",
     "excluded": "nothing",
     "rows": [
@@ -1053,7 +1053,7 @@
     },
     {
      "id": "c7",
-     "text": "the identifier colour of an index is the index plus one times 2654435761 modulo 2 to the 24th, and a run of consecutive indices gives all distinct colours and never black"
+     "text": "the identifier colour of an index is the index plus one times 2654435761 modulo 2 to the 24th for every 32-bit index, checked at the wrap points (16777215 and 4294967295 give black, 16777216 and 16777221 repeat the colours of 0 and 5), and runs of consecutive indices below 16777215 give all distinct colours and never black"
     }
    ],
    "gate_files": [
@@ -1233,7 +1233,7 @@
     },
     {
      "id": "c7",
-     "text": "the placement frame has its origin at the hit point and its up axis along the unit normal, the other two axes orthonormal and reached by the smallest rotation from the world up axis (axis and angle form), and a zero normal fails"
+     "text": "the placement frame has its origin at the hit point and its up axis along the unit normal, the other two axes orthonormal and reached by the smallest rotation from the world up axis (axis and angle form) except that a normal exactly against the up axis gets the half turn about the x axis by choice, and a zero normal fails"
     }
    ],
    "gate_files": [
@@ -1803,7 +1803,7 @@
     },
     {
      "id": "c7",
-     "text": "the three weights are the absolute components raised to the sharpness over their sum, summing to one, and a zero normal is refused"
+     "text": "the three weights are the absolute components raised to the sharpness over their sum, summing to one, for a sharpness above zero; a zero normal is refused, and so is a sharpness of zero or less"
     }
    ],
    "gate_files": [

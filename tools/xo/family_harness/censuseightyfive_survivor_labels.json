@@ -19,37 +19,37 @@
  },
  {
   "file": "vantage_option_settings.h",
-  "line": 256,
+  "line": 258,
   "kind": "equivalent",
   "reason": "LodBlend clamp: with 't <= 0.0' the extra case is t == 0.0, where the statement assigns 0.0 to a variable that already holds 0.0, so nothing changes"
  },
  {
   "file": "vantage_option_settings.h",
-  "line": 223,
+  "line": 225,
   "kind": "equivalent",
   "reason": "PlaceFrame straight up or down: the branch is taken only when the normalised x and y components are exactly zero, so the normalised z component is exactly +1 or -1 (the length is its absolute value) and never 0; 'nz >= 0.0' and 'nz > 0.0' therefore agree"
  },
  {
   "file": "vantage_option_settings.h",
-  "line": 257,
+  "line": 259,
   "kind": "equivalent",
   "reason": "LodBlend clamp: with 't >= 1.0' the extra case is t == 1.0, where the statement assigns 1.0 to a variable that already holds 1.0, so nothing changes"
  },
  {
   "file": "vantage_option_settings.h",
-  "line": 265,
+  "line": 267,
   "kind": "equivalent",
   "reason": "MeshFormatOf: 'return {}' of a std::string is the empty string, the same value as 'return std::string()'"
  },
  {
   "file": "vantage_option_settings.h",
-  "line": 270,
+  "line": 272,
   "kind": "equivalent",
   "reason": "MeshFormatOf: 'return {}' of a std::string is the empty string, the same value as 'return std::string()'"
  },
  {
   "file": "vantage_option_settings.h",
-  "line": 316,
+  "line": 319,
   "kind": "equivalent",
   "reason": "LoopPhase: 'return {}' of a double is the value-initialised double 0.0, the same value as 'return 0.0'"
  },
