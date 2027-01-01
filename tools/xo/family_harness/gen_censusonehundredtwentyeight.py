@@ -224,6 +224,12 @@ def offers(spec):
         span = max(abs(lo), abs(hi), 1.0)
         for v in (lo, hi, mid, lo + 0.001 * span, hi - 0.001 * span, lo - 0.001 * span, hi + 0.001 * span, lo - 1e-9 * span, hi + 1e-9 * span, lo + 1e-9 * span, hi - 1e-9 * span, lo - 1e-3, lo - 1e-6, hi + 1e-3, hi + 1e-6):
             cands += [repr(v)]
+        # one and a few units in the last place around both bounds: the bound comparison is exact double precision, not a tolerance
+        for b in (lo, hi):
+            up, dn = b, b
+            for _ in range(4):
+                up, dn = math.nextafter(up, math.inf), math.nextafter(dn, -math.inf)
+                cands += [repr(up), repr(dn)]
         # more than ten significant digits: canonical real text is a ten digit rounding (kills a wider precision), 11 digits just above the limit
         for e in (-2, -1, 0, 1, 2, 4, 5):
             for sgn in ("", "-"):
