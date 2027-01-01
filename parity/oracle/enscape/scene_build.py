@@ -47,11 +47,25 @@ def material_index_ex(doc, rgb255, props):
     return doc.Materials.Add(m)
 
 
+def material_index_pbr(doc, rgb255, props):
+    m = Rhino.DocObjects.Material()
+    m.DiffuseColor = Color.FromArgb(255, rgb255[0], rgb255[1], rgb255[2])
+    m.ToPhysicallyBased()
+    pb = m.PhysicallyBased
+    pb.BaseColor = Rhino.Display.Color4f(rgb255[0] / 255.0, rgb255[1] / 255.0, rgb255[2] / 255.0, 1.0)
+    for k, v in props.items():
+        try:
+            setattr(pb, k, v)
+        except Exception:
+            pass
+    return doc.Materials.Add(m)
+
+
 def add_box(doc, x0, y0, z0, x1, y1, z1, rgb255, name, props=None):
     brep = rg.Brep.CreateFromBox(rg.BoundingBox(x0, y0, z0, x1, y1, z1))
     a = Rhino.DocObjects.ObjectAttributes()
     a.Name = name
-    a.MaterialIndex = material_index_ex(doc, rgb255, props) if props else material_index(doc, rgb255)
+    a.MaterialIndex = (material_index_pbr(doc, rgb255, props["pbr"]) if props and "pbr" in props else material_index_ex(doc, rgb255, props)) if props else material_index(doc, rgb255)
     a.MaterialSource = Rhino.DocObjects.ObjectMaterialSource.MaterialFromObject
     a.ColorSource = Rhino.DocObjects.ObjectColorSource.ColorFromObject
     a.ObjectColor = Color.FromArgb(255, rgb255[0], rgb255[1], rgb255[2])
@@ -62,8 +76,19 @@ def main():
     c = load_case()
     doc = sc.doc
     doc.ModelUnitSystem = Rhino.UnitSystem.Meters
+    LT = Rhino.DocObjects.ObjectType.Light
+    n_before = len(doc.Objects.FindByObjectType(LT))
     for o in list(doc.Objects):
         doc.Objects.Delete(o, True)
+    for o in list(doc.Objects.FindByObjectType(LT)):
+        try:
+            doc.Objects.Purge(o)
+        except Exception:
+            try:
+                doc.Objects.Delete(o.Id, True)
+            except Exception:
+                pass
+    open(r"C:\Dino8Observer\work\scene_info.txt", "w").write("light_objects_before=%d after=%d table=%d" % (n_before, len(doc.Objects.FindByObjectType(LT)), doc.Lights.Count))
     s = c["scene"]
     kind = s["kind"]
     if kind == "tiles":
