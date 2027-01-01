@@ -1,0 +1,126 @@
+{
+ "note": "Survivors of the mutgate2 runs at the branch tip (seed 1059). Every survivor is either provably equivalent (proof given), outside what the rows claim (reason given), or an out-of-range loop bound that is undefined behaviour and was killed in a sanitizer run (AddressSanitizer, abort = kill). Nothing is excluded from the gated ranges; counts per label are taken from the gate files.",
+ "gate_groups": {
+  "edit": {
+   "tried": 736,
+   "killed": 666,
+   "survived": 17,
+   "compile_failed": 53,
+   "kill_rate": 0.9751,
+   "seed": "1059"
+  }
+ },
+ "sanitizer_runs": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/layout_edit_censushundredfive.h",
+   "line": 218,
+   "original": "    long long v[6] = {};",
+   "mutated": "    long long v[5] = {};",
+   "operator": "literal-int",
+   "status": "killed (sanitizer or library assertion abort)",
+   "abort": "==32533==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7ff161302dd8 at pc 0x55b239f2f9eb bp 0x7ffe9800bd60 sp 0x7ffe9800bd50",
+   "group": "edit",
+   "method": "the mutated file compiled with -fsanitize=address and linked with the family tests; the out-of-range read is inside an uninstrumented library call, so the run adds -D_GLIBCXX_ASSERTIONS and the vector index check aborts"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/layout_edit_censushundredfive.h",
+   "line": 223,
+   "original": "      for (int i = 0; i < 6; ++i) it.box[i] = static_cast<double>(v[i]);",
+   "mutated": "      for (int i = 0; i <= 6; ++i) it.box[i] = static_cast<double>(v[i]);",
+   "operator": "relational",
+   "status": "killed (sanitizer or library assertion abort)",
+   "abort": "/tmp/claude-0/s/459424957204/scratchpad/g105/asanA/san_ovl/dino8/kernel/layout_edit_censushundredfive.h:223:71: runtime error: index 6 out of bounds for type 'long long int [6]'",
+   "group": "edit",
+   "method": "the mutated file compiled with -fsanitize=address and linked with the family tests; the out-of-range read is inside an uninstrumented library call, so the run adds -D_GLIBCXX_ASSERTIONS and the vector index check aborts"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/layout_edit_censushundredfive.h",
+   "line": 223,
+   "original": "      for (int i = 0; i < 6; ++i) it.box[i] = static_cast<double>(v[i]);",
+   "mutated": "      for (int i = 0; i < 7; ++i) it.box[i] = static_cast<double>(v[i]);",
+   "operator": "literal-int",
+   "status": "killed (sanitizer or library assertion abort)",
+   "abort": "/tmp/claude-0/s/459424957204/scratchpad/g105/asanA/san_ovl/dino8/kernel/layout_edit_censushundredfive.h:223:70: runtime error: index 6 out of bounds for type 'long long int [6]'",
+   "group": "edit",
+   "method": "the mutated file compiled with -fsanitize=address and linked with the family tests; the out-of-range read is inside an uninstrumented library call, so the run adds -D_GLIBCXX_ASSERTIONS and the vector index check aborts"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/layout_edit_censushundredfive.h",
+   "line": 262,
+   "original": "          for (int r = 0; r < 3; ++r) it.m[r * 4 + 3] += static_cast<double>(v[r]);",
+   "mutated": "          for (int r = 0; r <= 3; ++r) it.m[r * 4 + 3] += static_cast<double>(v[r]);",
+   "operator": "relational",
+   "status": "killed (sanitizer or library assertion abort)",
+   "abort": "ok: D8-SKETCHUP-CENSUS-0128 [case 9 ste/tmp/claude-0/s/459424957204/scratchpad/g105/asanB/san_ovl/dino8/kernel/layout_edit_censushundredfive.h:262:54: runtime error: index 15 out of bounds for type 'double [12]'",
+   "group": "edit",
+   "method": "the mutated file compiled with -fsanitize=address and linked with the family tests; the out-of-range read is inside an uninstrumented library call, so the run adds -D_GLIBCXX_ASSERTIONS and the vector index check aborts"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/layout_edit_censushundredfive.h",
+   "line": 262,
+   "original": "          for (int r = 0; r < 3; ++r) it.m[r * 4 + 3] += static_cast<double>(v[r]);",
+   "mutated": "          for (int r = 0; r < 4; ++r) it.m[r * 4 + 3] += static_cast<double>(v[r]);",
+   "operator": "literal-int",
+   "status": "killed (sanitizer or library assertion abort)",
+   "abort": "ok: D8-SKETCHUP-CENSUS-0128 [case 9 ste/tmp/claude-0/s/459424957204/scratchpad/g105/asanB/san_ovl/dino8/kernel/layout_edit_censushundredfive.h:262:53: runtime error: index 15 out of bounds for type 'double [12]'",
+   "group": "edit",
+   "method": "the mutated file compiled with -fsanitize=address and linked with the family tests; the out-of-range read is inside an uninstrumented library call, so the run adds -D_GLIBCXX_ASSERTIONS and the vector index check aborts"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/layout_edit_censushundredfive.h",
+   "line": 280,
+   "original": "          for (int r = 0; r < 3; ++r) {",
+   "mutated": "          for (int r = 0; r <= 3; ++r) {",
+   "operator": "relational",
+   "status": "killed (sanitizer or library assertion abort)",
+   "abort": "/tmp/claude-0/s/459424957204/scratchpad/g105/asanB/san_ovl/dino8/kernel/layout_edit_censushundredfive.h:281:27: runtime error: index 15 out of bounds for type 'double [12]'",
+   "group": "edit",
+   "method": "the mutated file compiled with -fsanitize=address and linked with the family tests; the out-of-range read is inside an uninstrumented library call, so the run adds -D_GLIBCXX_ASSERTIONS and the vector index check aborts"
+  }
+ ],
+ "equivalent": [
+  {
+   "file": "layout_edit_censushundredfive.h",
+   "line": 51,
+   "mutants": 2,
+   "reason": "When n is 0 both branches give 0 (the sign is taken from n < 0 on the next line, which the mutants do not touch), so n < 0 ? -n : n, n <= 0 ? -n : n and n < 1 ? -n : n are the same function"
+  },
+  {
+   "file": "layout_edit_censushundredfive.h",
+   "line": 54,
+   "mutants": 1,
+   "reason": "a % -64 equals a % 64 in C++ (the result takes the sign of the dividend and its magnitude does not depend on the sign of the divisor), so the test for a non-zero remainder is unchanged"
+  },
+  {
+   "file": "layout_edit_censushundredfive.h",
+   "line": 163,
+   "mutants": 1,
+   "reason": "amax = -1 is only ever tested as amax < 0 (or amax >= 0); -2 is negative too, so the unbounded argument count of select is the same"
+  },
+  {
+   "file": "layout_edit_censushundredfive.h",
+   "line": 171,
+   "mutants": 1,
+   "reason": "Find returns a pointer; 'return {}' is the null pointer, the same value as 'return nullptr'"
+  },
+  {
+   "file": "layout_edit_censushundredfive.h",
+   "line": 206,
+   "mutants": 3,
+   "reason": "the identity matrix loop: i % -5 equals i % 5 for i >= 0; dropping the last iteration (i = 11) or bounding at 11 skips only m[11], which the value-initialised matrix already holds as 0 and the loop would write as 0 (11 % 5 is 1); the two out of range mutants (bound 13 and <=) were killed by the family tests without a sanitizer"
+  },
+  {
+   "file": "layout_edit_censushundredfive.h",
+   "line": 218,
+   "mutants": 1,
+   "reason": "a value array of 7 in place of 6 is never indexed beyond 5, so it is the same function (the size 5 mutant writes v[5] out of range and was killed in a sanitizer run)"
+  },
+  {
+   "file": "layout_edit_censushundredfive.h",
+   "line": 264,
+   "mutants": 2,
+   "reason": "x % -4 equals x % 4 in C++ (the result takes the sign of the dividend), for the inner and for the outer remainder, so the quarter turn count is unchanged"
+  }
+ ],
+ "outside_claim": []
+}

@@ -60,7 +60,7 @@ def row_gates(rid):
 
 
 manifest = {"batch_id": a.batch_id, "branch": a.branch,
-            "scope_note": "These credits cover 34 SketchUp and LayOut command rows with a document-state effect (stacking order, alignment, flipping, layer moves and deletion, flips of groups and components along their own axes, move and rotate with a copy mode, grip scaling with a uniform mode, push-pull and offset with their repeats, eraser variants, selection toggle, section plane reversal, axes move, texture angle and reset, edit context); each is rewritten into a measurable clause set (accepted calls and the resulting board text, refusals with their message, undo and redo depths and round trip, a recorded call made with two redo entries pending) and pinned by tables from an independent Python model with exact rational arithmetic; none claims equality with the reference applications; the reference applications own behaviour stays in the open remainder rows.",
+            "scope_note": "These credits cover 8 SketchUp command rows with a document-state effect (the six flips of a group or a component along one of its own local axes, and the repeat of the last push-pull distance and of the last offset distance); each is rewritten into a measurable clause set (accepted calls and the resulting board text, refusals with their message, undo and redo depths and round trip, a recorded call made with two redo entries pending) and pinned by tables from an independent Python model with exact rational arithmetic; none claims equality with the reference application; the reference application own behaviour stays in the open remainder rows.",
             "claim_map": claims, "rows": []}
 lines = []
 for r in rows:

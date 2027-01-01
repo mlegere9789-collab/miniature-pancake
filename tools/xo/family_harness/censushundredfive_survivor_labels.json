@@ -1,0 +1,44 @@
+[
+ {
+  "file": "layout_edit_censushundredfive.h",
+  "line": 51,
+  "kind": "equivalent",
+  "reason": "When n is 0 both branches give 0 (the sign is taken from n < 0 on the next line, which the mutants do not touch), so n < 0 ? -n : n, n <= 0 ? -n : n and n < 1 ? -n : n are the same function"
+ },
+ {
+  "file": "layout_edit_censushundredfive.h",
+  "line": 54,
+  "kind": "equivalent",
+  "reason": "a % -64 equals a % 64 in C++ (the result takes the sign of the dividend and its magnitude does not depend on the sign of the divisor), so the test for a non-zero remainder is unchanged"
+ },
+ {
+  "file": "layout_edit_censushundredfive.h",
+  "line": 163,
+  "kind": "equivalent",
+  "reason": "amax = -1 is only ever tested as amax < 0 (or amax >= 0); -2 is negative too, so the unbounded argument count of select is the same"
+ },
+ {
+  "file": "layout_edit_censushundredfive.h",
+  "line": 171,
+  "kind": "equivalent",
+  "reason": "Find returns a pointer; 'return {}' is the null pointer, the same value as 'return nullptr'"
+ },
+ {
+  "file": "layout_edit_censushundredfive.h",
+  "line": 206,
+  "kind": "equivalent",
+  "reason": "the identity matrix loop: i % -5 equals i % 5 for i >= 0; dropping the last iteration (i = 11) or bounding at 11 skips only m[11], which the value-initialised matrix already holds as 0 and the loop would write as 0 (11 % 5 is 1); the two out of range mutants (bound 13 and <=) were killed by the family tests without a sanitizer"
+ },
+ {
+  "file": "layout_edit_censushundredfive.h",
+  "line": 218,
+  "kind": "equivalent",
+  "reason": "a value array of 7 in place of 6 is never indexed beyond 5, so it is the same function (the size 5 mutant writes v[5] out of range and was killed in a sanitizer run)"
+ },
+ {
+  "file": "layout_edit_censushundredfive.h",
+  "line": 264,
+  "kind": "equivalent",
+  "reason": "x % -4 equals x % 4 in C++ (the result takes the sign of the dividend), for the inner and for the outer remainder, so the quarter turn count is unchanged"
+ }
+]
