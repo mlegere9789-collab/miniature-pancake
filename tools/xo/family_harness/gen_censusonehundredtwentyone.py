@@ -219,7 +219,8 @@ def offers(spec):
         for v in (lo, hi, mid, lo + 0.001 * span, hi - 0.001 * span, lo - 0.001 * span, hi + 0.001 * span, lo - 1e-9 * span, hi + 1e-9 * span, lo + 1e-9 * span, hi - 1e-9 * span, lo - 1e-3, lo - 1e-6, hi + 1e-3, hi + 1e-6):
             cands += [repr(v)]
         # more than ten significant digits: canonical real text is a ten digit rounding (kills a wider precision), 11 digits just above the limit
-        for e in (-2, -1, 0, 1, 2, 4, 5):
+        eh = int(math.floor(math.log10(hi))) if hi > 0 else 0  # exponents just below the top of the range, so long inputs are accepted for ranges far from 1
+        for e in sorted({-2, -1, 0, 1, 2, 4, 5, eh - 1, eh - 2}):
             for sgn in ("", "-"):
                 for m10 in ("1.2345678907", "1.2345678901234", "1.234567890149", "9.876543210987654", "1.00000000004"):
                     cands.append("%s%se%d" % (sgn, m10, e))
