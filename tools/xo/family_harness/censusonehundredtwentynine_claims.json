@@ -1,6 +1,6 @@
 {
  "file": "dino8-kernel/src/gh_censusonehundredtwentynine.cpp",
- "note": "Claimed code: every function of gh_censusonehundredtwentynine.cpp (lines 1-411, the whole file; the header declares the functions and holds no logic), gated with every mutant the tool generates (--max-per-line 100, --max 3000, both above the candidate count 1263, so nothing is sampled out), at the branch tip. Earlier tuning runs used seeds 4401, 4402 and 7713. Survivors are labelled in censusonehundredtwentynine_survivor_labels.json; the out-of-range loop bounds (undefined behaviour) were killed in a sanitizer run.",
+ "note": "Claimed code: every function of gh_censusonehundredtwentynine.cpp (lines 1-411, the whole file; the header declares the functions and holds no logic), gated with every mutant the tool generates (--max-per-line 100, --max 3000, both above the candidate count 1263, so nothing is sampled out), at the branch tip. Earlier tuning runs used seeds 4401, 4402, 7713 and 7714 (the latter at the previous tip). Survivors are labelled in censusonehundredtwentynine_survivor_labels.json; the out-of-range loop bounds (undefined behaviour) were killed in a sanitizer run.",
  "tests_run": "all 19 tests of the family",
  "groups": [
   {

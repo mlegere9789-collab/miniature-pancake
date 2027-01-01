@@ -4,7 +4,7 @@
  "scope_note": "These credits cover 19 Grasshopper census rows (analysis period steps, Julian to Gregorian date, elastic constants, opaque layer and assembly thermal values, restrained-bar thermal force, point grid, legend breaks, block averages, triangle and quad subdivision, four rectangle panellings and three spring or force goals), each rewritten into a measurable clause set of this model's own definition and pinned by tables from independent Python oracles; none claims equality with the reference application output.",
  "claim_map": {
   "file": "dino8-kernel/src/gh_censusonehundredtwentynine.cpp",
-  "note": "Claimed code: every function of gh_censusonehundredtwentynine.cpp (lines 1-411, the whole file; the header declares the functions and holds no logic), gated with every mutant the tool generates (--max-per-line 100, --max 3000, both above the candidate count 1263, so nothing is sampled out), at the branch tip. Earlier tuning runs used seeds 4401 and 4402. Survivors are labelled in censusonehundredtwentynine_survivor_labels.json; the out-of-range loop bounds (undefined behaviour) were killed in a sanitizer run.",
+  "note": "Claimed code: every function of gh_censusonehundredtwentynine.cpp (lines 1-411, the whole file; the header declares the functions and holds no logic), gated with every mutant the tool generates (--max-per-line 100, --max 3000, both above the candidate count 1263, so nothing is sampled out), at the branch tip. Earlier tuning runs used seeds 4401, 4402, 7713 and 7714 (the latter at the previous tip). Survivors are labelled in censusonehundredtwentynine_survivor_labels.json; the out-of-range loop bounds (undefined behaviour) were killed in a sanitizer run.",
   "tests_run": "all 19 tests of the family",
   "groups": [
    {
@@ -72,8 +72,8 @@
    "gate_files": [
     "parity/qc/w0_p2_census129_gate/family.json"
    ],
-   "own_mutants": 17,
-   "own_killed": 17,
+   "own_mutants": 0,
+   "own_killed": 0,
    "split_rows": [
     "D8-GH-SPLITB-6050"
    ]
@@ -104,8 +104,8 @@
    "gate_files": [
     "parity/qc/w0_p2_census129_gate/family.json"
    ],
-   "own_mutants": 6,
-   "own_killed": 6,
+   "own_mutants": 0,
+   "own_killed": 0,
    "split_rows": [
     "D8-GH-SPLITB-6051"
    ]
@@ -132,8 +132,8 @@
    "gate_files": [
     "parity/qc/w0_p2_census129_gate/family.json"
    ],
-   "own_mutants": 4,
-   "own_killed": 4,
+   "own_mutants": 0,
+   "own_killed": 0,
    "split_rows": [
     "D8-GH-SPLITB-6052"
    ]
@@ -164,8 +164,8 @@
    "gate_files": [
     "parity/qc/w0_p2_census129_gate/family.json"
    ],
-   "own_mutants": 19,
-   "own_killed": 19,
+   "own_mutants": 0,
+   "own_killed": 0,
    "split_rows": [
     "D8-GH-SPLITB-6053"
    ]
@@ -192,8 +192,8 @@
    "gate_files": [
     "parity/qc/w0_p2_census129_gate/family.json"
    ],
-   "own_mutants": 8,
-   "own_killed": 8,
+   "own_mutants": 0,
+   "own_killed": 0,
    "split_rows": [
     "D8-GH-SPLITB-6054"
    ]
@@ -220,8 +220,8 @@
    "gate_files": [
     "parity/qc/w0_p2_census129_gate/family.json"
    ],
-   "own_mutants": 8,
-   "own_killed": 8,
+   "own_mutants": 0,
+   "own_killed": 0,
    "split_rows": [
     "D8-GH-SPLITB-6055"
    ]
@@ -248,8 +248,8 @@
    "gate_files": [
     "parity/qc/w0_p2_census129_gate/family.json"
    ],
-   "own_mutants": 10,
-   "own_killed": 10,
+   "own_mutants": 0,
+   "own_killed": 0,
    "split_rows": [
     "D8-GH-SPLITB-6056"
    ]
@@ -276,8 +276,8 @@
    "gate_files": [
     "parity/qc/w0_p2_census129_gate/family.json"
    ],
-   "own_mutants": 6,
-   "own_killed": 6,
+   "own_mutants": 0,
+   "own_killed": 0,
    "split_rows": [
     "D8-GH-SPLITB-6057"
    ]
@@ -304,8 +304,8 @@
    "gate_files": [
     "parity/qc/w0_p2_census129_gate/family.json"
    ],
-   "own_mutants": 6,
-   "own_killed": 6,
+   "own_mutants": 0,
+   "own_killed": 0,
    "split_rows": [
     "D8-GH-SPLITB-6058"
    ]
@@ -326,14 +326,14 @@
     },
     {
      "id": "c3",
-     "text": "a list of the wrong length, a non-finite coordinate, or two neighbouring corners (the last with the first) at the same place is refused with a message"
+     "text": "a list of the wrong length, a non-finite coordinate, or two neighbouring corners (the last with the first) at the same place is refused with a message, while neighbouring corners that differ in the x, the y or the z coordinate alone are accepted"
     }
    ],
    "gate_files": [
     "parity/qc/w0_p2_census129_gate/family.json"
    ],
-   "own_mutants": 8,
-   "own_killed": 8,
+   "own_mutants": 0,
+   "own_killed": 0,
    "split_rows": [
     "D8-GH-SPLITB-6059"
    ]
@@ -354,14 +354,14 @@
     },
     {
      "id": "c3",
-     "text": "a list of the wrong length, a non-finite coordinate, or two neighbouring corners (the last with the first) at the same place is refused with a message"
+     "text": "a list of the wrong length, a non-finite coordinate, or two neighbouring corners (the last with the first) at the same place is refused with a message, while neighbouring corners that differ in the x, the y or the z coordinate alone are accepted"
     }
    ],
    "gate_files": [
     "parity/qc/w0_p2_census129_gate/family.json"
    ],
-   "own_mutants": 8,
-   "own_killed": 8,
+   "own_mutants": 0,
+   "own_killed": 0,
    "split_rows": [
     "D8-GH-SPLITB-6060"
    ]
@@ -382,14 +382,14 @@
     },
     {
      "id": "c3",
-     "text": "a list of the wrong length, a non-finite coordinate, or two neighbouring corners (the last with the first) at the same place is refused with a message"
+     "text": "a list of the wrong length, a non-finite coordinate, or two neighbouring corners (the last with the first) at the same place is refused with a message, while neighbouring corners that differ in the x, the y or the z coordinate alone are accepted"
     }
    ],
    "gate_files": [
     "parity/qc/w0_p2_census129_gate/family.json"
    ],
-   "own_mutants": 8,
-   "own_killed": 8,
+   "own_mutants": 0,
+   "own_killed": 0,
    "split_rows": [
     "D8-GH-SPLITB-6061"
    ]
@@ -416,8 +416,8 @@
    "gate_files": [
     "parity/qc/w0_p2_census129_gate/family.json"
    ],
-   "own_mutants": 8,
-   "own_killed": 8,
+   "own_mutants": 0,
+   "own_killed": 0,
    "split_rows": [
     "D8-GH-SPLITB-6062"
    ]
@@ -444,8 +444,8 @@
    "gate_files": [
     "parity/qc/w0_p2_census129_gate/family.json"
    ],
-   "own_mutants": 8,
-   "own_killed": 8,
+   "own_mutants": 0,
+   "own_killed": 0,
    "split_rows": [
     "D8-GH-SPLITB-6063"
    ]
@@ -472,8 +472,8 @@
    "gate_files": [
     "parity/qc/w0_p2_census129_gate/family.json"
    ],
-   "own_mutants": 8,
-   "own_killed": 8,
+   "own_mutants": 0,
+   "own_killed": 0,
    "split_rows": [
     "D8-GH-SPLITB-6064"
    ]
@@ -500,8 +500,8 @@
    "gate_files": [
     "parity/qc/w0_p2_census129_gate/family.json"
    ],
-   "own_mutants": 8,
-   "own_killed": 8,
+   "own_mutants": 0,
+   "own_killed": 0,
    "split_rows": [
     "D8-GH-SPLITB-6065"
    ]
@@ -528,8 +528,8 @@
    "gate_files": [
     "parity/qc/w0_p2_census129_gate/family.json"
    ],
-   "own_mutants": 12,
-   "own_killed": 12,
+   "own_mutants": 0,
+   "own_killed": 0,
    "split_rows": [
     "D8-GH-SPLITB-6066"
    ]
@@ -556,8 +556,8 @@
    "gate_files": [
     "parity/qc/w0_p2_census129_gate/family.json"
    ],
-   "own_mutants": 16,
-   "own_killed": 16,
+   "own_mutants": 0,
+   "own_killed": 0,
    "split_rows": [
     "D8-GH-SPLITB-6067"
    ]
@@ -584,8 +584,8 @@
    "gate_files": [
     "parity/qc/w0_p2_census129_gate/family.json"
    ],
-   "own_mutants": 8,
-   "own_killed": 8,
+   "own_mutants": 0,
+   "own_killed": 0,
    "split_rows": [
     "D8-GH-SPLITB-6068"
    ]

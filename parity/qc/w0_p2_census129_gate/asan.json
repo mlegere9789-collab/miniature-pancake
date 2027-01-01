@@ -6,7 +6,7 @@
   "mutated": "  for (std::size_t i = 0; i <= w.size(); ++i)",
   "operator": "relational",
   "status": "killed (sanitizer or library assertion abort)",
-  "abort": "ok: D8-GH-CENSUS-0205 [conductivity -0.1] message: got <conductivity must be a number above 0>, want <co/usr/include/c++/13/bits/stl_vector.h:1147: std::vector<_Tp, _Alloc>::const_reference std::vector<_Tp, _Alloc>::operator[](size_type) const [with _Tp = std::__cxx11::basic_string<char>; _Alloc = s"
+  "abort": "ok: D8-GH-CENSUS-0205 [conductivity and density both bad names conductiv/usr/include/c++/13/bits/stl_vector.h:1147: std::vector<_Tp, _Alloc>::const_reference std::vector<_Tp, _Alloc>::operator[](size_type) const [with _Tp = std::__cxx11::basic_string<char>; _Alloc = std::allocator<std::__cxx11::basi"
  },
  {
   "file": "dino8-kernel/src/gh_censusonehundredtwentynine.cpp",
@@ -21,19 +21,28 @@
   "file": "dino8-kernel/src/gh_censusonehundredtwentynine.cpp",
   "line": 186,
   "original": "  for (int k = 0; k < 3; ++k) g[k] = (tri[k] + tri[3 + k] + tri[6 + k]) / 3;",
-  "mutated": "  for (int k = 0; k < 4; ++k) g[k] = (tri[k] + tri[3 + k] + tri[6 + k]) / 3;",
-  "operator": "literal-int",
+  "mutated": "  for (int k = 0; k <= 3; ++k) g[k] = (tri[k] + tri[3 + k] + tri[6 + k]) / 3;",
+  "operator": "relational",
   "status": "killed (sanitizer or library assertion abort)",
-  "abort": "ok: D8-GH-CENSUS-0231 [corners 2 and 3 the same] messag/usr/include/c++/13/bits/stl_vector.h:1147: std::vector<_Tp, _Alloc>::const_reference std::vector<_Tp, _Alloc>::operator[](size_type) const [with _Tp = double; _Alloc = std::allocator<double>; const_reference = const double&; size_type = long un"
+  "abort": "ok: D8-GH-CENSUS-0231 [too many numbers] message: got <a quad needs 12 numbers>, want <a quad n/usr/include/c++/13/bits/stl_vector.h:1147: std::vector<_Tp, _Alloc>::const_reference std::vector<_Tp, _Alloc>::operator[](size_type) const [with _Tp = double; _Alloc = std::allocator<double>; const_refere"
  },
  {
   "file": "dino8-kernel/src/gh_censusonehundredtwentynine.cpp",
   "line": 186,
   "original": "  for (int k = 0; k < 3; ++k) g[k] = (tri[k] + tri[3 + k] + tri[6 + k]) / 3;",
-  "mutated": "  for (int k = 0; k <= 3; ++k) g[k] = (tri[k] + tri[3 + k] + tri[6 + k]) / 3;",
+  "mutated": "  for (int k = 0; k < 4; ++k) g[k] = (tri[k] + tri[3 + k] + tri[6 + k]) / 3;",
+  "operator": "literal-int",
+  "status": "killed (sanitizer or library assertion abort)",
+  "abort": "ok: D8-GH-CENSUS-0231 [too many numbers] message: got <a quad needs 12 numbers>, want <a quad n/usr/include/c++/13/bits/stl_vector.h:1147: std::vector<_Tp, _Alloc>::const_reference std::vector<_Tp, _Alloc>::operator[](size_type) const [with _Tp = double; _Alloc = std::allocator<double>; const_refere"
+ },
+ {
+  "file": "dino8-kernel/src/gh_censusonehundredtwentynine.cpp",
+  "line": 206,
+  "original": "    for (int i = 0; i < 4; ++i) m[i][k] = (quad[3 * i + k] + quad[3 * ((i + 1) % 4) + k]) / 2;",
+  "mutated": "    for (int i = 0; i <= 4; ++i) m[i][k] = (quad[3 * i + k] + quad[3 * ((i + 1) % 4) + k]) / 2;",
   "operator": "relational",
   "status": "killed (sanitizer or library assertion abort)",
-  "abort": "ok: D8-GH-CENSUS-0231 [corners 2 and 3 the same] messag/usr/include/c++/13/bits/stl_vector.h:1147: std::vector<_Tp, _Alloc>::const_reference std::vector<_Tp, _Alloc>::operator[](size_type) const [with _Tp = double; _Alloc = std::allocator<double>; const_reference = const double&; size_type = long un"
+  "abort": "ok: D8-GH-CENSUS-0216 [height and count bad names height] the result is left unchange/usr/include/c++/13/bits/stl_vector.h:1147: std::vector<_Tp, _Alloc>::const_reference std::vector<_Tp, _Alloc>::operator[](size_type) const [with _Tp = double; _Alloc = std::allocator<double>; const_reference = cons"
  },
  {
   "file": "dino8-kernel/src/gh_censusonehundredtwentynine.cpp",
