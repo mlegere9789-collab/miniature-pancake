@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_parameter_settings_censusonehundredfortyfive.h",
+"line": 69,
+"original": "ms::MkColour(\"theme.text_editor_colour\", \"#1E1E1E\"),",
+"mutated": "ms::MkColour(\"theme.text_editor_colour\", \"#0E1E1E\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_parameter_settings_censusonehundredfortyfive.h",
+"line": 69,
+"original": "ms::MkColour(\"theme.text_editor_colour\", \"#1E1E1E\"),",
+"mutated": "ms::MkColour(\"theme.text_editor_colourx\", \"#1E1E1E\"),",
+"status": "killed",
+"round": "key renamed"
+}
+]

@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_parameter_settings_censusonehundredfortyfive.h",
+"line": 88,
+"original": "ms::MkChoice(\"gpencil.select_mode\", {\"point\", \"stroke\", \"segment\"}, \"point\"),",
+"mutated": "ms::MkChoice(\"gpencil.select_mode\", {\"point\", \"stroke\", \"segment\"}, \"stroke\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_parameter_settings_censusonehundredfortyfive.h",
+"line": 88,
+"original": "ms::MkChoice(\"gpencil.select_mode\", {\"point\", \"stroke\", \"segment\"}, \"point\"),",
+"mutated": "ms::MkChoice(\"gpencil.select_modex\", {\"point\", \"stroke\", \"segment\"}, \"point\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_parameter_settings_censusonehundredfortyfive.h",
+"line": 88,
+"original": "ms::MkChoice(\"gpencil.select_mode\", {\"point\", \"stroke\", \"segment\"}, \"point\"),",
+"mutated": "ms::MkChoice(\"gpencil.select_mode\", {\"pointz\", \"stroke\", \"segment\"}, \"point\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_parameter_settings_censusonehundredfortyfive.h",
+"line": 88,
+"original": "ms::MkChoice(\"gpencil.select_mode\", {\"point\", \"stroke\", \"segment\"}, \"point\"),",
+"mutated": "ms::MkChoice(\"gpencil.select_mode\", {\"point\", \"stroke\"}, \"point\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_parameter_settings_censusonehundredfortyfive.h",
+"line": 88,
+"original": "ms::MkChoice(\"gpencil.select_mode\", {\"point\", \"stroke\", \"segment\"}, \"point\"),",
+"mutated": "ms::MkChoice(\"gpencil.select_mode\", {\"point\", \"stroke\", \"segment\", \"zz\"}, \"point\"),",
+"status": "killed",
+"round": "word added"
+}
+]

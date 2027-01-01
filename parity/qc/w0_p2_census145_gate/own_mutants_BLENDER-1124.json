@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_parameter_settings_censusonehundredfortyfive.h",
+"line": 76,
+"original": "ms::MkSwitch(\"prefs.duplicate_data_grease_pencil\", false),",
+"mutated": "ms::MkSwitch(\"prefs.duplicate_data_grease_pencil\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_parameter_settings_censusonehundredfortyfive.h",
+"line": 76,
+"original": "ms::MkSwitch(\"prefs.duplicate_data_grease_pencil\", false),",
+"mutated": "ms::MkSwitch(\"prefs.duplicate_data_grease_pencilx\", false),",
+"status": "killed",
+"round": "key renamed"
+}
+]
