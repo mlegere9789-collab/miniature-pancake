@@ -1,0 +1,74 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/sketchup_workflow_settings_censusonehundredtwentythree.h",
+"line": 52,
+"original": "ms::MkReal(\"bevel.distance_m\", 0.01, 0.0, 1000.0, true),",
+"mutated": "ms::MkReal(\"bevel.distance_m\", 0.51, 0.0, 1000.0, true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/sketchup_workflow_settings_censusonehundredtwentythree.h",
+"line": 52,
+"original": "ms::MkReal(\"bevel.distance_m\", 0.01, 0.0, 1000.0, true),",
+"mutated": "ms::MkReal(\"bevel.distance_mx\", 0.01, 0.0, 1000.0, true),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/sketchup_workflow_settings_censusonehundredtwentythree.h",
+"line": 52,
+"original": "ms::MkReal(\"bevel.distance_m\", 0.01, 0.0, 1000.0, true),",
+"mutated": "ms::MkReal(\"bevel.distance_m\", 0.01, 0.001, 1000.0, true),",
+"status": "killed",
+"round": "lower bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/sketchup_workflow_settings_censusonehundredtwentythree.h",
+"line": 52,
+"original": "ms::MkReal(\"bevel.distance_m\", 0.01, 0.0, 1000.0, true),",
+"mutated": "ms::MkReal(\"bevel.distance_m\", 0.01, -0.001, 1000.0, true),",
+"status": "killed",
+"round": "lower bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/sketchup_workflow_settings_censusonehundredtwentythree.h",
+"line": 52,
+"original": "ms::MkReal(\"bevel.distance_m\", 0.01, 0.0, 1000.0, true),",
+"mutated": "ms::MkReal(\"bevel.distance_m\", 0.01, 0.0, 1001.0, true),",
+"status": "killed",
+"round": "upper bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/sketchup_workflow_settings_censusonehundredtwentythree.h",
+"line": 52,
+"original": "ms::MkReal(\"bevel.distance_m\", 0.01, 0.0, 1000.0, true),",
+"mutated": "ms::MkReal(\"bevel.distance_m\", 0.01, 0.0, 999.0, true),",
+"status": "killed",
+"round": "upper bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/sketchup_workflow_settings_censusonehundredtwentythree.h",
+"line": 52,
+"original": "ms::MkReal(\"bevel.distance_m\", 0.01, 0.0, 1000.0, true),",
+"mutated": "ms::MkReal(\"bevel.distance_m\", 0.01, 0.0, 1000.0, false),",
+"status": "killed",
+"round": "exclusive bound flag flipped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/sketchup_workflow_settings_censusonehundredtwentythree.h",
+"line": 169,
+"original": "values_[sp->key] = canon;",
+"mutated": "if (values_[sp->key] == sp->def) values_[sp->key] = canon;",
+"status": "killed",
+"round": "load first valid line wins"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/sketchup_workflow_settings_censusonehundredtwentythree.h",
+"line": 169,
+"original": "values_[sp->key] = canon;",
+"mutated": "if (canon != sp->def) values_[sp->key] = canon;",
+"status": "killed",
+"round": "load skips a line equal to the default"
+}
+]
