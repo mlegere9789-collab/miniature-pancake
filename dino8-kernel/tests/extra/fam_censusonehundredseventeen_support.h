@@ -128,6 +128,28 @@ inline void CheckRefuses(const char* row) {
       Ck(m.UndoDepth() == depth && m.RedoDepth() == 0, row, label.c_str(), "the lists are unchanged");
     }
   }
+  // refusals made while redo entries are pending: Set alt, Set other, Undo, then the refused text; nothing may change and Redo must still work
+  std::string other_text, other_canon;
+  for (const auto& a : c.accept)
+    if (std::string(a.second) != alt.second) { other_text = a.first; other_canon = a.second; break; }
+  Ck(!other_canon.empty() || c.kind == 't', row, "pending", "a second accepted value exists for the pending-redo case");
+  for (int unknown = 0; unknown < 2; ++unknown) {
+    for (const std::string& r : c.refuse) {
+      if (unknown && &r != &c.refuse.front()) break;
+      ms::Model m;
+      std::string msg, m1;
+      Ck(m.Set(c.key, alt.first, m1) && m.Set(c.key, other_text, m1) && m.Undo(), row, "pending", "set alt, set other, undo");
+      const std::string label = std::string(unknown ? "unknown key" : "refused text #" + Short(r)) + " with redo pending";
+      const std::string save_before = m.Save();
+      const bool ok = unknown ? m.Set("nosuch.key", "1", msg) : m.Set(c.key, r, msg);
+      Ck(!ok, row, label.c_str(), "the text is refused");
+      Ck(m.UndoDepth() == 1 && m.RedoDepth() == 1, row, label.c_str(), "the undo list holds 1 entry and the redo list holds 1 entry, got " + std::to_string(m.UndoDepth()) + " and " + std::to_string(m.RedoDepth()));
+      Ck(m.Get(c.key) == alt.second, row, label.c_str(), "the stored value is still " + alt.second + ", got " + m.Get(c.key));
+      Ck(m.Save() == save_before, row, label.c_str(), "the saved text is unchanged");
+      Ck(m.Redo() && m.Get(c.key) == other_canon, row, label.c_str(), "redo still applies the pending change, value " + other_canon + ", got " + m.Get(c.key));
+      Ck(m.UndoDepth() == 2 && m.RedoDepth() == 0, row, label.c_str(), "after the redo the undo list holds 2 entries and the redo list none");
+    }
+  }
   ms::Model m;
   std::string msg;
   Ck(!m.Set("nosuch.key", "1", msg) && Has(msg, "nosuch.key"), row, "unknown", "a key that is not declared is refused with a message naming it");
