@@ -1,0 +1,400 @@
+[
+ {
+  "id": "D8-AUTOCAD-CENSUS-1190",
+  "split_id": "D8-AUTOCAD-SPLITB-1060",
+  "test": "extra::FamCensusEightySixLayerViewportColor",
+  "program": "autocad",
+  "op": "the layer property color as a per-viewport override (a colour index, a whole number from 1 to 255, default 7)",
+  "statement": "Dino 8 keeps the Layer VP Color setting (override of a layer's color in one layout viewport) as the per-viewport override of the layer property color, a colour index, a whole number from 1 to 255, default 7: a layer shows its own value and a viewport an override of it; the override takes only values so declared, refuses every other text, an unknown viewport, layer or property with a message naming the property and leaves all state unchanged, is cleared back to the layer's own value, is written to a saved text and restored on reload, and is undone and redone with each change.",
+  "corpus": "fam_censuseightysix_tests.cpp: 84 scripted scenarios of the layer property color as a per-viewport override (a colour index, a whole number from 1 to 255, default 7) (1600 steps), expected results from the Python models of gen_censuseightysix.py",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "every result and refusal of each scripted step compared exactly as text; decimal numbers are printed with %.10g (ten significant digits); closed-form map and opacity results are the oracle's doubles printed the same way; both sides of every range, length and scale bound are offered"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "a layer starts with the declared default of the property, every viewport shows it, an unknown property name is refused, and the saved text lists the layer with its default"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (blanks, signs, leading zeros, letter case of words as declared) and stored in its canonical spelling as the override of one layer in one viewport; the layer's own value, the other viewports, the other layers and the other properties keep showing theirs; setting through viewport 0 changes the layer's own value"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (just outside a bound, empty, malformed, too long), an unknown viewport, layer or property is refused with a message naming the property, and the values, the saved text and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "clearing an override shows the layer's own value again in that viewport only; clearing where there is no override, clearing the layer's own value and clearing in an unknown viewport are refused; an override belongs to one layer and one viewport, and removing a viewport forgets its overrides"
+   },
+   {
+    "id": "c5",
+    "text": "the saved text written after a series of changes loads back to the same effective values, overrides, layers and viewports, with empty undo and redo lists"
+   },
+   {
+    "id": "c6",
+    "text": "loading counts the lines it cannot apply (unknown kind, wrong field count, refused value, unknown viewport or layer, duplicates, non-canonical text), starts from a fresh store with layer 0, and leaves the undo list empty"
+   },
+   {
+    "id": "c7",
+    "text": "undo restores the state before the last change and redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, a new change after an undo discards the redo list, and random series of changes keep model and oracle equal"
+   }
+  ],
+  "rest": "what the override does to drawing and plotting in the application (colour, line type and line weight resolution by the reference application, its layer properties palette and plot pipeline), and the reference application's own values, ranges and file format",
+  "notes": "P2 census86 2026-12-31: test extra::FamCensusEightySixLayerViewportColor in dino8-kernel/tests/extra/fam_censuseightysix_tests.cpp, scenario tables from tools/xo/family_harness/gen_censuseightysix.py (oracle: Python models of the typed property grammars, the name rule, a snapshot journal and the closed forms sheet = centre + (model - viewed) * scale and opacity = 1 - transparency / 100); clauses c1, c2, c3, c4, c5, c6, c7 all asserted; narrowed to the layer property color as a per-viewport override (a colour index, a whole number from 1 to 255, default 7), remainder in open row D8-AUTOCAD-SPLITB-1060"
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-1191",
+  "split_id": "D8-AUTOCAD-SPLITB-1061",
+  "test": "extra::FamCensusEightySixLayerViewportLinetype",
+  "program": "autocad",
+  "op": "the layer property linetype as a per-viewport override (a line type name, text of at most 64 bytes with blanks around it removed, no control characters, never empty, default \"Continuous\")",
+  "statement": "Dino 8 keeps the Layer VP Linetype setting (override of a layer's linetype in one layout viewport) as the per-viewport override of the layer property linetype, a line type name, text of at most 64 bytes with blanks around it removed, no control characters, never empty, default \"Continuous\": a layer shows its own value and a viewport an override of it; the override takes only values so declared, refuses every other text, an unknown viewport, layer or property with a message naming the property and leaves all state unchanged, is cleared back to the layer's own value, is written to a saved text and restored on reload, and is undone and redone with each change.",
+  "corpus": "fam_censuseightysix_tests.cpp: 66 scripted scenarios of the layer property linetype as a per-viewport override (a line type name, text of at most 64 bytes with blanks around it removed, no control characters, never empty, default \"Continuous\") (1402 steps), expected results from the Python models of gen_censuseightysix.py",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "every result and refusal of each scripted step compared exactly as text; decimal numbers are printed with %.10g (ten significant digits); closed-form map and opacity results are the oracle's doubles printed the same way; both sides of every range, length and scale bound are offered"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "a layer starts with the declared default of the property, every viewport shows it, an unknown property name is refused, and the saved text lists the layer with its default"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (blanks, signs, leading zeros, letter case of words as declared) and stored in its canonical spelling as the override of one layer in one viewport; the layer's own value, the other viewports, the other layers and the other properties keep showing theirs; setting through viewport 0 changes the layer's own value"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (just outside a bound, empty, malformed, too long), an unknown viewport, layer or property is refused with a message naming the property, and the values, the saved text and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "clearing an override shows the layer's own value again in that viewport only; clearing where there is no override, clearing the layer's own value and clearing in an unknown viewport are refused; an override belongs to one layer and one viewport, and removing a viewport forgets its overrides"
+   },
+   {
+    "id": "c5",
+    "text": "the saved text written after a series of changes loads back to the same effective values, overrides, layers and viewports, with empty undo and redo lists"
+   },
+   {
+    "id": "c6",
+    "text": "loading counts the lines it cannot apply (unknown kind, wrong field count, refused value, unknown viewport or layer, duplicates, non-canonical text), starts from a fresh store with layer 0, and leaves the undo list empty"
+   },
+   {
+    "id": "c7",
+    "text": "undo restores the state before the last change and redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, a new change after an undo discards the redo list, and random series of changes keep model and oracle equal"
+   }
+  ],
+  "rest": "what the override does to drawing and plotting in the application (colour, line type and line weight resolution by the reference application, its layer properties palette and plot pipeline), and the reference application's own values, ranges and file format",
+  "notes": "P2 census86 2026-12-31: test extra::FamCensusEightySixLayerViewportLinetype in dino8-kernel/tests/extra/fam_censuseightysix_tests.cpp, scenario tables from tools/xo/family_harness/gen_censuseightysix.py (oracle: Python models of the typed property grammars, the name rule, a snapshot journal and the closed forms sheet = centre + (model - viewed) * scale and opacity = 1 - transparency / 100); clauses c1, c2, c3, c4, c5, c6, c7 all asserted; narrowed to the layer property linetype as a per-viewport override (a line type name, text of at most 64 bytes with blanks around it removed, no control characters, never empty, default \"Continuous\"), remainder in open row D8-AUTOCAD-SPLITB-1061"
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-1192",
+  "split_id": "D8-AUTOCAD-SPLITB-1062",
+  "test": "extra::FamCensusEightySixLayerViewportLineweight",
+  "program": "autocad",
+  "op": "the layer property lineweight as a per-viewport override (a line weight, one of the 27 codes -3, -2, -1, 0, 5, 9, 13, 15, 18, 20, 25, 30, 35, 40, 50, 53, 60, 70, 80, 90, 100, 106, 120, 140, 158, 200, 211, default -3)",
+  "statement": "Dino 8 keeps the Layer VP Lineweight setting (override of a layer's lineweight in one layout viewport) as the per-viewport override of the layer property lineweight, a line weight, one of the 27 codes -3, -2, -1, 0, 5, 9, 13, 15, 18, 20, 25, 30, 35, 40, 50, 53, 60, 70, 80, 90, 100, 106, 120, 140, 158, 200, 211, default -3: a layer shows its own value and a viewport an override of it; the override takes only values so declared, refuses every other text, an unknown viewport, layer or property with a message naming the property and leaves all state unchanged, is cleared back to the layer's own value, is written to a saved text and restored on reload, and is undone and redone with each change.",
+  "corpus": "fam_censuseightysix_tests.cpp: 84 scripted scenarios of the layer property lineweight as a per-viewport override (a line weight, one of the 27 codes -3, -2, -1, 0, 5, 9, 13, 15, 18, 20, 25, 30, 35, 40, 50, 53, 60, 70, 80, 90, 100, 106, 120, 140, 158, 200, 211, default -3) (1637 steps), expected results from the Python models of gen_censuseightysix.py",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "every result and refusal of each scripted step compared exactly as text; decimal numbers are printed with %.10g (ten significant digits); closed-form map and opacity results are the oracle's doubles printed the same way; both sides of every range, length and scale bound are offered"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "a layer starts with the declared default of the property, every viewport shows it, an unknown property name is refused, and the saved text lists the layer with its default"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (blanks, signs, leading zeros, letter case of words as declared) and stored in its canonical spelling as the override of one layer in one viewport; the layer's own value, the other viewports, the other layers and the other properties keep showing theirs; setting through viewport 0 changes the layer's own value"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (just outside a bound, empty, malformed, too long), an unknown viewport, layer or property is refused with a message naming the property, and the values, the saved text and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "clearing an override shows the layer's own value again in that viewport only; clearing where there is no override, clearing the layer's own value and clearing in an unknown viewport are refused; an override belongs to one layer and one viewport, and removing a viewport forgets its overrides"
+   },
+   {
+    "id": "c5",
+    "text": "the saved text written after a series of changes loads back to the same effective values, overrides, layers and viewports, with empty undo and redo lists"
+   },
+   {
+    "id": "c6",
+    "text": "loading counts the lines it cannot apply (unknown kind, wrong field count, refused value, unknown viewport or layer, duplicates, non-canonical text), starts from a fresh store with layer 0, and leaves the undo list empty"
+   },
+   {
+    "id": "c7",
+    "text": "undo restores the state before the last change and redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, a new change after an undo discards the redo list, and random series of changes keep model and oracle equal"
+   }
+  ],
+  "rest": "what the override does to drawing and plotting in the application (colour, line type and line weight resolution by the reference application, its layer properties palette and plot pipeline), and the reference application's own values, ranges and file format",
+  "notes": "P2 census86 2026-12-31: test extra::FamCensusEightySixLayerViewportLineweight in dino8-kernel/tests/extra/fam_censuseightysix_tests.cpp, scenario tables from tools/xo/family_harness/gen_censuseightysix.py (oracle: Python models of the typed property grammars, the name rule, a snapshot journal and the closed forms sheet = centre + (model - viewed) * scale and opacity = 1 - transparency / 100); clauses c1, c2, c3, c4, c5, c6, c7 all asserted; narrowed to the layer property lineweight as a per-viewport override (a line weight, one of the 27 codes -3, -2, -1, 0, 5, 9, 13, 15, 18, 20, 25, 30, 35, 40, 50, 53, 60, 70, 80, 90, 100, 106, 120, 140, 158, 200, 211, default -3), remainder in open row D8-AUTOCAD-SPLITB-1062"
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-1193",
+  "split_id": "D8-AUTOCAD-SPLITB-1063",
+  "test": "extra::FamCensusEightySixLayerViewportTransparency",
+  "program": "autocad",
+  "op": "the layer property transparency as a per-viewport override (a transparency, a whole number from 0 to 90, default 0, drawn with the opacity one minus the transparency over 100)",
+  "statement": "Dino 8 keeps the Layer VP Transparency setting (override of a layer's transparency in one layout viewport) as the per-viewport override of the layer property transparency, a transparency, a whole number from 0 to 90, default 0, drawn with the opacity one minus the transparency over 100: a layer shows its own value and a viewport an override of it; the override takes only values so declared, refuses every other text, an unknown viewport, layer or property with a message naming the property and leaves all state unchanged, is cleared back to the layer's own value, is written to a saved text and restored on reload, and is undone and redone with each change.",
+  "corpus": "fam_censuseightysix_tests.cpp: 77 scripted scenarios of the layer property transparency as a per-viewport override (a transparency, a whole number from 0 to 90, default 0, drawn with the opacity one minus the transparency over 100) (1741 steps), expected results from the Python models of gen_censuseightysix.py",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "every result and refusal of each scripted step compared exactly as text; decimal numbers are printed with %.10g (ten significant digits); closed-form map and opacity results are the oracle's doubles printed the same way; both sides of every range, length and scale bound are offered"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "a layer starts with the declared default of the property, every viewport shows it, an unknown property name is refused, and the saved text lists the layer with its default"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (blanks, signs, leading zeros, letter case of words as declared) and stored in its canonical spelling as the override of one layer in one viewport; the layer's own value, the other viewports, the other layers and the other properties keep showing theirs; setting through viewport 0 changes the layer's own value"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (just outside a bound, empty, malformed, too long), an unknown viewport, layer or property is refused with a message naming the property, and the values, the saved text and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "clearing an override shows the layer's own value again in that viewport only; clearing where there is no override, clearing the layer's own value and clearing in an unknown viewport are refused; an override belongs to one layer and one viewport, and removing a viewport forgets its overrides"
+   },
+   {
+    "id": "c5",
+    "text": "the saved text written after a series of changes loads back to the same effective values, overrides, layers and viewports, with empty undo and redo lists"
+   },
+   {
+    "id": "c6",
+    "text": "loading counts the lines it cannot apply (unknown kind, wrong field count, refused value, unknown viewport or layer, duplicates, non-canonical text), starts from a fresh store with layer 0, and leaves the undo list empty"
+   },
+   {
+    "id": "c7",
+    "text": "undo restores the state before the last change and redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, a new change after an undo discards the redo list, and random series of changes keep model and oracle equal"
+   },
+   {
+    "id": "c8",
+    "text": "the opacity of a layer in a viewport is one minus the effective transparency over 100, for every whole transparency from 0 to 90"
+   }
+  ],
+  "rest": "what the override does to drawing and plotting in the application (colour, line type and line weight resolution by the reference application, its layer properties palette and plot pipeline), and the reference application's own values, ranges and file format",
+  "notes": "P2 census86 2026-12-31: test extra::FamCensusEightySixLayerViewportTransparency in dino8-kernel/tests/extra/fam_censuseightysix_tests.cpp, scenario tables from tools/xo/family_harness/gen_censuseightysix.py (oracle: Python models of the typed property grammars, the name rule, a snapshot journal and the closed forms sheet = centre + (model - viewed) * scale and opacity = 1 - transparency / 100); clauses c1, c2, c3, c4, c5, c6, c7, c8 all asserted; narrowed to the layer property transparency as a per-viewport override (a transparency, a whole number from 0 to 90, default 0, drawn with the opacity one minus the transparency over 100), remainder in open row D8-AUTOCAD-SPLITB-1063"
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0725",
+  "split_id": "D8-AUTOCAD-SPLITB-1064",
+  "test": "extra::FamCensusEightySixLayoutCollection",
+  "program": "autocad",
+  "op": "the ordered list of layout names headed by Model with add, remove, move, count, current layout, saved text and undo",
+  "statement": "Dino 8 keeps the collection of layouts as an ordered list that always starts with the layout Model: layouts are added at the end, removed, moved to a place from 1 to the last, counted and read in order, one of them is current (Model after removing the current one), Model cannot be removed, renamed or moved; the list is written to a saved text with its current layout, restored on reload, and every change is one undo step that can be redone.",
+  "corpus": "fam_censuseightysix_tests.cpp: 34 scripted scenarios of the ordered list of layout names headed by Model with add, remove, move, count, current layout, saved text and undo (2803 steps), expected results from the Python models of gen_censuseightysix.py",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "every result and refusal of each scripted step compared exactly as text; decimal numbers are printed with %.10g (ten significant digits); closed-form map and opacity results are the oracle's doubles printed the same way; both sides of every range, length and scale bound are offered"
+  },
+  "clauses": [
+   {
+    "id": "a1",
+    "text": "a new list holds only the layout Model, which is current; Model cannot be removed, renamed or moved, and nothing is there to undo"
+   },
+   {
+    "id": "a2",
+    "text": "adding appends layouts in order, the count and the names follow, and every change adds one entry to the undo list"
+   },
+   {
+    "id": "a3",
+    "text": "removing takes the layout out and keeps the order of the others; removing the current layout makes Model current, removing another keeps the same layout current; an unknown name or Model is refused"
+   },
+   {
+    "id": "a4",
+    "text": "moving puts a layout at a place from 1 to the last one (Model stays first), the layouts between shift by one place and the current layout stays the same layout; a place outside that range, a text that is not a whole number, an unknown layout and Model are refused"
+   },
+   {
+    "id": "a5",
+    "text": "the saved text (one layout line per layout in order and the current layout) loads back to the same list and current layout with empty lists; loading counts the lines it cannot apply, applies what it can, and starts from the list holding Model only"
+   },
+   {
+    "id": "a6",
+    "text": "undo restores the list and current layout before the last change and redo applies it again, both report false at the ends, a change that keeps the state adds no entry, a new change after an undo discards the redo list, and random series of changes keep model and oracle equal"
+   }
+  ],
+  "rest": "layouts as drawings of paper space objects, the layout tabs of the application, the automation object and its events, and the reference application's own limits and messages",
+  "notes": "P2 census86 2026-12-31: test extra::FamCensusEightySixLayoutCollection in dino8-kernel/tests/extra/fam_censuseightysix_tests.cpp, scenario tables from tools/xo/family_harness/gen_censuseightysix.py (oracle: Python models of the typed property grammars, the name rule, a snapshot journal and the closed forms sheet = centre + (model - viewed) * scale and opacity = 1 - transparency / 100); clauses a1, a2, a3, a4, a5, a6 all asserted; narrowed to the ordered list of layout names headed by Model with add, remove, move, count, current layout, saved text and undo, remainder in open row D8-AUTOCAD-SPLITB-1064"
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0726",
+  "split_id": "D8-AUTOCAD-SPLITB-1065",
+  "test": "extra::FamCensusEightySixLayoutName",
+  "program": "autocad",
+  "op": "one layout as a checked name and the current layout flag",
+  "statement": "Dino 8 keeps one layout as a name and a current-layout flag: a name holds 1 to 255 bytes after blanks around it are removed, no control character and none of the characters < > / \\ \" : ; ? * | , = `, is unique apart from letter case, is never Model for a layout other than the first, can be changed by renaming (also to its own name in other letters), and a layout is made current by a name matched without regard to letter case; every refusal names the layout and leaves the list unchanged, and each change is one undo step that can be redone.",
+  "corpus": "fam_censuseightysix_tests.cpp: 51 scripted scenarios of one layout as a checked name and the current layout flag (366 steps), expected results from the Python models of gen_censuseightysix.py",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "every result and refusal of each scripted step compared exactly as text; decimal numbers are printed with %.10g (ten significant digits); closed-form map and opacity results are the oracle's doubles printed the same way; both sides of every range, length and scale bound are offered"
+  },
+  "clauses": [
+   {
+    "id": "b1",
+    "text": "a layout name is accepted when it holds 1 to 255 bytes after the blanks around it are removed, no control character and none of the characters < > / \\ \" : ; ? * | , = `, and is kept in that trimmed spelling"
+   },
+   {
+    "id": "b2",
+    "text": "a name that is empty, longer than 255 bytes, holds a control character or a listed character, is refused with a message naming the layout and the list stays as it was"
+   },
+   {
+    "id": "b3",
+    "text": "Model in any letter case and a name equal to another layout's name apart from letter case are refused when adding or renaming; renaming a layout to its own name in other letters is accepted; Model cannot be renamed"
+   },
+   {
+    "id": "b4",
+    "text": "a layout is made current by a name matched without regard to letter case and kept in the spelling of the list; an unknown name is refused with a message naming the current layout setting; renaming or moving the current layout keeps it current; removing it makes Model current"
+   },
+   {
+    "id": "b5",
+    "text": "undo and redo walk renames and current layout changes"
+   }
+  ],
+  "rest": "the layout's page setup, plot settings and paper space contents, the automation object and its properties, and the reference application's own name rules",
+  "notes": "P2 census86 2026-12-31: test extra::FamCensusEightySixLayoutName in dino8-kernel/tests/extra/fam_censuseightysix_tests.cpp, scenario tables from tools/xo/family_harness/gen_censuseightysix.py (oracle: Python models of the typed property grammars, the name rule, a snapshot journal and the closed forms sheet = centre + (model - viewed) * scale and opacity = 1 - transparency / 100); clauses b1, b2, b3, b4, b5 all asserted; narrowed to one layout as a checked name and the current layout flag, remainder in open row D8-AUTOCAD-SPLITB-1065"
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0842",
+  "split_id": "D8-AUTOCAD-SPLITB-1066",
+  "test": "extra::FamCensusEightySixAddPaperViewport",
+  "program": "autocad",
+  "op": "adding a rectangle viewport on a sheet from a centre and a size, with numbering and undo",
+  "statement": "Dino 8 adds a viewport to a layout sheet from a centre and a size on the sheet (centre within plus or minus 1000000, width and height above 0 up to 1000000, decimal numbers kept in ten significant digits): the new viewport gets the next number 1, 2, 3 (numbers are not given again), shows the model origin at scale 1:1 and is unlocked; a size or centre outside those limits is refused with a message naming the viewport and leaves everything unchanged; each add is one undo step that can be redone.",
+  "corpus": "fam_censuseightysix_tests.cpp: 76 scripted scenarios of adding a rectangle viewport on a sheet from a centre and a size, with numbering and undo (1407 steps), expected results from the Python models of gen_censuseightysix.py",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "every result and refusal of each scripted step compared exactly as text; decimal numbers are printed with %.10g (ten significant digits); closed-form map and opacity results are the oracle's doubles printed the same way; both sides of every range, length and scale bound are offered"
+  },
+  "clauses": [
+   {
+    "id": "d1",
+    "text": "a viewport is added with a centre and size on the sheet (centre within plus or minus 1000000, width and height above 0 up to 1000000, each stored in ten significant digits), it gets the next number 1, 2, 3, shows the model origin at scale 1:1 and is not locked"
+   },
+   {
+    "id": "d2",
+    "text": "a size that is zero, negative, above 1000000 or not a decimal number, and a centre outside its range or not a decimal number, are refused with a message naming the viewport, and the count, the numbers and the saved text stay as they were"
+   },
+   {
+    "id": "d3",
+    "text": "numbers are not given again after a viewport is removed, and the count and the list of numbers follow adding and removing"
+   },
+   {
+    "id": "d4",
+    "text": "each add is one undo step: undo removes the viewport and redo brings it back under the same number, after undo a new add takes the number again, and the lists report false at the ends"
+   }
+  ],
+  "rest": "the command prompts and options (polygonal and object viewports, fit, 2, 3 and 4 viewport layouts), the automation method and its return object, and the reference application's own defaults",
+  "notes": "P2 census86 2026-12-31: test extra::FamCensusEightySixAddPaperViewport in dino8-kernel/tests/extra/fam_censuseightysix_tests.cpp, scenario tables from tools/xo/family_harness/gen_censuseightysix.py (oracle: Python models of the typed property grammars, the name rule, a snapshot journal and the closed forms sheet = centre + (model - viewed) * scale and opacity = 1 - transparency / 100); clauses d1, d2, d3, d4 all asserted; narrowed to adding a rectangle viewport on a sheet from a centre and a size, with numbering and undo, remainder in open row D8-AUTOCAD-SPLITB-1066"
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0795",
+  "split_id": "D8-AUTOCAD-SPLITB-1067",
+  "test": "extra::FamCensusEightySixPaperViewport",
+  "program": "autocad",
+  "op": "a viewport on a sheet with the closed-form map from model to sheet, containment, the viewed point, removal and the saved text",
+  "statement": "Dino 8 keeps a paper space viewport as a rectangle on the sheet (centre and size), a scale and the model point shown at its centre: a model point appears on the sheet at the centre plus (model point minus viewed point) times the scale factor, a sheet point is inside it within half the width and height of the centre (edges included), the viewed point is set with two decimal numbers within plus or minus 1000000, a viewport is removed by its number, an unknown number is refused with a message naming the viewport, and the whole viewport set is written to a saved text and restored on reload.",
+  "corpus": "fam_censuseightysix_tests.cpp: 42 scripted scenarios of a viewport on a sheet with the closed-form map from model to sheet, containment, the viewed point, removal and the saved text (471 steps), expected results from the Python models of gen_censuseightysix.py",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "every result and refusal of each scripted step compared exactly as text; decimal numbers are printed with %.10g (ten significant digits); closed-form map and opacity results are the oracle's doubles printed the same way; both sides of every range, length and scale bound are offered"
+  },
+  "clauses": [
+   {
+    "id": "e1",
+    "text": "the sheet point of a model point is the viewport centre plus (model point minus the viewed model point) times the scale factor, for many scales, centres and points (this is public arithmetic of a scaled view)"
+   },
+   {
+    "id": "e2",
+    "text": "a sheet point is inside the viewport when it lies within half the width and half the height of the centre, edges included; points just outside are not"
+   },
+   {
+    "id": "e3",
+    "text": "a viewport number that is unknown, not a whole number or below 1 is refused with a message naming the viewport by every operation; removing a viewport forgets it and its number is not reused"
+   },
+   {
+    "id": "e4",
+    "text": "the viewed model point is set with two decimal numbers (each within plus or minus 1000000, in ten significant digits), shown at the centre, and refused with a message naming the view otherwise"
+   },
+   {
+    "id": "e5",
+    "text": "the saved text (next number and one line per viewport with all its fields) loads back to the same viewports and mapping, with empty lists; loading counts the lines it cannot apply"
+   }
+  ],
+  "rest": "drawing the model through the viewport, clipping, frozen layers and display settings of the viewport, the automation object and its properties, and the reference application's own definition of view centre and scale",
+  "notes": "P2 census86 2026-12-31: test extra::FamCensusEightySixPaperViewport in dino8-kernel/tests/extra/fam_censuseightysix_tests.cpp, scenario tables from tools/xo/family_harness/gen_censuseightysix.py (oracle: Python models of the typed property grammars, the name rule, a snapshot journal and the closed forms sheet = centre + (model - viewed) * scale and opacity = 1 - transparency / 100); clauses e1, e2, e3, e4, e5 all asserted; narrowed to a viewport on a sheet with the closed-form map from model to sheet, containment, the viewed point, removal and the saved text, remainder in open row D8-AUTOCAD-SPLITB-1067"
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-1291",
+  "split_id": "D8-AUTOCAD-SPLITB-1068",
+  "test": "extra::FamCensusEightySixViewportScale",
+  "program": "autocad",
+  "op": "the scale text of a viewport on a sheet (A:B), its canonical form, the factor A/B and undo",
+  "statement": "Dino 8 sets the scale of a paper space viewport from a scale text A:B or A (meaning A:1), each part a decimal number above 0 up to 1000000 with blanks allowed around the parts, stored as the two numbers in ten significant digits joined by a colon; the scale factor is A divided by B and moves sheet points of model points accordingly; every other text is refused with a message naming the scale and leaves the scale unchanged; each change is one undo step that can be redone.",
+  "corpus": "fam_censuseightysix_tests.cpp: 46 scripted scenarios of the scale text of a viewport on a sheet (A:B), its canonical form, the factor A/B and undo (1163 steps), expected results from the Python models of gen_censuseightysix.py",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "every result and refusal of each scripted step compared exactly as text; decimal numbers are printed with %.10g (ten significant digits); closed-form map and opacity results are the oracle's doubles printed the same way; both sides of every range, length and scale bound are offered"
+  },
+  "clauses": [
+   {
+    "id": "f1",
+    "text": "a scale text is two decimal numbers A:B or one number A (meaning A:1), each above 0 up to 1000000 with blanks allowed around the parts, and is stored as the two numbers in ten significant digits joined by a colon"
+   },
+   {
+    "id": "f2",
+    "text": "a scale with a part that is zero, negative, above 1000000, missing, not a number, or more than two parts is refused with a message naming the scale and the scale stays as it was"
+   },
+   {
+    "id": "f3",
+    "text": "after a scale change the sheet point of a model point uses the factor A divided by B, and other viewports keep their scale"
+   },
+   {
+    "id": "f4",
+    "text": "a scale change is one undo step restored by undo and applied again by redo"
+   }
+  ],
+  "rest": "the status bar drop-down and its list of standard scales, the custom scale list editor, annotation scales, and the reference application's own scale names",
+  "notes": "P2 census86 2026-12-31: test extra::FamCensusEightySixViewportScale in dino8-kernel/tests/extra/fam_censuseightysix_tests.cpp, scenario tables from tools/xo/family_harness/gen_censuseightysix.py (oracle: Python models of the typed property grammars, the name rule, a snapshot journal and the closed forms sheet = centre + (model - viewed) * scale and opacity = 1 - transparency / 100); clauses f1, f2, f3, f4 all asserted; narrowed to the scale text of a viewport on a sheet (A:B), its canonical form, the factor A/B and undo, remainder in open row D8-AUTOCAD-SPLITB-1068"
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-1292",
+  "split_id": "D8-AUTOCAD-SPLITB-1069",
+  "test": "extra::FamCensusEightySixViewportLock",
+  "program": "autocad",
+  "op": "the lock of a viewport on a sheet that freezes its scale and viewed point",
+  "statement": "Dino 8 lets a paper space viewport be locked and unlocked one by one: while locked, a change of its scale or of its viewed point is refused with a message saying it is locked and the viewport stays as it was, after unlocking both are accepted; the lock state is written to a saved text and restored on reload, locking and unlocking are undo steps, and a locked viewport can still be removed and used to map model points to the sheet.",
+  "corpus": "fam_censuseightysix_tests.cpp: 9 scripted scenarios of the lock of a viewport on a sheet that freezes its scale and viewed point (1053 steps), expected results from the Python models of gen_censuseightysix.py",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "every result and refusal of each scripted step compared exactly as text; decimal numbers are printed with %.10g (ten significant digits); closed-form map and opacity results are the oracle's doubles printed the same way; both sides of every range, length and scale bound are offered"
+  },
+  "clauses": [
+   {
+    "id": "g1",
+    "text": "a viewport can be locked and unlocked, its lock state is stored per viewport and other viewports are not affected; locking a locked viewport keeps the state and adds no undo entry"
+   },
+   {
+    "id": "g2",
+    "text": "while a viewport is locked a scale change and a change of the viewed point are refused with a message saying it is locked, and scale, view and saved text stay as they were; after unlocking they are accepted"
+   },
+   {
+    "id": "g3",
+    "text": "the lock state is written to the saved text and comes back after loading"
+   },
+   {
+    "id": "g4",
+    "text": "locking and unlocking are undo steps, and a locked viewport can still be removed and mapped to the sheet"
+   }
+  ],
+  "rest": "the status bar toggle, the lock option of the viewport properties and commands, locking of annotation scale and display, and the reference application's own messages",
+  "notes": "P2 census86 2026-12-31: test extra::FamCensusEightySixViewportLock in dino8-kernel/tests/extra/fam_censuseightysix_tests.cpp, scenario tables from tools/xo/family_harness/gen_censuseightysix.py (oracle: Python models of the typed property grammars, the name rule, a snapshot journal and the closed forms sheet = centre + (model - viewed) * scale and opacity = 1 - transparency / 100); clauses g1, g2, g3, g4 all asserted; narrowed to the lock of a viewport on a sheet that freezes its scale and viewed point, remainder in open row D8-AUTOCAD-SPLITB-1069"
+ }
+]
