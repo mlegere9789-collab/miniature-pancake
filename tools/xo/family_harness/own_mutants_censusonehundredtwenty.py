@@ -61,7 +61,7 @@ def main():
         m = re.match(r'(\s+)(?:ms::)?MkWhole\("([^"]+)", (-?\d+), (-?\d+), (-?\d+)\)', l)
         if m:
             return l.replace('", %s, %s, %s)' % m.group(3, 4, 5), '", %d, %s, %s)' % (int(m.group(3)) + 1, m.group(4), m.group(5)))
-        m = re.match(r'(\s+)(?:ms::)?MkReal\("([^"]+)", (-?[\d.]+), ', l)
+        m = re.match(r'(\s+)(?:ms::)?MkReal\("([^"]+)", (-?[\d.e-]+), ', l)
         if m:
             return l.replace('", %s, ' % m.group(3), '", %s, ' % repr(float(m.group(3)) + 0.5), 1)
         m = re.match(r'(\s+)(?:ms::)?MkColour\("([^"]+)", "#(\w)', l)
