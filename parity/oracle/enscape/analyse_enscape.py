@@ -60,7 +60,7 @@ def r(x):
 
 # ---------------------------------------------------------------- families
 def tiles(c, frames):
-    n = len(c["scene"]["tiles"])
+    n = len(c["scene"].get("tiles") or c["scene"].get("mats"))
     H, W = frames[0].shape[:2]
     per_frame = []
     ext = []
@@ -192,7 +192,22 @@ def compare_to(dirp, base_id, frames):
             "baseline_luma_p50": r(float(np.percentile(lb, 50)))}
 
 
-FAMILY = {"albedo": tiles, "camera": wall, "sky": sky, "shadow": shadow}
+def light(c, frames):
+    """Radial luminance profile around the image centre (a light hangs above it): mean linear luma in 12 equal-width rings, plus the global mean."""
+    H, W = frames[0].shape[:2]
+    yy, xx = np.mgrid[0:H, 0:W]
+    rr = np.hypot(xx - W / 2.0, yy - H / 2.0)
+    rmax = H / 2.0
+    bins = np.linspace(0, rmax, 13)
+    prof = []
+    for fr in frames:
+        L = luma(to_linear(fr))
+        prof.append([float(L[(rr >= bins[k]) & (rr < bins[k + 1])].mean()) for k in range(12)])
+    m, sp = agg(prof)
+    return {"width": W, "height": H, "ring_px": r(bins[1] - bins[0]), "ring_luma": r(m), "ring_luma_spread": r(sp), "centre_over_edge": r(m[0] / max(m[-1], 1e-9))}
+
+
+FAMILY = {"light": light, "albedo": tiles, "camera": wall, "sky": sky, "shadow": shadow}
 
 
 def analyse(args):

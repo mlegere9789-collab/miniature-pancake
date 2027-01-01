@@ -32,11 +32,26 @@ def material_index(doc, rgb255):
     return doc.Materials.Add(m)
 
 
-def add_box(doc, x0, y0, z0, x1, y1, z1, rgb255, name):
+def material_index_ex(doc, rgb255, props):
+    m = Rhino.DocObjects.Material()
+    m.DiffuseColor = Color.FromArgb(255, rgb255[0], rgb255[1], rgb255[2])
+    m.AmbientColor = m.DiffuseColor
+    m.Reflectivity = float(props.get("reflectivity", 0.0))
+    m.Transparency = float(props.get("transparency", 0.0))
+    m.Shine = float(props.get("shine", 0.0))
+    if "ior" in props:
+        m.IndexOfRefraction = float(props["ior"])
+    if "emission" in props:
+        e = props["emission"]
+        m.EmissionColor = Color.FromArgb(255, e[0], e[1], e[2])
+    return doc.Materials.Add(m)
+
+
+def add_box(doc, x0, y0, z0, x1, y1, z1, rgb255, name, props=None):
     brep = rg.Brep.CreateFromBox(rg.BoundingBox(x0, y0, z0, x1, y1, z1))
     a = Rhino.DocObjects.ObjectAttributes()
     a.Name = name
-    a.MaterialIndex = material_index(doc, rgb255)
+    a.MaterialIndex = material_index_ex(doc, rgb255, props) if props else material_index(doc, rgb255)
     a.MaterialSource = Rhino.DocObjects.ObjectMaterialSource.MaterialFromObject
     a.ColorSource = Rhino.DocObjects.ObjectColorSource.ColorFromObject
     a.ObjectColor = Color.FromArgb(255, rgb255[0], rgb255[1], rgb255[2])
@@ -72,6 +87,33 @@ def main():
         r, h = s["post_w"] / 2.0, s["post_h"]
         add_box(doc, -r, -r, 0, r, r, h, s["post_srgb"], "post")
         add_box(doc, 3.0, -0.5, -0.001, 4.0, 0.5, 0.0, s["post_srgb"], "reference_tile")  # 1 m square: pixel scale
+    elif kind == "mats":
+        # a strip of thin tiles with our own material settings lying on alternating black/white stripes (shows transparency and reflection)
+        n, w = len(s["mats"]), s["tile"]
+        x0 = -n * w / 2.0
+        add_box(doc, -200, -200, -1, 200, 200, -0.001, s["ground_srgb"], "ground")
+        for i in range(n):
+            for j in range(int(w / 0.1)):
+                g = [255, 255, 255] if j % 2 == 0 else [10, 10, 10]
+                add_box(doc, x0 + i * w, -w / 2.0 + j * 0.1, -0.001, x0 + (i + 1) * w, -w / 2.0 + (j + 1) * 0.1, 0.0, g, "stripe")
+        for i, m in enumerate(s["mats"]):
+            add_box(doc, x0 + i * w, -w / 2.0, 0.0, x0 + (i + 1) * w, w / 2.0, 0.06, m["srgb"], "mat%d" % i, m.get("props", {}))
+    elif kind == "light":
+        add_box(doc, -200, -200, -1, 200, 200, -0.001, s["ground_srgb"], "ground")
+        for L in s.get("lights", []):
+            lt = rg.Light()
+            lt.LightStyle = {"point": rg.LightStyle.WorldPoint, "spot": rg.LightStyle.WorldSpot, "rect": rg.LightStyle.WorldRectangular}[L["type"]]
+            lt.Location = rg.Point3d(*L["location"])
+            lt.Intensity = float(L["intensity"])
+            lt.Diffuse = Color.FromArgb(255, 255, 255, 255)
+            if L["type"] in ("spot", "rect"):
+                lt.Direction = rg.Vector3d(*L["direction"])
+            if L["type"] == "spot":
+                lt.SpotAngleRadians = math.radians(L["angle_deg"])
+            if L["type"] == "rect":
+                lt.Length = rg.Vector3d(L["size"], 0, 0)
+                lt.Width = rg.Vector3d(0, L["size"], 0)
+            doc.Lights.Add(lt)
     elif kind == "empty":
         add_box(doc, -200, -200, -1, 200, 200, -0.001, s["ground_srgb"], "ground")
     else:

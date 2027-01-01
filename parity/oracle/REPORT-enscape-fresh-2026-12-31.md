@@ -32,6 +32,12 @@ One frame per setting value on the post-and-shadow scene, one control changed at
 * **Render style and projection change the image completely:** style modes 1 to 5 give mean ratios 2.16, 1.6, 3.47, 0.96, 0.96; two-point projection 0.77; orthographic 9.45 (different view); outlines 100 gives 0.77; depth of field 50 and 100 change 4% of pixels.
 * Not held constant: some sweeps ran with the style/projection left at default by an explicit reset before each step; the first attempt at the style series was interrupted and repeated, so STYLE-4 was exported after a retry.
 
+## Addendum 2: materials and lights (`golden_materials_lights.jsonl`, cases `ENS-MAT-0001`, `ENS-LGT-0000..0003`)
+* **Materials** (six thin tiles over black and white stripes, our own Rhino material settings): glass (transparency 0.9, index 1.5) shows the stripes through it (ROI spread 1.74 against 0.08 for matte); an emissive tile renders flat and self-lit (0.54, spread 0.005); reflectivity 1.0 and shine 255 change the tile mean only a few percent in this view (0.89 and 0.77 against 0.81 for matte).
+* **Point light:** with sun brightness 0 the ground is flat at 0.175 (sky floor). A point light 3 m above the ground adds a radial falloff whose centre-to-edge ratio matches inverse-square with cosine (measured 5.16, expected 5.3 for the rings seen). **Rhino's light intensity value 1.0 and 0.5 rendered identically**, so Enscape does not use it (`ENS-LGT-0001` against `0002`).
+* **Spot light** (Rhino spot angle 30 degrees): a hard-edged bright disc, centre about 1.68 against 0.93 for the point light, with its edge at a ground radius of about 1.7 m, so the value behaves as the half-angle.
+* Not done: rectangular lights, IES files, colour temperature of lights, material roughness and bump maps, glass index sweep.
+
 ## Limits, stated plainly
 * No Enscape setting was varied beyond field of view and exposure: time of day, sky presets, materials (glass, emissive, roughness), lights, depth of field, effects, and resolution/quality are not yet measured. The digests list them (ranges and defaults) so case requests can target them.
 * Two passes, three frames per case; the second pass repeated the first exactly within the check, but it is one machine, one GPU and one sun position (Enscape's default).
