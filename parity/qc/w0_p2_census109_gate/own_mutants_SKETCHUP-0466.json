@@ -1,0 +1,66 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/filetransfer_settings_censusonehundrednine.h",
+"line": 84,
+"original": "ms::MkWhole(\"import.ifczip_size_limit_mb\", 512, 1, 8192),",
+"mutated": "ms::MkWhole(\"import.ifczip_size_limit_mb\", 513, 1, 8192),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/filetransfer_settings_censusonehundrednine.h",
+"line": 84,
+"original": "ms::MkWhole(\"import.ifczip_size_limit_mb\", 512, 1, 8192),",
+"mutated": "ms::MkWhole(\"import.ifczip_size_limit_mbx\", 512, 1, 8192),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/filetransfer_settings_censusonehundrednine.h",
+"line": 84,
+"original": "ms::MkWhole(\"import.ifczip_size_limit_mb\", 512, 1, 8192),",
+"mutated": "ms::MkWhole(\"import.ifczip_size_limit_mb\", 512, 2, 8192),",
+"status": "killed",
+"round": "lower bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/filetransfer_settings_censusonehundrednine.h",
+"line": 84,
+"original": "ms::MkWhole(\"import.ifczip_size_limit_mb\", 512, 1, 8192),",
+"mutated": "ms::MkWhole(\"import.ifczip_size_limit_mb\", 512, 0, 8192),",
+"status": "killed",
+"round": "lower bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/filetransfer_settings_censusonehundrednine.h",
+"line": 84,
+"original": "ms::MkWhole(\"import.ifczip_size_limit_mb\", 512, 1, 8192),",
+"mutated": "ms::MkWhole(\"import.ifczip_size_limit_mb\", 512, 1, 8193),",
+"status": "killed",
+"round": "upper bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/filetransfer_settings_censusonehundrednine.h",
+"line": 84,
+"original": "ms::MkWhole(\"import.ifczip_size_limit_mb\", 512, 1, 8192),",
+"mutated": "ms::MkWhole(\"import.ifczip_size_limit_mb\", 512, 1, 8191),",
+"status": "killed",
+"round": "upper bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/filetransfer_settings_censusonehundrednine.h",
+"line": 169,
+"original": "values_[sp->key] = canon;",
+"mutated": "if (values_[sp->key] == sp->def) values_[sp->key] = canon;",
+"status": "killed",
+"round": "load first valid line wins"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/filetransfer_settings_censusonehundrednine.h",
+"line": 169,
+"original": "values_[sp->key] = canon;",
+"mutated": "if (canon != sp->def) values_[sp->key] = canon;",
+"status": "killed",
+"round": "load skips a line equal to the default"
+}
+]

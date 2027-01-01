@@ -1,0 +1,58 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/filetransfer_settings_censusonehundrednine.h",
+"line": 66,
+"original": "ms::MkChoice(\"import.image_placement\", {\"centre\", \"origin\"}, \"centre\"),",
+"mutated": "ms::MkChoice(\"import.image_placement\", {\"centre\", \"origin\"}, \"origin\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/filetransfer_settings_censusonehundrednine.h",
+"line": 66,
+"original": "ms::MkChoice(\"import.image_placement\", {\"centre\", \"origin\"}, \"centre\"),",
+"mutated": "ms::MkChoice(\"import.image_placementx\", {\"centre\", \"origin\"}, \"centre\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/filetransfer_settings_censusonehundrednine.h",
+"line": 66,
+"original": "ms::MkChoice(\"import.image_placement\", {\"centre\", \"origin\"}, \"centre\"),",
+"mutated": "ms::MkChoice(\"import.image_placement\", {\"centrez\", \"origin\"}, \"centre\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/filetransfer_settings_censusonehundrednine.h",
+"line": 66,
+"original": "ms::MkChoice(\"import.image_placement\", {\"centre\", \"origin\"}, \"centre\"),",
+"mutated": "ms::MkChoice(\"import.image_placement\", {\"centre\"}, \"centre\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/filetransfer_settings_censusonehundrednine.h",
+"line": 66,
+"original": "ms::MkChoice(\"import.image_placement\", {\"centre\", \"origin\"}, \"centre\"),",
+"mutated": "ms::MkChoice(\"import.image_placement\", {\"centre\", \"origin\", \"zz\"}, \"centre\"),",
+"status": "killed",
+"round": "word added"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/filetransfer_settings_censusonehundrednine.h",
+"line": 169,
+"original": "values_[sp->key] = canon;",
+"mutated": "if (values_[sp->key] == sp->def) values_[sp->key] = canon;",
+"status": "killed",
+"round": "load first valid line wins"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/filetransfer_settings_censusonehundrednine.h",
+"line": 169,
+"original": "values_[sp->key] = canon;",
+"mutated": "if (canon != sp->def) values_[sp->key] = canon;",
+"status": "killed",
+"round": "load skips a line equal to the default"
+}
+]
