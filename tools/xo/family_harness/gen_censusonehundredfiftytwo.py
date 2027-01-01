@@ -438,6 +438,23 @@ def self_checks():
     assert m.run("zoom_fit") == (True, "zoom_fit: zoom 75/2"), m.run("zoom_fit")
 
 
+# ghost selections: the selection still lists elements that an undo removed; the commands act on the live elements only
+L1 = "line 0 0 1 1"
+L2 = "line 2 2 3 3"
+GHOST = {
+    "D8-REVIT-CENSUS-0652": [S(L1, "select 1", "undo", "savesel a"), S(L1, L2, "select 1 2", "undo", "savesel a"), S(L1, L2, "select 1 2", "undo", "savesel a", "undo", "redo", "redo"),
+                             S(L1, "select 1", "undo", "redo", "savesel a"), S(L1, "select 1", "undo", "select none", "redo", "savesel a")],
+    "D8-REVIT-CENSUS-0788": [S(L1, "select 1", "undo", "hide"), S(L1, L2, "select 1 2", "undo", "hide"), S(L1, L2, "select 1 2", "undo", "hide", "undo", "redo"),
+                             S(L1, "select 1", "undo", "redo", "hide"), S(L1, "select 1", "undo", "select none", "redo", "hide")],
+    "D8-REVIT-CENSUS-0856": [S(L1, "select 1", "undo", "cut"), S(L1, L2, "select 1 2", "undo", "cut"), S(L1, L2, "select 1 2", "undo", "cut", "undo", "redo", "paste 1 1"),
+                             S(L1, "select 1", "undo", "redo", "cut"), S(L1, "select 1", "undo", "select none", "redo", "cut")],
+    "D8-REVIT-CENSUS-0839": [S(L1, "select 1", "undo", "select none", "redo", "select_prev"), S(L1, L2, "select 1 2", "undo", "select none", "select_prev"),
+                             S(L1, L2, "select 1 2", "undo", "select 2", "select_prev"), S(L1, L2, "select 1 2", "undo", "select none", "redo", "select_prev")],
+    "D8-REVIT-CENSUS-0653": [S(L1, L2, "select 1 2", "savesel a", "undo", "select none", "loadsel a", "select_prev"), S(L1, "select 1", "undo", "select none", "redo", "loadsel a")],
+}
+for _r in ROWS:
+    _r["cases"] = _r["cases"] + GHOST.get(_r["id"], [])
+
 def main():
     self_checks()
     pool, pool_idx = [], {}

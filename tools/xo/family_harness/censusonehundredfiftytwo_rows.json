@@ -210,7 +210,7 @@
   "statement": "Dino 8 keeps the Hide Elements feature as the command hide of its draft session model: it gives every selected element the hidden mark (refused when nothing is selected or any selected element is hidden already), answers the count, and the visible count drops by it, in one undo step; it takes only the declared arguments and refuses every other call that has a well-formed command name (no padding, no empty word) with a message that starts with the command name, leaving the document and the undo list as they were.",
   "split_id": "D8-REVIT-SPLITB-3557",
   "rest": "per-view hiding, categories, the reference application's display of hidden elements and its element selection rules",
-  "corpus": "fam_censusonehundredfiftytwo_tests.cpp: 208 scripted calls of the model command hide and its setup (accepted, refused, undone, redone) replayed against the independent model's texts",
+  "corpus": "fam_censusonehundredfiftytwo_tests.cpp: 235 scripted calls of the model command hide and its setup (accepted, refused, undone, redone) replayed against the independent model's texts",
   "tolerance": {
    "class": "EXACT",
    "threshold": "session texts, answer and refusal messages and undo and redo depths compared exactly"
@@ -326,7 +326,7 @@
   "statement": "Dino 8 keeps the Save Selection feature as the command savesel of its draft session model: it stores the live selected elements (refused when none) under a name of 1 to 32 letters, digits, underscore or minus (case matters), replacing a stored selection of the same name, at most 8 names, answers the name and the count, in one undo step; it takes only the declared arguments and refuses every other call that has a well-formed command name (no padding, no empty word) with a message that starts with the command name, leaving the document and the undo list as they were.",
   "split_id": "D8-REVIT-SPLITB-3561",
   "rest": "the application's own selection-set manager, filters and per-project storage",
-  "corpus": "fam_censusonehundredfiftytwo_tests.cpp: 413 scripted calls of the model command savesel and its setup (accepted, refused, undone, redone) replayed against the independent model's texts",
+  "corpus": "fam_censusonehundredfiftytwo_tests.cpp: 441 scripted calls of the model command savesel and its setup (accepted, refused, undone, redone) replayed against the independent model's texts",
   "tolerance": {
    "class": "EXACT",
    "threshold": "session texts, answer and refusal messages and undo and redo depths compared exactly"
@@ -355,7 +355,7 @@
   "statement": "Dino 8 keeps the Load Selection feature as the command loadsel of its draft session model: it selects the elements of a stored selection that still exist (refused for an unknown name or when none is left), the previous selection becomes the one held before, answers the count, and is not an undo step; it takes only the declared arguments and refuses every other call that has a well-formed command name (no padding, no empty word) with a message that starts with the command name, leaving the document and the undo list as they were.",
   "split_id": "D8-REVIT-SPLITB-3562",
   "rest": "the application's own selection-set manager and its editing of sets",
-  "corpus": "fam_censusonehundredfiftytwo_tests.cpp: 341 scripted calls of the model command loadsel and its setup (accepted, refused, undone, redone) replayed against the independent model's texts",
+  "corpus": "fam_censusonehundredfiftytwo_tests.cpp: 355 scripted calls of the model command loadsel and its setup (accepted, refused, undone, redone) replayed against the independent model's texts",
   "tolerance": {
    "class": "EXACT",
    "threshold": "session texts, answer and refusal messages and undo and redo depths compared exactly"
@@ -384,7 +384,7 @@
   "statement": "Dino 8 keeps the Select Previous feature as the command select_prev of its draft session model: it reselects the selection that was held before the latest change of the selection (refused when none of its elements exists), the selection held until then becomes the previous one, answers the count, and is not an undo step; it takes only the declared arguments and refuses every other call that has a well-formed command name (no padding, no empty word) with a message that starts with the command name, leaving the document and the undo list as they were.",
   "split_id": "D8-REVIT-SPLITB-3563",
   "rest": "the application's own pick history and its handling of deleted elements",
-  "corpus": "fam_censusonehundredfiftytwo_tests.cpp: 525 scripted calls of the model command select_prev and its setup (accepted, refused, undone, redone) replayed against the independent model's texts",
+  "corpus": "fam_censusonehundredfiftytwo_tests.cpp: 550 scripted calls of the model command select_prev and its setup (accepted, refused, undone, redone) replayed against the independent model's texts",
   "tolerance": {
    "class": "EXACT",
    "threshold": "session texts, answer and refusal messages and undo and redo depths compared exactly"
@@ -413,7 +413,7 @@
   "statement": "Dino 8 keeps the Cut to Clipboard feature as the command cut of its draft session model: it removes the selected elements (none of them in a group) from the document and keeps copies in the clipboard (replacing its earlier contents), empties the selection, answers the count, in one undo step (an undo brings the elements back with their numbers; the clipboard is not part of the step); it takes only the declared arguments and refuses every other call that has a well-formed command name (no padding, no empty word) with a message that starts with the command name, leaving the document and the undo list as they were.",
   "split_id": "D8-REVIT-SPLITB-3564",
   "rest": "the clipboard formats shared with other applications, the application's own paste modes and its handling of hosted elements",
-  "corpus": "fam_censusonehundredfiftytwo_tests.cpp: 233 scripted calls of the model command cut and its setup (accepted, refused, undone, redone) replayed against the independent model's texts",
+  "corpus": "fam_censusonehundredfiftytwo_tests.cpp: 261 scripted calls of the model command cut and its setup (accepted, refused, undone, redone) replayed against the independent model's texts",
   "tolerance": {
    "class": "EXACT",
    "threshold": "session texts, answer and refusal messages and undo and redo depths compared exactly"
