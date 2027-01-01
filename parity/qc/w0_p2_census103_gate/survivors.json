@@ -1,0 +1,41 @@
+{
+ "note": "Survivors of the mutgate2 runs at the branch tip. Every survivor is either provably equivalent (proof given), outside what the rows claim (reason given), or an out-of-range loop bound that is undefined behaviour and was killed in a sanitizer run (AddressSanitizer, abort = kill). Nothing is excluded from the gated ranges; counts per label are taken from the gate files.",
+ "gate_groups": {
+  "geom": {
+   "tried": 1477,
+   "killed": 1307,
+   "survived": 6,
+   "compile_failed": 164,
+   "kill_rate": 0.9954,
+   "seed": "20417"
+  }
+ },
+ "sanitizer_runs": [],
+ "equivalent": [
+  {
+   "file": "geometry_edit_commands.h",
+   "line": 326,
+   "mutants": 2,
+   "reason": "the bounding box starts from one node of the node list and is then widened by a loop that visits every node of the list including the first; the minimum and maximum over the whole list do not depend on which node the running values start from, so changing the start to the other of the first two nodes cannot change any result"
+  },
+  {
+   "file": "geometry_edit_commands.h",
+   "line": 335,
+   "mutants": 1,
+   "reason": "the strict comparison only chooses between the two candidate zoom fractions 1000/width and 600/height; when 600*width equals 1000*height (the case where < and <= differ) the two fractions are equal numbers and the reduced fraction printed is the same either way"
+  },
+  {
+   "file": "geometry_edit_commands.h",
+   "line": 358,
+   "mutants": 2,
+   "reason": "a polygon whose doubled signed area is exactly 0 was already refused on the line above, so at this line the whole number a is never 0 and a < 0, a <= 0 and a < 1 are the same test"
+  },
+  {
+   "file": "geometry_edit_commands.h",
+   "line": 618,
+   "mutants": 1,
+   "reason": "the distance d is overwritten by the parsed third word whenever the command takes one (pull_face and offset_face) and is never read by flip_face, which takes none, so its initial value is dead"
+  }
+ ],
+ "outside_claim": []
+}
