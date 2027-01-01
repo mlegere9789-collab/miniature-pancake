@@ -360,7 +360,7 @@
     "text": "coordinate and height limits"
    }
   ],
-  "corpus": "space boundaries: 628 cases in k_space",
+  "corpus": "space boundaries: 908 cases in k_space",
   "id": "D8-GH-VISARQ-8209",
   "notes": "P2 census127 2026-12-31: narrowed to the clauses c1: area, perimeter and volume of simple boundaries; c2: the result does not depend on the direction or the starting corner; c3: crossing, touching, repeated, folded, degenerate and non-finite boundaries and bad heights are refused; c4: coordinate and height limits; independent Python oracle in tools/xo/family_harness/gen_censusonehundredtwentyseven.py; remainder row D8-GH-SPLITB-9471.",
   "op": "SpaceOf",

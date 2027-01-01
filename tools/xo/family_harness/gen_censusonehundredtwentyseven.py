@@ -554,6 +554,19 @@ BAD = [
     ("spike back on itself", [(0, 0), (2, 0), (1, 0), (1, 1), (0, 1)], 3.0), ("crossing edges of a long polygon", [(0, 0), (4, 0), (4, 2), (1, 2), (1, -1), (3, -1), (3, 3), (0, 3)], 3.0),
     ("last edge crosses the first", [(0, 0), (4, 0), (4, 4), (2, 4), (2, -2)], 3.0), ("collinear overlapping non-adjacent edges", [(0, 0), (3, 0), (4, 3), (5, 0), (2, 0)], 3.0), ("height zero", [(0, 0), (1, 0), (1, 1), (0, 1)], 0.0), ("height negative", [(0, 0), (1, 0), (1, 1), (0, 1)], -1.0),
     ("corner beyond range", [(0, 0), (2e6, 0), (2e6, 1), (0, 1)], 3.0), ("height above range", [(0, 0), (1, 0), (1, 1), (0, 1)], 10000.5)]
+# random integer polygons on a small grid: the oracle decides, so accepted and refused boundaries of every kind turn up
+rng_s = random.Random(1270)
+n_ok = n_bad = 0
+while n_ok < 120 or n_bad < 160:
+    n_pts = rng_s.randint(3, 7)
+    pp = [(rng_s.randint(-4, 4), rng_s.randint(-4, 4)) for _ in range(n_pts)]
+    r = space(pp, 2.0)
+    if r is not None and n_ok < 120:
+        n_ok += 1
+        case("k_space", "random polygon %d (accepted)" % n_ok, "c1", S(2.0), S(*[float(v) for v in flat(pp)]), want=S(*r), tol=-1e-12)
+    elif r is None and n_bad < 160:
+        n_bad += 1
+        case("k_space", "random polygon %d (refused)" % n_bad, "c3", S(2.0), S(*[float(v) for v in flat(pp)]), refuse=True)
 BAD_MOVED = []
 for lab, pts, h in BAD:
     if len(pts) >= 3 and h == 3.0 and "range" not in lab:
