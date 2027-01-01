@@ -256,7 +256,9 @@ def main():
         t.append("}")
         t.append("")
     open(os.path.join(ROOT, "dino8-kernel", "tests", "extra", "fam_censushundredfive_tests.cpp"), "w").write("\n".join(t))
-    json.dump(rows_out, open(os.path.join(HERE, "censushundredfive_rows.json"), "w"), indent=1)
+    # Rows 0120, 0121, 0123 and 0124 were taken by another branch while this one was gated: their tests stay (they pin code the claimed rows rely on) but they are not claimed here.
+    claimed = {"D8-SKETCHUP-CENSUS-0125", "D8-SKETCHUP-CENSUS-0126", "D8-SKETCHUP-CENSUS-0127", "D8-SKETCHUP-CENSUS-0128"}
+    json.dump([r for r in rows_out if r["id"] in claimed], open(os.path.join(HERE, "censushundredfive_rows.json"), "w"), indent=1)
     print("rows %d, texts %d, calls %d" % (len(ROWS), len(pool), sum(d[3] for d in data)))
     for k, v in stats.items():
         print(k, v)
