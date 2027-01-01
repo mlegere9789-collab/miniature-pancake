@@ -2,6 +2,7 @@
 // Expected values are in data/fam_censusonehundredtwentyseven_data.h (Python oracles); nothing here computes an expectation from the code under test.
 #pragma once
 
+#include <algorithm>
 #include <cmath>
 #include <cstddef>
 #include <cstdio>
