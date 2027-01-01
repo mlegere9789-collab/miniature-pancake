@@ -1,0 +1,58 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/model_family_settings_censusonehundredforty.h",
+"line": 38,
+"original": "ms::MkChoice(\"sky_matrix.patch_density\", {\"coarse\", \"normal\", \"fine\"}, \"normal\"),",
+"mutated": "ms::MkChoice(\"sky_matrix.patch_density\", {\"coarse\", \"normal\", \"fine\"}, \"coarse\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_family_settings_censusonehundredforty.h",
+"line": 38,
+"original": "ms::MkChoice(\"sky_matrix.patch_density\", {\"coarse\", \"normal\", \"fine\"}, \"normal\"),",
+"mutated": "ms::MkChoice(\"sky_matrix.patch_densityx\", {\"coarse\", \"normal\", \"fine\"}, \"normal\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_family_settings_censusonehundredforty.h",
+"line": 38,
+"original": "ms::MkChoice(\"sky_matrix.patch_density\", {\"coarse\", \"normal\", \"fine\"}, \"normal\"),",
+"mutated": "ms::MkChoice(\"sky_matrix.patch_density\", {\"coarsez\", \"normal\", \"fine\"}, \"normal\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_family_settings_censusonehundredforty.h",
+"line": 38,
+"original": "ms::MkChoice(\"sky_matrix.patch_density\", {\"coarse\", \"normal\", \"fine\"}, \"normal\"),",
+"mutated": "ms::MkChoice(\"sky_matrix.patch_density\", {\"coarse\", \"normal\"}, \"normal\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_family_settings_censusonehundredforty.h",
+"line": 38,
+"original": "ms::MkChoice(\"sky_matrix.patch_density\", {\"coarse\", \"normal\", \"fine\"}, \"normal\"),",
+"mutated": "ms::MkChoice(\"sky_matrix.patch_density\", {\"coarse\", \"normal\", \"fine\", \"zz\"}, \"normal\"),",
+"status": "killed",
+"round": "word added"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_family_settings_censusonehundredforty.h",
+"line": 168,
+"original": "values_[sp->key] = canon;",
+"mutated": "if (values_[sp->key] == sp->def) values_[sp->key] = canon;",
+"status": "killed",
+"round": "load first valid line wins"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_family_settings_censusonehundredforty.h",
+"line": 168,
+"original": "values_[sp->key] = canon;",
+"mutated": "if (canon != sp->def) values_[sp->key] = canon;",
+"status": "killed",
+"round": "load skips a line equal to the default"
+}
+]

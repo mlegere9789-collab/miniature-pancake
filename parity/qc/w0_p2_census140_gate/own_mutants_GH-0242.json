@@ -1,0 +1,58 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/model_family_settings_censusonehundredforty.h",
+"line": 85,
+"original": "ms::MkText(\"mixed_reality_sync.session_code\", \"\", 12, true),",
+"mutated": "ms::MkText(\"mixed_reality_sync.session_code\", \"X\", 12, true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_family_settings_censusonehundredforty.h",
+"line": 85,
+"original": "ms::MkText(\"mixed_reality_sync.session_code\", \"\", 12, true),",
+"mutated": "ms::MkText(\"mixed_reality_sync.session_codex\", \"\", 12, true),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_family_settings_censusonehundredforty.h",
+"line": 85,
+"original": "ms::MkText(\"mixed_reality_sync.session_code\", \"\", 12, true),",
+"mutated": "ms::MkText(\"mixed_reality_sync.session_code\", \"\", 13, true),",
+"status": "killed",
+"round": "text length limit raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_family_settings_censusonehundredforty.h",
+"line": 85,
+"original": "ms::MkText(\"mixed_reality_sync.session_code\", \"\", 12, true),",
+"mutated": "ms::MkText(\"mixed_reality_sync.session_code\", \"\", 11, true),",
+"status": "killed",
+"round": "text length limit lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_family_settings_censusonehundredforty.h",
+"line": 85,
+"original": "ms::MkText(\"mixed_reality_sync.session_code\", \"\", 12, true),",
+"mutated": "ms::MkText(\"mixed_reality_sync.session_code\", \"\", 12, false),",
+"status": "killed",
+"round": "empty text flag flipped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_family_settings_censusonehundredforty.h",
+"line": 168,
+"original": "values_[sp->key] = canon;",
+"mutated": "if (values_[sp->key] == sp->def) values_[sp->key] = canon;",
+"status": "killed",
+"round": "load first valid line wins"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_family_settings_censusonehundredforty.h",
+"line": 168,
+"original": "values_[sp->key] = canon;",
+"mutated": "if (canon != sp->def) values_[sp->key] = canon;",
+"status": "killed",
+"round": "load skips a line equal to the default"
+}
+]
