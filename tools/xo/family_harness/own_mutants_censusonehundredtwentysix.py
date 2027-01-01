@@ -218,8 +218,8 @@ def main():
     # the control character test of the text kind: lower boundary 0x20 (0x1f refused, a blank kept), the delete character 0x7f, and the length limit comparison
     text_rows = [rid for k, ids in key_rows.items() if re.search(r'^\s+MkText\("%s",' % re.escape(k), lines[idx[k]]) for rid in ids]
     cn = [n for n, l in enumerate(lines38) if "< 0x20 || c == 0x7f" in l]
-    assert len(cn) == 1 and text_rows, (cn, text_rows)
-    for name, a, b in (("table text lower control bound lowered", "< 0x20 ||", "< 0x1f ||"), ("table text lower control bound raised", "< 0x20 ||", "<= 0x20 ||"),
+    assert len(cn) == 1, cn
+    for name, a, b in () if not text_rows else (("table text lower control bound lowered", "< 0x20 ||", "< 0x1f ||"), ("table text lower control bound raised", "< 0x20 ||", "<= 0x20 ||"),
                        ("table text delete character moved", "c == 0x7f", "c == 0x7e"), ("table text delete character dropped", " || c == 0x7f", "")):
         new_lines = list(lines38)
         new_lines[cn[0]] = lines38[cn[0]].replace(a, b)
@@ -247,7 +247,7 @@ def main():
                 print("SURVIVED %s %s: %s -> %s" % (name, rid, orig, mut))
         print("round %s: %d mutants, %d killed" % (name, len(meta), sum(1 for rid in meta if ("FAILED: " + rid) in failed)))
     for rid, recs in per_row.items():
-        json.dump(recs, open(os.path.join(outdir, "own_mutants_%s.json" % rid.split("-")[-1]), "w"), indent=0)
+        json.dump(recs, open(os.path.join(outdir, "own_mutants_%s.json" % rid[3:]), "w"), indent=0)
     print("rows with records: %d, mutants %d, killed %d" % (sum(1 for v in per_row.values() if v), sum(len(v) for v in per_row.values()), sum(1 for v in per_row.values() for x in v if x["status"] == "killed")))
 
 

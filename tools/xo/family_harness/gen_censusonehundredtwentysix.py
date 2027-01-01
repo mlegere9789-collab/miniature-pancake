@@ -206,6 +206,7 @@ def offers(spec):
                 fine = [1e-7, -1e-7, 1e-9, -1e-9]
             else:
                 fine = [b * 1e-4, -b * 1e-4, b * 1e-3, -b * 1e-3]
+            fine += [x * span * 1e-10 for x in (1, -1, 3, -3)]
             for d in fine:
                 cands.append(repr(b + d) if b else repr(d))
         # more than ten significant digits: canonical real text is a ten digit rounding (kills a wider precision), 11 digits just above the limit
