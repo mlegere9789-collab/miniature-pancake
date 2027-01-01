@@ -51,7 +51,7 @@
     "text": "out-of-range, non-finite and impossible inputs are refused, range edges accepted"
    }
   ],
-  "corpus": "humidity grid and refusals: 200 cases in k_humid, 56 cases in k_dew, 42 cases in k_rhdew",
+  "corpus": "humidity grid and refusals: 200 cases in k_humid, 60 cases in k_dew, 49 cases in k_rhdew",
   "id": "D8-GH-LADYBUG-5011",
   "notes": "P2 census127 2026-12-31: narrowed to the clauses c1: saturation pressure, vapour pressure, humidity ratio and enthalpy over a grid of temperature, humidity and pressure; c2: dew point from temperature and relative humidity; c3: relative humidity from dew point, dew point equals the dry bulb at full saturation, round trip; c4: out-of-range, non-finite and impossible inputs are refused, range edges accepted; independent Python oracle in tools/xo/family_harness/gen_censusonehundredtwentyseven.py; remainder row D8-GH-SPLITB-9462.",
   "op": "HumidityFromRh, DewPointFromRh and RhFromDewPoint",
@@ -154,7 +154,7 @@
     "text": "bearings outside 0 up to 360, declinations outside -180 to 180 and non-finite inputs are refused"
    }
   ],
-  "corpus": "bearing grid: 91 cases in k_bearing, 100 cases in k_backbearing",
+  "corpus": "bearing grid: 96 cases in k_bearing, 104 cases in k_backbearing",
   "id": "D8-GH-LADYBUG-5045",
   "notes": "P2 census127 2026-12-31: narrowed to the clauses c1: true bearing is magnetic plus declination wrapped to 0 up to 360; c2: magnetic bearing is true minus declination wrapped to 0 up to 360; c3: the two conversions undo each other; c4: bearings outside 0 up to 360, declinations outside -180 to 180 and non-finite inputs are refused; independent Python oracle in tools/xo/family_harness/gen_censusonehundredtwentyseven.py; remainder row D8-GH-SPLITB-9465.",
   "op": "MagneticToTrue and TrueToMagnetic",
@@ -187,7 +187,7 @@
     "text": "offsets and anchors outside the limits, results outside the globe and non-finite inputs are refused, limits accepted"
    }
   ],
-  "corpus": "map conversion anchors: 98 cases in k_lonlat, 83 cases in k_local",
+  "corpus": "map conversion anchors: 108 cases in k_lonlat, 107 cases in k_local",
   "id": "D8-GH-HERON-7610",
   "notes": "P2 census127 2026-12-31: narrowed to the clauses c1: east and north offsets to longitude and latitude; c2: longitude and latitude to east and north offsets; c3: the two conversions undo each other; c4: offsets and anchors outside the limits, results outside the globe and non-finite inputs are refused, limits accepted; independent Python oracle in tools/xo/family_harness/gen_censusonehundredtwentyseven.py; remainder row D8-GH-SPLITB-9466.",
   "op": "LocalToLonLat and LonLatToLocal",
@@ -290,7 +290,7 @@
     "text": "empty, ragged, non-positive and non-finite stacks are refused, limits accepted"
    }
   ],
-  "corpus": "layer and stack cases: 24 cases in k_mass, 23 cases in k_stack",
+  "corpus": "layer and stack cases: 24 cases in k_mass, 28 cases in k_stack",
   "id": "D8-GH-HONEYBEE-5396",
   "notes": "P2 census127 2026-12-31: narrowed to the clauses c1: resistance t/k and heat capacity rho c t of a mass layer; c2: non-positive, too large and non-finite layer numbers are refused; c3: stack total resistance, U value and total capacity; c4: empty, ragged, non-positive and non-finite stacks are refused, limits accepted; independent Python oracle in tools/xo/family_harness/gen_censusonehundredtwentyseven.py; remainder row D8-GH-SPLITB-9469.",
   "op": "MassLayer and LayerStack",
@@ -327,7 +327,7 @@
     "text": "band window that does not fit is refused, fit edges accepted"
    }
   ],
-  "corpus": "window cases: 30 cases in k_wcentre, 32 cases in k_wband",
+  "corpus": "window cases: 32 cases in k_wcentre, 40 cases in k_wband",
   "id": "D8-GH-HONEYBEE-5305",
   "notes": "P2 census127 2026-12-31: narrowed to the clauses c1: centred window size and position; c2: area share equals the ratio over a ratio grid; c3: wall and ratio limits and non-finite inputs are refused; c4: band window width and position from a given height and sill; c5: band window that does not fit is refused, fit edges accepted; independent Python oracle in tools/xo/family_harness/gen_censusonehundredtwentyseven.py; remainder row D8-GH-SPLITB-9470.",
   "op": "WindowCentred and WindowBand",
@@ -360,7 +360,7 @@
     "text": "coordinate and height limits"
    }
   ],
-  "corpus": "space boundaries: 943 cases in k_space",
+  "corpus": "space boundaries: 978 cases in k_space",
   "id": "D8-GH-VISARQ-8209",
   "notes": "P2 census127 2026-12-31: narrowed to the clauses c1: area, perimeter and volume of simple boundaries; c2: the result does not depend on the direction or the starting corner; c3: crossing, touching, repeated, folded, degenerate and non-finite boundaries and bad heights are refused; c4: coordinate and height limits; independent Python oracle in tools/xo/family_harness/gen_censusonehundredtwentyseven.py; remainder row D8-GH-SPLITB-9471.",
   "op": "SpaceOf",
@@ -422,7 +422,7 @@
     "text": "empty, ragged, out-of-range and non-finite inputs are refused, limits accepted"
    }
   ],
-  "corpus": "autonomy cases: 36 cases in k_sda",
+  "corpus": "autonomy cases: 52 cases in k_sda",
   "id": "D8-GH-HONEYBEE-5330",
   "notes": "P2 census127 2026-12-31: narrowed to the clauses c1: area share of passing sensors; c2: a sensor passes when hours at or above the target reach the share of hours, edges both sides; c3: single hour, many hours, zero target and fractional areas; c4: empty, ragged, out-of-range and non-finite inputs are refused, limits accepted; independent Python oracle in tools/xo/family_harness/gen_censusonehundredtwentyseven.py; remainder row D8-GH-SPLITB-9473.",
   "op": "SpatialDaylightAutonomy",

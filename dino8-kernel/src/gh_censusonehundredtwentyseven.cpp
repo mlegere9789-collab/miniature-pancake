@@ -51,7 +51,10 @@ double Rad(double d) { return d * kPi / 180.0; }
 
 double Wrap360(double v) {
   double r = std::fmod(v, 360.0);
-  if (r < 0.0) r += 360.0;
+  if (r < 0.0) {
+    r += 360.0;
+    if (r >= 360.0) r = 0.0;  // a tiny negative sum rounds up to exactly 360
+  }
   return r;
 }
 

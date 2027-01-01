@@ -173,6 +173,12 @@ for lab, a_ in [("dew: T below range", S(-40.01, 50.0)), ("dew: T above range", 
                 ("dew: humidity above 100", S(20.0, 100.01)), ("dew: humidity not a number", S(20.0, NAN)), ("dew: T not a number", S(NAN, 50.0)), ("dew: humidity infinite", S(20.0, INF))]:
     case("k_dew", lab, "c4", a_, refuse=True)
 case("k_dew", "dew: tiny positive humidity", "c4", S(20.0, 1e-6), want=S(dew(20.0, 1e-6)), tol=1e-9)
+for lab, a_ in [("dew: humidity 100.001", S(20.0, 100.001)), ("dew: humidity 100.00001", S(20.0, 100.00001)), ("dew: T 60.001", S(60.001, 50.0)), ("dew: T -40.001", S(-40.001, 50.0))]:
+    case("k_dew", lab, "c4", a_, refuse=True)
+for lab, a_ in [("rh-from-dew: dew just above the dry bulb 0.001", S(20.0, 20.001)), ("rh-from-dew: dew just above the dry bulb 1e-9", S(20.0, 20.000000001)), ("rh-from-dew: T 60.001", S(60.001, 20.0)),
+                ("rh-from-dew: T -40.001", S(-40.001, -50.0)), ("rh-from-dew: dew -80.001", S(20.0, -80.001)), ("rh-from-dew: dew above dry bulb at the top of the range", S(60.0, 60.001))]:
+    case("k_rhdew", lab, "c4", a_, refuse=True)
+case("k_rhdew", "rh-from-dew: dew at the top of the range", "c4", S(60.0, 60.0), want=S(100.0), tol=-1e-12)
 for lab, a_ in [("rh-from-dew: dew above the dry bulb", S(20.0, 20.01)), ("rh-from-dew: dew below range", S(20.0, -80.01)), ("rh-from-dew: T above range", S(60.01, 20.0)),
                 ("rh-from-dew: T below range", S(-40.01, -50.0)), ("rh-from-dew: dew not a number", S(20.0, NAN)), ("rh-from-dew: T not a number", S(NAN, 10.0)), ("rh-from-dew: dew infinite", S(20.0, -INF))]:
     case("k_rhdew", lab, "c4", a_, refuse=True)
@@ -267,6 +273,13 @@ for lab, a_ in [("magnetic 360", S(360.0, 0.0)), ("magnetic negative", S(-0.0001
 case("k_bearing", "largest accepted magnetic bearing", "c4", S(359.9999, 0.0), want=S(359.9999), tol=1e-9)
 case("k_bearing", "declination exactly 180", "c4", S(10.0, 180.0), want=S(190.0), tol=1e-9)
 case("k_bearing", "declination exactly -180", "c4", S(10.0, -180.0), want=S(190.0), tol=1e-9)
+# a tiny negative sum must not come out as 360: the result stays below 360, expected values written out (not from the modulo operator)
+for lab, m_, dc_ in [("0.3 and minus 0.30000000000000004", 0.3, -0.30000000000000004), ("zero and minus 1e-20", 0.0, -1e-20), ("1 and minus 1.0000000000000002", 1.0, -1.0000000000000002)]:
+    case("k_bearing", "sum just below zero: " + lab, "c1", S(m_, dc_), want=S(0.0), tol=1e-9)
+    case("k_backbearing", "difference just below zero: " + lab, "c2", S(m_, -dc_), want=S(0.0), tol=1e-9)
+case("k_bearing", "sum exactly zero from negative declination", "c1", S(0.5, -0.5), want=S(0.0), tol=1e-9)
+case("k_bearing", "sum one tenth below zero", "c1", S(0.0, -0.1), want=S(359.9), tol=1e-9)
+case("k_backbearing", "difference one tenth below zero", "c2", S(0.0, 0.1), want=S(359.9), tol=1e-9)
 
 # ------------------------------------------------------------------ 7610 local coordinates
 A_E, E2_E = 6378137.0, 0.00669437999014
@@ -340,6 +353,32 @@ case("k_local", "offset just inside 100 km east", "c4", S(0.89, 0.0, 0.0, 0.0), 
 case("k_local", "offset just inside 100 km north", "c4", S(0.0, 0.89, 0.0, 0.0), want=S(*tolocal(0.0, 0.89, 0.0, 0.0)), tol=1e-7)
 case("k_local", "offset just inside 100 km south", "c4", S(0.0, -0.89, 0.0, 0.0), want=S(*tolocal(0.0, -0.89, 0.0, 0.0)), tol=1e-7)
 case("k_local", "offset just inside 100 km west", "c4", S(-0.89, 0.0, 0.0, 0.0), want=S(*tolocal(-0.89, 0.0, 0.0, 0.0)), tol=1e-7)
+# offsets a hair beyond and a hair inside the 100000 m limit, found from the closed-form radii at anchor (0, 0)
+_m0, _n0 = radii(0.0)
+_deg_x = lambda metres: math.degrees(metres / _n0)
+_deg_y = lambda metres: math.degrees(metres / _m0)
+for metres in (100000.5, 100001.0, 100000.001):
+    dx_, dy_ = _deg_x(metres), _deg_y(metres)
+    assert tolocal(dx_, 0.0, 0.0, 0.0)[0] > 100000 and tolocal(0.0, dy_, 0.0, 0.0)[1] > 100000
+    case("k_local", "east offset %g m" % metres, "c4", S(dx_, 0.0, 0.0, 0.0), refuse=True)
+    case("k_local", "west offset %g m" % metres, "c4", S(-dx_, 0.0, 0.0, 0.0), refuse=True)
+    case("k_local", "north offset %g m" % metres, "c4", S(0.0, dy_, 0.0, 0.0), refuse=True)
+    case("k_local", "south offset %g m" % metres, "c4", S(0.0, -dy_, 0.0, 0.0), refuse=True)
+for metres in (99999.5, 99999.999):
+    dx_, dy_ = _deg_x(metres), _deg_y(metres)
+    assert tolocal(dx_, 0.0, 0.0, 0.0)[0] < 100000 and tolocal(0.0, dy_, 0.0, 0.0)[1] < 100000
+    case("k_local", "east offset %g m" % metres, "c4", S(dx_, 0.0, 0.0, 0.0), want=S(*tolocal(dx_, 0.0, 0.0, 0.0)), tol=1e-7)
+    case("k_local", "north offset %g m" % metres, "c4", S(0.0, dy_, 0.0, 0.0), want=S(*tolocal(0.0, dy_, 0.0, 0.0)), tol=1e-7)
+    case("k_local", "west offset %g m" % metres, "c4", S(-dx_, 0.0, 0.0, 0.0), want=S(*tolocal(-dx_, 0.0, 0.0, 0.0)), tol=1e-7)
+    case("k_local", "south offset %g m" % metres, "c4", S(0.0, -dy_, 0.0, 0.0), want=S(*tolocal(0.0, -dy_, 0.0, 0.0)), tol=1e-7)
+for la0_ in (80.00001, 80.05, -80.00001, -80.05):
+    case("k_local", "anchor latitude %g" % la0_, "c4", S(0.0, la0_, 0.0, la0_), refuse=True)
+    case("k_lonlat", "anchor latitude %g" % la0_, "c4", S(0.0, 0.0, 0.0, la0_), refuse=True)
+for lo0_ in (180.00001, -180.00001):
+    case("k_lonlat", "anchor longitude %g" % lo0_, "c4", S(0.0, 0.0, lo0_, 0.0), refuse=True)
+for sgn_ in (1.0, -1.0):
+    case("k_lonlat", "east-west offset 100000.001 m", "c4", S(sgn_ * 100000.001, 0.0, 0.0, 0.0), refuse=True)
+    case("k_lonlat", "north-south offset 100000.001 m", "c4", S(0.0, sgn_ * 100000.001, 0.0, 0.0), refuse=True)
 
 
 # ------------------------------------------------------------------ 5353 occupant load
@@ -422,6 +461,9 @@ for lab, a_, r_, c_ in [("no layers", S(0.1, 0.1), [], []), ("count mismatch", S
     case("k_stack", lab, "c4", a_, r_, c_, refuse=True)
 case("k_stack", "largest accepted numbers", "c4", S(10.0, 10.0), S(1000.0), S(1e9), want=S(1020.0, 1.0 / 1020.0, 1e9), tol=-1e-12)
 case("k_stack", "films of zero", "c4", S(0.0, 0.0), S(0.5), S(0.0), want=S(0.5, 2.0, 0.0), tol=-1e-12)
+for lab, r_, c_ in [("more resistances than capacities", S(0.5, 0.25), S(1.0)), ("many more resistances than capacities", S(0.5, 0.25, 0.1, 0.2), S(1.0)), ("resistances but no capacities", S(0.5), []),
+                    ("capacities but no resistances", [], S(1.0)), ("more capacities, three to two", S(0.5, 0.25), S(1.0, 2.0, 3.0))]:
+    case("k_stack", lab, "c4", S(0.1, 0.1), r_, c_, refuse=True)
 
 
 # ------------------------------------------------------------------ 5305 window for a glazing ratio
@@ -440,6 +482,8 @@ for lab, a_ in [("ratio zero", S(10.0, 3.0, 0.0)), ("ratio negative", S(10.0, 3.
                 ("ratio not a number", S(10.0, 3.0, NAN)), ("width not a number", S(NAN, 3.0, 0.4)), ("height infinite", S(10.0, INF, 0.4))]:
     case("k_wcentre", lab, "c3", a_, refuse=True)
 case("k_wcentre", "ratio exactly 0.95", "c3", S(10.0, 3.0, 0.95), want=S(*wc(10.0, 3.0, 0.95)), tol=-1e-12)
+case("k_wcentre", "ratio just above 0.95 (1e-5)", "c3", S(10.0, 3.0, 0.95001), refuse=True)
+case("k_wcentre", "ratio just above 0.95 (1e-9)", "c3", S(10.0, 3.0, 0.950000001), refuse=True)
 case("k_wcentre", "largest wall", "c3", S(10000.0, 10000.0, 0.5), want=S(*wc(10000.0, 10000.0, 0.5)), tol=-1e-12)
 
 
@@ -466,6 +510,14 @@ case("k_wband", "sill exactly the wall height is refused", "c5", S(10.0, 3.0, 0.
 case("k_wband", "sill plus height exactly the wall height", "c5", S(10.0, 3.0, 0.3, 2.0, 1.0), want=S(*wb(10, 3, 0.3, 2.0, 1.0)), tol=-1e-12)
 case("k_wband", "band exactly as wide as the wall", "c5", S(10.0, 3.0, 0.5, 0.0, 1.5), want=S(*wb(10, 3, 0.5, 0.0, 1.5)), tol=-1e-12)
 case("k_wband", "band just narrower than the wall", "c5", S(10.0, 3.0, 0.5, 0.0, 1.6), want=S(*wb(10, 3, 0.5, 0.0, 1.6)), tol=-1e-12)
+case("k_wband", "ratio exactly 0.95", "c5", S(10.0, 3.0, 0.95, 0.0, 3.0), want=S(*wb(10, 3, 0.95, 0.0, 3.0)), tol=-1e-12)
+case("k_wband", "ratio just above 0.95 (0.951)", "c5", S(10.0, 3.0, 0.951, 0.0, 3.0), refuse=True)
+case("k_wband", "ratio just above 0.95 (1e-5)", "c5", S(10.0, 3.0, 0.95001, 0.0, 3.0), refuse=True)
+case("k_wband", "sill just below zero (0.001)", "c5", S(10.0, 3.0, 0.3, -0.001, 1.0), refuse=True)
+case("k_wband", "sill just below zero (1e-9)", "c5", S(10.0, 3.0, 0.3, -1e-9, 1.0), refuse=True)
+case("k_wband", "sill plus height above the wall by 1e-10", "c5", S(10.0, 3.0, 0.3, 2.0, 1.0000000001), refuse=True)
+case("k_wband", "band wider than the wall by a hair", "c5", S(10.0, 3.0, 0.5, 0.0, 1.4999999999), refuse=True)
+case("k_wband", "band wider than the wall by 1e-5 of the width", "c5", S(10.0, 3.0, 0.5, 0.0, 1.49999), refuse=True)
 
 
 # ------------------------------------------------------------------ 8209 space from a boundary
@@ -534,6 +586,12 @@ SPACES = [
     ("pentagon", [(0, 0), (4, 0), (5, 3), (2, 5), (-1, 3)], 3.0)]
 # a wedge whose non-adjacent edges have overlapping bounding boxes, do not touch, and whose lines cross the other edge: every start corner
 WEDGE = [(0, 0), (10, 10), (0, 6), (2, 4), (0, 3)]
+# notched polygons whose non-adjacent edges lie on one line but are disjoint: vertical, horizontal, diagonal
+SPACES.append(("notch with two collinear vertical edges", [(0, 0), (4, 0), (4, 1), (3, 1), (3, 2), (4, 2), (4, 3), (0, 3)], 3.0))
+SPACES.append(("notch with two collinear vertical edges on the left", [(0, 0), (4, 0), (4, 3), (0, 3), (0, 2), (1, 2), (1, 1), (0, 1)], 3.0))
+SPACES.append(("notch with two collinear horizontal edges", [(0, 0), (1, 0), (1, 1), (2, 1), (2, 0), (3, 0), (3, 3), (0, 3)], 3.0))
+SPACES.append(("two collinear diagonal edges", [(0, 0), (1, 1), (2, 0), (5, 0), (5, 5), (3, 3), (2, 4), (0, 3)], 3.0))
+SPACES.append(("two collinear anti-diagonal edges", [(0, 0), (3, 0), (3, 3), (2, 2), (1, 3), (2, 4), (0, 4), (0, 3)], 3.0))
 for k in range(len(WEDGE)):
     SPACES.append(("thin wedge starting at corner %d" % k, WEDGE[k:] + WEDGE[:k], 3.0))
 for lab, pts, h in SPACES:
@@ -657,6 +715,18 @@ for lab, inn, in2, in3 in [("no sensors", S(300.0, 0.5, "1"), [], []), ("area co
                            ("lux not a number", S(NAN, 0.5, "1"), S(1.0), S(400.0)), ("area above a million", S(300.0, 0.5, "1"), S(1000001.0), S(400.0)), ("area infinite", S(300.0, 0.5, "1"), S(INF), S(400.0))]:
     case("k_sda", lab, "c4", inn, in2, in3, refuse=True)
 sda_case("lux exactly a million", "c4", [[1e6, 1e6]], [1.0], 1e6, 0.5)
+# rows of unequal length: ins[3:] lists the lengths of the second and later rows (the first row has length ins[2])
+for lab, lens, flatn, areas in [("second row longer than the first", (2, 3), 5, (1.0, 1.0)), ("second row shorter than the first", (3, 2), 5, (1.0, 1.0)), ("third row longer", (2, 2, 3), 7, (1.0, 1.0, 1.0)),
+                                ("only the middle row differs", (2, 3, 2), 7, (1.0, 1.0, 1.0)), ("first row has one hour, second has two", (1, 2), 3, (1.0, 1.0))]:
+    case("k_sda", lab, "c4", S(300.0, 0.5, str(lens[0])) + [str(x) for x in lens[1:]], S(*areas), S(*[400.0] * flatn), refuse=True)
+case("k_sda", "more areas than sensor rows", "c4", S(300.0, 0.5, "1"), S(1.0, 1.0), S(400.0), refuse=True)
+case("k_sda", "many more areas than sensor rows", "c4", S(300.0, 0.5, "2"), S(1.0, 1.0, 1.0), S(400.0, 400.0, 400.0, 400.0), refuse=True)
+case("k_sda", "two rows, one area", "c4", S(300.0, 0.5, "2"), S(1.0), S(400.0, 400.0, 400.0, 400.0), refuse=True)
+# the share times the hours is compared in double arithmetic: 0.07 * 100 is 7.000000000000001, so 7 passing hours do not meet it
+assert 0.07 * 100 > 7 and 0.29 * 100 < 29 and 0.57 * 100 < 57
+for share_, hrs_, npass_ in [(0.07, 100, 7), (0.07, 100, 6), (0.29, 100, 29), (0.29, 100, 28), (0.57, 100, 57), (0.57, 100, 56), (0.14, 50, 7), (0.7, 10, 7)]:
+    row_ = [400.0] * npass_ + [100.0] * (hrs_ - npass_)
+    sda_case("share %g of %d hours with %d passing" % (share_, hrs_, npass_), "c2", [row_, [100.0] * hrs_], [1.0, 1.0], 300, share_)
 sda_case("area exactly a million", "c4", [[400], [100]], [1e6, 1.0], 300, 0.5)
 sda_case("illuminance exactly a million", "c4", [[1e6]], [1.0], 300, 0.5)
 

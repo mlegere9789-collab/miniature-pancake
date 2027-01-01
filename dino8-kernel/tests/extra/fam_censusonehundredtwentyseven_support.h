@@ -265,7 +265,16 @@ inline void CheckAutonomy(const char* row, const std::vector<Case>& cases, const
     const size_t hours = static_cast<size_t>(L(c.in[2]));
     const std::vector<double> flat = Ds(c.in3);
     std::vector<std::vector<double>> rows;
-    if (hours > 0) {
+    if (hours > 0 && c.in.size() > 3) {
+      // rows of unequal length: the first row has `hours` values, each further entry of in[3..] is the length of the next row
+      size_t at = 0;
+      std::vector<size_t> lens = {hours};
+      for (size_t i = 3; i < c.in.size(); ++i) lens.push_back(static_cast<size_t>(L(c.in[i])));
+      for (size_t n : lens) {
+        rows.emplace_back(flat.begin() + static_cast<std::ptrdiff_t>(at), flat.begin() + static_cast<std::ptrdiff_t>(std::min(flat.size(), at + n)));
+        at += n;
+      }
+    } else if (hours > 0) {
       for (size_t at = 0; at < flat.size(); at += hours) rows.emplace_back(flat.begin() + static_cast<std::ptrdiff_t>(at), flat.begin() + static_cast<std::ptrdiff_t>(std::min(flat.size(), at + hours)));
     }
     if (hours == 0 && !c.in2.empty()) rows.assign(c.in2.size(), std::vector<double>());
