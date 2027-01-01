@@ -1,0 +1,50 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/interaction_limit_settings_censusonehundredtwentyone.h",
+"line": 31,
+"original": "ms::MkWhole(\"comment.max_chars\", 2000, 2000, 100000),",
+"mutated": "ms::MkWhole(\"comment.max_chars\", 2001, 2000, 100000),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/interaction_limit_settings_censusonehundredtwentyone.h",
+"line": 31,
+"original": "ms::MkWhole(\"comment.max_chars\", 2000, 2000, 100000),",
+"mutated": "ms::MkWhole(\"comment.max_charsx\", 2000, 2000, 100000),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/interaction_limit_settings_censusonehundredtwentyone.h",
+"line": 31,
+"original": "ms::MkWhole(\"comment.max_chars\", 2000, 2000, 100000),",
+"mutated": "ms::MkWhole(\"comment.max_chars\", 2000, 2001, 100000),",
+"status": "killed",
+"round": "lower bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/interaction_limit_settings_censusonehundredtwentyone.h",
+"line": 31,
+"original": "ms::MkWhole(\"comment.max_chars\", 2000, 2000, 100000),",
+"mutated": "ms::MkWhole(\"comment.max_chars\", 2000, 1999, 100000),",
+"status": "killed",
+"round": "lower bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/interaction_limit_settings_censusonehundredtwentyone.h",
+"line": 31,
+"original": "ms::MkWhole(\"comment.max_chars\", 2000, 2000, 100000),",
+"mutated": "ms::MkWhole(\"comment.max_chars\", 2000, 2000, 100001),",
+"status": "killed",
+"round": "upper bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/interaction_limit_settings_censusonehundredtwentyone.h",
+"line": 31,
+"original": "ms::MkWhole(\"comment.max_chars\", 2000, 2000, 100000),",
+"mutated": "ms::MkWhole(\"comment.max_chars\", 2000, 2000, 99999),",
+"status": "killed",
+"round": "upper bound lowered"
+}
+]

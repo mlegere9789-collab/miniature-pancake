@@ -1,0 +1,50 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/interaction_limit_settings_censusonehundredtwentyone.h",
+"line": 74,
+"original": "ms::MkWhole(\"viewport.target_triangles\", 50000000, 1000, 1000000000),",
+"mutated": "ms::MkWhole(\"viewport.target_triangles\", 50000001, 1000, 1000000000),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/interaction_limit_settings_censusonehundredtwentyone.h",
+"line": 74,
+"original": "ms::MkWhole(\"viewport.target_triangles\", 50000000, 1000, 1000000000),",
+"mutated": "ms::MkWhole(\"viewport.target_trianglesx\", 50000000, 1000, 1000000000),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/interaction_limit_settings_censusonehundredtwentyone.h",
+"line": 74,
+"original": "ms::MkWhole(\"viewport.target_triangles\", 50000000, 1000, 1000000000),",
+"mutated": "ms::MkWhole(\"viewport.target_triangles\", 50000000, 1001, 1000000000),",
+"status": "killed",
+"round": "lower bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/interaction_limit_settings_censusonehundredtwentyone.h",
+"line": 74,
+"original": "ms::MkWhole(\"viewport.target_triangles\", 50000000, 1000, 1000000000),",
+"mutated": "ms::MkWhole(\"viewport.target_triangles\", 50000000, 999, 1000000000),",
+"status": "killed",
+"round": "lower bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/interaction_limit_settings_censusonehundredtwentyone.h",
+"line": 74,
+"original": "ms::MkWhole(\"viewport.target_triangles\", 50000000, 1000, 1000000000),",
+"mutated": "ms::MkWhole(\"viewport.target_triangles\", 50000000, 1000, 1000000001),",
+"status": "killed",
+"round": "upper bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/interaction_limit_settings_censusonehundredtwentyone.h",
+"line": 74,
+"original": "ms::MkWhole(\"viewport.target_triangles\", 50000000, 1000, 1000000000),",
+"mutated": "ms::MkWhole(\"viewport.target_triangles\", 50000000, 1000, 999999999),",
+"status": "killed",
+"round": "upper bound lowered"
+}
+]

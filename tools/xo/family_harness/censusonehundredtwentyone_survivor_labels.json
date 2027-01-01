@@ -13,13 +13,13 @@
 },
 {
 "file": "interaction_limit_settings_censusonehundredtwentyone.h",
-"line": 80,
+"line": 93,
 "kind": "equivalent",
 "reason": "FindSpec returns a pointer; 'return {}' of a pointer type is the null pointer, the same value as 'return nullptr'"
 },
 {
 "file": "interaction_limit_settings_censusonehundredtwentyone.h",
-"line": 136,
+"line": 149,
 "kind": "equivalent",
 "reason": "Load line loop: with 'pos <= size' the extra pass happens only when pos == size; there find returns npos, nl becomes size, the line is the empty text, which the loop skips as a blank line, and pos then exceeds size and the loop ends; the returned count and the stored values are the same"
 },

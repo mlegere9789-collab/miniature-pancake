@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/interaction_limit_settings_censusonehundredtwentyone.h",
+"line": 76,
+"original": "ms::MkSwitch(\"layout.legacy\", false),",
+"mutated": "ms::MkSwitch(\"layout.legacy\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/interaction_limit_settings_censusonehundredtwentyone.h",
+"line": 76,
+"original": "ms::MkSwitch(\"layout.legacy\", false),",
+"mutated": "ms::MkSwitch(\"layout.legacyx\", false),",
+"status": "killed",
+"round": "key renamed"
+}
+]

@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/interaction_limit_settings_censusonehundredtwentyone.h",
+"line": 58,
+"original": "ms::MkSwitch(\"history.exclude_view_and_layer\", false),",
+"mutated": "ms::MkSwitch(\"history.exclude_view_and_layer\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/interaction_limit_settings_censusonehundredtwentyone.h",
+"line": 58,
+"original": "ms::MkSwitch(\"history.exclude_view_and_layer\", false),",
+"mutated": "ms::MkSwitch(\"history.exclude_view_and_layerx\", false),",
+"status": "killed",
+"round": "key renamed"
+}
+]

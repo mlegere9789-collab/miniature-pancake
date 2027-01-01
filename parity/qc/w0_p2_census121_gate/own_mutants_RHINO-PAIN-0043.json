@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/interaction_limit_settings_censusonehundredtwentyone.h",
+"line": 63,
+"original": "ms::MkChoice(\"network_surface.continuity\", {\"g0\", \"g1\", \"g2\", \"g3\"}, \"g1\"),",
+"mutated": "ms::MkChoice(\"network_surface.continuity\", {\"g0\", \"g1\", \"g2\", \"g3\"}, \"g0\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/interaction_limit_settings_censusonehundredtwentyone.h",
+"line": 63,
+"original": "ms::MkChoice(\"network_surface.continuity\", {\"g0\", \"g1\", \"g2\", \"g3\"}, \"g1\"),",
+"mutated": "ms::MkChoice(\"network_surface.continuityx\", {\"g0\", \"g1\", \"g2\", \"g3\"}, \"g1\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/interaction_limit_settings_censusonehundredtwentyone.h",
+"line": 63,
+"original": "ms::MkChoice(\"network_surface.continuity\", {\"g0\", \"g1\", \"g2\", \"g3\"}, \"g1\"),",
+"mutated": "ms::MkChoice(\"network_surface.continuity\", {\"g0z\", \"g1\", \"g2\", \"g3\"}, \"g1\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/interaction_limit_settings_censusonehundredtwentyone.h",
+"line": 63,
+"original": "ms::MkChoice(\"network_surface.continuity\", {\"g0\", \"g1\", \"g2\", \"g3\"}, \"g1\"),",
+"mutated": "ms::MkChoice(\"network_surface.continuity\", {\"g0\", \"g1\", \"g2\"}, \"g1\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/interaction_limit_settings_censusonehundredtwentyone.h",
+"line": 63,
+"original": "ms::MkChoice(\"network_surface.continuity\", {\"g0\", \"g1\", \"g2\", \"g3\"}, \"g1\"),",
+"mutated": "ms::MkChoice(\"network_surface.continuity\", {\"g0\", \"g1\", \"g2\", \"g3\", \"zz\"}, \"g1\"),",
+"status": "killed",
+"round": "word added"
+}
+]
