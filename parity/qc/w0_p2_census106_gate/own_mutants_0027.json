@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
+"line": 29,
+"original": "MkSwitch(\"areavolume.compute_enabled\", true),",
+"mutated": "MkSwitch(\"areavolume.compute_enabled\", false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
+"line": 29,
+"original": "MkSwitch(\"areavolume.compute_enabled\", true),",
+"mutated": "MkSwitch(\"areavolume.compute_enabledx\", true),",
+"status": "killed",
+"round": "key renamed"
+}
+]

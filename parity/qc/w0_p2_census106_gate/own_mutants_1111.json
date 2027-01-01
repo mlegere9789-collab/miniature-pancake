@@ -1,0 +1,58 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
+"line": 53,
+"original": "MkChoice(\"ui.theme\", {\"light\", \"dark\", \"system\"}, \"light\"),",
+"mutated": "MkChoice(\"ui.theme\", {\"light\", \"dark\", \"system\"}, \"dark\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
+"line": 53,
+"original": "MkChoice(\"ui.theme\", {\"light\", \"dark\", \"system\"}, \"light\"),",
+"mutated": "MkChoice(\"ui.themex\", {\"light\", \"dark\", \"system\"}, \"light\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
+"line": 53,
+"original": "MkChoice(\"ui.theme\", {\"light\", \"dark\", \"system\"}, \"light\"),",
+"mutated": "MkChoice(\"ui.theme\", {\"lightz\", \"dark\", \"system\"}, \"light\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
+"line": 53,
+"original": "MkChoice(\"ui.theme\", {\"light\", \"dark\", \"system\"}, \"light\"),",
+"mutated": "MkChoice(\"ui.theme\", {\"light\", \"dark\"}, \"light\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
+"line": 53,
+"original": "MkChoice(\"ui.theme\", {\"light\", \"dark\", \"system\"}, \"light\"),",
+"mutated": "MkChoice(\"ui.theme\", {\"light\", \"dark\", \"system\", \"auto\"}, \"light\"),",
+"status": "killed",
+"round": "extra word appended"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
+"line": 53,
+"original": "MkChoice(\"ui.theme\", {\"light\", \"dark\", \"system\"}, \"light\"),",
+"mutated": "MkChoice(\"ui.theme\", {\"none\", \"light\", \"dark\", \"system\"}, \"light\"),",
+"status": "killed",
+"round": "extra word prepended"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
+"line": 53,
+"original": "MkChoice(\"ui.theme\", {\"light\", \"dark\", \"system\"}, \"light\"),",
+"mutated": "MkChoice(\"ui.theme\", {\"system\", \"dark\", \"light\"}, \"light\"),",
+"status": "killed",
+"round": "first and last word swapped"
+}
+]

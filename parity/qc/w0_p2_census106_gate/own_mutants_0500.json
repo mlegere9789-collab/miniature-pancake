@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
+"line": 45,
+"original": "MkSwitch(\"dividedsurface.nodes_visible\", false),",
+"mutated": "MkSwitch(\"dividedsurface.nodes_visible\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
+"line": 45,
+"original": "MkSwitch(\"dividedsurface.nodes_visible\", false),",
+"mutated": "MkSwitch(\"dividedsurface.nodes_visiblex\", false),",
+"status": "killed",
+"round": "key renamed"
+}
+]
