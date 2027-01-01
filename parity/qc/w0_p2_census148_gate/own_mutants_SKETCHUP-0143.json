@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/sketchup_parameter_settings_censusonehundredfortyeight.h",
+"line": 45,
+"original": "ms::MkSwitch(\"view.centre_on_double_click\", true),",
+"mutated": "ms::MkSwitch(\"view.centre_on_double_click\", false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/sketchup_parameter_settings_censusonehundredfortyeight.h",
+"line": 45,
+"original": "ms::MkSwitch(\"view.centre_on_double_click\", true),",
+"mutated": "ms::MkSwitch(\"view.centre_on_double_clickx\", true),",
+"status": "killed",
+"round": "key renamed"
+}
+]

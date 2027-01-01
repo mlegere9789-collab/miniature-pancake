@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/sketchup_parameter_settings_censusonehundredfortyeight.h",
+"line": 66,
+"original": "ms::MkText(\"dynamic.onclick_formula\", \"\", 256, true),",
+"mutated": "ms::MkText(\"dynamic.onclick_formula\", \"X\", 256, true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/sketchup_parameter_settings_censusonehundredfortyeight.h",
+"line": 66,
+"original": "ms::MkText(\"dynamic.onclick_formula\", \"\", 256, true),",
+"mutated": "ms::MkText(\"dynamic.onclick_formulax\", \"\", 256, true),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/sketchup_parameter_settings_censusonehundredfortyeight.h",
+"line": 66,
+"original": "ms::MkText(\"dynamic.onclick_formula\", \"\", 256, true),",
+"mutated": "ms::MkText(\"dynamic.onclick_formula\", \"\", 257, true),",
+"status": "killed",
+"round": "text length limit raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/sketchup_parameter_settings_censusonehundredfortyeight.h",
+"line": 66,
+"original": "ms::MkText(\"dynamic.onclick_formula\", \"\", 256, true),",
+"mutated": "ms::MkText(\"dynamic.onclick_formula\", \"\", 255, true),",
+"status": "killed",
+"round": "text length limit lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/sketchup_parameter_settings_censusonehundredfortyeight.h",
+"line": 66,
+"original": "ms::MkText(\"dynamic.onclick_formula\", \"\", 256, true),",
+"mutated": "ms::MkText(\"dynamic.onclick_formula\", \"\", 256, false),",
+"status": "killed",
+"round": "empty text flag flipped"
+}
+]

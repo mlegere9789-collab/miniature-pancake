@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/sketchup_parameter_settings_censusonehundredfortyeight.h",
+"line": 52,
+"original": "ms::MkSwitch(\"inference.intersection_in_group\", true),",
+"mutated": "ms::MkSwitch(\"inference.intersection_in_group\", false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/sketchup_parameter_settings_censusonehundredfortyeight.h",
+"line": 52,
+"original": "ms::MkSwitch(\"inference.intersection_in_group\", true),",
+"mutated": "ms::MkSwitch(\"inference.intersection_in_groupx\", true),",
+"status": "killed",
+"round": "key renamed"
+}
+]

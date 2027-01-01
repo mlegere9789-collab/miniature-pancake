@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/sketchup_parameter_settings_censusonehundredfortyeight.h",
+"line": 59,
+"original": "ms::MkSwitch(\"inference.tooltips_visible\", true),",
+"mutated": "ms::MkSwitch(\"inference.tooltips_visible\", false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/sketchup_parameter_settings_censusonehundredfortyeight.h",
+"line": 59,
+"original": "ms::MkSwitch(\"inference.tooltips_visible\", true),",
+"mutated": "ms::MkSwitch(\"inference.tooltips_visiblex\", true),",
+"status": "killed",
+"round": "key renamed"
+}
+]

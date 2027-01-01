@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/sketchup_parameter_settings_censusonehundredfortyeight.h",
+"line": 40,
+"original": "ms::MkSwitch(\"eraser.unsoften_instead\", false),",
+"mutated": "ms::MkSwitch(\"eraser.unsoften_instead\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/sketchup_parameter_settings_censusonehundredfortyeight.h",
+"line": 40,
+"original": "ms::MkSwitch(\"eraser.unsoften_instead\", false),",
+"mutated": "ms::MkSwitch(\"eraser.unsoften_insteadx\", false),",
+"status": "killed",
+"round": "key renamed"
+}
+]

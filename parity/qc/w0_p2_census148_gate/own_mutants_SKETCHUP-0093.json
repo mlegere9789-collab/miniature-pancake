@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/sketchup_parameter_settings_censusonehundredfortyeight.h",
+"line": 32,
+"original": "ms::MkSwitch(\"ui.status_prompt_visible\", true),",
+"mutated": "ms::MkSwitch(\"ui.status_prompt_visible\", false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/sketchup_parameter_settings_censusonehundredfortyeight.h",
+"line": 32,
+"original": "ms::MkSwitch(\"ui.status_prompt_visible\", true),",
+"mutated": "ms::MkSwitch(\"ui.status_prompt_visiblex\", true),",
+"status": "killed",
+"round": "key renamed"
+}
+]
