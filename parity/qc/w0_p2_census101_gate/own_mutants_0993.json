@@ -1,0 +1,58 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/drafting_option_settings_census101.h",
+"line": 88,
+"original": "MkChoice(\"dyninput.dimension_display\", {\"one_dimension\", \"two_dimensions\", \"all_dimensions\"}, \"one_dimension\"),",
+"mutated": "MkChoice(\"dyninput.dimension_display\", {\"one_dimension\", \"two_dimensions\", \"all_dimensions\"}, \"two_dimensions\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/drafting_option_settings_census101.h",
+"line": 88,
+"original": "MkChoice(\"dyninput.dimension_display\", {\"one_dimension\", \"two_dimensions\", \"all_dimensions\"}, \"one_dimension\"),",
+"mutated": "MkChoice(\"dyninput.dimension_displayx\", {\"one_dimension\", \"two_dimensions\", \"all_dimensions\"}, \"one_dimension\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/drafting_option_settings_census101.h",
+"line": 88,
+"original": "MkChoice(\"dyninput.dimension_display\", {\"one_dimension\", \"two_dimensions\", \"all_dimensions\"}, \"one_dimension\"),",
+"mutated": "MkChoice(\"dyninput.dimension_display\", {\"one_dimensionz\", \"two_dimensions\", \"all_dimensions\"}, \"one_dimension\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/drafting_option_settings_census101.h",
+"line": 88,
+"original": "MkChoice(\"dyninput.dimension_display\", {\"one_dimension\", \"two_dimensions\", \"all_dimensions\"}, \"one_dimension\"),",
+"mutated": "MkChoice(\"dyninput.dimension_display\", {\"one_dimension\", \"two_dimensions\"}, \"one_dimension\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/drafting_option_settings_census101.h",
+"line": 88,
+"original": "MkChoice(\"dyninput.dimension_display\", {\"one_dimension\", \"two_dimensions\", \"all_dimensions\"}, \"one_dimension\"),",
+"mutated": "MkChoice(\"dyninput.dimension_display\", {\"one_dimension\", \"two_dimensions\", \"all_dimensions\", \"auto\"}, \"one_dimension\"),",
+"status": "killed",
+"round": "extra word appended"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/drafting_option_settings_census101.h",
+"line": 88,
+"original": "MkChoice(\"dyninput.dimension_display\", {\"one_dimension\", \"two_dimensions\", \"all_dimensions\"}, \"one_dimension\"),",
+"mutated": "MkChoice(\"dyninput.dimension_display\", {\"none\", \"one_dimension\", \"two_dimensions\", \"all_dimensions\"}, \"one_dimension\"),",
+"status": "killed",
+"round": "extra word prepended"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/drafting_option_settings_census101.h",
+"line": 88,
+"original": "MkChoice(\"dyninput.dimension_display\", {\"one_dimension\", \"two_dimensions\", \"all_dimensions\"}, \"one_dimension\"),",
+"mutated": "MkChoice(\"dyninput.dimension_display\", {\"all_dimensions\", \"two_dimensions\", \"one_dimension\"}, \"one_dimension\"),",
+"status": "killed",
+"round": "first and last word swapped"
+}
+]

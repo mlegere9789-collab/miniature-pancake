@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/drafting_option_settings_census101.h",
+"line": 45,
+"original": "MkSwitch(\"sysvar.visual_style_backgrounds\", true),",
+"mutated": "MkSwitch(\"sysvar.visual_style_backgrounds\", false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/drafting_option_settings_census101.h",
+"line": 45,
+"original": "MkSwitch(\"sysvar.visual_style_backgrounds\", true),",
+"mutated": "MkSwitch(\"sysvar.visual_style_backgroundsx\", true),",
+"status": "killed",
+"round": "key renamed"
+}
+]

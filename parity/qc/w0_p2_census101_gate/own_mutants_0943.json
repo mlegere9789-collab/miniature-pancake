@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/drafting_option_settings_census101.h",
+"line": 67,
+"original": "MkSwitch(\"snap.replace_z_with_elevation\", false),",
+"mutated": "MkSwitch(\"snap.replace_z_with_elevation\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/drafting_option_settings_census101.h",
+"line": 67,
+"original": "MkSwitch(\"snap.replace_z_with_elevation\", false),",
+"mutated": "MkSwitch(\"snap.replace_z_with_elevationx\", false),",
+"status": "killed",
+"round": "key renamed"
+}
+]

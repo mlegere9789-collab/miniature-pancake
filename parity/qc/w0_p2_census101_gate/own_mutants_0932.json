@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/drafting_option_settings_census101.h",
+"line": 65,
+"original": "MkSwitch(\"hyperlink.cursor_icon\", true),",
+"mutated": "MkSwitch(\"hyperlink.cursor_icon\", false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/drafting_option_settings_census101.h",
+"line": 65,
+"original": "MkSwitch(\"hyperlink.cursor_icon\", true),",
+"mutated": "MkSwitch(\"hyperlink.cursor_iconx\", true),",
+"status": "killed",
+"round": "key renamed"
+}
+]

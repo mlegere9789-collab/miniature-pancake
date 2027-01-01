@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/drafting_option_settings_census101.h",
+"line": 82,
+"original": "MkSwitch(\"layer.viewport_freeze\", false),",
+"mutated": "MkSwitch(\"layer.viewport_freeze\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/drafting_option_settings_census101.h",
+"line": 82,
+"original": "MkSwitch(\"layer.viewport_freeze\", false),",
+"mutated": "MkSwitch(\"layer.viewport_freezex\", false),",
+"status": "killed",
+"round": "key renamed"
+}
+]

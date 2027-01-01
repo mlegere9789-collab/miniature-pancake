@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/drafting_option_settings_census101.h",
+"line": 66,
+"original": "MkSwitch(\"field.show_background\", true),",
+"mutated": "MkSwitch(\"field.show_background\", false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/drafting_option_settings_census101.h",
+"line": 66,
+"original": "MkSwitch(\"field.show_background\", true),",
+"mutated": "MkSwitch(\"field.show_backgroundx\", true),",
+"status": "killed",
+"round": "key renamed"
+}
+]

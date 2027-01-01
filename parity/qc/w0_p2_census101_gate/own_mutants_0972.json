@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/drafting_option_settings_census101.h",
+"line": 72,
+"original": "MkSwitch(\"grips.ctrl_cycling\", true),",
+"mutated": "MkSwitch(\"grips.ctrl_cycling\", false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/drafting_option_settings_census101.h",
+"line": 72,
+"original": "MkSwitch(\"grips.ctrl_cycling\", true),",
+"mutated": "MkSwitch(\"grips.ctrl_cyclingx\", true),",
+"status": "killed",
+"round": "key renamed"
+}
+]

@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/drafting_option_settings_census101.h",
+"line": 75,
+"original": "MkSwitch(\"track.use_all_polar_angles\", false),",
+"mutated": "MkSwitch(\"track.use_all_polar_angles\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/drafting_option_settings_census101.h",
+"line": 75,
+"original": "MkSwitch(\"track.use_all_polar_angles\", false),",
+"mutated": "MkSwitch(\"track.use_all_polar_anglesx\", false),",
+"status": "killed",
+"round": "key renamed"
+}
+]

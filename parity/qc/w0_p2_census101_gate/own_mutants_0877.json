@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/drafting_option_settings_census101.h",
+"line": 59,
+"original": "MkSwitch(\"display.raster_ole_during_pan\", true),",
+"mutated": "MkSwitch(\"display.raster_ole_during_pan\", false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/drafting_option_settings_census101.h",
+"line": 59,
+"original": "MkSwitch(\"display.raster_ole_during_pan\", true),",
+"mutated": "MkSwitch(\"display.raster_ole_during_panx\", true),",
+"status": "killed",
+"round": "key renamed"
+}
+]

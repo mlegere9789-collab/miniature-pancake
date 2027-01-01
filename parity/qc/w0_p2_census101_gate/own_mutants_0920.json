@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/drafting_option_settings_census101.h",
+"line": 62,
+"original": "MkSwitch(\"layout.cache_all_tabs\", false),",
+"mutated": "MkSwitch(\"layout.cache_all_tabs\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/drafting_option_settings_census101.h",
+"line": 62,
+"original": "MkSwitch(\"layout.cache_all_tabs\", false),",
+"mutated": "MkSwitch(\"layout.cache_all_tabsx\", false),",
+"status": "killed",
+"round": "key renamed"
+}
+]
