@@ -192,6 +192,17 @@ inline void CheckLoad(const char* row) {
     rq::Store m;
     std::string msg;
     Ck(m.Set(c.key, alt.first, msg), row, "prepare", "the alternative value is set before loading");
+    // one other setting is moved off its default too, so that a load which leaves some other setting alone is seen
+    const char* moved = nullptr;
+    for (const RowCase& o : k_rows) {
+      if (std::string(o.key) == c.key) continue;
+      const auto oa = Alt(o);
+      if (oa.first.empty()) continue;
+      Ck(m.Set(o.key, oa.first, msg), row, "prepare", "another setting is moved off its default before loading");
+      moved = o.key;
+      break;
+    }
+    Ck(moved != nullptr, row, "prepare", "another setting exists to move");
     const int bad = m.Load(l.text);
     const std::string label = "text " + Short(l.text);
     Ck(bad == l.bad, row, label.c_str(), "bad lines " + std::to_string(l.bad) + ", got " + std::to_string(bad));
