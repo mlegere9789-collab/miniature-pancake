@@ -1,0 +1,68 @@
+{
+ "not_run_by_design": [
+  "Exit",
+  "Help",
+  "Login",
+  "Logout",
+  "OpenURL",
+  "PackageManager",
+  "Tutorials",
+  "WebBrowser",
+  "EnscapeFeedbackCommand",
+  "EnscapeOpenAssetLibraryBrowserCommand",
+  "EnscapeOpenUploadsManagerCommand",
+  "EnscapeUserAreaCommand"
+ ],
+ "reason_not_run": "quit the program, open vendor web pages or need a vendor sign-in; recorded as Unknowns",
+ "reproducible_crashes": {
+  "CopyLinkedBlockDefinition": "hangs/crashes Rhino on recipe r03 (two curves selected, points typed), both passes and the forced run",
+  "IncrementalSave": "crashes Rhino in both sweep passes (recipe r04 in the forced run)",
+  "ToggleFloatingViewport": "crashes Rhino in both sweep passes (recipe r02 in the forced run)",
+  "About": "crashed Rhino on recipe r01 in the forced run",
+  "DownloadLibraryTextures": "crashed Rhino in both sweep passes (network command, not re-run)",
+  "GrasshopperLoadOneByOne": "crashed Rhino on recipe r01 in the forced run",
+  "RunPythonScript": "crashed Rhino on recipe r02 in the forced run"
+ },
+ "sweep_determinism": {
+  "compared": 1181,
+  "differ_any": 137,
+  "differ_geometry": 23,
+  "differ_geometry_names": [
+   "MeshOutline",
+   "Point",
+   "Silhouette",
+   "Paste",
+   "Rotate",
+   "Show",
+   "SimplifyCrv",
+   "SubDCone",
+   "SubDPlane",
+   "SubDivide",
+   "Torus",
+   "Make2D",
+   "UVEditor",
+   "Arc",
+   "Bounce",
+   "ExtrudeCrv",
+   "OffsetMultiple",
+   "Picture",
+   "Points",
+   "QuadRemesh",
+   "Radiate",
+   "RebuildCrvNonUniform",
+   "TruncatedPyramid"
+  ],
+  "crash_pass1": [
+   "DownloadLibraryTextures",
+   "IncrementalSave",
+   "ToggleFloatingViewport",
+   "CopyLinkedBlockDefinition"
+  ],
+  "crash_pass2": [
+   "DownloadLibraryTextures",
+   "IncrementalSave",
+   "ToggleFloatingViewport",
+   "CopyLinkedBlockDefinition"
+  ]
+ }
+}

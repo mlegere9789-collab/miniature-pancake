@@ -16,11 +16,16 @@ All files are under `parity/oracle/rhino/fresh/`. Numbers, flags and identifiers
 
 Also physically exercised in the owner's Rhino window with mouse and keyboard: Curve menu and submenus opened, Circle drawn through the menu, Options dialog opened and read, command line driven.
 
+## Addendum (second pass, skipped and crashing commands)
+* **Second full pass of the command sweep** (`commands_effect_sweep_pass2.jsonl`, separate Rhino settings scheme): 1,181 of 1,181 commands compared; 1,044 identical, 137 differ in some recipe field (mostly whether a waiting command returned before the escape), and **23 differ in geometry results** and are quarantined as non-deterministic: MeshOutline, Point, Silhouette, Paste, Rotate, Show, SimplifyCrv, SubDCone, SubDPlane, SubDivide, Torus, Make2D, UVEditor, Arc, Bounce, ExtrudeCrv, OffsetMultiple, Picture, Points, QuadRemesh, Radiate, RebuildCrvNonUniform, TruncatedPyramid. The same 4 commands crashed Rhino in both passes (DownloadLibraryTextures, IncrementalSave, ToggleFloatingViewport, CopyLinkedBlockDefinition), so those crashes are reproducible. Details in `sweep_notes.json`.
+* **Previously skipped commands**, run in an isolated settings scheme (`commands_forced_run.jsonl`): 57 commands (file, script, Grasshopper-window, settings and Enscape-plug-in commands). 50 ran, 22 changed something under the standard inputs, 8 opened dialogs (AttachGHSData, ExportRuiFile, GrasshopperDeveloperSettings, GrasshopperIgnorePlugin, New, Open, Options, Toolbar). **Five more reproducible crashes** (recipe in brackets): About (r01), GrasshopperLoadOneByOne (r01), IncrementalSave (r04), RunPythonScript (r02), ToggleFloatingViewport (r02); CopyLinkedBlockDefinition hangs on r03 every time.
+* **Still not run, by design (12):** Exit, Help, Login, Logout, OpenURL, PackageManager, Tutorials, WebBrowser, and four Enscape cloud commands (feedback, asset-library page, uploads, user area): they quit the program, open vendor web pages or need a vendor sign-in. Recorded as Unknowns.
+
 ## Limits, stated plainly
 * Menu items and commands were run by script, not each by a person clicking: 1,181 commands and 946 menu ids cannot be clicked one by one in a session. The command runner and menu command ids are the same paths a click takes.
 * The standard inputs are generic. `ran: 0` or no change means "did nothing with these inputs", not "does nothing". Commands that need specific geometry (sweeps with rails, networks, Booleans of curved solids, many SubD and mesh editors) need purpose-built cases.
-* One pass of the sweeps, not two: the determinism check (G5) was done only on the earlier corpora, not here.
-* 65 commands and 76 prompt-walk commands were skipped for safety (they save, open, export, print, exit, open vendor web pages or change the owner's saved settings). The file-format sweep covers export and import with scripted paths.
+* The command sweep now has two passes (see addendum); the prompt walk, menu walk and file formats ran once.
+* 65 commands (54 run later, see addendum) and 76 prompt-walk commands were skipped for safety (they save, open, export, print, exit, open vendor web pages or change the owner's saved settings). The file-format sweep covers export and import with scripted paths.
 * Toolbar buttons were not mapped one by one; each runs a command that is in the sweep.
 * Phase D (disassembly of Rhino) was NOT performed (decision D2 stands). "How it is coded" is covered at the public API and observed-behaviour level only.
 * Rhino's saved settings were backed up before the sweeps (`C:\Dino8Observer\work\settings_backup`); several instances of Rhino ran on this machine, and some commands may have changed the owner's Rhino settings or the open document.
