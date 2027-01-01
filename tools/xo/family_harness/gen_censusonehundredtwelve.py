@@ -12,6 +12,7 @@ table goes to dino8-kernel/tests/extra/data/fam_censusonehundredtwelve_data.h, t
 dino8-kernel/tests/extra/fam_censusonehundredtwelve_tests.cpp, and the rows' claims to censusonehundredtwelve_rows.json.
 """
 import json
+import math
 import os
 import re
 import sys
@@ -360,8 +361,10 @@ EPS_JOIN = Fraction(1, 10**12)  # two dashes this close together are one dash
 TIE = Fraction(1, 10**13)       # the table never puts a case this close to a tolerance edge
 
 
-def lt_layout(pattern, length, scale):
-    """Layout with the stated tolerances, in exact fractions. Returns a list of (from, to, dot) or None when refused."""
+def lt_layout(pattern, length, scale, edge_float=False):
+    """Layout with the stated tolerances, in exact fractions. Returns a list of (from, to, dot) or None when refused.
+    edge_float: the end test (line shorter than one repeat plus the opening dash less 1e-12) is decided in double precision, for the
+    cases that sit exactly on the double nearest that edge."""
     if not scale > 0 or not length > 0 or not pattern:
         return None
     if not pattern[0] > 0 or not any(e < 0 for e in pattern):
@@ -369,8 +372,16 @@ def lt_layout(pattern, length, scale):
     d0 = pattern[0] * scale
     period = sum(abs(e) for e in pattern) * scale
     thr = d0 + period - EPS_END
-    assert abs(length - thr) > TIE, ("tie at the end tolerance", pattern, length, scale)
-    if length < thr:
+    if edge_float:
+        d0f = float(pattern[0]) * float(scale)
+        perf = 0.0
+        for e in pattern:
+            perf += abs(float(e)) * float(scale)
+        short = float(length) < (d0f + perf) - 1e-12
+    else:
+        assert abs(length - thr) > TIE, ("tie at the end tolerance", pattern, length, scale)
+        short = length < thr
+    if short:
         return [(Fraction(0), length, False)]
     q = (length - d0) / period + EPS_COUNT
     assert abs(q - round(q)) * period > TIE, ("tie at the count tolerance", pattern, length, scale)
@@ -475,9 +486,9 @@ def ltlay(row, clause, name, length, scale):
     add(row, clause, "ltlay", name, exp, b=length, c=scale)
 
 
-def ltraw(row, clause, pattern, length, scale):
+def ltraw(row, clause, pattern, length, scale, edge_float=False):
     p = [fr(x) for x in pattern.split(",")] if pattern else []
-    add(row, clause, "ltraw", pattern, render_pieces(lt_layout(p, fr(length), fr(scale or "1"))), b=length, c=scale)
+    add(row, clause, "ltraw", pattern, render_pieces(lt_layout(p, fr(length), fr(scale or "1"), edge_float)), b=length, c=scale)
 
 
 # --- multiline text rows --------------------------------------------------------------------------------------------------------
@@ -791,7 +802,7 @@ def build_lt_raw(row):
                                ("1,-0.5", "0.1", "1"), ("1,-0.5", "1.4", "1"), ("1,-0.5", "1.5", "1"), ("1,-0.5", "2.5", "1"), ("1,-0.5", "2.4", "1"),
                                ("1,-0.5,1,-0.5", "8.25", "3")]:
         ltraw(row, "c4", pat, length, scale)
-    for pat, length, scale in [("", "10", "1"), ("0,-1", "10", "1"), ("-1,1", "10", "1"), ("1,1", "10", "1"), ("1,-1", "0", "1"), ("1,-1", "-5", "1"), ("1,-1", "10", "0"),
+    for pat, length, scale in [("", "10", "1"), ("0,-1", "10", "1"), ("-1,1", "10", "1"), ("1,1", "10", "1"), ("1,0", "10", "1"), ("1,0,0.5", "10", "1"), ("1,-1", "0", "1"), ("1,-1", "-5", "1"), ("1,-1", "10", "0"),
                                ("1,-1", "10", "-2"), ("1,-1", "nan", "1"), ("1,-1", "10", "nan"), ("1,-1", "inf", "1"), ("1,-1", "10", "inf"), ("1,nan,-1", "10", "1"),
                                ("1,inf,-1", "10", "1"), ("1,-inf", "10", "1")]:
         if any(w in (pat + length + scale) for w in ("nan", "inf")):
@@ -807,6 +818,16 @@ def build_lt_raw(row):
             ltraw(row, "c5", pat, "%.17g" % float(d0_ + per_ - delta), scale)
         for delta in (Fraction(5, 10**10), Fraction(2, 10**9)):
             ltraw(row, "c5", pat, "%.17g" % float(d0_ + 2 * per_ - delta * per_), scale)
+    # the double-precision edge itself: a line of exactly (opening dash + repeat - 1e-12) as doubles is not short, the next double below is
+    for pat, scale in [("1,-1", "1"), ("0.5,-0.25", "2"), ("0.5,-0.25,0,-0.25", "1")]:
+        p_ = [float(fr(x)) for x in pat.split(",")]
+        d0f = p_[0] * float(scale)
+        perf = 0.0
+        for e in p_:
+            perf += abs(e) * float(scale)
+        thr = (d0f + perf) - 1e-12
+        for lv in (thr, math.nextafter(thr, 0.0), math.nextafter(thr, 1e9)):
+            ltraw(row, "c5", pat, repr(lv), scale, edge_float=True)
     # dashes closer than 1e-12 join, dashes 1e-10 apart do not
     for pat, length, scale in [("0.5,-5e-13,0.5,-0.25", "5", "1"), ("0.5,-1e-10,0.5,-0.25", "5", "1"), ("0.5,-2e-12,0.5,-0.25", "5", "1"), ("0.5,-0.25,0.5", "5", "1")]:
         ltraw(row, "c4", pat, length, scale)
