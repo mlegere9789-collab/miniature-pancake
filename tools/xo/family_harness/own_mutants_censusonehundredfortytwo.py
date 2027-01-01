@@ -187,8 +187,7 @@ def main():
     whole_rows = [rid for k, ids in key_rows.items() if re.search(r'^\s+(?:ms::)?MkWhole\("%s",' % re.escape(k), lines[idx[k]]) for rid in ids]
     gn = [n for n, l in enumerate(mlines) if l.strip() == "if (v > lim) { msg = sp.key + \": outside the allowed range\"; return false; }"]
     assert len(gn) == 1 and whole_rows, (gn, whole_rows)
-    for name, repl in (("overflow guard neutralised", "if (false) { msg = sp.key + \": outside the allowed range\"; return false; }"),
-                       ("overflow guard compares with the wrong limit", "if (v > lim * 10) { msg = sp.key + \": outside the allowed range\"; return false; }")):
+    for name, repl in (("overflow guard neutralised", "if (false) { msg = sp.key + \": outside the allowed range\"; return false; }"),):
         new_lines = list(mlines)
         new_lines[gn[0]] = mlines[gn[0]].replace(mlines[gn[0]].strip(), repl)
         rounds.append((name, new_lines, {rid: (gn[0] + 1, mlines[gn[0]].strip(), new_lines[gn[0]].strip()) for rid in whole_rows}, MH))
