@@ -183,6 +183,18 @@ def main():
         new = list(lines)
         new[n] = lines[n].replace("values_[sp->key] = canon;", mut)
         rounds.append((name, new, {rid: (n + 1, lines[n].strip(), new[n].strip()) for rid in all_rows}, H))
+    # Overflow guard mutants (mutgate2 makes no delete-if-guard mutant): the early refusal in the digit loop of the whole-number branch of Canonical
+    # is replaced by a never-true condition, so a digit string above 2^64 wraps; claimed by the rows of every whole-number setting
+    TH = "dino8-kernel/include/dino8/kernel/model_settings_table.h"
+    tlines = open(os.path.join(wt, TH)).read().split("\n")
+    gl = [n for n, l in enumerate(tlines) if l.strip() == "if (v > lim) { msg = sp.key + \": outside the allowed range\"; return false; }"]
+    assert len(gl) == 1, gl
+    whole_rows = [rid for k, n in idx.items() if "MkWhole(" in lines[n] for rid in key_rows[k]]
+    assert len(whole_rows) == 6, whole_rows
+    for name, mut in (("overflow guard deleted", "if (false) { msg = sp.key + \": outside the allowed range\"; return false; }"),):
+        new = list(tlines)
+        new[gl[0]] = tlines[gl[0]].replace(tlines[gl[0]].strip(), mut)
+        rounds.append((name, new, {rid: (gl[0] + 1, tlines[gl[0]].strip(), mut) for rid in whole_rows}, TH))
     per_row = {r["id"]: [] for r in rows}
     ovl = os.path.join(scratch, "ovl")
     for name, new, meta, hdr in rounds:

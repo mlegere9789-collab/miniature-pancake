@@ -217,6 +217,10 @@ def offers(spec):
             cands += [str(v)]
         cands += ["+%d" % hi, " %d " % mid, "00%d" % hi, str(lo - 1), str(hi + 1), str(hi * 10 + 3), "-" + str(hi + 1), "1.5", str(mid) + ".0", "", "abc", "1e2", "0x10", "--1", "1 2", "99999999999999999999",
                   "+", "-", " ", "5-", "٣", "0" * 12 + str(mid), "+" + "0" * 12 + str(hi), "9" * 9, "1" + "0" * 9, "0" * 9 + str(lo if lo > 0 else hi), "-" + "0" * 9 + "1", "\t" + str(mid), str(mid) + "\t"]
+        # wrap-around texts: a digit string whose value is 2^64 + x, 2^63 + 1 or 2^65 + 1 reads as a small number when a 64 bit sum wraps; all refused
+        for big in (2 ** 64 + lo, 2 ** 64 + mid, 2 ** 64 + hi, 2 ** 63 + 1, 2 ** 65 + 1):
+            cands += [str(big)]
+        cands += ["+" + str(2 ** 64 + mid), "-" + str(2 ** 64 + mid), "-" + str(2 ** 64 + hi), "0" + str(2 ** 64 + hi), "000" + str(2 ** 63 + 1), "+0" + str(2 ** 65 + 1), "-" + str(2 ** 63 + 1)]
         if lo >= 1:
             cands.append("0")
         if lo <= 0:
