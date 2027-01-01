@@ -182,4 +182,6 @@ D8_EXTRA_TEST(FamCensusOneHundredTenBlendColours) {
   fam_censusonehundredten::CheckBlend("D8-GH-VECTOR-0086", fam_censusonehundredten::k_blend, "c3");
   // clause: D8-GH-VECTOR-0086 c4
   fam_censusonehundredten::CheckBlend("D8-GH-VECTOR-0086", fam_censusonehundredten::k_blend, "c4");
+  // clause: D8-GH-VECTOR-0086 c5
+  fam_censusonehundredten::CheckBlend("D8-GH-VECTOR-0086", fam_censusonehundredten::k_blend, "c5");
 }

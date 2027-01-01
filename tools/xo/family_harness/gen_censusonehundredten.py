@@ -73,10 +73,10 @@ def case(table, label, clause, ins=(), in2=(), in3=(), refuse=False, want=(), wa
                                                    want2 if isinstance(want2, str) else lst(want2), d(tol)))
 
 
-# ------------------------------------------------------------------ 0121 Smaller Than (exact rational oracle)
+# ------------------------------------------------------------------ 0121 Smaller Than (double difference oracle)
 def smaller_oracle(a, bb, tol):
-    diff = Fraction(bb) - Fraction(a)
-    return diff > Fraction(tol), diff >= -Fraction(tol)
+    diff = bb - a  # python floats are IEEE doubles: the claim is about the rounded double difference
+    return diff > tol, diff >= -tol
 
 
 def t01(x):
@@ -93,6 +93,7 @@ for lab, a, bb, tol, cl in [
     ("default-like zero tolerance greater", 5.0, 4.0, 0.0, "c2"), ("default-like zero tolerance less", -3.0, -2.0, 0.0, "c2"),
     ("tiny positive difference", 1.0, 1.0000000000000002, 0.0, "c2"), ("tiny negative difference", 1.0, 0.9999999999999999, 0.0, "c2"), ("negative zero tolerance", 1.0, 2.0, -0.0, "c2"),
     ("infinite tolerance is refused", 1.0, 2.0, INF, "c3"),
+    ("rounded double difference equals the tolerance", -1e-17, 1.0, 1.0, "c1"), ("rounded double difference equals minus the tolerance", 1.0, -1e-17, -0.0 + 1.0, "c1"),
 ]:
     if cl != "c3":
         s, e = smaller_oracle(a, bb, tol)
@@ -211,7 +212,9 @@ smooth_case("strength exactly 1 is accepted", "c4", [1, 2, 6], 1.0, 1)
 smooth_case("strength exactly 0 is accepted", "c4", [1, 2, 6], 0.0, 1)
 
 # ------------------------------------------------------------------ 0160 Create Complex (cmath oracle)
-def complex_case(lab, cl, mode, x, y, tol=1e-12):
+def complex_case(lab, cl, mode, x, y, tol=None):
+    if tol is None:
+        tol = -1e-12 if max(abs(x), abs(y)) >= 1e100 else 1e-12  # huge inputs: relative tolerance, hypot may differ in the last bits between libm implementations
     if mode == "P":
         z = complex(x, y + 0.0)
         want = [d(abs(z)), d(cmath.phase(z))]
@@ -517,7 +520,8 @@ rel_case("two items offset -2 not wrapped", "c5", ["a", "b"], -2, False)
 
 # ------------------------------------------------------------------ DISPLAY-0026 Colour RGB (f) (exact rounding oracle)
 def frac_byte(x):
-    return int((Fraction(x) * 255 + Fraction(1, 2)) // 1)
+    p = x * 255.0  # python floats are IEEE doubles: the claim is about the rounded double product; the rounding of that product is exact
+    return int((Fraction(p) + Fraction(1, 2)) // 1)
 
 
 def frac_case(lab, cl, r, g, bb, a):
@@ -535,6 +539,9 @@ frac_case("halves round up", "c2", 0.5, 0.5, 0.5, 0.5)
 frac_case("quarter and three quarters", "c2", 0.25, 0.75, 0.375, 0.625)
 frac_case("just under a half byte", "c2", 0.001953125, 0.001953125, 0.001953125, 0.001953125)
 frac_case("just over a half byte", "c2", 0.00196484375, 0.0019775390625, 0.001953125, 0.001953125)
+half_point = 0.5 / 255.0
+frac_case("double nearest to half a byte step (its double product is one half)", "c2", half_point, half_point, half_point, half_point)
+frac_case("double just below the nearest to half a byte step", "c2", half_point - 2.0 ** -61, 0.0, 0.0, 0.0)
 frac_case("tiny value rounds to zero", "c2", 1e-12, 1e-12, 1e-12, 1e-12)
 frac_case("just below one", "c2", 0.9999999999999999, 0.998, 0.996, 0.994)
 for k in range(0, 256, 3):
@@ -577,12 +584,21 @@ for lab, a in [("red -1", (-1, 0, 0, 0)), ("red 256", (256, 0, 0, 0)), ("green -
     case("k_split", lab, "c5", [str(x) for x in a], refuse=True)
 
 # ------------------------------------------------------------------ VECTOR-0086 Blend Colours (exact rounding oracle)
-def blend_oracle(c1, c2, t):
-    return [str(int((Fraction(a) + (Fraction(bb) - Fraction(a)) * Fraction(t) + Fraction(1, 2)) // 1)) for a, bb in zip(c1, c2)]
+def blend_oracle(c1, c2, t, free=True):
+    out = []
+    for a, bb in zip(c1, c2):
+        exact = Fraction(a) + (Fraction(bb) - Fraction(a)) * Fraction(t)
+        if not free:
+            # general t: the code evaluates in double, so only values clear of a half byte are pinned
+            frac = exact - (exact // 1)
+            if abs(frac - Fraction(1, 2)) < Fraction(1, 10 ** 9):
+                raise SystemExit("blend case too close to a half byte: %s %s %r" % (c1, c2, t))
+        out.append(str(int((exact + Fraction(1, 2)) // 1)))
+    return out
 
 
-def blend_case(lab, cl, c1, c2, t):
-    case("k_blend", lab, cl, [str(x) for x in c1], [str(x) for x in c2], [d(t)], want=blend_oracle(c1, c2, t))
+def blend_case(lab, cl, c1, c2, t, free=True):
+    case("k_blend", lab, cl, [str(x) for x in c1], [str(x) for x in c2], [d(t)], want=blend_oracle(c1, c2, t, free))
 
 
 BA = (10, 100, 200, 255)
@@ -604,6 +620,9 @@ blend_case("tiny t", "c2", BA, BB, 2.0 ** -20)
 blend_case("t just below one", "c2", BA, BB, 1.0 - 2.0 ** -20)
 for i in range(16):
     blend_case("t %d over 16" % i, "c3", (i * 16, 255 - i * 16, i * 7, 255), (255 - i * 13, i * 3, 200, i), i / 16.0)
+for lab, t in [("t 0.1", 0.1), ("t 0.3", 0.3), ("t one third", 1.0 / 3.0), ("t 0.7", 0.7), ("t 0.9", 0.9), ("t 0.01", 0.01)]:
+    blend_case(lab + " (not a multiple of 2^-20)", "c5", BA, BB, t, False)
+blend_case("t 0.1 on grey ramp", "c5", (0, 20, 40, 254), (250, 200, 100, 0), 0.1, False)
 for lab, c1, c2, t in [("t negative", BA, BB, -0.25), ("t tiny negative", BA, BB, -1e-300), ("t above one", BA, BB, 1.0000000000000002), ("t not a number", BA, BB, NAN),
                        ("t infinite", BA, BB, INF), ("t minus infinite", BA, BB, -INF),
                        ("first red 256", (256, 0, 0, 0), BB, 0.5), ("first green -1", (0, -1, 0, 0), BB, 0.5), ("first blue 256", (0, 0, 256, 0), BB, 0.5), ("first alpha -1", (0, 0, 0, -1), BB, 0.5),
@@ -617,8 +636,8 @@ def row(**kw):
 
 ROWS = [
     row(id="D8-GH-MATHS-0121", test="FamCensusOneHundredTenSmallerThan", op="SmallerThan", table="k_smaller", fn="CheckSmaller", groups=["c1", "c2", "c3"], split="D8-GH-SPLITB-SPLIT01",
-        statement="Dino 8 provides Smaller Than (Maths > Operators): A, B and a Tolerance (0 or more, default 0) give Smaller, true when B - A is greater than Tolerance (strict), and Smaller Or Equal, true when B - A is at least minus Tolerance (inclusive), so a tolerance of 0 gives the plain A < B and A <= B; a value that is not a finite number and a negative Tolerance are refused and leave both outputs as they were.",
-        rest="the component's own port names and default wiring, data matching over lists and trees, and the text of the message", corpus="fifteen boundary pairs at exact binary differences (on, one ulp either side of, and inside the tolerance), five plain pairs with tolerance 0, and eleven refusals",
+        statement="Dino 8 provides Smaller Than (Maths > Operators): A, B and a Tolerance (0 or more, default 0) give Smaller, true when the difference B - A, computed in IEEE double arithmetic and so rounded to a double, is greater than Tolerance (strict), and Smaller Or Equal, true when that rounded difference is at least minus Tolerance (inclusive), so a tolerance of 0 gives the plain A < B and A <= B; a value that is not a finite number and a negative Tolerance are refused and leave both outputs as they were.",
+        rest="comparison of the exact, unrounded difference of A and B (which can differ from the rounded double difference when the values are far apart in size), the component's own port names and default wiring, data matching over lists and trees, and the text of the message", corpus="seventeen boundary pairs at exact binary differences (on, one ulp either side of, and inside the tolerance), five plain pairs with tolerance 0, and eleven refusals",
         tol="exact truth values", tclass="EXACT"),
     row(id="D8-GH-MATHS-0149", test="FamCensusOneHundredTenDateTime", op="CombineDateTime", table="k_datetime", fn="CheckDateTime", groups=["c1", "c2", "c3", "c4", "c5"], split="D8-GH-SPLITB-SPLIT02",
         statement="Dino 8 provides Combine Date & Time (Maths > Time): a proleptic Gregorian date (year 1 to 9999, month, day) and a time of day (hour 0 to 23, minute 0 to 59, second 0 to 59), with no time zone, give the whole seconds since 1970-01-01T00:00:00 (negative before it) and the text YYYY-MM-DDThh:mm:ss with zero padding; a month or day that does not exist (February 29 only in years divisible by 4 except those divisible by 100 but not by 400), a year outside 1 to 9999 and a time part outside its range are refused and leave both outputs as they were.",
@@ -669,16 +688,16 @@ ROWS = [
         rest="several offsets at once, the results as branches of a tree, offsets given as a tree, and the component's own port names", corpus="seven small offsets wrapped and seven not wrapped, thirteen offsets of whole turns or beyond the list, eight huge 64-bit cases, and ten short-list cases against python index arithmetic",
         tol="exact items", tclass="EXACT"),
     row(id="D8-GH-DISPLAY-0026", test="FamCensusOneHundredTenColourFractions", op="ColourFromFractions", table="k_fractions", fn="CheckFractions", groups=["c1", "c2", "c3", "c4"], split="D8-GH-SPLITB-SPLIT14",
-        statement="Dino 8 provides Colour RGB (f) (Display > Colour) as colour from fractions: red, green, blue and alpha, each a number from 0 to 1, give whole bytes 0 to 255 equal to the channel times 255 rounded to the nearest byte with halves rounding up (0.5 gives 128, k/255 gives k), in the order red, green, blue, alpha; a channel below 0, above 1 or not finite is refused and leaves the output as it was.",
-        rest="the reference application's colour type and colour management, premultiplied alpha, values above 1 for high-range colour, and the component's own port names", corpus="thirteen hand-picked channel sets (edges, halves, quarters, tiny and near-one values), ninety sets of the bytes k/255 (k in steps of three plus the last four), and twenty-four refusals (each bad value in each channel) against exact rational rounding",
+        statement="Dino 8 provides Colour RGB (f) (Display > Colour) as colour from fractions: red, green, blue and alpha, each a number from 0 to 1, give whole bytes 0 to 255 equal to the channel times 255, that product taken as a double, rounded to the nearest whole number with halves rounding up (0.5 gives 128, k/255 gives k; the double nearest to 0.5/255 has the double product 0.5 and gives 1), in the order red, green, blue, alpha; a channel below 0, above 1 or not finite is refused and leaves the output as it was.",
+        rest="rounding of the exact real product (which differs from the rounded double product for channels within one unit of the last place of a half byte), the reference application's colour type and colour management, premultiplied alpha, values above 1 for high-range colour, and the component's own port names", corpus="fifteen hand-picked channel sets (edges, halves, quarters, tiny and near-one values, and the doubles at and just below 0.5/255), ninety sets of the bytes k/255 (k in steps of three plus the last four), and twenty-four refusals (each bad value in each channel) against exact rounding of the double product",
         tol="exact bytes", tclass="EXACT"),
     row(id="D8-GH-DISPLAY-0029", test="FamCensusOneHundredTenSplitColour", op="SplitAhsv", table="k_split", fn="CheckSplitColour", groups=["c1", "c2", "c3", "c4", "c5"], split="D8-GH-SPLITB-SPLIT15",
         statement="Dino 8 provides Split AHSV (Display > Colour) on bytes red, green, blue and alpha (0 to 255): alpha is the byte over 255, value is the largest of red, green and blue over 255, saturation is (largest - smallest) over largest (0 for black), and hue is the angle in degrees in [0, 360) of the colour on the standard hexagon (red 0, yellow 60, green 120, cyan 180, blue 240, magenta 300), 0 for greys; a byte below 0 or above 255 is refused and leaves the outputs as they were.",
         rest="colour spaces other than the standard hexagon, conversion back from hue, saturation and value, colour management, and the component's own port names", corpus="ten hue angles, eight greys and dim or pale colours, six alpha values, seventy-one random and tie-order colours, and ten refusals, against python colorsys",
         tol="within 1e-12", tclass="ABSOLUTE"),
-    row(id="D8-GH-VECTOR-0086", test="FamCensusOneHundredTenBlendColours", op="BlendColours", table="k_blend", fn="CheckBlend", groups=["c1", "c2", "c3", "c4"], split="D8-GH-SPLITB-SPLIT16",
-        statement="Dino 8 provides Blend Colours (Vector > Colour) on two colours of bytes red, green, blue and alpha and a blend t from 0 to 1: each channel is c1 + (c2 - c1) t rounded to the nearest byte with halves rounding up, so t = 0 gives the first colour and t = 1 the second; a channel outside 0 to 255 and a t below 0, above 1 or not finite are refused and leave the output as it was.",
-        rest="blending of more than two colours along a list, gamma-correct blending, blending in other colour spaces, and the component's own port names", corpus="fifteen blends at dyadic t (including the halves, both directions), sixteen blends at t = i/16, and fourteen refusals, against exact rational arithmetic",
+    row(id="D8-GH-VECTOR-0086", test="FamCensusOneHundredTenBlendColours", op="BlendColours", table="k_blend", fn="CheckBlend", groups=["c1", "c2", "c3", "c4", "c5"], split="D8-GH-SPLITB-SPLIT16",
+        statement="Dino 8 provides Blend Colours (Vector > Colour) on two colours of bytes red, green, blue and alpha and a blend t from 0 to 1: each channel is c1 + (c2 - c1) t, evaluated in double arithmetic, rounded to the nearest byte with halves rounding up, so t = 0 gives the first colour and t = 1 the second; this is pinned for every t that is a multiple of 2^-20 and, for other t such as 0.1, only where the exact value is not within 1e-9 of a half byte; a channel outside 0 to 255 and a t below 0, above 1 or not finite are refused and leave the output as it was.",
+        rest="the result for a general t whose exact channel value lies within 1e-9 of a half byte (the double evaluation can round either way there), blending of more than two colours along a list, gamma-correct blending, blending in other colour spaces, and the component's own port names", corpus="fifteen blends at dyadic t (including the halves, both directions), sixteen blends at t = i/16, seven blends at t not a multiple of 2^-20 (0.1, 0.3, a third, 0.7, 0.9, 0.01 and a second colour pair at 0.1) away from half bytes, and fourteen refusals, against exact rational arithmetic",
         tol="exact bytes", tclass="EXACT"),
 ]
 CLAUSES = {
@@ -697,7 +716,7 @@ CLAUSES = {
     "D8-GH-SETS-0114": {"c1": "small offsets wrapped", "c2": "small offsets not wrapped", "c3": "whole turns and beyond", "c4": "extreme offsets", "c5": "short lists"},
     "D8-GH-DISPLAY-0026": {"c1": "channel order and edges", "c2": "rounding, halves up", "c3": "k/255 gives k", "c4": "refusals"},
     "D8-GH-DISPLAY-0029": {"c1": "hue of the six corners and between", "c2": "greys and dim or pale colours", "c3": "alpha", "c4": "random and tie-order colours", "c5": "refusals"},
-    "D8-GH-VECTOR-0086": {"c1": "blend at dyadic t", "c2": "rounding and equal colours", "c3": "t over sixteen", "c4": "refusals"},
+    "D8-GH-VECTOR-0086": {"c1": "blend at dyadic t", "c2": "rounding and equal colours", "c3": "t over sixteen", "c4": "refusals", "c5": "general t (not a multiple of 2^-20) away from half bytes"},
 }
 PROGRAM = {"D8-GH-": "grasshopper"}
 

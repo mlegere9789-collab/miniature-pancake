@@ -14,14 +14,14 @@
     "text": "refusals leave the outputs alone"
    }
   ],
-  "corpus": "fifteen boundary pairs at exact binary differences (on, one ulp either side of, and inside the tolerance), five plain pairs with tolerance 0, and eleven refusals",
+  "corpus": "seventeen boundary pairs at exact binary differences (on, one ulp either side of, and inside the tolerance), five plain pairs with tolerance 0, and eleven refusals",
   "id": "D8-GH-MATHS-0121",
   "notes": "P2 census110 2026-12-31: narrowed to the clauses c1: strict and inclusive edges of the tolerance, both directions; c2: tolerance 0 is the plain comparison; c3: refusals leave the outputs alone; independent Python oracle in tools/xo/family_harness/gen_censusonehundredten.py; remainder row D8-GH-SPLITB-1070.",
   "op": "SmallerThan",
   "program": "grasshopper",
-  "rest": "the component's own port names and default wiring, data matching over lists and trees, and the text of the message",
+  "rest": "comparison of the exact, unrounded difference of A and B (which can differ from the rounded double difference when the values are far apart in size), the component's own port names and default wiring, data matching over lists and trees, and the text of the message",
   "split_id": "D8-GH-SPLITB-1070",
-  "statement": "Dino 8 provides Smaller Than (Maths > Operators): A, B and a Tolerance (0 or more, default 0) give Smaller, true when B - A is greater than Tolerance (strict), and Smaller Or Equal, true when B - A is at least minus Tolerance (inclusive), so a tolerance of 0 gives the plain A < B and A <= B; a value that is not a finite number and a negative Tolerance are refused and leave both outputs as they were.",
+  "statement": "Dino 8 provides Smaller Than (Maths > Operators): A, B and a Tolerance (0 or more, default 0) give Smaller, true when the difference B - A, computed in IEEE double arithmetic and so rounded to a double, is greater than Tolerance (strict), and Smaller Or Equal, true when that rounded difference is at least minus Tolerance (inclusive), so a tolerance of 0 gives the plain A < B and A <= B; a value that is not a finite number and a negative Tolerance are refused and leave both outputs as they were.",
   "test": "extra::FamCensusOneHundredTenSmallerThan",
   "tolerance": {
    "class": "EXACT",
@@ -451,14 +451,14 @@
     "text": "refusals"
    }
   ],
-  "corpus": "thirteen hand-picked channel sets (edges, halves, quarters, tiny and near-one values), ninety sets of the bytes k/255 (k in steps of three plus the last four), and twenty-four refusals (each bad value in each channel) against exact rational rounding",
+  "corpus": "fifteen hand-picked channel sets (edges, halves, quarters, tiny and near-one values, and the doubles at and just below 0.5/255), ninety sets of the bytes k/255 (k in steps of three plus the last four), and twenty-four refusals (each bad value in each channel) against exact rounding of the double product",
   "id": "D8-GH-DISPLAY-0026",
   "notes": "P2 census110 2026-12-31: narrowed to the clauses c1: channel order and edges; c2: rounding, halves up; c3: k/255 gives k; c4: refusals; independent Python oracle in tools/xo/family_harness/gen_censusonehundredten.py; remainder row D8-GH-SPLITB-1083.",
   "op": "ColourFromFractions",
   "program": "grasshopper",
-  "rest": "the reference application's colour type and colour management, premultiplied alpha, values above 1 for high-range colour, and the component's own port names",
+  "rest": "rounding of the exact real product (which differs from the rounded double product for channels within one unit of the last place of a half byte), the reference application's colour type and colour management, premultiplied alpha, values above 1 for high-range colour, and the component's own port names",
   "split_id": "D8-GH-SPLITB-1083",
-  "statement": "Dino 8 provides Colour RGB (f) (Display > Colour) as colour from fractions: red, green, blue and alpha, each a number from 0 to 1, give whole bytes 0 to 255 equal to the channel times 255 rounded to the nearest byte with halves rounding up (0.5 gives 128, k/255 gives k), in the order red, green, blue, alpha; a channel below 0, above 1 or not finite is refused and leaves the output as it was.",
+  "statement": "Dino 8 provides Colour RGB (f) (Display > Colour) as colour from fractions: red, green, blue and alpha, each a number from 0 to 1, give whole bytes 0 to 255 equal to the channel times 255, that product taken as a double, rounded to the nearest whole number with halves rounding up (0.5 gives 128, k/255 gives k; the double nearest to 0.5/255 has the double product 0.5 and gives 1), in the order red, green, blue, alpha; a channel below 0, above 1 or not finite is refused and leaves the output as it was.",
   "test": "extra::FamCensusOneHundredTenColourFractions",
   "tolerance": {
    "class": "EXACT",
@@ -519,16 +519,20 @@
    {
     "id": "c4",
     "text": "refusals"
+   },
+   {
+    "id": "c5",
+    "text": "general t (not a multiple of 2^-20) away from half bytes"
    }
   ],
-  "corpus": "fifteen blends at dyadic t (including the halves, both directions), sixteen blends at t = i/16, and fourteen refusals, against exact rational arithmetic",
+  "corpus": "fifteen blends at dyadic t (including the halves, both directions), sixteen blends at t = i/16, seven blends at t not a multiple of 2^-20 (0.1, 0.3, a third, 0.7, 0.9, 0.01 and a second colour pair at 0.1) away from half bytes, and fourteen refusals, against exact rational arithmetic",
   "id": "D8-GH-VECTOR-0086",
-  "notes": "P2 census110 2026-12-31: narrowed to the clauses c1: blend at dyadic t; c2: rounding and equal colours; c3: t over sixteen; c4: refusals; independent Python oracle in tools/xo/family_harness/gen_censusonehundredten.py; remainder row D8-GH-SPLITB-1085.",
+  "notes": "P2 census110 2026-12-31: narrowed to the clauses c1: blend at dyadic t; c2: rounding and equal colours; c3: t over sixteen; c4: refusals; c5: general t (not a multiple of 2^-20) away from half bytes; independent Python oracle in tools/xo/family_harness/gen_censusonehundredten.py; remainder row D8-GH-SPLITB-1085.",
   "op": "BlendColours",
   "program": "grasshopper",
-  "rest": "blending of more than two colours along a list, gamma-correct blending, blending in other colour spaces, and the component's own port names",
+  "rest": "the result for a general t whose exact channel value lies within 1e-9 of a half byte (the double evaluation can round either way there), blending of more than two colours along a list, gamma-correct blending, blending in other colour spaces, and the component's own port names",
   "split_id": "D8-GH-SPLITB-1085",
-  "statement": "Dino 8 provides Blend Colours (Vector > Colour) on two colours of bytes red, green, blue and alpha and a blend t from 0 to 1: each channel is c1 + (c2 - c1) t rounded to the nearest byte with halves rounding up, so t = 0 gives the first colour and t = 1 the second; a channel outside 0 to 255 and a t below 0, above 1 or not finite are refused and leave the output as it was.",
+  "statement": "Dino 8 provides Blend Colours (Vector > Colour) on two colours of bytes red, green, blue and alpha and a blend t from 0 to 1: each channel is c1 + (c2 - c1) t, evaluated in double arithmetic, rounded to the nearest byte with halves rounding up, so t = 0 gives the first colour and t = 1 the second; this is pinned for every t that is a multiple of 2^-20 and, for other t such as 0.1, only where the exact value is not within 1e-9 of a half byte; a channel outside 0 to 255 and a t below 0, above 1 or not finite are refused and leave the output as it was.",
   "test": "extra::FamCensusOneHundredTenBlendColours",
   "tolerance": {
    "class": "EXACT",
