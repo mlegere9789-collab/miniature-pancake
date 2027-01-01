@@ -1,0 +1,58 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/analysis_report_settings_censusonehundredsixteen.h",
+"line": 70,
+"original": "ms::MkChoice(\"zone_boundary.element_effect\", {\"bounds\", \"reduces_area\", \"subtracts\", \"none\"}, \"bounds\"),",
+"mutated": "ms::MkChoice(\"zone_boundary.element_effect\", {\"bounds\", \"reduces_area\", \"subtracts\", \"none\"}, \"reduces_area\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/analysis_report_settings_censusonehundredsixteen.h",
+"line": 70,
+"original": "ms::MkChoice(\"zone_boundary.element_effect\", {\"bounds\", \"reduces_area\", \"subtracts\", \"none\"}, \"bounds\"),",
+"mutated": "ms::MkChoice(\"zone_boundary.element_effectx\", {\"bounds\", \"reduces_area\", \"subtracts\", \"none\"}, \"bounds\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/analysis_report_settings_censusonehundredsixteen.h",
+"line": 70,
+"original": "ms::MkChoice(\"zone_boundary.element_effect\", {\"bounds\", \"reduces_area\", \"subtracts\", \"none\"}, \"bounds\"),",
+"mutated": "ms::MkChoice(\"zone_boundary.element_effect\", {\"boundsz\", \"reduces_area\", \"subtracts\", \"none\"}, \"bounds\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/analysis_report_settings_censusonehundredsixteen.h",
+"line": 70,
+"original": "ms::MkChoice(\"zone_boundary.element_effect\", {\"bounds\", \"reduces_area\", \"subtracts\", \"none\"}, \"bounds\"),",
+"mutated": "ms::MkChoice(\"zone_boundary.element_effect\", {\"bounds\", \"reduces_area\", \"subtracts\"}, \"bounds\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/analysis_report_settings_censusonehundredsixteen.h",
+"line": 70,
+"original": "ms::MkChoice(\"zone_boundary.element_effect\", {\"bounds\", \"reduces_area\", \"subtracts\", \"none\"}, \"bounds\"),",
+"mutated": "ms::MkChoice(\"zone_boundary.element_effect\", {\"bounds\", \"reduces_area\", \"subtracts\", \"none\", \"zz\"}, \"bounds\"),",
+"status": "killed",
+"round": "word added"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/analysis_report_settings_censusonehundredsixteen.h",
+"line": 164,
+"original": "values_[sp->key] = canon;",
+"mutated": "if (values_[sp->key] == sp->def) values_[sp->key] = canon;",
+"status": "killed",
+"round": "load first valid line wins"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/analysis_report_settings_censusonehundredsixteen.h",
+"line": 164,
+"original": "values_[sp->key] = canon;",
+"mutated": "if (canon != sp->def) values_[sp->key] = canon;",
+"status": "killed",
+"round": "load skips a line equal to the default"
+}
+]

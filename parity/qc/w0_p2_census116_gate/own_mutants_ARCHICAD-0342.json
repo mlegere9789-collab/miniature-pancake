@@ -1,0 +1,58 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/analysis_report_settings_censusonehundredsixteen.h",
+"line": 67,
+"original": "ms::MkChoice(\"gbxml_export.length_unit\", {\"metre\", \"foot\"}, \"metre\"),",
+"mutated": "ms::MkChoice(\"gbxml_export.length_unit\", {\"metre\", \"foot\"}, \"foot\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/analysis_report_settings_censusonehundredsixteen.h",
+"line": 67,
+"original": "ms::MkChoice(\"gbxml_export.length_unit\", {\"metre\", \"foot\"}, \"metre\"),",
+"mutated": "ms::MkChoice(\"gbxml_export.length_unitx\", {\"metre\", \"foot\"}, \"metre\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/analysis_report_settings_censusonehundredsixteen.h",
+"line": 67,
+"original": "ms::MkChoice(\"gbxml_export.length_unit\", {\"metre\", \"foot\"}, \"metre\"),",
+"mutated": "ms::MkChoice(\"gbxml_export.length_unit\", {\"metrez\", \"foot\"}, \"metre\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/analysis_report_settings_censusonehundredsixteen.h",
+"line": 67,
+"original": "ms::MkChoice(\"gbxml_export.length_unit\", {\"metre\", \"foot\"}, \"metre\"),",
+"mutated": "ms::MkChoice(\"gbxml_export.length_unit\", {\"metre\"}, \"metre\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/analysis_report_settings_censusonehundredsixteen.h",
+"line": 67,
+"original": "ms::MkChoice(\"gbxml_export.length_unit\", {\"metre\", \"foot\"}, \"metre\"),",
+"mutated": "ms::MkChoice(\"gbxml_export.length_unit\", {\"metre\", \"foot\", \"zz\"}, \"metre\"),",
+"status": "killed",
+"round": "word added"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/analysis_report_settings_censusonehundredsixteen.h",
+"line": 164,
+"original": "values_[sp->key] = canon;",
+"mutated": "if (values_[sp->key] == sp->def) values_[sp->key] = canon;",
+"status": "killed",
+"round": "load first valid line wins"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/analysis_report_settings_censusonehundredsixteen.h",
+"line": 164,
+"original": "values_[sp->key] = canon;",
+"mutated": "if (canon != sp->def) values_[sp->key] = canon;",
+"status": "killed",
+"round": "load skips a line equal to the default"
+}
+]

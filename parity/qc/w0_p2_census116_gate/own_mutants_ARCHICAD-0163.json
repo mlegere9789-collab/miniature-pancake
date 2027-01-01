@@ -1,0 +1,58 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/analysis_report_settings_censusonehundredsixteen.h",
+"line": 69,
+"original": "ms::MkText(\"dimension_text_override.text\", \"\", 64, true),",
+"mutated": "ms::MkText(\"dimension_text_override.text\", \"X\", 64, true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/analysis_report_settings_censusonehundredsixteen.h",
+"line": 69,
+"original": "ms::MkText(\"dimension_text_override.text\", \"\", 64, true),",
+"mutated": "ms::MkText(\"dimension_text_override.textx\", \"\", 64, true),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/analysis_report_settings_censusonehundredsixteen.h",
+"line": 69,
+"original": "ms::MkText(\"dimension_text_override.text\", \"\", 64, true),",
+"mutated": "ms::MkText(\"dimension_text_override.text\", \"\", 65, true),",
+"status": "killed",
+"round": "text length limit raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/analysis_report_settings_censusonehundredsixteen.h",
+"line": 69,
+"original": "ms::MkText(\"dimension_text_override.text\", \"\", 64, true),",
+"mutated": "ms::MkText(\"dimension_text_override.text\", \"\", 63, true),",
+"status": "killed",
+"round": "text length limit lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/analysis_report_settings_censusonehundredsixteen.h",
+"line": 69,
+"original": "ms::MkText(\"dimension_text_override.text\", \"\", 64, true),",
+"mutated": "ms::MkText(\"dimension_text_override.text\", \"\", 64, false),",
+"status": "killed",
+"round": "empty text flag flipped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/analysis_report_settings_censusonehundredsixteen.h",
+"line": 164,
+"original": "values_[sp->key] = canon;",
+"mutated": "if (values_[sp->key] == sp->def) values_[sp->key] = canon;",
+"status": "killed",
+"round": "load first valid line wins"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/analysis_report_settings_censusonehundredsixteen.h",
+"line": 164,
+"original": "values_[sp->key] = canon;",
+"mutated": "if (canon != sp->def) values_[sp->key] = canon;",
+"status": "killed",
+"round": "load skips a line equal to the default"
+}
+]
