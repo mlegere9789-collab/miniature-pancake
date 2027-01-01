@@ -1,0 +1,58 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/model_family_settings_censusonehundredthirtysix.h",
+"line": 42,
+"original": "ms::MkChoice(\"cap_holes.continuity\", {\"position\", \"tangent\", \"curvature\"}, \"position\"),",
+"mutated": "ms::MkChoice(\"cap_holes.continuity\", {\"position\", \"tangent\", \"curvature\"}, \"tangent\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_family_settings_censusonehundredthirtysix.h",
+"line": 42,
+"original": "ms::MkChoice(\"cap_holes.continuity\", {\"position\", \"tangent\", \"curvature\"}, \"position\"),",
+"mutated": "ms::MkChoice(\"cap_holes.continuityx\", {\"position\", \"tangent\", \"curvature\"}, \"position\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_family_settings_censusonehundredthirtysix.h",
+"line": 42,
+"original": "ms::MkChoice(\"cap_holes.continuity\", {\"position\", \"tangent\", \"curvature\"}, \"position\"),",
+"mutated": "ms::MkChoice(\"cap_holes.continuity\", {\"positionz\", \"tangent\", \"curvature\"}, \"position\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_family_settings_censusonehundredthirtysix.h",
+"line": 42,
+"original": "ms::MkChoice(\"cap_holes.continuity\", {\"position\", \"tangent\", \"curvature\"}, \"position\"),",
+"mutated": "ms::MkChoice(\"cap_holes.continuity\", {\"position\", \"tangent\"}, \"position\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_family_settings_censusonehundredthirtysix.h",
+"line": 42,
+"original": "ms::MkChoice(\"cap_holes.continuity\", {\"position\", \"tangent\", \"curvature\"}, \"position\"),",
+"mutated": "ms::MkChoice(\"cap_holes.continuity\", {\"position\", \"tangent\", \"curvature\", \"zz\"}, \"position\"),",
+"status": "killed",
+"round": "word added"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_family_settings_censusonehundredthirtysix.h",
+"line": 170,
+"original": "values_[sp->key] = canon;",
+"mutated": "if (values_[sp->key] == sp->def) values_[sp->key] = canon;",
+"status": "killed",
+"round": "load first valid line wins"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_family_settings_censusonehundredthirtysix.h",
+"line": 170,
+"original": "values_[sp->key] = canon;",
+"mutated": "if (canon != sp->def) values_[sp->key] = canon;",
+"status": "killed",
+"round": "load skips a line equal to the default"
+}
+]

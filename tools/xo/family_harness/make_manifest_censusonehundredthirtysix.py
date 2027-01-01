@@ -62,7 +62,7 @@ def row_gates(rid):
 
 
 manifest = {"batch_id": a.batch_id, "branch": a.branch,
-            "scope_note": "These credits cover 60 census rows of five programs (feature, command, setting and modifier rows of the Blender, Revit, Archicad, AutoCAD and SketchUp groups) whose text names one thing that can be set; each row is rewritten into a measurable clause set on a typed settings table of its own (declared kind, range and default, accepted and refused texts, save and reload, load counting, undo and redo) and pinned by tables from an independent Python model; none claims equality with the reference application and the part of each row that is left is an open remainder row.",
+            "scope_note": "These credits cover 60 census rows of algorithmic and plug-in components of a visual-programming program (curve, surface, mesh, transform, display, physics, structure and folder components) whose text names one parameter that can be set; each row is rewritten into a measurable clause set on a typed settings table of its own (declared kind, range and default, accepted and refused texts, save and reload, load counting, undo and redo) and pinned by tables from an independent Python model; none claims equality with the reference application or the geometric, structural or physical effect of the component, and the part of each row that is left is an open remainder row.",
             "claim_map": claims, "rows": []}
 lines = []
 for r in rows:

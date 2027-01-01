@@ -1,0 +1,58 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/model_family_settings_censusonehundredthirtysix.h",
+"line": 40,
+"original": "ms::MkChoice(\"loft_options.style\", {\"smooth\", \"relaxed\", \"taut\", \"ruled\", \"developable\", \"even\"}, \"smooth\"),",
+"mutated": "ms::MkChoice(\"loft_options.style\", {\"smooth\", \"relaxed\", \"taut\", \"ruled\", \"developable\", \"even\"}, \"relaxed\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_family_settings_censusonehundredthirtysix.h",
+"line": 40,
+"original": "ms::MkChoice(\"loft_options.style\", {\"smooth\", \"relaxed\", \"taut\", \"ruled\", \"developable\", \"even\"}, \"smooth\"),",
+"mutated": "ms::MkChoice(\"loft_options.stylex\", {\"smooth\", \"relaxed\", \"taut\", \"ruled\", \"developable\", \"even\"}, \"smooth\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_family_settings_censusonehundredthirtysix.h",
+"line": 40,
+"original": "ms::MkChoice(\"loft_options.style\", {\"smooth\", \"relaxed\", \"taut\", \"ruled\", \"developable\", \"even\"}, \"smooth\"),",
+"mutated": "ms::MkChoice(\"loft_options.style\", {\"smoothz\", \"relaxed\", \"taut\", \"ruled\", \"developable\", \"even\"}, \"smooth\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_family_settings_censusonehundredthirtysix.h",
+"line": 40,
+"original": "ms::MkChoice(\"loft_options.style\", {\"smooth\", \"relaxed\", \"taut\", \"ruled\", \"developable\", \"even\"}, \"smooth\"),",
+"mutated": "ms::MkChoice(\"loft_options.style\", {\"smooth\", \"relaxed\", \"taut\", \"ruled\", \"developable\"}, \"smooth\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_family_settings_censusonehundredthirtysix.h",
+"line": 40,
+"original": "ms::MkChoice(\"loft_options.style\", {\"smooth\", \"relaxed\", \"taut\", \"ruled\", \"developable\", \"even\"}, \"smooth\"),",
+"mutated": "ms::MkChoice(\"loft_options.style\", {\"smooth\", \"relaxed\", \"taut\", \"ruled\", \"developable\", \"even\", \"zz\"}, \"smooth\"),",
+"status": "killed",
+"round": "word added"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_family_settings_censusonehundredthirtysix.h",
+"line": 170,
+"original": "values_[sp->key] = canon;",
+"mutated": "if (values_[sp->key] == sp->def) values_[sp->key] = canon;",
+"status": "killed",
+"round": "load first valid line wins"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_family_settings_censusonehundredthirtysix.h",
+"line": 170,
+"original": "values_[sp->key] = canon;",
+"mutated": "if (canon != sp->def) values_[sp->key] = canon;",
+"status": "killed",
+"round": "load skips a line equal to the default"
+}
+]
