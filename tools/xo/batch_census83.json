@@ -1,0 +1,874 @@
+{
+ "batch_id": "p2-census83",
+ "branch": "w0-p2-census83",
+ "scope_note": "These credits cover 23 census rows: 20 Grasshopper canvas commands (new, open, save, cut and paste, delete, select all, three zoom commands, named views, recompute, wire add and remove, ungroup, explode cluster, value list item edit, script and remote-function parameter definitions) and 3 Rhino typed option objects (three presets of parameters: meshing, subd display and application settings), which the kernel holds in two small typed models (canvas_doc_censuseightythree.h: a canvas document with command lines, undo and redo, save and load; an option set with the same style of commands); each row is rewritten into a measurable clause set (the command exists; accepted forms give the expected state text; every refused form gets the stated message and changes nothing; save and reload round trip; undo and redo; closed-form view fits, cluster centroid, canonical number text) and pinned by tables from an independent Python model written from the convention text; none claims equality with the reference programs, which stays in the open remainder rows D8-GH-SPLITB-3710 to 3730 (3713 is not used: D8-GH-CENSUS-0056 was withdrawn) and D8-RHINO-SPLITB-3731 to 3733; the rows D8-GH-CENSUS-0056 and D8-RHINO-CENSUS-0295, 0297, 0298, 0299, 0300, 0320, 0321, 0322 are not claimed here because other branches hold them.",
+ "claim_map": {
+  "file": "dino8-kernel/include/dino8/kernel/canvas_doc_censuseightythree.h",
+  "note": "Claimed code: dino8-kernel/include/dino8/kernel/canvas_doc_censuseightythree.h from the helper functions (line 30) to the end (line 948), except the 21 mutated lines listed under excluded_lines, which are code of rows that this branch no longer claims: the refusal forms of the saveas command (row D8-GH-CENSUS-0056 is held by branch w0-p2-census82), the option-name rule and its case folding, the preset tables write3d, read and write, and the refusal forms of the option definition commands (the rows D8-RHINO-CENSUS-0295, 0297, 0298, 0299, 0300, 0320, 0321 and 0322 are held by branch w0-p2-census88); each is labelled 'outside the claim' in censuseightythree_survivor_labels.json and nothing else is excluded. One gate group over the 23 tests of the delivered rows only (the tests of the withdrawn rows were removed), every mutant the tool generates (--max-per-line 100, --max 3000, nothing sampled out), seed 31337 at code tip 8c80bd5de (tuning runs used seeds 4421 and 90211 before tests were added). Whole file: 1665 valid mutants, 1584 killed, 81 survivors (95.14%); claimed lines: 1553 valid, 1519 killed, 34 survivors (97.81%). The 34 survivors inside the claim are all labelled equivalent with a proof (out-parameter initial values overwritten before use, strict versus non-strict bounds that read the string terminator, null pointer returns, view-fit start values and zero-side terms, the cluster-name loop start that cannot match, the integer-limit branch for whole-number tables). The mutation tool does not mutate string literals, so the word lists, every line of the three claimed presets were also mutated by hand in the table sweep (48 valid mutants, 48 killed; table_sweep.json, sweep_census83_table.py). Per-row own-test runs (own_<row number>.json beside the gate file): each row's test alone against the mutants of the lines that implement that row's own commands (seed 6203, tip 8c80bd5de); the counts are in the manifest as own_mutants and own_killed (excluded lines left out); the survivors there are only the labelled equivalents, the lines owned by a sibling row (script-only and hops-only parameter limits in lines 535-543, the add path of wire in lines 426-428 for unwire), and kinds of option that the row's own preset does not contain (colour, choice and number dispatch in lines 765, 848 and 888 for meshing and subd, the second digit of a whole number for subd whose limits are 0 to 6, line 696).",
+  "excluded_lines": [
+   171,
+   172,
+   173,
+   677,
+   679,
+   685,
+   754,
+   755,
+   756,
+   889,
+   890,
+   892,
+   893,
+   901,
+   907,
+   913,
+   915,
+   919,
+   923,
+   924,
+   939
+  ],
+  "tests_run": "the 23 tests of the delivered rows",
+  "groups": [
+   {
+    "gate": "parity/qc/w0_p2_census83_gate/census83.json",
+    "file": "dino8-kernel/include/dino8/kernel/canvas_doc_censuseightythree.h",
+    "lines": "30-948",
+    "what": "canvas document model with command lines, undo and redo, view fits, save and load; option set model with the three claimed presets",
+    "excluded": "the 21 mutated lines named in excluded_lines (code of rows held by other branches)",
+    "rows": [
+     "D8-GH-CENSUS-0052",
+     "D8-GH-CENSUS-0053",
+     "D8-GH-CENSUS-0055",
+     "D8-GH-CENSUS-0063",
+     "D8-GH-CENSUS-0064",
+     "D8-GH-CENSUS-0065",
+     "D8-GH-CENSUS-0066",
+     "D8-GH-CENSUS-0067",
+     "D8-GH-CENSUS-0068",
+     "D8-GH-CENSUS-0069",
+     "D8-GH-CENSUS-0079",
+     "D8-GH-CENSUS-0085",
+     "D8-GH-CENSUS-0086",
+     "D8-GH-CENSUS-0087",
+     "D8-GH-CENSUS-0112",
+     "D8-GH-CENSUS-0113",
+     "D8-GH-CENSUS-0125",
+     "D8-GH-CENSUS-0126",
+     "D8-GH-CENSUS-0127",
+     "D8-GH-CENSUS-0128",
+     "D8-RHINO-CENSUS-0163",
+     "D8-RHINO-CENSUS-0196",
+     "D8-RHINO-CENSUS-0208"
+    ]
+   }
+  ],
+  "table_sweep": {
+   "record": "parity/qc/w0_p2_census83_gate/table_sweep.json",
+   "script": "tools/xo/family_harness/sweep_census83_table.py",
+   "what": "hand-built mutants of the string-literal word lists and of the three claimed preset tables (48 valid, 48 killed)"
+  }
+ },
+ "rows": [
+  {
+   "id": "D8-GH-CENSUS-0052",
+   "tests": [
+    "extra::FamCensusEightyThreeFileNew"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the command words of the row are in the model's command list"
+    },
+    {
+     "id": "c2",
+     "text": "the accepted forms give exactly the expected state text (and, for documents, selection and clipboard), numbers in the %.10g form, from the independent oracle"
+    },
+    {
+     "id": "c3",
+     "text": "every refused form gets the stated message and leaves the whole state unchanged (for load texts: the count of bad lines and an unchanged state)"
+    },
+    {
+     "id": "c4",
+     "text": "the saved text of every scripted state reloads to the same text and the reloaded model has no undo or redo history"
+    },
+    {
+     "id": "c5",
+     "text": "undo and redo walk the changes of the row's commands, a new change clears redo, and the selection keeps only objects that still exist"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census83_gate/census83.json"
+   ],
+   "own_mutants": 41,
+   "own_killed": 39,
+   "split_rows": [
+    "D8-GH-SPLITB-3710"
+   ]
+  },
+  {
+   "id": "D8-GH-CENSUS-0053",
+   "tests": [
+    "extra::FamCensusEightyThreeFileOpen"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the command words of the row are in the model's command list"
+    },
+    {
+     "id": "c2",
+     "text": "the accepted forms give exactly the expected state text (and, for documents, selection and clipboard), numbers in the %.10g form, from the independent oracle"
+    },
+    {
+     "id": "c3",
+     "text": "every refused form gets the stated message and leaves the whole state unchanged (for load texts: the count of bad lines and an unchanged state)"
+    },
+    {
+     "id": "c4",
+     "text": "the saved text of every scripted state reloads to the same text and the reloaded model has no undo or redo history"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census83_gate/census83.json"
+   ],
+   "own_mutants": 271,
+   "own_killed": 265,
+   "split_rows": [
+    "D8-GH-SPLITB-3711"
+   ]
+  },
+  {
+   "id": "D8-GH-CENSUS-0055",
+   "tests": [
+    "extra::FamCensusEightyThreeFileSave"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the command words of the row are in the model's command list"
+    },
+    {
+     "id": "c2",
+     "text": "the accepted forms give exactly the expected state text (and, for documents, selection and clipboard), numbers in the %.10g form, from the independent oracle"
+    },
+    {
+     "id": "c4",
+     "text": "the saved text of every scripted state reloads to the same text and the reloaded model has no undo or redo history"
+    },
+    {
+     "id": "c5",
+     "text": "undo and redo walk the changes of the row's commands, a new change clears redo, and the selection keeps only objects that still exist"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census83_gate/census83.json"
+   ],
+   "own_mutants": 2,
+   "own_killed": 2,
+   "split_rows": [
+    "D8-GH-SPLITB-3712"
+   ]
+  },
+  {
+   "id": "D8-GH-CENSUS-0063",
+   "tests": [
+    "extra::FamCensusEightyThreeEditCut"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the command words of the row are in the model's command list"
+    },
+    {
+     "id": "c2",
+     "text": "the accepted forms give exactly the expected state text (and, for documents, selection and clipboard), numbers in the %.10g form, from the independent oracle"
+    },
+    {
+     "id": "c3",
+     "text": "every refused form gets the stated message and leaves the whole state unchanged (for load texts: the count of bad lines and an unchanged state)"
+    },
+    {
+     "id": "c4",
+     "text": "the saved text of every scripted state reloads to the same text and the reloaded model has no undo or redo history"
+    },
+    {
+     "id": "c5",
+     "text": "undo and redo walk the changes of the row's commands, a new change clears redo, and the selection keeps only objects that still exist"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census83_gate/census83.json"
+   ],
+   "own_mutants": 36,
+   "own_killed": 36,
+   "split_rows": [
+    "D8-GH-SPLITB-3714"
+   ]
+  },
+  {
+   "id": "D8-GH-CENSUS-0064",
+   "tests": [
+    "extra::FamCensusEightyThreeEditDelete"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the command words of the row are in the model's command list"
+    },
+    {
+     "id": "c2",
+     "text": "the accepted forms give exactly the expected state text (and, for documents, selection and clipboard), numbers in the %.10g form, from the independent oracle"
+    },
+    {
+     "id": "c3",
+     "text": "every refused form gets the stated message and leaves the whole state unchanged (for load texts: the count of bad lines and an unchanged state)"
+    },
+    {
+     "id": "c4",
+     "text": "the saved text of every scripted state reloads to the same text and the reloaded model has no undo or redo history"
+    },
+    {
+     "id": "c5",
+     "text": "undo and redo walk the changes of the row's commands, a new change clears redo, and the selection keeps only objects that still exist"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census83_gate/census83.json"
+   ],
+   "own_mutants": 20,
+   "own_killed": 20,
+   "split_rows": [
+    "D8-GH-SPLITB-3715"
+   ]
+  },
+  {
+   "id": "D8-GH-CENSUS-0065",
+   "tests": [
+    "extra::FamCensusEightyThreeEditSelectAll"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the command words of the row are in the model's command list"
+    },
+    {
+     "id": "c2",
+     "text": "the accepted forms give exactly the expected state text (and, for documents, selection and clipboard), numbers in the %.10g form, from the independent oracle"
+    },
+    {
+     "id": "c3",
+     "text": "every refused form gets the stated message and leaves the whole state unchanged (for load texts: the count of bad lines and an unchanged state)"
+    },
+    {
+     "id": "c4",
+     "text": "the saved text of every scripted state reloads to the same text and the reloaded model has no undo or redo history"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census83_gate/census83.json"
+   ],
+   "own_mutants": 27,
+   "own_killed": 27,
+   "split_rows": [
+    "D8-GH-SPLITB-3716"
+   ]
+  },
+  {
+   "id": "D8-GH-CENSUS-0066",
+   "tests": [
+    "extra::FamCensusEightyThreeViewZoomExtents"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the command words of the row are in the model's command list"
+    },
+    {
+     "id": "c2",
+     "text": "the accepted forms give exactly the expected state text (and, for documents, selection and clipboard), numbers in the %.10g form, from the independent oracle"
+    },
+    {
+     "id": "c3",
+     "text": "every refused form gets the stated message and leaves the whole state unchanged (for load texts: the count of bad lines and an unchanged state)"
+    },
+    {
+     "id": "c4",
+     "text": "the saved text of every scripted state reloads to the same text and the reloaded model has no undo or redo history"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census83_gate/census83.json"
+   ],
+   "own_mutants": 55,
+   "own_killed": 52,
+   "split_rows": [
+    "D8-GH-SPLITB-3717"
+   ]
+  },
+  {
+   "id": "D8-GH-CENSUS-0067",
+   "tests": [
+    "extra::FamCensusEightyThreeViewZoomSelected"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the command words of the row are in the model's command list"
+    },
+    {
+     "id": "c2",
+     "text": "the accepted forms give exactly the expected state text (and, for documents, selection and clipboard), numbers in the %.10g form, from the independent oracle"
+    },
+    {
+     "id": "c3",
+     "text": "every refused form gets the stated message and leaves the whole state unchanged (for load texts: the count of bad lines and an unchanged state)"
+    },
+    {
+     "id": "c4",
+     "text": "the saved text of every scripted state reloads to the same text and the reloaded model has no undo or redo history"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census83_gate/census83.json"
+   ],
+   "own_mutants": 7,
+   "own_killed": 7,
+   "split_rows": [
+    "D8-GH-SPLITB-3718"
+   ]
+  },
+  {
+   "id": "D8-GH-CENSUS-0068",
+   "tests": [
+    "extra::FamCensusEightyThreeViewZoomRegion"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the command words of the row are in the model's command list"
+    },
+    {
+     "id": "c2",
+     "text": "the accepted forms give exactly the expected state text (and, for documents, selection and clipboard), numbers in the %.10g form, from the independent oracle"
+    },
+    {
+     "id": "c3",
+     "text": "every refused form gets the stated message and leaves the whole state unchanged (for load texts: the count of bad lines and an unchanged state)"
+    },
+    {
+     "id": "c4",
+     "text": "the saved text of every scripted state reloads to the same text and the reloaded model has no undo or redo history"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census83_gate/census83.json"
+   ],
+   "own_mutants": 55,
+   "own_killed": 55,
+   "split_rows": [
+    "D8-GH-SPLITB-3719"
+   ]
+  },
+  {
+   "id": "D8-GH-CENSUS-0069",
+   "tests": [
+    "extra::FamCensusEightyThreeViewNamedViews"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the command words of the row are in the model's command list"
+    },
+    {
+     "id": "c2",
+     "text": "the accepted forms give exactly the expected state text (and, for documents, selection and clipboard), numbers in the %.10g form, from the independent oracle"
+    },
+    {
+     "id": "c3",
+     "text": "every refused form gets the stated message and leaves the whole state unchanged (for load texts: the count of bad lines and an unchanged state)"
+    },
+    {
+     "id": "c4",
+     "text": "the saved text of every scripted state reloads to the same text and the reloaded model has no undo or redo history"
+    },
+    {
+     "id": "c5",
+     "text": "undo and redo walk the changes of the row's commands, a new change clears redo, and the selection keeps only objects that still exist"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census83_gate/census83.json"
+   ],
+   "own_mutants": 36,
+   "own_killed": 36,
+   "split_rows": [
+    "D8-GH-SPLITB-3720"
+   ]
+  },
+  {
+   "id": "D8-GH-CENSUS-0079",
+   "tests": [
+    "extra::FamCensusEightyThreeSolutionRecompute"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the command words of the row are in the model's command list"
+    },
+    {
+     "id": "c2",
+     "text": "the accepted forms give exactly the expected state text (and, for documents, selection and clipboard), numbers in the %.10g form, from the independent oracle"
+    },
+    {
+     "id": "c3",
+     "text": "every refused form gets the stated message and leaves the whole state unchanged (for load texts: the count of bad lines and an unchanged state)"
+    },
+    {
+     "id": "c4",
+     "text": "the saved text of every scripted state reloads to the same text and the reloaded model has no undo or redo history"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census83_gate/census83.json"
+   ],
+   "own_mutants": 8,
+   "own_killed": 8,
+   "split_rows": [
+    "D8-GH-SPLITB-3721"
+   ]
+  },
+  {
+   "id": "D8-GH-CENSUS-0085",
+   "tests": [
+    "extra::FamCensusEightyThreeWireAdd"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the command words of the row are in the model's command list"
+    },
+    {
+     "id": "c2",
+     "text": "the accepted forms give exactly the expected state text (and, for documents, selection and clipboard), numbers in the %.10g form, from the independent oracle"
+    },
+    {
+     "id": "c3",
+     "text": "every refused form gets the stated message and leaves the whole state unchanged (for load texts: the count of bad lines and an unchanged state)"
+    },
+    {
+     "id": "c4",
+     "text": "the saved text of every scripted state reloads to the same text and the reloaded model has no undo or redo history"
+    },
+    {
+     "id": "c5",
+     "text": "undo and redo walk the changes of the row's commands, a new change clears redo, and the selection keeps only objects that still exist"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census83_gate/census83.json"
+   ],
+   "own_mutants": 33,
+   "own_killed": 33,
+   "split_rows": [
+    "D8-GH-SPLITB-3722"
+   ]
+  },
+  {
+   "id": "D8-GH-CENSUS-0086",
+   "tests": [
+    "extra::FamCensusEightyThreeWireRemove"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the command words of the row are in the model's command list"
+    },
+    {
+     "id": "c2",
+     "text": "the accepted forms give exactly the expected state text (and, for documents, selection and clipboard), numbers in the %.10g form, from the independent oracle"
+    },
+    {
+     "id": "c3",
+     "text": "every refused form gets the stated message and leaves the whole state unchanged (for load texts: the count of bad lines and an unchanged state)"
+    },
+    {
+     "id": "c4",
+     "text": "the saved text of every scripted state reloads to the same text and the reloaded model has no undo or redo history"
+    },
+    {
+     "id": "c5",
+     "text": "undo and redo walk the changes of the row's commands, a new change clears redo, and the selection keeps only objects that still exist"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census83_gate/census83.json"
+   ],
+   "own_mutants": 39,
+   "own_killed": 32,
+   "split_rows": [
+    "D8-GH-SPLITB-3723"
+   ]
+  },
+  {
+   "id": "D8-GH-CENSUS-0087",
+   "tests": [
+    "extra::FamCensusEightyThreeUngroup"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the command words of the row are in the model's command list"
+    },
+    {
+     "id": "c2",
+     "text": "the accepted forms give exactly the expected state text (and, for documents, selection and clipboard), numbers in the %.10g form, from the independent oracle"
+    },
+    {
+     "id": "c3",
+     "text": "every refused form gets the stated message and leaves the whole state unchanged (for load texts: the count of bad lines and an unchanged state)"
+    },
+    {
+     "id": "c4",
+     "text": "the saved text of every scripted state reloads to the same text and the reloaded model has no undo or redo history"
+    },
+    {
+     "id": "c5",
+     "text": "undo and redo walk the changes of the row's commands, a new change clears redo, and the selection keeps only objects that still exist"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census83_gate/census83.json"
+   ],
+   "own_mutants": 65,
+   "own_killed": 65,
+   "split_rows": [
+    "D8-GH-SPLITB-3724"
+   ]
+  },
+  {
+   "id": "D8-GH-CENSUS-0112",
+   "tests": [
+    "extra::FamCensusEightyThreeValueListEditItems"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the command words of the row are in the model's command list"
+    },
+    {
+     "id": "c2",
+     "text": "the accepted forms give exactly the expected state text (and, for documents, selection and clipboard), numbers in the %.10g form, from the independent oracle"
+    },
+    {
+     "id": "c3",
+     "text": "every refused form gets the stated message and leaves the whole state unchanged (for load texts: the count of bad lines and an unchanged state)"
+    },
+    {
+     "id": "c4",
+     "text": "the saved text of every scripted state reloads to the same text and the reloaded model has no undo or redo history"
+    },
+    {
+     "id": "c5",
+     "text": "undo and redo walk the changes of the row's commands, a new change clears redo, and the selection keeps only objects that still exist"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census83_gate/census83.json"
+   ],
+   "own_mutants": 88,
+   "own_killed": 85,
+   "split_rows": [
+    "D8-GH-SPLITB-3725"
+   ]
+  },
+  {
+   "id": "D8-GH-CENSUS-0113",
+   "tests": [
+    "extra::FamCensusEightyThreeExplodeCluster"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the command words of the row are in the model's command list"
+    },
+    {
+     "id": "c2",
+     "text": "the accepted forms give exactly the expected state text (and, for documents, selection and clipboard), numbers in the %.10g form, from the independent oracle"
+    },
+    {
+     "id": "c3",
+     "text": "every refused form gets the stated message and leaves the whole state unchanged (for load texts: the count of bad lines and an unchanged state)"
+    },
+    {
+     "id": "c4",
+     "text": "the saved text of every scripted state reloads to the same text and the reloaded model has no undo or redo history"
+    },
+    {
+     "id": "c5",
+     "text": "undo and redo walk the changes of the row's commands, a new change clears redo, and the selection keeps only objects that still exist"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census83_gate/census83.json"
+   ],
+   "own_mutants": 113,
+   "own_killed": 111,
+   "split_rows": [
+    "D8-GH-SPLITB-3726"
+   ]
+  },
+  {
+   "id": "D8-GH-CENSUS-0125",
+   "tests": [
+    "extra::FamCensusEightyThreeHopsInput"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the command words of the row are in the model's command list"
+    },
+    {
+     "id": "c2",
+     "text": "the accepted forms give exactly the expected state text (and, for documents, selection and clipboard), numbers in the %.10g form, from the independent oracle"
+    },
+    {
+     "id": "c3",
+     "text": "every refused form gets the stated message and leaves the whole state unchanged (for load texts: the count of bad lines and an unchanged state)"
+    },
+    {
+     "id": "c4",
+     "text": "the saved text of every scripted state reloads to the same text and the reloaded model has no undo or redo history"
+    },
+    {
+     "id": "c5",
+     "text": "undo and redo walk the changes of the row's commands, a new change clears redo, and the selection keeps only objects that still exist"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census83_gate/census83.json"
+   ],
+   "own_mutants": 67,
+   "own_killed": 64,
+   "split_rows": [
+    "D8-GH-SPLITB-3727"
+   ]
+  },
+  {
+   "id": "D8-GH-CENSUS-0126",
+   "tests": [
+    "extra::FamCensusEightyThreeHopsOutput"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the command words of the row are in the model's command list"
+    },
+    {
+     "id": "c2",
+     "text": "the accepted forms give exactly the expected state text (and, for documents, selection and clipboard), numbers in the %.10g form, from the independent oracle"
+    },
+    {
+     "id": "c3",
+     "text": "every refused form gets the stated message and leaves the whole state unchanged (for load texts: the count of bad lines and an unchanged state)"
+    },
+    {
+     "id": "c4",
+     "text": "the saved text of every scripted state reloads to the same text and the reloaded model has no undo or redo history"
+    },
+    {
+     "id": "c5",
+     "text": "undo and redo walk the changes of the row's commands, a new change clears redo, and the selection keeps only objects that still exist"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census83_gate/census83.json"
+   ],
+   "own_mutants": 67,
+   "own_killed": 64,
+   "split_rows": [
+    "D8-GH-SPLITB-3728"
+   ]
+  },
+  {
+   "id": "D8-GH-CENSUS-0127",
+   "tests": [
+    "extra::FamCensusEightyThreeScriptAddInput"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the command words of the row are in the model's command list"
+    },
+    {
+     "id": "c2",
+     "text": "the accepted forms give exactly the expected state text (and, for documents, selection and clipboard), numbers in the %.10g form, from the independent oracle"
+    },
+    {
+     "id": "c3",
+     "text": "every refused form gets the stated message and leaves the whole state unchanged (for load texts: the count of bad lines and an unchanged state)"
+    },
+    {
+     "id": "c4",
+     "text": "the saved text of every scripted state reloads to the same text and the reloaded model has no undo or redo history"
+    },
+    {
+     "id": "c5",
+     "text": "undo and redo walk the changes of the row's commands, a new change clears redo, and the selection keeps only objects that still exist"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census83_gate/census83.json"
+   ],
+   "own_mutants": 67,
+   "own_killed": 59,
+   "split_rows": [
+    "D8-GH-SPLITB-3729"
+   ]
+  },
+  {
+   "id": "D8-GH-CENSUS-0128",
+   "tests": [
+    "extra::FamCensusEightyThreeScriptAddOutput"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the command words of the row are in the model's command list"
+    },
+    {
+     "id": "c2",
+     "text": "the accepted forms give exactly the expected state text (and, for documents, selection and clipboard), numbers in the %.10g form, from the independent oracle"
+    },
+    {
+     "id": "c3",
+     "text": "every refused form gets the stated message and leaves the whole state unchanged (for load texts: the count of bad lines and an unchanged state)"
+    },
+    {
+     "id": "c4",
+     "text": "the saved text of every scripted state reloads to the same text and the reloaded model has no undo or redo history"
+    },
+    {
+     "id": "c5",
+     "text": "undo and redo walk the changes of the row's commands, a new change clears redo, and the selection keeps only objects that still exist"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census83_gate/census83.json"
+   ],
+   "own_mutants": 67,
+   "own_killed": 59,
+   "split_rows": [
+    "D8-GH-SPLITB-3730"
+   ]
+  },
+  {
+   "id": "D8-RHINO-CENSUS-0163",
+   "tests": [
+    "extra::FamCensusEightyThreeApplicationSettings"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the command words of the row are in the model's command list"
+    },
+    {
+     "id": "c2",
+     "text": "the accepted forms give exactly the expected state text (and, for documents, selection and clipboard), numbers in the %.10g form, from the independent oracle"
+    },
+    {
+     "id": "c3",
+     "text": "every refused form gets the stated message and leaves the whole state unchanged (for load texts: the count of bad lines and an unchanged state)"
+    },
+    {
+     "id": "c4",
+     "text": "the saved text of every scripted state reloads to the same text and the reloaded model has no undo or redo history"
+    },
+    {
+     "id": "c5",
+     "text": "undo and redo walk the changes of the row's commands, a new change clears redo, and the selection keeps only objects that still exist"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census83_gate/census83.json"
+   ],
+   "own_mutants": 329,
+   "own_killed": 319,
+   "split_rows": [
+    "D8-RHINO-SPLITB-3731"
+   ]
+  },
+  {
+   "id": "D8-RHINO-CENSUS-0196",
+   "tests": [
+    "extra::FamCensusEightyThreeMeshingParameters"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the command words of the row are in the model's command list"
+    },
+    {
+     "id": "c2",
+     "text": "the accepted forms give exactly the expected state text (and, for documents, selection and clipboard), numbers in the %.10g form, from the independent oracle"
+    },
+    {
+     "id": "c3",
+     "text": "every refused form gets the stated message and leaves the whole state unchanged (for load texts: the count of bad lines and an unchanged state)"
+    },
+    {
+     "id": "c4",
+     "text": "the saved text of every scripted state reloads to the same text and the reloaded model has no undo or redo history"
+    },
+    {
+     "id": "c5",
+     "text": "undo and redo walk the changes of the row's commands, a new change clears redo, and the selection keeps only objects that still exist"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census83_gate/census83.json"
+   ],
+   "own_mutants": 304,
+   "own_killed": 285,
+   "split_rows": [
+    "D8-RHINO-SPLITB-3732"
+   ]
+  },
+  {
+   "id": "D8-RHINO-CENSUS-0208",
+   "tests": [
+    "extra::FamCensusEightyThreeSubDDisplayParameters"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the command words of the row are in the model's command list"
+    },
+    {
+     "id": "c2",
+     "text": "the accepted forms give exactly the expected state text (and, for documents, selection and clipboard), numbers in the %.10g form, from the independent oracle"
+    },
+    {
+     "id": "c3",
+     "text": "every refused form gets the stated message and leaves the whole state unchanged (for load texts: the count of bad lines and an unchanged state)"
+    },
+    {
+     "id": "c4",
+     "text": "the saved text of every scripted state reloads to the same text and the reloaded model has no undo or redo history"
+    },
+    {
+     "id": "c5",
+     "text": "undo and redo walk the changes of the row's commands, a new change clears redo, and the selection keeps only objects that still exist"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census83_gate/census83.json"
+   ],
+   "own_mutants": 295,
+   "own_killed": 276,
+   "split_rows": [
+    "D8-RHINO-SPLITB-3733"
+   ]
+  }
+ ]
+}
