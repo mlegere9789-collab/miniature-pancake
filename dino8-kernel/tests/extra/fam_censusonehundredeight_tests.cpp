@@ -559,21 +559,6 @@ D8_EXTRA_TEST(FamCensusOneHundredEightGripScaleFactor) {
   fam_censusonehundredeight::CheckUndoRedo("D8-AUTOCAD-CENSUS-1358");
 }
 
-D8_EXTRA_TEST(FamCensusOneHundredEightAreaBoundaryLocation) {
-  // clause: D8-REVIT-CENSUS-0027 c1
-  fam_censusonehundredeight::CheckDeclared("D8-REVIT-CENSUS-0027");
-  // clause: D8-REVIT-CENSUS-0027 c2
-  fam_censusonehundredeight::CheckAccepts("D8-REVIT-CENSUS-0027");
-  // clause: D8-REVIT-CENSUS-0027 c3
-  fam_censusonehundredeight::CheckRefuses("D8-REVIT-CENSUS-0027");
-  // clause: D8-REVIT-CENSUS-0027 c4
-  fam_censusonehundredeight::CheckSaveReload("D8-REVIT-CENSUS-0027");
-  // clause: D8-REVIT-CENSUS-0027 c5
-  fam_censusonehundredeight::CheckLoad("D8-REVIT-CENSUS-0027");
-  // clause: D8-REVIT-CENSUS-0027 c6
-  fam_censusonehundredeight::CheckUndoRedo("D8-REVIT-CENSUS-0027");
-}
-
 D8_EXTRA_TEST(FamCensusOneHundredEightWallBaseOffsetMm) {
   // clause: D8-REVIT-CENSUS-0054 c1
   fam_censusonehundredeight::CheckDeclared("D8-REVIT-CENSUS-0054");
@@ -662,21 +647,6 @@ D8_EXTRA_TEST(FamCensusOneHundredEightFoundationEccentricityMm) {
   fam_censusonehundredeight::CheckLoad("D8-REVIT-CENSUS-0165");
   // clause: D8-REVIT-CENSUS-0165 c6
   fam_censusonehundredeight::CheckUndoRedo("D8-REVIT-CENSUS-0165");
-}
-
-D8_EXTRA_TEST(FamCensusOneHundredEightRebarCoverMm) {
-  // clause: D8-REVIT-CENSUS-0167 c1
-  fam_censusonehundredeight::CheckDeclared("D8-REVIT-CENSUS-0167");
-  // clause: D8-REVIT-CENSUS-0167 c2
-  fam_censusonehundredeight::CheckAccepts("D8-REVIT-CENSUS-0167");
-  // clause: D8-REVIT-CENSUS-0167 c3
-  fam_censusonehundredeight::CheckRefuses("D8-REVIT-CENSUS-0167");
-  // clause: D8-REVIT-CENSUS-0167 c4
-  fam_censusonehundredeight::CheckSaveReload("D8-REVIT-CENSUS-0167");
-  // clause: D8-REVIT-CENSUS-0167 c5
-  fam_censusonehundredeight::CheckLoad("D8-REVIT-CENSUS-0167");
-  // clause: D8-REVIT-CENSUS-0167 c6
-  fam_censusonehundredeight::CheckUndoRedo("D8-REVIT-CENSUS-0167");
 }
 
 D8_EXTRA_TEST(FamCensusOneHundredEightDetailRepeatSpacingMm) {

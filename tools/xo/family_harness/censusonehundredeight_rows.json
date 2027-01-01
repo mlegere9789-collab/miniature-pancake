@@ -1517,49 +1517,8 @@
   "notes": "P2 census108 2026-12-31: test extra::FamCensusOneHundredEightGripScaleFactor in dino8-kernel/tests/extra/fam_censusonehundredeight_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredeight.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting grip.scale_factor as a decimal number above 0 up to 1000 (bounds compared to double precision), default 2, remainder in open row D8-AUTOCAD-SPLITB-5956"
  },
  {
-  "id": "D8-REVIT-CENSUS-0027",
-  "split_id": "D8-REVIT-SPLITB-5957",
-  "test": "extra::FamCensusOneHundredEightAreaBoundaryLocation",
-  "program": "revit",
-  "op": "the model setting area.boundary_location as one of the words finish, centre, core (any letter case), default finish",
-  "statement": "Dino 8 keeps the Area and Volume Computations setting (sets whether areas and volumes are computed and boundary location) as the model setting area.boundary_location, one of the words finish, centre, core (any letter case), default finish: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusonehundredeight_tests.cpp: area.boundary_location offered the oracle's accepted and refused texts, saved and reloaded, loaded from 22 settings texts, and walked through an undo and redo script",
-  "tolerance": {
-   "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
-  },
-  "clauses": [
-   {
-    "id": "c1",
-    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
-   },
-   {
-    "id": "c2",
-    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
-   },
-   {
-    "id": "c3",
-    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
-   },
-   {
-    "id": "c4",
-    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
-   },
-   {
-    "id": "c5",
-    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
-   },
-   {
-    "id": "c6",
-    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
-   }
-  ],
-  "rest": "what the setting does in the application (sets whether areas and volumes are computed and boundary location), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census108 2026-12-31: test extra::FamCensusOneHundredEightAreaBoundaryLocation in dino8-kernel/tests/extra/fam_censusonehundredeight_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredeight.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting area.boundary_location as one of the words finish, centre, core (any letter case), default finish, remainder in open row D8-REVIT-SPLITB-5957"
- },
- {
   "id": "D8-REVIT-CENSUS-0054",
-  "split_id": "D8-REVIT-SPLITB-5958",
+  "split_id": "D8-REVIT-SPLITB-5957",
   "test": "extra::FamCensusOneHundredEightWallBaseOffsetMm",
   "program": "revit",
   "op": "the model setting wall.base_offset_mm as a decimal number from -1000000 up to 1000000 (bounds compared to double precision), default 0",
@@ -1596,11 +1555,11 @@
    }
   ],
   "rest": "what the setting does in the application (vertical offset of the wall base from its constraint), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census108 2026-12-31: test extra::FamCensusOneHundredEightWallBaseOffsetMm in dino8-kernel/tests/extra/fam_censusonehundredeight_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredeight.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting wall.base_offset_mm as a decimal number from -1000000 up to 1000000 (bounds compared to double precision), default 0, remainder in open row D8-REVIT-SPLITB-5958"
+  "notes": "P2 census108 2026-12-31: test extra::FamCensusOneHundredEightWallBaseOffsetMm in dino8-kernel/tests/extra/fam_censusonehundredeight_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredeight.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting wall.base_offset_mm as a decimal number from -1000000 up to 1000000 (bounds compared to double precision), default 0, remainder in open row D8-REVIT-SPLITB-5957"
  },
  {
   "id": "D8-REVIT-CENSUS-0055",
-  "split_id": "D8-REVIT-SPLITB-5959",
+  "split_id": "D8-REVIT-SPLITB-5958",
   "test": "extra::FamCensusOneHundredEightWallTopOffsetMm",
   "program": "revit",
   "op": "the model setting wall.top_offset_mm as a decimal number from -1000000 up to 1000000 (bounds compared to double precision), default 0",
@@ -1637,11 +1596,11 @@
    }
   ],
   "rest": "what the setting does in the application (vertical offset of the wall top from its constraint), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census108 2026-12-31: test extra::FamCensusOneHundredEightWallTopOffsetMm in dino8-kernel/tests/extra/fam_censusonehundredeight_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredeight.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting wall.top_offset_mm as a decimal number from -1000000 up to 1000000 (bounds compared to double precision), default 0, remainder in open row D8-REVIT-SPLITB-5959"
+  "notes": "P2 census108 2026-12-31: test extra::FamCensusOneHundredEightWallTopOffsetMm in dino8-kernel/tests/extra/fam_censusonehundredeight_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredeight.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting wall.top_offset_mm as a decimal number from -1000000 up to 1000000 (bounds compared to double precision), default 0, remainder in open row D8-REVIT-SPLITB-5958"
  },
  {
   "id": "D8-REVIT-CENSUS-0082",
-  "split_id": "D8-REVIT-SPLITB-5960",
+  "split_id": "D8-REVIT-SPLITB-5959",
   "test": "extra::FamCensusOneHundredEightStairNosingLengthMm",
   "program": "revit",
   "op": "the model setting stair.nosing_length_mm as a decimal number from 0 up to 1000 (bounds compared to double precision), default 25",
@@ -1678,11 +1637,11 @@
    }
   ],
   "rest": "what the setting does in the application (length by which a tread projects past the riser), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census108 2026-12-31: test extra::FamCensusOneHundredEightStairNosingLengthMm in dino8-kernel/tests/extra/fam_censusonehundredeight_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredeight.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting stair.nosing_length_mm as a decimal number from 0 up to 1000 (bounds compared to double precision), default 25, remainder in open row D8-REVIT-SPLITB-5960"
+  "notes": "P2 census108 2026-12-31: test extra::FamCensusOneHundredEightStairNosingLengthMm in dino8-kernel/tests/extra/fam_censusonehundredeight_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredeight.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting stair.nosing_length_mm as a decimal number from 0 up to 1000 (bounds compared to double precision), default 25, remainder in open row D8-REVIT-SPLITB-5959"
  },
  {
   "id": "D8-REVIT-CENSUS-0155",
-  "split_id": "D8-REVIT-SPLITB-5961",
+  "split_id": "D8-REVIT-SPLITB-5960",
   "test": "extra::FamCensusOneHundredEightFramingStartCutbackMm",
   "program": "revit",
   "op": "the model setting framing.start_cutback_mm as a decimal number from 0 up to 10000 (bounds compared to double precision), default 0",
@@ -1719,11 +1678,11 @@
    }
   ],
   "rest": "what the setting does in the application (distance trimming a framing member at its start), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census108 2026-12-31: test extra::FamCensusOneHundredEightFramingStartCutbackMm in dino8-kernel/tests/extra/fam_censusonehundredeight_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredeight.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting framing.start_cutback_mm as a decimal number from 0 up to 10000 (bounds compared to double precision), default 0, remainder in open row D8-REVIT-SPLITB-5961"
+  "notes": "P2 census108 2026-12-31: test extra::FamCensusOneHundredEightFramingStartCutbackMm in dino8-kernel/tests/extra/fam_censusonehundredeight_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredeight.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting framing.start_cutback_mm as a decimal number from 0 up to 10000 (bounds compared to double precision), default 0, remainder in open row D8-REVIT-SPLITB-5960"
  },
  {
   "id": "D8-REVIT-CENSUS-0156",
-  "split_id": "D8-REVIT-SPLITB-5962",
+  "split_id": "D8-REVIT-SPLITB-5961",
   "test": "extra::FamCensusOneHundredEightFramingEndCutbackMm",
   "program": "revit",
   "op": "the model setting framing.end_cutback_mm as a decimal number from 0 up to 10000 (bounds compared to double precision), default 0",
@@ -1760,11 +1719,11 @@
    }
   ],
   "rest": "what the setting does in the application (distance trimming a framing member at its end), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census108 2026-12-31: test extra::FamCensusOneHundredEightFramingEndCutbackMm in dino8-kernel/tests/extra/fam_censusonehundredeight_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredeight.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting framing.end_cutback_mm as a decimal number from 0 up to 10000 (bounds compared to double precision), default 0, remainder in open row D8-REVIT-SPLITB-5962"
+  "notes": "P2 census108 2026-12-31: test extra::FamCensusOneHundredEightFramingEndCutbackMm in dino8-kernel/tests/extra/fam_censusonehundredeight_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredeight.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting framing.end_cutback_mm as a decimal number from 0 up to 10000 (bounds compared to double precision), default 0, remainder in open row D8-REVIT-SPLITB-5961"
  },
  {
   "id": "D8-REVIT-CENSUS-0165",
-  "split_id": "D8-REVIT-SPLITB-5963",
+  "split_id": "D8-REVIT-SPLITB-5962",
   "test": "extra::FamCensusOneHundredEightFoundationEccentricityMm",
   "program": "revit",
   "op": "the model setting foundation.eccentricity_mm as a decimal number from -10000 up to 10000 (bounds compared to double precision), default 0",
@@ -1801,52 +1760,11 @@
    }
   ],
   "rest": "what the setting does in the application (offset of a wall foundation from wall centre), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census108 2026-12-31: test extra::FamCensusOneHundredEightFoundationEccentricityMm in dino8-kernel/tests/extra/fam_censusonehundredeight_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredeight.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting foundation.eccentricity_mm as a decimal number from -10000 up to 10000 (bounds compared to double precision), default 0, remainder in open row D8-REVIT-SPLITB-5963"
- },
- {
-  "id": "D8-REVIT-CENSUS-0167",
-  "split_id": "D8-REVIT-SPLITB-5964",
-  "test": "extra::FamCensusOneHundredEightRebarCoverMm",
-  "program": "revit",
-  "op": "the model setting rebar.cover_mm as a decimal number above 0 up to 500 (bounds compared to double precision), default 25",
-  "statement": "Dino 8 keeps the Rebar Cover setting (cover distance of reinforcement to host faces) as the model setting rebar.cover_mm, a decimal number above 0 up to 500 (bounds compared to double precision), default 25: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusonehundredeight_tests.cpp: rebar.cover_mm offered the oracle's accepted and refused texts, saved and reloaded, loaded from 22 settings texts, and walked through an undo and redo script",
-  "tolerance": {
-   "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
-  },
-  "clauses": [
-   {
-    "id": "c1",
-    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
-   },
-   {
-    "id": "c2",
-    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
-   },
-   {
-    "id": "c3",
-    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
-   },
-   {
-    "id": "c4",
-    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
-   },
-   {
-    "id": "c5",
-    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
-   },
-   {
-    "id": "c6",
-    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
-   }
-  ],
-  "rest": "what the setting does in the application (cover distance of reinforcement to host faces), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census108 2026-12-31: test extra::FamCensusOneHundredEightRebarCoverMm in dino8-kernel/tests/extra/fam_censusonehundredeight_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredeight.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting rebar.cover_mm as a decimal number above 0 up to 500 (bounds compared to double precision), default 25, remainder in open row D8-REVIT-SPLITB-5964"
+  "notes": "P2 census108 2026-12-31: test extra::FamCensusOneHundredEightFoundationEccentricityMm in dino8-kernel/tests/extra/fam_censusonehundredeight_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredeight.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting foundation.eccentricity_mm as a decimal number from -10000 up to 10000 (bounds compared to double precision), default 0, remainder in open row D8-REVIT-SPLITB-5962"
  },
  {
   "id": "D8-REVIT-CENSUS-0403",
-  "split_id": "D8-REVIT-SPLITB-5965",
+  "split_id": "D8-REVIT-SPLITB-5963",
   "test": "extra::FamCensusOneHundredEightDetailRepeatSpacingMm",
   "program": "revit",
   "op": "the model setting detail.repeat_spacing_mm as a decimal number above 0 up to 1000000 (bounds compared to double precision), default 100",
@@ -1883,11 +1801,11 @@
    }
   ],
   "rest": "what the setting does in the application (repeats at a fixed spacing), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census108 2026-12-31: test extra::FamCensusOneHundredEightDetailRepeatSpacingMm in dino8-kernel/tests/extra/fam_censusonehundredeight_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredeight.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting detail.repeat_spacing_mm as a decimal number above 0 up to 1000000 (bounds compared to double precision), default 100, remainder in open row D8-REVIT-SPLITB-5965"
+  "notes": "P2 census108 2026-12-31: test extra::FamCensusOneHundredEightDetailRepeatSpacingMm in dino8-kernel/tests/extra/fam_censusonehundredeight_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredeight.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting detail.repeat_spacing_mm as a decimal number above 0 up to 1000000 (bounds compared to double precision), default 100, remainder in open row D8-REVIT-SPLITB-5963"
  },
  {
   "id": "D8-REVIT-CENSUS-0475",
-  "split_id": "D8-REVIT-SPLITB-5966",
+  "split_id": "D8-REVIT-SPLITB-5964",
   "test": "extra::FamCensusOneHundredEightMeasureShowTotalLength",
   "program": "revit",
   "op": "the model setting measure.show_total_length as a switch (true, false, 1, 0, on or off in any letter case), default false",
@@ -1924,11 +1842,11 @@
    }
   ],
   "rest": "what the setting does in the application (sum of measured lengths displayed in the measure options), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census108 2026-12-31: test extra::FamCensusOneHundredEightMeasureShowTotalLength in dino8-kernel/tests/extra/fam_censusonehundredeight_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredeight.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting measure.show_total_length as a switch (true, false, 1, 0, on or off in any letter case), default false, remainder in open row D8-REVIT-SPLITB-5966"
+  "notes": "P2 census108 2026-12-31: test extra::FamCensusOneHundredEightMeasureShowTotalLength in dino8-kernel/tests/extra/fam_censusonehundredeight_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredeight.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting measure.show_total_length as a switch (true, false, 1, 0, on or off in any letter case), default false, remainder in open row D8-REVIT-SPLITB-5964"
  },
  {
   "id": "D8-REVIT-CENSUS-0676",
-  "split_id": "D8-REVIT-SPLITB-5967",
+  "split_id": "D8-REVIT-SPLITB-5965",
   "test": "extra::FamCensusOneHundredEightViewDepthCueFadeDistanceMm",
   "program": "revit",
   "op": "the model setting view.depth_cue_fade_distance_mm as a decimal number above 0 up to 1000000000 (bounds compared to double precision), default 10000",
@@ -1965,11 +1883,11 @@
    }
   ],
   "rest": "what the setting does in the application (fades lines with distance), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census108 2026-12-31: test extra::FamCensusOneHundredEightViewDepthCueFadeDistanceMm in dino8-kernel/tests/extra/fam_censusonehundredeight_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredeight.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting view.depth_cue_fade_distance_mm as a decimal number above 0 up to 1000000000 (bounds compared to double precision), default 10000, remainder in open row D8-REVIT-SPLITB-5967"
+  "notes": "P2 census108 2026-12-31: test extra::FamCensusOneHundredEightViewDepthCueFadeDistanceMm in dino8-kernel/tests/extra/fam_censusonehundredeight_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredeight.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting view.depth_cue_fade_distance_mm as a decimal number above 0 up to 1000000000 (bounds compared to double precision), default 10000, remainder in open row D8-REVIT-SPLITB-5965"
  },
  {
   "id": "D8-REVIT-CENSUS-0779",
-  "split_id": "D8-REVIT-SPLITB-5968",
+  "split_id": "D8-REVIT-SPLITB-5966",
   "test": "extra::FamCensusOneHundredEightViewFarClipOffsetMm",
   "program": "revit",
   "op": "the model setting view.far_clip_offset_mm as a decimal number from -1000000 up to 1000000 (bounds compared to double precision), default 0",
@@ -2006,11 +1924,11 @@
    }
   ],
   "rest": "what the setting does in the application (distance of far clip plane), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census108 2026-12-31: test extra::FamCensusOneHundredEightViewFarClipOffsetMm in dino8-kernel/tests/extra/fam_censusonehundredeight_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredeight.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting view.far_clip_offset_mm as a decimal number from -1000000 up to 1000000 (bounds compared to double precision), default 0, remainder in open row D8-REVIT-SPLITB-5968"
+  "notes": "P2 census108 2026-12-31: test extra::FamCensusOneHundredEightViewFarClipOffsetMm in dino8-kernel/tests/extra/fam_censusonehundredeight_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredeight.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting view.far_clip_offset_mm as a decimal number from -1000000 up to 1000000 (bounds compared to double precision), default 0, remainder in open row D8-REVIT-SPLITB-5966"
  },
  {
   "id": "D8-REVIT-CENSUS-1974",
-  "split_id": "D8-REVIT-SPLITB-5969",
+  "split_id": "D8-REVIT-SPLITB-5967",
   "test": "extra::FamCensusOneHundredEightUnitConvertTarget",
   "program": "revit",
   "op": "the model setting unit.convert_target as one of the words mm, cm, m, in, ft (any letter case), default m",
@@ -2047,11 +1965,11 @@
    }
   ],
   "rest": "what the setting does in the application (converts values between units), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census108 2026-12-31: test extra::FamCensusOneHundredEightUnitConvertTarget in dino8-kernel/tests/extra/fam_censusonehundredeight_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredeight.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting unit.convert_target as one of the words mm, cm, m, in, ft (any letter case), default m, remainder in open row D8-REVIT-SPLITB-5969"
+  "notes": "P2 census108 2026-12-31: test extra::FamCensusOneHundredEightUnitConvertTarget in dino8-kernel/tests/extra/fam_censusonehundredeight_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredeight.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting unit.convert_target as one of the words mm, cm, m, in, ft (any letter case), default m, remainder in open row D8-REVIT-SPLITB-5967"
  },
  {
   "id": "D8-SKETCHUP-CENSUS-0121",
-  "split_id": "D8-SKETCHUP-SPLITB-5970",
+  "split_id": "D8-SKETCHUP-SPLITB-5968",
   "test": "extra::FamCensusOneHundredEightOffsetLastDistanceMm",
   "program": "sketchup",
   "op": "the model setting offset.last_distance_mm as a decimal number above 0 up to 1000000 (bounds compared to double precision), default 100",
@@ -2088,11 +2006,11 @@
    }
   ],
   "rest": "what the setting does in the application (apply last offset distance to another face), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census108 2026-12-31: test extra::FamCensusOneHundredEightOffsetLastDistanceMm in dino8-kernel/tests/extra/fam_censusonehundredeight_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredeight.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting offset.last_distance_mm as a decimal number above 0 up to 1000000 (bounds compared to double precision), default 100, remainder in open row D8-SKETCHUP-SPLITB-5970"
+  "notes": "P2 census108 2026-12-31: test extra::FamCensusOneHundredEightOffsetLastDistanceMm in dino8-kernel/tests/extra/fam_censusonehundredeight_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredeight.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting offset.last_distance_mm as a decimal number above 0 up to 1000000 (bounds compared to double precision), default 100, remainder in open row D8-SKETCHUP-SPLITB-5968"
  },
  {
   "id": "D8-SKETCHUP-CENSUS-0142",
-  "split_id": "D8-SKETCHUP-SPLITB-5971",
+  "split_id": "D8-SKETCHUP-SPLITB-5969",
   "test": "extra::FamCensusOneHundredEightCameraFieldOfViewDeg",
   "program": "sketchup",
   "op": "the model setting camera.field_of_view_deg as a decimal number from 1 up to 120 (bounds compared to double precision), default 35",
@@ -2129,11 +2047,11 @@
    }
   ],
   "rest": "what the setting does in the application (change lens angle), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census108 2026-12-31: test extra::FamCensusOneHundredEightCameraFieldOfViewDeg in dino8-kernel/tests/extra/fam_censusonehundredeight_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredeight.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting camera.field_of_view_deg as a decimal number from 1 up to 120 (bounds compared to double precision), default 35, remainder in open row D8-SKETCHUP-SPLITB-5971"
+  "notes": "P2 census108 2026-12-31: test extra::FamCensusOneHundredEightCameraFieldOfViewDeg in dino8-kernel/tests/extra/fam_censusonehundredeight_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredeight.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting camera.field_of_view_deg as a decimal number from 1 up to 120 (bounds compared to double precision), default 35, remainder in open row D8-SKETCHUP-SPLITB-5969"
  },
  {
   "id": "D8-SKETCHUP-CENSUS-0197",
-  "split_id": "D8-SKETCHUP-SPLITB-5972",
+  "split_id": "D8-SKETCHUP-SPLITB-5970",
   "test": "extra::FamCensusOneHundredEightEntityInfoAreaDecimals",
   "program": "sketchup",
   "op": "the model setting entity_info.area_decimals as a whole number from 0 to 8, default 2",
@@ -2170,11 +2088,11 @@
    }
   ],
   "rest": "what the setting does in the application (surface area readout of a face or selection), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census108 2026-12-31: test extra::FamCensusOneHundredEightEntityInfoAreaDecimals in dino8-kernel/tests/extra/fam_censusonehundredeight_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredeight.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting entity_info.area_decimals as a whole number from 0 to 8, default 2, remainder in open row D8-SKETCHUP-SPLITB-5972"
+  "notes": "P2 census108 2026-12-31: test extra::FamCensusOneHundredEightEntityInfoAreaDecimals in dino8-kernel/tests/extra/fam_censusonehundredeight_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredeight.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting entity_info.area_decimals as a whole number from 0 to 8, default 2, remainder in open row D8-SKETCHUP-SPLITB-5970"
  },
  {
   "id": "D8-SKETCHUP-CENSUS-0201",
-  "split_id": "D8-SKETCHUP-SPLITB-5973",
+  "split_id": "D8-SKETCHUP-SPLITB-5971",
   "test": "extra::FamCensusOneHundredEightEntityInfoVolumeDecimals",
   "program": "sketchup",
   "op": "the model setting entity_info.volume_decimals as a whole number from 0 to 8, default 3",
@@ -2211,11 +2129,11 @@
    }
   ],
   "rest": "what the setting does in the application (volume readout of a solid), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census108 2026-12-31: test extra::FamCensusOneHundredEightEntityInfoVolumeDecimals in dino8-kernel/tests/extra/fam_censusonehundredeight_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredeight.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting entity_info.volume_decimals as a whole number from 0 to 8, default 3, remainder in open row D8-SKETCHUP-SPLITB-5973"
+  "notes": "P2 census108 2026-12-31: test extra::FamCensusOneHundredEightEntityInfoVolumeDecimals in dino8-kernel/tests/extra/fam_censusonehundredeight_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredeight.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting entity_info.volume_decimals as a whole number from 0 to 8, default 3, remainder in open row D8-SKETCHUP-SPLITB-5971"
  },
  {
   "id": "D8-SKETCHUP-CENSUS-0653",
-  "split_id": "D8-SKETCHUP-SPLITB-5974",
+  "split_id": "D8-SKETCHUP-SPLITB-5972",
   "test": "extra::FamCensusOneHundredEightDimensionEndpointStyle",
   "program": "sketchup",
   "op": "the model setting dimension.endpoint_style as one of the words none, open, filled, dot, slash (any letter case), default open",
@@ -2252,11 +2170,11 @@
    }
   ],
   "rest": "what the setting does in the application (choose the arrowhead style at dimension ends), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census108 2026-12-31: test extra::FamCensusOneHundredEightDimensionEndpointStyle in dino8-kernel/tests/extra/fam_censusonehundredeight_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredeight.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting dimension.endpoint_style as one of the words none, open, filled, dot, slash (any letter case), default open, remainder in open row D8-SKETCHUP-SPLITB-5974"
+  "notes": "P2 census108 2026-12-31: test extra::FamCensusOneHundredEightDimensionEndpointStyle in dino8-kernel/tests/extra/fam_censusonehundredeight_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredeight.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting dimension.endpoint_style as one of the words none, open, filled, dot, slash (any letter case), default open, remainder in open row D8-SKETCHUP-SPLITB-5972"
  },
  {
   "id": "D8-RHINO-CENSUS-0217",
-  "split_id": "D8-RHINO-SPLITB-5975",
+  "split_id": "D8-RHINO-SPLITB-5973",
   "test": "extra::FamCensusOneHundredEightDimstyleTextHeight",
   "program": "rhino",
   "op": "the model setting dimstyle.text_height as a decimal number above 0 up to 1000000 (bounds compared to double precision), default 1",
@@ -2293,6 +2211,6 @@
    }
   ],
   "rest": "what the setting does in the application (dimension style definition), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census108 2026-12-31: test extra::FamCensusOneHundredEightDimstyleTextHeight in dino8-kernel/tests/extra/fam_censusonehundredeight_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredeight.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting dimstyle.text_height as a decimal number above 0 up to 1000000 (bounds compared to double precision), default 1, remainder in open row D8-RHINO-SPLITB-5975"
+  "notes": "P2 census108 2026-12-31: test extra::FamCensusOneHundredEightDimstyleTextHeight in dino8-kernel/tests/extra/fam_censusonehundredeight_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredeight.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting dimstyle.text_height as a decimal number above 0 up to 1000000 (bounds compared to double precision), default 1, remainder in open row D8-RHINO-SPLITB-5973"
  }
 ]

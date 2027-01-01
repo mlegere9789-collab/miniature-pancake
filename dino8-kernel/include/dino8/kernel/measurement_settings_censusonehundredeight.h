@@ -1,7 +1,7 @@
 #pragma once
 
 // Typed settings of the measurement-parameter rows (lengths, distances, angles, offsets, scale factors, unit words and decimal counts of many programs)
-// (header only, namespace dino8::kernel::measurementsettings). The setting kinds, their text rules (Spec, Canonical) come from
+// (header only, namespace dino8::kernel::measurementsettings_censusonehundredeight). The setting kinds, their text rules (Spec, Canonical) come from
 // model_settings_table.h; this file declares the settings registry and a Model over it that behaves the same way: Set takes the text a person
 // types, checks it against the setting's declared rules, stores the canonical spelling and refuses anything else with a message that
 // names the setting, leaving the stored value as it was; every change that alters a value is journaled for Undo and Redo; Save writes one
@@ -16,7 +16,7 @@
 
 #include "dino8/kernel/model_settings_table.h"
 
-namespace dino8::kernel::measurementsettings {
+namespace dino8::kernel::measurementsettings_censusonehundredeight {
 
 namespace ms = dino8::kernel::modelsettings;
 
@@ -63,14 +63,12 @@ inline std::vector<Spec> BuildRegistry() {
       ms::MkChoice("status.units_display", {"decimal", "architectural", "engineering", "fractional"}, "decimal"),
       ms::MkWhole("status.viewport_scale_denominator", 1, 1, 1000000),
       ms::MkReal("grip.scale_factor", 2, 0, 1000, true),
-      ms::MkChoice("area.boundary_location", {"finish", "centre", "core"}, "finish"),
       ms::MkReal("wall.base_offset_mm", 0, -1000000, 1000000, false),
       ms::MkReal("wall.top_offset_mm", 0, -1000000, 1000000, false),
       ms::MkReal("stair.nosing_length_mm", 25, 0, 1000, false),
       ms::MkReal("framing.start_cutback_mm", 0, 0, 10000, false),
       ms::MkReal("framing.end_cutback_mm", 0, 0, 10000, false),
       ms::MkReal("foundation.eccentricity_mm", 0, -10000, 10000, false),
-      ms::MkReal("rebar.cover_mm", 25, 0, 500, true),
       ms::MkReal("detail.repeat_spacing_mm", 100, 0, 1000000, true),
       ms::MkSwitch("measure.show_total_length", false),
       ms::MkReal("view.depth_cue_fade_distance_mm", 10000, 0, 1000000000, true),
@@ -181,4 +179,4 @@ class Model {
   size_t cursor_ = 0;
 };
 
-}  // namespace dino8::kernel::measurementsettings
+}  // namespace dino8::kernel::measurementsettings_censusonehundredeight

@@ -15,7 +15,7 @@
 
 namespace fam_censusonehundredeight {
 
-namespace ms = dino8::kernel::measurementsettings;
+namespace ms = dino8::kernel::measurementsettings_censusonehundredeight;
 
 inline void Ck(bool ok, const char* row, const char* label, const std::string& what) { d8test::Check(ok, famh::Where(row, label, what.c_str()).c_str()); }
 
