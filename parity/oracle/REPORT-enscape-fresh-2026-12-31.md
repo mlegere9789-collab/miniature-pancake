@@ -21,6 +21,17 @@ Files: `parity/oracle/enscape/fresh/`. Statistics, counts and enumerations only.
 * **Export:** OpenEXR frames are 1920 x 1080 half-float RGB in the default window size, independent of the HD setting on the Output tab.
 * **Shadow and sky records** (`ENS-SHD-0001`, `ENS-SKY-0001..3`) carry the measured shadow extent and row luminance profiles; the sun direction was not varied, so no time-of-day curve yet.
 
+## Addendum: setting-by-setting response (68 frames, `golden_setting_response.jsonl`, cases in `ax_cases.jsonl`)
+One frame per setting value on the post-and-shadow scene, one control changed at a time from Enscape's defaults, compared with a default-settings baseline frame taken with the same camera (`vs_baseline`: global mean linear ratio per channel, mean absolute difference, share of pixels changed by more than 1%).
+* **No effect on the exported EXR (ratio 1.000, at most 0.04% of pixels differ):** every Image-tab control (auto contrast, highlights, shadows, saturation, colour temperature, motion blur, lens flare, bloom, vignette, chromatic aberration), night-sky brightness, artificial-light brightness (no artificial lights in the scene), ambient brightness, fog height, sky rotation, contrail amount, and the sky sources other than preset 7. These are display-side post effects or had nothing to act on in this scene.
+* **Sun brightness is linear:** mean scene luminance relative to default is 0.224 at slider 0, 1.000 at the default 80, 2.166 at 200, 5.082 at 500, i.e. 0.224 + 0.0097 x slider (a constant sky floor plus sun term).
+* **Clouds:** density 100 or variety 0 lower the mean to about 0.19 of default; density 0 gives 0.96; variety 100 gives 0.99; cirrus 0 gives 0.89 and cirrus 100 gives 1.08.
+* **Time of day** (Enscape's `i` key, render view focused; frames after 10, 16, 22, 28 presses): mean luminance falls to 0.952, 0.900, 0.833, 0.775 of the start, and the shadow turns (every frame changed). The first two attempts at this series were discarded because the view did not have key focus.
+* **Fog intensity 100** lowers the red and green means slightly (0.992, 0.997) and changes 10% of pixels; fog intensity 0 and fog height had no measurable effect here.
+* **Shadow sharpness** 0 and 100 change about 1% of pixels (soft/hard edges only).
+* **Render style and projection change the image completely:** style modes 1 to 5 give mean ratios 2.16, 1.6, 3.47, 0.96, 0.96; two-point projection 0.77; orthographic 9.45 (different view); outlines 100 gives 0.77; depth of field 50 and 100 change 4% of pixels.
+* Not held constant: some sweeps ran with the style/projection left at default by an explicit reset before each step; the first attempt at the style series was interrupted and repeated, so STYLE-4 was exported after a retry.
+
 ## Limits, stated plainly
 * No Enscape setting was varied beyond field of view and exposure: time of day, sky presets, materials (glass, emissive, roughness), lights, depth of field, effects, and resolution/quality are not yet measured. The digests list them (ranges and defaults) so case requests can target them.
 * Two passes, three frames per case; the second pass repeated the first exactly within the check, but it is one machine, one GPU and one sun position (Enscape's default).

@@ -179,6 +179,19 @@ def shadow(c, frames):
             "shadow_len_m_x": r((m[3] - m[2]) / m[0]), "shadow_len_m_y": r((m[5] - m[4]) / m[0])}
 
 
+def compare_to(dirp, base_id, frames):
+    """Global comparison of this frame against the baseline frame (same camera): linear-light statistics only."""
+    bf = load_frames(dirp, base_id, 1)[0]
+    a, b = to_linear(frames[0]), to_linear(bf)
+    la, lb = luma(a), luma(b)
+    d = np.abs(a - b).mean(axis=2)
+    scale = np.maximum(np.maximum(la, lb), 1e-4)
+    return {"mean_ratio_rgb": r(a.reshape(-1, 3).mean(axis=0) / np.maximum(b.reshape(-1, 3).mean(axis=0), 1e-9)), "mean_abs_diff": r(float(d.mean())),
+            "rms_diff": r(float(np.sqrt((d ** 2).mean()))), "frac_pixels_changed_over_1pct": r(float((d / scale > 0.01).mean())),
+            "luma_p05": r(float(np.percentile(la, 5))), "luma_p50": r(float(np.percentile(la, 50))), "luma_p95": r(float(np.percentile(la, 95))),
+            "baseline_luma_p50": r(float(np.percentile(lb, 50)))}
+
+
 FAMILY = {"albedo": tiles, "camera": wall, "sky": sky, "shadow": shadow}
 
 
@@ -194,7 +207,13 @@ def analyse(args):
             rec = {"id": c["id"], "build": args.build, "gpu": args.gpu, "frames": c["frames"], "decode": "exr-linear" if os.path.exists(os.path.join(args.frames, c["id"] + "_f1.exr")) else "srgb8"}
             try:
                 frames = load_frames(args.frames, c["id"], c["frames"])
-                rec["out"] = FAMILY[c["family"]](c, frames)
+                try:
+                    rec["out"] = FAMILY[c["family"]](c, frames)
+                except Exception as fe:
+                    rec["out"] = {"family_error": str(fe)[:60]}
+                if c.get("baseline"):
+                    rec["out"]["vs_baseline"] = compare_to(args.frames, c["baseline"], frames)
+                rec["out"]["image_mean_rgb"] = r(to_linear(frames[0]).reshape(-1, 3).mean(axis=0))
                 rec["ok"] = True
             except Exception as e:
                 rec["ok"] = False
