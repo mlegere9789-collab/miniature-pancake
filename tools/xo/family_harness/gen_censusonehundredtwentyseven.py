@@ -105,7 +105,7 @@ case("k_units", "negative zero", "c3", S(-0.0, "m", "mm"), want=S(-0.0))
 for lab, v, a_, b_ in [("unknown from", 1.0, "metre", "m"), ("unknown to", 1.0, "m", "metre"), ("both unknown", 1.0, "x", "y"), ("empty from", 1.0, "", "m"), ("empty to", 1.0, "m", ""),
                        ("length to area", 1.0, "m", "m2"), ("area to length", 1.0, "m2", "m"), ("force to stress", 1.0, "N", "Pa"), ("stress to force", 1.0, "Pa", "N"),
                        ("length to force", 1.0, "m", "N"), ("length to stress", 1.0, "m", "Pa"), ("area to stress", 1.0, "m2", "Pa"),
-                       ("upper case length", 1.0, "M", "m"), ("mixed case milli", 1.0, "Mm", "m"), ("upper case inch", 1.0, "IN", "m"), ("lower case newton", 1.0, "n", "N"),
+                       ("upper case length", 1.0, "M", "m"), ("mixed case milli", 1.0, "Mm", "m"), ("upper case inch", 1.0, "IN", "m"), ("lower case newton", 1.0, "n", "N"), ("bar is not declared", 1.0, "bar", "Pa"), ("nautical mile is not declared", 1.0, "nmi", "m"),
                        ("lower case pascal", 1.0, "pa", "Pa"), ("mega versus milli", 1.0, "MPA", "Pa"), ("tab padded", 1.0, "m\t", "m"), ("tab leading", 1.0, "\tm", "m"),
                        ("space padded", 1.0, "m ", "m"), ("space leading", 1.0, " m", "m"), ("carriage return", 1.0, "m\r", "m"), ("form feed", 1.0, "m", "\fm"),
                        ("line feed", 1.0, "m\n", "m"), ("nul inside", 1.0, "m\x00", "m"), ("nul only", 1.0, "\x00", "m"), ("no break space", 1.0, "m\xa0", "m"), ("vertical tab", 1.0, "m", "m\x0b"),
@@ -532,6 +532,10 @@ SPACES = [
     ("U shape", [(0, 0), (6, 0), (6, 5), (4, 5), (4, 2), (2, 2), (2, 5), (0, 5)], 3.0), ("collinear extra corner", [(0, 0), (2, 0), (4, 0), (4, 3), (0, 3)], 3.0), ("star-like concave", [(0, 0), (3, 1), (6, 0), (5, 3), (6, 6), (3, 5), (0, 6), (1, 3)], 2.0),
     ("tall thin", [(0, 0), (0.5, 0), (0.5, 100), (0, 100)], 3.0), ("large", [(-1e5, -1e5), (1e5, -1e5), (1e5, 1e5), (-1e5, 1e5)], 3.0), ("nonconvex at corner zero", [(0, 0), (2, 1), (4, 0), (4, 4), (0, 4)], 3.0),
     ("pentagon", [(0, 0), (4, 0), (5, 3), (2, 5), (-1, 3)], 3.0)]
+# a wedge whose non-adjacent edges have overlapping bounding boxes, do not touch, and whose lines cross the other edge: every start corner
+WEDGE = [(0, 0), (10, 10), (0, 6), (2, 4), (0, 3)]
+for k in range(len(WEDGE)):
+    SPACES.append(("thin wedge starting at corner %d" % k, WEDGE[k:] + WEDGE[:k], 3.0))
 for lab, pts, h in SPACES:
     r = space(pts, h)
     assert r is not None, lab
@@ -707,7 +711,7 @@ for lab, vals, sizes, op in [("sizes do not cover the values", [1.0, 2.0, 3.0], 
                              ("empty values and sizes", [], [], "total"), ("zero size", [1.0, 2.0], [0, 2], "total"), ("negative size", [1.0, 2.0, 3.0], [-1, 4], "total"), ("value not a number", [1.0, NAN], [2], "total"),
                              ("value infinite", [1.0, INF], [2], "maximum"), ("value minus infinite", [-INF, 1.0], [2], "minimum"), ("empty values with a size", [], [1], "total")]:
     case("k_agg", lab, "c5", S(op), S(*[float(v) for v in vals]), [str(s) for s in sizes], refuse=True)
-for op in ("Average", "AVERAGE", "mean", "sum", "Total", "max", "min", "Maximum", "Minimum", "", " total", "total ", "total\t", "average\r", "maximum\f", "minimum\n", "total\x00", "average\x00x", "\x1ftotal", "maximum\xa0", "minimum\x0b"):
+for op in ("Average", "AVERAGE", "mean", "median", "sum", "Total", "max", "min", "Maximum", "Minimum", "", " total", "total ", "total\t", "average\r", "maximum\f", "minimum\n", "total\x00", "average\x00x", "\x1ftotal", "maximum\xa0", "minimum\x0b"):
     case("k_agg", "word %r is refused" % op, "c5", S(op), S(1.0, 2.0), ["2"], refuse=True)
 
 # ------------------------------------------------------------------ rows

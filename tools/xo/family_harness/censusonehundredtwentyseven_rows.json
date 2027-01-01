@@ -18,7 +18,7 @@
     "text": "unknown, mixed-category, padded, differently cased, non-finite and overflowing inputs are refused"
    }
   ],
-  "corpus": "unit conversion table: 8 cases in k_unitnames, 905 cases in k_units",
+  "corpus": "unit conversion table: 8 cases in k_unitnames, 907 cases in k_units",
   "id": "D8-GH-TTTOOLBX-6811",
   "notes": "P2 census127 2026-12-31: narrowed to the clauses c1: declared unit names per category, exactly; c2: every ordered pair of names of one category converts by the exact rational factors; c3: same unit keeps the number and a there-and-back conversion restores it; c4: unknown, mixed-category, padded, differently cased, non-finite and overflowing inputs are refused; independent Python oracle in tools/xo/family_harness/gen_censusonehundredtwentyseven.py; remainder row D8-GH-SPLITB-9461.",
   "op": "UnitNames and ConvertUnit",
@@ -360,7 +360,7 @@
     "text": "coordinate and height limits"
    }
   ],
-  "corpus": "space boundaries: 908 cases in k_space",
+  "corpus": "space boundaries: 943 cases in k_space",
   "id": "D8-GH-VISARQ-8209",
   "notes": "P2 census127 2026-12-31: narrowed to the clauses c1: area, perimeter and volume of simple boundaries; c2: the result does not depend on the direction or the starting corner; c3: crossing, touching, repeated, folded, degenerate and non-finite boundaries and bad heights are refused; c4: coordinate and height limits; independent Python oracle in tools/xo/family_harness/gen_censusonehundredtwentyseven.py; remainder row D8-GH-SPLITB-9471.",
   "op": "SpaceOf",
@@ -492,7 +492,7 @@
     "text": "sizes that do not cover the values, non-finite values and other words are refused"
    }
   ],
-  "corpus": "aggregation cases: 1 cases in k_aggwords, 67 cases in k_agg",
+  "corpus": "aggregation cases: 1 cases in k_aggwords, 68 cases in k_agg",
   "id": "D8-GH-LADYBUG-5008",
   "notes": "P2 census127 2026-12-31: narrowed to the clauses c1: declared aggregation words, exactly; c2: daily groups of 24 over a year of hourly numbers; c3: monthly groups of a non-leap year; c4: custom group sizes and degenerate groups; c5: sizes that do not cover the values, non-finite values and other words are refused; independent Python oracle in tools/xo/family_harness/gen_censusonehundredtwentyseven.py; remainder row D8-GH-SPLITB-9475.",
   "op": "AggregateWords and AggregateGroups",
