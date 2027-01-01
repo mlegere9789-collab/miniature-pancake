@@ -559,34 +559,34 @@ D8_EXTRA_TEST(FamCensusOneHundredThirtySevenTransformAffectOnlyParents) {
   fam_censusonehundredthirtyseven::CheckUndoRedo("D8-BLENDER-CENSUS-1838");
 }
 
-D8_EXTRA_TEST(FamCensusOneHundredThirtySevenTransformMirrorVertexGroups) {
-  // clause: D8-BLENDER-CENSUS-1843 c1
-  fam_censusonehundredthirtyseven::CheckDeclared("D8-BLENDER-CENSUS-1843");
-  // clause: D8-BLENDER-CENSUS-1843 c2
-  fam_censusonehundredthirtyseven::CheckAccepts("D8-BLENDER-CENSUS-1843");
-  // clause: D8-BLENDER-CENSUS-1843 c3
-  fam_censusonehundredthirtyseven::CheckRefuses("D8-BLENDER-CENSUS-1843");
-  // clause: D8-BLENDER-CENSUS-1843 c4
-  fam_censusonehundredthirtyseven::CheckSaveReload("D8-BLENDER-CENSUS-1843");
-  // clause: D8-BLENDER-CENSUS-1843 c5
-  fam_censusonehundredthirtyseven::CheckLoad("D8-BLENDER-CENSUS-1843");
-  // clause: D8-BLENDER-CENSUS-1843 c6
-  fam_censusonehundredthirtyseven::CheckUndoRedo("D8-BLENDER-CENSUS-1843");
+D8_EXTRA_TEST(FamCensusOneHundredThirtySevenImageUdimTileCount) {
+  // clause: D8-BLENDER-CENSUS-2042 c1
+  fam_censusonehundredthirtyseven::CheckDeclared("D8-BLENDER-CENSUS-2042");
+  // clause: D8-BLENDER-CENSUS-2042 c2
+  fam_censusonehundredthirtyseven::CheckAccepts("D8-BLENDER-CENSUS-2042");
+  // clause: D8-BLENDER-CENSUS-2042 c3
+  fam_censusonehundredthirtyseven::CheckRefuses("D8-BLENDER-CENSUS-2042");
+  // clause: D8-BLENDER-CENSUS-2042 c4
+  fam_censusonehundredthirtyseven::CheckSaveReload("D8-BLENDER-CENSUS-2042");
+  // clause: D8-BLENDER-CENSUS-2042 c5
+  fam_censusonehundredthirtyseven::CheckLoad("D8-BLENDER-CENSUS-2042");
+  // clause: D8-BLENDER-CENSUS-2042 c6
+  fam_censusonehundredthirtyseven::CheckUndoRedo("D8-BLENDER-CENSUS-2042");
 }
 
-D8_EXTRA_TEST(FamCensusOneHundredThirtySevenTransformSelectionStickyMode) {
-  // clause: D8-BLENDER-CENSUS-1849 c1
-  fam_censusonehundredthirtyseven::CheckDeclared("D8-BLENDER-CENSUS-1849");
-  // clause: D8-BLENDER-CENSUS-1849 c2
-  fam_censusonehundredthirtyseven::CheckAccepts("D8-BLENDER-CENSUS-1849");
-  // clause: D8-BLENDER-CENSUS-1849 c3
-  fam_censusonehundredthirtyseven::CheckRefuses("D8-BLENDER-CENSUS-1849");
-  // clause: D8-BLENDER-CENSUS-1849 c4
-  fam_censusonehundredthirtyseven::CheckSaveReload("D8-BLENDER-CENSUS-1849");
-  // clause: D8-BLENDER-CENSUS-1849 c5
-  fam_censusonehundredthirtyseven::CheckLoad("D8-BLENDER-CENSUS-1849");
-  // clause: D8-BLENDER-CENSUS-1849 c6
-  fam_censusonehundredthirtyseven::CheckUndoRedo("D8-BLENDER-CENSUS-1849");
+D8_EXTRA_TEST(FamCensusOneHundredThirtySevenImageColourSpaceName) {
+  // clause: D8-BLENDER-CENSUS-2044 c1
+  fam_censusonehundredthirtyseven::CheckDeclared("D8-BLENDER-CENSUS-2044");
+  // clause: D8-BLENDER-CENSUS-2044 c2
+  fam_censusonehundredthirtyseven::CheckAccepts("D8-BLENDER-CENSUS-2044");
+  // clause: D8-BLENDER-CENSUS-2044 c3
+  fam_censusonehundredthirtyseven::CheckRefuses("D8-BLENDER-CENSUS-2044");
+  // clause: D8-BLENDER-CENSUS-2044 c4
+  fam_censusonehundredthirtyseven::CheckSaveReload("D8-BLENDER-CENSUS-2044");
+  // clause: D8-BLENDER-CENSUS-2044 c5
+  fam_censusonehundredthirtyseven::CheckLoad("D8-BLENDER-CENSUS-2044");
+  // clause: D8-BLENDER-CENSUS-2044 c6
+  fam_censusonehundredthirtyseven::CheckUndoRedo("D8-BLENDER-CENSUS-2044");
 }
 
 D8_EXTRA_TEST(FamCensusOneHundredThirtySevenSculptStrokeSmoothFactor) {
