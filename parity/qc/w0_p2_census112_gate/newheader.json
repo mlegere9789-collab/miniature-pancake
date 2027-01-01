@@ -45,13 +45,13 @@
  "files": [
   "dino8-kernel/include/dino8/kernel/cad2d_censusonehundredtwelve.h"
  ],
- "commit": "77994a3f2b399ac58a9cccdef0a0add5a2ff4449",
- "seed": "8113",
+ "commit": "8bcfaeadd4f01ef5ab0446489f37039500fcfffc",
+ "seed": "5531",
  "executed_line_count": 64,
  "candidate_mutants": 69,
  "baseline": {
   "extra::FamCensusOneHundredTwelveMtextParagraphCode": {
-   "seconds": 0.05,
+   "seconds": 0.04,
    "checks_ok": 70,
    "status": "survived",
    "first_fail": null,
@@ -71,7 +71,7 @@
    "ok_hash": "54ba9231d62b18af"
   },
   "extra::FamCensusOneHundredTwelveMtextOverlineCode": {
-   "seconds": 0.05,
+   "seconds": 0.04,
    "checks_ok": 49,
    "status": "survived",
    "first_fail": null,
@@ -102,53 +102,53 @@
   },
   "extra::FamCensusOneHundredTwelveMtextHeightCode": {
    "seconds": 0.04,
-   "checks_ok": 81,
+   "checks_ok": 100,
    "status": "survived",
    "first_fail": null,
    "matched_tests": [
     "extra::FamCensusOneHundredTwelveMtextHeightCode"
    ],
-   "ok_hash": "cce365d1fe98f83c"
+   "ok_hash": "5277a2316d8465cc"
   },
   "extra::FamCensusOneHundredTwelveMtextWidthCode": {
-   "seconds": 0.06,
-   "checks_ok": 81,
+   "seconds": 0.04,
+   "checks_ok": 119,
    "status": "survived",
    "first_fail": null,
    "matched_tests": [
     "extra::FamCensusOneHundredTwelveMtextWidthCode"
    ],
-   "ok_hash": "8ec1c4d5057a968a"
+   "ok_hash": "e50a47fac18c81ea"
   },
   "extra::FamCensusOneHundredTwelveMtextTrackingCode": {
-   "seconds": 0.06,
-   "checks_ok": 65,
+   "seconds": 0.04,
+   "checks_ok": 84,
    "status": "survived",
    "first_fail": null,
    "matched_tests": [
     "extra::FamCensusOneHundredTwelveMtextTrackingCode"
    ],
-   "ok_hash": "6d5156edc5b847e0"
+   "ok_hash": "8ead027965b54a11"
   },
   "extra::FamCensusOneHundredTwelveMtextAlignCode": {
    "seconds": 0.04,
-   "checks_ok": 55,
+   "checks_ok": 63,
    "status": "survived",
    "first_fail": null,
    "matched_tests": [
     "extra::FamCensusOneHundredTwelveMtextAlignCode"
    ],
-   "ok_hash": "973613c9eef21d4f"
+   "ok_hash": "0e56a3bdb45a81e1"
   },
   "extra::FamCensusOneHundredTwelveMtextColourCode": {
    "seconds": 0.04,
-   "checks_ok": 77,
+   "checks_ok": 93,
    "status": "survived",
    "first_fail": null,
    "matched_tests": [
     "extra::FamCensusOneHundredTwelveMtextColourCode"
    ],
-   "ok_hash": "d9d3857d5921e3f6"
+   "ok_hash": "b3c81141229c319a"
   },
   "extra::FamCensusOneHundredTwelveUnicodeEscape": {
    "seconds": 0.04,
@@ -158,7 +158,7 @@
    "matched_tests": [
     "extra::FamCensusOneHundredTwelveUnicodeEscape"
    ],
-   "ok_hash": "4e6e1a2eb0464964"
+   "ok_hash": "6b146447ed97115e"
   },
   "extra::FamCensusOneHundredTwelvePercentDegree": {
    "seconds": 0.04,
@@ -168,7 +168,7 @@
    "matched_tests": [
     "extra::FamCensusOneHundredTwelvePercentDegree"
    ],
-   "ok_hash": "dafb286e080d7990"
+   "ok_hash": "eef7e681087bef58"
   },
   "extra::FamCensusOneHundredTwelvePercentPlusMinus": {
    "seconds": 0.04,
@@ -178,7 +178,7 @@
    "matched_tests": [
     "extra::FamCensusOneHundredTwelvePercentPlusMinus"
    ],
-   "ok_hash": "79a8a200217bca8e"
+   "ok_hash": "739528075b0dbd4e"
   },
   "extra::FamCensusOneHundredTwelvePercentDiameter": {
    "seconds": 0.04,
@@ -188,17 +188,17 @@
    "matched_tests": [
     "extra::FamCensusOneHundredTwelvePercentDiameter"
    ],
-   "ok_hash": "1c710e61eb069698"
+   "ok_hash": "1b1c62ede7b34439"
   },
   "extra::FamCensusOneHundredTwelvePercentOverline": {
-   "seconds": 0.03,
+   "seconds": 0.04,
    "checks_ok": 29,
    "status": "survived",
    "first_fail": null,
    "matched_tests": [
     "extra::FamCensusOneHundredTwelvePercentOverline"
    ],
-   "ok_hash": "58665420dfa1e5aa"
+   "ok_hash": "2fbfc65bba24c895"
   },
   "extra::FamCensusOneHundredTwelvePercentUnderline": {
    "seconds": 0.04,
@@ -208,7 +208,7 @@
    "matched_tests": [
     "extra::FamCensusOneHundredTwelvePercentUnderline"
    ],
-   "ok_hash": "d92f6910c40d28a0"
+   "ok_hash": "9cffe4f09dcf4cc0"
   },
   "extra::FamCensusOneHundredTwelveLinetypeBorder": {
    "seconds": 0.05,
@@ -220,50 +220,50 @@
     "extra::FamCensusOneHundredTwelveLinetypeBorder2",
     "extra::FamCensusOneHundredTwelveLinetypeBorderx2"
    ],
-   "ok_hash": "3c6ab6a7144ac338"
+   "ok_hash": "4ebe27c99f0e1493"
   },
   "extra::FamCensusOneHundredTwelveLinetypeBorder2": {
-   "seconds": 0.05,
+   "seconds": 0.04,
    "checks_ok": 3108,
    "status": "survived",
    "first_fail": null,
    "matched_tests": [
     "extra::FamCensusOneHundredTwelveLinetypeBorder2"
    ],
-   "ok_hash": "017ca6b770a3f495"
+   "ok_hash": "b9b741992adf71d7"
   },
   "extra::FamCensusOneHundredTwelveLinetypeBorderx2": {
-   "seconds": 0.08,
+   "seconds": 0.04,
    "checks_ok": 1434,
    "status": "survived",
    "first_fail": null,
    "matched_tests": [
     "extra::FamCensusOneHundredTwelveLinetypeBorderx2"
    ],
-   "ok_hash": "5f48cf02c61bb299"
+   "ok_hash": "8d6a389979ab4569"
   },
   "extra::FamCensusOneHundredTwelveLinetypeCenter2": {
-   "seconds": 0.08,
+   "seconds": 0.04,
    "checks_ok": 2127,
    "status": "survived",
    "first_fail": null,
    "matched_tests": [
     "extra::FamCensusOneHundredTwelveLinetypeCenter2"
    ],
-   "ok_hash": "89440e9ea7398024"
+   "ok_hash": "7b6c5190329bda2a"
   },
   "extra::FamCensusOneHundredTwelveLinetypeCenterx2": {
-   "seconds": 0.06,
+   "seconds": 0.04,
    "checks_ok": 1155,
    "status": "survived",
    "first_fail": null,
    "matched_tests": [
     "extra::FamCensusOneHundredTwelveLinetypeCenterx2"
    ],
-   "ok_hash": "2fd480fbff481689"
+   "ok_hash": "525ebfe4a76fc772"
   },
   "extra::FamCensusOneHundredTwelveLinetypeDashdot": {
-   "seconds": 0.06,
+   "seconds": 0.05,
    "checks_ok": 7062,
    "status": "survived",
    "first_fail": null,
@@ -272,27 +272,27 @@
     "extra::FamCensusOneHundredTwelveLinetypeDashdot2",
     "extra::FamCensusOneHundredTwelveLinetypeDashdotx2"
    ],
-   "ok_hash": "74fb8f48616207dc"
+   "ok_hash": "e3a04659809433a4"
   },
   "extra::FamCensusOneHundredTwelveLinetypeDashdot2": {
-   "seconds": 0.08,
+   "seconds": 0.05,
    "checks_ok": 3429,
    "status": "survived",
    "first_fail": null,
    "matched_tests": [
     "extra::FamCensusOneHundredTwelveLinetypeDashdot2"
    ],
-   "ok_hash": "15ea1dc97b08aa2a"
+   "ok_hash": "cd7462ae81dd5fc4"
   },
   "extra::FamCensusOneHundredTwelveLinetypeDashdotx2": {
-   "seconds": 0.06,
+   "seconds": 0.04,
    "checks_ok": 1491,
    "status": "survived",
    "first_fail": null,
    "matched_tests": [
     "extra::FamCensusOneHundredTwelveLinetypeDashdotx2"
    ],
-   "ok_hash": "2dcc9116da196de1"
+   "ok_hash": "353e2bb6a7e28c29"
   },
   "extra::FamCensusOneHundredTwelveLinetypeDashed": {
    "seconds": 0.05,
@@ -304,17 +304,17 @@
     "extra::FamCensusOneHundredTwelveLinetypeDashed2",
     "extra::FamCensusOneHundredTwelveLinetypeDashedx2"
    ],
-   "ok_hash": "bac8541f66764ceb"
+   "ok_hash": "60778b47148f9d56"
   },
   "extra::FamCensusOneHundredTwelveLinetypeDashed2": {
-   "seconds": 0.05,
+   "seconds": 0.04,
    "checks_ok": 2541,
    "status": "survived",
    "first_fail": null,
    "matched_tests": [
     "extra::FamCensusOneHundredTwelveLinetypeDashed2"
    ],
-   "ok_hash": "0897693c24ffed54"
+   "ok_hash": "bbbc5a9db578f18a"
   },
   "extra::FamCensusOneHundredTwelveLinetypeDashedx2": {
    "seconds": 0.04,
@@ -324,27 +324,27 @@
    "matched_tests": [
     "extra::FamCensusOneHundredTwelveLinetypeDashedx2"
    ],
-   "ok_hash": "d090cf065c6c6ef4"
+   "ok_hash": "c9d9cd3c181ed363"
   },
   "extra::FamCensusOneHundredTwelveLinetypeDivide2": {
-   "seconds": 0.07,
+   "seconds": 0.05,
    "checks_ok": 3981,
    "status": "survived",
    "first_fail": null,
    "matched_tests": [
     "extra::FamCensusOneHundredTwelveLinetypeDivide2"
    ],
-   "ok_hash": "15b21b2ff5372462"
+   "ok_hash": "5f32261986aad688"
   },
   "extra::FamCensusOneHundredTwelveLinetypeDividex2": {
-   "seconds": 0.05,
+   "seconds": 0.04,
    "checks_ok": 1650,
    "status": "survived",
    "first_fail": null,
    "matched_tests": [
     "extra::FamCensusOneHundredTwelveLinetypeDividex2"
    ],
-   "ok_hash": "9c2c19db52909bc8"
+   "ok_hash": "6a8caeb3efacbb6a"
   },
   "extra::FamCensusOneHundredTwelveLinetypeDot": {
    "seconds": 0.06,
@@ -356,7 +356,7 @@
     "extra::FamCensusOneHundredTwelveLinetypeDot2",
     "extra::FamCensusOneHundredTwelveLinetypeDotx2"
    ],
-   "ok_hash": "43e0ed49d9ffaf20"
+   "ok_hash": "8a8db69dfe6261d8"
   },
   "extra::FamCensusOneHundredTwelveLinetypeDot2": {
    "seconds": 0.05,
@@ -366,17 +366,17 @@
    "matched_tests": [
     "extra::FamCensusOneHundredTwelveLinetypeDot2"
    ],
-   "ok_hash": "dbb66ff3bbc49532"
+   "ok_hash": "5c9f520d5d1cf6ab"
   },
   "extra::FamCensusOneHundredTwelveLinetypeDotx2": {
-   "seconds": 0.05,
+   "seconds": 0.04,
    "checks_ok": 1902,
    "status": "survived",
    "first_fail": null,
    "matched_tests": [
     "extra::FamCensusOneHundredTwelveLinetypeDotx2"
    ],
-   "ok_hash": "8f52e84800826ee9"
+   "ok_hash": "78c151ef24fe7f43"
   },
   "extra::FamCensusOneHundredTwelveLinetypeHidden": {
    "seconds": 0.06,
@@ -388,7 +388,7 @@
     "extra::FamCensusOneHundredTwelveLinetypeHidden2",
     "extra::FamCensusOneHundredTwelveLinetypeHiddenx2"
    ],
-   "ok_hash": "642c8964a79dcc54"
+   "ok_hash": "cc2d505fa094bf9f"
   },
   "extra::FamCensusOneHundredTwelveLinetypeHidden2": {
    "seconds": 0.05,
@@ -398,17 +398,17 @@
    "matched_tests": [
     "extra::FamCensusOneHundredTwelveLinetypeHidden2"
    ],
-   "ok_hash": "d6a48ac0cc532800"
+   "ok_hash": "a36f306ec7be99c7"
   },
   "extra::FamCensusOneHundredTwelveLinetypeHiddenx2": {
-   "seconds": 0.06,
+   "seconds": 0.04,
    "checks_ok": 1680,
    "status": "survived",
    "first_fail": null,
    "matched_tests": [
     "extra::FamCensusOneHundredTwelveLinetypeHiddenx2"
    ],
-   "ok_hash": "f8862c9dfc94d51c"
+   "ok_hash": "153369db24d06aaa"
   },
   "extra::FamCensusOneHundredTwelveLinetypePhantom": {
    "seconds": 0.05,
@@ -420,7 +420,7 @@
     "extra::FamCensusOneHundredTwelveLinetypePhantom2",
     "extra::FamCensusOneHundredTwelveLinetypePhantomx2"
    ],
-   "ok_hash": "d39d078effd5010b"
+   "ok_hash": "be6ef8e19be31f58"
   },
   "extra::FamCensusOneHundredTwelveLinetypePhantom2": {
    "seconds": 0.04,
@@ -430,7 +430,7 @@
    "matched_tests": [
     "extra::FamCensusOneHundredTwelveLinetypePhantom2"
    ],
-   "ok_hash": "5cc774c2b4fc088a"
+   "ok_hash": "f42a7bd3923f35e3"
   },
   "extra::FamCensusOneHundredTwelveLinetypePhantomx2": {
    "seconds": 0.04,
@@ -440,7 +440,7 @@
    "matched_tests": [
     "extra::FamCensusOneHundredTwelveLinetypePhantomx2"
    ],
-   "ok_hash": "a7561a8b4ab5f010"
+   "ok_hash": "cc78dcc4ca9d4d7d"
   }
  },
  "mutants_tried": 69,
@@ -471,7 +471,7 @@
    "operator": "bool-literal",
    "desc": "false -> true",
    "tag": "check",
-   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1040 [c1 #596 pctruns] runs of \"a%%ob\": differs at byte 9 (got size 27, want size 27; got 0x31, want 0x30)",
+   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1040 [c1 #696 pctruns] runs of \"a%%ob\": differs at byte 9 (got size 27, want size 27; got 0x31, want 0x30)",
    "killed_by": "extra::FamCensusOneHundredTwelvePercentOverline"
   },
   {
@@ -483,7 +483,7 @@
    "operator": "bool-literal",
    "desc": "false -> true",
    "tag": "check",
-   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1040 [c1 #596 pctruns] runs of \"a%%ob\": differs at byte 12 (got size 27, want size 27; got 0x31, want 0x30)",
+   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1040 [c1 #696 pctruns] runs of \"a%%ob\": differs at byte 12 (got size 27, want size 27; got 0x31, want 0x30)",
    "killed_by": "extra::FamCensusOneHundredTwelvePercentOverline"
   },
   {
@@ -495,7 +495,7 @@
    "operator": "negation",
    "desc": "if (cond) -> if (!(cond))",
    "tag": "check",
-   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1040 [c1 #595 pctruns] runs of \"%%o\": differs at byte 0 (got size 25, want size 0; got 0x73, want 0x00)",
+   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1040 [c1 #695 pctruns] runs of \"%%o\": differs at byte 0 (got size 25, want size 0; got 0x73, want 0x00)",
    "killed_by": "extra::FamCensusOneHundredTwelvePercentOverline"
   },
   {
@@ -507,43 +507,7 @@
    "operator": "delete-statement",
    "desc": "delete statement",
    "tag": "check",
-   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1040 [c1 #596 pctruns] runs of \"a%%ob\": differs at byte 19 (got size 28, want size 27; got 0x61, want 0x62)",
-   "killed_by": "extra::FamCensusOneHundredTwelvePercentOverline"
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/cad2d_censusonehundredtwelve.h",
-   "line": 36,
-   "function": "dino8::kernel::cad2d::censusonehundredtwelve::ExpandPercentRuns(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)::{lambda()#1}::operator()() const",
-   "original": "    if (!out.empty() && out.back().overline == over && out.back().underline == under) out.back().text += t;",
-   "mutated": "    if (!(!out.empty() && out.back().overline == over && out.back().underline == under)) out.back().text += t;",
-   "operator": "negation",
-   "desc": "if (cond) -> if (!(cond))",
-   "tag": "crash",
-   "first_failing_check": "terminated by signal 11",
-   "killed_by": "extra::FamCensusOneHundredTwelvePercentOverline"
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/cad2d_censusonehundredtwelve.h",
-   "line": 36,
-   "function": "dino8::kernel::cad2d::censusonehundredtwelve::ExpandPercentRuns(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)::{lambda()#1}::operator()() const",
-   "original": "    if (!out.empty() && out.back().overline == over && out.back().underline == under) out.back().text += t;",
-   "mutated": "    if (!out.empty() && out.back().overline != over && out.back().underline == under) out.back().text += t;",
-   "operator": "relational",
-   "desc": "== -> !=",
-   "tag": "check",
-   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1040 [c1 #596 pctruns] runs of \"a%%ob\": differs at byte 6 (got size 14, want size 27; got 0x62, want 0x22)",
-   "killed_by": "extra::FamCensusOneHundredTwelvePercentOverline"
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/cad2d_censusonehundredtwelve.h",
-   "line": 36,
-   "function": "dino8::kernel::cad2d::censusonehundredtwelve::ExpandPercentRuns(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)::{lambda()#1}::operator()() const",
-   "original": "    if (!out.empty() && out.back().overline == over && out.back().underline == under) out.back().text += t;",
-   "mutated": "    if (!out.empty() || out.back().overline == over && out.back().underline == under) out.back().text += t;",
-   "operator": "logical",
-   "desc": "&& -> ||",
-   "tag": "crash",
-   "first_failing_check": "terminated by signal 11",
+   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1040 [c1 #696 pctruns] runs of \"a%%ob\": differs at byte 19 (got size 28, want size 27; got 0x61, want 0x62)",
    "killed_by": "extra::FamCensusOneHundredTwelvePercentOverline"
   },
   {
@@ -555,7 +519,19 @@
    "operator": "relational",
    "desc": "== -> !=",
    "tag": "check",
-   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1040 [c3 #614 pctruns] runs of \"%%oa%%ub\": differs at byte 6 (got size 14, want size 27; got 0x62, want 0x22)",
+   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1040 [c3 #714 pctruns] runs of \"%%oa%%ub\": differs at byte 6 (got size 14, want size 27; got 0x62, want 0x22)",
+   "killed_by": "extra::FamCensusOneHundredTwelvePercentOverline"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_censusonehundredtwelve.h",
+   "line": 36,
+   "function": "dino8::kernel::cad2d::censusonehundredtwelve::ExpandPercentRuns(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)::{lambda()#1}::operator()() const",
+   "original": "    if (!out.empty() && out.back().overline == over && out.back().underline == under) out.back().text += t;",
+   "mutated": "    if (!out.empty() && out.back().overline == over || out.back().underline == under) out.back().text += t;",
+   "operator": "logical",
+   "desc": "&& -> ||",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
    "killed_by": "extra::FamCensusOneHundredTwelvePercentOverline"
   },
   {
@@ -575,7 +551,31 @@
    "line": 36,
    "function": "dino8::kernel::cad2d::censusonehundredtwelve::ExpandPercentRuns(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)::{lambda()#1}::operator()() const",
    "original": "    if (!out.empty() && out.back().overline == over && out.back().underline == under) out.back().text += t;",
-   "mutated": "    if (!out.empty() && out.back().overline == over || out.back().underline == under) out.back().text += t;",
+   "mutated": "    if (!out.empty() && out.back().overline != over && out.back().underline == under) out.back().text += t;",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1040 [c1 #696 pctruns] runs of \"a%%ob\": differs at byte 6 (got size 14, want size 27; got 0x62, want 0x22)",
+   "killed_by": "extra::FamCensusOneHundredTwelvePercentOverline"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_censusonehundredtwelve.h",
+   "line": 36,
+   "function": "dino8::kernel::cad2d::censusonehundredtwelve::ExpandPercentRuns(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)::{lambda()#1}::operator()() const",
+   "original": "    if (!out.empty() && out.back().overline == over && out.back().underline == under) out.back().text += t;",
+   "mutated": "    if (!(!out.empty() && out.back().overline == over && out.back().underline == under)) out.back().text += t;",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "killed_by": "extra::FamCensusOneHundredTwelvePercentOverline"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_censusonehundredtwelve.h",
+   "line": 36,
+   "function": "dino8::kernel::cad2d::censusonehundredtwelve::ExpandPercentRuns(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)::{lambda()#1}::operator()() const",
+   "original": "    if (!out.empty() && out.back().overline == over && out.back().underline == under) out.back().text += t;",
+   "mutated": "    if (!out.empty() || out.back().overline == over && out.back().underline == under) out.back().text += t;",
    "operator": "logical",
    "desc": "&& -> ||",
    "tag": "crash",
@@ -591,7 +591,7 @@
    "operator": "literal-int",
    "desc": "0 -> 1",
    "tag": "check",
-   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1040 [c1 #595 pctruns] runs of \"%%o\": differs at byte 0 (got size 14, want size 0; got 0x73, want 0x00)",
+   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1040 [c1 #695 pctruns] runs of \"%%o\": differs at byte 0 (got size 14, want size 0; got 0x73, want 0x00)",
    "killed_by": "extra::FamCensusOneHundredTwelvePercentOverline"
   },
   {
@@ -603,19 +603,7 @@
    "operator": "loop-bound",
    "desc": "loop bound: last iteration dropped (i + 1 < n)",
    "tag": "check",
-   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1040 [c1 #596 pctruns] runs of \"a%%ob\": differs at byte 13 (got size 13, want size 27; got 0x00, want 0x0A)",
-   "killed_by": "extra::FamCensusOneHundredTwelvePercentOverline"
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/cad2d_censusonehundredtwelve.h",
-   "line": 40,
-   "function": "dino8::kernel::cad2d::censusonehundredtwelve::ExpandPercentRuns(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
-   "original": "  while (i < in.size()) {",
-   "mutated": "  while (i > in.size()) {",
-   "operator": "relational",
-   "desc": "< -> >",
-   "tag": "check",
-   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1040 [c1 #596 pctruns] runs of \"a%%ob\": differs at byte 0 (got size 0, want size 27; got 0x00, want 0x73)",
+   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1040 [c1 #696 pctruns] runs of \"a%%ob\": differs at byte 13 (got size 13, want size 27; got 0x00, want 0x0A)",
    "killed_by": "extra::FamCensusOneHundredTwelvePercentOverline"
   },
   {
@@ -627,67 +615,19 @@
    "operator": "relational",
    "desc": "< -> <=",
    "tag": "check",
-   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1040 [c1 #595 pctruns] runs of \"%%o\": differs at byte 0 (got size 16, want size 0; got 0x73, want 0x00)",
+   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1040 [c1 #695 pctruns] runs of \"%%o\": differs at byte 0 (got size 16, want size 0; got 0x73, want 0x00)",
    "killed_by": "extra::FamCensusOneHundredTwelvePercentOverline"
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_censusonehundredtwelve.h",
-   "line": 41,
+   "line": 40,
    "function": "dino8::kernel::cad2d::censusonehundredtwelve::ExpandPercentRuns(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
-   "original": "    if (in[i] == '%' && in[i + 1] == '%') {",
-   "mutated": "    if (in[i] == '%' && in[i - 1] == '%') {",
-   "operator": "arith",
-   "desc": "+ -> -",
-   "tag": "check",
-   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1040 [c1 #595 pctruns] runs of \"%%o\": differs at byte 0 (got size 15, want size 0; got 0x73, want 0x00)",
-   "killed_by": "extra::FamCensusOneHundredTwelvePercentOverline"
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/cad2d_censusonehundredtwelve.h",
-   "line": 41,
-   "function": "dino8::kernel::cad2d::censusonehundredtwelve::ExpandPercentRuns(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
-   "original": "    if (in[i] == '%' && in[i + 1] == '%') {",
-   "mutated": "    if (in[i] != '%' && in[i + 1] == '%') {",
+   "original": "  while (i < in.size()) {",
+   "mutated": "  while (i > in.size()) {",
    "operator": "relational",
-   "desc": "== -> !=",
+   "desc": "< -> >",
    "tag": "check",
-   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1040 [c1 #595 pctruns] runs of \"%%o\": differs at byte 0 (got size 15, want size 0; got 0x73, want 0x00)",
-   "killed_by": "extra::FamCensusOneHundredTwelvePercentOverline"
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/cad2d_censusonehundredtwelve.h",
-   "line": 41,
-   "function": "dino8::kernel::cad2d::censusonehundredtwelve::ExpandPercentRuns(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
-   "original": "    if (in[i] == '%' && in[i + 1] == '%') {",
-   "mutated": "    if (in[i] == '%' && in[i + -1] == '%') {",
-   "operator": "unary-minus",
-   "desc": "insert unary minus before 1",
-   "tag": "check",
-   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1040 [c1 #595 pctruns] runs of \"%%o\": differs at byte 0 (got size 15, want size 0; got 0x73, want 0x00)",
-   "killed_by": "extra::FamCensusOneHundredTwelvePercentOverline"
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/cad2d_censusonehundredtwelve.h",
-   "line": 41,
-   "function": "dino8::kernel::cad2d::censusonehundredtwelve::ExpandPercentRuns(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
-   "original": "    if (in[i] == '%' && in[i + 1] == '%') {",
-   "mutated": "    if (in[i] == '%' && in[i + 0] == '%') {",
-   "operator": "literal-int",
-   "desc": "1 -> 0",
-   "tag": "check",
-   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1040 [c2 #612 pctruns] runs of \"%xoa\": differs at byte 5 (got size 13, want size 16; got 0x61, want 0x25)",
-   "killed_by": "extra::FamCensusOneHundredTwelvePercentOverline"
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/cad2d_censusonehundredtwelve.h",
-   "line": 41,
-   "function": "dino8::kernel::cad2d::censusonehundredtwelve::ExpandPercentRuns(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
-   "original": "    if (in[i] == '%' && in[i + 1] == '%') {",
-   "mutated": "    if (!(in[i] == '%' && in[i + 1] == '%')) {",
-   "operator": "negation",
-   "desc": "if (cond) -> if (!(cond))",
-   "tag": "check",
-   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1040 [c1 #595 pctruns] runs of \"%%o\": differs at byte 0 (got size 15, want size 0; got 0x73, want 0x00)",
+   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1040 [c1 #696 pctruns] runs of \"a%%ob\": differs at byte 0 (got size 0, want size 27; got 0x00, want 0x73)",
    "killed_by": "extra::FamCensusOneHundredTwelvePercentOverline"
   },
   {
@@ -699,7 +639,19 @@
    "operator": "logical",
    "desc": "&& -> ||",
    "tag": "check",
-   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1040 [c2 #611 pctruns] runs of \"% %oa\": differs at byte 6 (got size 27, want size 17; got 0x22, want 0x20)",
+   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1040 [c2 #711 pctruns] runs of \"% %oa\": differs at byte 6 (got size 27, want size 17; got 0x22, want 0x20)",
+   "killed_by": "extra::FamCensusOneHundredTwelvePercentOverline"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_censusonehundredtwelve.h",
+   "line": 41,
+   "function": "dino8::kernel::cad2d::censusonehundredtwelve::ExpandPercentRuns(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "    if (in[i] == '%' && in[i + 1] == '%') {",
+   "mutated": "    if (in[i] == '%' && in[i + 0] == '%') {",
+   "operator": "literal-int",
+   "desc": "1 -> 0",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1040 [c2 #712 pctruns] runs of \"%xoa\": differs at byte 5 (got size 13, want size 16; got 0x61, want 0x25)",
    "killed_by": "extra::FamCensusOneHundredTwelvePercentOverline"
   },
   {
@@ -711,7 +663,43 @@
    "operator": "relational",
    "desc": "== -> !=",
    "tag": "check",
-   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1040 [c1 #595 pctruns] runs of \"%%o\": differs at byte 0 (got size 15, want size 0; got 0x73, want 0x00)",
+   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1040 [c1 #695 pctruns] runs of \"%%o\": differs at byte 0 (got size 15, want size 0; got 0x73, want 0x00)",
+   "killed_by": "extra::FamCensusOneHundredTwelvePercentOverline"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_censusonehundredtwelve.h",
+   "line": 41,
+   "function": "dino8::kernel::cad2d::censusonehundredtwelve::ExpandPercentRuns(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "    if (in[i] == '%' && in[i + 1] == '%') {",
+   "mutated": "    if (in[i] == '%' && in[i - 1] == '%') {",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1040 [c1 #695 pctruns] runs of \"%%o\": differs at byte 0 (got size 15, want size 0; got 0x73, want 0x00)",
+   "killed_by": "extra::FamCensusOneHundredTwelvePercentOverline"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_censusonehundredtwelve.h",
+   "line": 41,
+   "function": "dino8::kernel::cad2d::censusonehundredtwelve::ExpandPercentRuns(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "    if (in[i] == '%' && in[i + 1] == '%') {",
+   "mutated": "    if (!(in[i] == '%' && in[i + 1] == '%')) {",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1040 [c1 #695 pctruns] runs of \"%%o\": differs at byte 0 (got size 15, want size 0; got 0x73, want 0x00)",
+   "killed_by": "extra::FamCensusOneHundredTwelvePercentOverline"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_censusonehundredtwelve.h",
+   "line": 41,
+   "function": "dino8::kernel::cad2d::censusonehundredtwelve::ExpandPercentRuns(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "    if (in[i] == '%' && in[i + 1] == '%') {",
+   "mutated": "    if (in[i] == '%' && in[i + -1] == '%') {",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1040 [c1 #695 pctruns] runs of \"%%o\": differs at byte 0 (got size 15, want size 0; got 0x73, want 0x00)",
    "killed_by": "extra::FamCensusOneHundredTwelvePercentOverline"
   },
   {
@@ -723,7 +711,19 @@
    "operator": "literal-int",
    "desc": "1 -> 2",
    "tag": "check",
-   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1040 [c1 #595 pctruns] runs of \"%%o\": differs at byte 0 (got size 15, want size 0; got 0x73, want 0x00)",
+   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1040 [c1 #695 pctruns] runs of \"%%o\": differs at byte 0 (got size 15, want size 0; got 0x73, want 0x00)",
+   "killed_by": "extra::FamCensusOneHundredTwelvePercentOverline"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_censusonehundredtwelve.h",
+   "line": 41,
+   "function": "dino8::kernel::cad2d::censusonehundredtwelve::ExpandPercentRuns(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "    if (in[i] == '%' && in[i + 1] == '%') {",
+   "mutated": "    if (in[i] != '%' && in[i + 1] == '%') {",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1040 [c1 #695 pctruns] runs of \"%%o\": differs at byte 0 (got size 15, want size 0; got 0x73, want 0x00)",
    "killed_by": "extra::FamCensusOneHundredTwelvePercentOverline"
   },
   {
@@ -735,7 +735,7 @@
    "operator": "arith",
    "desc": "+ -> -",
    "tag": "check",
-   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1040 [c1 #595 pctruns] runs of \"%%o\": differs at byte 0 (got size 15, want size 0; got 0x73, want 0x00)",
+   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1040 [c1 #695 pctruns] runs of \"%%o\": differs at byte 0 (got size 15, want size 0; got 0x73, want 0x00)",
    "killed_by": "extra::FamCensusOneHundredTwelvePercentOverline"
   },
   {
@@ -747,19 +747,7 @@
    "operator": "unary-minus",
    "desc": "insert unary minus before 2",
    "tag": "check",
-   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1040 [c1 #595 pctruns] runs of \"%%o\": differs at byte 0 (got size 15, want size 0; got 0x73, want 0x00)",
-   "killed_by": "extra::FamCensusOneHundredTwelvePercentOverline"
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/cad2d_censusonehundredtwelve.h",
-   "line": 42,
-   "function": "dino8::kernel::cad2d::censusonehundredtwelve::ExpandPercentRuns(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
-   "original": "      const char c = static_cast<char>(std::tolower(static_cast<unsigned char>(in[i + 2])));",
-   "mutated": "      const char c = static_cast<char>(std::tolower(static_cast<unsigned char>(in[i + 3])));",
-   "operator": "literal-int",
-   "desc": "2 -> 3",
-   "tag": "check",
-   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1040 [c1 #595 pctruns] runs of \"%%o\": differs at byte 0 (got size 15, want size 0; got 0x73, want 0x00)",
+   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1040 [c1 #695 pctruns] runs of \"%%o\": differs at byte 0 (got size 15, want size 0; got 0x73, want 0x00)",
    "killed_by": "extra::FamCensusOneHundredTwelvePercentOverline"
   },
   {
@@ -771,43 +759,19 @@
    "operator": "literal-int",
    "desc": "2 -> 1",
    "tag": "check",
-   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1040 [c1 #595 pctruns] runs of \"%%o\": differs at byte 0 (got size 15, want size 0; got 0x73, want 0x00)",
+   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1040 [c1 #695 pctruns] runs of \"%%o\": differs at byte 0 (got size 15, want size 0; got 0x73, want 0x00)",
    "killed_by": "extra::FamCensusOneHundredTwelvePercentOverline"
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_censusonehundredtwelve.h",
-   "line": 43,
+   "line": 42,
    "function": "dino8::kernel::cad2d::censusonehundredtwelve::ExpandPercentRuns(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
-   "original": "      if (c == 'o' || c == 'u') {",
-   "mutated": "      if (!(c == 'o' || c == 'u')) {",
-   "operator": "negation",
-   "desc": "if (cond) -> if (!(cond))",
+   "original": "      const char c = static_cast<char>(std::tolower(static_cast<unsigned char>(in[i + 2])));",
+   "mutated": "      const char c = static_cast<char>(std::tolower(static_cast<unsigned char>(in[i + 3])));",
+   "operator": "literal-int",
+   "desc": "2 -> 3",
    "tag": "check",
-   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1040 [c1 #595 pctruns] runs of \"%%o\": differs at byte 0 (got size 15, want size 0; got 0x73, want 0x00)",
-   "killed_by": "extra::FamCensusOneHundredTwelvePercentOverline"
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/cad2d_censusonehundredtwelve.h",
-   "line": 43,
-   "function": "dino8::kernel::cad2d::censusonehundredtwelve::ExpandPercentRuns(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
-   "original": "      if (c == 'o' || c == 'u') {",
-   "mutated": "      if (c != 'o' || c == 'u') {",
-   "operator": "relational",
-   "desc": "== -> !=",
-   "tag": "check",
-   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1040 [c1 #595 pctruns] runs of \"%%o\": differs at byte 0 (got size 15, want size 0; got 0x73, want 0x00)",
-   "killed_by": "extra::FamCensusOneHundredTwelvePercentOverline"
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/cad2d_censusonehundredtwelve.h",
-   "line": 43,
-   "function": "dino8::kernel::cad2d::censusonehundredtwelve::ExpandPercentRuns(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
-   "original": "      if (c == 'o' || c == 'u') {",
-   "mutated": "      if (c == 'o' && c == 'u') {",
-   "operator": "logical",
-   "desc": "|| -> &&",
-   "tag": "check",
-   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1040 [c1 #595 pctruns] runs of \"%%o\": differs at byte 0 (got size 15, want size 0; got 0x73, want 0x00)",
+   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1040 [c1 #695 pctruns] runs of \"%%o\": differs at byte 0 (got size 15, want size 0; got 0x73, want 0x00)",
    "killed_by": "extra::FamCensusOneHundredTwelvePercentOverline"
   },
   {
@@ -819,7 +783,43 @@
    "operator": "relational",
    "desc": "== -> !=",
    "tag": "check",
-   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1040 [c2 #604 pctruns] runs of \"%%\": differs at byte 0 (got size 0, want size 14; got 0x00, want 0x73)",
+   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1040 [c2 #704 pctruns] runs of \"%%\": differs at byte 0 (got size 0, want size 14; got 0x00, want 0x73)",
+   "killed_by": "extra::FamCensusOneHundredTwelvePercentOverline"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_censusonehundredtwelve.h",
+   "line": 43,
+   "function": "dino8::kernel::cad2d::censusonehundredtwelve::ExpandPercentRuns(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "      if (c == 'o' || c == 'u') {",
+   "mutated": "      if (!(c == 'o' || c == 'u')) {",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1040 [c1 #695 pctruns] runs of \"%%o\": differs at byte 0 (got size 15, want size 0; got 0x73, want 0x00)",
+   "killed_by": "extra::FamCensusOneHundredTwelvePercentOverline"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_censusonehundredtwelve.h",
+   "line": 43,
+   "function": "dino8::kernel::cad2d::censusonehundredtwelve::ExpandPercentRuns(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "      if (c == 'o' || c == 'u') {",
+   "mutated": "      if (c == 'o' && c == 'u') {",
+   "operator": "logical",
+   "desc": "|| -> &&",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1040 [c1 #695 pctruns] runs of \"%%o\": differs at byte 0 (got size 15, want size 0; got 0x73, want 0x00)",
+   "killed_by": "extra::FamCensusOneHundredTwelvePercentOverline"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_censusonehundredtwelve.h",
+   "line": 43,
+   "function": "dino8::kernel::cad2d::censusonehundredtwelve::ExpandPercentRuns(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "      if (c == 'o' || c == 'u') {",
+   "mutated": "      if (c != 'o' || c == 'u') {",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1040 [c1 #695 pctruns] runs of \"%%o\": differs at byte 0 (got size 15, want size 0; got 0x73, want 0x00)",
    "killed_by": "extra::FamCensusOneHundredTwelvePercentOverline"
   },
   {
@@ -831,19 +831,7 @@
    "operator": "delete-statement",
    "desc": "delete statement",
    "tag": "check",
-   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1040 [c1 #596 pctruns] runs of \"a%%ob\": differs at byte 6 (got size 14, want size 27; got 0x62, want 0x22)",
-   "killed_by": "extra::FamCensusOneHundredTwelvePercentOverline"
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/cad2d_censusonehundredtwelve.h",
-   "line": 45,
-   "function": "dino8::kernel::cad2d::censusonehundredtwelve::ExpandPercentRuns(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
-   "original": "        if (c == 'o') over = !over;",
-   "mutated": "        if (c == 'o') over = over;",
-   "operator": "negation",
-   "desc": "remove !",
-   "tag": "check",
-   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1040 [c1 #596 pctruns] runs of \"a%%ob\": differs at byte 6 (got size 14, want size 27; got 0x62, want 0x22)",
+   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1040 [c1 #696 pctruns] runs of \"a%%ob\": differs at byte 6 (got size 14, want size 27; got 0x62, want 0x22)",
    "killed_by": "extra::FamCensusOneHundredTwelvePercentOverline"
   },
   {
@@ -855,7 +843,7 @@
    "operator": "relational",
    "desc": "== -> !=",
    "tag": "check",
-   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1040 [c1 #596 pctruns] runs of \"a%%ob\": differs at byte 23 (got size 27, want size 27; got 0x30, want 0x31)",
+   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1040 [c1 #696 pctruns] runs of \"a%%ob\": differs at byte 23 (got size 27, want size 27; got 0x30, want 0x31)",
    "killed_by": "extra::FamCensusOneHundredTwelvePercentOverline"
   },
   {
@@ -867,7 +855,19 @@
    "operator": "negation",
    "desc": "if (cond) -> if (!(cond))",
    "tag": "check",
-   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1040 [c1 #596 pctruns] runs of \"a%%ob\": differs at byte 23 (got size 27, want size 27; got 0x30, want 0x31)",
+   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1040 [c1 #696 pctruns] runs of \"a%%ob\": differs at byte 23 (got size 27, want size 27; got 0x30, want 0x31)",
+   "killed_by": "extra::FamCensusOneHundredTwelvePercentOverline"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_censusonehundredtwelve.h",
+   "line": 45,
+   "function": "dino8::kernel::cad2d::censusonehundredtwelve::ExpandPercentRuns(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "        if (c == 'o') over = !over;",
+   "mutated": "        if (c == 'o') over = over;",
+   "operator": "negation",
+   "desc": "remove !",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1040 [c1 #696 pctruns] runs of \"a%%ob\": differs at byte 6 (got size 14, want size 27; got 0x62, want 0x22)",
    "killed_by": "extra::FamCensusOneHundredTwelvePercentOverline"
   },
   {
@@ -879,7 +879,7 @@
    "operator": "negation",
    "desc": "remove !",
    "tag": "check",
-   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1040 [c3 #614 pctruns] runs of \"%%oa%%ub\": differs at byte 6 (got size 14, want size 27; got 0x62, want 0x22)",
+   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1040 [c3 #714 pctruns] runs of \"%%oa%%ub\": differs at byte 6 (got size 14, want size 27; got 0x62, want 0x22)",
    "killed_by": "extra::FamCensusOneHundredTwelvePercentOverline"
   },
   {
@@ -887,11 +887,11 @@
    "line": 47,
    "function": "dino8::kernel::cad2d::censusonehundredtwelve::ExpandPercentRuns(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
    "original": "        i += 3;",
-   "mutated": "        i += -3;",
-   "operator": "unary-minus",
-   "desc": "insert unary minus before 3",
-   "tag": "crash",
-   "first_failing_check": "terminated by signal 9: FAILED: D8-AUTOCAD-CENSUS-1040 [c1 #596 pctruns] runs of \"a%%ob\": differs at byte 13 (got size 13, want size 27; got 0x00, want 0x0A)",
+   "mutated": "        i += 4;",
+   "operator": "literal-int",
+   "desc": "3 -> 4",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1040 [c1 #696 pctruns] runs of \"a%%ob\": differs at byte 13 (got size 13, want size 27; got 0x00, want 0x0A)",
    "killed_by": "extra::FamCensusOneHundredTwelvePercentOverline"
   },
   {
@@ -904,6 +904,18 @@
    "desc": "+= -> -=",
    "tag": "timeout",
    "first_failing_check": "timeout after 20s",
+   "killed_by": "extra::FamCensusOneHundredTwelvePercentOverline"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_censusonehundredtwelve.h",
+   "line": 47,
+   "function": "dino8::kernel::cad2d::censusonehundredtwelve::ExpandPercentRuns(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "        i += 3;",
+   "mutated": "        i += -3;",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 3",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 9: FAILED: D8-AUTOCAD-CENSUS-1040 [c1 #696 pctruns] runs of \"a%%ob\": differs at byte 13 (got size 13, want size 27; got 0x00, want 0x0A)",
    "killed_by": "extra::FamCensusOneHundredTwelvePercentOverline"
   },
   {
@@ -927,19 +939,7 @@
    "operator": "literal-int",
    "desc": "3 -> 2",
    "tag": "check",
-   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1040 [c1 #595 pctruns] runs of \"%%o\": differs at byte 0 (got size 13, want size 0; got 0x73, want 0x00)",
-   "killed_by": "extra::FamCensusOneHundredTwelvePercentOverline"
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/cad2d_censusonehundredtwelve.h",
-   "line": 47,
-   "function": "dino8::kernel::cad2d::censusonehundredtwelve::ExpandPercentRuns(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
-   "original": "        i += 3;",
-   "mutated": "        i += 4;",
-   "operator": "literal-int",
-   "desc": "3 -> 4",
-   "tag": "check",
-   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1040 [c1 #596 pctruns] runs of \"a%%ob\": differs at byte 13 (got size 13, want size 27; got 0x00, want 0x0A)",
+   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1040 [c1 #695 pctruns] runs of \"%%o\": differs at byte 0 (got size 13, want size 0; got 0x73, want 0x00)",
    "killed_by": "extra::FamCensusOneHundredTwelvePercentOverline"
   },
   {
@@ -951,7 +951,7 @@
    "operator": "break-continue",
    "desc": "continue -> break",
    "tag": "check",
-   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1040 [c1 #596 pctruns] runs of \"a%%ob\": differs at byte 13 (got size 13, want size 27; got 0x00, want 0x0A)",
+   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1040 [c1 #696 pctruns] runs of \"a%%ob\": differs at byte 13 (got size 13, want size 27; got 0x00, want 0x0A)",
    "killed_by": "extra::FamCensusOneHundredTwelvePercentOverline"
   },
   {
@@ -975,7 +975,7 @@
    "operator": "delete-statement",
    "desc": "delete statement",
    "tag": "check",
-   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1040 [c1 #596 pctruns] runs of \"a%%ob\": differs at byte 13 (got size 13, want size 27; got 0x00, want 0x0A)",
+   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1040 [c1 #696 pctruns] runs of \"a%%ob\": differs at byte 13 (got size 13, want size 27; got 0x00, want 0x0A)",
    "killed_by": "extra::FamCensusOneHundredTwelvePercentOverline"
   },
   {
@@ -987,7 +987,7 @@
    "operator": "return-default",
    "desc": "return <expr> -> return {}",
    "tag": "check",
-   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1040 [c1 #596 pctruns] runs of \"a%%ob\": differs at byte 0 (got size 0, want size 27; got 0x00, want 0x73)",
+   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1040 [c1 #696 pctruns] runs of \"a%%ob\": differs at byte 0 (got size 0, want size 27; got 0x00, want 0x73)",
    "killed_by": "extra::FamCensusOneHundredTwelvePercentOverline"
   },
   {
@@ -1011,19 +1011,7 @@
    "operator": "return-default",
    "desc": "return <expr> -> return {}",
    "tag": "check",
-   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1127 [c1 #647 ltres] resolution of \"BORDER\": differs at byte 0 (got size 2, want size 46; got 0x4E, want 0x4F)",
-   "killed_by": "extra::FamCensusOneHundredTwelveLinetypeBorder"
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/cad2d_censusonehundredtwelve.h",
-   "line": 101,
-   "function": "dino8::kernel::cad2d::censusonehundredtwelve::ResolveLinetype(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
-   "original": "    if (at == std::string::npos || at + suffix.size() != n.size()) continue;",
-   "mutated": "    if (at == std::string::npos || at + suffix.size() == n.size()) continue;",
-   "operator": "relational",
-   "desc": "!= -> ==",
-   "tag": "check",
-   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1127 [c1 #647 ltres] resolution of \"BORDER\": differs at byte 0 (got size 2, want size 46; got 0x4E, want 0x4F)",
+   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1127 [c1 #747 ltres] resolution of \"BORDER\": differs at byte 0 (got size 2, want size 46; got 0x4E, want 0x4F)",
    "killed_by": "extra::FamCensusOneHundredTwelveLinetypeBorder"
   },
   {
@@ -1035,7 +1023,19 @@
    "operator": "break-continue",
    "desc": "continue -> break",
    "tag": "check",
-   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1127 [c1 #647 ltres] resolution of \"BORDER\": differs at byte 0 (got size 2, want size 46; got 0x4E, want 0x4F)",
+   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1127 [c1 #747 ltres] resolution of \"BORDER\": differs at byte 0 (got size 2, want size 46; got 0x4E, want 0x4F)",
+   "killed_by": "extra::FamCensusOneHundredTwelveLinetypeBorder"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_censusonehundredtwelve.h",
+   "line": 101,
+   "function": "dino8::kernel::cad2d::censusonehundredtwelve::ResolveLinetype(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "    if (at == std::string::npos || at + suffix.size() != n.size()) continue;",
+   "mutated": "    if (at == std::string::npos || at + suffix.size() == n.size()) continue;",
+   "operator": "relational",
+   "desc": "!= -> ==",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1127 [c1 #747 ltres] resolution of \"BORDER\": differs at byte 0 (got size 2, want size 46; got 0x4E, want 0x4F)",
    "killed_by": "extra::FamCensusOneHundredTwelveLinetypeBorder"
   },
   {
@@ -1047,19 +1047,7 @@
    "operator": "logical",
    "desc": "|| -> &&",
    "tag": "check",
-   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1127 [c3 #656 ltres] resolution of \"BORDERX22\": differs at byte 0 (got size 39, want size 2; got 0x4F, want 0x4E)",
-   "killed_by": "extra::FamCensusOneHundredTwelveLinetypeBorder"
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/cad2d_censusonehundredtwelve.h",
-   "line": 101,
-   "function": "dino8::kernel::cad2d::censusonehundredtwelve::ResolveLinetype(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
-   "original": "    if (at == std::string::npos || at + suffix.size() != n.size()) continue;",
-   "mutated": "    if (!(at == std::string::npos || at + suffix.size() != n.size())) continue;",
-   "operator": "negation",
-   "desc": "if (cond) -> if (!(cond))",
-   "tag": "check",
-   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1127 [c1 #647 ltres] resolution of \"BORDER\": differs at byte 10 (got size 39, want size 46; got 0x32, want 0x31)",
+   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1127 [c3 #756 ltres] resolution of \"BORDERX22\": differs at byte 0 (got size 39, want size 2; got 0x4F, want 0x4E)",
    "killed_by": "extra::FamCensusOneHundredTwelveLinetypeBorder"
   },
   {
@@ -1071,7 +1059,19 @@
    "operator": "arith",
    "desc": "+ -> -",
    "tag": "check",
-   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1128 [c1 #707 ltres] resolution of \"BORDER2\": differs at byte 0 (got size 2, want size 53; got 0x4E, want 0x4F)",
+   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1128 [c1 #807 ltres] resolution of \"BORDER2\": differs at byte 0 (got size 2, want size 53; got 0x4E, want 0x4F)",
+   "killed_by": "extra::FamCensusOneHundredTwelveLinetypeBorder"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_censusonehundredtwelve.h",
+   "line": 101,
+   "function": "dino8::kernel::cad2d::censusonehundredtwelve::ResolveLinetype(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "    if (at == std::string::npos || at + suffix.size() != n.size()) continue;",
+   "mutated": "    if (!(at == std::string::npos || at + suffix.size() != n.size())) continue;",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1127 [c1 #747 ltres] resolution of \"BORDER\": differs at byte 10 (got size 39, want size 46; got 0x32, want 0x31)",
    "killed_by": "extra::FamCensusOneHundredTwelveLinetypeBorder"
   },
   {
@@ -1083,7 +1083,7 @@
    "operator": "relational",
    "desc": "== -> !=",
    "tag": "check",
-   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1127 [c1 #647 ltres] resolution of \"BORDER\": differs at byte 0 (got size 2, want size 46; got 0x4E, want 0x4F)",
+   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1127 [c1 #747 ltres] resolution of \"BORDER\": differs at byte 0 (got size 2, want size 46; got 0x4E, want 0x4F)",
    "killed_by": "extra::FamCensusOneHundredTwelveLinetypeBorder"
   },
   {
@@ -1095,7 +1095,7 @@
    "operator": "literal-int",
    "desc": "0 -> 1",
    "tag": "check",
-   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1127 [c1 #647 ltres] resolution of \"BORDER\": differs at byte 0 (got size 2, want size 46; got 0x4E, want 0x4F)",
+   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1127 [c1 #747 ltres] resolution of \"BORDER\": differs at byte 0 (got size 2, want size 46; got 0x4E, want 0x4F)",
    "killed_by": "extra::FamCensusOneHundredTwelveLinetypeBorder"
   },
   {
@@ -1107,7 +1107,7 @@
    "operator": "relational",
    "desc": "== -> !=",
    "tag": "check",
-   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1127 [c1 #647 ltres] resolution of \"BORDER\": differs at byte 19 (got size 40, want size 46; got 0x31, want 0x30)",
+   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1127 [c1 #747 ltres] resolution of \"BORDER\": differs at byte 19 (got size 40, want size 46; got 0x31, want 0x30)",
    "killed_by": "extra::FamCensusOneHundredTwelveLinetypeBorder"
   },
   {
@@ -1119,19 +1119,7 @@
    "operator": "negation",
    "desc": "if (cond) -> if (!(cond))",
    "tag": "check",
-   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1127 [c1 #647 ltres] resolution of \"BORDER\": differs at byte 19 (got size 40, want size 46; got 0x31, want 0x30)",
-   "killed_by": "extra::FamCensusOneHundredTwelveLinetypeBorder"
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/cad2d_censusonehundredtwelve.h",
-   "line": 106,
-   "function": "dino8::kernel::cad2d::censusonehundredtwelve::ResolveLinetype(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
-   "original": "        r.found = true;",
-   "mutated": "        ;",
-   "operator": "delete-statement",
-   "desc": "delete statement",
-   "tag": "check",
-   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1127 [c1 #647 ltres] resolution of \"BORDER\": differs at byte 0 (got size 2, want size 46; got 0x4E, want 0x4F)",
+   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1127 [c1 #747 ltres] resolution of \"BORDER\": differs at byte 19 (got size 40, want size 46; got 0x31, want 0x30)",
    "killed_by": "extra::FamCensusOneHundredTwelveLinetypeBorder"
   },
   {
@@ -1143,7 +1131,19 @@
    "operator": "bool-literal",
    "desc": "true -> false",
    "tag": "check",
-   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1127 [c1 #647 ltres] resolution of \"BORDER\": differs at byte 0 (got size 2, want size 46; got 0x4E, want 0x4F)",
+   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1127 [c1 #747 ltres] resolution of \"BORDER\": differs at byte 0 (got size 2, want size 46; got 0x4E, want 0x4F)",
+   "killed_by": "extra::FamCensusOneHundredTwelveLinetypeBorder"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_censusonehundredtwelve.h",
+   "line": 106,
+   "function": "dino8::kernel::cad2d::censusonehundredtwelve::ResolveLinetype(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "        r.found = true;",
+   "mutated": "        ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1127 [c1 #747 ltres] resolution of \"BORDER\": differs at byte 0 (got size 2, want size 46; got 0x4E, want 0x4F)",
    "killed_by": "extra::FamCensusOneHundredTwelveLinetypeBorder"
   },
   {
@@ -1155,7 +1155,7 @@
    "operator": "delete-statement",
    "desc": "delete statement",
    "tag": "check",
-   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1127 [c1 #647 ltres] resolution of \"BORDER\": differs at byte 19 (got size 19, want size 46; got 0x00, want 0x30)",
+   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1127 [c1 #747 ltres] resolution of \"BORDER\": differs at byte 19 (got size 19, want size 46; got 0x00, want 0x30)",
    "killed_by": "extra::FamCensusOneHundredTwelveLinetypeBorder"
   },
   {
@@ -1167,7 +1167,7 @@
    "operator": "delete-statement",
    "desc": "delete statement",
    "tag": "check",
-   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1127 [c1 #647 ltres] resolution of \"BORDER\": differs at byte 10 (got size 33, want size 46; got 0x30, want 0x31)",
+   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1127 [c1 #747 ltres] resolution of \"BORDER\": differs at byte 10 (got size 33, want size 46; got 0x30, want 0x31)",
    "killed_by": "extra::FamCensusOneHundredTwelveLinetypeBorder"
   },
   {
@@ -1179,7 +1179,7 @@
    "operator": "return-default",
    "desc": "return <expr> -> return {}",
    "tag": "check",
-   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1127 [c1 #647 ltres] resolution of \"BORDER\": differs at byte 0 (got size 2, want size 46; got 0x4E, want 0x4F)",
+   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1127 [c1 #747 ltres] resolution of \"BORDER\": differs at byte 0 (got size 2, want size 46; got 0x4E, want 0x4F)",
    "killed_by": "extra::FamCensusOneHundredTwelveLinetypeBorder"
   },
   {
@@ -1191,7 +1191,7 @@
    "operator": "arith",
    "desc": "*= -> /=",
    "tag": "check",
-   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1128 [c1 #707 ltres] resolution of \"BORDER2\": differs at byte 21 (got size 41, want size 53; got 0x31, want 0x30)",
+   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1128 [c1 #807 ltres] resolution of \"BORDER2\": differs at byte 21 (got size 41, want size 53; got 0x31, want 0x30)",
    "killed_by": "extra::FamCensusOneHundredTwelveLinetypeBorder"
   },
   {
@@ -1203,7 +1203,7 @@
    "operator": "return-default",
    "desc": "return <expr> -> return {}",
    "tag": "check",
-   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1127 [c1 #647 ltres] resolution of \"BORDER\": differs at byte 19 (got size 19, want size 46; got 0x00, want 0x30)",
+   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1127 [c1 #747 ltres] resolution of \"BORDER\": differs at byte 19 (got size 19, want size 46; got 0x00, want 0x30)",
    "killed_by": "extra::FamCensusOneHundredTwelveLinetypeBorder"
   },
   {
@@ -1215,7 +1215,7 @@
    "operator": "negation",
    "desc": "remove !",
    "tag": "check",
-   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1127 [c4 #677 ltlay BORDER L=12 s=1] layout accepted: differs at byte 0 (got size 7, want size 8; got 0x52, want 0x61)",
+   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1127 [c4 #777 ltlay BORDER L=12 s=1] layout accepted: differs at byte 0 (got size 7, want size 8; got 0x52, want 0x61)",
    "killed_by": "extra::FamCensusOneHundredTwelveLinetypeBorder"
   },
   {
@@ -1227,7 +1227,7 @@
    "operator": "delete-statement",
    "desc": "delete statement",
    "tag": "check",
-   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1127 [c6 #706 ltlay NOSUCH L=10 s=1] a refusal carries a message and no pieces",
+   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1127 [c6 #806 ltlay NOSUCH L=10 s=1] a refusal carries a message and no pieces",
    "killed_by": "extra::FamCensusOneHundredTwelveLinetypeBorder"
   },
   {
@@ -1239,7 +1239,7 @@
    "operator": "return-default",
    "desc": "return <expr> -> return {}",
    "tag": "check",
-   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1127 [c6 #706 ltlay NOSUCH L=10 s=1] a refusal carries a message and no pieces",
+   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1127 [c6 #806 ltlay NOSUCH L=10 s=1] a refusal carries a message and no pieces",
    "killed_by": "extra::FamCensusOneHundredTwelveLinetypeBorder"
   },
   {
@@ -1251,7 +1251,7 @@
    "operator": "return-default",
    "desc": "return <expr> -> return {}",
    "tag": "check",
-   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1127 [c4 #677 ltlay BORDER L=12 s=1] layout accepted: differs at byte 0 (got size 7, want size 8; got 0x52, want 0x61)",
+   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1127 [c4 #777 ltlay BORDER L=12 s=1] layout accepted: differs at byte 0 (got size 7, want size 8; got 0x52, want 0x61)",
    "killed_by": "extra::FamCensusOneHundredTwelveLinetypeBorder"
   },
   {
@@ -1263,7 +1263,7 @@
    "operator": "arith",
    "desc": "* -> /",
    "tag": "check",
-   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1128 [c4 #734 ltlay BORDER2 L=12 s=1] piece count: got 10, want 40, tolerance 0",
+   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1128 [c4 #834 ltlay BORDER2 L=12 s=1] piece count: got 10, want 40, tolerance 0",
    "killed_by": "extra::FamCensusOneHundredTwelveLinetypeBorder"
   }
  ],
@@ -1298,15 +1298,15 @@
    "survived": 0,
    "compile_failed": 0
   },
-  "logical": {
-   "killed": 5,
-   "survived": 0,
-   "compile_failed": 0
-  },
   "arith": {
    "killed": 6,
    "survived": 0,
    "compile_failed": 1
+  },
+  "logical": {
+   "killed": 5,
+   "survived": 0,
+   "compile_failed": 0
   },
   "literal-int": {
    "killed": 8,
@@ -1372,15 +1372,15 @@
   }
  },
  "seconds": {
-  "wall_total": 107.2,
-  "per_mutant_wall": 1.55,
-  "per_mutant_worker_mean": 1.69,
-  "build_mean": 1.5,
-  "test_mean": 1.69,
-  "baseline_tests": 1.9,
+  "wall_total": 131.8,
+  "per_mutant_wall": 1.91,
+  "per_mutant_worker_mean": 1.96,
+  "build_mean": 2.0,
+  "test_mean": 1.96,
+  "baseline_tests": 1.6,
   "jobs": 2,
   "schemata_build_total": 6.3,
-  "end_to_end": 119.7
+  "end_to_end": 144.2
  },
  "jobs": 2,
  "max": 3000,
@@ -1410,14 +1410,14 @@
    "desc": "false -> true",
    "original": "  bool over = false, under = false;",
    "mutated": "  bool over = true, under = false;",
-   "mutant_id": 33,
+   "mutant_id": 23,
    "path": "schemata",
    "killed_by": "extra::FamCensusOneHundredTwelvePercentOverline",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1040 [c1 #596 pctruns] runs of \"a%%ob\": differs at byte 9 (got size 27, want size 27; got 0x31, want 0x30)",
-   "test_seconds": 0.63,
-   "seconds": 0.64,
+   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1040 [c1 #696 pctruns] runs of \"a%%ob\": differs at byte 9 (got size 27, want size 27; got 0x31, want 0x30)",
+   "test_seconds": 0.87,
+   "seconds": 0.87,
    "confirmed_alone": true
   },
   {
@@ -1428,14 +1428,14 @@
    "desc": "false -> true",
    "original": "  bool over = false, under = false;",
    "mutated": "  bool over = false, under = true;",
-   "mutant_id": 45,
+   "mutant_id": 39,
    "path": "schemata",
    "killed_by": "extra::FamCensusOneHundredTwelvePercentOverline",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1040 [c1 #596 pctruns] runs of \"a%%ob\": differs at byte 12 (got size 27, want size 27; got 0x31, want 0x30)",
-   "test_seconds": 0.6,
-   "seconds": 0.6,
+   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1040 [c1 #696 pctruns] runs of \"a%%ob\": differs at byte 12 (got size 27, want size 27; got 0x31, want 0x30)",
+   "test_seconds": 0.9,
+   "seconds": 0.9,
    "confirmed_alone": true
   },
   {
@@ -1446,14 +1446,14 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "    if (chunk.empty()) return;",
    "mutated": "    if (!(chunk.empty())) return;",
-   "mutant_id": 11,
+   "mutant_id": 10,
    "path": "schemata",
    "killed_by": "extra::FamCensusOneHundredTwelvePercentOverline",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1040 [c1 #595 pctruns] runs of \"%%o\": differs at byte 0 (got size 25, want size 0; got 0x73, want 0x00)",
-   "test_seconds": 0.58,
-   "seconds": 0.58,
+   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1040 [c1 #695 pctruns] runs of \"%%o\": differs at byte 0 (got size 25, want size 0; got 0x73, want 0x00)",
+   "test_seconds": 0.95,
+   "seconds": 0.95,
    "confirmed_alone": true
   },
   {
@@ -1464,14 +1464,100 @@
    "desc": "delete statement",
    "original": "    chunk.clear();",
    "mutated": "    ;",
-   "mutant_id": 5,
+   "mutant_id": 4,
    "path": "schemata",
    "killed_by": "extra::FamCensusOneHundredTwelvePercentOverline",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1040 [c1 #596 pctruns] runs of \"a%%ob\": differs at byte 19 (got size 28, want size 27; got 0x61, want 0x62)",
-   "test_seconds": 0.57,
-   "seconds": 0.57,
+   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1040 [c1 #696 pctruns] runs of \"a%%ob\": differs at byte 19 (got size 28, want size 27; got 0x61, want 0x62)",
+   "test_seconds": 0.98,
+   "seconds": 0.98,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_censusonehundredtwelve.h",
+   "line": 36,
+   "function": "dino8::kernel::cad2d::censusonehundredtwelve::ExpandPercentRuns(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)::{lambda()#1}::operator()() const",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "original": "    if (!out.empty() && out.back().overline == over && out.back().underline == under) out.back().text += t;",
+   "mutated": "    if (!out.empty() && out.back().overline == over && out.back().underline != under) out.back().text += t;",
+   "mutant_id": 14,
+   "path": "schemata",
+   "killed_by": "extra::FamCensusOneHundredTwelvePercentOverline",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1040 [c3 #714 pctruns] runs of \"%%oa%%ub\": differs at byte 6 (got size 14, want size 27; got 0x62, want 0x22)",
+   "test_seconds": 0.73,
+   "seconds": 0.73,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_censusonehundredtwelve.h",
+   "line": 36,
+   "function": "dino8::kernel::cad2d::censusonehundredtwelve::ExpandPercentRuns(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)::{lambda()#1}::operator()() const",
+   "operator": "arith",
+   "desc": "+= -> -=",
+   "original": "    if (!out.empty() && out.back().overline == over && out.back().underline == under) out.back().text += t;",
+   "mutated": "    if (!out.empty() && out.back().overline == over && out.back().underline == under) out.back().text -= t;",
+   "mutant_id": 35,
+   "path": "fallback",
+   "fallback_reason": "guarded form did not compile",
+   "build_seconds": 1.98,
+   "status": "compile_failed",
+   "message": "../src/dino8-kernel/include/dino8/kernel/cad2d_censusonehundredtwelve.h:36:103: error: no match for \u2018operator-=\u2019 (operand types are \u2018std::string\u2019 {aka \u2018std::__cxx11::basic_string<char>\u2019} and \u2018const std::string\u2019 {aka \u2018const std::__cxx11::basic_string<char>\u2019})",
+   "seconds": 2.02
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_censusonehundredtwelve.h",
+   "line": 36,
+   "function": "dino8::kernel::cad2d::censusonehundredtwelve::ExpandPercentRuns(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)::{lambda()#1}::operator()() const",
+   "operator": "logical",
+   "desc": "&& -> ||",
+   "original": "    if (!out.empty() && out.back().overline == over && out.back().underline == under) out.back().text += t;",
+   "mutated": "    if (!out.empty() && out.back().overline == over || out.back().underline == under) out.back().text += t;",
+   "mutant_id": 47,
+   "path": "schemata",
+   "killed_by": "extra::FamCensusOneHundredTwelvePercentOverline",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "test_seconds": 0.65,
+   "seconds": 0.65
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_censusonehundredtwelve.h",
+   "line": 36,
+   "function": "dino8::kernel::cad2d::censusonehundredtwelve::ExpandPercentRuns(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)::{lambda()#1}::operator()() const",
+   "operator": "negation",
+   "desc": "remove !",
+   "original": "    if (!out.empty() && out.back().overline == over && out.back().underline == under) out.back().text += t;",
+   "mutated": "    if (out.empty() && out.back().overline == over && out.back().underline == under) out.back().text += t;",
+   "mutant_id": 55,
+   "path": "schemata",
+   "killed_by": "extra::FamCensusOneHundredTwelvePercentOverline",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "test_seconds": 0.76,
+   "seconds": 0.76
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_censusonehundredtwelve.h",
+   "line": 36,
+   "function": "dino8::kernel::cad2d::censusonehundredtwelve::ExpandPercentRuns(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)::{lambda()#1}::operator()() const",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "original": "    if (!out.empty() && out.back().overline == over && out.back().underline == under) out.back().text += t;",
+   "mutated": "    if (!out.empty() && out.back().overline != over && out.back().underline == under) out.back().text += t;",
+   "mutant_id": 61,
+   "path": "schemata",
+   "killed_by": "extra::FamCensusOneHundredTwelvePercentOverline",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1040 [c1 #696 pctruns] runs of \"a%%ob\": differs at byte 6 (got size 14, want size 27; got 0x62, want 0x22)",
+   "test_seconds": 0.85,
+   "seconds": 0.85,
    "confirmed_alone": true
   },
   {
@@ -1482,32 +1568,14 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "    if (!out.empty() && out.back().overline == over && out.back().underline == under) out.back().text += t;",
    "mutated": "    if (!(!out.empty() && out.back().overline == over && out.back().underline == under)) out.back().text += t;",
-   "mutant_id": 15,
+   "mutant_id": 65,
    "path": "schemata",
    "killed_by": "extra::FamCensusOneHundredTwelvePercentOverline",
    "status": "killed",
    "tag": "crash",
    "first_failing_check": "terminated by signal 11",
-   "test_seconds": 0.95,
-   "seconds": 0.95
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/cad2d_censusonehundredtwelve.h",
-   "line": 36,
-   "function": "dino8::kernel::cad2d::censusonehundredtwelve::ExpandPercentRuns(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)::{lambda()#1}::operator()() const",
-   "operator": "relational",
-   "desc": "== -> !=",
-   "original": "    if (!out.empty() && out.back().overline == over && out.back().underline == under) out.back().text += t;",
-   "mutated": "    if (!out.empty() && out.back().overline != over && out.back().underline == under) out.back().text += t;",
-   "mutant_id": 36,
-   "path": "schemata",
-   "killed_by": "extra::FamCensusOneHundredTwelvePercentOverline",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1040 [c1 #596 pctruns] runs of \"a%%ob\": differs at byte 6 (got size 14, want size 27; got 0x62, want 0x22)",
-   "test_seconds": 0.55,
-   "seconds": 0.55,
-   "confirmed_alone": true
+   "test_seconds": 1.01,
+   "seconds": 1.01
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_censusonehundredtwelve.h",
@@ -1517,82 +1585,14 @@
    "desc": "&& -> ||",
    "original": "    if (!out.empty() && out.back().overline == over && out.back().underline == under) out.back().text += t;",
    "mutated": "    if (!out.empty() || out.back().overline == over && out.back().underline == under) out.back().text += t;",
-   "mutant_id": 47,
-   "path": "schemata",
-   "killed_by": "extra::FamCensusOneHundredTwelvePercentOverline",
-   "status": "killed",
-   "tag": "crash",
-   "first_failing_check": "terminated by signal 11",
-   "test_seconds": 0.89,
-   "seconds": 0.89
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/cad2d_censusonehundredtwelve.h",
-   "line": 36,
-   "function": "dino8::kernel::cad2d::censusonehundredtwelve::ExpandPercentRuns(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)::{lambda()#1}::operator()() const",
-   "operator": "arith",
-   "desc": "+= -> -=",
-   "original": "    if (!out.empty() && out.back().overline == over && out.back().underline == under) out.back().text += t;",
-   "mutated": "    if (!out.empty() && out.back().overline == over && out.back().underline == under) out.back().text -= t;",
-   "mutant_id": 55,
-   "path": "fallback",
-   "fallback_reason": "guarded form did not compile",
-   "build_seconds": 1.5,
-   "status": "compile_failed",
-   "message": "../src/dino8-kernel/include/dino8/kernel/cad2d_censusonehundredtwelve.h:36:103: error: no match for \u2018operator-=\u2019 (operand types are \u2018std::string\u2019 {aka \u2018std::__cxx11::basic_string<char>\u2019} and \u2018const std::string\u2019 {aka \u2018const std::__cxx11::basic_string<char>\u2019})",
-   "seconds": 1.52
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/cad2d_censusonehundredtwelve.h",
-   "line": 36,
-   "function": "dino8::kernel::cad2d::censusonehundredtwelve::ExpandPercentRuns(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)::{lambda()#1}::operator()() const",
-   "operator": "relational",
-   "desc": "== -> !=",
-   "original": "    if (!out.empty() && out.back().overline == over && out.back().underline == under) out.back().text += t;",
-   "mutated": "    if (!out.empty() && out.back().overline == over && out.back().underline != under) out.back().text += t;",
-   "mutant_id": 61,
-   "path": "schemata",
-   "killed_by": "extra::FamCensusOneHundredTwelvePercentOverline",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1040 [c3 #614 pctruns] runs of \"%%oa%%ub\": differs at byte 6 (got size 14, want size 27; got 0x62, want 0x22)",
-   "test_seconds": 0.57,
-   "seconds": 0.57,
-   "confirmed_alone": true
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/cad2d_censusonehundredtwelve.h",
-   "line": 36,
-   "function": "dino8::kernel::cad2d::censusonehundredtwelve::ExpandPercentRuns(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)::{lambda()#1}::operator()() const",
-   "operator": "negation",
-   "desc": "remove !",
-   "original": "    if (!out.empty() && out.back().overline == over && out.back().underline == under) out.back().text += t;",
-   "mutated": "    if (out.empty() && out.back().overline == over && out.back().underline == under) out.back().text += t;",
-   "mutant_id": 65,
-   "path": "schemata",
-   "killed_by": "extra::FamCensusOneHundredTwelvePercentOverline",
-   "status": "killed",
-   "tag": "crash",
-   "first_failing_check": "terminated by signal 11",
-   "test_seconds": 0.74,
-   "seconds": 0.74
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/cad2d_censusonehundredtwelve.h",
-   "line": 36,
-   "function": "dino8::kernel::cad2d::censusonehundredtwelve::ExpandPercentRuns(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)::{lambda()#1}::operator()() const",
-   "operator": "logical",
-   "desc": "&& -> ||",
-   "original": "    if (!out.empty() && out.back().overline == over && out.back().underline == under) out.back().text += t;",
-   "mutated": "    if (!out.empty() && out.back().overline == over || out.back().underline == under) out.back().text += t;",
    "mutant_id": 67,
    "path": "schemata",
    "killed_by": "extra::FamCensusOneHundredTwelvePercentOverline",
    "status": "killed",
    "tag": "crash",
    "first_failing_check": "terminated by signal 11",
-   "test_seconds": 0.73,
-   "seconds": 0.73
+   "test_seconds": 0.93,
+   "seconds": 0.94
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_censusonehundredtwelve.h",
@@ -1602,14 +1602,14 @@
    "desc": "0 -> 1",
    "original": "  size_t i = 0;",
    "mutated": "  size_t i = 1;",
-   "mutant_id": 7,
+   "mutant_id": 19,
    "path": "schemata",
    "killed_by": "extra::FamCensusOneHundredTwelvePercentOverline",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1040 [c1 #595 pctruns] runs of \"%%o\": differs at byte 0 (got size 14, want size 0; got 0x73, want 0x00)",
-   "test_seconds": 0.55,
-   "seconds": 0.55,
+   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1040 [c1 #695 pctruns] runs of \"%%o\": differs at byte 0 (got size 14, want size 0; got 0x73, want 0x00)",
+   "test_seconds": 0.62,
+   "seconds": 0.62,
    "confirmed_alone": true
   },
   {
@@ -1620,32 +1620,14 @@
    "desc": "loop bound: last iteration dropped (i + 1 < n)",
    "original": "  while (i < in.size()) {",
    "mutated": "  while (i + 1 < in.size()) {",
-   "mutant_id": 30,
+   "mutant_id": 31,
    "path": "schemata",
    "killed_by": "extra::FamCensusOneHundredTwelvePercentOverline",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1040 [c1 #596 pctruns] runs of \"a%%ob\": differs at byte 13 (got size 13, want size 27; got 0x00, want 0x0A)",
-   "test_seconds": 0.58,
-   "seconds": 0.58,
-   "confirmed_alone": true
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/cad2d_censusonehundredtwelve.h",
-   "line": 40,
-   "function": "dino8::kernel::cad2d::censusonehundredtwelve::ExpandPercentRuns(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
-   "operator": "relational",
-   "desc": "< -> >",
-   "original": "  while (i < in.size()) {",
-   "mutated": "  while (i > in.size()) {",
-   "mutant_id": 43,
-   "path": "schemata",
-   "killed_by": "extra::FamCensusOneHundredTwelvePercentOverline",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1040 [c1 #596 pctruns] runs of \"a%%ob\": differs at byte 0 (got size 0, want size 27; got 0x00, want 0x73)",
-   "test_seconds": 0.58,
-   "seconds": 0.58,
+   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1040 [c1 #696 pctruns] runs of \"a%%ob\": differs at byte 13 (got size 13, want size 27; got 0x00, want 0x0A)",
+   "test_seconds": 0.74,
+   "seconds": 0.75,
    "confirmed_alone": true
   },
   {
@@ -1656,104 +1638,32 @@
    "desc": "< -> <=",
    "original": "  while (i < in.size()) {",
    "mutated": "  while (i <= in.size()) {",
+   "mutant_id": 44,
+   "path": "schemata",
+   "killed_by": "extra::FamCensusOneHundredTwelvePercentOverline",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1040 [c1 #695 pctruns] runs of \"%%o\": differs at byte 0 (got size 16, want size 0; got 0x73, want 0x00)",
+   "test_seconds": 0.98,
+   "seconds": 0.98,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_censusonehundredtwelve.h",
+   "line": 40,
+   "function": "dino8::kernel::cad2d::censusonehundredtwelve::ExpandPercentRuns(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "relational",
+   "desc": "< -> >",
+   "original": "  while (i < in.size()) {",
+   "mutated": "  while (i > in.size()) {",
    "mutant_id": 52,
    "path": "schemata",
    "killed_by": "extra::FamCensusOneHundredTwelvePercentOverline",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1040 [c1 #595 pctruns] runs of \"%%o\": differs at byte 0 (got size 16, want size 0; got 0x73, want 0x00)",
-   "test_seconds": 0.59,
-   "seconds": 0.59,
-   "confirmed_alone": true
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/cad2d_censusonehundredtwelve.h",
-   "line": 41,
-   "function": "dino8::kernel::cad2d::censusonehundredtwelve::ExpandPercentRuns(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
-   "operator": "arith",
-   "desc": "+ -> -",
-   "original": "    if (in[i] == '%' && in[i + 1] == '%') {",
-   "mutated": "    if (in[i] == '%' && in[i - 1] == '%') {",
-   "mutant_id": 23,
-   "path": "schemata",
-   "killed_by": "extra::FamCensusOneHundredTwelvePercentOverline",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1040 [c1 #595 pctruns] runs of \"%%o\": differs at byte 0 (got size 15, want size 0; got 0x73, want 0x00)",
-   "test_seconds": 0.59,
-   "seconds": 0.59,
-   "confirmed_alone": true
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/cad2d_censusonehundredtwelve.h",
-   "line": 41,
-   "function": "dino8::kernel::cad2d::censusonehundredtwelve::ExpandPercentRuns(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
-   "operator": "relational",
-   "desc": "== -> !=",
-   "original": "    if (in[i] == '%' && in[i + 1] == '%') {",
-   "mutated": "    if (in[i] != '%' && in[i + 1] == '%') {",
-   "mutant_id": 39,
-   "path": "schemata",
-   "killed_by": "extra::FamCensusOneHundredTwelvePercentOverline",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1040 [c1 #595 pctruns] runs of \"%%o\": differs at byte 0 (got size 15, want size 0; got 0x73, want 0x00)",
-   "test_seconds": 0.57,
-   "seconds": 0.57,
-   "confirmed_alone": true
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/cad2d_censusonehundredtwelve.h",
-   "line": 41,
-   "function": "dino8::kernel::cad2d::censusonehundredtwelve::ExpandPercentRuns(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
-   "operator": "unary-minus",
-   "desc": "insert unary minus before 1",
-   "original": "    if (in[i] == '%' && in[i + 1] == '%') {",
-   "mutated": "    if (in[i] == '%' && in[i + -1] == '%') {",
-   "mutant_id": 49,
-   "path": "schemata",
-   "killed_by": "extra::FamCensusOneHundredTwelvePercentOverline",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1040 [c1 #595 pctruns] runs of \"%%o\": differs at byte 0 (got size 15, want size 0; got 0x73, want 0x00)",
-   "test_seconds": 0.58,
-   "seconds": 0.58,
-   "confirmed_alone": true
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/cad2d_censusonehundredtwelve.h",
-   "line": 41,
-   "function": "dino8::kernel::cad2d::censusonehundredtwelve::ExpandPercentRuns(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
-   "operator": "literal-int",
-   "desc": "1 -> 0",
-   "original": "    if (in[i] == '%' && in[i + 1] == '%') {",
-   "mutated": "    if (in[i] == '%' && in[i + 0] == '%') {",
-   "mutant_id": 57,
-   "path": "schemata",
-   "killed_by": "extra::FamCensusOneHundredTwelvePercentOverline",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1040 [c2 #612 pctruns] runs of \"%xoa\": differs at byte 5 (got size 13, want size 16; got 0x61, want 0x25)",
-   "test_seconds": 0.58,
-   "seconds": 0.58,
-   "confirmed_alone": true
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/cad2d_censusonehundredtwelve.h",
-   "line": 41,
-   "function": "dino8::kernel::cad2d::censusonehundredtwelve::ExpandPercentRuns(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
-   "operator": "negation",
-   "desc": "if (cond) -> if (!(cond))",
-   "original": "    if (in[i] == '%' && in[i + 1] == '%') {",
-   "mutated": "    if (!(in[i] == '%' && in[i + 1] == '%')) {",
-   "mutant_id": 63,
-   "path": "schemata",
-   "killed_by": "extra::FamCensusOneHundredTwelvePercentOverline",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1040 [c1 #595 pctruns] runs of \"%%o\": differs at byte 0 (got size 15, want size 0; got 0x73, want 0x00)",
-   "test_seconds": 0.59,
-   "seconds": 0.59,
+   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1040 [c1 #696 pctruns] runs of \"a%%ob\": differs at byte 0 (got size 0, want size 27; got 0x00, want 0x73)",
+   "test_seconds": 0.64,
+   "seconds": 0.64,
    "confirmed_alone": true
   },
   {
@@ -1764,14 +1674,32 @@
    "desc": "&& -> ||",
    "original": "    if (in[i] == '%' && in[i + 1] == '%') {",
    "mutated": "    if (in[i] == '%' || in[i + 1] == '%') {",
-   "mutant_id": 66,
+   "mutant_id": 25,
    "path": "schemata",
    "killed_by": "extra::FamCensusOneHundredTwelvePercentOverline",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1040 [c2 #611 pctruns] runs of \"% %oa\": differs at byte 6 (got size 27, want size 17; got 0x22, want 0x20)",
-   "test_seconds": 0.57,
-   "seconds": 0.57,
+   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1040 [c2 #711 pctruns] runs of \"% %oa\": differs at byte 6 (got size 27, want size 17; got 0x22, want 0x20)",
+   "test_seconds": 0.88,
+   "seconds": 0.88,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_censusonehundredtwelve.h",
+   "line": 41,
+   "function": "dino8::kernel::cad2d::censusonehundredtwelve::ExpandPercentRuns(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "literal-int",
+   "desc": "1 -> 0",
+   "original": "    if (in[i] == '%' && in[i + 1] == '%') {",
+   "mutated": "    if (in[i] == '%' && in[i + 0] == '%') {",
+   "mutant_id": 41,
+   "path": "schemata",
+   "killed_by": "extra::FamCensusOneHundredTwelvePercentOverline",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1040 [c2 #712 pctruns] runs of \"%xoa\": differs at byte 5 (got size 13, want size 16; got 0x61, want 0x25)",
+   "test_seconds": 1.02,
+   "seconds": 1.02,
    "confirmed_alone": true
   },
   {
@@ -1782,14 +1710,68 @@
    "desc": "== -> !=",
    "original": "    if (in[i] == '%' && in[i + 1] == '%') {",
    "mutated": "    if (in[i] == '%' && in[i + 1] != '%') {",
-   "mutant_id": 68,
+   "mutant_id": 49,
    "path": "schemata",
    "killed_by": "extra::FamCensusOneHundredTwelvePercentOverline",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1040 [c1 #595 pctruns] runs of \"%%o\": differs at byte 0 (got size 15, want size 0; got 0x73, want 0x00)",
-   "test_seconds": 0.59,
-   "seconds": 0.59,
+   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1040 [c1 #695 pctruns] runs of \"%%o\": differs at byte 0 (got size 15, want size 0; got 0x73, want 0x00)",
+   "test_seconds": 0.71,
+   "seconds": 0.71,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_censusonehundredtwelve.h",
+   "line": 41,
+   "function": "dino8::kernel::cad2d::censusonehundredtwelve::ExpandPercentRuns(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "original": "    if (in[i] == '%' && in[i + 1] == '%') {",
+   "mutated": "    if (in[i] == '%' && in[i - 1] == '%') {",
+   "mutant_id": 57,
+   "path": "schemata",
+   "killed_by": "extra::FamCensusOneHundredTwelvePercentOverline",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1040 [c1 #695 pctruns] runs of \"%%o\": differs at byte 0 (got size 15, want size 0; got 0x73, want 0x00)",
+   "test_seconds": 0.73,
+   "seconds": 0.73,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_censusonehundredtwelve.h",
+   "line": 41,
+   "function": "dino8::kernel::cad2d::censusonehundredtwelve::ExpandPercentRuns(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "    if (in[i] == '%' && in[i + 1] == '%') {",
+   "mutated": "    if (!(in[i] == '%' && in[i + 1] == '%')) {",
+   "mutant_id": 62,
+   "path": "schemata",
+   "killed_by": "extra::FamCensusOneHundredTwelvePercentOverline",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1040 [c1 #695 pctruns] runs of \"%%o\": differs at byte 0 (got size 15, want size 0; got 0x73, want 0x00)",
+   "test_seconds": 0.79,
+   "seconds": 0.79,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_censusonehundredtwelve.h",
+   "line": 41,
+   "function": "dino8::kernel::cad2d::censusonehundredtwelve::ExpandPercentRuns(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1",
+   "original": "    if (in[i] == '%' && in[i + 1] == '%') {",
+   "mutated": "    if (in[i] == '%' && in[i + -1] == '%') {",
+   "mutant_id": 66,
+   "path": "schemata",
+   "killed_by": "extra::FamCensusOneHundredTwelvePercentOverline",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1040 [c1 #695 pctruns] runs of \"%%o\": differs at byte 0 (got size 15, want size 0; got 0x73, want 0x00)",
+   "test_seconds": 0.8,
+   "seconds": 0.8,
    "confirmed_alone": true
   },
   {
@@ -1800,14 +1782,32 @@
    "desc": "1 -> 2",
    "original": "    if (in[i] == '%' && in[i + 1] == '%') {",
    "mutated": "    if (in[i] == '%' && in[i + 2] == '%') {",
+   "mutant_id": 68,
+   "path": "schemata",
+   "killed_by": "extra::FamCensusOneHundredTwelvePercentOverline",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1040 [c1 #695 pctruns] runs of \"%%o\": differs at byte 0 (got size 15, want size 0; got 0x73, want 0x00)",
+   "test_seconds": 0.72,
+   "seconds": 0.72,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_censusonehundredtwelve.h",
+   "line": 41,
+   "function": "dino8::kernel::cad2d::censusonehundredtwelve::ExpandPercentRuns(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "original": "    if (in[i] == '%' && in[i + 1] == '%') {",
+   "mutated": "    if (in[i] != '%' && in[i + 1] == '%') {",
    "mutant_id": 69,
    "path": "schemata",
    "killed_by": "extra::FamCensusOneHundredTwelvePercentOverline",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1040 [c1 #595 pctruns] runs of \"%%o\": differs at byte 0 (got size 15, want size 0; got 0x73, want 0x00)",
-   "test_seconds": 0.57,
-   "seconds": 0.57,
+   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1040 [c1 #695 pctruns] runs of \"%%o\": differs at byte 0 (got size 15, want size 0; got 0x73, want 0x00)",
+   "test_seconds": 0.7,
+   "seconds": 0.7,
    "confirmed_alone": true
   },
   {
@@ -1818,14 +1818,14 @@
    "desc": "+ -> -",
    "original": "      const char c = static_cast<char>(std::tolower(static_cast<unsigned char>(in[i + 2])));",
    "mutated": "      const char c = static_cast<char>(std::tolower(static_cast<unsigned char>(in[i - 2])));",
-   "mutant_id": 29,
+   "mutant_id": 27,
    "path": "schemata",
    "killed_by": "extra::FamCensusOneHundredTwelvePercentOverline",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1040 [c1 #595 pctruns] runs of \"%%o\": differs at byte 0 (got size 15, want size 0; got 0x73, want 0x00)",
-   "test_seconds": 0.61,
-   "seconds": 0.61,
+   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1040 [c1 #695 pctruns] runs of \"%%o\": differs at byte 0 (got size 15, want size 0; got 0x73, want 0x00)",
+   "test_seconds": 0.79,
+   "seconds": 0.79,
    "confirmed_alone": true
   },
   {
@@ -1841,27 +1841,9 @@
    "killed_by": "extra::FamCensusOneHundredTwelvePercentOverline",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1040 [c1 #595 pctruns] runs of \"%%o\": differs at byte 0 (got size 15, want size 0; got 0x73, want 0x00)",
-   "test_seconds": 0.57,
-   "seconds": 0.57,
-   "confirmed_alone": true
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/cad2d_censusonehundredtwelve.h",
-   "line": 42,
-   "function": "dino8::kernel::cad2d::censusonehundredtwelve::ExpandPercentRuns(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
-   "operator": "literal-int",
-   "desc": "2 -> 3",
-   "original": "      const char c = static_cast<char>(std::tolower(static_cast<unsigned char>(in[i + 2])));",
-   "mutated": "      const char c = static_cast<char>(std::tolower(static_cast<unsigned char>(in[i + 3])));",
-   "mutant_id": 51,
-   "path": "schemata",
-   "killed_by": "extra::FamCensusOneHundredTwelvePercentOverline",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1040 [c1 #595 pctruns] runs of \"%%o\": differs at byte 0 (got size 15, want size 0; got 0x73, want 0x00)",
-   "test_seconds": 0.57,
-   "seconds": 0.57,
+   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1040 [c1 #695 pctruns] runs of \"%%o\": differs at byte 0 (got size 15, want size 0; got 0x73, want 0x00)",
+   "test_seconds": 0.95,
+   "seconds": 0.95,
    "confirmed_alone": true
   },
   {
@@ -1872,68 +1854,32 @@
    "desc": "2 -> 1",
    "original": "      const char c = static_cast<char>(std::tolower(static_cast<unsigned char>(in[i + 2])));",
    "mutated": "      const char c = static_cast<char>(std::tolower(static_cast<unsigned char>(in[i + 1])));",
-   "mutant_id": 59,
-   "path": "schemata",
-   "killed_by": "extra::FamCensusOneHundredTwelvePercentOverline",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1040 [c1 #595 pctruns] runs of \"%%o\": differs at byte 0 (got size 15, want size 0; got 0x73, want 0x00)",
-   "test_seconds": 0.59,
-   "seconds": 0.59,
-   "confirmed_alone": true
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/cad2d_censusonehundredtwelve.h",
-   "line": 43,
-   "function": "dino8::kernel::cad2d::censusonehundredtwelve::ExpandPercentRuns(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
-   "operator": "negation",
-   "desc": "if (cond) -> if (!(cond))",
-   "original": "      if (c == 'o' || c == 'u') {",
-   "mutated": "      if (!(c == 'o' || c == 'u')) {",
-   "mutant_id": 25,
-   "path": "schemata",
-   "killed_by": "extra::FamCensusOneHundredTwelvePercentOverline",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1040 [c1 #595 pctruns] runs of \"%%o\": differs at byte 0 (got size 15, want size 0; got 0x73, want 0x00)",
-   "test_seconds": 0.59,
-   "seconds": 0.59,
-   "confirmed_alone": true
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/cad2d_censusonehundredtwelve.h",
-   "line": 43,
-   "function": "dino8::kernel::cad2d::censusonehundredtwelve::ExpandPercentRuns(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
-   "operator": "relational",
-   "desc": "== -> !=",
-   "original": "      if (c == 'o' || c == 'u') {",
-   "mutated": "      if (c != 'o' || c == 'u') {",
-   "mutant_id": 41,
-   "path": "schemata",
-   "killed_by": "extra::FamCensusOneHundredTwelvePercentOverline",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1040 [c1 #595 pctruns] runs of \"%%o\": differs at byte 0 (got size 15, want size 0; got 0x73, want 0x00)",
-   "test_seconds": 0.58,
-   "seconds": 0.58,
-   "confirmed_alone": true
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/cad2d_censusonehundredtwelve.h",
-   "line": 43,
-   "function": "dino8::kernel::cad2d::censusonehundredtwelve::ExpandPercentRuns(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
-   "operator": "logical",
-   "desc": "|| -> &&",
-   "original": "      if (c == 'o' || c == 'u') {",
-   "mutated": "      if (c == 'o' && c == 'u') {",
    "mutant_id": 50,
    "path": "schemata",
    "killed_by": "extra::FamCensusOneHundredTwelvePercentOverline",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1040 [c1 #595 pctruns] runs of \"%%o\": differs at byte 0 (got size 15, want size 0; got 0x73, want 0x00)",
-   "test_seconds": 0.56,
-   "seconds": 0.56,
+   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1040 [c1 #695 pctruns] runs of \"%%o\": differs at byte 0 (got size 15, want size 0; got 0x73, want 0x00)",
+   "test_seconds": 0.92,
+   "seconds": 0.92,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_censusonehundredtwelve.h",
+   "line": 42,
+   "function": "dino8::kernel::cad2d::censusonehundredtwelve::ExpandPercentRuns(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "literal-int",
+   "desc": "2 -> 3",
+   "original": "      const char c = static_cast<char>(std::tolower(static_cast<unsigned char>(in[i + 2])));",
+   "mutated": "      const char c = static_cast<char>(std::tolower(static_cast<unsigned char>(in[i + 3])));",
+   "mutant_id": 58,
+   "path": "schemata",
+   "killed_by": "extra::FamCensusOneHundredTwelvePercentOverline",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1040 [c1 #695 pctruns] runs of \"%%o\": differs at byte 0 (got size 15, want size 0; got 0x73, want 0x00)",
+   "test_seconds": 0.79,
+   "seconds": 0.8,
    "confirmed_alone": true
   },
   {
@@ -1944,14 +1890,68 @@
    "desc": "== -> !=",
    "original": "      if (c == 'o' || c == 'u') {",
    "mutated": "      if (c == 'o' || c != 'u') {",
-   "mutant_id": 58,
+   "mutant_id": 21,
    "path": "schemata",
    "killed_by": "extra::FamCensusOneHundredTwelvePercentOverline",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1040 [c2 #604 pctruns] runs of \"%%\": differs at byte 0 (got size 0, want size 14; got 0x00, want 0x73)",
-   "test_seconds": 0.59,
-   "seconds": 0.59,
+   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1040 [c2 #704 pctruns] runs of \"%%\": differs at byte 0 (got size 0, want size 14; got 0x00, want 0x73)",
+   "test_seconds": 0.74,
+   "seconds": 0.74,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_censusonehundredtwelve.h",
+   "line": 43,
+   "function": "dino8::kernel::cad2d::censusonehundredtwelve::ExpandPercentRuns(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "      if (c == 'o' || c == 'u') {",
+   "mutated": "      if (!(c == 'o' || c == 'u')) {",
+   "mutant_id": 37,
+   "path": "schemata",
+   "killed_by": "extra::FamCensusOneHundredTwelvePercentOverline",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1040 [c1 #695 pctruns] runs of \"%%o\": differs at byte 0 (got size 15, want size 0; got 0x73, want 0x00)",
+   "test_seconds": 0.74,
+   "seconds": 0.74,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_censusonehundredtwelve.h",
+   "line": 43,
+   "function": "dino8::kernel::cad2d::censusonehundredtwelve::ExpandPercentRuns(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "logical",
+   "desc": "|| -> &&",
+   "original": "      if (c == 'o' || c == 'u') {",
+   "mutated": "      if (c == 'o' && c == 'u') {",
+   "mutant_id": 48,
+   "path": "schemata",
+   "killed_by": "extra::FamCensusOneHundredTwelvePercentOverline",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1040 [c1 #695 pctruns] runs of \"%%o\": differs at byte 0 (got size 15, want size 0; got 0x73, want 0x00)",
+   "test_seconds": 0.7,
+   "seconds": 0.71,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_censusonehundredtwelve.h",
+   "line": 43,
+   "function": "dino8::kernel::cad2d::censusonehundredtwelve::ExpandPercentRuns(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "original": "      if (c == 'o' || c == 'u') {",
+   "mutated": "      if (c != 'o' || c == 'u') {",
+   "mutant_id": 56,
+   "path": "schemata",
+   "killed_by": "extra::FamCensusOneHundredTwelvePercentOverline",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1040 [c1 #695 pctruns] runs of \"%%o\": differs at byte 0 (got size 15, want size 0; got 0x73, want 0x00)",
+   "test_seconds": 0.96,
+   "seconds": 0.96,
    "confirmed_alone": true
   },
   {
@@ -1962,32 +1962,14 @@
    "desc": "delete statement",
    "original": "        flush();",
    "mutated": "        ;",
-   "mutant_id": 28,
+   "mutant_id": 30,
    "path": "schemata",
    "killed_by": "extra::FamCensusOneHundredTwelvePercentOverline",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1040 [c1 #596 pctruns] runs of \"a%%ob\": differs at byte 6 (got size 14, want size 27; got 0x62, want 0x22)",
-   "test_seconds": 0.59,
-   "seconds": 0.59,
-   "confirmed_alone": true
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/cad2d_censusonehundredtwelve.h",
-   "line": 45,
-   "function": "dino8::kernel::cad2d::censusonehundredtwelve::ExpandPercentRuns(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
-   "operator": "negation",
-   "desc": "remove !",
-   "original": "        if (c == 'o') over = !over;",
-   "mutated": "        if (c == 'o') over = over;",
-   "mutant_id": 31,
-   "path": "schemata",
-   "killed_by": "extra::FamCensusOneHundredTwelvePercentOverline",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1040 [c1 #596 pctruns] runs of \"a%%ob\": differs at byte 6 (got size 14, want size 27; got 0x62, want 0x22)",
-   "test_seconds": 0.57,
-   "seconds": 0.57,
+   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1040 [c1 #696 pctruns] runs of \"a%%ob\": differs at byte 6 (got size 14, want size 27; got 0x62, want 0x22)",
+   "test_seconds": 0.77,
+   "seconds": 0.77,
    "confirmed_alone": true
   },
   {
@@ -1998,14 +1980,14 @@
    "desc": "== -> !=",
    "original": "        if (c == 'o') over = !over;",
    "mutated": "        if (c != 'o') over = !over;",
-   "mutant_id": 44,
+   "mutant_id": 28,
    "path": "schemata",
    "killed_by": "extra::FamCensusOneHundredTwelvePercentOverline",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1040 [c1 #596 pctruns] runs of \"a%%ob\": differs at byte 23 (got size 27, want size 27; got 0x30, want 0x31)",
-   "test_seconds": 0.58,
-   "seconds": 0.58,
+   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1040 [c1 #696 pctruns] runs of \"a%%ob\": differs at byte 23 (got size 27, want size 27; got 0x30, want 0x31)",
+   "test_seconds": 0.88,
+   "seconds": 0.89,
    "confirmed_alone": true
   },
   {
@@ -2016,14 +1998,32 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "        if (c == 'o') over = !over;",
    "mutated": "        if (!(c == 'o')) over = !over;",
-   "mutant_id": 53,
+   "mutant_id": 43,
    "path": "schemata",
    "killed_by": "extra::FamCensusOneHundredTwelvePercentOverline",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1040 [c1 #596 pctruns] runs of \"a%%ob\": differs at byte 23 (got size 27, want size 27; got 0x30, want 0x31)",
-   "test_seconds": 0.56,
-   "seconds": 0.56,
+   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1040 [c1 #696 pctruns] runs of \"a%%ob\": differs at byte 23 (got size 27, want size 27; got 0x30, want 0x31)",
+   "test_seconds": 0.65,
+   "seconds": 0.65,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_censusonehundredtwelve.h",
+   "line": 45,
+   "function": "dino8::kernel::cad2d::censusonehundredtwelve::ExpandPercentRuns(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "negation",
+   "desc": "remove !",
+   "original": "        if (c == 'o') over = !over;",
+   "mutated": "        if (c == 'o') over = over;",
+   "mutant_id": 51,
+   "path": "schemata",
+   "killed_by": "extra::FamCensusOneHundredTwelvePercentOverline",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1040 [c1 #696 pctruns] runs of \"a%%ob\": differs at byte 6 (got size 14, want size 27; got 0x62, want 0x22)",
+   "test_seconds": 0.85,
+   "seconds": 0.85,
    "confirmed_alone": true
   },
   {
@@ -2039,78 +2039,9 @@
    "killed_by": "extra::FamCensusOneHundredTwelvePercentOverline",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1040 [c3 #614 pctruns] runs of \"%%oa%%ub\": differs at byte 6 (got size 14, want size 27; got 0x62, want 0x22)",
-   "test_seconds": 0.56,
-   "seconds": 0.56,
-   "confirmed_alone": true
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/cad2d_censusonehundredtwelve.h",
-   "line": 47,
-   "function": "dino8::kernel::cad2d::censusonehundredtwelve::ExpandPercentRuns(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
-   "operator": "unary-minus",
-   "desc": "insert unary minus before 3",
-   "original": "        i += 3;",
-   "mutated": "        i += -3;",
-   "mutant_id": 19,
-   "path": "schemata",
-   "killed_by": "extra::FamCensusOneHundredTwelvePercentOverline",
-   "status": "killed",
-   "tag": "crash",
-   "first_failing_check": "terminated by signal 9: FAILED: D8-AUTOCAD-CENSUS-1040 [c1 #596 pctruns] runs of \"a%%ob\": differs at byte 13 (got size 13, want size 27; got 0x00, want 0x0A)",
-   "test_seconds": 11.01,
-   "seconds": 11.02
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/cad2d_censusonehundredtwelve.h",
-   "line": 47,
-   "function": "dino8::kernel::cad2d::censusonehundredtwelve::ExpandPercentRuns(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
-   "operator": "arith",
-   "desc": "+= -> -=",
-   "original": "        i += 3;",
-   "mutated": "        i -= 3;",
-   "mutant_id": 37,
-   "path": "schemata",
-   "killed_by": "extra::FamCensusOneHundredTwelvePercentOverline",
-   "status": "killed",
-   "tag": "timeout",
-   "first_failing_check": "timeout after 20s",
-   "test_seconds": 20.88,
-   "seconds": 20.88
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/cad2d_censusonehundredtwelve.h",
-   "line": 47,
-   "function": "dino8::kernel::cad2d::censusonehundredtwelve::ExpandPercentRuns(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
-   "operator": "delete-statement",
-   "desc": "delete statement",
-   "original": "        i += 3;",
-   "mutated": "        ;",
-   "mutant_id": 48,
-   "path": "schemata",
-   "killed_by": "extra::FamCensusOneHundredTwelvePercentOverline",
-   "status": "killed",
-   "tag": "timeout",
-   "first_failing_check": "timeout after 20s",
-   "test_seconds": 21.02,
-   "seconds": 21.02
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/cad2d_censusonehundredtwelve.h",
-   "line": 47,
-   "function": "dino8::kernel::cad2d::censusonehundredtwelve::ExpandPercentRuns(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
-   "operator": "literal-int",
-   "desc": "3 -> 2",
-   "original": "        i += 3;",
-   "mutated": "        i += 2;",
-   "mutant_id": 56,
-   "path": "schemata",
-   "killed_by": "extra::FamCensusOneHundredTwelvePercentOverline",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1040 [c1 #595 pctruns] runs of \"%%o\": differs at byte 0 (got size 13, want size 0; got 0x73, want 0x00)",
-   "test_seconds": 0.58,
-   "seconds": 0.58,
+   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1040 [c3 #714 pctruns] runs of \"%%oa%%ub\": differs at byte 6 (got size 14, want size 27; got 0x62, want 0x22)",
+   "test_seconds": 0.99,
+   "seconds": 0.99,
    "confirmed_alone": true
   },
   {
@@ -2121,14 +2052,83 @@
    "desc": "3 -> 4",
    "original": "        i += 3;",
    "mutated": "        i += 4;",
-   "mutant_id": 62,
+   "mutant_id": 33,
    "path": "schemata",
    "killed_by": "extra::FamCensusOneHundredTwelvePercentOverline",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1040 [c1 #596 pctruns] runs of \"a%%ob\": differs at byte 13 (got size 13, want size 27; got 0x00, want 0x0A)",
-   "test_seconds": 0.56,
-   "seconds": 0.56,
+   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1040 [c1 #696 pctruns] runs of \"a%%ob\": differs at byte 13 (got size 13, want size 27; got 0x00, want 0x0A)",
+   "test_seconds": 0.7,
+   "seconds": 0.7,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_censusonehundredtwelve.h",
+   "line": 47,
+   "function": "dino8::kernel::cad2d::censusonehundredtwelve::ExpandPercentRuns(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "arith",
+   "desc": "+= -> -=",
+   "original": "        i += 3;",
+   "mutated": "        i -= 3;",
+   "mutant_id": 45,
+   "path": "schemata",
+   "killed_by": "extra::FamCensusOneHundredTwelvePercentOverline",
+   "status": "killed",
+   "tag": "timeout",
+   "first_failing_check": "timeout after 20s",
+   "test_seconds": 21.36,
+   "seconds": 21.36
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_censusonehundredtwelve.h",
+   "line": 47,
+   "function": "dino8::kernel::cad2d::censusonehundredtwelve::ExpandPercentRuns(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 3",
+   "original": "        i += 3;",
+   "mutated": "        i += -3;",
+   "mutant_id": 53,
+   "path": "schemata",
+   "killed_by": "extra::FamCensusOneHundredTwelvePercentOverline",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 9: FAILED: D8-AUTOCAD-CENSUS-1040 [c1 #696 pctruns] runs of \"a%%ob\": differs at byte 13 (got size 13, want size 27; got 0x00, want 0x0A)",
+   "test_seconds": 15.96,
+   "seconds": 15.96
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_censusonehundredtwelve.h",
+   "line": 47,
+   "function": "dino8::kernel::cad2d::censusonehundredtwelve::ExpandPercentRuns(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "        i += 3;",
+   "mutated": "        ;",
+   "mutant_id": 59,
+   "path": "schemata",
+   "killed_by": "extra::FamCensusOneHundredTwelvePercentOverline",
+   "status": "killed",
+   "tag": "timeout",
+   "first_failing_check": "timeout after 20s",
+   "test_seconds": 21.21,
+   "seconds": 21.21
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_censusonehundredtwelve.h",
+   "line": 47,
+   "function": "dino8::kernel::cad2d::censusonehundredtwelve::ExpandPercentRuns(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "literal-int",
+   "desc": "3 -> 2",
+   "original": "        i += 3;",
+   "mutated": "        i += 2;",
+   "mutant_id": 63,
+   "path": "schemata",
+   "killed_by": "extra::FamCensusOneHundredTwelvePercentOverline",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1040 [c1 #695 pctruns] runs of \"%%o\": differs at byte 0 (got size 13, want size 0; got 0x73, want 0x00)",
+   "test_seconds": 0.8,
+   "seconds": 0.8,
    "confirmed_alone": true
   },
   {
@@ -2139,14 +2139,14 @@
    "desc": "continue -> break",
    "original": "        continue;",
    "mutated": "        break;",
-   "mutant_id": 32,
+   "mutant_id": 12,
    "path": "schemata",
    "killed_by": "extra::FamCensusOneHundredTwelvePercentOverline",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1040 [c1 #596 pctruns] runs of \"a%%ob\": differs at byte 13 (got size 13, want size 27; got 0x00, want 0x0A)",
-   "test_seconds": 0.53,
-   "seconds": 0.53,
+   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1040 [c1 #696 pctruns] runs of \"a%%ob\": differs at byte 13 (got size 13, want size 27; got 0x00, want 0x0A)",
+   "test_seconds": 0.87,
+   "seconds": 0.87,
    "confirmed_alone": true
   },
   {
@@ -2157,14 +2157,14 @@
    "desc": "delete statement",
    "original": "    chunk.push_back(in[i++]);",
    "mutated": "    ;",
-   "mutant_id": 21,
+   "mutant_id": 7,
    "path": "schemata",
    "killed_by": "extra::FamCensusOneHundredTwelvePercentOverline",
    "status": "killed",
    "tag": "timeout",
    "first_failing_check": "timeout after 20s",
-   "test_seconds": 20.64,
-   "seconds": 20.64
+   "test_seconds": 21.23,
+   "seconds": 21.23
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_censusonehundredtwelve.h",
@@ -2174,14 +2174,14 @@
    "desc": "delete statement",
    "original": "  flush();",
    "mutated": "  ;",
-   "mutant_id": 12,
+   "mutant_id": 29,
    "path": "schemata",
    "killed_by": "extra::FamCensusOneHundredTwelvePercentOverline",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1040 [c1 #596 pctruns] runs of \"a%%ob\": differs at byte 13 (got size 13, want size 27; got 0x00, want 0x0A)",
-   "test_seconds": 0.57,
-   "seconds": 0.57,
+   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1040 [c1 #696 pctruns] runs of \"a%%ob\": differs at byte 13 (got size 13, want size 27; got 0x00, want 0x0A)",
+   "test_seconds": 0.61,
+   "seconds": 0.61,
    "confirmed_alone": true
   },
   {
@@ -2192,14 +2192,14 @@
    "desc": "return <expr> -> return {}",
    "original": "  return out;",
    "mutated": "  return {};",
-   "mutant_id": 27,
+   "mutant_id": 32,
    "path": "schemata",
    "killed_by": "extra::FamCensusOneHundredTwelvePercentOverline",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1040 [c1 #596 pctruns] runs of \"a%%ob\": differs at byte 0 (got size 0, want size 27; got 0x00, want 0x73)",
-   "test_seconds": 0.58,
-   "seconds": 0.58,
+   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1040 [c1 #696 pctruns] runs of \"a%%ob\": differs at byte 0 (got size 0, want size 27; got 0x00, want 0x73)",
+   "test_seconds": 0.8,
+   "seconds": 0.8,
    "confirmed_alone": true
   },
   {
@@ -2216,8 +2216,8 @@
    "status": "killed",
    "tag": "crash",
    "first_failing_check": "terminated by signal 11",
-   "test_seconds": 0.66,
-   "seconds": 0.66
+   "test_seconds": 0.75,
+   "seconds": 0.76
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_censusonehundredtwelve.h",
@@ -2232,27 +2232,9 @@
    "killed_by": "extra::FamCensusOneHundredTwelveLinetypeBorder",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1127 [c1 #647 ltres] resolution of \"BORDER\": differs at byte 0 (got size 2, want size 46; got 0x4E, want 0x4F)",
-   "test_seconds": 0.64,
-   "seconds": 0.64,
-   "confirmed_alone": true
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/cad2d_censusonehundredtwelve.h",
-   "line": 101,
-   "function": "dino8::kernel::cad2d::censusonehundredtwelve::ResolveLinetype(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
-   "operator": "relational",
-   "desc": "!= -> ==",
-   "original": "    if (at == std::string::npos || at + suffix.size() != n.size()) continue;",
-   "mutated": "    if (at == std::string::npos || at + suffix.size() == n.size()) continue;",
-   "mutant_id": 24,
-   "path": "schemata",
-   "killed_by": "extra::FamCensusOneHundredTwelveLinetypeBorder",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1127 [c1 #647 ltres] resolution of \"BORDER\": differs at byte 0 (got size 2, want size 46; got 0x4E, want 0x4F)",
-   "test_seconds": 0.64,
-   "seconds": 0.64,
+   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1127 [c1 #747 ltres] resolution of \"BORDER\": differs at byte 0 (got size 2, want size 46; got 0x4E, want 0x4F)",
+   "test_seconds": 0.95,
+   "seconds": 0.96,
    "confirmed_alone": true
   },
   {
@@ -2263,14 +2245,32 @@
    "desc": "continue -> break",
    "original": "    if (at == std::string::npos || at + suffix.size() != n.size()) continue;",
    "mutated": "    if (at == std::string::npos || at + suffix.size() != n.size()) break;",
-   "mutant_id": 38,
+   "mutant_id": 9,
    "path": "schemata",
    "killed_by": "extra::FamCensusOneHundredTwelveLinetypeBorder",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1127 [c1 #647 ltres] resolution of \"BORDER\": differs at byte 0 (got size 2, want size 46; got 0x4E, want 0x4F)",
-   "test_seconds": 0.67,
-   "seconds": 0.67,
+   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1127 [c1 #747 ltres] resolution of \"BORDER\": differs at byte 0 (got size 2, want size 46; got 0x4E, want 0x4F)",
+   "test_seconds": 1.05,
+   "seconds": 1.05,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_censusonehundredtwelve.h",
+   "line": 101,
+   "function": "dino8::kernel::cad2d::censusonehundredtwelve::ResolveLinetype(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "relational",
+   "desc": "!= -> ==",
+   "original": "    if (at == std::string::npos || at + suffix.size() != n.size()) continue;",
+   "mutated": "    if (at == std::string::npos || at + suffix.size() == n.size()) continue;",
+   "mutant_id": 34,
+   "path": "schemata",
+   "killed_by": "extra::FamCensusOneHundredTwelveLinetypeBorder",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1127 [c1 #747 ltres] resolution of \"BORDER\": differs at byte 0 (got size 2, want size 46; got 0x4E, want 0x4F)",
+   "test_seconds": 0.92,
+   "seconds": 0.92,
    "confirmed_alone": true
   },
   {
@@ -2286,27 +2286,9 @@
    "killed_by": "extra::FamCensusOneHundredTwelveLinetypeBorder",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1127 [c3 #656 ltres] resolution of \"BORDERX22\": differs at byte 0 (got size 39, want size 2; got 0x4F, want 0x4E)",
-   "test_seconds": 0.66,
-   "seconds": 0.66,
-   "confirmed_alone": true
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/cad2d_censusonehundredtwelve.h",
-   "line": 101,
-   "function": "dino8::kernel::cad2d::censusonehundredtwelve::ResolveLinetype(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
-   "operator": "negation",
-   "desc": "if (cond) -> if (!(cond))",
-   "original": "    if (at == std::string::npos || at + suffix.size() != n.size()) continue;",
-   "mutated": "    if (!(at == std::string::npos || at + suffix.size() != n.size())) continue;",
-   "mutant_id": 54,
-   "path": "schemata",
-   "killed_by": "extra::FamCensusOneHundredTwelveLinetypeBorder",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1127 [c1 #647 ltres] resolution of \"BORDER\": differs at byte 10 (got size 39, want size 46; got 0x32, want 0x31)",
-   "test_seconds": 0.68,
-   "seconds": 0.68,
+   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1127 [c3 #756 ltres] resolution of \"BORDERX22\": differs at byte 0 (got size 39, want size 2; got 0x4F, want 0x4E)",
+   "test_seconds": 0.71,
+   "seconds": 0.71,
    "confirmed_alone": true
   },
   {
@@ -2317,14 +2299,32 @@
    "desc": "+ -> -",
    "original": "    if (at == std::string::npos || at + suffix.size() != n.size()) continue;",
    "mutated": "    if (at == std::string::npos || at - suffix.size() != n.size()) continue;",
+   "mutant_id": 54,
+   "path": "schemata",
+   "killed_by": "extra::FamCensusOneHundredTwelveLinetypeBorder",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1128 [c1 #807 ltres] resolution of \"BORDER2\": differs at byte 0 (got size 2, want size 53; got 0x4E, want 0x4F)",
+   "test_seconds": 0.69,
+   "seconds": 0.69,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_censusonehundredtwelve.h",
+   "line": 101,
+   "function": "dino8::kernel::cad2d::censusonehundredtwelve::ResolveLinetype(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "    if (at == std::string::npos || at + suffix.size() != n.size()) continue;",
+   "mutated": "    if (!(at == std::string::npos || at + suffix.size() != n.size())) continue;",
    "mutant_id": 60,
    "path": "schemata",
    "killed_by": "extra::FamCensusOneHundredTwelveLinetypeBorder",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1128 [c1 #707 ltres] resolution of \"BORDER2\": differs at byte 0 (got size 2, want size 53; got 0x4E, want 0x4F)",
-   "test_seconds": 0.67,
-   "seconds": 0.67,
+   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1127 [c1 #747 ltres] resolution of \"BORDER\": differs at byte 10 (got size 39, want size 46; got 0x32, want 0x31)",
+   "test_seconds": 0.7,
+   "seconds": 0.7,
    "confirmed_alone": true
   },
   {
@@ -2340,9 +2340,9 @@
    "killed_by": "extra::FamCensusOneHundredTwelveLinetypeBorder",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1127 [c1 #647 ltres] resolution of \"BORDER\": differs at byte 0 (got size 2, want size 46; got 0x4E, want 0x4F)",
+   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1127 [c1 #747 ltres] resolution of \"BORDER\": differs at byte 0 (got size 2, want size 46; got 0x4E, want 0x4F)",
    "test_seconds": 0.69,
-   "seconds": 0.69,
+   "seconds": 0.7,
    "confirmed_alone": true
   },
   {
@@ -2353,13 +2353,13 @@
    "desc": "0 -> 1",
    "original": "    const std::string head = n.substr(0, at);",
    "mutated": "    const std::string head = n.substr(1, at);",
-   "mutant_id": 4,
+   "mutant_id": 26,
    "path": "schemata",
    "killed_by": "extra::FamCensusOneHundredTwelveLinetypeBorder",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1127 [c1 #647 ltres] resolution of \"BORDER\": differs at byte 0 (got size 2, want size 46; got 0x4E, want 0x4F)",
-   "test_seconds": 0.67,
+   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1127 [c1 #747 ltres] resolution of \"BORDER\": differs at byte 0 (got size 2, want size 46; got 0x4E, want 0x4F)",
+   "test_seconds": 0.68,
    "seconds": 0.68,
    "confirmed_alone": true
   },
@@ -2371,14 +2371,14 @@
    "desc": "== -> !=",
    "original": "      if (head == t.name) {",
    "mutated": "      if (head != t.name) {",
-   "mutant_id": 26,
+   "mutant_id": 22,
    "path": "schemata",
    "killed_by": "extra::FamCensusOneHundredTwelveLinetypeBorder",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1127 [c1 #647 ltres] resolution of \"BORDER\": differs at byte 19 (got size 40, want size 46; got 0x31, want 0x30)",
-   "test_seconds": 0.68,
-   "seconds": 0.68,
+   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1127 [c1 #747 ltres] resolution of \"BORDER\": differs at byte 19 (got size 40, want size 46; got 0x31, want 0x30)",
+   "test_seconds": 0.69,
+   "seconds": 0.69,
    "confirmed_alone": true
   },
   {
@@ -2389,30 +2389,12 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "      if (head == t.name) {",
    "mutated": "      if (!(head == t.name)) {",
-   "mutant_id": 40,
+   "mutant_id": 38,
    "path": "schemata",
    "killed_by": "extra::FamCensusOneHundredTwelveLinetypeBorder",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1127 [c1 #647 ltres] resolution of \"BORDER\": differs at byte 19 (got size 40, want size 46; got 0x31, want 0x30)",
-   "test_seconds": 0.68,
-   "seconds": 0.69,
-   "confirmed_alone": true
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/cad2d_censusonehundredtwelve.h",
-   "line": 106,
-   "function": "dino8::kernel::cad2d::censusonehundredtwelve::ResolveLinetype(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
-   "operator": "delete-statement",
-   "desc": "delete statement",
-   "original": "        r.found = true;",
-   "mutated": "        ;",
-   "mutant_id": 22,
-   "path": "schemata",
-   "killed_by": "extra::FamCensusOneHundredTwelveLinetypeBorder",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1127 [c1 #647 ltres] resolution of \"BORDER\": differs at byte 0 (got size 2, want size 46; got 0x4E, want 0x4F)",
+   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1127 [c1 #747 ltres] resolution of \"BORDER\": differs at byte 19 (got size 40, want size 46; got 0x31, want 0x30)",
    "test_seconds": 0.68,
    "seconds": 0.68,
    "confirmed_alone": true
@@ -2425,14 +2407,32 @@
    "desc": "true -> false",
    "original": "        r.found = true;",
    "mutated": "        r.found = false;",
-   "mutant_id": 35,
+   "mutant_id": 24,
    "path": "schemata",
    "killed_by": "extra::FamCensusOneHundredTwelveLinetypeBorder",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1127 [c1 #647 ltres] resolution of \"BORDER\": differs at byte 0 (got size 2, want size 46; got 0x4E, want 0x4F)",
-   "test_seconds": 0.66,
-   "seconds": 0.66,
+   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1127 [c1 #747 ltres] resolution of \"BORDER\": differs at byte 0 (got size 2, want size 46; got 0x4E, want 0x4F)",
+   "test_seconds": 0.71,
+   "seconds": 0.71,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_censusonehundredtwelve.h",
+   "line": 106,
+   "function": "dino8::kernel::cad2d::censusonehundredtwelve::ResolveLinetype(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "        r.found = true;",
+   "mutated": "        ;",
+   "mutant_id": 40,
+   "path": "schemata",
+   "killed_by": "extra::FamCensusOneHundredTwelveLinetypeBorder",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1127 [c1 #747 ltres] resolution of \"BORDER\": differs at byte 0 (got size 2, want size 46; got 0x4E, want 0x4F)",
+   "test_seconds": 0.68,
+   "seconds": 0.68,
    "confirmed_alone": true
   },
   {
@@ -2443,14 +2443,14 @@
    "desc": "delete statement",
    "original": "        r.base = t.pattern;",
    "mutated": "        ;",
-   "mutant_id": 18,
+   "mutant_id": 20,
    "path": "schemata",
    "killed_by": "extra::FamCensusOneHundredTwelveLinetypeBorder",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1127 [c1 #647 ltres] resolution of \"BORDER\": differs at byte 19 (got size 19, want size 46; got 0x00, want 0x30)",
-   "test_seconds": 0.67,
-   "seconds": 0.67,
+   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1127 [c1 #747 ltres] resolution of \"BORDER\": differs at byte 19 (got size 19, want size 46; got 0x00, want 0x30)",
+   "test_seconds": 0.68,
+   "seconds": 0.69,
    "confirmed_alone": true
   },
   {
@@ -2461,14 +2461,14 @@
    "desc": "delete statement",
    "original": "        r.factor = v.factor;",
    "mutated": "        ;",
-   "mutant_id": 10,
+   "mutant_id": 13,
    "path": "schemata",
    "killed_by": "extra::FamCensusOneHundredTwelveLinetypeBorder",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1127 [c1 #647 ltres] resolution of \"BORDER\": differs at byte 10 (got size 33, want size 46; got 0x30, want 0x31)",
+   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1127 [c1 #747 ltres] resolution of \"BORDER\": differs at byte 10 (got size 33, want size 46; got 0x30, want 0x31)",
    "test_seconds": 0.68,
-   "seconds": 0.68,
+   "seconds": 0.69,
    "confirmed_alone": true
   },
   {
@@ -2479,14 +2479,14 @@
    "desc": "return <expr> -> return {}",
    "original": "        return r;",
    "mutated": "        return {};",
-   "mutant_id": 20,
+   "mutant_id": 2,
    "path": "schemata",
    "killed_by": "extra::FamCensusOneHundredTwelveLinetypeBorder",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1127 [c1 #647 ltres] resolution of \"BORDER\": differs at byte 0 (got size 2, want size 46; got 0x4E, want 0x4F)",
-   "test_seconds": 0.65,
-   "seconds": 0.65,
+   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1127 [c1 #747 ltres] resolution of \"BORDER\": differs at byte 0 (got size 2, want size 46; got 0x4E, want 0x4F)",
+   "test_seconds": 0.92,
+   "seconds": 0.92,
    "confirmed_alone": true
   },
   {
@@ -2497,13 +2497,13 @@
    "desc": "return <expr> -> return {}",
    "original": "  return Resolved();",
    "mutated": "  return {};",
-   "mutant_id": 14,
+   "mutant_id": 17,
    "path": "schemata",
    "status": "survived",
    "tag": null,
    "first_failing_check": null,
-   "test_seconds": 1.87,
-   "seconds": 1.89
+   "test_seconds": 2.7,
+   "seconds": 2.72
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/cad2d_censusonehundredtwelve.h",
@@ -2513,14 +2513,14 @@
    "desc": "*= -> /=",
    "original": "  for (double& e : r.base) e *= r.factor;",
    "mutated": "  for (double& e : r.base) e /= r.factor;",
-   "mutant_id": 9,
+   "mutant_id": 1,
    "path": "schemata",
    "killed_by": "extra::FamCensusOneHundredTwelveLinetypeBorder",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1128 [c1 #707 ltres] resolution of \"BORDER2\": differs at byte 21 (got size 41, want size 53; got 0x31, want 0x30)",
-   "test_seconds": 0.67,
-   "seconds": 0.67,
+   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1128 [c1 #807 ltres] resolution of \"BORDER2\": differs at byte 21 (got size 41, want size 53; got 0x31, want 0x30)",
+   "test_seconds": 0.98,
+   "seconds": 0.98,
    "confirmed_alone": true
   },
   {
@@ -2531,14 +2531,14 @@
    "desc": "return <expr> -> return {}",
    "original": "  return r.base;",
    "mutated": "  return {};",
-   "mutant_id": 2,
+   "mutant_id": 8,
    "path": "schemata",
    "killed_by": "extra::FamCensusOneHundredTwelveLinetypeBorder",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1127 [c1 #647 ltres] resolution of \"BORDER\": differs at byte 19 (got size 19, want size 46; got 0x00, want 0x30)",
-   "test_seconds": 0.68,
-   "seconds": 0.68,
+   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1127 [c1 #747 ltres] resolution of \"BORDER\": differs at byte 19 (got size 19, want size 46; got 0x00, want 0x30)",
+   "test_seconds": 0.94,
+   "seconds": 0.94,
    "confirmed_alone": true
   },
   {
@@ -2549,14 +2549,14 @@
    "desc": "remove !",
    "original": "  if (!r.found) {",
    "mutated": "  if (r.found) {",
-   "mutant_id": 8,
+   "mutant_id": 18,
    "path": "schemata",
    "killed_by": "extra::FamCensusOneHundredTwelveLinetypeBorder",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1127 [c4 #677 ltlay BORDER L=12 s=1] layout accepted: differs at byte 0 (got size 7, want size 8; got 0x52, want 0x61)",
-   "test_seconds": 0.66,
-   "seconds": 0.66,
+   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1127 [c4 #777 ltlay BORDER L=12 s=1] layout accepted: differs at byte 0 (got size 7, want size 8; got 0x52, want 0x61)",
+   "test_seconds": 0.68,
+   "seconds": 0.68,
    "confirmed_alone": true
   },
   {
@@ -2567,14 +2567,14 @@
    "desc": "delete statement",
    "original": "    none.error = \"unknown linetype\";",
    "mutated": "    ;",
-   "mutant_id": 17,
+   "mutant_id": 11,
    "path": "schemata",
    "killed_by": "extra::FamCensusOneHundredTwelveLinetypeBorder",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1127 [c6 #706 ltlay NOSUCH L=10 s=1] a refusal carries a message and no pieces",
-   "test_seconds": 0.7,
-   "seconds": 0.71,
+   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1127 [c6 #806 ltlay NOSUCH L=10 s=1] a refusal carries a message and no pieces",
+   "test_seconds": 0.84,
+   "seconds": 0.85,
    "confirmed_alone": true
   },
   {
@@ -2585,14 +2585,14 @@
    "desc": "return <expr> -> return {}",
    "original": "    return none;",
    "mutated": "    return {};",
-   "mutant_id": 1,
+   "mutant_id": 5,
    "path": "schemata",
    "killed_by": "extra::FamCensusOneHundredTwelveLinetypeBorder",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1127 [c6 #706 ltlay NOSUCH L=10 s=1] a refusal carries a message and no pieces",
-   "test_seconds": 0.71,
-   "seconds": 0.71,
+   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1127 [c6 #806 ltlay NOSUCH L=10 s=1] a refusal carries a message and no pieces",
+   "test_seconds": 0.79,
+   "seconds": 0.79,
    "confirmed_alone": true
   },
   {
@@ -2603,14 +2603,14 @@
    "desc": "return <expr> -> return {}",
    "original": "  return sq12::LayoutLinetype(r.base, length, ltscale * r.factor);",
    "mutated": "  return {};",
-   "mutant_id": 13,
+   "mutant_id": 15,
    "path": "schemata",
    "killed_by": "extra::FamCensusOneHundredTwelveLinetypeBorder",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1127 [c4 #677 ltlay BORDER L=12 s=1] layout accepted: differs at byte 0 (got size 7, want size 8; got 0x52, want 0x61)",
-   "test_seconds": 0.68,
-   "seconds": 0.68,
+   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1127 [c4 #777 ltlay BORDER L=12 s=1] layout accepted: differs at byte 0 (got size 7, want size 8; got 0x52, want 0x61)",
+   "test_seconds": 0.98,
+   "seconds": 0.98,
    "confirmed_alone": true
   },
   {
@@ -2621,14 +2621,14 @@
    "desc": "* -> /",
    "original": "  return sq12::LayoutLinetype(r.base, length, ltscale * r.factor);",
    "mutated": "  return sq12::LayoutLinetype(r.base, length, ltscale / r.factor);",
-   "mutant_id": 34,
+   "mutant_id": 36,
    "path": "schemata",
    "killed_by": "extra::FamCensusOneHundredTwelveLinetypeBorder",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1128 [c4 #734 ltlay BORDER2 L=12 s=1] piece count: got 10, want 40, tolerance 0",
-   "test_seconds": 0.7,
-   "seconds": 0.7,
+   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1128 [c4 #834 ltlay BORDER2 L=12 s=1] piece count: got 10, want 40, tolerance 0",
+   "test_seconds": 0.94,
+   "seconds": 0.94,
    "confirmed_alone": true
   }
  ]
