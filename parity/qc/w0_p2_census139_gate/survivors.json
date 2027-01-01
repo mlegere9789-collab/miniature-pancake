@@ -1,5 +1,5 @@
 {
- "note": "Survivors of the mutgate2 runs at the branch tip (seed 41871). Every survivor is either provably equivalent (proof given), outside what the rows claim (reason given), or an out-of-range loop bound that is undefined behaviour and was killed in a sanitizer run (AddressSanitizer, abort = kill). Nothing is excluded from the gated ranges; counts per label are taken from the gate files.",
+ "note": "Survivors of the mutgate2 runs at the branch tip (seed 90417). Every survivor is either provably equivalent (proof given), outside what the rows claim (reason given), or an out-of-range loop bound that is undefined behaviour and was killed by a library-assertion abort (the vector index check, built with -D_GLIBCXX_ASSERTIONS; an AddressSanitizer+UBSan build alone does not catch it). Nothing is excluded from the gated ranges; counts per label are taken from the gate files.",
  "gate_groups": {
   "registry": {
    "tried": 81,
@@ -7,7 +7,7 @@
    "survived": 2,
    "compile_failed": 5,
    "kill_rate": 0.9737,
-   "seed": "41871"
+   "seed": "90417"
   },
   "helpers": {
    "tried": 47,
@@ -15,7 +15,7 @@
    "survived": 4,
    "compile_failed": 0,
    "kill_rate": 0.9149,
-   "seed": "41871"
+   "seed": "90417"
   },
   "canon": {
    "tried": 159,
@@ -23,7 +23,7 @@
    "survived": 4,
    "compile_failed": 10,
    "kill_rate": 0.9732,
-   "seed": "41871"
+   "seed": "90417"
   }
  },
  "sanitizer_runs": [
@@ -33,7 +33,7 @@
    "original": "  while (b > a && (s[b - 1] == ' ' || s[b - 1] == '\\t')) --b;",
    "mutated": "  while (b >= a && (s[b - 1] == ' ' || s[b - 1] == '\\t')) --b;",
    "operator": "relational",
-   "status": "killed (sanitizer or library assertion abort)",
+   "status": "killed (library assertion abort)",
    "abort": "ok: D8-AUTOCAD-UX-0003 [+00000000000060] the number read back equals the stored/usr/include/c++/13/bits/basic_string.h:1238: std::__cxx11::basic_string<_CharT, _Traits, _Alloc>::const_reference std::__cxx11::basic_string<_CharT, _Traits, _Alloc>::operator[](size_type) const [with _CharT = char; _Tra",
    "group": "helpers",
    "method": "the mutated file compiled with -fsanitize=address and linked with the family tests; the out-of-range read is inside an uninstrumented library call, so the run adds -D_GLIBCXX_ASSERTIONS and the vector index check aborts"
