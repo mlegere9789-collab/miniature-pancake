@@ -65,7 +65,7 @@ def junk(setup, cmd, args, numeric=None):
     numeric = list(range(len(args))) if numeric is None else numeric
     out = [S(setup, cmd), S(setup, " ".join([cmd] + args + ["1"])), S(setup, cmd + " " + " ".join(args[:-1]) if len(args) > 1 else cmd)]
     for i in numeric:
-        for b in BADNUM[:6] + WRAP:
+        for b in BADNUM[:6] + WRAP + ["-999999999"]:
             a = list(args)
             a[i] = b
             out.append(S(setup, " ".join([cmd] + a)))
@@ -211,7 +211,7 @@ row("D8-REVIT-CENSUS-0796", "RevitApplyHideIsolate", "temp_apply", "Apply Hide/I
      S(E4, LOCK, "temp_hide", "temp_apply", "rect 0 0 3 3", "circle 0 0 1", "undo", "undo", "undo", "temp_reset", "redo", "redo", "redo"), S(E4, "select 3 4", "temp_isolate", "temp_apply", "undo", "undo", "redo", "temp_apply")])
 
 # ------------------------------------------------------------------------------------------------------------------------------ selections
-NAMES_OK = ["a", "Name_1", "x-y", "A" * 32, "0"]
+NAMES_OK = ["a", "Name_1", "x-y", "A" * 32, "0", "9", "z", "Z", "A", "_", "-", "0az9AZ"]
 row("D8-REVIT-CENSUS-0652", "RevitSaveSelection", "savesel", "Save Selection", "stores the live selected elements (refused when none) under a name of 1 to 32 letters, digits, underscore or minus (case matters), replacing a stored selection of the same name, at most 8 names, answers the name and the count, in one undo step",
     "the application's own selection-set manager, filters and per-project storage",
     [S(E4, LOCK, "savesel " + n) for n in NAMES_OK] + [S(E4, LOCK, "savesel a", "select 3 4", "savesel a"), S(E4, LOCK, "savesel a", "savesel A"), S(E4, LOCK, "savesel a", "select 3", "savesel b", "select 4", "savesel c"),
@@ -262,6 +262,9 @@ row("D8-REVIT-CENSUS-0857", "RevitPaste", "paste", "Paste (Modify tab)", "makes 
      S(E4, "select 4", "cut", "paste 0 99998"), S(E4, "select 4", "cut", "paste 0 99999"), S(E4, "select 1 2", "cut", "paste 99989 0"), S(E4, "select 1 2", "cut", "paste 0 99979"), S(E4, "select 1 2", "cut", "paste 0 99980"),
      S(E4, "select 2", "cut", "paste -99999 0"), S(E4, "select 2", "cut", "paste 0 -99999"), S(E4, "select 2", "cut", "paste -100000 0"), S(E4, "select 2", "cut", "paste 0 -100000"),
      S(E4, "select 1", "cut", "paste -1 0"), S(E4, "select 1", "cut", "paste -99999 -99999", "paste 0 1"),
+     S("circle 99999 0 5", "select 1", "cut", "paste 0 1"), S("circle 0 99999 5", "select 1", "cut", "paste 1 0"), S("circle -99999 0 5", "select 1", "cut", "paste 0 -1"), S("circle 0 -99999 5", "select 1", "cut", "paste -1 0"),
+     S("ellipse 99999 0 5 6", "select 1", "cut", "paste 0 1"), S("ellipse 0 99999 5 6", "select 1", "cut", "paste 1 0"), S("ellipse -99999 0 5 6", "select 1", "cut", "paste 0 -1"), S("ellipse 0 -99999 5 6", "select 1", "cut", "paste -1 0"),
+     S("circle 99999 0 5", "select 1", "cut", "paste 1 0"), S("circle 0 99999 5", "select 1", "cut", "paste 0 1"), S("rect 99999 0 0 0", "select 1", "cut", "paste 0 1"), S("rect 0 99999 0 0", "select 1", "cut", "paste 1 0"), S("line 0 0 99999 5", "select 1", "cut", "paste 0 1"), S("line 0 0 5 99999", "select 1", "cut", "paste 1 0"),
      S(E4, "paste 1 1"), S("paste 1 1"), S(E4, LOCK, "cut", "undo", "paste 1 1"), S(E4, LOCK, "cut", "paste 1 1", "undo"), S(E4, LOCK, "cut", "paste 1 1", "undo", "redo"), S(E4, LOCK, "cut", "paste 1 1", "select_prev"),
      S(E4, LOCK, "cut", "paste 1 1", "temp_isolate", "zoom_fit"), S(E4, LOCK, "cut", "paste 1 1", "hide"), S(E4, LOCK, "cut", "paste 1 1", "cut", "paste 0 0")] +
     junk(S(E4, LOCK, "cut"), "paste", ["1", "2"]) + [ur(E4 + [LOCK, "cut"], "paste 1 1", "paste 2 2", "paste 3 3", "paste 4 4"), ur(E4 + [LOCK, "cut"], "paste 1 1", "select 3", "rect 0 0 9 9", "paste 0 0"),
@@ -270,7 +273,7 @@ row("D8-REVIT-CENSUS-0857", "RevitPaste", "paste", "Paste (Modify tab)", "makes 
 # ------------------------------------------------------------------------------------------------------------------------------ types
 row("D8-REVIT-CENSUS-0850", "RevitDuplicateType", "type_dup", "Duplicate Type", "adds a new type name to the end of the type list (the list starts with Default) from an existing type (matched exactly), refused for a name of the wrong form (1 to 32 letters, digits, underscore or minus), a name that equals a listed type ignoring letter case, an unknown old type or when 10 types exist, answers the new name and the old, in one undo step",
     "the parameters and properties copied between types, type catalogues and the application's own naming dialog",
-    [S("type_dup Default A"), S("type_dup Default A", "type_dup A B"), S("type_dup Default A", "type_dup Default B", "type_dup B C"), S("type_dup Default default"), S("type_dup Default DEFAULT"), S("type_dup Default a", "type_dup Default A"),
+    [S("type_dup Default A"), S("type_dup Default A", "type_dup A B"), S("type_dup Default A", "type_dup Default B", "type_dup B C"), S("type_dup Default default"), S("type_dup Default DEFAULT"), S("type_dup Default a", "type_dup Default A"), S("type_dup Default Z", "type_dup Default z"), S("type_dup Default z", "type_dup Default Z"), S("type_dup Default zz9", "type_dup Default ZZ9"), S("type_dup Default 9", "type_dup Default 0a"), S("type_dup Default _-", "type_dup Default a_9Z"),
      S("type_dup Default A", "type_dup a B"), S("type_dup Default A", "type_dup Default A"), S("type_dup Default A", "type_dup B C"), S("type_dup default A"), S("type_dup Default " + "z" * 32), S("type_dup Default " + "z" * 33),
      S(*["type_dup Default t%d" % i for i in range(1, 10)]), S(*["type_dup Default t%d" % i for i in range(1, 11)]), S(*(["type_dup Default t%d" % i for i in range(1, 10)] + ["type_dup Default t1", "undo", "type_dup Default t10"])),
      S("type_dup Default A", "undo"), S("type_dup Default A", "undo", "type_dup Default A"), S("type_dup Default A", "undo", "redo"), S("type_rename Default A"), S("type_dup Default A", "type_rename A B", "type_dup A A2", "type_dup B B2")] +
@@ -280,7 +283,7 @@ row("D8-REVIT-CENSUS-0850", "RevitDuplicateType", "type_dup", "Duplicate Type", 
 
 row("D8-REVIT-CENSUS-0851", "RevitRenameType", "type_rename", "Rename Type", "changes the name of a listed type other than Default in place (matched exactly), refused for a name of the wrong form (1 to 32 letters, digits, underscore or minus), the same name, a name that equals another listed type ignoring letter case, an unknown type or the Default type; a change of letter case alone is allowed; answers the old and new name, in one undo step",
     "the types of families in the application, updating the elements and schedules that use a type and the application's own confirmations",
-    [S("type_dup Default A", "type_rename A B"), S("type_dup Default A", "type_rename A a"), S("type_dup Default A", "type_rename A A"), S("type_dup Default A", "type_dup Default B", "type_rename A b"), S("type_dup Default A", "type_dup Default B", "type_rename A B"),
+    [S("type_dup Default A", "type_rename A B"), S("type_dup Default A", "type_rename A a"), S("type_dup Default Z", "type_dup Default y", "type_rename y z"), S("type_dup Default z", "type_dup Default y", "type_rename y Z"), S("type_dup Default y", "type_rename y 9"), S("type_dup Default y", "type_rename y z"), S("type_dup Default y", "type_rename y Z"), S("type_dup Default y", "type_rename y a_-0"), S("type_dup Default A", "type_rename A A"), S("type_dup Default A", "type_dup Default B", "type_rename A b"), S("type_dup Default A", "type_dup Default B", "type_rename A B"),
      S("type_dup Default A", "type_dup Default B", "type_rename A C", "type_rename B A", "type_rename C B"), S("type_dup Default A", "type_rename A DEFAULT"), S("type_dup Default A", "type_rename A default"), S("type_dup Default A", "type_rename Default A"),
      S("type_rename Default A"), S("type_dup Default A", "type_rename B C"), S("type_dup Default A", "type_rename a B"), S("type_dup Default A", "type_rename A " + "r" * 32), S("type_dup Default A", "type_rename A " + "r" * 33),
      S("type_dup Default A", "type_rename A B", "undo"), S("type_dup Default A", "type_rename A B", "undo", "redo"), S("type_dup Default A", "type_rename A B", "undo", "type_rename A C"), S("type_dup Default A", "type_rename A B", "type_rename B A", "type_rename A B")] +
@@ -301,7 +304,7 @@ row("D8-REVIT-CENSUS-1337", "RevitScheduleInsertDataRow", "sched_row", "Schedule
 
 row("D8-REVIT-CENSUS-1338", "RevitScheduleInsertColumn", "sched_col", "Schedule: Insert Column", "appends a column with the given name (1 to 32 letters, digits, underscore or minus, unique ignoring letter case, at most 8 columns) to the schedule table with an empty cell in every row, answers the column number and name, in one undo step",
     "field lists, calculated columns, formatting and the application's own field picker",
-    [S("sched_col C"), S("sched_col C", "sched_col D"), S(SCHF, "sched_col C"), S(SCHF, "sched_col C", "sched_set 1 3 X", "sched_col D"), S("sched_col mark"), S("sched_col MARK"), S("sched_col Count"), S("sched_col count"), S("sched_col C", "sched_col c"),
+    [S("sched_col C"), S("sched_col C", "sched_col D"), S(SCHF, "sched_col C"), S(SCHF, "sched_col C", "sched_set 1 3 X", "sched_col D"), S("sched_col mark"), S("sched_col MARK"), S("sched_col Count"), S("sched_col count"), S("sched_col C", "sched_col c"), S("sched_col Z", "sched_col z"), S("sched_col z", "sched_col Z"), S("sched_col 9", "sched_col 0a_-"), S("sched_col a", "sched_col A"),
      S(*["sched_col c%d" % i for i in range(1, 7)]), S(*["sched_col c%d" % i for i in range(1, 8)]), S(*(["sched_col c%d" % i for i in range(1, 7)] + ["undo", "sched_col z", "sched_col y"])), S("sched_col " + "n" * 32), S("sched_col " + "n" * 33),
      S("sched_col C", "undo"), S("sched_col C", "undo", "redo"), S("sched_col C", "undo", "sched_col C"), S("sched_hide 1", "sched_col C"), S("sched_del_col 1", "sched_col Mark")] +
     junkname("sched_row", "sched_col", ["C"], 0) + [S("sched_col"), S("sched_col C D"), S(" sched_col C"), S("sched_col C "), S("SCHED_COL C"), S("sched_col\tC"), S("sched_col\xa0C"), S("sched_col  C"),
@@ -319,7 +322,7 @@ row("D8-REVIT-CENSUS-1343", "RevitScheduleClearCell", "sched_clear", "Schedule: 
     [S(SCHF, "sched_clear 1 1"), S(SCHF, "sched_clear 2 2"), S(SCHF, "sched_clear 1 2"), S(SCHF, "sched_clear 2 1"), S(SCHF, "sched_clear 1 1", "sched_clear 1 1"), S(SCHF, "sched_clear 1 1", "sched_set 1 1 Z", "sched_clear 1 1"),
      S(SCH, "sched_clear 1 1"), S(SCHF, "sched_clear 3 1"), S(SCHF, "sched_clear 1 3"), S(SCHF, "sched_clear 0 1"), S(SCHF, "sched_clear 1 0"), S(SCHF, "sched_clear -1 1"), S(SCHF, "sched_clear 1 -1"), S("sched_clear 1 1"),
      S(SCHF, "sched_clear 2147483649 1"), S(SCHF, "sched_clear 1 2147483649"), S(SCHF, "sched_clear 1 1", "undo"), S(SCHF, "sched_clear 1 1", "undo", "redo"), S(SCHF, "sched_clear 1 1", "undo", "sched_clear 1 1"),
-     S(SCHF, "sched_col C", "sched_set 2 3 QQ", "sched_clear 2 3"), S(SCHF, "sched_hide 1", "sched_clear 1 1"), S(SCHF, "sched_set 1 1 " + "t" * 16, "sched_clear 1 1"), S(SCHF, "sched_set 1 1 " + "t" * 17), S(SCHF, "sched_set 1 1 a.b_c-d"), S(SCHF, "sched_set 1 1 a/b"),
+     S(SCHF, "sched_col C", "sched_set 2 3 QQ", "sched_clear 2 3"), S(SCHF, "sched_hide 1", "sched_clear 1 1"), S(SCHF, "sched_set 1 1 " + "t" * 16, "sched_clear 1 1"), S(SCHF, "sched_set 1 1 " + "t" * 17), S(SCHF, "sched_set 1 1 a.b_c-d"), S(SCHF, "sched_set 1 1 0"), S(SCHF, "sched_set 1 1 9"), S(SCHF, "sched_set 1 1 a"), S(SCHF, "sched_set 1 1 z"), S(SCHF, "sched_set 1 1 A"), S(SCHF, "sched_set 1 1 Z"), S(SCHF, "sched_set 1 1 _"), S(SCHF, "sched_set 1 1 -"), S(SCHF, "sched_set 1 1 ."), S(SCHF, "sched_set 1 1 a/b"),
      S(SCHF, "sched_set 1 1"), S(SCHF, "sched_set 1 1 a b"), S(SCHF, "sched_set 3 1 a"), S(SCHF, "sched_set 1 3 a"), S(SCHF, "sched_set 0 1 a"), S(SCHF, "sched_set 1 0 a"), S(SCHF, "sched_set x 1 a"), S(SCHF, "sched_set 1 x a"), S(SCHF, "sched_set 1 1 a\x00"), S(SCHF, "sched_set 1 1 é")] +
     junk(SCHF, "sched_clear", ["1", "2"]) + [ur(SCHF, "sched_clear 1 1", "sched_clear 1 2", "sched_clear 2 1", "sched_clear 2 2"), ur(SCHF, "sched_clear 1 1", "sched_set 1 1 Q", "sched_clear 1 1", "sched_clear 2 2")])
 

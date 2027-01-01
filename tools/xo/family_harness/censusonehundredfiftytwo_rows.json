@@ -7,7 +7,7 @@
   "statement": "Dino 8 keeps the Line (Modify tab) feature as the command line of its draft session model: it makes a straight line element from two end points of whole-number coordinates (at most 99999 in absolute value) that differ, refused for coinciding end points or a coordinate out of range, and answers the squared length dx*dx + dy*dy, in one undo step; it takes only the declared arguments and refuses every other call that has a well-formed command name (no padding, no empty word) with a message that starts with the command name, leaving the document and the undo list as they were.",
   "split_id": "D8-REVIT-SPLITB-3550",
   "rest": "the sketch mode, snapping, constraints and the reference application's line styles",
-  "corpus": "fam_censusonehundredfiftytwo_tests.cpp: 215 scripted calls of the model command line and its setup (accepted, refused, undone, redone) replayed against the independent model's texts",
+  "corpus": "fam_censusonehundredfiftytwo_tests.cpp: 223 scripted calls of the model command line and its setup (accepted, refused, undone, redone) replayed against the independent model's texts",
   "tolerance": {
    "class": "EXACT",
    "threshold": "session texts, answer and refusal messages and undo and redo depths compared exactly"
@@ -36,7 +36,7 @@
   "statement": "Dino 8 keeps the Rectangle (Modify tab) feature as the command rect of its draft session model: it makes a rectangle element from two opposite corners of whole-number coordinates that differ in both coordinates (at most 99999 in absolute value), refused otherwise, and answers the area |dx||dy| and the perimeter 2(|dx|+|dy|), in one undo step; it takes only the declared arguments and refuses every other call that has a well-formed command name (no padding, no empty word) with a message that starts with the command name, leaving the document and the undo list as they were.",
   "split_id": "D8-REVIT-SPLITB-3551",
   "rest": "sketch mode, the inscribed and rounded variants, constraints and the reference application's lock handles",
-  "corpus": "fam_censusonehundredfiftytwo_tests.cpp: 213 scripted calls of the model command rect and its setup (accepted, refused, undone, redone) replayed against the independent model's texts",
+  "corpus": "fam_censusonehundredfiftytwo_tests.cpp: 221 scripted calls of the model command rect and its setup (accepted, refused, undone, redone) replayed against the independent model's texts",
   "tolerance": {
    "class": "EXACT",
    "threshold": "session texts, answer and refusal messages and undo and redo depths compared exactly"
@@ -65,7 +65,7 @@
   "statement": "Dino 8 keeps the Circle (Modify tab) feature as the command circle of its draft session model: it makes a circle element from a centre and a positive radius of whole numbers (at most 99999 in absolute value), refused otherwise, and answers the area in units of pi (the radius squared), in one undo step; it takes only the declared arguments and refuses every other call that has a well-formed command name (no padding, no empty word) with a message that starts with the command name, leaving the document and the undo list as they were.",
   "split_id": "D8-REVIT-SPLITB-3552",
   "rest": "sketch mode, snapping, the reference application's tangent and three-point variants and the numeric value of the area",
-  "corpus": "fam_censusonehundredfiftytwo_tests.cpp: 184 scripted calls of the model command circle and its setup (accepted, refused, undone, redone) replayed against the independent model's texts",
+  "corpus": "fam_censusonehundredfiftytwo_tests.cpp: 190 scripted calls of the model command circle and its setup (accepted, refused, undone, redone) replayed against the independent model's texts",
   "tolerance": {
    "class": "EXACT",
    "threshold": "session texts, answer and refusal messages and undo and redo depths compared exactly"
@@ -94,7 +94,7 @@
   "statement": "Dino 8 keeps the Ellipse (Modify tab) feature as the command ellipse of its draft session model: it makes an ellipse element from a centre and two positive whole semi-axes (at most 99999 in absolute value), refused otherwise, and answers the area in units of pi (the product of the semi-axes) and the longer semi-axis, in one undo step; it takes only the declared arguments and refuses every other call that has a well-formed command name (no padding, no empty word) with a message that starts with the command name, leaving the document and the undo list as they were.",
   "split_id": "D8-REVIT-SPLITB-3553",
   "rest": "sketch mode, rotation of the axes, snapping and the numeric value of the area",
-  "corpus": "fam_censusonehundredfiftytwo_tests.cpp: 215 scripted calls of the model command ellipse and its setup (accepted, refused, undone, redone) replayed against the independent model's texts",
+  "corpus": "fam_censusonehundredfiftytwo_tests.cpp: 223 scripted calls of the model command ellipse and its setup (accepted, refused, undone, redone) replayed against the independent model's texts",
   "tolerance": {
    "class": "EXACT",
    "threshold": "session texts, answer and refusal messages and undo and redo depths compared exactly"
@@ -123,7 +123,7 @@
   "statement": "Dino 8 keeps the Model Group feature as the command model_group of its draft session model: it makes a model group (the next group number) of two or more listed elements that exist, are listed once and belong to no group, marks each member with the group, and answers the group number and the member count, in one undo step; it refuses a single element, a missing element, a repeated element and an element that already belongs to a group; it takes only the declared arguments and refuses every other call that has a well-formed command name (no padding, no empty word) with a message that starts with the command name, leaving the document and the undo list as they were.",
   "split_id": "D8-REVIT-SPLITB-3554",
   "rest": "the reusable group type, placing copies of a group, group editing and the reference application's attached detail groups",
-  "corpus": "fam_censusonehundredfiftytwo_tests.cpp: 425 scripted calls of the model command model_group and its setup (accepted, refused, undone, redone) replayed against the independent model's texts",
+  "corpus": "fam_censusonehundredfiftytwo_tests.cpp: 435 scripted calls of the model command model_group and its setup (accepted, refused, undone, redone) replayed against the independent model's texts",
   "tolerance": {
    "class": "EXACT",
    "threshold": "session texts, answer and refusal messages and undo and redo depths compared exactly"
@@ -152,7 +152,7 @@
   "statement": "Dino 8 keeps the Detail Group feature as the command detail_group of its draft session model: it makes a detail group (the next group number) of two or more listed elements that exist, are listed once and belong to no group, marks each member with the group, and answers the group number and the member count, in one undo step; it refuses a single element, a missing element, a repeated element and an element that already belongs to a group; it takes only the declared arguments and refuses every other call that has a well-formed command name (no padding, no empty word) with a message that starts with the command name, leaving the document and the undo list as they were.",
   "split_id": "D8-REVIT-SPLITB-3555",
   "rest": "the reusable group type, view-specific placement of detail groups, attaching them to model groups and the reference application's group editing",
-  "corpus": "fam_censusonehundredfiftytwo_tests.cpp: 425 scripted calls of the model command detail_group and its setup (accepted, refused, undone, redone) replayed against the independent model's texts",
+  "corpus": "fam_censusonehundredfiftytwo_tests.cpp: 435 scripted calls of the model command detail_group and its setup (accepted, refused, undone, redone) replayed against the independent model's texts",
   "tolerance": {
    "class": "EXACT",
    "threshold": "session texts, answer and refusal messages and undo and redo depths compared exactly"
@@ -181,7 +181,7 @@
   "statement": "Dino 8 keeps the Ungroup feature as the command ungroup of its draft session model: it releases the members of group g (each member loses its group mark) and removes the group (the number is not reused), answers the group number and the member count, in one undo step; it refuses a group that does not exist; it takes only the declared arguments and refuses every other call that has a well-formed command name (no padding, no empty word) with a message that starts with the command name, leaving the document and the undo list as they were.",
   "split_id": "D8-REVIT-SPLITB-3556",
   "rest": "converting a group into separate model elements with their own type copies, nested groups and the reference application's warnings",
-  "corpus": "fam_censusonehundredfiftytwo_tests.cpp: 354 scripted calls of the model command ungroup and its setup (accepted, refused, undone, redone) replayed against the independent model's texts",
+  "corpus": "fam_censusonehundredfiftytwo_tests.cpp: 360 scripted calls of the model command ungroup and its setup (accepted, refused, undone, redone) replayed against the independent model's texts",
   "tolerance": {
    "class": "EXACT",
    "threshold": "session texts, answer and refusal messages and undo and redo depths compared exactly"
@@ -326,7 +326,7 @@
   "statement": "Dino 8 keeps the Save Selection feature as the command savesel of its draft session model: it stores the live selected elements (refused when none) under a name of 1 to 32 letters, digits, underscore or minus (case matters), replacing a stored selection of the same name, at most 8 names, answers the name and the count, in one undo step; it takes only the declared arguments and refuses every other call that has a well-formed command name (no padding, no empty word) with a message that starts with the command name, leaving the document and the undo list as they were.",
   "split_id": "D8-REVIT-SPLITB-3561",
   "rest": "the application's own selection-set manager, filters and per-project storage",
-  "corpus": "fam_censusonehundredfiftytwo_tests.cpp: 371 scripted calls of the model command savesel and its setup (accepted, refused, undone, redone) replayed against the independent model's texts",
+  "corpus": "fam_censusonehundredfiftytwo_tests.cpp: 413 scripted calls of the model command savesel and its setup (accepted, refused, undone, redone) replayed against the independent model's texts",
   "tolerance": {
    "class": "EXACT",
    "threshold": "session texts, answer and refusal messages and undo and redo depths compared exactly"
@@ -442,7 +442,7 @@
   "statement": "Dino 8 keeps the Paste (Modify tab) feature as the command paste of its draft session model: it makes copies of the clipboard elements moved by a whole-number offset (dx, dy, each at most 99999 in absolute value; every moved coordinate must stay within 99999), gives them the next numbers, selects them, answers the count and the first number, in one undo step; it refuses an empty clipboard; it takes only the declared arguments and refuses every other call that has a well-formed command name (no padding, no empty word) with a message that starts with the command name, leaving the document and the undo list as they were.",
   "split_id": "D8-REVIT-SPLITB-3565",
   "rest": "the application's paste modes (aligned, to a level, to selected views), paste of hosted elements and the clipboard shared with other applications",
-  "corpus": "fam_censusonehundredfiftytwo_tests.cpp: 701 scripted calls of the model command paste and its setup (accepted, refused, undone, redone) replayed against the independent model's texts",
+  "corpus": "fam_censusonehundredfiftytwo_tests.cpp: 771 scripted calls of the model command paste and its setup (accepted, refused, undone, redone) replayed against the independent model's texts",
   "tolerance": {
    "class": "EXACT",
    "threshold": "session texts, answer and refusal messages and undo and redo depths compared exactly"
@@ -471,7 +471,7 @@
   "statement": "Dino 8 keeps the Duplicate Type feature as the command type_dup of its draft session model: it adds a new type name to the end of the type list (the list starts with Default) from an existing type (matched exactly), refused for a name of the wrong form (1 to 32 letters, digits, underscore or minus), a name that equals a listed type ignoring letter case, an unknown old type or when 10 types exist, answers the new name and the old, in one undo step; it takes only the declared arguments and refuses every other call that has a well-formed command name (no padding, no empty word) with a message that starts with the command name, leaving the document and the undo list as they were.",
   "split_id": "D8-REVIT-SPLITB-3566",
   "rest": "the parameters and properties copied between types, type catalogues and the application's own naming dialog",
-  "corpus": "fam_censusonehundredfiftytwo_tests.cpp: 140 scripted calls of the model command type_dup and its setup (accepted, refused, undone, redone) replayed against the independent model's texts",
+  "corpus": "fam_censusonehundredfiftytwo_tests.cpp: 150 scripted calls of the model command type_dup and its setup (accepted, refused, undone, redone) replayed against the independent model's texts",
   "tolerance": {
    "class": "EXACT",
    "threshold": "session texts, answer and refusal messages and undo and redo depths compared exactly"
@@ -500,7 +500,7 @@
   "statement": "Dino 8 keeps the Rename Type feature as the command type_rename of its draft session model: it changes the name of a listed type other than Default in place (matched exactly), refused for a name of the wrong form (1 to 32 letters, digits, underscore or minus), the same name, a name that equals another listed type ignoring letter case, an unknown type or the Default type; a change of letter case alone is allowed; answers the old and new name, in one undo step; it takes only the declared arguments and refuses every other call that has a well-formed command name (no padding, no empty word) with a message that starts with the command name, leaving the document and the undo list as they were.",
   "split_id": "D8-REVIT-SPLITB-3567",
   "rest": "the types of families in the application, updating the elements and schedules that use a type and the application's own confirmations",
-  "corpus": "fam_censusonehundredfiftytwo_tests.cpp: 133 scripted calls of the model command type_rename and its setup (accepted, refused, undone, redone) replayed against the independent model's texts",
+  "corpus": "fam_censusonehundredfiftytwo_tests.cpp: 147 scripted calls of the model command type_rename and its setup (accepted, refused, undone, redone) replayed against the independent model's texts",
   "tolerance": {
    "class": "EXACT",
    "threshold": "session texts, answer and refusal messages and undo and redo depths compared exactly"
@@ -558,7 +558,7 @@
   "statement": "Dino 8 keeps the Schedule: Insert Column feature as the command sched_col of its draft session model: it appends a column with the given name (1 to 32 letters, digits, underscore or minus, unique ignoring letter case, at most 8 columns) to the schedule table with an empty cell in every row, answers the column number and name, in one undo step; it takes only the declared arguments and refuses every other call that has a well-formed command name (no padding, no empty word) with a message that starts with the command name, leaving the document and the undo list as they were.",
   "split_id": "D8-REVIT-SPLITB-3569",
   "rest": "field lists, calculated columns, formatting and the application's own field picker",
-  "corpus": "fam_censusonehundredfiftytwo_tests.cpp: 134 scripted calls of the model command sched_col and its setup (accepted, refused, undone, redone) replayed against the independent model's texts",
+  "corpus": "fam_censusonehundredfiftytwo_tests.cpp: 142 scripted calls of the model command sched_col and its setup (accepted, refused, undone, redone) replayed against the independent model's texts",
   "tolerance": {
    "class": "EXACT",
    "threshold": "session texts, answer and refusal messages and undo and redo depths compared exactly"
@@ -587,7 +587,7 @@
   "statement": "Dino 8 keeps the Schedule: Delete Column feature as the command sched_del_col of its draft session model: it removes column i (counted from 1) and its cells from the schedule table (refused for a column that does not exist or when it is the only column), answers the column number and name, in one undo step; it takes only the declared arguments and refuses every other call that has a well-formed command name (no padding, no empty word) with a message that starts with the command name, leaving the document and the undo list as they were.",
   "split_id": "D8-REVIT-SPLITB-3570",
   "rest": "fields, totals and sorting that depend on a column in the application and its own confirmations",
-  "corpus": "fam_censusonehundredfiftytwo_tests.cpp: 412 scripted calls of the model command sched_del_col and its setup (accepted, refused, undone, redone) replayed against the independent model's texts",
+  "corpus": "fam_censusonehundredfiftytwo_tests.cpp: 419 scripted calls of the model command sched_del_col and its setup (accepted, refused, undone, redone) replayed against the independent model's texts",
   "tolerance": {
    "class": "EXACT",
    "threshold": "session texts, answer and refusal messages and undo and redo depths compared exactly"
@@ -616,7 +616,7 @@
   "statement": "Dino 8 keeps the Schedule: Clear Cell feature as the command sched_clear of its draft session model: it empties the text of the cell at a row and column (counted from 1) of the schedule table (refused for a row or column that does not exist or a cell that is empty already), answers the row and column, in one undo step; it takes only the declared arguments and refuses every other call that has a well-formed command name (no padding, no empty word) with a message that starts with the command name, leaving the document and the undo list as they were.",
   "split_id": "D8-REVIT-SPLITB-3571",
   "rest": "formula-driven cells, read-only cells and the application's own editing of parameter values",
-  "corpus": "fam_censusonehundredfiftytwo_tests.cpp: 619 scripted calls of the model command sched_clear and its setup (accepted, refused, undone, redone) replayed against the independent model's texts",
+  "corpus": "fam_censusonehundredfiftytwo_tests.cpp: 696 scripted calls of the model command sched_clear and its setup (accepted, refused, undone, redone) replayed against the independent model's texts",
   "tolerance": {
    "class": "EXACT",
    "threshold": "session texts, answer and refusal messages and undo and redo depths compared exactly"

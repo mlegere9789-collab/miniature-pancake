@@ -291,7 +291,7 @@ class Session {
       if (!(w.size() == 1 && w[0] == "none")) {
         if (!Ints(w, 0, v)) return Fail(cmd, "the arguments must be whole numbers of at most 9 digits");
         for (long long x : v) {
-          if (x < 1 || Find(static_cast<int>(x)) == nullptr) return Fail(cmd, "element " + std::to_string(x) + " does not exist");
+          if (Find(static_cast<int>(x)) == nullptr) return Fail(cmd, "element " + std::to_string(x) + " does not exist");
           ids.push_back(static_cast<int>(x));
         }
         std::sort(ids.begin(), ids.end());
@@ -335,7 +335,7 @@ class Session {
       if (!Ints(w, 0, v)) return Fail(cmd, "the arguments must be whole numbers of at most 9 digits");
       std::vector<int> ids;
       for (long long x : v) {
-        const Element* e = x < 1 ? nullptr : Find(static_cast<int>(x));
+        const Element* e = Find(static_cast<int>(x));
         if (e == nullptr) return Fail(cmd, "element " + std::to_string(x) + " does not exist");
         if (std::find(ids.begin(), ids.end(), e->id) != ids.end()) return Fail(cmd, "element " + std::to_string(x) + " is listed twice");
         if (e->group != 0) return Fail(cmd, "element " + std::to_string(x) + " already belongs to a group");
@@ -426,10 +426,8 @@ class Session {
       if (clip_.empty()) return Fail(cmd, "the clipboard is empty");
       for (const Element& e : clip_) {
         // circles and ellipses keep their sizes; only the position (a, b) moves, for lines and rectangles both corners move
-        const long long xs[2] = {e.a + v[0], e.kind <= 1 ? e.c + v[0] : e.a + v[0]};
-        const long long ys[2] = {e.b + v[1], e.kind <= 1 ? e.d + v[1] : e.b + v[1]};
-        for (int k = 0; k < 2; ++k)
-          if (!InRange(xs[k]) || !InRange(ys[k])) return Fail(cmd, "coordinate out of range");
+        if (!InRange(e.a + v[0]) || !InRange(e.b + v[1])) return Fail(cmd, "coordinate out of range");
+        if (e.kind <= 1 && (!InRange(e.c + v[0]) || !InRange(e.d + v[1]))) return Fail(cmd, "coordinate out of range");
       }
       const State before = s_;
       std::vector<int> ids;
@@ -499,20 +497,22 @@ class Session {
       }
       if (s_.col_hidden[i]) return Fail(cmd, "column " + std::to_string(v[0]) + " is already hidden");
       int shown = 0;
-      for (char h : s_.col_hidden) shown += h ? 0 : 1;
+      for (char h : s_.col_hidden)
+        if (h == 0) ++shown;
       if (shown == 1) return Fail(cmd, "a column must stay visible");
       const State before = s_;
-      s_.col_hidden[i] = 1;
+      s_.col_hidden[i] = true;
       Record(before);
       return Done(cmd, "column " + std::to_string(v[0]) + " hidden");
     }
     if (cmd == "sched_unhide") {
       if (!w.empty()) return Fail(cmd, "takes no arguments");
       int hidden = 0;
-      for (char h : s_.col_hidden) hidden += h ? 1 : 0;
+      for (char h : s_.col_hidden)
+        if (h != 0) ++hidden;
       if (hidden == 0) return Fail(cmd, "no column is hidden");
       const State before = s_;
-      std::fill(s_.col_hidden.begin(), s_.col_hidden.end(), 0);
+      std::fill(s_.col_hidden.begin(), s_.col_hidden.end(), false);
       Record(before);
       return Done(cmd, std::to_string(hidden) + " columns shown");
     }
