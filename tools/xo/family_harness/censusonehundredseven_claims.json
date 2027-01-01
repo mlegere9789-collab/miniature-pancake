@@ -1,6 +1,6 @@
 {
  "file": "dino8-kernel/include/dino8/kernel/stroke_layer_doc_census107.h",
- "note": "Claimed code: the new header in full, every mutant the tool generates (--max-per-line 100, --max 6000, above the candidate count, nothing sampled out): lines 1-1378 (whole-number parsing, floor division, name and range helpers, the text dump and the loader with its line checks, the command splitter, argument parser and dispatcher, every command, undo and redo). The commands that no row names (stroke_new, obj_select, cursor_set, frame_goto) are relied on by every row's setup and are gated and tested in the same corpus. Gate runs at the branch tip with a seed different from the tuning runs; the standard library index checks are on in the family test file, so an out-of-range index aborts (kill).",
+ "note": "Claimed code: the new header in full, every mutant the tool generates (--max-per-line 100, --max 6000, above the candidate count, nothing sampled out): lines 1-1378 (whole-number parsing, floor division, name and range helpers, the text dump and the loader with its line checks, the command splitter, argument parser and dispatcher, every command, undo and redo). The commands that no row names (stroke_new, obj_select, cursor_set, frame_goto) are relied on by every row's setup and are gated and tested in the same corpus. Gate runs at the branch tip with a seed different from the tuning runs; the standard library index checks are on in the family test file, so an out-of-range index aborts (kill). Row D8-BLENDER-CENSUS-2533 is not claimed by this branch (another branch owns it); its command stays in the header and its tests stay in the family corpus so that the gated range is still exercised. Compound conditions: the mutgate2 operators do not drop one operand of an && or ||, so own mutants drop the operands named in own_mutants_family.json.",
  "tests_run": "all 55 row tests and the shared load corpus test of the family",
  "groups": [
   {
@@ -49,7 +49,6 @@
     "D8-BLENDER-CENSUS-2520",
     "D8-BLENDER-CENSUS-2519",
     "D8-BLENDER-CENSUS-2523",
-    "D8-BLENDER-CENSUS-2533",
     "D8-BLENDER-CENSUS-2541",
     "D8-BLENDER-CENSUS-2544",
     "D8-BLENDER-CENSUS-2542",
@@ -123,7 +122,6 @@
     "D8-BLENDER-CENSUS-2520",
     "D8-BLENDER-CENSUS-2519",
     "D8-BLENDER-CENSUS-2523",
-    "D8-BLENDER-CENSUS-2533",
     "D8-BLENDER-CENSUS-2541",
     "D8-BLENDER-CENSUS-2544",
     "D8-BLENDER-CENSUS-2542",
@@ -141,5 +139,20 @@
     "D8-BLENDER-CENSUS-2556"
    ]
   }
- ]
+ ],
+ "constants": {
+  "lines": "dino8-kernel/include/dino8/kernel/stroke_layer_doc_census107.h:23-25",
+  "names": [
+   "kLimit",
+   "kMaxObjects",
+   "kMaxLayers",
+   "kMaxFrames",
+   "kMaxStrokes",
+   "kMaxPoints",
+   "kMaxMods",
+   "kMaxMasks",
+   "kMaxFrameNumber"
+  ],
+  "note": "constexpr lines are not mutated by the mutgate2 operator set, so each constant is moved by +1 and -1 by own mutants (own_mutants_family.json, 23 mutants: 5 dropped operands or flipped flags and 18 constants moved by one, all killed by the family tests, kMaxMasks included through the load corpus)."
+ }
 }

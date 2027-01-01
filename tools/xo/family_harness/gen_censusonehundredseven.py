@@ -52,6 +52,8 @@ def S(text):
 # (id, command, Blender operator title, source op, what it does (own words), remainder, good state, example call, guard flags, extra cases)
 # guard flags: O no object, Y no active layer, H hidden layer, L locked layer, F no frame here, S nothing selected, M locked material
 ROWS = []
+# rows whose tests stay in the family corpus (the command is gated code) but which are not credited: another branch owns the register row
+WITHDRAWN = {"D8-BLENDER-CENSUS-2533"}
 
 
 def row(rid, cmd, title, op, rest, gs, ex, flags, *extra):
@@ -109,7 +111,9 @@ row("D8-BLENDER-CENSUS-2466", "layer_active", "Layer Active", "makes layer i the
 row("D8-BLENDER-CENSUS-2470", "layer_isolate", "Layer Isolate", "hides every layer except layer i and shows it; a second call while exactly that layer is the visible one shows all layers again",
     "the reference application's isolate of layers in its editors", LAYS3, "layer_isolate 2", "O",
     (LAYS3, "layer_isolate 2;layer_isolate 2;layer_isolate 1;hide;layer_isolate 1;reveal;layer_isolate 9"),
-    (LAY, "layer_isolate 1;layer_isolate 1"))
+    (LAY, "layer_isolate 1;layer_isolate 1"),
+    (LAYS3 + ["layer_active 1", "hide", "layer_active 2", "hide", "layer_active 3", "hide"], "layer_isolate 2;layer_isolate 2;layer_isolate 1"),
+    (LAYS3 + ["layer_active 2", "hide"], "layer_isolate 2;layer_isolate 2;reveal;layer_isolate 2"))
 row("D8-BLENDER-CENSUS-2471", "layer_lock_all", "Layer Lock All", "locks or unlocks every layer of the active object (lock or unlock), refused when it has no layers; it answers how many layers it set",
     "the reference application's per-layer lock flag in its list and its protection of strokes", LAYS3, "layer_lock_all lock", "O",
     (LAYS3, "layer_lock_all lock;layer_lock_all unlock;layer_lock_all unlock;layer_lock_all toggle"),
@@ -148,6 +152,7 @@ row("D8-BLENDER-CENSUS-2459", "frame_duplicate", "Frame Duplicate", "copies the 
     (ST, "frame_duplicate active;frame_duplicate active;frame_goto 4;frame_duplicate active;frame_duplicate all;frame_goto 3;frame_duplicate all"),
     (ML, "frame_duplicate all;frame_goto 3;frame_duplicate all"),
     (ML + ["hide"], "frame_duplicate all"),
+    (ST + ["layer_lock_all lock", "layer_add L2", "blank_frame_add"], "frame_duplicate all;frame_goto 3;frame_duplicate all"),
     (ST + ["frame_goto 9999", "blank_frame_add"], "frame_duplicate active"),
     (OBJ, "frame_duplicate all"),
     (LAY, "frame_duplicate all"),
@@ -204,7 +209,8 @@ row("D8-BLENDER-CENSUS-2488", "move_to_layer", "Move To Layer", "moves the selec
     "the reference application's choice of layer by a menu and its keeping of frame data", MLS, "move_to_layer 2", "OYHLFSM",
     (MLS, "move_to_layer 2;move_to_layer 1;move_to_layer 3;move_to_layer 2"),
     (ST + ["layer_add L2", "layer_active 1", "select_all select"], "move_to_layer 2"),
-    (MLS + ["stroke_new 3 0 0 0", "stroke_new 3 0 0 1", "stroke_new 3 0 0 2"], "move_to_layer 2"))
+    (MLS + ["stroke_new 3 0 0 0", "stroke_new 3 0 0 1", "stroke_new 3 0 0 2"], "move_to_layer 2"),
+    (ML + sum((["frame_goto %d" % k, "blank_frame_add"] for k in (1, 2, 4, 5, 6, 7, 8)), []) + ["frame_goto 3", "layer_active 1", "select_all select"], "move_to_layer 2;move_to_layer 2"))
 row("D8-BLENDER-CENSUS-2521", "snap_to_grid", "Snap To Grid", "moves every coordinate of the selected strokes to the nearest multiple of g (1 to 1000), a tie going up, refused when a result leaves 99999",
     "the reference application's grid size, units and its snap of the cursor", ALL, "snap_to_grid 10", "OYHLFSM",
     (ALL, "snap_to_grid 10;snap_to_grid 10;snap_to_grid 7;snap_to_grid 1;snap_to_grid 1000;snap_to_grid 1001;snap_to_grid 0"),
@@ -245,12 +251,13 @@ row("D8-BLENDER-CENSUS-2542", "stroke_smooth", "Stroke Smooth", "replaces each i
     (M1, "stroke_smooth"),
     (ST + ["stroke_new 3 0 0 0 4 4 4 8 8 8", "material_select 3"], "stroke_smooth"),
     (ST + ["stroke_new 3 -4 -4 -4 -8 -4 -4 -4 -4 -4", "material_select 3"], "stroke_smooth;stroke_smooth"))
-row("D8-BLENDER-CENSUS-2485", "material_set", "Material Set", "sets the material slot of the selected strokes (0 to 7), refused when the target slot or a selected stroke's slot is locked",
+row("D8-BLENDER-CENSUS-2485", "material_set", "Material Set", "sets the material slot of the selected strokes (0 to 7), refused when the target slot is locked (a selected stroke that sits on a locked slot is still moved)",
     "the reference application's material assignment from its slots and palettes", M0, "material_set 3", "OYHLFSM",
     (M0, "material_set 3;material_set 7;material_set 0;material_set 8;material_set 1"),
-    (M0 + ["material_lock_unused"], "material_set 3;material_set 2"))
-row("D8-BLENDER-CENSUS-2481", "material_lock_all", "Material Lock All", "locks all 8 material slots of the active object, refused when all are locked already; strokes of a locked material cannot be changed by the editing commands",
-    "the reference application's lock flags in its material list and its viewport effect", ST, "material_lock_all", "O",
+    (M0 + ["material_lock_unused"], "material_set 3;material_set 2"),
+    (M0 + ["obj_add B", "layer_add LB", "blank_frame_add", "stroke_new 0 0 0 0", "material_lock_unused", "obj_select 1", "layer_duplicate_object 2", "obj_select 2", "select_all select"], "material_set 0;material_set 3;material_set 1"))
+row("D8-BLENDER-CENSUS-2481", "material_lock_all", "Material Lock All", "locks all 8 material slots of the active object, refused when all are locked already; the commands delete and stroke_flip refuse strokes of a locked material",
+    "the reference application's lock flags in its material list and its viewport effect, and whether any other editing command (material_set, the stroke moves and transforms) refuses strokes of a locked material", ST, "material_lock_all", "O",
     (ST, "material_lock_all;material_lock_all;material_unlock_all;material_unlock_all;material_lock_unused;material_lock_all"),
     (ALL, "material_lock_all;delete;stroke_flip;material_unlock_all;stroke_flip"))
 row("D8-BLENDER-CENSUS-2486", "material_unlock_all", "Material Unlock All", "unlocks all 8 material slots of the active object, refused when none is locked",
@@ -271,7 +278,8 @@ row("D8-BLENDER-CENSUS-2483", "material_reveal", "Material Reveal", "shows every
     (ALL + ["material_hide 0"], "material_reveal;select_all select"))
 row("D8-BLENDER-CENSUS-2480", "material_isolate", "Material Isolate", "hides every material slot except m and shows it (deselecting the strokes of hidden slots); a second call while exactly that slot is visible shows all slots again",
     "the reference application's isolate in its viewport and list", ALL, "material_isolate 1", "O",
-    (ALL, "material_isolate 1;material_isolate 1;material_isolate 0;material_isolate 7;material_isolate 8"))
+    (ALL, "material_isolate 1;material_isolate 1;material_isolate 0;material_isolate 7;material_isolate 8"),
+    (ALL + ["material_hide %d" % k for k in range(8)], "material_isolate 1;material_isolate 1;material_isolate 0"))
 row("D8-BLENDER-CENSUS-2484", "material_select", "Material Select", "adds to the selection every stroke of the current frame of the active layer that uses material slot m (0 to 7), refused when the slot is hidden or no stroke uses it; it answers how many it found",
     "the reference application's selection by material across frames and layers", ST, "material_select 0", "OYHF",
     (ST, "material_select 0;material_select 1;material_select 5;material_select 2;material_hide 2;material_select 2;material_select 8"))
@@ -816,6 +824,8 @@ def main():
                 "the saved text of the document loads back to the same text." % (r["title"], r["cmd"], r["op"]))
         if r["cmd"] in ("layer_active",):
             stmt = stmt.replace("; it takes only", "; it takes only", 1)
+        if r["id"] in WITHDRAWN:
+            continue
         out_rows.append({
             "id": r["id"], "test": "extra::" + tname, "program": "blender",
             "op": "the model command %s: %s" % (r["cmd"], r["op"]),

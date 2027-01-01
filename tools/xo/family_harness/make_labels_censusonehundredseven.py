@@ -35,7 +35,6 @@ RULES = [
     ("for (size_t j = i + 1; j < v.size(); ++j) {", "equivalent", "j = i compares a stroke with itself: no 'selected and not selected' holds and 'j == i + 1' is false, so it adds no move"),
     ("if (dir == \"down\" && j == i + 1", "equivalent", "if some pair i < j has 'not selected' before 'selected', then an adjacent pair of that kind exists between them, so accepting non-adjacent pairs too finds a move in exactly the same cases"),
     ("for (size_t k = 1; k < s->pts.size(); ++k) {", "equivalent", "k = 0 compares the first point with itself (distance 0), which is never farther than d, so it is never kept twice and the result is the same"),
-    ("Ctx c = Strokes(false);", "equivalent", "material_set: the check for a locked material on a selected stroke never fires where the target check does not: a slot is locked only by lock-all (all eight) or lock-unused (slots no stroke uses), and no command puts a stroke on a locked slot, so a selected stroke uses a locked slot only when all are locked, and then the target is locked too and gives the same message"),
 ]
 
 
