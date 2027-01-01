@@ -27,17 +27,13 @@ using ms::Spec;
 // The declared settings (Dino 8's own names, words, ranges and defaults).
 inline std::vector<Spec> BuildRegistry() {
   return {
-      ms::MkChoice("ifc.space_boundary_level", {"none", "first", "second"}, "none"),
-      ms::MkChoice("ifc.tessellation_level", {"extra_low", "low", "medium", "high"}, "medium"),
       ms::MkChoice("ifc.solid_geometry", {"extrusion", "brep", "mixed", "triangulated"}, "mixed"),
       ms::MkChoice("ifc.link_origin", {"internal_origin", "survey_point"}, "internal_origin"),
       ms::MkChoice("ifc.linked_output", {"separate", "combined", "shared_site"}, "separate"),
-      ms::MkSwitch("ifc.split_by_story", false),
       ms::MkSwitch("worksets.grey_others", true),
       ms::MkSwitch("backup.becomes_central", false),
       ms::MkChoice("collab.colour_by", {"owner", "checkout_status", "model_updates", "workset"}, "owner"),
       ms::MkChoice("detach.worksets", {"keep", "discard"}, "keep"),
-      ms::MkSwitch("sync.compact_central", false),
       ms::MkChoice("cloud.open_mode", {"plain", "worksets", "audit"}, "plain"),
       ms::MkWhole("collab.save_reminder_minutes", 30, 1, 600),
       ms::MkWhole("link.transparency_percent", 0, 0, 100),
@@ -72,6 +68,10 @@ inline std::vector<Spec> BuildRegistry() {
       ms::MkReal("opening.offset_mm", 2.5, 0, 1000, true),
       ms::MkChoice("mep.plan_display", {"projected", "full", "simplified", "schematic"}, "projected"),
       ms::MkChoice("system.route_kind", {"duct", "pipe", "cable"}, "duct"),
+      ms::MkChoice("team.deployment", {"hosted", "on_premises", "basic"}, "hosted"),
+      ms::MkChoice("dimension.column_reference", {"centre", "ends"}, "centre"),
+      ms::MkSwitch("section.fade_distant", false),
+      ms::MkSwitch("options.fade_environment", false),
       ms::MkChoice("rollback.mode", {"overwrite", "new_project"}, "new_project"),
       ms::MkChoice("team.colour_mode", {"by_user", "own_free_others"}, "own_free_others"),
       ms::MkChoice("reno.filter", {"existing_plan", "demolition_plan", "after_demolition", "planned_status"}, "existing_plan"),

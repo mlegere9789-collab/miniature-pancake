@@ -4,36 +4,6 @@
 #include "fam_censusonehundredfortythree_support.h"
 #include "test_registry.h"
 
-D8_EXTRA_TEST(FamCensusOneHundredFortyThreeIfcSpaceBoundaryLevel) {
-  // clause: D8-REVIT-IFC-0004 c1
-  fam_censusonehundredfortythree::CheckDeclared("D8-REVIT-IFC-0004");
-  // clause: D8-REVIT-IFC-0004 c2
-  fam_censusonehundredfortythree::CheckAccepts("D8-REVIT-IFC-0004");
-  // clause: D8-REVIT-IFC-0004 c3
-  fam_censusonehundredfortythree::CheckRefuses("D8-REVIT-IFC-0004");
-  // clause: D8-REVIT-IFC-0004 c4
-  fam_censusonehundredfortythree::CheckSaveReload("D8-REVIT-IFC-0004");
-  // clause: D8-REVIT-IFC-0004 c5
-  fam_censusonehundredfortythree::CheckLoad("D8-REVIT-IFC-0004");
-  // clause: D8-REVIT-IFC-0004 c6
-  fam_censusonehundredfortythree::CheckUndoRedo("D8-REVIT-IFC-0004");
-}
-
-D8_EXTRA_TEST(FamCensusOneHundredFortyThreeIfcTessellationLevel) {
-  // clause: D8-REVIT-IFC-0005 c1
-  fam_censusonehundredfortythree::CheckDeclared("D8-REVIT-IFC-0005");
-  // clause: D8-REVIT-IFC-0005 c2
-  fam_censusonehundredfortythree::CheckAccepts("D8-REVIT-IFC-0005");
-  // clause: D8-REVIT-IFC-0005 c3
-  fam_censusonehundredfortythree::CheckRefuses("D8-REVIT-IFC-0005");
-  // clause: D8-REVIT-IFC-0005 c4
-  fam_censusonehundredfortythree::CheckSaveReload("D8-REVIT-IFC-0005");
-  // clause: D8-REVIT-IFC-0005 c5
-  fam_censusonehundredfortythree::CheckLoad("D8-REVIT-IFC-0005");
-  // clause: D8-REVIT-IFC-0005 c6
-  fam_censusonehundredfortythree::CheckUndoRedo("D8-REVIT-IFC-0005");
-}
-
 D8_EXTRA_TEST(FamCensusOneHundredFortyThreeIfcSolidGeometry) {
   // clause: D8-REVIT-IFC-0011 c1
   fam_censusonehundredfortythree::CheckDeclared("D8-REVIT-IFC-0011");
@@ -77,21 +47,6 @@ D8_EXTRA_TEST(FamCensusOneHundredFortyThreeIfcLinkedOutput) {
   fam_censusonehundredfortythree::CheckLoad("D8-REVIT-IFC-0033");
   // clause: D8-REVIT-IFC-0033 c6
   fam_censusonehundredfortythree::CheckUndoRedo("D8-REVIT-IFC-0033");
-}
-
-D8_EXTRA_TEST(FamCensusOneHundredFortyThreeIfcSplitByStory) {
-  // clause: D8-REVIT-IFC-0034 c1
-  fam_censusonehundredfortythree::CheckDeclared("D8-REVIT-IFC-0034");
-  // clause: D8-REVIT-IFC-0034 c2
-  fam_censusonehundredfortythree::CheckAccepts("D8-REVIT-IFC-0034");
-  // clause: D8-REVIT-IFC-0034 c3
-  fam_censusonehundredfortythree::CheckRefuses("D8-REVIT-IFC-0034");
-  // clause: D8-REVIT-IFC-0034 c4
-  fam_censusonehundredfortythree::CheckSaveReload("D8-REVIT-IFC-0034");
-  // clause: D8-REVIT-IFC-0034 c5
-  fam_censusonehundredfortythree::CheckLoad("D8-REVIT-IFC-0034");
-  // clause: D8-REVIT-IFC-0034 c6
-  fam_censusonehundredfortythree::CheckUndoRedo("D8-REVIT-IFC-0034");
 }
 
 D8_EXTRA_TEST(FamCensusOneHundredFortyThreeWorksetsGreyOthers) {
@@ -152,21 +107,6 @@ D8_EXTRA_TEST(FamCensusOneHundredFortyThreeDetachWorksets) {
   fam_censusonehundredfortythree::CheckLoad("D8-REVIT-COLLAB-0011");
   // clause: D8-REVIT-COLLAB-0011 c6
   fam_censusonehundredfortythree::CheckUndoRedo("D8-REVIT-COLLAB-0011");
-}
-
-D8_EXTRA_TEST(FamCensusOneHundredFortyThreeSyncCompactCentral) {
-  // clause: D8-REVIT-COLLAB-0013 c1
-  fam_censusonehundredfortythree::CheckDeclared("D8-REVIT-COLLAB-0013");
-  // clause: D8-REVIT-COLLAB-0013 c2
-  fam_censusonehundredfortythree::CheckAccepts("D8-REVIT-COLLAB-0013");
-  // clause: D8-REVIT-COLLAB-0013 c3
-  fam_censusonehundredfortythree::CheckRefuses("D8-REVIT-COLLAB-0013");
-  // clause: D8-REVIT-COLLAB-0013 c4
-  fam_censusonehundredfortythree::CheckSaveReload("D8-REVIT-COLLAB-0013");
-  // clause: D8-REVIT-COLLAB-0013 c5
-  fam_censusonehundredfortythree::CheckLoad("D8-REVIT-COLLAB-0013");
-  // clause: D8-REVIT-COLLAB-0013 c6
-  fam_censusonehundredfortythree::CheckUndoRedo("D8-REVIT-COLLAB-0013");
 }
 
 D8_EXTRA_TEST(FamCensusOneHundredFortyThreeCloudOpenMode) {
@@ -677,6 +617,66 @@ D8_EXTRA_TEST(FamCensusOneHundredFortyThreeSystemRouteKind) {
   fam_censusonehundredfortythree::CheckLoad("D8-ARCHICAD-MEP-0016");
   // clause: D8-ARCHICAD-MEP-0016 c6
   fam_censusonehundredfortythree::CheckUndoRedo("D8-ARCHICAD-MEP-0016");
+}
+
+D8_EXTRA_TEST(FamCensusOneHundredFortyThreeTeamDeployment) {
+  // clause: D8-ARCHICAD-TEAM-0036 c1
+  fam_censusonehundredfortythree::CheckDeclared("D8-ARCHICAD-TEAM-0036");
+  // clause: D8-ARCHICAD-TEAM-0036 c2
+  fam_censusonehundredfortythree::CheckAccepts("D8-ARCHICAD-TEAM-0036");
+  // clause: D8-ARCHICAD-TEAM-0036 c3
+  fam_censusonehundredfortythree::CheckRefuses("D8-ARCHICAD-TEAM-0036");
+  // clause: D8-ARCHICAD-TEAM-0036 c4
+  fam_censusonehundredfortythree::CheckSaveReload("D8-ARCHICAD-TEAM-0036");
+  // clause: D8-ARCHICAD-TEAM-0036 c5
+  fam_censusonehundredfortythree::CheckLoad("D8-ARCHICAD-TEAM-0036");
+  // clause: D8-ARCHICAD-TEAM-0036 c6
+  fam_censusonehundredfortythree::CheckUndoRedo("D8-ARCHICAD-TEAM-0036");
+}
+
+D8_EXTRA_TEST(FamCensusOneHundredFortyThreeDimensionColumnReference) {
+  // clause: D8-ARCHICAD-CAD2D-0016 c1
+  fam_censusonehundredfortythree::CheckDeclared("D8-ARCHICAD-CAD2D-0016");
+  // clause: D8-ARCHICAD-CAD2D-0016 c2
+  fam_censusonehundredfortythree::CheckAccepts("D8-ARCHICAD-CAD2D-0016");
+  // clause: D8-ARCHICAD-CAD2D-0016 c3
+  fam_censusonehundredfortythree::CheckRefuses("D8-ARCHICAD-CAD2D-0016");
+  // clause: D8-ARCHICAD-CAD2D-0016 c4
+  fam_censusonehundredfortythree::CheckSaveReload("D8-ARCHICAD-CAD2D-0016");
+  // clause: D8-ARCHICAD-CAD2D-0016 c5
+  fam_censusonehundredfortythree::CheckLoad("D8-ARCHICAD-CAD2D-0016");
+  // clause: D8-ARCHICAD-CAD2D-0016 c6
+  fam_censusonehundredfortythree::CheckUndoRedo("D8-ARCHICAD-CAD2D-0016");
+}
+
+D8_EXTRA_TEST(FamCensusOneHundredFortyThreeSectionFadeDistant) {
+  // clause: D8-ARCHICAD-GRAPHIC-0044 c1
+  fam_censusonehundredfortythree::CheckDeclared("D8-ARCHICAD-GRAPHIC-0044");
+  // clause: D8-ARCHICAD-GRAPHIC-0044 c2
+  fam_censusonehundredfortythree::CheckAccepts("D8-ARCHICAD-GRAPHIC-0044");
+  // clause: D8-ARCHICAD-GRAPHIC-0044 c3
+  fam_censusonehundredfortythree::CheckRefuses("D8-ARCHICAD-GRAPHIC-0044");
+  // clause: D8-ARCHICAD-GRAPHIC-0044 c4
+  fam_censusonehundredfortythree::CheckSaveReload("D8-ARCHICAD-GRAPHIC-0044");
+  // clause: D8-ARCHICAD-GRAPHIC-0044 c5
+  fam_censusonehundredfortythree::CheckLoad("D8-ARCHICAD-GRAPHIC-0044");
+  // clause: D8-ARCHICAD-GRAPHIC-0044 c6
+  fam_censusonehundredfortythree::CheckUndoRedo("D8-ARCHICAD-GRAPHIC-0044");
+}
+
+D8_EXTRA_TEST(FamCensusOneHundredFortyThreeOptionsFadeEnvironment) {
+  // clause: D8-ARCHICAD-NAV-0042 c1
+  fam_censusonehundredfortythree::CheckDeclared("D8-ARCHICAD-NAV-0042");
+  // clause: D8-ARCHICAD-NAV-0042 c2
+  fam_censusonehundredfortythree::CheckAccepts("D8-ARCHICAD-NAV-0042");
+  // clause: D8-ARCHICAD-NAV-0042 c3
+  fam_censusonehundredfortythree::CheckRefuses("D8-ARCHICAD-NAV-0042");
+  // clause: D8-ARCHICAD-NAV-0042 c4
+  fam_censusonehundredfortythree::CheckSaveReload("D8-ARCHICAD-NAV-0042");
+  // clause: D8-ARCHICAD-NAV-0042 c5
+  fam_censusonehundredfortythree::CheckLoad("D8-ARCHICAD-NAV-0042");
+  // clause: D8-ARCHICAD-NAV-0042 c6
+  fam_censusonehundredfortythree::CheckUndoRedo("D8-ARCHICAD-NAV-0042");
 }
 
 D8_EXTRA_TEST(FamCensusOneHundredFortyThreeRollbackMode) {
