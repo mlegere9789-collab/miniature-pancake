@@ -67,13 +67,12 @@ claim_map = {"note": "Claimed code: the multiline text code reader and writer of
              "groups": groups, "tests_run": "all 38 tests of the family"}
 manifest = {"batch_id": a.batch_id, "branch": a.branch,
             "scope_note": "These credits cover 38 AutoCAD census rows (multiline text codes, percent and unicode escape codes of single-line text, named linetypes with their half and double scale variants) whose feature the kernel has as a parser, an expander and a dash layout; each row is rewritten into a measurable clause set (declared codes and values, refusals, group scope, write and read back, exact dash layout) and pinned by tables from an independent Python model; none claims equality with the reference application.",
-            "claim_map": claim_map, "split_rows": [], "rows": []}
+            "claim_map": claim_map, "rows": []}
 lines = []
 for num in sorted(D.DEFS):
     rid = D.P + num
     info = D.INFO[rid]
     split_id = "D8-AUTOCAD-SPLITB-%d" % (9150 + sorted(D.DEFS).index(num))
-    manifest["split_rows"].append(split_id)
     gn = groups_of(num)
     rv = sum(gate_data[x]["mutants_tried"] - gate_data[x].get("compile_failed", 0) for x in gn)
     rk = sum(gate_data[x]["killed"] for x in gn)
