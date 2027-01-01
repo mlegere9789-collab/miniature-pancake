@@ -1,0 +1,66 @@
+[
+ {
+  "file": "dino8-kernel/src/gh_censusonehundredtwentynine.cpp",
+  "line": 101,
+  "original": "if (layerResistances.empty()) return \"at least one layer is needed\";",
+  "mutated": "if (layerResistances.empty()) return \"at least one layer is neededx\";",
+  "status": "killed",
+  "round": "message or word text lengthened by one character"
+ },
+ {
+  "file": "dino8-kernel/src/gh_censusonehundredtwentynine.cpp",
+  "line": 101,
+  "original": "if (layerResistances.empty()) return \"at least one layer is needed\";",
+  "mutated": "if (layerResistances.empty()) return \"Zt least one layer is needed\";",
+  "status": "killed",
+  "round": "first character of the text changed"
+ },
+ {
+  "file": "dino8-kernel/src/gh_censusonehundredtwentynine.cpp",
+  "line": 102,
+  "original": "if (!Good(insideFilm) || insideFilm < 0) return \"inside film resistance must be 0 or more\";",
+  "mutated": "if (!Good(insideFilm) || insideFilm < 0) return \"inside film resistance must be 0 or morex\";",
+  "status": "killed",
+  "round": "message or word text lengthened by one character"
+ },
+ {
+  "file": "dino8-kernel/src/gh_censusonehundredtwentynine.cpp",
+  "line": 102,
+  "original": "if (!Good(insideFilm) || insideFilm < 0) return \"inside film resistance must be 0 or more\";",
+  "mutated": "if (!Good(insideFilm) || insideFilm < 0) return \"Znside film resistance must be 0 or more\";",
+  "status": "killed",
+  "round": "first character of the text changed"
+ },
+ {
+  "file": "dino8-kernel/src/gh_censusonehundredtwentynine.cpp",
+  "line": 103,
+  "original": "if (!Good(outsideFilm) || outsideFilm < 0) return \"outside film resistance must be 0 or more\";",
+  "mutated": "if (!Good(outsideFilm) || outsideFilm < 0) return \"outside film resistance must be 0 or morex\";",
+  "status": "killed",
+  "round": "message or word text lengthened by one character"
+ },
+ {
+  "file": "dino8-kernel/src/gh_censusonehundredtwentynine.cpp",
+  "line": 103,
+  "original": "if (!Good(outsideFilm) || outsideFilm < 0) return \"outside film resistance must be 0 or more\";",
+  "mutated": "if (!Good(outsideFilm) || outsideFilm < 0) return \"Zutside film resistance must be 0 or more\";",
+  "status": "killed",
+  "round": "first character of the text changed"
+ },
+ {
+  "file": "dino8-kernel/src/gh_censusonehundredtwentynine.cpp",
+  "line": 106,
+  "original": "if (!Positive(r)) return \"every layer resistance must be a number above 0\";",
+  "mutated": "if (!Positive(r)) return \"every layer resistance must be a number above 0x\";",
+  "status": "killed",
+  "round": "message or word text lengthened by one character"
+ },
+ {
+  "file": "dino8-kernel/src/gh_censusonehundredtwentynine.cpp",
+  "line": 106,
+  "original": "if (!Positive(r)) return \"every layer resistance must be a number above 0\";",
+  "mutated": "if (!Positive(r)) return \"Zvery layer resistance must be a number above 0\";",
+  "status": "killed",
+  "round": "first character of the text changed"
+ }
+]

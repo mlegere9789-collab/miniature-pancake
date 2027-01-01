@@ -1,0 +1,66 @@
+[
+ {
+  "file": "dino8-kernel/src/gh_censusonehundredtwentynine.cpp",
+  "line": 244,
+  "original": "if (!Positive(w)) return \"width must be a number above 0\";",
+  "mutated": "if (!Positive(w)) return \"width must be a number above 0x\";",
+  "status": "killed",
+  "round": "message or word text lengthened by one character"
+ },
+ {
+  "file": "dino8-kernel/src/gh_censusonehundredtwentynine.cpp",
+  "line": 244,
+  "original": "if (!Positive(w)) return \"width must be a number above 0\";",
+  "mutated": "if (!Positive(w)) return \"Zidth must be a number above 0\";",
+  "status": "killed",
+  "round": "first character of the text changed"
+ },
+ {
+  "file": "dino8-kernel/src/gh_censusonehundredtwentynine.cpp",
+  "line": 245,
+  "original": "if (!Positive(h)) return \"height must be a number above 0\";",
+  "mutated": "if (!Positive(h)) return \"height must be a number above 0x\";",
+  "status": "killed",
+  "round": "message or word text lengthened by one character"
+ },
+ {
+  "file": "dino8-kernel/src/gh_censusonehundredtwentynine.cpp",
+  "line": 245,
+  "original": "if (!Positive(h)) return \"height must be a number above 0\";",
+  "mutated": "if (!Positive(h)) return \"Zeight must be a number above 0\";",
+  "status": "killed",
+  "round": "first character of the text changed"
+ },
+ {
+  "file": "dino8-kernel/src/gh_censusonehundredtwentynine.cpp",
+  "line": 246,
+  "original": "if (nu < 1 || nu > 100) return \"cell count in u must be 1 to 100\";",
+  "mutated": "if (nu < 1 || nu > 100) return \"cell count in u must be 1 to 100x\";",
+  "status": "killed",
+  "round": "message or word text lengthened by one character"
+ },
+ {
+  "file": "dino8-kernel/src/gh_censusonehundredtwentynine.cpp",
+  "line": 246,
+  "original": "if (nu < 1 || nu > 100) return \"cell count in u must be 1 to 100\";",
+  "mutated": "if (nu < 1 || nu > 100) return \"Zell count in u must be 1 to 100\";",
+  "status": "killed",
+  "round": "first character of the text changed"
+ },
+ {
+  "file": "dino8-kernel/src/gh_censusonehundredtwentynine.cpp",
+  "line": 247,
+  "original": "if (nv < 1 || nv > 100) return \"cell count in v must be 1 to 100\";",
+  "mutated": "if (nv < 1 || nv > 100) return \"cell count in v must be 1 to 100x\";",
+  "status": "killed",
+  "round": "message or word text lengthened by one character"
+ },
+ {
+  "file": "dino8-kernel/src/gh_censusonehundredtwentynine.cpp",
+  "line": 247,
+  "original": "if (nv < 1 || nv > 100) return \"cell count in v must be 1 to 100\";",
+  "mutated": "if (nv < 1 || nv > 100) return \"Zell count in v must be 1 to 100\";",
+  "status": "killed",
+  "round": "first character of the text changed"
+ }
+]

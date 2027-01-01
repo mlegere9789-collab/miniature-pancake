@@ -1,0 +1,35 @@
+{
+ "file": "dino8-kernel/src/gh_censusonehundredtwentynine.cpp",
+ "note": "Claimed code: every function of gh_censusonehundredtwentynine.cpp (lines 1-411, the whole file; the header declares the functions and holds no logic), gated with every mutant the tool generates (--max-per-line 100, --max 3000, both above the candidate count 1263, so nothing is sampled out), at the branch tip. Earlier tuning runs used seeds 4401, 4402, 7713 and 7714 (the latter at the previous tip). Survivors are labelled in censusonehundredtwentynine_survivor_labels.json; the out-of-range loop bounds (undefined behaviour) were killed in a sanitizer run.",
+ "tests_run": "all 19 tests of the family",
+ "groups": [
+  {
+   "gate": "parity/qc/w0_p2_census129_gate/family.json",
+   "file": "dino8-kernel/src/gh_censusonehundredtwentynine.cpp",
+   "lines": "1-411",
+   "what": "AnalysisPeriodSteps, JulianToGregorian, ElasticConstants, OpaqueLayer, RoughnessIndex, OpaqueAssembly, TemperatureLoad, PointGrid, LegendBreaks, AverageBlocks, SplitTriangle, SplitQuad, MidEdgeTriangle, the four panel functions, LengthGoal, SpringFromLine, UnaryForce and their shared helpers (day of year, polygon check, rectangle check, point check, distance)",
+   "excluded": "nothing inside the file",
+   "rows": [
+    "D8-GH-CENSUS-0003",
+    "D8-GH-CENSUS-0133",
+    "D8-GH-CENSUS-0143",
+    "D8-GH-CENSUS-0144",
+    "D8-GH-CENSUS-0163",
+    "D8-GH-CENSUS-0169",
+    "D8-GH-CENSUS-0184",
+    "D8-GH-CENSUS-0185",
+    "D8-GH-CENSUS-0189",
+    "D8-GH-CENSUS-0190",
+    "D8-GH-CENSUS-0203",
+    "D8-GH-CENSUS-0205",
+    "D8-GH-CENSUS-0216",
+    "D8-GH-CENSUS-0217",
+    "D8-GH-CENSUS-0218",
+    "D8-GH-CENSUS-0223",
+    "D8-GH-CENSUS-0231",
+    "D8-GH-CENSUS-0232",
+    "D8-GH-CENSUS-0233"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,58 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/render_review_option_settings_census126.h",
+"line": 34,
+"original": "MkChoice(\"lighting.quality_level\", {\"low\", \"medium\", \"high\", \"converged_reference\"}, \"medium\"),",
+"mutated": "MkChoice(\"lighting.quality_level\", {\"low\", \"medium\", \"high\", \"converged_reference\"}, \"low\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_review_option_settings_census126.h",
+"line": 34,
+"original": "MkChoice(\"lighting.quality_level\", {\"low\", \"medium\", \"high\", \"converged_reference\"}, \"medium\"),",
+"mutated": "MkChoice(\"lighting.quality_levelx\", {\"low\", \"medium\", \"high\", \"converged_reference\"}, \"medium\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_review_option_settings_census126.h",
+"line": 34,
+"original": "MkChoice(\"lighting.quality_level\", {\"low\", \"medium\", \"high\", \"converged_reference\"}, \"medium\"),",
+"mutated": "MkChoice(\"lighting.quality_level\", {\"lowz\", \"medium\", \"high\", \"converged_reference\"}, \"medium\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_review_option_settings_census126.h",
+"line": 34,
+"original": "MkChoice(\"lighting.quality_level\", {\"low\", \"medium\", \"high\", \"converged_reference\"}, \"medium\"),",
+"mutated": "MkChoice(\"lighting.quality_level\", {\"low\", \"medium\", \"high\"}, \"medium\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_review_option_settings_census126.h",
+"line": 34,
+"original": "MkChoice(\"lighting.quality_level\", {\"low\", \"medium\", \"high\", \"converged_reference\"}, \"medium\"),",
+"mutated": "MkChoice(\"lighting.quality_level\", {\"low\", \"medium\", \"high\", \"converged_reference\", \"auto\"}, \"medium\"),",
+"status": "killed",
+"round": "extra word appended"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_review_option_settings_census126.h",
+"line": 34,
+"original": "MkChoice(\"lighting.quality_level\", {\"low\", \"medium\", \"high\", \"converged_reference\"}, \"medium\"),",
+"mutated": "MkChoice(\"lighting.quality_level\", {\"none\", \"low\", \"medium\", \"high\", \"converged_reference\"}, \"medium\"),",
+"status": "killed",
+"round": "extra word prepended"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_review_option_settings_census126.h",
+"line": 34,
+"original": "MkChoice(\"lighting.quality_level\", {\"low\", \"medium\", \"high\", \"converged_reference\"}, \"medium\"),",
+"mutated": "MkChoice(\"lighting.quality_level\", {\"converged_reference\", \"medium\", \"high\", \"low\"}, \"medium\"),",
+"status": "killed",
+"round": "first and last word swapped"
+}
+]

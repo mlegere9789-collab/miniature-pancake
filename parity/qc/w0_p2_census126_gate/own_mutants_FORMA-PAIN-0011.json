@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/render_review_option_settings_census126.h",
+"line": 65,
+"original": "MkSwitch(\"terrain.keep_absolute_elevation\", true),",
+"mutated": "MkSwitch(\"terrain.keep_absolute_elevation\", false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_review_option_settings_census126.h",
+"line": 65,
+"original": "MkSwitch(\"terrain.keep_absolute_elevation\", true),",
+"mutated": "MkSwitch(\"terrain.keep_absolute_elevationx\", true),",
+"status": "killed",
+"round": "key renamed"
+}
+]
