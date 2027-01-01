@@ -1,0 +1,58 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/render_review_option_settings_census126.h",
+"line": 35,
+"original": "MkChoice(\"render.final_mode\", {\"live\", \"progressive_reference\"}, \"live\"),",
+"mutated": "MkChoice(\"render.final_mode\", {\"live\", \"progressive_reference\"}, \"progressive_reference\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_review_option_settings_census126.h",
+"line": 35,
+"original": "MkChoice(\"render.final_mode\", {\"live\", \"progressive_reference\"}, \"live\"),",
+"mutated": "MkChoice(\"render.final_modex\", {\"live\", \"progressive_reference\"}, \"live\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_review_option_settings_census126.h",
+"line": 35,
+"original": "MkChoice(\"render.final_mode\", {\"live\", \"progressive_reference\"}, \"live\"),",
+"mutated": "MkChoice(\"render.final_mode\", {\"livez\", \"progressive_reference\"}, \"live\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_review_option_settings_census126.h",
+"line": 35,
+"original": "MkChoice(\"render.final_mode\", {\"live\", \"progressive_reference\"}, \"live\"),",
+"mutated": "MkChoice(\"render.final_mode\", {\"live\"}, \"live\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_review_option_settings_census126.h",
+"line": 35,
+"original": "MkChoice(\"render.final_mode\", {\"live\", \"progressive_reference\"}, \"live\"),",
+"mutated": "MkChoice(\"render.final_mode\", {\"live\", \"progressive_reference\", \"auto\"}, \"live\"),",
+"status": "killed",
+"round": "extra word appended"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_review_option_settings_census126.h",
+"line": 35,
+"original": "MkChoice(\"render.final_mode\", {\"live\", \"progressive_reference\"}, \"live\"),",
+"mutated": "MkChoice(\"render.final_mode\", {\"none\", \"live\", \"progressive_reference\"}, \"live\"),",
+"status": "killed",
+"round": "extra word prepended"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_review_option_settings_census126.h",
+"line": 35,
+"original": "MkChoice(\"render.final_mode\", {\"live\", \"progressive_reference\"}, \"live\"),",
+"mutated": "MkChoice(\"render.final_mode\", {\"progressive_reference\", \"live\"}, \"live\"),",
+"status": "killed",
+"round": "first and last word swapped"
+}
+]

@@ -1,0 +1,98 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/render_review_option_settings_census126.h",
+"line": 59,
+"original": "MkReal(\"import.mesh_offset_x_m\", 0, -1000000, 1000000, false),",
+"mutated": "MkReal(\"import.mesh_offset_x_m\", 0.5, -1000000, 1000000, false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_review_option_settings_census126.h",
+"line": 59,
+"original": "MkReal(\"import.mesh_offset_x_m\", 0, -1000000, 1000000, false),",
+"mutated": "MkReal(\"import.mesh_offset_x_mx\", 0, -1000000, 1000000, false),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_review_option_settings_census126.h",
+"line": 59,
+"original": "MkReal(\"import.mesh_offset_x_m\", 0, -1000000, 1000000, false),",
+"mutated": "MkReal(\"import.mesh_offset_x_m\", 0, -999999.5, 1000000, false),",
+"status": "killed",
+"round": "lower bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_review_option_settings_census126.h",
+"line": 59,
+"original": "MkReal(\"import.mesh_offset_x_m\", 0, -1000000, 1000000, false),",
+"mutated": "MkReal(\"import.mesh_offset_x_m\", 0, -1000000.5, 1000000, false),",
+"status": "killed",
+"round": "lower bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_review_option_settings_census126.h",
+"line": 59,
+"original": "MkReal(\"import.mesh_offset_x_m\", 0, -1000000, 1000000, false),",
+"mutated": "MkReal(\"import.mesh_offset_x_m\", 0, -999999.9996, 1000000, false),",
+"status": "killed",
+"round": "lower bound of a real nudged inwards"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_review_option_settings_census126.h",
+"line": 59,
+"original": "MkReal(\"import.mesh_offset_x_m\", 0, -1000000, 1000000, false),",
+"mutated": "MkReal(\"import.mesh_offset_x_m\", 0, -1000000.0004, 1000000, false),",
+"status": "killed",
+"round": "lower bound of a real nudged outwards"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_review_option_settings_census126.h",
+"line": 59,
+"original": "MkReal(\"import.mesh_offset_x_m\", 0, -1000000, 1000000, false),",
+"mutated": "MkReal(\"import.mesh_offset_x_m\", 0, -1000000, 1001000.0, false),",
+"status": "killed",
+"round": "upper bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_review_option_settings_census126.h",
+"line": 59,
+"original": "MkReal(\"import.mesh_offset_x_m\", 0, -1000000, 1000000, false),",
+"mutated": "MkReal(\"import.mesh_offset_x_m\", 0, -1000000, 999000.0, false),",
+"status": "killed",
+"round": "upper bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_review_option_settings_census126.h",
+"line": 59,
+"original": "MkReal(\"import.mesh_offset_x_m\", 0, -1000000, 1000000, false),",
+"mutated": "MkReal(\"import.mesh_offset_x_m\", 0, -1000000, 1000000, true),",
+"status": "killed",
+"round": "exclusive bound flag flipped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+"line": 77,
+"original": "std::snprintf(b, sizeof b, \"%.10g\", v);",
+"mutated": "std::snprintf(b, sizeof b, \"%.11g\", v);",
+"status": "killed",
+"round": "real text precision raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+"line": 77,
+"original": "std::snprintf(b, sizeof b, \"%.10g\", v);",
+"mutated": "std::snprintf(b, sizeof b, \"%.9g\", v);",
+"status": "killed",
+"round": "real text precision lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+"line": 77,
+"original": "std::snprintf(b, sizeof b, \"%.10g\", v);",
+"mutated": "std::snprintf(b, sizeof b, \"%.17g\", v);",
+"status": "killed",
+"round": "real text precision raised far"
+}
+]

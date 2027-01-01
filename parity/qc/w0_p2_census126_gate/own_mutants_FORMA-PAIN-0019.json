@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/render_review_option_settings_census126.h",
+"line": 53,
+"original": "MkSwitch(\"terrain.reseat_buildings\", true),",
+"mutated": "MkSwitch(\"terrain.reseat_buildings\", false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_review_option_settings_census126.h",
+"line": 53,
+"original": "MkSwitch(\"terrain.reseat_buildings\", true),",
+"mutated": "MkSwitch(\"terrain.reseat_buildingsx\", true),",
+"status": "killed",
+"round": "key renamed"
+}
+]

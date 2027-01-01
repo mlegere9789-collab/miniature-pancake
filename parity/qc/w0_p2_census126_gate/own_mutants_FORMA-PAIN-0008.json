@@ -1,0 +1,58 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/render_review_option_settings_census126.h",
+"line": 57,
+"original": "MkChoice(\"site.location_overwrite\", {\"ask\", \"never\", \"always\"}, \"ask\"),",
+"mutated": "MkChoice(\"site.location_overwrite\", {\"ask\", \"never\", \"always\"}, \"never\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_review_option_settings_census126.h",
+"line": 57,
+"original": "MkChoice(\"site.location_overwrite\", {\"ask\", \"never\", \"always\"}, \"ask\"),",
+"mutated": "MkChoice(\"site.location_overwritex\", {\"ask\", \"never\", \"always\"}, \"ask\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_review_option_settings_census126.h",
+"line": 57,
+"original": "MkChoice(\"site.location_overwrite\", {\"ask\", \"never\", \"always\"}, \"ask\"),",
+"mutated": "MkChoice(\"site.location_overwrite\", {\"askz\", \"never\", \"always\"}, \"ask\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_review_option_settings_census126.h",
+"line": 57,
+"original": "MkChoice(\"site.location_overwrite\", {\"ask\", \"never\", \"always\"}, \"ask\"),",
+"mutated": "MkChoice(\"site.location_overwrite\", {\"ask\", \"never\"}, \"ask\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_review_option_settings_census126.h",
+"line": 57,
+"original": "MkChoice(\"site.location_overwrite\", {\"ask\", \"never\", \"always\"}, \"ask\"),",
+"mutated": "MkChoice(\"site.location_overwrite\", {\"ask\", \"never\", \"always\", \"auto\"}, \"ask\"),",
+"status": "killed",
+"round": "extra word appended"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_review_option_settings_census126.h",
+"line": 57,
+"original": "MkChoice(\"site.location_overwrite\", {\"ask\", \"never\", \"always\"}, \"ask\"),",
+"mutated": "MkChoice(\"site.location_overwrite\", {\"none\", \"ask\", \"never\", \"always\"}, \"ask\"),",
+"status": "killed",
+"round": "extra word prepended"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_review_option_settings_census126.h",
+"line": 57,
+"original": "MkChoice(\"site.location_overwrite\", {\"ask\", \"never\", \"always\"}, \"ask\"),",
+"mutated": "MkChoice(\"site.location_overwrite\", {\"always\", \"never\", \"ask\"}, \"ask\"),",
+"status": "killed",
+"round": "first and last word swapped"
+}
+]

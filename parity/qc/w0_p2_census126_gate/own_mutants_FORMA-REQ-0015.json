@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/render_review_option_settings_census126.h",
+"line": 62,
+"original": "MkSwitch(\"board.colour_by_function\", false),",
+"mutated": "MkSwitch(\"board.colour_by_function\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_review_option_settings_census126.h",
+"line": 62,
+"original": "MkSwitch(\"board.colour_by_function\", false),",
+"mutated": "MkSwitch(\"board.colour_by_functionx\", false),",
+"status": "killed",
+"round": "key renamed"
+}
+]
