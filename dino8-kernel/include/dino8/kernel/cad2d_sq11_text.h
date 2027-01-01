@@ -214,6 +214,16 @@ inline bool ReadNumber(const std::string& s, size_t& i, double& out, bool allow_
     if (has_x) *has_x = true;
   }
   if (v.empty()) return false;
+  {  // plain decimal only: an optional '-', digits with at most one point and at least one digit; no blanks, '+', exponent, hex, inf or nan
+    size_t k = (v[0] == '-') ? 1 : 0;
+    size_t digits = 0, points = 0;
+    for (; k < v.size(); ++k) {
+      if (v[k] >= '0' && v[k] <= '9') ++digits;
+      else if (v[k] == '.') ++points;
+      else return false;
+    }
+    if (digits == 0 || points > 1) return false;
+  }
   char* end = nullptr;
   const double d = std::strtod(v.c_str(), &end);
   if (end == v.c_str() || *end != '\0') return false;

@@ -31,10 +31,10 @@ def toggle(word, on, off):
 def valued(letter, what, extra):
     return {
         "name": "%s code" % what,
-        "statement": "Dino 8 reads the multiline text code \\%s<value>; (%s): the value is a plain decimal number larger than zero%s; zero, a negative number, an empty or non-numeric value, a value with a second point or a space, and a missing closing semicolon refuse the whole text; the setting holds from the code to the end of its brace group, combines with the other codes and is written back as the same code. %s" % (letter, what, extra, NOT_CLAIMED),
+        "statement": "Dino 8 reads the multiline text code \\%s<value>; (%s): the value is a plain decimal number larger than zero%s; zero, a negative number, an empty or non-numeric value, a value with a second point, a blank anywhere in it, a plus sign, an exponent, a hexadecimal form, inf or nan, and a missing closing semicolon refuse the whole text; the setting holds from the code to the end of its brace group, combines with the other codes and is written back as the same code. %s" % (letter, what, extra, NOT_CLAIMED),
         "clauses": {
             "c1": "text after the code carries the %s value and text before it does not; a second code replaces the first; an equal value keeps the text in one run; a code at the very end adds no run" % what,
-            "c2": "values above zero (whole, decimal, leading or trailing point) are accepted, and zero, negatives, empty, non-numeric, repeated signs or points, a space inside and a missing semicolon refuse the whole text%s" % (" (the sibling oblique angle code Q, which accepts any real value, is checked in the same way)" if letter == "W" else ""),
+            "c2": "values above zero (whole, decimal, leading or trailing point) are accepted, and zero, negatives, empty, non-numeric, repeated signs or points, a blank (leading, trailing or inside), a plus sign, an exponent form, a hexadecimal form, inf, nan and a missing semicolon refuse the whole text%s" % (" (the sibling oblique angle code Q, which accepts any real value, is checked in the same way)" if letter == "W" else ""),
             **{k: MTEXT_COMMON[k] for k in ("c3", "c4", "c5")}},
         "rest": "how the %s changes the drawn glyphs and the measured extent of the text" % what,
     }
@@ -67,19 +67,19 @@ DEFS = {
     "1033": valued("T", "tracking factor", ""),
     "1034": {
         "name": "vertical alignment code",
-        "statement": "Dino 8 reads the multiline text code \\A<0, 1 or 2>; (vertical alignment of the text against the line: bottom, centre, top): only the whole numbers 0, 1 and 2 are accepted; 3, negative numbers, fractions, empty, non-numeric values, a space inside and a missing semicolon refuse the whole text; the alignment holds from the code to the end of its brace group, combines with the other codes and is written back as the same code. " + NOT_CLAIMED,
+        "statement": "Dino 8 reads the multiline text code \\A<0, 1 or 2>; (vertical alignment of the text against the line: bottom, centre, top): only the whole numbers 0, 1 and 2 are accepted; 3, negative numbers, fractions, empty, non-numeric values, a blank anywhere in the value, a plus sign, an exponent form, a hexadecimal form, inf, nan and a missing semicolon refuse the whole text; the alignment holds from the code to the end of its brace group, combines with the other codes and is written back as the same code. " + NOT_CLAIMED,
         "clauses": {
             "c1": "text after the code carries the alignment and text before it does not; a second code replaces the first; the value 0 is the plain alignment; a code at the very end adds no run",
-            "c2": "the values 0, 1 and 2 are accepted and every other text (3, 10, 12, negatives, fractions, empty, letters, a space, a missing semicolon) refuses the whole text",
+            "c2": "the values 0, 1 and 2 are accepted and every other text (3, 10, 12, negatives, fractions, empty, letters, a leading, trailing or inner blank, a plus sign, an exponent form, a hexadecimal form, inf, nan, a missing semicolon) refuses the whole text",
             **{k: MTEXT_COMMON[k] for k in ("c3", "c4", "c5")}},
         "rest": "how the three alignments place the text against the line height in drawing",
     },
     "1035": {
         "name": "colour code",
-        "statement": "Dino 8 reads the multiline text colour codes \\C<index>; (colour index, whole numbers 0 to 256) and \\c<rgb>; (true colour, whole numbers 0 to 16777215): values above the range, negatives, fractions, empty, non-numeric values and a missing semicolon refuse the whole text; the colour holds from the code to the end of its brace group, combines with the other codes and is written back as the same code. " + NOT_CLAIMED,
+        "statement": "Dino 8 reads the multiline text colour codes \\C<index>; (colour index, whole numbers 0 to 256) and \\c<rgb>; (true colour, whole numbers 0 to 16777215): values above the range, negatives, fractions, empty, non-numeric values, a blank anywhere in the value, a plus sign, an exponent form, a hexadecimal form, inf, nan and a missing semicolon refuse the whole text; the colour holds from the code to the end of its brace group, combines with the other codes and is written back as the same code. " + NOT_CLAIMED,
         "clauses": {
             "c1": "text after the code carries the colour (index or true colour) and text before it does not; a second colour code replaces the first, also when it is of the other kind",
-            "c2": "index values 0 to 256 and true colour values 0 to 16777215 are accepted (both ends included) and the values one above, negatives, fractions, empty, letters, a digit followed by a letter and a missing semicolon refuse the whole text",
+            "c2": "index values 0 to 256 and true colour values 0 to 16777215 are accepted (both ends included) and the values one above, negatives, fractions, empty, letters, a digit followed by a letter, a leading, trailing or inner blank, a plus sign, an exponent form, a hexadecimal form, inf, nan and a missing semicolon refuse the whole text",
             **{k: MTEXT_COMMON[k] for k in ("c3", "c4", "c5")}},
         "rest": "what colour an index stands for in the reference application's palette and how true colours are shown on screen",
     },
