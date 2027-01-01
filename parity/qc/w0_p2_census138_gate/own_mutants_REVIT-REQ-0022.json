@@ -1,0 +1,50 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_remainder_settings_censusonehundredthirtyeight.h",
+"line": 51,
+"original": "ms::MkWhole(\"dwg.sheets_per_file\", 1, 1, 500),",
+"mutated": "ms::MkWhole(\"dwg.sheets_per_file\", 2, 1, 500),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_remainder_settings_censusonehundredthirtyeight.h",
+"line": 51,
+"original": "ms::MkWhole(\"dwg.sheets_per_file\", 1, 1, 500),",
+"mutated": "ms::MkWhole(\"dwg.sheets_per_filex\", 1, 1, 500),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_remainder_settings_censusonehundredthirtyeight.h",
+"line": 51,
+"original": "ms::MkWhole(\"dwg.sheets_per_file\", 1, 1, 500),",
+"mutated": "ms::MkWhole(\"dwg.sheets_per_file\", 1, 2, 500),",
+"status": "killed",
+"round": "lower bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_remainder_settings_censusonehundredthirtyeight.h",
+"line": 51,
+"original": "ms::MkWhole(\"dwg.sheets_per_file\", 1, 1, 500),",
+"mutated": "ms::MkWhole(\"dwg.sheets_per_file\", 1, 0, 500),",
+"status": "killed",
+"round": "lower bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_remainder_settings_censusonehundredthirtyeight.h",
+"line": 51,
+"original": "ms::MkWhole(\"dwg.sheets_per_file\", 1, 1, 500),",
+"mutated": "ms::MkWhole(\"dwg.sheets_per_file\", 1, 1, 501),",
+"status": "killed",
+"round": "upper bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_remainder_settings_censusonehundredthirtyeight.h",
+"line": 51,
+"original": "ms::MkWhole(\"dwg.sheets_per_file\", 1, 1, 500),",
+"mutated": "ms::MkWhole(\"dwg.sheets_per_file\", 1, 1, 499),",
+"status": "killed",
+"round": "upper bound lowered"
+}
+]

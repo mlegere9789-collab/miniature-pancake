@@ -1,0 +1,50 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_remainder_settings_censusonehundredthirtyeight.h",
+"line": 30,
+"original": "ms::MkWhole(\"graph.memory_limit_mb\", 2048, 64, 65536),",
+"mutated": "ms::MkWhole(\"graph.memory_limit_mb\", 2049, 64, 65536),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_remainder_settings_censusonehundredthirtyeight.h",
+"line": 30,
+"original": "ms::MkWhole(\"graph.memory_limit_mb\", 2048, 64, 65536),",
+"mutated": "ms::MkWhole(\"graph.memory_limit_mbx\", 2048, 64, 65536),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_remainder_settings_censusonehundredthirtyeight.h",
+"line": 30,
+"original": "ms::MkWhole(\"graph.memory_limit_mb\", 2048, 64, 65536),",
+"mutated": "ms::MkWhole(\"graph.memory_limit_mb\", 2048, 65, 65536),",
+"status": "killed",
+"round": "lower bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_remainder_settings_censusonehundredthirtyeight.h",
+"line": 30,
+"original": "ms::MkWhole(\"graph.memory_limit_mb\", 2048, 64, 65536),",
+"mutated": "ms::MkWhole(\"graph.memory_limit_mb\", 2048, 63, 65536),",
+"status": "killed",
+"round": "lower bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_remainder_settings_censusonehundredthirtyeight.h",
+"line": 30,
+"original": "ms::MkWhole(\"graph.memory_limit_mb\", 2048, 64, 65536),",
+"mutated": "ms::MkWhole(\"graph.memory_limit_mb\", 2048, 64, 65537),",
+"status": "killed",
+"round": "upper bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_remainder_settings_censusonehundredthirtyeight.h",
+"line": 30,
+"original": "ms::MkWhole(\"graph.memory_limit_mb\", 2048, 64, 65536),",
+"mutated": "ms::MkWhole(\"graph.memory_limit_mb\", 2048, 64, 65535),",
+"status": "killed",
+"round": "upper bound lowered"
+}
+]

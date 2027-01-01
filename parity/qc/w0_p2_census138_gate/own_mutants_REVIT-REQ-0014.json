@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_remainder_settings_censusonehundredthirtyeight.h",
+"line": 45,
+"original": "ms::MkChoice(\"linked.override_scope\", {\"model\", \"element\"}, \"element\"),",
+"mutated": "ms::MkChoice(\"linked.override_scope\", {\"model\", \"element\"}, \"model\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_remainder_settings_censusonehundredthirtyeight.h",
+"line": 45,
+"original": "ms::MkChoice(\"linked.override_scope\", {\"model\", \"element\"}, \"element\"),",
+"mutated": "ms::MkChoice(\"linked.override_scopex\", {\"model\", \"element\"}, \"element\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_remainder_settings_censusonehundredthirtyeight.h",
+"line": 45,
+"original": "ms::MkChoice(\"linked.override_scope\", {\"model\", \"element\"}, \"element\"),",
+"mutated": "ms::MkChoice(\"linked.override_scope\", {\"modelz\", \"element\"}, \"element\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_remainder_settings_censusonehundredthirtyeight.h",
+"line": 45,
+"original": "ms::MkChoice(\"linked.override_scope\", {\"model\", \"element\"}, \"element\"),",
+"mutated": "ms::MkChoice(\"linked.override_scope\", {\"element\"}, \"element\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_remainder_settings_censusonehundredthirtyeight.h",
+"line": 45,
+"original": "ms::MkChoice(\"linked.override_scope\", {\"model\", \"element\"}, \"element\"),",
+"mutated": "ms::MkChoice(\"linked.override_scope\", {\"model\", \"element\", \"zz\"}, \"element\"),",
+"status": "killed",
+"round": "word added"
+}
+]

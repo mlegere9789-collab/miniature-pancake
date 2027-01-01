@@ -1,0 +1,50 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_remainder_settings_censusonehundredthirtyeight.h",
+"line": 60,
+"original": "ms::MkWhole(\"parameter.help_text_max_chars\", 200, 0, 2000),",
+"mutated": "ms::MkWhole(\"parameter.help_text_max_chars\", 201, 0, 2000),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_remainder_settings_censusonehundredthirtyeight.h",
+"line": 60,
+"original": "ms::MkWhole(\"parameter.help_text_max_chars\", 200, 0, 2000),",
+"mutated": "ms::MkWhole(\"parameter.help_text_max_charsx\", 200, 0, 2000),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_remainder_settings_censusonehundredthirtyeight.h",
+"line": 60,
+"original": "ms::MkWhole(\"parameter.help_text_max_chars\", 200, 0, 2000),",
+"mutated": "ms::MkWhole(\"parameter.help_text_max_chars\", 200, 1, 2000),",
+"status": "killed",
+"round": "lower bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_remainder_settings_censusonehundredthirtyeight.h",
+"line": 60,
+"original": "ms::MkWhole(\"parameter.help_text_max_chars\", 200, 0, 2000),",
+"mutated": "ms::MkWhole(\"parameter.help_text_max_chars\", 200, -1, 2000),",
+"status": "killed",
+"round": "lower bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_remainder_settings_censusonehundredthirtyeight.h",
+"line": 60,
+"original": "ms::MkWhole(\"parameter.help_text_max_chars\", 200, 0, 2000),",
+"mutated": "ms::MkWhole(\"parameter.help_text_max_chars\", 200, 0, 2001),",
+"status": "killed",
+"round": "upper bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_remainder_settings_censusonehundredthirtyeight.h",
+"line": 60,
+"original": "ms::MkWhole(\"parameter.help_text_max_chars\", 200, 0, 2000),",
+"mutated": "ms::MkWhole(\"parameter.help_text_max_chars\", 200, 0, 1999),",
+"status": "killed",
+"round": "upper bound lowered"
+}
+]

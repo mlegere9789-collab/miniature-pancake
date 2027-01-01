@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_remainder_settings_censusonehundredthirtyeight.h",
+"line": 56,
+"original": "ms::MkSwitch(\"wall.independent_faces\", false),",
+"mutated": "ms::MkSwitch(\"wall.independent_faces\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_remainder_settings_censusonehundredthirtyeight.h",
+"line": 56,
+"original": "ms::MkSwitch(\"wall.independent_faces\", false),",
+"mutated": "ms::MkSwitch(\"wall.independent_facesx\", false),",
+"status": "killed",
+"round": "key renamed"
+}
+]
