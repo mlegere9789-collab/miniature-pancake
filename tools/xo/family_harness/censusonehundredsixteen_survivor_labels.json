@@ -22,5 +22,29 @@
 "line": 151,
 "kind": "equivalent",
 "reason": "Load line loop: with 'pos <= size' the extra pass happens only when pos == size; there find returns npos, nl becomes size, the line is the empty text, which the loop skips as a blank line, and pos then exceeds size and the loop ends; the returned count and the stored values are the same"
+},
+{
+"file": "model_settings_table.h",
+"line": 226,
+"kind": "equivalent",
+"reason": "Real-number branch of Canonical: with 'i <= t.size()' the extra evaluation is at i == size, where t[i] is the terminating NUL of the std::string (a valid read for a std::string), which equals none of the characters tested ('+', '-', digits, '.', 'e', 'E'), so the condition is false exactly as before"
+},
+{
+"file": "model_settings_table.h",
+"line": 228,
+"kind": "equivalent",
+"reason": "Real-number branch of Canonical: with 'i <= t.size()' the extra evaluation is at i == size, where t[i] is the terminating NUL of the std::string (a valid read for a std::string), which equals none of the characters tested ('+', '-', digits, '.', 'e', 'E'), so the condition is false exactly as before"
+},
+{
+"file": "model_settings_table.h",
+"line": 233,
+"kind": "equivalent",
+"reason": "Real-number branch of Canonical: with 'i <= t.size()' the extra evaluation is at i == size, where t[i] is the terminating NUL of the std::string (a valid read for a std::string), which equals none of the characters tested ('+', '-', digits, '.', 'e', 'E'), so the condition is false exactly as before"
+},
+{
+"file": "model_settings_table.h",
+"line": 235,
+"kind": "equivalent",
+"reason": "Real-number branch of Canonical: with 'i <= t.size()' the extra evaluation is at i == size, where t[i] is the terminating NUL of the std::string (a valid read for a std::string), which equals none of the characters tested ('+', '-', digits, '.', 'e', 'E'), so the condition is false exactly as before"
 }
 ]
