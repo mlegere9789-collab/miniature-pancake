@@ -80,6 +80,70 @@
     "rows": [
      "D8-BLENDER-CENSUS-2438"
     ]
+   },
+   {
+    "gate": "parity/qc/w0_p2_census107_gate/names.json",
+    "file": "dino8-kernel/include/dino8/kernel/stroke_layer_doc_census107.h",
+    "lines": "62-100",
+    "what": "focused rerun at the branch tip on the helpers (floor division, range, whole-number parse, name rules) after a parameter was renamed (no other change to the header)",
+    "excluded": "nothing",
+    "rows": [
+     "D8-BLENDER-CENSUS-2564",
+     "D8-BLENDER-CENSUS-2565",
+     "D8-BLENDER-CENSUS-2570",
+     "D8-BLENDER-CENSUS-2567",
+     "D8-BLENDER-CENSUS-2569",
+     "D8-BLENDER-CENSUS-2568",
+     "D8-BLENDER-CENSUS-2566",
+     "D8-BLENDER-CENSUS-2467",
+     "D8-BLENDER-CENSUS-2476",
+     "D8-BLENDER-CENSUS-2468",
+     "D8-BLENDER-CENSUS-2475",
+     "D8-BLENDER-CENSUS-2466",
+     "D8-BLENDER-CENSUS-2470",
+     "D8-BLENDER-CENSUS-2471",
+     "D8-BLENDER-CENSUS-2461",
+     "D8-BLENDER-CENSUS-2499",
+     "D8-BLENDER-CENSUS-2474",
+     "D8-BLENDER-CENSUS-2472",
+     "D8-BLENDER-CENSUS-2473",
+     "D8-BLENDER-CENSUS-2469",
+     "D8-BLENDER-CENSUS-2441",
+     "D8-BLENDER-CENSUS-2438",
+     "D8-BLENDER-CENSUS-2459",
+     "D8-BLENDER-CENSUS-2456",
+     "D8-BLENDER-CENSUS-2458",
+     "D8-BLENDER-CENSUS-2503",
+     "D8-BLENDER-CENSUS-2446",
+     "D8-BLENDER-CENSUS-2449",
+     "D8-BLENDER-CENSUS-2450",
+     "D8-BLENDER-CENSUS-2487",
+     "D8-BLENDER-CENSUS-2530",
+     "D8-BLENDER-CENSUS-2527",
+     "D8-BLENDER-CENSUS-2531",
+     "D8-BLENDER-CENSUS-2539",
+     "D8-BLENDER-CENSUS-2488",
+     "D8-BLENDER-CENSUS-2521",
+     "D8-BLENDER-CENSUS-2520",
+     "D8-BLENDER-CENSUS-2519",
+     "D8-BLENDER-CENSUS-2523",
+     "D8-BLENDER-CENSUS-2533",
+     "D8-BLENDER-CENSUS-2541",
+     "D8-BLENDER-CENSUS-2544",
+     "D8-BLENDER-CENSUS-2542",
+     "D8-BLENDER-CENSUS-2485",
+     "D8-BLENDER-CENSUS-2481",
+     "D8-BLENDER-CENSUS-2486",
+     "D8-BLENDER-CENSUS-2482",
+     "D8-BLENDER-CENSUS-2479",
+     "D8-BLENDER-CENSUS-2483",
+     "D8-BLENDER-CENSUS-2480",
+     "D8-BLENDER-CENSUS-2484",
+     "D8-BLENDER-CENSUS-2553",
+     "D8-BLENDER-CENSUS-2551",
+     "D8-BLENDER-CENSUS-2554",
+     "D8-BLENDER-CENSUS-2556"
+    ]
    }
   ]
  },
@@ -113,7 +177,8 @@
     }
    ],
    "gate_files": [
-    "parity/qc/w0_p2_census107_gate/doc.json"
+    "parity/qc/w0_p2_census107_gate/doc.json",
+    "parity/qc/w0_p2_census107_gate/names.json"
    ],
    "own_mutants": 0,
    "own_killed": 0,
@@ -150,7 +215,8 @@
     }
    ],
    "gate_files": [
-    "parity/qc/w0_p2_census107_gate/doc.json"
+    "parity/qc/w0_p2_census107_gate/doc.json",
+    "parity/qc/w0_p2_census107_gate/names.json"
    ],
    "own_mutants": 0,
    "own_killed": 0,
@@ -187,7 +253,8 @@
     }
    ],
    "gate_files": [
-    "parity/qc/w0_p2_census107_gate/doc.json"
+    "parity/qc/w0_p2_census107_gate/doc.json",
+    "parity/qc/w0_p2_census107_gate/names.json"
    ],
    "own_mutants": 0,
    "own_killed": 0,
@@ -224,7 +291,8 @@
     }
    ],
    "gate_files": [
-    "parity/qc/w0_p2_census107_gate/doc.json"
+    "parity/qc/w0_p2_census107_gate/doc.json",
+    "parity/qc/w0_p2_census107_gate/names.json"
    ],
    "own_mutants": 0,
    "own_killed": 0,
@@ -261,7 +329,8 @@
     }
    ],
    "gate_files": [
-    "parity/qc/w0_p2_census107_gate/doc.json"
+    "parity/qc/w0_p2_census107_gate/doc.json",
+    "parity/qc/w0_p2_census107_gate/names.json"
    ],
    "own_mutants": 0,
    "own_killed": 0,
@@ -298,7 +367,8 @@
     }
    ],
    "gate_files": [
-    "parity/qc/w0_p2_census107_gate/doc.json"
+    "parity/qc/w0_p2_census107_gate/doc.json",
+    "parity/qc/w0_p2_census107_gate/names.json"
    ],
    "own_mutants": 0,
    "own_killed": 0,
@@ -335,7 +405,8 @@
     }
    ],
    "gate_files": [
-    "parity/qc/w0_p2_census107_gate/doc.json"
+    "parity/qc/w0_p2_census107_gate/doc.json",
+    "parity/qc/w0_p2_census107_gate/names.json"
    ],
    "own_mutants": 0,
    "own_killed": 0,
@@ -372,7 +443,8 @@
     }
    ],
    "gate_files": [
-    "parity/qc/w0_p2_census107_gate/doc.json"
+    "parity/qc/w0_p2_census107_gate/doc.json",
+    "parity/qc/w0_p2_census107_gate/names.json"
    ],
    "own_mutants": 0,
    "own_killed": 0,
@@ -409,7 +481,8 @@
     }
    ],
    "gate_files": [
-    "parity/qc/w0_p2_census107_gate/doc.json"
+    "parity/qc/w0_p2_census107_gate/doc.json",
+    "parity/qc/w0_p2_census107_gate/names.json"
    ],
    "own_mutants": 0,
    "own_killed": 0,
@@ -446,7 +519,8 @@
     }
    ],
    "gate_files": [
-    "parity/qc/w0_p2_census107_gate/doc.json"
+    "parity/qc/w0_p2_census107_gate/doc.json",
+    "parity/qc/w0_p2_census107_gate/names.json"
    ],
    "own_mutants": 0,
    "own_killed": 0,
@@ -483,7 +557,8 @@
     }
    ],
    "gate_files": [
-    "parity/qc/w0_p2_census107_gate/doc.json"
+    "parity/qc/w0_p2_census107_gate/doc.json",
+    "parity/qc/w0_p2_census107_gate/names.json"
    ],
    "own_mutants": 0,
    "own_killed": 0,
@@ -520,7 +595,8 @@
     }
    ],
    "gate_files": [
-    "parity/qc/w0_p2_census107_gate/doc.json"
+    "parity/qc/w0_p2_census107_gate/doc.json",
+    "parity/qc/w0_p2_census107_gate/names.json"
    ],
    "own_mutants": 0,
    "own_killed": 0,
@@ -557,7 +633,8 @@
     }
    ],
    "gate_files": [
-    "parity/qc/w0_p2_census107_gate/doc.json"
+    "parity/qc/w0_p2_census107_gate/doc.json",
+    "parity/qc/w0_p2_census107_gate/names.json"
    ],
    "own_mutants": 0,
    "own_killed": 0,
@@ -594,7 +671,8 @@
     }
    ],
    "gate_files": [
-    "parity/qc/w0_p2_census107_gate/doc.json"
+    "parity/qc/w0_p2_census107_gate/doc.json",
+    "parity/qc/w0_p2_census107_gate/names.json"
    ],
    "own_mutants": 0,
    "own_killed": 0,
@@ -631,7 +709,8 @@
     }
    ],
    "gate_files": [
-    "parity/qc/w0_p2_census107_gate/doc.json"
+    "parity/qc/w0_p2_census107_gate/doc.json",
+    "parity/qc/w0_p2_census107_gate/names.json"
    ],
    "own_mutants": 0,
    "own_killed": 0,
@@ -668,7 +747,8 @@
     }
    ],
    "gate_files": [
-    "parity/qc/w0_p2_census107_gate/doc.json"
+    "parity/qc/w0_p2_census107_gate/doc.json",
+    "parity/qc/w0_p2_census107_gate/names.json"
    ],
    "own_mutants": 0,
    "own_killed": 0,
@@ -705,7 +785,8 @@
     }
    ],
    "gate_files": [
-    "parity/qc/w0_p2_census107_gate/doc.json"
+    "parity/qc/w0_p2_census107_gate/doc.json",
+    "parity/qc/w0_p2_census107_gate/names.json"
    ],
    "own_mutants": 0,
    "own_killed": 0,
@@ -742,7 +823,8 @@
     }
    ],
    "gate_files": [
-    "parity/qc/w0_p2_census107_gate/doc.json"
+    "parity/qc/w0_p2_census107_gate/doc.json",
+    "parity/qc/w0_p2_census107_gate/names.json"
    ],
    "own_mutants": 0,
    "own_killed": 0,
@@ -779,7 +861,8 @@
     }
    ],
    "gate_files": [
-    "parity/qc/w0_p2_census107_gate/doc.json"
+    "parity/qc/w0_p2_census107_gate/doc.json",
+    "parity/qc/w0_p2_census107_gate/names.json"
    ],
    "own_mutants": 0,
    "own_killed": 0,
@@ -816,7 +899,8 @@
     }
    ],
    "gate_files": [
-    "parity/qc/w0_p2_census107_gate/doc.json"
+    "parity/qc/w0_p2_census107_gate/doc.json",
+    "parity/qc/w0_p2_census107_gate/names.json"
    ],
    "own_mutants": 0,
    "own_killed": 0,
@@ -853,7 +937,8 @@
     }
    ],
    "gate_files": [
-    "parity/qc/w0_p2_census107_gate/doc.json"
+    "parity/qc/w0_p2_census107_gate/doc.json",
+    "parity/qc/w0_p2_census107_gate/names.json"
    ],
    "own_mutants": 0,
    "own_killed": 0,
@@ -891,7 +976,8 @@
    ],
    "gate_files": [
     "parity/qc/w0_p2_census107_gate/doc.json",
-    "parity/qc/w0_p2_census107_gate/fixed.json"
+    "parity/qc/w0_p2_census107_gate/fixed.json",
+    "parity/qc/w0_p2_census107_gate/names.json"
    ],
    "own_mutants": 0,
    "own_killed": 0,
@@ -928,7 +1014,8 @@
     }
    ],
    "gate_files": [
-    "parity/qc/w0_p2_census107_gate/doc.json"
+    "parity/qc/w0_p2_census107_gate/doc.json",
+    "parity/qc/w0_p2_census107_gate/names.json"
    ],
    "own_mutants": 0,
    "own_killed": 0,
@@ -965,7 +1052,8 @@
     }
    ],
    "gate_files": [
-    "parity/qc/w0_p2_census107_gate/doc.json"
+    "parity/qc/w0_p2_census107_gate/doc.json",
+    "parity/qc/w0_p2_census107_gate/names.json"
    ],
    "own_mutants": 0,
    "own_killed": 0,
@@ -1002,7 +1090,8 @@
     }
    ],
    "gate_files": [
-    "parity/qc/w0_p2_census107_gate/doc.json"
+    "parity/qc/w0_p2_census107_gate/doc.json",
+    "parity/qc/w0_p2_census107_gate/names.json"
    ],
    "own_mutants": 0,
    "own_killed": 0,
@@ -1039,7 +1128,8 @@
     }
    ],
    "gate_files": [
-    "parity/qc/w0_p2_census107_gate/doc.json"
+    "parity/qc/w0_p2_census107_gate/doc.json",
+    "parity/qc/w0_p2_census107_gate/names.json"
    ],
    "own_mutants": 0,
    "own_killed": 0,
@@ -1076,7 +1166,8 @@
     }
    ],
    "gate_files": [
-    "parity/qc/w0_p2_census107_gate/doc.json"
+    "parity/qc/w0_p2_census107_gate/doc.json",
+    "parity/qc/w0_p2_census107_gate/names.json"
    ],
    "own_mutants": 0,
    "own_killed": 0,
@@ -1113,7 +1204,8 @@
     }
    ],
    "gate_files": [
-    "parity/qc/w0_p2_census107_gate/doc.json"
+    "parity/qc/w0_p2_census107_gate/doc.json",
+    "parity/qc/w0_p2_census107_gate/names.json"
    ],
    "own_mutants": 0,
    "own_killed": 0,
@@ -1150,7 +1242,8 @@
     }
    ],
    "gate_files": [
-    "parity/qc/w0_p2_census107_gate/doc.json"
+    "parity/qc/w0_p2_census107_gate/doc.json",
+    "parity/qc/w0_p2_census107_gate/names.json"
    ],
    "own_mutants": 0,
    "own_killed": 0,
@@ -1187,7 +1280,8 @@
     }
    ],
    "gate_files": [
-    "parity/qc/w0_p2_census107_gate/doc.json"
+    "parity/qc/w0_p2_census107_gate/doc.json",
+    "parity/qc/w0_p2_census107_gate/names.json"
    ],
    "own_mutants": 0,
    "own_killed": 0,
@@ -1224,7 +1318,8 @@
     }
    ],
    "gate_files": [
-    "parity/qc/w0_p2_census107_gate/doc.json"
+    "parity/qc/w0_p2_census107_gate/doc.json",
+    "parity/qc/w0_p2_census107_gate/names.json"
    ],
    "own_mutants": 0,
    "own_killed": 0,
@@ -1261,7 +1356,8 @@
     }
    ],
    "gate_files": [
-    "parity/qc/w0_p2_census107_gate/doc.json"
+    "parity/qc/w0_p2_census107_gate/doc.json",
+    "parity/qc/w0_p2_census107_gate/names.json"
    ],
    "own_mutants": 0,
    "own_killed": 0,
@@ -1298,7 +1394,8 @@
     }
    ],
    "gate_files": [
-    "parity/qc/w0_p2_census107_gate/doc.json"
+    "parity/qc/w0_p2_census107_gate/doc.json",
+    "parity/qc/w0_p2_census107_gate/names.json"
    ],
    "own_mutants": 0,
    "own_killed": 0,
@@ -1335,7 +1432,8 @@
     }
    ],
    "gate_files": [
-    "parity/qc/w0_p2_census107_gate/doc.json"
+    "parity/qc/w0_p2_census107_gate/doc.json",
+    "parity/qc/w0_p2_census107_gate/names.json"
    ],
    "own_mutants": 0,
    "own_killed": 0,
@@ -1372,7 +1470,8 @@
     }
    ],
    "gate_files": [
-    "parity/qc/w0_p2_census107_gate/doc.json"
+    "parity/qc/w0_p2_census107_gate/doc.json",
+    "parity/qc/w0_p2_census107_gate/names.json"
    ],
    "own_mutants": 0,
    "own_killed": 0,
@@ -1409,7 +1508,8 @@
     }
    ],
    "gate_files": [
-    "parity/qc/w0_p2_census107_gate/doc.json"
+    "parity/qc/w0_p2_census107_gate/doc.json",
+    "parity/qc/w0_p2_census107_gate/names.json"
    ],
    "own_mutants": 0,
    "own_killed": 0,
@@ -1446,7 +1546,8 @@
     }
    ],
    "gate_files": [
-    "parity/qc/w0_p2_census107_gate/doc.json"
+    "parity/qc/w0_p2_census107_gate/doc.json",
+    "parity/qc/w0_p2_census107_gate/names.json"
    ],
    "own_mutants": 0,
    "own_killed": 0,
@@ -1483,7 +1584,8 @@
     }
    ],
    "gate_files": [
-    "parity/qc/w0_p2_census107_gate/doc.json"
+    "parity/qc/w0_p2_census107_gate/doc.json",
+    "parity/qc/w0_p2_census107_gate/names.json"
    ],
    "own_mutants": 0,
    "own_killed": 0,
@@ -1520,7 +1622,8 @@
     }
    ],
    "gate_files": [
-    "parity/qc/w0_p2_census107_gate/doc.json"
+    "parity/qc/w0_p2_census107_gate/doc.json",
+    "parity/qc/w0_p2_census107_gate/names.json"
    ],
    "own_mutants": 0,
    "own_killed": 0,
@@ -1557,7 +1660,8 @@
     }
    ],
    "gate_files": [
-    "parity/qc/w0_p2_census107_gate/doc.json"
+    "parity/qc/w0_p2_census107_gate/doc.json",
+    "parity/qc/w0_p2_census107_gate/names.json"
    ],
    "own_mutants": 0,
    "own_killed": 0,
@@ -1594,7 +1698,8 @@
     }
    ],
    "gate_files": [
-    "parity/qc/w0_p2_census107_gate/doc.json"
+    "parity/qc/w0_p2_census107_gate/doc.json",
+    "parity/qc/w0_p2_census107_gate/names.json"
    ],
    "own_mutants": 0,
    "own_killed": 0,
@@ -1631,7 +1736,8 @@
     }
    ],
    "gate_files": [
-    "parity/qc/w0_p2_census107_gate/doc.json"
+    "parity/qc/w0_p2_census107_gate/doc.json",
+    "parity/qc/w0_p2_census107_gate/names.json"
    ],
    "own_mutants": 0,
    "own_killed": 0,
@@ -1668,7 +1774,8 @@
     }
    ],
    "gate_files": [
-    "parity/qc/w0_p2_census107_gate/doc.json"
+    "parity/qc/w0_p2_census107_gate/doc.json",
+    "parity/qc/w0_p2_census107_gate/names.json"
    ],
    "own_mutants": 0,
    "own_killed": 0,
@@ -1705,7 +1812,8 @@
     }
    ],
    "gate_files": [
-    "parity/qc/w0_p2_census107_gate/doc.json"
+    "parity/qc/w0_p2_census107_gate/doc.json",
+    "parity/qc/w0_p2_census107_gate/names.json"
    ],
    "own_mutants": 0,
    "own_killed": 0,
@@ -1742,7 +1850,8 @@
     }
    ],
    "gate_files": [
-    "parity/qc/w0_p2_census107_gate/doc.json"
+    "parity/qc/w0_p2_census107_gate/doc.json",
+    "parity/qc/w0_p2_census107_gate/names.json"
    ],
    "own_mutants": 0,
    "own_killed": 0,
@@ -1779,7 +1888,8 @@
     }
    ],
    "gate_files": [
-    "parity/qc/w0_p2_census107_gate/doc.json"
+    "parity/qc/w0_p2_census107_gate/doc.json",
+    "parity/qc/w0_p2_census107_gate/names.json"
    ],
    "own_mutants": 0,
    "own_killed": 0,
@@ -1816,7 +1926,8 @@
     }
    ],
    "gate_files": [
-    "parity/qc/w0_p2_census107_gate/doc.json"
+    "parity/qc/w0_p2_census107_gate/doc.json",
+    "parity/qc/w0_p2_census107_gate/names.json"
    ],
    "own_mutants": 0,
    "own_killed": 0,
@@ -1853,7 +1964,8 @@
     }
    ],
    "gate_files": [
-    "parity/qc/w0_p2_census107_gate/doc.json"
+    "parity/qc/w0_p2_census107_gate/doc.json",
+    "parity/qc/w0_p2_census107_gate/names.json"
    ],
    "own_mutants": 0,
    "own_killed": 0,
@@ -1890,7 +2002,8 @@
     }
    ],
    "gate_files": [
-    "parity/qc/w0_p2_census107_gate/doc.json"
+    "parity/qc/w0_p2_census107_gate/doc.json",
+    "parity/qc/w0_p2_census107_gate/names.json"
    ],
    "own_mutants": 0,
    "own_killed": 0,
@@ -1927,7 +2040,8 @@
     }
    ],
    "gate_files": [
-    "parity/qc/w0_p2_census107_gate/doc.json"
+    "parity/qc/w0_p2_census107_gate/doc.json",
+    "parity/qc/w0_p2_census107_gate/names.json"
    ],
    "own_mutants": 0,
    "own_killed": 0,
@@ -1964,7 +2078,8 @@
     }
    ],
    "gate_files": [
-    "parity/qc/w0_p2_census107_gate/doc.json"
+    "parity/qc/w0_p2_census107_gate/doc.json",
+    "parity/qc/w0_p2_census107_gate/names.json"
    ],
    "own_mutants": 0,
    "own_killed": 0,
@@ -2001,7 +2116,8 @@
     }
    ],
    "gate_files": [
-    "parity/qc/w0_p2_census107_gate/doc.json"
+    "parity/qc/w0_p2_census107_gate/doc.json",
+    "parity/qc/w0_p2_census107_gate/names.json"
    ],
    "own_mutants": 0,
    "own_killed": 0,
@@ -2038,7 +2154,8 @@
     }
    ],
    "gate_files": [
-    "parity/qc/w0_p2_census107_gate/doc.json"
+    "parity/qc/w0_p2_census107_gate/doc.json",
+    "parity/qc/w0_p2_census107_gate/names.json"
    ],
    "own_mutants": 0,
    "own_killed": 0,
@@ -2075,7 +2192,8 @@
     }
    ],
    "gate_files": [
-    "parity/qc/w0_p2_census107_gate/doc.json"
+    "parity/qc/w0_p2_census107_gate/doc.json",
+    "parity/qc/w0_p2_census107_gate/names.json"
    ],
    "own_mutants": 0,
    "own_killed": 0,
@@ -2112,7 +2230,8 @@
     }
    ],
    "gate_files": [
-    "parity/qc/w0_p2_census107_gate/doc.json"
+    "parity/qc/w0_p2_census107_gate/doc.json",
+    "parity/qc/w0_p2_census107_gate/names.json"
    ],
    "own_mutants": 0,
    "own_killed": 0,

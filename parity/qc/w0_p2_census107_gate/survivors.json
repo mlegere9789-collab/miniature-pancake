@@ -8,6 +8,14 @@
    "compile_failed": 197,
    "kill_rate": 0.9811,
    "seed": "4107"
+  },
+  "names": {
+   "tried": 104,
+   "killed": 102,
+   "survived": 2,
+   "compile_failed": 0,
+   "kill_rate": 0.9808,
+   "seed": "6107"
   }
  },
  "sanitizer_runs": [],
@@ -26,7 +34,7 @@
   {
    "file": "stroke_layer_doc_census107.h",
    "line": 68,
-   "mutants": 2,
+   "mutants": 4,
    "reason": "floor division: when a is 0 the remainder is 0 so 'a < 0' and 'a <= 0' are the same test, and a remainder that is not 0 is never 1 for a negative a, so the comparison with 1 is true exactly when the comparison with 0 is, for every negative a that the tests reach; the exact negative divisions (for example -20 over 20) are pinned by the snap tests and kill the mutants that change the decrement itself"
   },
   {
