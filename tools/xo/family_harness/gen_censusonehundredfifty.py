@@ -153,6 +153,8 @@ def select_cases():
     return out
 
 
+NUMROWS = {"D8-BLENDER-CENSUS-%s" % n for n in ("0513", "0514", "0515", "0516", "0528", "0529", "1852", "2339")} | {"D8-SKETCHUP-CENSUS-0654", "D8-SKETCHUP-CENSUS-0316"}
+NAMEROWS = {"D8-SKETCHUP-CENSUS-%s" % n for n in ("0056", "0055", "0599", "0531", "0316")}
 ROWS = []
 
 
@@ -321,7 +323,7 @@ row("D8-BLENDER-CENSUS-1859", "BlenderSnapCursorToActive", "cursor_active", "Sna
     [ur(SEL1, "cursor_active", "set_origin 1 2 3", "cursor_active", "cursor_set 9 9 9"), S(SEL1, "cursor_active", "history")])
 
 row("D8-BLENDER-CENSUS-2339", "BlenderAutoMirror", "mirror", "Auto Mirror (Add-ons and Extensions)",
-    "reflects every selected entity in the plane axis = c (x, y or z; every coordinate of that axis, and the origin, becomes 2c minus itself; a solid's outline is re-ordered to stay counter-clockwise, a face keeps its node order so its normal flips for x and y), refused for another axis word, an empty selection or a result beyond 99999; it answers the count, in one undo step",
+    "reflects every selected entity in the plane axis = c (x, y or z; every coordinate of that axis, and the origin, becomes 2c minus itself; a solid's outline is re-ordered to stay counter-clockwise, a face keeps its node order so its normal flips for x and y; a z mirror of a solid swaps its bottom and top heights so the lower value stays first, for example heights 0 and 4 about z = 1 become -2 and 2), refused for another axis word, an empty selection or a result beyond 99999; it answers the count, in one undo step",
     "mirroring about an object's own axes, bisecting and merging at the mirror plane, the mirror modifier and the reference program's side choices and weights",
     [S(SEL1, "mirror %s %d" % (a, c)) for a in "xyz" for c in (0, 5, -5, 99999, -99999, 50000, 1)] +
     [S(SEL2, "mirror x 0"), S(SEL2, "mirror y 3"), S(SEL2, "mirror z 2"), S(TRI, "select 1", "mirror x 3"), S(LSH, "select 1", "mirror y 5", "extrude_normal 1 2"), S(LSH, "select 1", "mirror x 5", "extrude_normal 1 2"),
@@ -412,7 +414,7 @@ row("D8-SKETCHUP-CENSUS-0120", "SketchupPushPullRepeat", "push_pull_repeat", "Pu
      S(SQ, "push_pull 1 3", "push_pull_repeat 2", "undo", "redo"), S(SQ, "push_pull_repeat 1", "undo")])
 
 row("D8-SKETCHUP-CENSUS-0056", "SketchupNewTray", "tray_new", "New Tray",
-    "adds a tray group with a name of 1 to 32 characters from letters, digits, underscore and hyphen, refused for a name in use, a bad name, or when 8 trays exist; it answers the tray count, in one undo step",
+    "adds a tray group with a name of 1 to 32 characters from ASCII letters (a-z, A-Z), digits, underscore and hyphen, refused for a name in use, a bad name, or when 8 trays exist; it answers the tray count, in one undo step",
     "the contents of a tray, its docking and layout, the default tray set and the reference program's naming rules",
     [S("tray_new a"), S("tray_new a", "tray_new b"), S("tray_new a", "tray_new a"), S("tray_new a", "tray_new A"), S(*["tray_new t%d" % i for i in range(8)]), S(*["tray_new t%d" % i for i in range(9)]),
      S(*["tray_new t%d" % i for i in range(7)], "tray_new t8"), S(*["tray_new t%d" % i for i in range(8)], "tray_delete t3", "tray_new t9"), S("tray_new"), S("tray_new a b"), S("tray_new "), S(" tray_new a"), S("Tray_new a"),
@@ -422,7 +424,7 @@ row("D8-SKETCHUP-CENSUS-0056", "SketchupNewTray", "tray_new", "New Tray",
     [ur("tray_new a", "tray_new b", "tray_new c", "tray_new d", "tray_new e"), S("tray_new a", "undo", "redo"), S("tray_new a!", "undo")])
 
 row("D8-SKETCHUP-CENSUS-0055", "SketchupManageTrays", "tray_new, tray_rename and tray_delete", "Manage Trays",
-    "creates, renames and deletes tray groups by name (names of 1 to 32 characters from letters, digits, underscore and hyphen, at most 8 trays): a rename keeps the position in the list and is refused for a missing tray or a name in use, a delete is refused for a missing tray; each answers the tray count, in one undo step",
+    "creates, renames and deletes tray groups by name (names of 1 to 32 characters from ASCII letters (a-z, A-Z), digits, underscore and hyphen, at most 8 trays, so a ninth tray_new is refused until a delete or rename leaves room): a rename keeps the position in the list and is refused for a missing tray or a name in use, a delete is refused for a missing tray; each answers the tray count, in one undo step",
     "the tray contents, drag-and-drop between trays, the layout per workspace and the reference program's built-in trays",
     [S("tray_new a", "tray_rename a b"), S("tray_new a", "tray_new b", "tray_new c", "tray_rename b x"), S("tray_new a", "tray_new b", "tray_new c", "tray_rename c x"), S("tray_new a", "tray_rename a a"),
      S("tray_new a", "tray_new b", "tray_rename a b"), S("tray_new a", "tray_rename z y"), S("tray_rename a b"), S("tray_new a", "tray_rename a"), S("tray_new a", "tray_rename a b c"), S("tray_new a", "tray_rename a b ", "tray_rename a  b"),
@@ -462,7 +464,7 @@ row("D8-SKETCHUP-CENSUS-0531", "SketchupMoveToLayer", "move_layer", "Move to Lay
     [ur(SEL1, "layer_new a", "layer_new b", "move_layer a", "move_layer b"), ur(SEL2, "layer_new a", "move_layer a", "select 1", "move_layer Layer0"), S(SEL1, "layer_new a", "move_layer a", "undo")])
 
 row("D8-SKETCHUP-CENSUS-0316", "SketchupSolidComponentLabel", "entity_label and make_component", "Solid Component (Entity Info label)",
-    "turns an entity into a named component (names of 1 to 32 characters from letters, digits, underscore and hyphen; an entity that is one already is refused) and answers the type label of any entity without changing anything: 'solid component' for a component that is a solid, 'component' for a component that is a face, 'solid' for a plain solid, 'face' for a plain face; the naming is one undo step and the label is not",
+    "turns an entity into a named component (names of 1 to 32 characters from ASCII letters (a-z, A-Z), digits, underscore and hyphen; an entity that is one already is refused) and answers the type label of any entity without changing anything: 'solid component' for a component that is a solid, 'component' for a component that is a face, 'solid' for a plain solid, 'face' for a plain face; the naming is one undo step and the label is not",
     "groups and nested components, the reference program's definition of a component that forms a solid (manifold check), instance counts and the component library",
     [S(SQ, "entity_label 1"), S(SQ, "make_component 1 part", "entity_label 1"), S(SQ, "extrude_closed 1 3", "entity_label 2"), S(SQ, "extrude_closed 1 3", "make_component 2 part", "entity_label 2"),
      S(SQ, CW, "make_component 2 part", "entity_label 1", "entity_label 2"), S(SQ, "make_component 1 a", "make_component 1 b"), S(SQ, "make_component 2 a"), S(SQ, "make_component 0 a"), S(SQ, "entity_label 2"), S(SQ, "entity_label 0"),
@@ -473,6 +475,110 @@ row("D8-SKETCHUP-CENSUS-0316", "SketchupSolidComponentLabel", "entity_label and 
     name_cases(SQ, "make_component", ["1"]) + [S(SQ, "make_component 1 " + p % "a") for p in PADS] + junk(SQ, "entity_label", ["1"]) + junk(SQ, "make_component", ["1", "a"], with_wrap=True)[:0] +
     [S(SQ, "make_component " + b + " a") for b in BADNUM + WRAP] + [S(SQ, "make_component " + p % "1" + " a") for p in PADS] +
     [ur(SQ, "make_component 1 a", "face_new 0 0 0 5 0 5 5", "make_component 2 b", "extrude_closed 2 2"), S(SQ, "extrude_closed 1 3", "make_component 2 a", "undo", "redo")])
+
+
+# ---------------------------------------------------------------------------------------------------------------------- exact range boundary cases (review fixes)
+def tri(z, a, b, c, d, e, f):
+    return "face_new %d %d %d %d %d %d %d" % (z, a, b, c, d, e, f)
+
+
+def rot_exact():
+    out = []
+    for p in (50000, -50000):
+        sg = 1 if p > 0 else -1
+        near = tri(0, p, p, p + sg, p, p + sg, p + sg)        # small face next to the pivot, stays inside for every quarter turn
+        for q in (1, 2, 3):
+            # origin-only overflow: the nodes stay inside, only the origin leaves the range (result exactly +-100000), and the neighbour result +-99999 is accepted
+            acc = {(1, 1): (0, 1), (3, 1): (1, 0), (2, 1): (1, 1), (1, -1): (0, -1), (3, -1): (-1, 0), (2, -1): (-1, -1)}[(q, sg)]
+            out.append(S(near, "select 1", "set_origin 0 0 0", "rotate %d %d %d" % (q, p, p)))
+            out.append(S(near, "select 1", "set_origin %d %d 0" % acc, "rotate %d %d %d" % (q, p, p)))
+    fixed = lambda p: "set_origin %d %d 0" % (p, p)
+    nodes = {(1, 1): [((0, 0), (1, 0), (1, 1)), ((0, 1), (0, 2), (1, 2))], (3, 1): [((0, 0), (1, 0), (1, 1)), ((1, 0), (2, 0), (2, 1))], (2, 1): [((0, 0), (1, 0), (1, 1)), ((1, 1), (2, 1), (2, 2))],
+             (1, -1): [((0, 0), (1, 0), (1, -1)), ((0, -1), (0, -2), (1, -2))], (3, -1): [((0, 0), (-1, 0), (-1, 1)), ((-1, 0), (-2, 0), (-2, 1))], (2, -1): [((0, 0), (-1, 0), (-1, -1)), ((-1, -1), (-2, -1), (-2, -2))]}
+    for (q, sg), (bad, good) in nodes.items():
+        p = 50000 * sg
+        for nd in (bad, good):
+            out.append(S(tri(0, *[v for xy in nd for v in xy]), "select 1", fixed(p), "rotate %d %d %d" % (q, p, p)))
+    return out
+
+
+def scale_exact():
+    out = []
+    for sg in (1, -1):
+        big = 50000 * sg
+        for ax in range(2):       # node coordinate x or y: result exactly +-100000 refused, +-99999 accepted
+            def nd(a, b):
+                return (a, b) if ax == 0 else (b, a)
+            pts = [nd(big, 0), nd(big - sg, 0), nd(big - sg, 1)]
+            f = tri(0, *[v for xy in pts for v in xy])
+            cen = [0, 0, 0]
+            out.append(S(f, "select 1", "scale 2 1 0 0 0"))
+            cen[ax] = sg
+            out.append(S(f, "select 1", "scale 2 1 %d %d %d" % tuple(cen)))
+        for ax in range(3):       # origin only
+            org = [0, 0, 0]
+            org[ax] = big
+            cen = [0, 0, 0]
+            cen[ax] = sg
+            out.append(S(SQ, "select 1", "set_origin %d %d %d" % tuple(org), "scale 2 1 0 0 0"))
+            out.append(S(SQ, "select 1", "set_origin %d %d %d" % tuple(org), "scale 2 1 %d %d %d" % tuple(cen)))
+        # solid heights: only the top (positive side) or only the bottom (negative side) leaves the range
+        if sg == 1:
+            out.append(S(SQ, "select 1", "extrude_closed 1 50000", "select 2", "scale 2 1 0 0 0"))
+            out.append(S(SQ, "select 1", "extrude_closed 1 50000", "select 2", "scale 2 1 0 0 1"))
+        else:
+            out.append(S("face_new -50000 0 0 10 0 10 10", "select 1", "extrude_closed 1 50000", "select 2", "set_origin 0 0 0", "scale 2 1 0 0 0"))
+            out.append(S("face_new -50000 0 0 10 0 10 10", "select 1", "extrude_closed 1 50000", "select 2", "set_origin 0 0 0", "scale 2 1 0 0 -1"))
+    return out
+
+
+def mirror_exact():
+    out = []
+    for sg in (1, -1):
+        c = 50000 * sg
+        for ax, word in ((0, "x"), (1, "y")):
+            def nd(a, b):
+                return (a, b) if ax == 0 else (b, a)
+            org = [0, 0, 0]
+            org[ax] = c
+            for pts in ([(0, 0), (sg, 0), (sg, sg)], [(sg, 0), (2 * sg, 0), (2 * sg, sg)]):     # first: the limit is reached exactly and refused, second: the last whole number inside is accepted
+                pp = [nd(*q) for q in pts]
+                out.append(S(tri(0, *[v for xy in pp for v in xy]), "select 1", "set_origin %d %d %d" % tuple(org), "mirror %s %d" % (word, c)))
+            # origin only (the nodes sit at the plane and stay inside)
+            near = [nd(c, 0), nd(c + sg, 0), nd(c + sg, 1)]
+            f = tri(0, *[v for xy in near for v in xy])
+            out.append(S(f, "select 1", "set_origin 0 0 0", "mirror %s %d" % (word, c)))
+            o2 = [sg, 0, 0] if ax == 0 else [0, sg, 0]
+            out.append(S(f, "select 1", "set_origin %d %d %d" % tuple(o2), "mirror %s %d" % (word, c)))
+        # origin height only
+        f = tri(c, 0, 0, 1, 0, 1, 1)
+        out.append(S(f, "select 1", "set_origin 0 0 0", "mirror z %d" % c))
+        out.append(S(f, "select 1", "set_origin 0 0 %d" % sg, "mirror z %d" % c))
+        # solid height only: origin moved to the middle so that only the bottom or top height can leave the range
+        if sg == 1:
+            for z in (0, 1):
+                out.append(S(tri(z, 0, 0, 10, 0, 10, 10), "select 1", "extrude_closed 1 10", "select 2", "set_origin 0 0 50000", "mirror z 50000"))
+        else:
+            for z in (-10, -11):
+                out.append(S(tri(z, 0, 0, 10, 0, 10, 10), "select 1", "extrude_closed 1 10", "select 2", "set_origin 0 0 -50000", "mirror z -50000"))
+    # more solids whose outline is reversed by a y or x mirror (the order must stay counter-clockwise)
+    for f in (LSH, TRI, OCT):
+        out.append(S(f, "select 1", "extrude_closed 1 3", "select 2", "mirror y 5"))
+        out.append(S(f, "select 1", "extrude_closed 1 3", "select 2", "mirror x 2"))
+    out.append(S(CW, "select 1", "extrude_normal 1 3", "select 2", "mirror y 0", "mirror y 0"))
+    return out
+
+
+def tray_cases():
+    full = ["tray_new t%d" % i for i in range(8)]
+    return [S(*full, "tray_new t8"), S(*full, "tray_new t8", "history"), S(*full, "tray_new t8", "tray_new t9"), S(*full, "tray_delete t3", "tray_new t8", "tray_new t9"),
+            S(*full, "tray_rename t3 u3", "tray_new t8"), S(*full, "tray_rename t0 t1", "tray_new t8"), S(*full, "tray_new t8", "undo", "tray_new t8"), S(*full, "undo", "tray_new t8", "tray_new t9"),
+            S(*full, "tray_new t8", "tray_delete t7", "tray_new t8"), S(*full[:7], "tray_new t7", "tray_new t8")]
+
+
+EXTRA = {"D8-BLENDER-CENSUS-0514": rot_exact(), "D8-BLENDER-CENSUS-0515": scale_exact(), "D8-BLENDER-CENSUS-2339": mirror_exact(), "D8-SKETCHUP-CENSUS-0055": tray_cases()}
+for _r in ROWS:
+    _r["cases"].extend(EXTRA.get(_r["id"], []))
 
 
 for _rid, _dest in DROPPED.items():
@@ -579,6 +685,10 @@ def main():
         ref = "Blender" if prog == "blender" else "SketchUp"
         stmt = "Dino 8 keeps the %s feature as the command %s of its modelling edit model: it %s; it takes only the declared arguments and refuses every other call that has a well-formed command name (no padding, no empty word) with a message that starts with the command name, leaving the document and the undo list as they were." % (
             r["name"], r["cmd"], r["effect"])
+        if r["id"] in NUMROWS:
+            stmt += " Whole numbers are written with decimal digits, 1 to 9 of them, with an optional leading minus sign."
+        if r["id"] in NAMEROWS:
+            stmt += " Names are 1 to 32 ASCII letters (a-z, A-Z), digits, underscores or hyphens" + ("" if r["id"] == "D8-SKETCHUP-CENSUS-0316" else " and are compared exactly, with case (layer0 is not Layer0)") + "."
         sid = split_next[prog]
         split_next[prog] += 1
         rows_out.append({"id": r["id"], "test": "extra::FamCensusOneHundredFifty" + r["test"], "program": prog, "op": "the model command %s: %s" % (r["cmd"], r["effect"]),
