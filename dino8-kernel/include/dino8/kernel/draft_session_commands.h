@@ -8,6 +8,7 @@
 
 #include <algorithm>
 #include <cstdlib>
+#include <limits>
 #include <string>
 #include <utility>
 #include <vector>
@@ -422,18 +423,19 @@ class Session {
     }
     if (cmd == "paste") {
       if (!Args(cmd, w, 2, "dx dy", v, bad)) return bad;
-      if (!InRange(v[0]) || !InRange(v[1])) return Fail(cmd, "offset out of range");
+      const long long dx = v[0], dy = v[1];
+      if (!InRange(dx) || !InRange(dy)) return Fail(cmd, "offset out of range");
       if (clip_.empty()) return Fail(cmd, "the clipboard is empty");
       for (const Element& e : clip_) {
         // circles and ellipses keep their sizes; only the position (a, b) moves, for lines and rectangles both corners move
-        if (!InRange(e.a + v[0]) || !InRange(e.b + v[1])) return Fail(cmd, "coordinate out of range");
-        if (e.kind <= 1 && (!InRange(e.c + v[0]) || !InRange(e.d + v[1]))) return Fail(cmd, "coordinate out of range");
+        if (!InRange(e.a + dx) || !InRange(e.b + dy)) return Fail(cmd, "coordinate out of range");
+        if (e.kind <= 1 && (!InRange(e.c + dx) || !InRange(e.d + dy))) return Fail(cmd, "coordinate out of range");
       }
       const State before = s_;
       std::vector<int> ids;
       for (const Element& e : clip_) {
         const bool corners = e.kind <= 1;
-        ids.push_back(NewElement(e.kind, e.a + v[0], e.b + v[1], corners ? e.c + v[0] : e.c, corners ? e.d + v[1] : e.d));
+        ids.push_back(NewElement(e.kind, e.a + dx, e.b + dy, corners ? e.c + dx : e.c, corners ? e.d + dy : e.d));
       }
       SetSelection(ids);
       Record(before);
@@ -540,8 +542,8 @@ class Session {
       } else {
         const std::vector<int> vis = Visible();
         if (vis.empty()) return Fail(cmd, "nothing is visible");
-        long long x0 = 0, x1 = 0, y0 = 0, y1 = 0;
-        bool first = true;
+        long long x0 = std::numeric_limits<long long>::max(), x1 = std::numeric_limits<long long>::lowest();
+        long long y0 = x0, y1 = x1;
         for (int id : vis) {
           const Element& e = *Find(id);
           long long lx, hx, ly, hy;
@@ -557,11 +559,10 @@ class Session {
             ly = e.b - ry;
             hy = e.b + ry;
           }
-          x0 = first ? lx : std::min(x0, lx);
-          x1 = first ? hx : std::max(x1, hx);
-          y0 = first ? ly : std::min(y0, ly);
-          y1 = first ? hy : std::max(y1, hy);
-          first = false;
+          x0 = std::min(x0, lx);
+          x1 = std::max(x1, hx);
+          y0 = std::min(y0, ly);
+          y1 = std::max(y1, hy);
         }
         const long long ew = x1 - x0, eh = y1 - y0;
         if (ew == 0 || eh == 0) return Fail(cmd, "the visible extent has no area");
