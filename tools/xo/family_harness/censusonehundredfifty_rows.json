@@ -5,7 +5,7 @@
   "program": "blender",
   "op": "the model command move: moves every selected entity (nodes, heights and origin) by a whole-number vector, refused for the zero vector, an empty selection, or a result beyond 99999 in absolute value in any node, height or origin coordinate; it answers the count, in one undo step",
   "statement": "Dino 8 keeps the Move tool (Object Mode) feature as the command move of its modelling edit model: it moves every selected entity (nodes, heights and origin) by a whole-number vector, refused for the zero vector, an empty selection, or a result beyond 99999 in absolute value in any node, height or origin coordinate; it answers the count, in one undo step; it takes only the declared arguments and refuses every other call that has a well-formed command name (no padding, no empty word) with a message that starts with the command name, leaving the document and the undo list as they were.",
-  "split_id": "D8-BLENDER-SPLITB-9971",
+  "split_id": "D8-BLENDER-SPLITB-9930",
   "rest": "the gizmo, snapping, proportional editing, constraint planes and the reference program's handling of parented objects",
   "ref": "Blender",
   "corpus": "fam_censusonehundredfifty_tests.cpp: 826 scripted calls of the model command move and its setup (accepted, refused, undone, redone) replayed against the independent model's texts",
@@ -27,7 +27,7 @@
     "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were; the history answer lists the undo steps and the redo steps"
    }
   ],
-  "notes": "P2 census150 2026-12-31: test extra::FamCensusOneHundredFiftyBlenderMoveToolObjectMode in dino8-kernel/tests/extra/fam_censusonehundredfifty_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfifty.py (oracle: censusonehundredfifty_oracle.py, a Python model of the modelling edit commands with a copied-state undo journal, quarter turns by complex multiplication, scaling by exact fractions); clauses c1, c2, c3 all asserted; narrowed to the model command move of the modelling edit model, remainder in open row D8-BLENDER-SPLITB-9971"
+  "notes": "P2 census150 2026-12-31: test extra::FamCensusOneHundredFiftyBlenderMoveToolObjectMode in dino8-kernel/tests/extra/fam_censusonehundredfifty_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfifty.py (oracle: censusonehundredfifty_oracle.py, a Python model of the modelling edit commands with a copied-state undo journal, quarter turns by complex multiplication, scaling by exact fractions); clauses c1, c2, c3 all asserted; narrowed to the model command move of the modelling edit model, remainder in open row D8-BLENDER-SPLITB-9930"
  },
  {
   "id": "D8-BLENDER-CENSUS-0514",
@@ -35,7 +35,7 @@
   "program": "blender",
   "op": "the model command rotate: turns every selected entity by 1, 2 or 3 quarter turns counter-clockwise about the vertical line through a whole-number point (nodes and origin; heights stay), refused for any other turn, an empty selection, or a result beyond 99999 in absolute value; it answers the count, in one undo step",
   "statement": "Dino 8 keeps the Rotate tool (Object Mode) feature as the command rotate of its modelling edit model: it turns every selected entity by 1, 2 or 3 quarter turns counter-clockwise about the vertical line through a whole-number point (nodes and origin; heights stay), refused for any other turn, an empty selection, or a result beyond 99999 in absolute value; it answers the count, in one undo step; it takes only the declared arguments and refuses every other call that has a well-formed command name (no padding, no empty word) with a message that starts with the command name, leaving the document and the undo list as they were.",
-  "split_id": "D8-BLENDER-SPLITB-9972",
+  "split_id": "D8-BLENDER-SPLITB-9931",
   "rest": "turns by other angles, rotation about other axes, pivot modes, the gizmo and the reference program's handling of parents and animation",
   "ref": "Blender",
   "corpus": "fam_censusonehundredfifty_tests.cpp: 1103 scripted calls of the model command rotate and its setup (accepted, refused, undone, redone) replayed against the independent model's texts",
@@ -57,7 +57,7 @@
     "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were; the history answer lists the undo steps and the redo steps"
    }
   ],
-  "notes": "P2 census150 2026-12-31: test extra::FamCensusOneHundredFiftyBlenderRotateToolObjectMode in dino8-kernel/tests/extra/fam_censusonehundredfifty_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfifty.py (oracle: censusonehundredfifty_oracle.py, a Python model of the modelling edit commands with a copied-state undo journal, quarter turns by complex multiplication, scaling by exact fractions); clauses c1, c2, c3 all asserted; narrowed to the model command rotate of the modelling edit model, remainder in open row D8-BLENDER-SPLITB-9972"
+  "notes": "P2 census150 2026-12-31: test extra::FamCensusOneHundredFiftyBlenderRotateToolObjectMode in dino8-kernel/tests/extra/fam_censusonehundredfifty_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfifty.py (oracle: censusonehundredfifty_oracle.py, a Python model of the modelling edit commands with a copied-state undo journal, quarter turns by complex multiplication, scaling by exact fractions); clauses c1, c2, c3 all asserted; narrowed to the model command rotate of the modelling edit model, remainder in open row D8-BLENDER-SPLITB-9931"
  },
  {
   "id": "D8-BLENDER-CENSUS-0515",
@@ -65,7 +65,7 @@
   "program": "blender",
   "op": "the model command scale: multiplies every distance from a whole-number centre by a positive fraction n/d (each part 1 to 9999, not equal) for every selected entity (nodes, heights and origin), refused unless every result is a whole number, for an empty selection, or for a result beyond 99999 in absolute value; it answers the count, in one undo step",
   "statement": "Dino 8 keeps the Scale tool (Object Mode) feature as the command scale of its modelling edit model: it multiplies every distance from a whole-number centre by a positive fraction n/d (each part 1 to 9999, not equal) for every selected entity (nodes, heights and origin), refused unless every result is a whole number, for an empty selection, or for a result beyond 99999 in absolute value; it answers the count, in one undo step; it takes only the declared arguments and refuses every other call that has a well-formed command name (no padding, no empty word) with a message that starts with the command name, leaving the document and the undo list as they were.",
-  "split_id": "D8-BLENDER-SPLITB-9973",
+  "split_id": "D8-BLENDER-SPLITB-9932",
   "rest": "negative and zero factors, scaling about other pivots, per-axis factors, proportional falloff, the gizmo and the reference program's rounding of non-whole results",
   "ref": "Blender",
   "corpus": "fam_censusonehundredfifty_tests.cpp: 1070 scripted calls of the model command scale and its setup (accepted, refused, undone, redone) replayed against the independent model's texts",
@@ -87,7 +87,7 @@
     "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were; the history answer lists the undo steps and the redo steps"
    }
   ],
-  "notes": "P2 census150 2026-12-31: test extra::FamCensusOneHundredFiftyBlenderScaleToolObjectMode in dino8-kernel/tests/extra/fam_censusonehundredfifty_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfifty.py (oracle: censusonehundredfifty_oracle.py, a Python model of the modelling edit commands with a copied-state undo journal, quarter turns by complex multiplication, scaling by exact fractions); clauses c1, c2, c3 all asserted; narrowed to the model command scale of the modelling edit model, remainder in open row D8-BLENDER-SPLITB-9973"
+  "notes": "P2 census150 2026-12-31: test extra::FamCensusOneHundredFiftyBlenderScaleToolObjectMode in dino8-kernel/tests/extra/fam_censusonehundredfifty_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfifty.py (oracle: censusonehundredfifty_oracle.py, a Python model of the modelling edit commands with a copied-state undo journal, quarter turns by complex multiplication, scaling by exact fractions); clauses c1, c2, c3 all asserted; narrowed to the model command scale of the modelling edit model, remainder in open row D8-BLENDER-SPLITB-9932"
  },
  {
   "id": "D8-BLENDER-CENSUS-0516",
@@ -95,7 +95,7 @@
   "program": "blender",
   "op": "the model command transform: scales the selection by n/d about the world origin, then turns it by q (0 to 3) quarter turns about the vertical line through the world origin, then moves it by a whole-number vector, in that order, refused unless every scaled coordinate is a whole number, for a call that changes nothing, for an empty selection, or for a result beyond 99999 in absolute value; it answers the count, in one undo step",
   "statement": "Dino 8 keeps the Transform tool (Object Mode) feature as the command transform of its modelling edit model: it scales the selection by n/d about the world origin, then turns it by q (0 to 3) quarter turns about the vertical line through the world origin, then moves it by a whole-number vector, in that order, refused unless every scaled coordinate is a whole number, for a call that changes nothing, for an empty selection, or for a result beyond 99999 in absolute value; it answers the count, in one undo step; it takes only the declared arguments and refuses every other call that has a well-formed command name (no padding, no empty word) with a message that starts with the command name, leaving the document and the undo list as they were.",
-  "split_id": "D8-BLENDER-SPLITB-9974",
+  "split_id": "D8-BLENDER-SPLITB-9933",
   "rest": "a free choice of the order of the three steps, per-axis factors, other pivots, the combined gizmo and the reference program's handling of non-whole results",
   "ref": "Blender",
   "corpus": "fam_censusonehundredfifty_tests.cpp: 1331 scripted calls of the model command transform and its setup (accepted, refused, undone, redone) replayed against the independent model's texts",
@@ -117,7 +117,7 @@
     "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were; the history answer lists the undo steps and the redo steps"
    }
   ],
-  "notes": "P2 census150 2026-12-31: test extra::FamCensusOneHundredFiftyBlenderTransformToolObjectMode in dino8-kernel/tests/extra/fam_censusonehundredfifty_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfifty.py (oracle: censusonehundredfifty_oracle.py, a Python model of the modelling edit commands with a copied-state undo journal, quarter turns by complex multiplication, scaling by exact fractions); clauses c1, c2, c3 all asserted; narrowed to the model command transform of the modelling edit model, remainder in open row D8-BLENDER-SPLITB-9974"
+  "notes": "P2 census150 2026-12-31: test extra::FamCensusOneHundredFiftyBlenderTransformToolObjectMode in dino8-kernel/tests/extra/fam_censusonehundredfifty_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfifty.py (oracle: censusonehundredfifty_oracle.py, a Python model of the modelling edit commands with a copied-state undo journal, quarter turns by complex multiplication, scaling by exact fractions); clauses c1, c2, c3 all asserted; narrowed to the model command transform of the modelling edit model, remainder in open row D8-BLENDER-SPLITB-9933"
  },
  {
   "id": "D8-BLENDER-CENSUS-0528",
@@ -125,7 +125,7 @@
   "program": "blender",
   "op": "the model command extrude_closed: turns a face into a closed solid of height d >= 1 standing upward from it (a clockwise face is first re-ordered counter-clockwise), the face is consumed and the solid gets the next number; it answers the vertex, edge and face counts of the prism (2k, 3k, k + 2, so 2k - 3k + (k + 2) = 2 closed) and the doubled volume, refused for a solid, a missing entity, d < 1 or a height beyond 99999; in one undo step",
   "statement": "Dino 8 keeps the Extrude Manifold tool (Edit Mesh Mode) feature as the command extrude_closed of its modelling edit model: it turns a face into a closed solid of height d >= 1 standing upward from it (a clockwise face is first re-ordered counter-clockwise), the face is consumed and the solid gets the next number; it answers the vertex, edge and face counts of the prism (2k, 3k, k + 2, so 2k - 3k + (k + 2) = 2 closed) and the doubled volume, refused for a solid, a missing entity, d < 1 or a height beyond 99999; in one undo step; it takes only the declared arguments and refuses every other call that has a well-formed command name (no padding, no empty word) with a message that starts with the command name, leaving the document and the undo list as they were.",
-  "split_id": "D8-BLENDER-SPLITB-9975",
+  "split_id": "D8-BLENDER-SPLITB-9934",
   "rest": "extruding single edges or vertices, extruding several faces together, the manifold cleanup of the reference program, the gizmo and the mouse",
   "ref": "Blender",
   "corpus": "fam_censusonehundredfifty_tests.cpp: 1166 scripted calls of the model command extrude_closed and its setup (accepted, refused, undone, redone) replayed against the independent model's texts",
@@ -147,7 +147,7 @@
     "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were; the history answer lists the undo steps and the redo steps"
    }
   ],
-  "notes": "P2 census150 2026-12-31: test extra::FamCensusOneHundredFiftyBlenderExtrudeManifoldEditMeshMode in dino8-kernel/tests/extra/fam_censusonehundredfifty_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfifty.py (oracle: censusonehundredfifty_oracle.py, a Python model of the modelling edit commands with a copied-state undo journal, quarter turns by complex multiplication, scaling by exact fractions); clauses c1, c2, c3 all asserted; narrowed to the model command extrude_closed of the modelling edit model, remainder in open row D8-BLENDER-SPLITB-9975"
+  "notes": "P2 census150 2026-12-31: test extra::FamCensusOneHundredFiftyBlenderExtrudeManifoldEditMeshMode in dino8-kernel/tests/extra/fam_censusonehundredfifty_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfifty.py (oracle: censusonehundredfifty_oracle.py, a Python model of the modelling edit commands with a copied-state undo journal, quarter turns by complex multiplication, scaling by exact fractions); clauses c1, c2, c3 all asserted; narrowed to the model command extrude_closed of the modelling edit model, remainder in open row D8-BLENDER-SPLITB-9934"
  },
  {
   "id": "D8-BLENDER-CENSUS-0529",
@@ -155,7 +155,7 @@
   "program": "blender",
   "op": "the model command extrude_normal: turns a face into a solid of height d >= 1 along the face normal (up for a counter-clockwise node list, down for a clockwise one, so the solid occupies the side the normal points to), the face is consumed and the solid gets the next number; it answers the direction and the doubled volume, refused for a solid, a missing entity, d < 1 or a height beyond 99999; in one undo step",
   "statement": "Dino 8 keeps the Extrude Along Normals tool (Edit Mesh Mode) feature as the command extrude_normal of its modelling edit model: it turns a face into a solid of height d >= 1 along the face normal (up for a counter-clockwise node list, down for a clockwise one, so the solid occupies the side the normal points to), the face is consumed and the solid gets the next number; it answers the direction and the doubled volume, refused for a solid, a missing entity, d < 1 or a height beyond 99999; in one undo step; it takes only the declared arguments and refuses every other call that has a well-formed command name (no padding, no empty word) with a message that starts with the command name, leaving the document and the undo list as they were.",
-  "split_id": "D8-BLENDER-SPLITB-9976",
+  "split_id": "D8-BLENDER-SPLITB-9935",
   "rest": "per-face normals of curved or non-planar faces, extruding several faces each along its own normal, the offset-by-normal factor of the reference program, the gizmo and the mouse",
   "ref": "Blender",
   "corpus": "fam_censusonehundredfifty_tests.cpp: 249 scripted calls of the model command extrude_normal and its setup (accepted, refused, undone, redone) replayed against the independent model's texts",
@@ -177,7 +177,7 @@
     "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were; the history answer lists the undo steps and the redo steps"
    }
   ],
-  "notes": "P2 census150 2026-12-31: test extra::FamCensusOneHundredFiftyBlenderExtrudeAlongNormalsEditMeshMode in dino8-kernel/tests/extra/fam_censusonehundredfifty_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfifty.py (oracle: censusonehundredfifty_oracle.py, a Python model of the modelling edit commands with a copied-state undo journal, quarter turns by complex multiplication, scaling by exact fractions); clauses c1, c2, c3 all asserted; narrowed to the model command extrude_normal of the modelling edit model, remainder in open row D8-BLENDER-SPLITB-9976"
+  "notes": "P2 census150 2026-12-31: test extra::FamCensusOneHundredFiftyBlenderExtrudeAlongNormalsEditMeshMode in dino8-kernel/tests/extra/fam_censusonehundredfifty_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfifty.py (oracle: censusonehundredfifty_oracle.py, a Python model of the modelling edit commands with a copied-state undo journal, quarter turns by complex multiplication, scaling by exact fractions); clauses c1, c2, c3 all asserted; narrowed to the model command extrude_normal of the modelling edit model, remainder in open row D8-BLENDER-SPLITB-9935"
  },
  {
   "id": "D8-BLENDER-CENSUS-1852",
@@ -185,7 +185,7 @@
   "program": "blender",
   "op": "the model command set_origin: sets the origin of the active entity (the last one selected) to a whole-number point without moving its geometry, refused for a point beyond 99999, an empty selection, or the point it already has; it answers the entity and its new origin, in one undo step",
   "statement": "Dino 8 keeps the Set Origin (Snapping and Transform Options) feature as the command set_origin of its modelling edit model: it sets the origin of the active entity (the last one selected) to a whole-number point without moving its geometry, refused for a point beyond 99999, an empty selection, or the point it already has; it answers the entity and its new origin, in one undo step; it takes only the declared arguments and refuses every other call that has a well-formed command name (no padding, no empty word) with a message that starts with the command name, leaving the document and the undo list as they were.",
-  "split_id": "D8-BLENDER-SPLITB-9977",
+  "split_id": "D8-BLENDER-SPLITB-9936",
   "rest": "the origin choices of the reference program (geometry, centre of mass, cursor, bounds), applying it to several objects, and its effect on children and animation",
   "ref": "Blender",
   "corpus": "fam_censusonehundredfifty_tests.cpp: 346 scripted calls of the model command set_origin and its setup (accepted, refused, undone, redone) replayed against the independent model's texts",
@@ -207,7 +207,7 @@
     "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were; the history answer lists the undo steps and the redo steps"
    }
   ],
-  "notes": "P2 census150 2026-12-31: test extra::FamCensusOneHundredFiftyBlenderSetOrigin in dino8-kernel/tests/extra/fam_censusonehundredfifty_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfifty.py (oracle: censusonehundredfifty_oracle.py, a Python model of the modelling edit commands with a copied-state undo journal, quarter turns by complex multiplication, scaling by exact fractions); clauses c1, c2, c3 all asserted; narrowed to the model command set_origin of the modelling edit model, remainder in open row D8-BLENDER-SPLITB-9977"
+  "notes": "P2 census150 2026-12-31: test extra::FamCensusOneHundredFiftyBlenderSetOrigin in dino8-kernel/tests/extra/fam_censusonehundredfifty_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfifty.py (oracle: censusonehundredfifty_oracle.py, a Python model of the modelling edit commands with a copied-state undo journal, quarter turns by complex multiplication, scaling by exact fractions); clauses c1, c2, c3 all asserted; narrowed to the model command set_origin of the modelling edit model, remainder in open row D8-BLENDER-SPLITB-9936"
  },
  {
   "id": "D8-BLENDER-CENSUS-1857",
@@ -215,7 +215,7 @@
   "program": "blender",
   "op": "the model command cursor_world: moves the cursor to the world origin (0, 0, 0), refused when it is there already; it answers the new cursor, in one undo step",
   "statement": "Dino 8 keeps the Snap Cursor to World Origin (Snapping and Transform Options) feature as the command cursor_world of its modelling edit model: it moves the cursor to the world origin (0, 0, 0), refused when it is there already; it answers the new cursor, in one undo step; it takes only the declared arguments and refuses every other call that has a well-formed command name (no padding, no empty word) with a message that starts with the command name, leaving the document and the undo list as they were.",
-  "split_id": "D8-BLENDER-SPLITB-9978",
+  "split_id": "D8-BLENDER-SPLITB-9937",
   "rest": "the cursor's rotation, its display and its use as a pivot or placement point in the reference program",
   "ref": "Blender",
   "corpus": "fam_censusonehundredfifty_tests.cpp: 124 scripted calls of the model command cursor_world and its setup (accepted, refused, undone, redone) replayed against the independent model's texts",
@@ -237,7 +237,7 @@
     "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were; the history answer lists the undo steps and the redo steps"
    }
   ],
-  "notes": "P2 census150 2026-12-31: test extra::FamCensusOneHundredFiftyBlenderSnapCursorToWorldOrigin in dino8-kernel/tests/extra/fam_censusonehundredfifty_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfifty.py (oracle: censusonehundredfifty_oracle.py, a Python model of the modelling edit commands with a copied-state undo journal, quarter turns by complex multiplication, scaling by exact fractions); clauses c1, c2, c3 all asserted; narrowed to the model command cursor_world of the modelling edit model, remainder in open row D8-BLENDER-SPLITB-9978"
+  "notes": "P2 census150 2026-12-31: test extra::FamCensusOneHundredFiftyBlenderSnapCursorToWorldOrigin in dino8-kernel/tests/extra/fam_censusonehundredfifty_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfifty.py (oracle: censusonehundredfifty_oracle.py, a Python model of the modelling edit commands with a copied-state undo journal, quarter turns by complex multiplication, scaling by exact fractions); clauses c1, c2, c3 all asserted; narrowed to the model command cursor_world of the modelling edit model, remainder in open row D8-BLENDER-SPLITB-9937"
  },
  {
   "id": "D8-BLENDER-CENSUS-1859",
@@ -245,7 +245,7 @@
   "program": "blender",
   "op": "the model command cursor_active: moves the cursor to the origin of the active entity (the last one selected), refused for an empty selection or when the cursor is there already; it answers the new cursor, in one undo step",
   "statement": "Dino 8 keeps the Snap Cursor to Active (Snapping and Transform Options) feature as the command cursor_active of its modelling edit model: it moves the cursor to the origin of the active entity (the last one selected), refused for an empty selection or when the cursor is there already; it answers the new cursor, in one undo step; it takes only the declared arguments and refuses every other call that has a well-formed command name (no padding, no empty word) with a message that starts with the command name, leaving the document and the undo list as they were.",
-  "split_id": "D8-BLENDER-SPLITB-9979",
+  "split_id": "D8-BLENDER-SPLITB-9938",
   "rest": "the reference program's active element in edit modes, the offset and the rotation of the cursor, and snapping to several selected elements",
   "ref": "Blender",
   "corpus": "fam_censusonehundredfifty_tests.cpp: 105 scripted calls of the model command cursor_active and its setup (accepted, refused, undone, redone) replayed against the independent model's texts",
@@ -267,7 +267,7 @@
     "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were; the history answer lists the undo steps and the redo steps"
    }
   ],
-  "notes": "P2 census150 2026-12-31: test extra::FamCensusOneHundredFiftyBlenderSnapCursorToActive in dino8-kernel/tests/extra/fam_censusonehundredfifty_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfifty.py (oracle: censusonehundredfifty_oracle.py, a Python model of the modelling edit commands with a copied-state undo journal, quarter turns by complex multiplication, scaling by exact fractions); clauses c1, c2, c3 all asserted; narrowed to the model command cursor_active of the modelling edit model, remainder in open row D8-BLENDER-SPLITB-9979"
+  "notes": "P2 census150 2026-12-31: test extra::FamCensusOneHundredFiftyBlenderSnapCursorToActive in dino8-kernel/tests/extra/fam_censusonehundredfifty_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfifty.py (oracle: censusonehundredfifty_oracle.py, a Python model of the modelling edit commands with a copied-state undo journal, quarter turns by complex multiplication, scaling by exact fractions); clauses c1, c2, c3 all asserted; narrowed to the model command cursor_active of the modelling edit model, remainder in open row D8-BLENDER-SPLITB-9938"
  },
  {
   "id": "D8-BLENDER-CENSUS-2339",
@@ -275,7 +275,7 @@
   "program": "blender",
   "op": "the model command mirror: reflects every selected entity in the plane axis = c (x, y or z; every coordinate of that axis, and the origin, becomes 2c minus itself; a solid's outline is re-ordered to stay counter-clockwise, a face keeps its node order so its normal flips for x and y), refused for another axis word, an empty selection or a result beyond 99999; it answers the count, in one undo step",
   "statement": "Dino 8 keeps the Auto Mirror (Add-ons and Extensions) feature as the command mirror of its modelling edit model: it reflects every selected entity in the plane axis = c (x, y or z; every coordinate of that axis, and the origin, becomes 2c minus itself; a solid's outline is re-ordered to stay counter-clockwise, a face keeps its node order so its normal flips for x and y), refused for another axis word, an empty selection or a result beyond 99999; it answers the count, in one undo step; it takes only the declared arguments and refuses every other call that has a well-formed command name (no padding, no empty word) with a message that starts with the command name, leaving the document and the undo list as they were.",
-  "split_id": "D8-BLENDER-SPLITB-9980",
+  "split_id": "D8-BLENDER-SPLITB-9939",
   "rest": "mirroring about an object's own axes, bisecting and merging at the mirror plane, the mirror modifier and the reference program's side choices and weights",
   "ref": "Blender",
   "corpus": "fam_censusonehundredfifty_tests.cpp: 420 scripted calls of the model command mirror and its setup (accepted, refused, undone, redone) replayed against the independent model's texts",
@@ -297,7 +297,7 @@
     "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were; the history answer lists the undo steps and the redo steps"
    }
   ],
-  "notes": "P2 census150 2026-12-31: test extra::FamCensusOneHundredFiftyBlenderAutoMirror in dino8-kernel/tests/extra/fam_censusonehundredfifty_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfifty.py (oracle: censusonehundredfifty_oracle.py, a Python model of the modelling edit commands with a copied-state undo journal, quarter turns by complex multiplication, scaling by exact fractions); clauses c1, c2, c3 all asserted; narrowed to the model command mirror of the modelling edit model, remainder in open row D8-BLENDER-SPLITB-9980"
+  "notes": "P2 census150 2026-12-31: test extra::FamCensusOneHundredFiftyBlenderAutoMirror in dino8-kernel/tests/extra/fam_censusonehundredfifty_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfifty.py (oracle: censusonehundredfifty_oracle.py, a Python model of the modelling edit commands with a copied-state undo journal, quarter turns by complex multiplication, scaling by exact fractions); clauses c1, c2, c3 all asserted; narrowed to the model command mirror of the modelling edit model, remainder in open row D8-BLENDER-SPLITB-9939"
  },
  {
   "id": "D8-BLENDER-CENSUS-2371",
@@ -305,7 +305,7 @@
   "program": "blender",
   "op": "the model command history: answers the list of the undo steps (the command names of the changes made, oldest first) and the list of the redo steps (the next one to redo first), each '-' when empty; it changes nothing and is not an undo step; undo and redo move one entry between the lists and answer its name; a change made with redo entries pending clears them",
   "statement": "Dino 8 keeps the Undo History (Add-ons and Extensions) feature as the command history of its modelling edit model: it answers the list of the undo steps (the command names of the changes made, oldest first) and the list of the redo steps (the next one to redo first), each '-' when empty; it changes nothing and is not an undo step; undo and redo move one entry between the lists and answer its name; a change made with redo entries pending clears them; it takes only the declared arguments and refuses every other call that has a well-formed command name (no padding, no empty word) with a message that starts with the command name, leaving the document and the undo list as they were.",
-  "split_id": "D8-BLENDER-SPLITB-9981",
+  "split_id": "D8-BLENDER-SPLITB-9940",
   "rest": "a history of named, timestamped steps with jumping to any step, the limit on the number of steps and the reference program's step names",
   "ref": "Blender",
   "corpus": "fam_censusonehundredfifty_tests.cpp: 165 scripted calls of the model command history and its setup (accepted, refused, undone, redone) replayed against the independent model's texts",
@@ -327,7 +327,7 @@
     "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were; the history answer lists the undo steps and the redo steps"
    }
   ],
-  "notes": "P2 census150 2026-12-31: test extra::FamCensusOneHundredFiftyBlenderUndoHistory in dino8-kernel/tests/extra/fam_censusonehundredfifty_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfifty.py (oracle: censusonehundredfifty_oracle.py, a Python model of the modelling edit commands with a copied-state undo journal, quarter turns by complex multiplication, scaling by exact fractions); clauses c1, c2, c3 all asserted; narrowed to the model command history of the modelling edit model, remainder in open row D8-BLENDER-SPLITB-9981"
+  "notes": "P2 census150 2026-12-31: test extra::FamCensusOneHundredFiftyBlenderUndoHistory in dino8-kernel/tests/extra/fam_censusonehundredfifty_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfifty.py (oracle: censusonehundredfifty_oracle.py, a Python model of the modelling edit commands with a copied-state undo journal, quarter turns by complex multiplication, scaling by exact fractions); clauses c1, c2, c3 all asserted; narrowed to the model command history of the modelling edit model, remainder in open row D8-BLENDER-SPLITB-9940"
  },
  {
   "id": "D8-SKETCHUP-CENSUS-0654",
@@ -335,7 +335,7 @@
   "program": "sketchup",
   "op": "the model command axes_move: moves the drawing axes by a whole-number vector typed in, without moving any entity, refused for the zero vector or a result beyond 99999 in absolute value; it answers the new axes, in one undo step",
   "statement": "Dino 8 keeps the Move (axes) (Construction tools) feature as the command axes_move of its modelling edit model: it moves the drawing axes by a whole-number vector typed in, without moving any entity, refused for the zero vector or a result beyond 99999 in absolute value; it answers the new axes, in one undo step; it takes only the declared arguments and refuses every other call that has a well-formed command name (no padding, no empty word) with a message that starts with the command name, leaving the document and the undo list as they were.",
-  "split_id": "D8-SKETCHUP-SPLITB-9971",
+  "split_id": "D8-SKETCHUP-SPLITB-9930",
   "rest": "rotating the axes, aligning them to a face, the axes display, and the reference program's model-wide effects of the axes on new geometry and input",
   "ref": "SketchUp",
   "corpus": "fam_censusonehundredfifty_tests.cpp: 217 scripted calls of the model command axes_move and its setup (accepted, refused, undone, redone) replayed against the independent model's texts",
@@ -357,7 +357,7 @@
     "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were; the history answer lists the undo steps and the redo steps"
    }
   ],
-  "notes": "P2 census150 2026-12-31: test extra::FamCensusOneHundredFiftySketchupMoveAxes in dino8-kernel/tests/extra/fam_censusonehundredfifty_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfifty.py (oracle: censusonehundredfifty_oracle.py, a Python model of the modelling edit commands with a copied-state undo journal, quarter turns by complex multiplication, scaling by exact fractions); clauses c1, c2, c3 all asserted; narrowed to the model command axes_move of the modelling edit model, remainder in open row D8-SKETCHUP-SPLITB-9971"
+  "notes": "P2 census150 2026-12-31: test extra::FamCensusOneHundredFiftySketchupMoveAxes in dino8-kernel/tests/extra/fam_censusonehundredfifty_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfifty.py (oracle: censusonehundredfifty_oracle.py, a Python model of the modelling edit commands with a copied-state undo journal, quarter turns by complex multiplication, scaling by exact fractions); clauses c1, c2, c3 all asserted; narrowed to the model command axes_move of the modelling edit model, remainder in open row D8-SKETCHUP-SPLITB-9930"
  },
  {
   "id": "D8-SKETCHUP-CENSUS-0659",
@@ -365,7 +365,7 @@
   "program": "sketchup",
   "op": "the model command delete: removes every selected entity (the others keep their numbers, new entities continue after the highest number given so far) and empties the selection, refused for an empty selection; it answers how many were removed, in one undo step that brings them back",
   "statement": "Dino 8 keeps the Erase (context menu) feature as the command delete of its modelling edit model: it removes every selected entity (the others keep their numbers, new entities continue after the highest number given so far) and empties the selection, refused for an empty selection; it answers how many were removed, in one undo step that brings them back; it takes only the declared arguments and refuses every other call that has a well-formed command name (no padding, no empty word) with a message that starts with the command name, leaving the document and the undo list as they were.",
-  "split_id": "D8-SKETCHUP-SPLITB-9972",
+  "split_id": "D8-SKETCHUP-SPLITB-9931",
   "rest": "deleting inside groups and components, the effect on connected edges and faces, and the reference program's orphan clean-up",
   "ref": "SketchUp",
   "corpus": "fam_censusonehundredfifty_tests.cpp: 757 scripted calls of the model command delete and its setup (accepted, refused, undone, redone) replayed against the independent model's texts",
@@ -387,7 +387,7 @@
     "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were; the history answer lists the undo steps and the redo steps"
    }
   ],
-  "notes": "P2 census150 2026-12-31: test extra::FamCensusOneHundredFiftySketchupEraseContextMenu in dino8-kernel/tests/extra/fam_censusonehundredfifty_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfifty.py (oracle: censusonehundredfifty_oracle.py, a Python model of the modelling edit commands with a copied-state undo journal, quarter turns by complex multiplication, scaling by exact fractions); clauses c1, c2, c3 all asserted; narrowed to the model command delete of the modelling edit model, remainder in open row D8-SKETCHUP-SPLITB-9972"
+  "notes": "P2 census150 2026-12-31: test extra::FamCensusOneHundredFiftySketchupEraseContextMenu in dino8-kernel/tests/extra/fam_censusonehundredfifty_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfifty.py (oracle: censusonehundredfifty_oracle.py, a Python model of the modelling edit commands with a copied-state undo journal, quarter turns by complex multiplication, scaling by exact fractions); clauses c1, c2, c3 all asserted; narrowed to the model command delete of the modelling edit model, remainder in open row D8-SKETCHUP-SPLITB-9931"
  },
  {
   "id": "D8-SKETCHUP-CENSUS-0056",
@@ -395,7 +395,7 @@
   "program": "sketchup",
   "op": "the model command tray_new: adds a tray group with a name of 1 to 32 characters from letters, digits, underscore and hyphen, refused for a name in use, a bad name, or when 8 trays exist; it answers the tray count, in one undo step",
   "statement": "Dino 8 keeps the New Tray feature as the command tray_new of its modelling edit model: it adds a tray group with a name of 1 to 32 characters from letters, digits, underscore and hyphen, refused for a name in use, a bad name, or when 8 trays exist; it answers the tray count, in one undo step; it takes only the declared arguments and refuses every other call that has a well-formed command name (no padding, no empty word) with a message that starts with the command name, leaving the document and the undo list as they were.",
-  "split_id": "D8-SKETCHUP-SPLITB-9973",
+  "split_id": "D8-SKETCHUP-SPLITB-9932",
   "rest": "the contents of a tray, its docking and layout, the default tray set and the reference program's naming rules",
   "ref": "SketchUp",
   "corpus": "fam_censusonehundredfifty_tests.cpp: 144 scripted calls of the model command tray_new and its setup (accepted, refused, undone, redone) replayed against the independent model's texts",
@@ -417,7 +417,7 @@
     "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were; the history answer lists the undo steps and the redo steps"
    }
   ],
-  "notes": "P2 census150 2026-12-31: test extra::FamCensusOneHundredFiftySketchupNewTray in dino8-kernel/tests/extra/fam_censusonehundredfifty_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfifty.py (oracle: censusonehundredfifty_oracle.py, a Python model of the modelling edit commands with a copied-state undo journal, quarter turns by complex multiplication, scaling by exact fractions); clauses c1, c2, c3 all asserted; narrowed to the model command tray_new of the modelling edit model, remainder in open row D8-SKETCHUP-SPLITB-9973"
+  "notes": "P2 census150 2026-12-31: test extra::FamCensusOneHundredFiftySketchupNewTray in dino8-kernel/tests/extra/fam_censusonehundredfifty_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfifty.py (oracle: censusonehundredfifty_oracle.py, a Python model of the modelling edit commands with a copied-state undo journal, quarter turns by complex multiplication, scaling by exact fractions); clauses c1, c2, c3 all asserted; narrowed to the model command tray_new of the modelling edit model, remainder in open row D8-SKETCHUP-SPLITB-9932"
  },
  {
   "id": "D8-SKETCHUP-CENSUS-0055",
@@ -425,7 +425,7 @@
   "program": "sketchup",
   "op": "the model command tray_new, tray_rename and tray_delete: creates, renames and deletes tray groups by name (names of 1 to 32 characters from letters, digits, underscore and hyphen, at most 8 trays): a rename keeps the position in the list and is refused for a missing tray or a name in use, a delete is refused for a missing tray; each answers the tray count, in one undo step",
   "statement": "Dino 8 keeps the Manage Trays feature as the command tray_new, tray_rename and tray_delete of its modelling edit model: it creates, renames and deletes tray groups by name (names of 1 to 32 characters from letters, digits, underscore and hyphen, at most 8 trays): a rename keeps the position in the list and is refused for a missing tray or a name in use, a delete is refused for a missing tray; each answers the tray count, in one undo step; it takes only the declared arguments and refuses every other call that has a well-formed command name (no padding, no empty word) with a message that starts with the command name, leaving the document and the undo list as they were.",
-  "split_id": "D8-SKETCHUP-SPLITB-9974",
+  "split_id": "D8-SKETCHUP-SPLITB-9933",
   "rest": "the tray contents, drag-and-drop between trays, the layout per workspace and the reference program's built-in trays",
   "ref": "SketchUp",
   "corpus": "fam_censusonehundredfifty_tests.cpp: 305 scripted calls of the model command tray_new, tray_rename and tray_delete and its setup (accepted, refused, undone, redone) replayed against the independent model's texts",
@@ -447,7 +447,7 @@
     "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were; the history answer lists the undo steps and the redo steps"
    }
   ],
-  "notes": "P2 census150 2026-12-31: test extra::FamCensusOneHundredFiftySketchupManageTrays in dino8-kernel/tests/extra/fam_censusonehundredfifty_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfifty.py (oracle: censusonehundredfifty_oracle.py, a Python model of the modelling edit commands with a copied-state undo journal, quarter turns by complex multiplication, scaling by exact fractions); clauses c1, c2, c3 all asserted; narrowed to the model command tray_new, tray_rename and tray_delete of the modelling edit model, remainder in open row D8-SKETCHUP-SPLITB-9974"
+  "notes": "P2 census150 2026-12-31: test extra::FamCensusOneHundredFiftySketchupManageTrays in dino8-kernel/tests/extra/fam_censusonehundredfifty_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfifty.py (oracle: censusonehundredfifty_oracle.py, a Python model of the modelling edit commands with a copied-state undo journal, quarter turns by complex multiplication, scaling by exact fractions); clauses c1, c2, c3 all asserted; narrowed to the model command tray_new, tray_rename and tray_delete of the modelling edit model, remainder in open row D8-SKETCHUP-SPLITB-9933"
  },
  {
   "id": "D8-SKETCHUP-CENSUS-0599",
@@ -455,7 +455,7 @@
   "program": "sketchup",
   "op": "the model command layer_delete: removes a layer other than the base layer Layer0 (names as for trays, at most 8 layers) and moves every entity that was on it to Layer0; it answers how many entities moved, refused for Layer0, a missing layer or a bad name, in one undo step that restores the layer and the assignments",
   "statement": "Dino 8 keeps the Delete Layer (Layers panel) feature as the command layer_delete of its modelling edit model: it removes a layer other than the base layer Layer0 (names as for trays, at most 8 layers) and moves every entity that was on it to Layer0; it answers how many entities moved, refused for Layer0, a missing layer or a bad name, in one undo step that restores the layer and the assignments; it takes only the declared arguments and refuses every other call that has a well-formed command name (no padding, no empty word) with a message that starts with the command name, leaving the document and the undo list as they were.",
-  "split_id": "D8-SKETCHUP-SPLITB-9975",
+  "split_id": "D8-SKETCHUP-SPLITB-9934",
   "rest": "deleting a layer that holds content on several pages, the shared-layer indicator and the reference program's prompt to keep or remove the content",
   "ref": "SketchUp",
   "corpus": "fam_censusonehundredfifty_tests.cpp: 348 scripted calls of the model command layer_delete and its setup (accepted, refused, undone, redone) replayed against the independent model's texts",
@@ -477,7 +477,7 @@
     "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were; the history answer lists the undo steps and the redo steps"
    }
   ],
-  "notes": "P2 census150 2026-12-31: test extra::FamCensusOneHundredFiftySketchupDeleteLayer in dino8-kernel/tests/extra/fam_censusonehundredfifty_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfifty.py (oracle: censusonehundredfifty_oracle.py, a Python model of the modelling edit commands with a copied-state undo journal, quarter turns by complex multiplication, scaling by exact fractions); clauses c1, c2, c3 all asserted; narrowed to the model command layer_delete of the modelling edit model, remainder in open row D8-SKETCHUP-SPLITB-9975"
+  "notes": "P2 census150 2026-12-31: test extra::FamCensusOneHundredFiftySketchupDeleteLayer in dino8-kernel/tests/extra/fam_censusonehundredfifty_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfifty.py (oracle: censusonehundredfifty_oracle.py, a Python model of the modelling edit commands with a copied-state undo journal, quarter turns by complex multiplication, scaling by exact fractions); clauses c1, c2, c3 all asserted; narrowed to the model command layer_delete of the modelling edit model, remainder in open row D8-SKETCHUP-SPLITB-9934"
  },
  {
   "id": "D8-SKETCHUP-CENSUS-0531",
@@ -485,7 +485,7 @@
   "program": "sketchup",
   "op": "the model command move_layer: puts every selected entity on a named existing layer, refused for an empty selection, a missing layer, a bad name, or when every selected entity is on it already; it answers how many moved (only those that were elsewhere), in one undo step",
   "statement": "Dino 8 keeps the Move to Layer (Arrange menu) feature as the command move_layer of its modelling edit model: it puts every selected entity on a named existing layer, refused for an empty selection, a missing layer, a bad name, or when every selected entity is on it already; it answers how many moved (only those that were elsewhere), in one undo step; it takes only the declared arguments and refuses every other call that has a well-formed command name (no padding, no empty word) with a message that starts with the command name, leaving the document and the undo list as they were.",
-  "split_id": "D8-SKETCHUP-SPLITB-9976",
+  "split_id": "D8-SKETCHUP-SPLITB-9935",
   "rest": "moving between sheet pages, the layer order and locking in the reference program, and keeping the selection in place",
   "ref": "SketchUp",
   "corpus": "fam_censusonehundredfifty_tests.cpp: 294 scripted calls of the model command move_layer and its setup (accepted, refused, undone, redone) replayed against the independent model's texts",
@@ -507,7 +507,7 @@
     "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were; the history answer lists the undo steps and the redo steps"
    }
   ],
-  "notes": "P2 census150 2026-12-31: test extra::FamCensusOneHundredFiftySketchupMoveToLayer in dino8-kernel/tests/extra/fam_censusonehundredfifty_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfifty.py (oracle: censusonehundredfifty_oracle.py, a Python model of the modelling edit commands with a copied-state undo journal, quarter turns by complex multiplication, scaling by exact fractions); clauses c1, c2, c3 all asserted; narrowed to the model command move_layer of the modelling edit model, remainder in open row D8-SKETCHUP-SPLITB-9976"
+  "notes": "P2 census150 2026-12-31: test extra::FamCensusOneHundredFiftySketchupMoveToLayer in dino8-kernel/tests/extra/fam_censusonehundredfifty_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfifty.py (oracle: censusonehundredfifty_oracle.py, a Python model of the modelling edit commands with a copied-state undo journal, quarter turns by complex multiplication, scaling by exact fractions); clauses c1, c2, c3 all asserted; narrowed to the model command move_layer of the modelling edit model, remainder in open row D8-SKETCHUP-SPLITB-9935"
  },
  {
   "id": "D8-SKETCHUP-CENSUS-0316",
@@ -515,7 +515,7 @@
   "program": "sketchup",
   "op": "the model command entity_label and make_component: turns an entity into a named component (names of 1 to 32 characters from letters, digits, underscore and hyphen; an entity that is one already is refused) and answers the type label of any entity without changing anything: 'solid component' for a component that is a solid, 'component' for a component that is a face, 'solid' for a plain solid, 'face' for a plain face; the naming is one undo step and the label is not",
   "statement": "Dino 8 keeps the Solid Component (Entity Info label) feature as the command entity_label and make_component of its modelling edit model: it turns an entity into a named component (names of 1 to 32 characters from letters, digits, underscore and hyphen; an entity that is one already is refused) and answers the type label of any entity without changing anything: 'solid component' for a component that is a solid, 'component' for a component that is a face, 'solid' for a plain solid, 'face' for a plain face; the naming is one undo step and the label is not; it takes only the declared arguments and refuses every other call that has a well-formed command name (no padding, no empty word) with a message that starts with the command name, leaving the document and the undo list as they were.",
-  "split_id": "D8-SKETCHUP-SPLITB-9977",
+  "split_id": "D8-SKETCHUP-SPLITB-9936",
   "rest": "groups and nested components, the reference program's definition of a component that forms a solid (manifold check), instance counts and the component library",
   "ref": "SketchUp",
   "corpus": "fam_censusonehundredfifty_tests.cpp: 318 scripted calls of the model command entity_label and make_component and its setup (accepted, refused, undone, redone) replayed against the independent model's texts",
@@ -537,6 +537,6 @@
     "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were; the history answer lists the undo steps and the redo steps"
    }
   ],
-  "notes": "P2 census150 2026-12-31: test extra::FamCensusOneHundredFiftySketchupSolidComponentLabel in dino8-kernel/tests/extra/fam_censusonehundredfifty_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfifty.py (oracle: censusonehundredfifty_oracle.py, a Python model of the modelling edit commands with a copied-state undo journal, quarter turns by complex multiplication, scaling by exact fractions); clauses c1, c2, c3 all asserted; narrowed to the model command entity_label and make_component of the modelling edit model, remainder in open row D8-SKETCHUP-SPLITB-9977"
+  "notes": "P2 census150 2026-12-31: test extra::FamCensusOneHundredFiftySketchupSolidComponentLabel in dino8-kernel/tests/extra/fam_censusonehundredfifty_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfifty.py (oracle: censusonehundredfifty_oracle.py, a Python model of the modelling edit commands with a copied-state undo journal, quarter turns by complex multiplication, scaling by exact fractions); clauses c1, c2, c3 all asserted; narrowed to the model command entity_label and make_component of the modelling edit model, remainder in open row D8-SKETCHUP-SPLITB-9936"
  }
 ]

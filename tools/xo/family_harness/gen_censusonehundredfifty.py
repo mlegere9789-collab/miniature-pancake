@@ -561,7 +561,7 @@ def main():
     rows_out, data = [], []
     seen = set()
     total_steps = 0
-    split_next = {"blender": 9971, "sketchup": 9971}
+    split_next = {"blender": 9930, "sketchup": 9930}
     for idx, r in enumerate(ROWS):
         assert r["id"] not in seen
         seen.add(r["id"])
