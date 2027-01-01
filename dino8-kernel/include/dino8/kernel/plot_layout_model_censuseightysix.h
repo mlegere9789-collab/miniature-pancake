@@ -67,6 +67,26 @@ inline bool CheckName(const std::string& what, const std::string& raw, std::stri
   return true;
 }
 
+// Specs for range checks only (no default is kept: Canonical never reads it).
+inline ms::Spec WholeRange(const char* key, int lo, int hi) {
+  ms::Spec s;
+  s.key = key;
+  s.kind = ms::Kind::Whole;
+  s.lo = lo;
+  s.hi = hi;
+  return s;
+}
+
+inline ms::Spec RealRange(const char* key, double lo, double hi, bool lo_excl) {
+  ms::Spec s;
+  s.key = key;
+  s.kind = ms::Kind::Real;
+  s.lo = lo;
+  s.hi = hi;
+  s.lo_excl = lo_excl;
+  return s;
+}
+
 inline std::string G10(double v) { return ms::RealText(v == 0 ? 0.0 : v); }
 
 // ---------------------------------------------------------------------------------------------------------------- viewport layer overrides
@@ -99,7 +119,8 @@ class ViewportLayerStore {
   bool AddLayer(const std::string& name, std::string& msg) {
     std::string canon;
     if (!CheckName("layer", name, canon, msg)) return false;
-    if (FindLayer(s_, canon) != "") { msg = "layer: the name " + canon + " is already used"; return false; }
+    std::string same;
+    if (FindLayer(s_, canon, same)) { msg = "layer: the name " + canon + " is already used"; return false; }
     State n = s_;
     for (const ms::Spec& sp : OverrideSpecs()) n.layers[canon][sp.key.substr(6)] = sp.def;
     Commit(n);
@@ -108,7 +129,7 @@ class ViewportLayerStore {
 
   bool AddViewport(const std::string& id_text, std::string& msg) {
     int id = 0;
-    if (!ViewportId("viewport", id_text, id, msg)) return false;
+    if (!ViewportId("viewport", id_text, 1, id, msg)) return false;
     if (s_.viewports.count(id)) { msg = "viewport: number " + std::to_string(id) + " is already used"; return false; }
     State n = s_;
     n.viewports.insert(id);
@@ -119,7 +140,7 @@ class ViewportLayerStore {
   // Removing a viewport removes its overrides too.
   bool RemoveViewport(const std::string& id_text, std::string& msg) {
     int id = 0;
-    if (!ViewportId("viewport", id_text, id, msg)) return false;
+    if (!ViewportId("viewport", id_text, 1, id, msg)) return false;
     if (!s_.viewports.count(id)) { msg = "viewport: number " + std::to_string(id) + " does not exist"; return false; }
     State n = s_;
     n.viewports.erase(id);
@@ -236,14 +257,14 @@ class ViewportLayerStore {
     Reset();
     int bad = 0;
     for (const std::string& line : TextLines(text)) {
-      if (line.empty()) continue;
       const std::vector<std::string> f = SplitOn(line, '\t');
       std::string msg;
       bool ok = false;
       if (f[0] == "L" && f.size() == 2 + OverrideSpecs().size()) {
         State n = s_;
         std::string name;
-        ok = CheckName("layer", f[1], name, msg) && name == f[1] && FindLayer(n, name) == "";
+        std::string same;
+        ok = CheckName("layer", f[1], name, msg) && name == f[1] && !FindLayer(n, name, same);
         for (size_t i = 0; ok && i < OverrideSpecs().size(); ++i) {
           std::string canon;
           ok = ms::Canonical(OverrideSpecs()[i], f[2 + i], canon, msg) && canon == f[2 + i];
@@ -252,18 +273,16 @@ class ViewportLayerStore {
         if (ok) s_ = n;
       } else if (f[0] == "V" && f.size() == 2) {
         int id = 0;
-        ok = ViewportId("viewport", f[1], id, msg) && std::to_string(id) == f[1] && s_.viewports.insert(id).second;
+        ok = ViewportId("viewport", f[1], 1, id, msg) && std::to_string(id) == f[1] && s_.viewports.insert(id).second;
       } else if (f[0] == "O" && f.size() == 5) {
         int vp = 0;
         const ms::Spec* sp = FindOverrideSpec(f[3]);
-        std::string canon, lname = FindLayer(s_, f[2]);
-        ok = sp && ViewportId("viewport", f[1], vp, msg) && vp > 0 && s_.viewports.count(vp) && lname == f[2] && ms::Canonical(*sp, f[4], canon, msg) && canon == f[4];
+        std::string canon, lname;
+        ok = sp && ViewportId("viewport", f[1], 1, vp, msg) && s_.viewports.count(vp) && FindLayer(s_, f[2], lname) && lname == f[2] && ms::Canonical(*sp, f[4], canon, msg) && canon == f[4];
         if (ok) s_.overrides[{vp, lname}][f[3]] = canon;
       }
       if (!ok) ++bad;
     }
-    undo_.clear();
-    redo_.clear();
     return bad;
   }
 
@@ -275,16 +294,18 @@ class ViewportLayerStore {
     bool operator==(const State& o) const { return layers == o.layers && viewports == o.viewports && overrides == o.overrides; }
   };
 
-  static std::string FindLayer(const State& s, const std::string& name) {
+  // The layer of that name, found without regard to letter case, as spelled in the store.
+  static bool FindLayer(const State& s, const std::string& name, std::string& spelled) {
     const std::string k = Lc(name);
-    for (const auto& kv : s.layers)
-      if (Lc(kv.first) == k) return kv.first;
-    return "";
+    for (const auto& kv : s.layers) {
+      if (Lc(kv.first) == k) { spelled = kv.first; return true; }
+    }
+    return false;
   }
 
-  // A viewport number is a whole number of 0 to 9999; 0 stands for the layer itself where a property is set or read.
-  static bool ViewportId(const std::string& what, const std::string& text, int& id, std::string& msg) {
-    const ms::Spec sp = ms::MkWhole(what.c_str(), 1, 0, 9999);
+  // A viewport number is a whole number from lo to 9999; where a property is set or read 0 stands for the layer itself.
+  static bool ViewportId(const std::string& what, const std::string& text, int lo, int& id, std::string& msg) {
+    const ms::Spec sp = WholeRange(what.c_str(), lo, 9999);
     std::string canon;
     if (!ms::Canonical(sp, text, canon, msg)) return false;
     id = std::atoi(canon.c_str());
@@ -293,10 +314,9 @@ class ViewportLayerStore {
 
   bool Locate(const std::string& vp_text, const std::string& layer, const ms::Spec& sp, int& vp, std::string& lname, std::string& msg) const {
     std::string m2;
-    if (!ViewportId(sp.key, vp_text, vp, m2)) { msg = sp.key + ": bad viewport number: " + m2; return false; }
+    if (!ViewportId(sp.key.c_str(), vp_text, 0, vp, m2)) { msg = sp.key + ": bad viewport number: " + m2; return false; }
     if (vp != 0 && !s_.viewports.count(vp)) { msg = sp.key + ": viewport " + std::to_string(vp) + " does not exist"; return false; }
-    lname = FindLayer(s_, ms::TrimBlanks(layer));
-    if (lname.empty()) { msg = sp.key + ": layer " + ms::TrimBlanks(layer) + " does not exist"; return false; }
+    if (!FindLayer(s_, ms::TrimBlanks(layer), lname)) { msg = sp.key + ": layer " + ms::TrimBlanks(layer) + " does not exist"; return false; }
     return true;
   }
 
@@ -338,8 +358,8 @@ class LayoutList {
   }
 
   bool Rename(const std::string& name, const std::string& to, std::string& msg) {
-    const int at = IndexOf(name);
-    if (at < 0) { msg = "layout: " + ms::TrimBlanks(name) + " does not exist"; return false; }
+    size_t at = 0;
+    if (!IndexOf(name, at)) { msg = "layout: " + ms::TrimBlanks(name) + " does not exist"; return false; }
     if (at == 0) { msg = "layout: Model cannot be renamed"; return false; }
     std::string canon;
     if (!NameFree("layout", to, s_.names[at], canon, msg)) return false;
@@ -351,43 +371,46 @@ class LayoutList {
 
   // Removing the current layout makes Model current.
   bool Remove(const std::string& name, std::string& msg) {
-    const int at = IndexOf(name);
-    if (at < 0) { msg = "layout: " + ms::TrimBlanks(name) + " does not exist"; return false; }
+    size_t at = 0;
+    if (!IndexOf(name, at)) { msg = "layout: " + ms::TrimBlanks(name) + " does not exist"; return false; }
     if (at == 0) { msg = "layout: Model cannot be removed"; return false; }
     State n = s_;
-    n.names.erase(n.names.begin() + at);
-    if (n.current == static_cast<size_t>(at)) n.current = 0;
-    else if (n.current > static_cast<size_t>(at)) --n.current;
+    n.names.erase(n.names.begin() + static_cast<std::ptrdiff_t>(at));
+    if (n.current == at) n.current = 0;
+    else if (n.current > at) --n.current;
     Commit(n);
     return true;
   }
 
   // Puts the layout at a position of 1 to Count()-1; the layouts between move by one place; Model stays first.
   bool Move(const std::string& name, const std::string& pos_text, std::string& msg) {
-    const int at = IndexOf(name);
-    if (at < 0) { msg = "layout: " + ms::TrimBlanks(name) + " does not exist"; return false; }
+    size_t at = 0;
+    if (!IndexOf(name, at)) { msg = "layout: " + ms::TrimBlanks(name) + " does not exist"; return false; }
     if (at == 0) { msg = "layout: Model cannot be moved"; return false; }
-    const ms::Spec sp = ms::MkWhole("layout.position", 1, 1, static_cast<int>(s_.names.size()) - 1);
+    const ms::Spec sp = WholeRange("layout.position", 1, static_cast<int>(s_.names.size()) - 1);
     std::string canon;
     if (!ms::Canonical(sp, pos_text, canon, msg)) return false;
     const size_t to = static_cast<size_t>(std::atoi(canon.c_str()));
     State n = s_;
-    const std::string cur = n.names[n.current];
     const std::string moved = n.names[at];
-    n.names.erase(n.names.begin() + at);
-    n.names.insert(n.names.begin() + to, moved);
-    for (size_t i = 0; i < n.names.size(); ++i)
-      if (n.names[i] == cur) n.current = i;
+    n.names.erase(n.names.begin() + static_cast<std::ptrdiff_t>(at));
+    n.names.insert(n.names.begin() + static_cast<std::ptrdiff_t>(to), moved);
+    // the layouts between the old and the new place shift by one place; the moved one is at its new place
+    size_t c = n.current;
+    if (c == at) c = to;
+    else if (at < to && c > at && c <= to) --c;
+    else if (at > to && c >= to && c < at) ++c;
+    n.current = c;
     Commit(n);
     return true;
   }
 
   // Makes a layout current; the name is matched without regard to letter case and kept as spelled in the list.
   bool SetCurrent(const std::string& name, std::string& msg) {
-    const int at = IndexOf(name);
-    if (at < 0) { msg = "layout.current_tab: " + ms::TrimBlanks(name) + " does not exist"; return false; }
+    size_t at = 0;
+    if (!IndexOf(name, at)) { msg = "layout.current_tab: " + ms::TrimBlanks(name) + " does not exist"; return false; }
     State n = s_;
-    n.current = static_cast<size_t>(at);
+    n.current = at;
     Commit(n);
     return true;
   }
@@ -437,7 +460,6 @@ class LayoutList {
       if (!ok) ++bad;
     }
     undo_.clear();
-    redo_.clear();
     return bad;
   }
 
@@ -448,11 +470,12 @@ class LayoutList {
     bool operator==(const State& o) const { return names == o.names && current == o.current; }
   };
 
-  int IndexOf(const std::string& name) const {
+  bool IndexOf(const std::string& name, size_t& at) const {
     const std::string k = Lc(ms::TrimBlanks(name));
-    for (size_t i = 0; i < s_.names.size(); ++i)
-      if (Lc(s_.names[i]) == k) return static_cast<int>(i);
-    return -1;
+    for (size_t i = 0; i < s_.names.size(); ++i) {
+      if (Lc(s_.names[i]) == k) { at = i; return true; }
+    }
+    return false;
   }
 
   bool NameFree(const std::string& what, const std::string& name, const std::string& own, std::string& canon, std::string& msg) const {
@@ -487,7 +510,7 @@ class LayoutList {
 inline bool CanonScale(const std::string& raw, std::string& canon, double& scale, std::string& msg) {
   const std::string t = ms::TrimBlanks(raw);
   const size_t colon = t.find(':');
-  const ms::Spec sp = ms::MkReal("viewport.scale", 1, 0, 1000000, true);
+  const ms::Spec sp = RealRange("viewport.scale", 0, 1000000, true);
   std::string a, b;
   if (colon == std::string::npos) {
     if (!ms::Canonical(sp, t, a, msg)) return false;
@@ -499,6 +522,11 @@ inline bool CanonScale(const std::string& raw, std::string& canon, double& scale
   scale = std::strtod(a.c_str(), nullptr) / std::strtod(b.c_str(), nullptr);
   return true;
 }
+
+inline ms::Spec CenterSpec() { return RealRange("viewport.center", -1000000, 1000000, false); }
+inline ms::Spec SizeSpec() { return RealRange("viewport.size", 0, 1000000, true); }
+inline ms::Spec ViewSpec() { return RealRange("viewport.view", -1000000, 1000000, false); }
+inline ms::Spec IdSpec() { return WholeRange("viewport", 1, 1000000); }
 
 struct PaperViewport {
   int id = 0;
@@ -529,8 +557,8 @@ class PaperViewportSet {
 
   // One viewport by its number text (a whole number from 1 up).
   bool Get(const std::string& id_text, PaperViewport& out, std::string& msg) const {
-    const int at = IndexOf(id_text, msg);
-    if (at < 0) return false;
+    size_t at = 0;
+    if (!IndexOf(id_text, at, msg)) return false;
     out = s_.items[at];
     return true;
   }
@@ -539,8 +567,8 @@ class PaperViewportSet {
   // number (1, 2, ...), shows the model origin at scale 1:1 and is not locked.
   bool Add(const std::string& cx, const std::string& cy, const std::string& w, const std::string& h, int& id, std::string& msg) {
     PaperViewport v;
-    const ms::Spec pos = ms::MkReal("viewport.center", 0, -1000000, 1000000, false);
-    const ms::Spec size = ms::MkReal("viewport.size", 100, 0, 1000000, true);
+    const ms::Spec pos = CenterSpec();
+    const ms::Spec size = SizeSpec();
     if (!ms::Canonical(pos, cx, v.cx, msg) || !ms::Canonical(pos, cy, v.cy, msg) || !ms::Canonical(size, w, v.w, msg) || !ms::Canonical(size, h, v.h, msg)) return false;
     State n = s_;
     v.id = ++n.next_id;
@@ -551,17 +579,17 @@ class PaperViewportSet {
   }
 
   bool Remove(const std::string& id_text, std::string& msg) {
-    const int at = IndexOf(id_text, msg);
-    if (at < 0) return false;
+    size_t at = 0;
+    if (!IndexOf(id_text, at, msg)) return false;
     State n = s_;
-    n.items.erase(n.items.begin() + at);
+    n.items.erase(n.items.begin() + static_cast<std::ptrdiff_t>(at));
     Commit(n);
     return true;
   }
 
   bool SetScale(const std::string& id_text, const std::string& text, std::string& msg) {
-    const int at = IndexOf(id_text, msg);
-    if (at < 0) return false;
+    size_t at = 0;
+    if (!IndexOf(id_text, at, msg)) return false;
     if (s_.items[at].locked) { msg = "viewport.scale: the viewport is locked"; return false; }
     std::string canon;
     double unused = 0;
@@ -574,10 +602,10 @@ class PaperViewportSet {
 
   // Shows the model point (x, y) at the centre of the viewport.
   bool SetView(const std::string& id_text, const std::string& x, const std::string& y, std::string& msg) {
-    const int at = IndexOf(id_text, msg);
-    if (at < 0) return false;
+    size_t at = 0;
+    if (!IndexOf(id_text, at, msg)) return false;
     if (s_.items[at].locked) { msg = "viewport.view: the viewport is locked"; return false; }
-    const ms::Spec sp = ms::MkReal("viewport.view", 0, -1000000, 1000000, false);
+    const ms::Spec sp = ViewSpec();
     std::string cx, cy;
     if (!ms::Canonical(sp, x, cx, msg) || !ms::Canonical(sp, y, cy, msg)) return false;
     State n = s_;
@@ -588,8 +616,8 @@ class PaperViewportSet {
   }
 
   bool SetLocked(const std::string& id_text, bool locked, std::string& msg) {
-    const int at = IndexOf(id_text, msg);
-    if (at < 0) return false;
+    size_t at = 0;
+    if (!IndexOf(id_text, at, msg)) return false;
     State n = s_;
     n.items[at].locked = locked;
     Commit(n);
@@ -598,8 +626,8 @@ class PaperViewportSet {
 
   // Sheet point of a model point: centre + (model point - viewed model point) * scale.
   bool ToSheet(const std::string& id_text, double x, double y, double& px, double& py, std::string& msg) const {
-    const int at = IndexOf(id_text, msg);
-    if (at < 0) return false;
+    size_t at = 0;
+    if (!IndexOf(id_text, at, msg)) return false;
     const PaperViewport& v = s_.items[at];
     std::string canon;
     double k = 0;
@@ -611,8 +639,8 @@ class PaperViewportSet {
 
   // Whether a sheet point lies in the viewport, its edges included.
   bool Contains(const std::string& id_text, double px, double py, bool& inside, std::string& msg) const {
-    const int at = IndexOf(id_text, msg);
-    if (at < 0) return false;
+    size_t at = 0;
+    if (!IndexOf(id_text, at, msg)) return false;
     const PaperViewport& v = s_.items[at];
     const double hw = std::strtod(v.w.c_str(), nullptr) / 2, hh = std::strtod(v.h.c_str(), nullptr) / 2;
     const double cx = std::strtod(v.cx.c_str(), nullptr), cy = std::strtod(v.cy.c_str(), nullptr);
@@ -649,24 +677,24 @@ class PaperViewportSet {
     Reset();
     int bad = 0;
     for (const std::string& line : TextLines(text)) {
-      if (line.empty()) continue;
       const std::vector<std::string> f = SplitOn(line, '\t');
       bool ok = false;
       std::string msg;
       if (f[0] == "next" && f.size() == 2) {
-        const ms::Spec sp = ms::MkWhole("next", 0, 0, 1000000);
+        const ms::Spec sp = WholeRange("next", 0, 1000000);
         std::string canon;
         ok = ms::Canonical(sp, f[1], canon, msg) && canon == f[1];
         if (ok) s_.next_id = std::atoi(canon.c_str());
       } else if (f[0] == "P" && f.size() == 10) {
         PaperViewport v;
-        const ms::Spec pos = ms::MkReal("viewport.center", 0, -1000000, 1000000, false);
-        const ms::Spec size = ms::MkReal("viewport.size", 100, 0, 1000000, true);
-        const ms::Spec idsp = ms::MkWhole("id", 1, 1, 1000000);
+        const ms::Spec pos = CenterSpec();
+        const ms::Spec size = SizeSpec();
+        const ms::Spec view = ViewSpec();
+        const ms::Spec idsp = IdSpec();
         double k = 0;
         std::string idc, sc;
         ok = ms::Canonical(idsp, f[1], idc, msg) && ms::Canonical(pos, f[2], v.cx, msg) && ms::Canonical(pos, f[3], v.cy, msg) && ms::Canonical(size, f[4], v.w, msg) &&
-             ms::Canonical(size, f[5], v.h, msg) && CanonScale(f[6], v.scale, k, msg) && ms::Canonical(pos, f[7], v.mx, msg) && ms::Canonical(pos, f[8], v.my, msg) &&
+             ms::Canonical(size, f[5], v.h, msg) && CanonScale(f[6], v.scale, k, msg) && ms::Canonical(view, f[7], v.mx, msg) && ms::Canonical(view, f[8], v.my, msg) &&
              (f[9] == "0" || f[9] == "1");
         if (ok) {
           v.id = std::atoi(idc.c_str());
@@ -677,8 +705,6 @@ class PaperViewportSet {
       }
       if (!ok) ++bad;
     }
-    undo_.clear();
-    redo_.clear();
     return bad;
   }
 
@@ -689,15 +715,15 @@ class PaperViewportSet {
     bool operator==(const State& o) const { return items == o.items && next_id == o.next_id; }
   };
 
-  int IndexOf(const std::string& id_text, std::string& msg) const {
-    const ms::Spec sp = ms::MkWhole("viewport", 1, 1, 1000000);
+  bool IndexOf(const std::string& id_text, size_t& at, std::string& msg) const {
     std::string canon;
-    if (!ms::Canonical(sp, id_text, canon, msg)) return -1;
+    if (!ms::Canonical(IdSpec(), id_text, canon, msg)) return false;
     const int id = std::atoi(canon.c_str());
-    for (size_t i = 0; i < s_.items.size(); ++i)
-      if (s_.items[i].id == id) return static_cast<int>(i);
+    for (size_t i = 0; i < s_.items.size(); ++i) {
+      if (s_.items[i].id == id) { at = i; return true; }
+    }
     msg = "viewport: number " + canon + " does not exist";
-    return -1;
+    return false;
   }
 
   void Commit(const State& n) {

@@ -95,6 +95,42 @@ def canon_prop(prop, text):
     return w if w in par else None
 
 
+def err_whole(t, key):
+    """the message of a refused whole number text (range failure or not a number)"""
+    return key + (": outside the allowed range" if re.fullmatch(r"[+-]?[0-9]+", strip_blanks(t)) else ": expected a whole number")
+
+
+def err_real(t, key):
+    t = strip_blanks(t)
+    if not re.fullmatch(r"[+-]?([0-9]+\.?[0-9]*|\.[0-9]+)([eE][+-]?[0-9]+)?", t):
+        return key + ": expected a decimal number"
+    if math.isinf(float(t)):
+        return key + ": expected a finite number"
+    return key + ": outside the allowed range"
+
+
+def err_text(t, mx, key):
+    t = strip_blanks(t)
+    if any(ord(c) < 0x20 or ord(c) == 0x7F for c in t):
+        return key + ": control characters are not allowed"
+    if not t:
+        return key + ": must not be empty"
+    return key + ": too long"
+
+
+def err_prop(prop, text):
+    key = "layer." + prop
+    kind, _, par = PROPS[prop]
+    if kind == "i":
+        return err_whole(text, key)
+    if kind == "t":
+        return err_text(text, par[0], key)
+    return key + ": not one of the declared words"
+
+
+NAME_MSG = {"empty": "the name must not be empty", "long": "the name is longer than 255 bytes", "control": "the name must not hold control characters", "forbidden": "the name must not hold any of"}
+
+
 def canon_name(raw):
     """(canonical, None) or (None, reason)"""
     t = strip_blanks(raw)
@@ -139,40 +175,48 @@ class VL:
 
     def locate(self, vp, layer, prop):
         if prop not in PROPS:
-            return "layer." + prop, None
+            return "layer." + prop + ": no such property", None
         tag = "layer." + prop
         v = self.vpid(vp)
         if v is None:
-            return tag, None
+            return tag + ": bad viewport number", None
         if v != 0 and v not in self.st["vps"]:
-            return tag, None
+            return tag + ": viewport %d does not exist" % v, None
         ln = self.find_layer(strip_blanks(layer))
         if ln is None:
-            return tag, None
+            return tag + ": layer " + strip_blanks(layer) + " does not exist", None
         return None, (v, ln)
 
     def add_layer(self, name):
         c, why = canon_name(name)
-        if c is None or self.find_layer(c) is not None:
-            return ("ERR", "layer:")
+        if c is None:
+            return ("ERR", "layer: " + NAME_MSG[why])
+        if self.find_layer(c) is not None:
+            return ("ERR", "layer: the name " + c + " is already used")
         n = copy.deepcopy(self.st)
         n["layers"][c] = {p: PROPS[p][1] for p in PROP_ORDER}
         self.commit(n)
         return ("OK", None)
 
     def add_vp(self, text):
-        v = self.vpid(text)
-        if v is None or v in self.st["vps"]:
-            return ("ERR", "viewport")
+        c = canon_whole(text, 1, 9999)
+        if c is None:
+            return ("ERR", err_whole(text, "viewport"))
+        v = int(c)
+        if v in self.st["vps"]:
+            return ("ERR", "viewport: number %d is already used" % v)
         n = copy.deepcopy(self.st)
         n["vps"].add(v)
         self.commit(n)
         return ("OK", None)
 
     def rm_vp(self, text):
-        v = self.vpid(text)
-        if v is None or v not in self.st["vps"]:
-            return ("ERR", "viewport")
+        c = canon_whole(text, 1, 9999)
+        if c is None:
+            return ("ERR", err_whole(text, "viewport"))
+        v = int(c)
+        if v not in self.st["vps"]:
+            return ("ERR", "viewport: number %d does not exist" % v)
         n = copy.deepcopy(self.st)
         n["vps"].discard(v)
         n["ov"] = {k: x for k, x in n["ov"].items() if k[0] != v}
@@ -185,7 +229,7 @@ class VL:
             return ("ERR", err)
         c = canon_prop(prop, text)
         if c is None:
-            return ("ERR", "layer." + prop)
+            return ("ERR", err_prop(prop, text))
         n = copy.deepcopy(self.st)
         v, ln = loc
         if v == 0:
@@ -200,8 +244,10 @@ class VL:
         if err:
             return ("ERR", err)
         v, ln = loc
-        if v == 0 or prop not in self.st["ov"].get((v, ln), {}):
-            return ("ERR", "layer." + prop)
+        if v == 0:
+            return ("ERR", "layer." + prop + ": the layer's own value cannot be cleared")
+        if prop not in self.st["ov"].get((v, ln), {}):
+            return ("ERR", "layer." + prop + ": there is no override to clear")
         n = copy.deepcopy(self.st)
         del n["ov"][(v, ln)][prop]
         if not n["ov"][(v, ln)]:
@@ -252,8 +298,6 @@ class VL:
         self.reset()
         bad = 0
         for line in split_lines(text):
-            if not line:
-                continue
             f = line.split("\t")
             ok = False
             if f[0] == "L" and len(f) == 2 + len(PROP_ORDER):
@@ -269,14 +313,16 @@ class VL:
                 if ok:
                     self.st["layers"][c] = vals
             elif f[0] == "V" and len(f) == 2:
-                v = self.vpid(f[1])
+                c = canon_whole(f[1], 1, 9999)
+                v = None if c is None else int(c)
                 ok = v is not None and str(v) == f[1] and v not in self.st["vps"]
                 if ok:
                     self.st["vps"].add(v)
             elif f[0] == "O" and len(f) == 5:
-                v = self.vpid(f[1])
+                c = canon_whole(f[1], 1, 9999)
+                v = None if c is None else int(c)
                 ln = self.find_layer(f[2])
-                ok = f[3] in PROPS and v is not None and v > 0 and v in self.st["vps"] and ln == f[2]
+                ok = f[3] in PROPS and v is not None and v in self.st["vps"] and ln == f[2]
                 if ok:
                     cv = canon_prop(f[3], f[4])
                     ok = cv is not None and cv == f[4]
@@ -347,30 +393,33 @@ class LY:
         return -1
 
     def name_free(self, name, own):
+        """(canonical, None) or (None, message)"""
         c, why = canon_name(name)
         if c is None:
-            return None
+            return None, "layout: " + NAME_MSG[why]
         if lc(c) == "model":
-            return None
+            return None, "layout: the name Model is kept for the first layout"
         for n in self.st[0]:
             if lc(n) == lc(c) and n != own:
-                return None
-        return c
+                return None, "layout: the name " + c + " is already used"
+        return c, None
 
     def add(self, name):
-        c = self.name_free(name, "")
+        c, err = self.name_free(name, "")
         if c is None:
-            return ("ERR", "layout")
+            return ("ERR", err)
         self.commit((self.st[0] + [c], self.st[1]))
         return ("OK", None)
 
     def rename(self, name, to):
         at = self.index(name)
-        if at < 0 or at == 0:
-            return ("ERR", "layout")
-        c = self.name_free(to, self.st[0][at])
+        if at < 0:
+            return ("ERR", "layout: " + strip_blanks(name) + " does not exist")
+        if at == 0:
+            return ("ERR", "layout: Model cannot be renamed")
+        c, err = self.name_free(to, self.st[0][at])
         if c is None:
-            return ("ERR", "layout")
+            return ("ERR", err)
         names = list(self.st[0])
         names[at] = c
         self.commit((names, self.st[1]))
@@ -378,8 +427,10 @@ class LY:
 
     def remove(self, name):
         at = self.index(name)
-        if at <= 0:
-            return ("ERR", "layout")
+        if at < 0:
+            return ("ERR", "layout: " + strip_blanks(name) + " does not exist")
+        if at == 0:
+            return ("ERR", "layout: Model cannot be removed")
         names = list(self.st[0])
         del names[at]
         cur = self.st[1]
@@ -392,12 +443,14 @@ class LY:
 
     def move(self, name, pos):
         at = self.index(name)
-        if at <= 0:
-            return ("ERR", "layout")
+        if at < 0:
+            return ("ERR", "layout: " + strip_blanks(name) + " does not exist")
+        if at == 0:
+            return ("ERR", "layout: Model cannot be moved")
         n = len(self.st[0])
         p = canon_whole(pos, 1, n - 1)
         if p is None:
-            return ("ERR", "layout.position")
+            return ("ERR", err_whole(pos, "layout.position"))
         names = list(self.st[0])
         curname = names[self.st[1]]
         moved = names.pop(at)
@@ -410,7 +463,7 @@ class LY:
             return ("OK", self.st[0][self.st[1]])
         at = self.index(name)
         if at < 0:
-            return ("ERR", "layout.current_tab")
+            return ("ERR", "layout.current_tab: " + strip_blanks(name) + " does not exist")
         self.commit((self.st[0], at))
         return ("OK", None)
 
@@ -485,6 +538,16 @@ def canon_scale(raw):
     return a + ":" + b, float(a) / float(b)
 
 
+def err_scale(raw):
+    t = strip_blanks(raw)
+    if ":" not in t:
+        return err_real(t, "viewport.scale")
+    a_txt, b_txt = t.split(":", 1)
+    if canon_real(a_txt, 0, 1000000, True) is None:
+        return err_real(a_txt, "viewport.scale")
+    return err_real(b_txt, "viewport.scale")
+
+
 class PV:
     def __init__(self):
         self.reset()
@@ -501,77 +564,81 @@ class PV:
         self.st = n
 
     def idx(self, text):
+        """(index, None) or (-1, message)"""
         c = canon_whole(text, 1, 1000000)
         if c is None:
-            return -1
+            return -1, err_whole(text, "viewport")
         for i, it in enumerate(self.st[0]):
             if it["id"] == int(c):
-                return i
-        return -1
+                return i, None
+        return -1, "viewport: number %s does not exist" % c
 
     def add(self, cx, cy, w, h):
         a = canon_real(cx, -1000000, 1000000, False)
         b = canon_real(cy, -1000000, 1000000, False)
         c = canon_real(w, 0, 1000000, True)
         d = canon_real(h, 0, 1000000, True)
-        if None in (a, b, c, d):
-            return ("ERR", "viewport")
+        for val, t, key in ((a, cx, "viewport.center"), (b, cy, "viewport.center"), (c, w, "viewport.size"), (d, h, "viewport.size")):
+            if val is None:
+                return ("ERR", err_real(t, key))
         nid = self.st[1] + 1
         it = {"id": nid, "cx": a, "cy": b, "w": c, "h": d, "scale": "1:1", "mx": "0", "my": "0", "locked": False}
         self.commit((self.st[0] + [it], nid))
         return ("OK", str(nid))
 
     def remove(self, t):
-        i = self.idx(t)
+        i, e = self.idx(t)
         if i < 0:
-            return ("ERR", "viewport")
+            return ("ERR", e)
         items = list(self.st[0])
         del items[i]
         self.commit((items, self.st[1]))
         return ("OK", None)
 
     def set_scale(self, t, text):
-        i = self.idx(t)
+        i, e = self.idx(t)
         if i < 0:
-            return ("ERR", "viewport")
+            return ("ERR", e)
         if self.st[0][i]["locked"]:
-            return ("ERR", "locked")
+            return ("ERR", "viewport.scale: the viewport is locked")
         cs = canon_scale(text)
         if cs is None:
-            return ("ERR", "viewport.scale")
+            return ("ERR", err_scale(text))
         items = copy.deepcopy(self.st[0])
         items[i]["scale"] = cs[0]
         self.commit((items, self.st[1]))
         return ("OK", None)
 
     def set_view(self, t, x, y):
-        i = self.idx(t)
+        i, e = self.idx(t)
         if i < 0:
-            return ("ERR", "viewport")
+            return ("ERR", e)
         if self.st[0][i]["locked"]:
-            return ("ERR", "locked")
+            return ("ERR", "viewport.view: the viewport is locked")
         a = canon_real(x, -1000000, 1000000, False)
         b = canon_real(y, -1000000, 1000000, False)
-        if a is None or b is None:
-            return ("ERR", "viewport.view")
+        if a is None:
+            return ("ERR", err_real(x, "viewport.view"))
+        if b is None:
+            return ("ERR", err_real(y, "viewport.view"))
         items = copy.deepcopy(self.st[0])
         items[i]["mx"], items[i]["my"] = a, b
         self.commit((items, self.st[1]))
         return ("OK", None)
 
     def lock(self, t, flag):
-        i = self.idx(t)
+        i, e = self.idx(t)
         if i < 0:
-            return ("ERR", "viewport")
+            return ("ERR", e)
         items = copy.deepcopy(self.st[0])
         items[i]["locked"] = flag == "1"
         self.commit((items, self.st[1]))
         return ("OK", None)
 
     def tosheet(self, t, x, y):
-        i = self.idx(t)
+        i, e = self.idx(t)
         if i < 0:
-            return ("ERR", "viewport")
+            return ("ERR", e)
         it = self.st[0][i]
         k = canon_scale(it["scale"])[1]
         px = float(it["cx"]) + (float(x) - float(it["mx"])) * k
@@ -579,9 +646,9 @@ class PV:
         return ("OK", g10(px) + "," + g10(py))
 
     def contains(self, t, x, y):
-        i = self.idx(t)
+        i, e = self.idx(t)
         if i < 0:
-            return ("ERR", "viewport")
+            return ("ERR", e)
         it = self.st[0][i]
         hw, hh = float(it["w"]) / 2, float(it["h"]) / 2
         cx, cy = float(it["cx"]), float(it["cy"])
@@ -592,9 +659,9 @@ class PV:
         return ("OK", ",".join(str(it["id"]) for it in self.st[0]))
 
     def info(self, t):
-        i = self.idx(t)
+        i, e = self.idx(t)
         if i < 0:
-            return ("ERR", "viewport")
+            return ("ERR", e)
         it = self.st[0][i]
         return ("OK", ",".join([it["cx"], it["cy"], it["w"], it["h"], it["scale"], it["mx"], it["my"], "1" if it["locked"] else "0"]))
 
@@ -609,8 +676,6 @@ class PV:
         bad = 0
         items, nxt = [], 0
         for line in split_lines(text):
-            if not line:
-                continue
             f = line.split("\t")
             ok = False
             if f[0] == "next" and len(f) == 2:
@@ -781,6 +846,9 @@ def scen_vlayer(row, prop):
     s.do("vl.get", "0", "0", "nosuch")
     s.do("vl.get", "0", "0", prop + "x")
     s.do("vl.get", "0", "0", prop[:-1])
+    s.do("vl.has", "0", "0", "nosuch")
+    s.do("vl.has", "0", "0", prop + "x")
+    s.do("vl.clear", "1", "0", "nosuch")
     out.append(s)
     # c2 accepted offers as overrides and as layer values
     for i, t in enumerate(acc):
@@ -806,6 +874,22 @@ def scen_vlayer(row, prop):
         if prop == "transparency":
             s.do("vl.opacity", "2", "Walls")
             s.do("vl.opacity", "0", "0")
+        out.append(s)
+    for i in range(3):
+        s = fresh("c2", "override in viewport 1 with offer %d" % i)
+        s.do("vl.addlayer", "Walls")
+        s.do("vl.addvp", "1")
+        s.do("vl.addvp", "2")
+        s.do("vl.set", "1", "Walls", prop, acc[i])
+        s.do("vl.has", "1", "Walls", prop)
+        s.do("vl.has", "2", "Walls", prop)
+        s.do("vl.has", "0", "Walls", prop)
+        s.do("vl.get", "1", "Walls", prop)
+        s.do("vl.get", "2", "Walls", prop)
+        s.do("vl.clear", "1", "Walls", prop)
+        s.do("vl.has", "1", "Walls", prop)
+        s.do("vl.clear", "1", "Walls", prop)
+        s.do("vl.clear", "0", "Walls", prop)
         out.append(s)
     # c3 refusals change nothing
     for pre in (False, True):
@@ -943,7 +1027,14 @@ def scen_vlayer(row, prop):
         "V\t2\n" + ov("2", "0", acc[1]) + ov("2", "0", acc[2]), "V\t2\r\n" + ov("2", "0", acc[1]).replace("\n", "\r\n"), "\n\nV\t2\n\n",
         "V\t2\n" + ov("0", "0", acc[1]),
         "L\t%s\t%s\n" % ("x" * 256, "\t".join(PROPS[p][1] for p in PROP_ORDER)),
+        "x", "V\t2\nx", "V\t2\n\nV\t3\n", "\n", "V\t2\nQ\t2\t0\t%s\t%s\n" % (prop, acc[1]), "V\t2\nO\t2\t0\t%s\n" % prop, "V\t2\nV\t3\nO\t3\t0\t%s\t%s\nV\t4\n" % (prop, acc[2]),
+        "V\t9999\nV\t10000\n",
     ]
+    for i_, p_ in enumerate(PROP_ORDER):
+        for variant in (" " + OFFERS[p_][0][1] + " ", OFFERS[p_][1][0]):
+            vals = [PROPS[q][1] for q in PROP_ORDER]
+            vals[i_] = variant
+            texts.append("L\tWalls\t" + "\t".join(vals) + "\n")
     for i, t in enumerate(texts):
         s = fresh("c6", "load text %d" % i)
         s.do("vl.addlayer", "Old")
@@ -1570,7 +1661,7 @@ def scen_pvobj(row):
     out.append(s)
     s = Scn(row, "e3", "unknown numbers")
     s.do("pv.add", "0", "0", "10", "10")
-    for t in ["0", "2", "-1", "x", "", "1.5", " 1 ", "+1", "01", "1000001", "1e0"]:
+    for t in ["0", "2", "-1", "x", "", "1.5", " 1 ", "+1", "01", "1000001", "1e0", "1000000", "999999"]:
         s.do("pv.remove", t)
         s.do("pv.scale", t, "1:2")
         s.do("pv.view", t, "0", "0")
@@ -1633,7 +1724,13 @@ def scen_pvobj(row):
              hdr("1") + P("1", "0", "0", "10", "10", "1:1", "0", "0", "2"), hdr("1") + P("0", "0", "0", "10", "10", "1:1", "0", "0", "0"), hdr("x"), hdr("1000001"), "junk\n",
              hdr("1") + "P\t1\t0\t0\t10\t10\n", hdr("1") + P("1", "2000000", "0", "10", "10", "1:1", "0", "0", "0"), hdr("1") + P("1", "0", "0", "10", "10", "7", "0", "0", "0"),
              hdr("1") + P("1", "0", "0", "10", "10", "1:1", "0", "1e7", "0"), hdr("5") + P("5", "1", "2", "3", "4", "2:3", "5", "6", "1"), hdr("1") + good.replace("\n", "\r\n"), "\n\n" + hdr("1") + "\n" + good + "\n",
-             hdr("4") + P("1", "0", "0", "10", "10", "1:1", "0", "0", "0") + P("3", "1", "1", "5", "5", "1:1", "0", "0", "0")]
+             hdr("4") + P("1", "0", "0", "10", "10", "1:1", "0", "0", "0") + P("3", "1", "1", "5", "5", "1:1", "0", "0", "0"),
+             hdr("1000000") + P("1000000", "-1000000", "1000000", "1000000", "1000000", "1:1", "-1000000", "1000000", "1"), hdr("1000001"), hdr("1000000") + P("1000001", "0", "0", "1", "1", "1:1", "0", "0", "0"),
+             hdr("1") + P("1", "-1000001", "0", "1", "1", "1:1", "0", "0", "0"), hdr("1") + P("1", "0", "1000001", "1", "1", "1:1", "0", "0", "0"), hdr("1") + P("1", "0", "0", "1000001", "1", "1:1", "0", "0", "0"),
+             hdr("1") + P("1", "0", "0", "1", "1000001", "1:1", "0", "0", "0"), hdr("1") + P("1", "0", "0", "1", "1", "1:1", "-1000001", "0", "0"), hdr("1") + P("1", "0", "0", "1", "1", "1:1", "0", "1000001", "0"),
+             hdr("1") + P("1", "0", "0", "1", "1", "1:1", "1000000", "-1000000", "0"), hdr("1") + P("1", "1000000", "-1000000", "1", "1", "1:1", "0", "0", "0"), "P\t1\n", "x", hdr("1") + "x", hdr("1") + "\n" + good, "next\t1\t2\n",
+             "Q\t1\t0\t0\t10\t10\t1:1\t0\t0\t0\n", hdr("1") + "P\t1\t0\t0\t10\t10\t1:1\t0\t0\t0\t1\n", hdr("01"), hdr(" 1 "), hdr("1") + P("01", "0", "0", "1", "1", "1:1", "0", "0", "0"),
+             hdr("1") + P("1", "0", "0", "1", "1", "1:1", "0", "0", "1") + hdr("2")]
     for i, t in enumerate(loads):
         s = Scn(row, "e5", "load text %d" % i)
         s.do("pv.add", "0", "0", "1", "1")
