@@ -1,0 +1,58 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/autocad_options_settings_censusonehundredfourteen.h",
+"line": 50,
+"original": "ms::MkChoice(\"fields.update_event\", {\"open\", \"save\", \"plot\", \"all\"}, \"save\"),",
+"mutated": "ms::MkChoice(\"fields.update_event\", {\"open\", \"save\", \"plot\", \"all\"}, \"open\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/autocad_options_settings_censusonehundredfourteen.h",
+"line": 50,
+"original": "ms::MkChoice(\"fields.update_event\", {\"open\", \"save\", \"plot\", \"all\"}, \"save\"),",
+"mutated": "ms::MkChoice(\"fields.update_eventx\", {\"open\", \"save\", \"plot\", \"all\"}, \"save\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/autocad_options_settings_censusonehundredfourteen.h",
+"line": 50,
+"original": "ms::MkChoice(\"fields.update_event\", {\"open\", \"save\", \"plot\", \"all\"}, \"save\"),",
+"mutated": "ms::MkChoice(\"fields.update_event\", {\"openz\", \"save\", \"plot\", \"all\"}, \"save\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/autocad_options_settings_censusonehundredfourteen.h",
+"line": 50,
+"original": "ms::MkChoice(\"fields.update_event\", {\"open\", \"save\", \"plot\", \"all\"}, \"save\"),",
+"mutated": "ms::MkChoice(\"fields.update_event\", {\"open\", \"save\", \"plot\"}, \"save\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/autocad_options_settings_censusonehundredfourteen.h",
+"line": 50,
+"original": "ms::MkChoice(\"fields.update_event\", {\"open\", \"save\", \"plot\", \"all\"}, \"save\"),",
+"mutated": "ms::MkChoice(\"fields.update_event\", {\"open\", \"save\", \"plot\", \"all\", \"zz\"}, \"save\"),",
+"status": "killed",
+"round": "word added"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/autocad_options_settings_censusonehundredfourteen.h",
+"line": 138,
+"original": "values_[sp->key] = canon;",
+"mutated": "if (values_[sp->key] == sp->def) values_[sp->key] = canon;",
+"status": "killed",
+"round": "load first valid line wins"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/autocad_options_settings_censusonehundredfourteen.h",
+"line": 138,
+"original": "values_[sp->key] = canon;",
+"mutated": "if (canon != sp->def) values_[sp->key] = canon;",
+"status": "killed",
+"round": "load skips a line equal to the default"
+}
+]

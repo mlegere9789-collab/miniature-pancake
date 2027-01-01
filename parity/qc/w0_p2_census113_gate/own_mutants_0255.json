@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/modifier_constraint_params_census113.h",
+"line": 38,
+"original": "MkChoice(\"gpmod.texture.mapping\", {\"stroke\", \"fill\", \"stroke_and_fill\"}, \"stroke\"),",
+"mutated": "MkChoice(\"gpmod.texture.mapping\", {\"stroke\", \"fill\", \"stroke_and_fill\"}, \"fill\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/modifier_constraint_params_census113.h",
+"line": 38,
+"original": "MkChoice(\"gpmod.texture.mapping\", {\"stroke\", \"fill\", \"stroke_and_fill\"}, \"stroke\"),",
+"mutated": "MkChoice(\"gpmod.texture.mappingx\", {\"stroke\", \"fill\", \"stroke_and_fill\"}, \"stroke\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/modifier_constraint_params_census113.h",
+"line": 38,
+"original": "MkChoice(\"gpmod.texture.mapping\", {\"stroke\", \"fill\", \"stroke_and_fill\"}, \"stroke\"),",
+"mutated": "MkChoice(\"gpmod.texture.mapping\", {\"strokez\", \"fill\", \"stroke_and_fill\"}, \"stroke\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/modifier_constraint_params_census113.h",
+"line": 38,
+"original": "MkChoice(\"gpmod.texture.mapping\", {\"stroke\", \"fill\", \"stroke_and_fill\"}, \"stroke\"),",
+"mutated": "MkChoice(\"gpmod.texture.mapping\", {\"stroke\", \"fill\"}, \"stroke\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/modifier_constraint_params_census113.h",
+"line": 38,
+"original": "MkChoice(\"gpmod.texture.mapping\", {\"stroke\", \"fill\", \"stroke_and_fill\"}, \"stroke\"),",
+"mutated": "MkChoice(\"gpmod.texture.mapping\", {\"stroke\", \"fill\", \"stroke_and_fill\", \"zz\"}, \"stroke\"),",
+"status": "killed",
+"round": "word added"
+}
+]

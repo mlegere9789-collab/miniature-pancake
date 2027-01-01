@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/modifier_constraint_params_census113.h",
+"line": 64,
+"original": "MkSwitch(\"linestyle.alpha_modifier.invert\", false),",
+"mutated": "MkSwitch(\"linestyle.alpha_modifier.invert\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/modifier_constraint_params_census113.h",
+"line": 64,
+"original": "MkSwitch(\"linestyle.alpha_modifier.invert\", false),",
+"mutated": "MkSwitch(\"linestyle.alpha_modifier.invertx\", false),",
+"status": "killed",
+"round": "key renamed"
+}
+]

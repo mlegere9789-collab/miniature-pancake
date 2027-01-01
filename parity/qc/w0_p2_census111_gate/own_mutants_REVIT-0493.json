@@ -1,0 +1,66 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/schedule_tag_settings_censusonehundredeleven.h",
+"line": 66,
+"original": "ms::MkWhole(\"mass_properties.volume_decimals\", 3, 0, 6),",
+"mutated": "ms::MkWhole(\"mass_properties.volume_decimals\", 4, 0, 6),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/schedule_tag_settings_censusonehundredeleven.h",
+"line": 66,
+"original": "ms::MkWhole(\"mass_properties.volume_decimals\", 3, 0, 6),",
+"mutated": "ms::MkWhole(\"mass_properties.volume_decimalsx\", 3, 0, 6),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/schedule_tag_settings_censusonehundredeleven.h",
+"line": 66,
+"original": "ms::MkWhole(\"mass_properties.volume_decimals\", 3, 0, 6),",
+"mutated": "ms::MkWhole(\"mass_properties.volume_decimals\", 3, 1, 6),",
+"status": "killed",
+"round": "lower bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/schedule_tag_settings_censusonehundredeleven.h",
+"line": 66,
+"original": "ms::MkWhole(\"mass_properties.volume_decimals\", 3, 0, 6),",
+"mutated": "ms::MkWhole(\"mass_properties.volume_decimals\", 3, -1, 6),",
+"status": "killed",
+"round": "lower bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/schedule_tag_settings_censusonehundredeleven.h",
+"line": 66,
+"original": "ms::MkWhole(\"mass_properties.volume_decimals\", 3, 0, 6),",
+"mutated": "ms::MkWhole(\"mass_properties.volume_decimals\", 3, 0, 7),",
+"status": "killed",
+"round": "upper bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/schedule_tag_settings_censusonehundredeleven.h",
+"line": 66,
+"original": "ms::MkWhole(\"mass_properties.volume_decimals\", 3, 0, 6),",
+"mutated": "ms::MkWhole(\"mass_properties.volume_decimals\", 3, 0, 5),",
+"status": "killed",
+"round": "upper bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/schedule_tag_settings_censusonehundredeleven.h",
+"line": 164,
+"original": "values_[sp->key] = canon;",
+"mutated": "if (values_[sp->key] == sp->def) values_[sp->key] = canon;",
+"status": "killed",
+"round": "load first valid line wins"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/schedule_tag_settings_censusonehundredeleven.h",
+"line": 164,
+"original": "values_[sp->key] = canon;",
+"mutated": "if (canon != sp->def) values_[sp->key] = canon;",
+"status": "killed",
+"round": "load skips a line equal to the default"
+}
+]
