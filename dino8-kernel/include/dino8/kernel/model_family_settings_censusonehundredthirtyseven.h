@@ -2,7 +2,7 @@
 
 // Typed settings of sixty feature rows of a modelling, drawing and building program family (viewport display switches, copy and snap
 // switches, overlay opacities, sizes, word lists, colours and a name), each with the one typed parameter its row text allows
-// (header only, namespace dino8::kernel::modelfamilysettings). The setting kinds, their text rules (Spec, Canonical) come from
+// (header only, namespace dino8::kernel::modelfamilysettingscensusonehundredthirtyseven). The setting kinds, their text rules (Spec, Canonical) come from
 // model_settings_table.h; this file declares the settings registry and a Model over it that behaves the same way: Set takes the text a person
 // types, checks it against the setting's declared rules, stores the canonical spelling and refuses anything else with a message that
 // names the setting, leaving the stored value as it was; every change that alters a value is journaled for Undo and Redo; Save writes one
@@ -17,7 +17,7 @@
 
 #include "dino8/kernel/model_settings_table.h"
 
-namespace dino8::kernel::modelfamilysettings {
+namespace dino8::kernel::modelfamilysettingscensusonehundredthirtyseven {
 
 namespace ms = dino8::kernel::modelsettings;
 
@@ -186,4 +186,4 @@ class Model {
   size_t cursor_ = 0;
 };
 
-}  // namespace dino8::kernel::modelfamilysettings
+}  // namespace dino8::kernel::modelfamilysettingscensusonehundredthirtyseven
