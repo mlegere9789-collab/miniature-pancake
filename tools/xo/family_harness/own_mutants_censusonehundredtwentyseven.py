@@ -22,7 +22,7 @@ MUTANTS = [
     ("D8-GH-HONEYBEE-5396", "resistances.size() != capacities.size()", "resistances.size() < capacities.size()", "length check refuses only fewer resistances"),
     ("D8-GH-HONEYBEE-5396", "resistances.size() != capacities.size()", "resistances.size() > capacities.size()", "length check refuses only more resistances"),
     ("D8-GH-HONEYBEE-5330", "lux_by_sensor.size() != sensor_area.size()", "lux_by_sensor.size() > sensor_area.size()", "row/area check refuses only more rows"),
-    ("D8-GH-HONEYBEE-5330", "lux_by_sensor.size() != sensor_area.size()", "lux_by_sensor.size() < sensor_area.size()", "row/area check refuses only more areas"),
+    ("D8-GH-HONEYBEE-5330", "lux_by_sensor.size() != sensor_area.size()", "lux_by_sensor.size() < sensor_area.size()", "row/area check refuses only more areas", True),
     ("D8-GH-HONEYBEE-5330", "lux_by_sensor[i].size() != hours", "lux_by_sensor[i].size() < hours", "row length check refuses only shorter rows"),
     ("D8-GH-HONEYBEE-5330", "lux_by_sensor[i].size() != hours", "lux_by_sensor[i].size() > hours", "row length check refuses only longer rows"),
     ("D8-GH-HONEYBEE-5330", "static_cast<double>(count) >= min_hour_share * static_cast<double>(hours)", "static_cast<double>(count) >= min_hour_share * static_cast<double>(hours) - 1e-9", "share comparison with a downward epsilon"),
@@ -40,6 +40,32 @@ def run(cmd, **kw):
     return subprocess.run(cmd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, universal_newlines=True, **kw)
 
 
+ASAN_MAIN = """#include <vector>
+#include "dino8/kernel/gh_censusonehundredtwentyseven.h"
+int main() {
+  std::vector<std::vector<double>> rows = {{400.0, 400.0}, {400.0, 400.0}};
+  std::vector<double> area = {1.0};
+  double v = -1.0;
+  return dino8::kernel::gh_censusonehundredtwentyseven::SpatialDaylightAutonomy(rows, area, 300.0, 0.5, v) ? 0 : 3;
+}
+"""
+
+
+def asan_aborts(wt):
+    """compile the (mutated) implementation with the small ASan program, true when the program is aborted by the sanitizer"""
+    import tempfile
+    tmp = tempfile.mkdtemp()
+    src = os.path.join(tmp, "m.cpp")
+    open(src, "w").write(ASAN_MAIN)
+    exe = os.path.join(tmp, "m")
+    c = run(["c++", "-std=c++17", "-g", "-fsanitize=address", "-I", os.path.join(wt, "dino8-kernel", "include"), src, os.path.join(wt, CPP), "-o", exe])
+    if c.returncode != 0:
+        print(c.stdout[-800:])
+        return False
+    r = run([exe])
+    return r.returncode != 0 and "AddressSanitizer" in r.stdout
+
+
 def main():
     wt, build, out = os.path.abspath(sys.argv[1]), os.path.abspath(sys.argv[2]), os.path.abspath(sys.argv[3])
     os.makedirs(out, exist_ok=True)
@@ -47,7 +73,7 @@ def main():
     orig = open(path, encoding="utf-8").read()
     per_row = {}
     try:
-        for rid, a, b, what in MUTANTS:
+        for rid, a, b, what, *ub in MUTANTS:
             assert orig.count(a) == 1, (a, orig.count(a))
             line = orig[:orig.index(a)].count("\n") + 1
             open(path, "w", encoding="utf-8", newline="\n").write(orig.replace(a, b))
@@ -57,6 +83,11 @@ def main():
                 t = run([os.path.join(build, "tests", "dino8_kernel_tests")], env=dict(os.environ, DINO8_TEST_FILTER="FamCensusOneHundredTwentySeven"))
                 failed = [l for l in t.stdout.split("\n") if l.startswith("FAILED:") and rid in l]
                 status = "killed" if failed else "survived"
+                if status == "survived" and ub:
+                    # the mutant reads past the end of a vector: run the same input as the test case (two sensor rows, one area) under AddressSanitizer
+                    status = "killed" if asan_aborts(wt) else "survived"
+                    if status == "killed":
+                        status = "killed (address sanitizer abort on the test input: two sensor rows, one area)"
             per_row.setdefault(rid, []).append({"file": CPP, "line": line, "original": a, "mutated": b, "status": status, "round": what})
             print(rid, what, status, flush=True)
     finally:
