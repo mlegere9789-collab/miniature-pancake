@@ -184,7 +184,7 @@ bool LocalToLonLat(double x_m, double y_m, double anchor_lon_deg, double anchor_
 }
 
 bool LonLatToLocal(double lon_deg, double lat_deg, double anchor_lon_deg, double anchor_lat_deg, double& x_m, double& y_m) {
-  if (!In(lon_deg, -180.0, 180.0) || !Fin(lat_deg) || !In(anchor_lon_deg, -180.0, 180.0) || !In(anchor_lat_deg, -80.0, 80.0)) return false;
+  if (!In(lon_deg, -180.0, 180.0) || !In(anchor_lon_deg, -180.0, 180.0) || !In(anchor_lat_deg, -80.0, 80.0)) return false;
   double m, n, c;
   LocalRadii(anchor_lat_deg, m, n, c);
   const double x = Rad(lon_deg - anchor_lon_deg) * n * c;
@@ -263,7 +263,7 @@ bool WindowCentred(double wall_w, double wall_h, double ratio, Window& out) {
 }
 
 bool WindowBand(double wall_w, double wall_h, double ratio, double sill, double window_h, Window& out) {
-  if (!Pos(wall_w, 1e4) || !Pos(wall_h, 1e4) || !Pos(ratio, 0.95) || !In(sill, 0.0, 1e4) || !Pos(window_h, 1e4)) return false;
+  if (!Pos(wall_w, 1e4) || !Pos(wall_h, 1e4) || !Pos(ratio, 0.95) || !In(sill, 0.0, wall_h) || !Pos(window_h, wall_h)) return false;
   if (sill + window_h > wall_h) return false;
   const double ww = ratio * wall_w * wall_h / window_h;
   if (ww > wall_w) return false;
@@ -294,9 +294,7 @@ bool SpaceOf(const std::vector<std::pair<double, double>>& p, double height, Spa
   if (n < 3 || !Pos(height, 1e4)) return false;
   for (const auto& c : p)
     if (!In(c.first, -1e6, 1e6) || !In(c.second, -1e6, 1e6)) return false;
-  for (size_t i = 0; i < n; ++i)
-    if (p[i] == p[(i + 1) % n]) return false;
-  // edges that do not share a corner must not touch (this also refuses an edge folded back on its neighbour)
+  // edges that do not share a corner must not touch (this also refuses a repeated corner and an edge folded back on its neighbour)
   for (size_t i = 0; i < n; ++i) {
     for (size_t j = i + 2; j < n; ++j) {
       if (i == 0 && j == n - 1) continue;
@@ -308,7 +306,8 @@ bool SpaceOf(const std::vector<std::pair<double, double>>& p, double height, Spa
   for (size_t i = 0; i < n; ++i) {
     const auto& a = p[i];
     const auto& b = p[(i + 1) % n];
-    twice += a.first * b.second - b.first * a.second;
+    // measured from the first corner, so that a small space far from the origin does not lose its digits
+    twice += (a.first - p[0].first) * (b.second - p[0].second) - (b.first - p[0].first) * (a.second - p[0].second);
     per += std::hypot(b.first - a.first, b.second - a.second);
   }
   const double area = std::fabs(twice) / 2.0;

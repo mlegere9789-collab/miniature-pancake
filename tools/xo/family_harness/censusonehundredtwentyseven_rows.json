@@ -187,7 +187,7 @@
     "text": "offsets and anchors outside the limits, results outside the globe and non-finite inputs are refused, limits accepted"
    }
   ],
-  "corpus": "map conversion anchors: 98 cases in k_lonlat, 81 cases in k_local",
+  "corpus": "map conversion anchors: 98 cases in k_lonlat, 83 cases in k_local",
   "id": "D8-GH-HERON-7610",
   "notes": "P2 census127 2026-12-31: narrowed to the clauses c1: east and north offsets to longitude and latitude; c2: longitude and latitude to east and north offsets; c3: the two conversions undo each other; c4: offsets and anchors outside the limits, results outside the globe and non-finite inputs are refused, limits accepted; independent Python oracle in tools/xo/family_harness/gen_censusonehundredtwentyseven.py; remainder row D8-GH-SPLITB-9466.",
   "op": "LocalToLonLat and LonLatToLocal",
@@ -327,7 +327,7 @@
     "text": "band window that does not fit is refused, fit edges accepted"
    }
   ],
-  "corpus": "window cases: 30 cases in k_wcentre, 26 cases in k_wband",
+  "corpus": "window cases: 30 cases in k_wcentre, 32 cases in k_wband",
   "id": "D8-GH-HONEYBEE-5305",
   "notes": "P2 census127 2026-12-31: narrowed to the clauses c1: centred window size and position; c2: area share equals the ratio over a ratio grid; c3: wall and ratio limits and non-finite inputs are refused; c4: band window width and position from a given height and sill; c5: band window that does not fit is refused, fit edges accepted; independent Python oracle in tools/xo/family_harness/gen_censusonehundredtwentyseven.py; remainder row D8-GH-SPLITB-9470.",
   "op": "WindowCentred and WindowBand",
@@ -360,7 +360,7 @@
     "text": "coordinate and height limits"
    }
   ],
-  "corpus": "space boundaries: 206 cases in k_space",
+  "corpus": "space boundaries: 628 cases in k_space",
   "id": "D8-GH-VISARQ-8209",
   "notes": "P2 census127 2026-12-31: narrowed to the clauses c1: area, perimeter and volume of simple boundaries; c2: the result does not depend on the direction or the starting corner; c3: crossing, touching, repeated, folded, degenerate and non-finite boundaries and bad heights are refused; c4: coordinate and height limits; independent Python oracle in tools/xo/family_harness/gen_censusonehundredtwentyseven.py; remainder row D8-GH-SPLITB-9471.",
   "op": "SpaceOf",

@@ -329,6 +329,8 @@ for lab, a_ in [("longitude just above 180", S(180.01, 0.0, 180.0, 0.0)), ("long
                 ("anchor latitude below -80", S(0.0, 0.0, 0.0, -81.0)), ("anchor longitude below -180", S(0.0, 0.0, -181.0, 0.0)), ("latitude infinite", S(0.0, INF, 0.0, 0.0))]:
     case("k_local", lab, "c4", a_, refuse=True)
 r = tolocal(0.8, 0.0, 0.0, 0.0)
+case("k_local", "anchor longitude just above 180 with an inside longitude", "c4", S(180.0, 0.0, 180.5, 0.0), refuse=True)
+case("k_local", "anchor longitude just below -180 with an inside longitude", "c4", S(-180.0, 0.0, -180.5, 0.0), refuse=True)
 case("k_local", "longitude exactly 180", "c4", S(180.0, 0.0, 180.0, 0.0), want=S(0.0, 0.0), tol=1e-7)
 case("k_local", "longitude exactly -180", "c4", S(-180.0, 0.0, -180.0, 0.0), want=S(0.0, 0.0), tol=1e-7)
 case("k_local", "anchor latitude exactly 80", "c4", S(0.0, 80.0, 0.0, 80.0), want=S(0.0, 0.0), tol=1e-7)
@@ -455,6 +457,12 @@ for lab, a_ in [("sill plus height above the wall", S(10.0, 3.0, 0.3, 2.0, 1.01)
                 ("height above 10000", S(10.0, 3.0, 0.3, 0.0, 10000.5)), ("wall width zero", S(0.0, 3.0, 0.3, 0.0, 1.0)), ("wall height zero", S(10.0, 0.0, 0.3, 0.0, 1.0)),
                 ("wall width negative", S(-10.0, 3.0, 0.3, 0.0, 1.0)), ("wall height negative", S(10.0, -3.0, 0.3, 0.0, 1.0)), ("ratio negative", S(10.0, 3.0, -0.3, 0.0, 1.0))]:
     case("k_wband", lab, "c5", a_, refuse=True)
+case("k_wband", "wall wider than 10000 is refused", "c5", S(10000.5, 3.0, 0.3, 0.0, 1.0), refuse=True)
+case("k_wband", "wall taller than 10000 is refused", "c5", S(100.0, 10000.5, 0.1, 0.0, 3000.0), refuse=True)
+case("k_wband", "wall exactly 10000 wide", "c5", S(10000.0, 3.0, 0.3, 0.0, 1.0), want=S(*wb(10000, 3, 0.3, 0.0, 1.0)), tol=-1e-12)
+case("k_wband", "wall exactly 10000 tall", "c5", S(100.0, 10000.0, 0.1, 0.0, 3000.0), want=S(*wb(100, 10000, 0.1, 0.0, 3000.0)), tol=-1e-12)
+case("k_wband", "window height exactly the wall height", "c5", S(10.0, 3.0, 0.3, 0.0, 3.0), want=S(*wb(10, 3, 0.3, 0.0, 3.0)), tol=-1e-12)
+case("k_wband", "sill exactly the wall height is refused", "c5", S(10.0, 3.0, 0.3, 3.0, 0.5), refuse=True)
 case("k_wband", "sill plus height exactly the wall height", "c5", S(10.0, 3.0, 0.3, 2.0, 1.0), want=S(*wb(10, 3, 0.3, 2.0, 1.0)), tol=-1e-12)
 case("k_wband", "band exactly as wide as the wall", "c5", S(10.0, 3.0, 0.5, 0.0, 1.5), want=S(*wb(10, 3, 0.5, 0.0, 1.5)), tol=-1e-12)
 case("k_wband", "band just narrower than the wall", "c5", S(10.0, 3.0, 0.5, 0.0, 1.6), want=S(*wb(10, 3, 0.5, 0.0, 1.6)), tol=-1e-12)
@@ -486,6 +494,7 @@ def seg_touch(a, b_, c, d_):
 
 
 def space(pts, h):
+    pts = [(F(x), F(y)) for x, y in pts]  # the doubles as exact rationals
     n = len(pts)
     if n < 3 or h <= 0 or h > 10000 or any(abs(c_) > 1e6 for pt in pts for c_ in pt):
         return None
@@ -504,11 +513,11 @@ def space(pts, h):
                 continue
             if seg_touch(pts[i], pts[(i + 1) % n], pts[j], pts[(j + 1) % n]):
                 return None
-    twice = sum(F(pts[i][0]) * pts[(i + 1) % n][1] - F(pts[(i + 1) % n][0]) * pts[i][1] for i in range(n))
+    twice = sum(pts[i][0] * pts[(i + 1) % n][1] - pts[(i + 1) % n][0] * pts[i][1] for i in range(n))
     area = abs(twice) / 2
     if area == 0:
         return None
-    per = math.fsum(math.hypot(pts[(i + 1) % n][0] - pts[i][0], pts[(i + 1) % n][1] - pts[i][1]) for i in range(n))
+    per = math.fsum(math.hypot(float(pts[(i + 1) % n][0] - pts[i][0]), float(pts[(i + 1) % n][1] - pts[i][1])) for i in range(n))
     return [float(area), per, float(area * F(h))]
 
 
@@ -532,14 +541,25 @@ for lab, pts, h in SPACES:
     k = 1 % len(pts)
     rot = pts[k:] + pts[:k]
     case("k_space", lab + " starting elsewhere", "c2", S(float(h)), S(*[float(v) for v in flat(rot)]), want=S(*space(rot, h)), tol=-1e-12)
+for lab, pts, h in SPACES:
+    for (sx, sy, sc) in ((-37.0, 53.0, 1.0), (1000.0, -2000.0, 1.0), (0.0, 0.0, 0.01), (5.5, -7.25, 0.001)):
+        pp = [(x * sc + sx, y * sc + sy) for x, y in pts]
+        r = space(pp, h)
+        assert r is not None, lab
+        case("k_space", "%s moved by %g %g and scaled %g" % (lab, sx, sy, sc), "c1", S(float(h)), S(*[float(v) for v in flat(pp)]), want=S(*r), tol=-1e-12)
 BAD = [
     ("bow tie", [(0, 0), (2, 2), (2, 0), (0, 2)], 3.0), ("two corners only", [(0, 0), (1, 1)], 3.0), ("one corner", [(0, 0)], 3.0), ("no corners", [], 3.0), ("collinear", [(0, 0), (1, 0), (2, 0)], 3.0),
     ("repeated corner", [(0, 0), (1, 0), (1, 0), (1, 1), (0, 1)], 3.0), ("closing corner repeated", [(0, 0), (1, 0), (1, 1), (0, 1), (0, 0)], 3.0), ("edge touches a corner", [(0, 0), (4, 0), (4, 4), (2, 0), (0, 4)], 3.0),
     ("corner touches an edge", [(0, 0), (4, 0), (4, 4), (2, 0), (2, 4)], 3.0), ("figure of eight", [(0, 0), (2, 0), (2, 2), (4, 2), (4, 4), (2, 4), (2, 2), (0, 2)], 3.0),
     ("spike back on itself", [(0, 0), (2, 0), (1, 0), (1, 1), (0, 1)], 3.0), ("crossing edges of a long polygon", [(0, 0), (4, 0), (4, 2), (1, 2), (1, -1), (3, -1), (3, 3), (0, 3)], 3.0),
-    ("last edge crosses the first", [(0, 0), (4, 0), (4, 4), (2, 4), (2, -2)], 3.0), ("height zero", [(0, 0), (1, 0), (1, 1), (0, 1)], 0.0), ("height negative", [(0, 0), (1, 0), (1, 1), (0, 1)], -1.0),
+    ("last edge crosses the first", [(0, 0), (4, 0), (4, 4), (2, 4), (2, -2)], 3.0), ("collinear overlapping non-adjacent edges", [(0, 0), (3, 0), (4, 3), (5, 0), (2, 0)], 3.0), ("height zero", [(0, 0), (1, 0), (1, 1), (0, 1)], 0.0), ("height negative", [(0, 0), (1, 0), (1, 1), (0, 1)], -1.0),
     ("corner beyond range", [(0, 0), (2e6, 0), (2e6, 1), (0, 1)], 3.0), ("height above range", [(0, 0), (1, 0), (1, 1), (0, 1)], 10000.5)]
+BAD_MOVED = []
 for lab, pts, h in BAD:
+    if len(pts) >= 3 and h == 3.0 and "range" not in lab:
+        for (sx, sy, sc) in ((-37.0, 53.0, 1.0), (0.0, 0.0, 0.01), (1000.0, -2000.0, 1.0)):
+            BAD_MOVED.append(("%s moved by %g %g and scaled %g" % (lab, sx, sy, sc), [(x * sc + sx, y * sc + sy) for x, y in pts], h))
+for lab, pts, h in BAD + BAD_MOVED:
     for rot in range(max(1, len(pts))):
         for rev in (False, True):
             q_ = pts[rot:] + pts[:rot]
