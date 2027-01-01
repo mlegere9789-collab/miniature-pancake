@@ -297,12 +297,13 @@ class VL:
     def load(self, text):
         self.reset()
         bad = 0
+        listed = set()
         for line in split_lines(text):
             f = line.split("\t")
             ok = False
             if f[0] == "L" and len(f) == 2 + len(PROP_ORDER):
                 c, _ = canon_name(f[1])
-                ok = c is not None and c == f[1] and self.find_layer(c) is None
+                ok = c is not None and c == f[1] and lc(c) not in listed
                 vals = {}
                 for i, p in enumerate(PROP_ORDER):
                     if not ok:
@@ -312,6 +313,7 @@ class VL:
                     vals[p] = cv
                 if ok:
                     self.st["layers"][c] = vals
+                    listed.add(lc(c))
             elif f[0] == "V" and len(f) == 2:
                 c = canon_whole(f[1], 1, 9999)
                 v = None if c is None else int(c)
@@ -799,7 +801,7 @@ ROWS = [
     ("D8-AUTOCAD-CENSUS-0726", "FamCensusEightySixLayoutName", "layoutname", None),
     ("D8-AUTOCAD-CENSUS-0842", "FamCensusEightySixAddPaperViewport", "pvadd", None),
     ("D8-AUTOCAD-CENSUS-0795", "FamCensusEightySixPaperViewport", "pvobj", None),
-    ("D8-AUTOCAD-CENSUS-1291", "FamCensusEightySixViewportScale", "pvscale", None),
+    ("D8-AUTOCAD-CENSUS-1291", "FamCensusEightySixViewportScaleSupport", "pvscale", None),
     ("D8-AUTOCAD-CENSUS-1292", "FamCensusEightySixViewportLock", "pvlock", None),
 ]
 
@@ -1030,6 +1032,9 @@ def scen_vlayer(row, prop):
         "x", "V\t2\nx", "V\t2\n\nV\t3\n", "\n", "V\t2\nQ\t2\t0\t%s\t%s\n" % (prop, acc[1]), "V\t2\nO\t2\t0\t%s\n" % prop, "V\t2\nV\t3\nO\t3\t0\t%s\t%s\nV\t4\n" % (prop, acc[2]),
         "V\t9999\nV\t10000\n",
     ]
+    vals0 = lambda v: "L\t0\t" + "\t".join((v if q == prop else PROPS[q][1]) for q in PROP_ORDER) + "\n"
+    texts += [vals0(acc[3]), vals0(acc[3]) + vals0(acc[2]), vals0(rej[0]) + vals0(acc[3]), vals0(acc[3]) + good_l + "V\t2\n" + ov("2", "0", acc[1]),
+              vals0(acc[2]) + "L\tWalls\t" + "\t".join(acc[3] if q == prop else PROPS[q][1] for q in PROP_ORDER) + "\n" + good_l.replace("Walls", "WALLS")]
     for i_, p_ in enumerate(PROP_ORDER):
         for variant in (" " + OFFERS[p_][0][1] + " ", OFFERS[p_][1][0]):
             vals = [PROPS[q][1] for q in PROP_ORDER]
@@ -2071,10 +2076,19 @@ def tolerance():
     return {"class": "EXACT", "threshold": "every result and refusal of each scripted step compared exactly as text; decimal numbers are printed with %.10g (ten significant digits); closed-form map and opacity results are the oracle's doubles printed the same way; both sides of every range, length and scale bound are offered"}
 
 
+# Row 1291 is credited by another branch (status.viewport_scale_denominator); it is withdrawn from this batch. Its scale scenarios stay as an
+# uncredited support test (no clause tag, not in the Register diff) because the scale code is relied on by the lock and viewport rows.
+WITHDRAWN = {"D8-AUTOCAD-CENSUS-1291": "census86-support-scale"}
+
+
 def build():
     reg = load_register()
     rows = []
     for idx, (rid, test, kind, data) in enumerate(ROWS):
+        if rid in WITHDRAWN:
+            st, clauses, op, rest, scn = row_info(WITHDRAWN[rid], test, kind, data)
+            rows.append({"id": WITHDRAWN[rid], "withdrawn": True, "test": test, "kind": kind, "op": op, "clauses": clauses, "scenarios": scn})
+            continue
         st, clauses, op, rest, scn = row_info(rid, test, kind, data)
         split = "D8-AUTOCAD-SPLITB-%d" % (SPLIT_BASE + idx)
         cl_ids = sorted({s.clause for s in scn})
@@ -2104,6 +2118,13 @@ def emit(rows):
          '#include "data/fam_censuseightysix_data.h"', '#include "fam_censuseightysix_support.h"', '#include "test_registry.h"', ""]
     for r in rows:
         T.append("D8_EXTRA_TEST(%s) {" % r["test"])
+        if r.get("withdrawn"):
+            T.append("  // support test: the scale scenarios of a withdrawn row, not credited")
+            for cl in sorted(r["clauses"]):
+                T.append('  fam_censuseightysix::CheckClause("%s", "%s");' % (r["id"], cl))
+            T.append("}")
+            T.append("")
+            continue
         for cl in sorted(r["clauses"]):
             T.append("  // clause: %s %s" % (r["id"], cl))
             T.append('  fam_censuseightysix::CheckClause("%s", "%s");' % (r["id"], cl))
@@ -2115,6 +2136,8 @@ def emit(rows):
 def rows_json(rows):
     out = []
     for r in rows:
+        if r.get("withdrawn"):
+            continue
         notes = "P2 census86 2026-12-31: test extra::%s in dino8-kernel/tests/extra/fam_censuseightysix_tests.cpp, scenario tables from tools/xo/family_harness/gen_censuseightysix.py (oracle: Python models of the typed property grammars, the name rule, a snapshot journal and the closed forms sheet = centre + (model - viewed) * scale and opacity = 1 - transparency / 100); clauses %s all asserted; narrowed to %s, remainder in open row %s" % (
             r["test"], ", ".join(sorted(r["clauses"])), r["op"], r["split"])
         out.append({"id": r["id"], "split_id": r["split"], "test": "extra::" + r["test"], "program": "autocad", "op": r["op"], "statement": r["statement"], "corpus": r["corpus"],

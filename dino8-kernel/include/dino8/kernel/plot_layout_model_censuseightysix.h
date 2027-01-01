@@ -253,9 +253,11 @@ class ViewportLayerStore {
   }
 
   // Starts from the fresh state, applies the lines in order and returns how many lines could not be applied; the journal is empty afterwards.
+  // An L line sets the values of its layer (the layer 0 of the fresh state included); a second L line for the same layer is refused.
   int Load(const std::string& text) {
     Reset();
     int bad = 0;
+    std::set<std::string> listed;
     for (const std::string& line : TextLines(text)) {
       const std::vector<std::string> f = SplitOn(line, '\t');
       std::string msg;
@@ -263,14 +265,13 @@ class ViewportLayerStore {
       if (f[0] == "L" && f.size() == 2 + OverrideSpecs().size()) {
         State n = s_;
         std::string name;
-        std::string same;
-        ok = CheckName("layer", f[1], name, msg) && name == f[1] && !FindLayer(n, name, same);
+        ok = CheckName("layer", f[1], name, msg) && name == f[1] && !listed.count(Lc(name));
         for (size_t i = 0; ok && i < OverrideSpecs().size(); ++i) {
           std::string canon;
           ok = ms::Canonical(OverrideSpecs()[i], f[2 + i], canon, msg) && canon == f[2 + i];
           if (ok) n.layers[name][OverrideSpecs()[i].key.substr(6)] = canon;
         }
-        if (ok) s_ = n;
+        if (ok) { s_ = n; listed.insert(Lc(name)); }
       } else if (f[0] == "V" && f.size() == 2) {
         int id = 0;
         ok = ViewportId("viewport", f[1], 1, id, msg) && std::to_string(id) == f[1] && s_.viewports.insert(id).second;

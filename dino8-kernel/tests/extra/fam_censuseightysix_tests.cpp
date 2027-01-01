@@ -126,15 +126,12 @@ D8_EXTRA_TEST(FamCensusEightySixPaperViewport) {
   fam_censuseightysix::CheckClause("D8-AUTOCAD-CENSUS-0795", "e5");
 }
 
-D8_EXTRA_TEST(FamCensusEightySixViewportScale) {
-  // clause: D8-AUTOCAD-CENSUS-1291 f1
-  fam_censuseightysix::CheckClause("D8-AUTOCAD-CENSUS-1291", "f1");
-  // clause: D8-AUTOCAD-CENSUS-1291 f2
-  fam_censuseightysix::CheckClause("D8-AUTOCAD-CENSUS-1291", "f2");
-  // clause: D8-AUTOCAD-CENSUS-1291 f3
-  fam_censuseightysix::CheckClause("D8-AUTOCAD-CENSUS-1291", "f3");
-  // clause: D8-AUTOCAD-CENSUS-1291 f4
-  fam_censuseightysix::CheckClause("D8-AUTOCAD-CENSUS-1291", "f4");
+D8_EXTRA_TEST(FamCensusEightySixViewportScaleSupport) {
+  // support test: the scale scenarios of a withdrawn row, not credited
+  fam_censuseightysix::CheckClause("census86-support-scale", "f1");
+  fam_censuseightysix::CheckClause("census86-support-scale", "f2");
+  fam_censuseightysix::CheckClause("census86-support-scale", "f3");
+  fam_censuseightysix::CheckClause("census86-support-scale", "f4");
 }
 
 D8_EXTRA_TEST(FamCensusEightySixViewportLock) {
