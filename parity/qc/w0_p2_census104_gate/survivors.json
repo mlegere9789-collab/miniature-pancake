@@ -1,0 +1,55 @@
+{
+ "note": "Survivors of the mutgate2 runs at the branch tip. Every survivor is either provably equivalent (proof given), outside what the rows claim (reason given), or an out-of-range loop bound that is undefined behaviour and was killed in a sanitizer run (AddressSanitizer, abort = kill). Nothing is excluded from the gated ranges; counts per label are taken from the gate files.",
+ "gate_groups": {
+  "editor": {
+   "tried": 129,
+   "killed": 120,
+   "survived": 2,
+   "compile_failed": 7,
+   "kill_rate": 0.9836,
+   "seed": "3071"
+  },
+  "table": {
+   "tried": 77,
+   "killed": 65,
+   "survived": 5,
+   "compile_failed": 7,
+   "kill_rate": 0.9286,
+   "seed": "3072"
+  }
+ },
+ "sanitizer_runs": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h",
+   "line": 30,
+   "original": "  while (b > a && std::isspace(static_cast<unsigned char>(s[b - 1]))) --b;",
+   "mutated": "  while (b >= a && std::isspace(static_cast<unsigned char>(s[b - 1]))) --b;",
+   "operator": "relational",
+   "status": "killed (sanitizer or library assertion abort)",
+   "abort": "/usr/include/c++/13/bits/basic_string.h:1238: std::__cxx11::basic_string<_CharT, _Traits, _Alloc>::const_reference std::__cxx11::basic_string<_CharT, _Traits, _Alloc>::operator[](size_type) const [with _CharT = char; _Traits = std::char_traits<char>; _Alloc = std::allocator<char>; const_reference = ",
+   "group": "table",
+   "method": "the mutated file compiled with -fsanitize=address and linked with the family tests; the out-of-range read is inside an uninstrumented library call, so the run adds -D_GLIBCXX_ASSERTIONS and the vector index check aborts"
+  }
+ ],
+ "equivalent": [
+  {
+   "file": "cad2d_census104_alias.h",
+   "line": 144,
+   "mutants": 2,
+   "reason": "AliasEditor::Apply line loop: the mutants skip the pass at pos == size (a text that ends in a newline, or the empty text); in that pass the line is the empty string, which the empty-line test skips, and pos is then moved past the end, so skipping it changes nothing"
+  },
+  {
+   "file": "cad2d_sq11_text.h",
+   "line": 29,
+   "mutants": 2,
+   "reason": "AliasTrim leading-blank loop: with 'a <= b' the one extra step is at a == b == size, where s[a] is the terminating NUL of a std::string (a valid read for a const string, not a space), so the loop stops as before; with 'a + 1 < b' the loop can stop one position early only when that last position is a space and every position before it was a space too (the whole text is blank), and then the trailing loop that follows moves b down to a, so the returned text is empty exactly as before"
+  },
+  {
+   "file": "cad2d_sq11_text.h",
+   "line": 42,
+   "mutants": 2,
+   "reason": "AliasTable::Load line loop: the mutants skip the pass at pos == size (a text that ends in a newline, or the empty text); in that pass nl becomes npos then size, the line is the empty string and is skipped by the empty-line test, and pos is then moved past the end, so skipping it changes nothing"
+  }
+ ],
+ "outside_claim": []
+}

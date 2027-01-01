@@ -1,0 +1,58 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
+"line": 39,
+"original": "MkChoice(\"framing.symbolic_display\", {\"model\", \"symbolic\"}, \"symbolic\"),",
+"mutated": "MkChoice(\"framing.symbolic_display\", {\"model\", \"symbolic\"}, \"model\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
+"line": 39,
+"original": "MkChoice(\"framing.symbolic_display\", {\"model\", \"symbolic\"}, \"symbolic\"),",
+"mutated": "MkChoice(\"framing.symbolic_displayx\", {\"model\", \"symbolic\"}, \"symbolic\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
+"line": 39,
+"original": "MkChoice(\"framing.symbolic_display\", {\"model\", \"symbolic\"}, \"symbolic\"),",
+"mutated": "MkChoice(\"framing.symbolic_display\", {\"modelz\", \"symbolic\"}, \"symbolic\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
+"line": 39,
+"original": "MkChoice(\"framing.symbolic_display\", {\"model\", \"symbolic\"}, \"symbolic\"),",
+"mutated": "MkChoice(\"framing.symbolic_display\", {\"symbolic\"}, \"symbolic\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
+"line": 39,
+"original": "MkChoice(\"framing.symbolic_display\", {\"model\", \"symbolic\"}, \"symbolic\"),",
+"mutated": "MkChoice(\"framing.symbolic_display\", {\"model\", \"symbolic\", \"auto\"}, \"symbolic\"),",
+"status": "killed",
+"round": "extra word appended"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
+"line": 39,
+"original": "MkChoice(\"framing.symbolic_display\", {\"model\", \"symbolic\"}, \"symbolic\"),",
+"mutated": "MkChoice(\"framing.symbolic_display\", {\"none\", \"model\", \"symbolic\"}, \"symbolic\"),",
+"status": "killed",
+"round": "extra word prepended"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
+"line": 39,
+"original": "MkChoice(\"framing.symbolic_display\", {\"model\", \"symbolic\"}, \"symbolic\"),",
+"mutated": "MkChoice(\"framing.symbolic_display\", {\"symbolic\", \"model\"}, \"symbolic\"),",
+"status": "killed",
+"round": "first and last word swapped"
+}
+]

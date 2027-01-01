@@ -1,0 +1,35 @@
+{
+ "file": "dino8-kernel/include/dino8/kernel/geometry_edit_commands.h",
+ "note": "Claimed code: the new header in full, every mutant the tool generates (--max-per-line 100, --max 6000, above the candidate count, nothing sampled out): lines 1-642 (whole-number parsing, area and fraction helpers, the name check, the text dump, the command splitter and dispatcher, every command, undo and redo, the saved snapshot, the view history). The commands that no row names (poly_new, morph_new, mesh_new, window_new, select, save) are relied on by every row's setup and are gated and tested in the same corpus. Gate runs at the branch tip with a seed different from the tuning run.",
+ "tests_run": "all 19 tests of the family",
+ "groups": [
+  {
+   "gate": "parity/qc/w0_p2_census103_gate/geom.json",
+   "file": "dino8-kernel/include/dino8/kernel/geometry_edit_commands.h",
+   "lines": "1-642",
+   "what": "the whole geometry edit command model",
+   "excluded": "nothing",
+   "rows": [
+    "D8-ARCHICAD-CENSUS-0600",
+    "D8-ARCHICAD-CENSUS-0606",
+    "D8-ARCHICAD-CENSUS-0607",
+    "D8-ARCHICAD-CENSUS-0605",
+    "D8-ARCHICAD-CENSUS-0601",
+    "D8-ARCHICAD-CENSUS-0102",
+    "D8-ARCHICAD-CENSUS-0104",
+    "D8-ARCHICAD-CENSUS-0105",
+    "D8-ARCHICAD-CENSUS-0106",
+    "D8-ARCHICAD-CENSUS-0107",
+    "D8-ARCHICAD-CENSUS-0115",
+    "D8-ARCHICAD-CENSUS-0154",
+    "D8-ARCHICAD-CENSUS-0026",
+    "D8-ARCHICAD-CENSUS-0037",
+    "D8-ARCHICAD-CENSUS-0618",
+    "D8-ARCHICAD-CENSUS-0006",
+    "D8-ARCHICAD-CENSUS-0028",
+    "D8-ARCHICAD-CENSUS-0029",
+    "D8-ARCHICAD-CENSUS-0030"
+   ]
+  }
+ ]
+}
