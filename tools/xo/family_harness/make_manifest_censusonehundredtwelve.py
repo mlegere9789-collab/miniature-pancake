@@ -27,7 +27,7 @@ ap.add_argument("--scope", default="")
 a = ap.parse_args()
 
 GROUP_FILES = {
-    "textcodes": ("dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h", "207-223,234-361,364-380,387-411", "multiline text code reader and writer (ReadNumber, ParseMText, Num, EscapeText, WriteMText)"),
+    "textcodes": ("dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h", "207-230,241-368,371-388,394-418", "multiline text code reader and writer (ReadNumber, ParseMText, Num, EscapeText, WriteMText)"),
     "expandcodes": ("dino8-kernel/include/dino8/kernel/cad2d_draft_extra.h", "22-72", "AppendUtf8, HexDigit and ExpandTextCodes (percent symbols, unicode escape)"),
     "newheader": ("dino8-kernel/include/dino8/kernel/cad2d_censusonehundredtwelve.h", "whole file", "ExpandPercentRuns and the named linetype library with its variants (Resolved, ResolveLinetype, ScaledPattern, LayoutNamedLinetype)"),
     "layout": ("dino8-kernel/include/dino8/kernel/cad2d_sq12_lin.h", "40-77", "LayoutLinetype, the dash layout along a line"),
@@ -63,7 +63,7 @@ for name in sorted(rel_of):
     f, lines, what = GROUP_FILES[name]
     groups.append({"gate": rel_of[name], "file": f, "lines": lines, "what": what, "excluded": "nothing",
                    "rows": [D.P + n for n in sorted(D.DEFS) if name in groups_of(n)]})
-claim_map = {"note": "Claimed code: the multiline text code reader and writer of cad2d_sq11_text.h (ReadNumber, ParseMText, Num, EscapeText, WriteMText, lines 207-223, 234-361, 364-380, 387-411); AppendUtf8, HexDigit and ExpandTextCodes of cad2d_draft_extra.h (lines 22-72); the whole new header cad2d_censusonehundredtwelve.h (percent toggles and the named linetype library); and LayoutLinetype of cad2d_sq12_lin.h (lines 40-77) on which the variants rely. Not claimed: the library files and hatch code of cad2d_sq12_lin.h, SymbolCodePoint of cad2d_draft_extra.h. Every mutant the tool generates (--max-per-line 100, --max 3000, nothing sampled out), at the branch code tip, clean worktree. Survivors are labelled in censusonehundredtwelve_survivor_labels.json.",
+claim_map = {"note": "Claimed code: the multiline text code reader and writer of cad2d_sq11_text.h (ReadNumber, ParseMText, Num, EscapeText, WriteMText, lines 207-230, 241-368, 371-388, 394-418); AppendUtf8, HexDigit and ExpandTextCodes of cad2d_draft_extra.h (lines 22-72); the whole new header cad2d_censusonehundredtwelve.h (percent toggles and the named linetype library); and LayoutLinetype of cad2d_sq12_lin.h (lines 40-77) on which the variants rely. Not claimed: the library files and hatch code of cad2d_sq12_lin.h, SymbolCodePoint of cad2d_draft_extra.h. Every mutant the tool generates (--max-per-line 100, --max 3000, nothing sampled out), at the branch code tip, clean worktree. Survivors are labelled in censusonehundredtwelve_survivor_labels.json.",
              "groups": groups, "tests_run": "all 38 tests of the family"}
 manifest = {"batch_id": a.batch_id, "branch": a.branch,
             "scope_note": "These credits cover 38 AutoCAD census rows (multiline text codes, percent and unicode escape codes of single-line text, named linetypes with their half and double scale variants) whose feature the kernel has as a parser, an expander and a dash layout; each row is rewritten into a measurable clause set (declared codes and values, refusals, group scope, write and read back, exact dash layout) and pinned by tables from an independent Python model; none claims equality with the reference application.",
