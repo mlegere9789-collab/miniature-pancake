@@ -71,7 +71,7 @@ inline std::vector<Spec> BuildRegistry() {
       ms::MkSwitch("sculpt_brush.accumulate", false),
       ms::MkSwitch("sculpt_brush.original_plane", false),
       ms::MkChoice("sculpt_brush.texture_mapping", {"view", "area", "tiled", "3d", "random"}, "view"),
-      ms::MkReal("sculpt_brush.hardness", 0.5, 0, 1, false),
+      ms::MkReal("sculpt_brush.hardness", 0.5, 0, 1, true),
       ms::MkSwitch("sculpt_brush.size_unprojected", false),
       ms::MkSwitch("sculpt_brush.unified_strength", false),
       ms::MkChoice("sculpt_dyntopo.detail_mode", {"relative", "constant", "brush", "manual"}, "relative"),
@@ -79,14 +79,14 @@ inline std::vector<Spec> BuildRegistry() {
       ms::MkChoice("sculpt_boundary.falloff", {"constant", "radial", "loop", "loop_and_radial"}, "constant"),
       ms::MkChoice("sculpt_elastic.deformation_type", {"grab", "scale", "twist"}, "grab"),
       ms::MkSwitch("sculpt_smooth.preserve_face_sets", false),
-      ms::MkWhole("texture_paint.seam_bleed", 2, 0, 64),
+      ms::MkWhole("texture_paint.seam_bleed", 2, 1, 64),
       ms::MkChoice("image.extension_mode", {"repeat", "extend", "clip", "mirror"}, "repeat"),
       ms::MkSwitch("shader_editor.use_nodes", false),
       ms::MkChoice("sequencer.display_mode", {"sequencer", "preview", "both"}, "sequencer"),
       ms::MkChoice("file_browser.display_mode", {"list", "thumbnail", "vertical_list"}, "list"),
       ms::MkSwitch("spreadsheet.selected_only", false),
       ms::MkColour("movie_clip.track_colour", "#FF0000"),
-      ms::MkText("studio_light.name", "default", 64, false),
+      ms::MkText("studio_light.name", "default", 64, true),
   };
 }
 

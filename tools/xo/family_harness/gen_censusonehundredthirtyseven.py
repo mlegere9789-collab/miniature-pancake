@@ -75,7 +75,7 @@ SPEC = [
     ('D8-BLENDER-CENSUS-1898', 'sculpt_brush.accumulate', 'b', False, None, 'Sculpt Brush Accumulate', 'a stroke that accumulates over itself'),
     ('D8-BLENDER-CENSUS-1900', 'sculpt_brush.original_plane', 'b', False, None, 'Sculpt Brush Original Plane', 'a brush that works on the original plane'),
     ('D8-BLENDER-CENSUS-1903', 'sculpt_brush.texture_mapping', 'c', 'view', ['view', 'area', 'tiled', '3d', 'random'], 'Sculpt Brush Texture Mapping', 'the way a brush texture is mapped: view, area, tiled, 3d or random'),
-    ('D8-BLENDER-CENSUS-1907', 'sculpt_brush.hardness', 'r', 0.5, (0, 1, False), 'Sculpt Brush Hardness', 'the hardness of the edge of a brush'),
+    ('D8-BLENDER-CENSUS-1907', 'sculpt_brush.hardness', 'r', 0.5, (0, 1, True), 'Sculpt Brush Hardness', 'the hardness of the edge of a brush'),
     ('D8-BLENDER-CENSUS-1910', 'sculpt_brush.size_unprojected', 'b', False, None, 'Sculpt Brush Size Unprojected', 'a brush size measured in object space'),
     ('D8-BLENDER-CENSUS-1912', 'sculpt_brush.unified_strength', 'b', False, None, 'Sculpt Brush Unified Strength', 'one strength shared by all brushes'),
     ('D8-BLENDER-CENSUS-1915', 'sculpt_dyntopo.detail_mode', 'c', 'relative', ['relative', 'constant', 'brush', 'manual'], 'Sculpt Brush Dyntopo Detail Mode', 'how the detail of a refining sculpt is chosen: relative, constant, brush or manual'),
@@ -84,14 +84,14 @@ SPEC = [
     ('D8-BLENDER-CENSUS-1932', 'sculpt_elastic.deformation_type', 'c', 'grab', ['grab', 'scale', 'twist'], 'Sculpt Brush Elastic Deformation Type', 'the kind of elastic deformation: grab, scale or twist'),
     ('D8-BLENDER-CENSUS-1935', 'sculpt_smooth.preserve_face_sets', 'b', False, None, 'Sculpt Brush Smooth Preserve Face Sets', 'smoothing that keeps the boundaries of face sets'),
     # texturing, editors, files
-    ('D8-BLENDER-CENSUS-2036', 'texture_paint.seam_bleed', 'i', 2, (0, 64), 'Texture Painting Seam Bleed', 'paint extended across UV seams by a number of pixels'),
+    ('D8-BLENDER-CENSUS-2036', 'texture_paint.seam_bleed', 'i', 2, (1, 64), 'Texture Painting Seam Bleed', 'paint extended across UV seams by a number of pixels'),
     ('D8-BLENDER-CENSUS-2047', 'image.extension_mode', 'c', 'repeat', ['repeat', 'extend', 'clip', 'mirror'], 'Image Extension Modes', 'what an image shows outside its 0 to 1 area: repeat, extend, clip or mirror'),
     ('D8-BLENDER-CENSUS-2087', 'shader_editor.use_nodes', 'b', False, None, 'Shader Editor Use Nodes', 'a node tree enabled on a datablock'),
     ('D8-BLENDER-CENSUS-2274', 'sequencer.display_mode', 'c', 'sequencer', ['sequencer', 'preview', 'both'], 'Sequencer Display Modes', 'the sequencer shown as the strip view, the preview or both'),
     ('D8-BLENDER-CENSUS-2390', 'file_browser.display_mode', 'c', 'list', ['list', 'thumbnail', 'vertical_list'], 'File Browser Display Modes', 'a file browser shown as a list, as thumbnails or as a vertical list'),
     ('D8-BLENDER-CENSUS-2428', 'spreadsheet.selected_only', 'b', False, None, 'Spreadsheet Selected Only', 'a spreadsheet that shows only the selected rows'),
     ('D8-BLENDER-CENSUS-2286', 'movie_clip.track_colour', 'k', '#FF0000', None, 'Movie Clip Track Color', 'the colour in which a tracked marker is drawn'),
-    ('D8-BLENDER-CENSUS-2081', 'studio_light.name', 't', 'default', (64, False), 'Studio Light Selection', 'the name of the studio light chosen for the viewport'),
+    ('D8-BLENDER-CENSUS-2081', 'studio_light.name', 't', 'default', (64, True), 'Studio Light Selection', 'the name of the studio light chosen for the viewport, empty when none is chosen'),
 ]
 TOKEN = {}
 

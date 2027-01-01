@@ -1808,8 +1808,8 @@
   "split_id": "D8-BLENDER-SPLITB-3744",
   "test": "extra::FamCensusOneHundredThirtySevenSculptBrushHardness",
   "program": "blender",
-  "op": "the model setting sculpt_brush.hardness as a decimal number from 0 up to 1 (bounds compared to double precision), default 0.5",
-  "statement": "Dino 8 keeps the Sculpt Brush Hardness setting (the hardness of the edge of a brush) as the model setting sculpt_brush.hardness, a decimal number from 0 up to 1 (bounds compared to double precision), default 0.5: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "op": "the model setting sculpt_brush.hardness as a decimal number above 0 up to 1 (bounds compared to double precision), default 0.5",
+  "statement": "Dino 8 keeps the Sculpt Brush Hardness setting (the hardness of the edge of a brush) as the model setting sculpt_brush.hardness, a decimal number above 0 up to 1 (bounds compared to double precision), default 0.5: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
   "corpus": "fam_censusonehundredthirtyseven_tests.cpp: sculpt_brush.hardness offered the oracle's accepted and refused texts, saved and reloaded, loaded from 22 settings texts, refused while redo entries are pending, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
@@ -1842,7 +1842,7 @@
    }
   ],
   "rest": "what the setting does in the application (the hardness of the edge of a brush), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census137 2027-01-01: test extra::FamCensusOneHundredThirtySevenSculptBrushHardness in dino8-kernel/tests/extra/fam_censusonehundredthirtyseven_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredthirtyseven.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting sculpt_brush.hardness as a decimal number from 0 up to 1 (bounds compared to double precision), default 0.5, remainder in open row D8-BLENDER-SPLITB-3744"
+  "notes": "P2 census137 2027-01-01: test extra::FamCensusOneHundredThirtySevenSculptBrushHardness in dino8-kernel/tests/extra/fam_censusonehundredthirtyseven_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredthirtyseven.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting sculpt_brush.hardness as a decimal number above 0 up to 1 (bounds compared to double precision), default 0.5, remainder in open row D8-BLENDER-SPLITB-3744"
  },
  {
   "id": "D8-BLENDER-CENSUS-1910",
@@ -2136,8 +2136,8 @@
   "split_id": "D8-BLENDER-SPLITB-3752",
   "test": "extra::FamCensusOneHundredThirtySevenTexturePaintSeamBleed",
   "program": "blender",
-  "op": "the model setting texture_paint.seam_bleed as a whole number from 0 to 64, default 2",
-  "statement": "Dino 8 keeps the Texture Painting Seam Bleed setting (paint extended across UV seams by a number of pixels) as the model setting texture_paint.seam_bleed, a whole number from 0 to 64, default 2: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "op": "the model setting texture_paint.seam_bleed as a whole number from 1 to 64, default 2",
+  "statement": "Dino 8 keeps the Texture Painting Seam Bleed setting (paint extended across UV seams by a number of pixels) as the model setting texture_paint.seam_bleed, a whole number from 1 to 64, default 2: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
   "corpus": "fam_censusonehundredthirtyseven_tests.cpp: texture_paint.seam_bleed offered the oracle's accepted and refused texts, saved and reloaded, loaded from 22 settings texts, refused while redo entries are pending, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
@@ -2170,7 +2170,7 @@
    }
   ],
   "rest": "what the setting does in the application (paint extended across UV seams by a number of pixels), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census137 2027-01-01: test extra::FamCensusOneHundredThirtySevenTexturePaintSeamBleed in dino8-kernel/tests/extra/fam_censusonehundredthirtyseven_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredthirtyseven.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting texture_paint.seam_bleed as a whole number from 0 to 64, default 2, remainder in open row D8-BLENDER-SPLITB-3752"
+  "notes": "P2 census137 2027-01-01: test extra::FamCensusOneHundredThirtySevenTexturePaintSeamBleed in dino8-kernel/tests/extra/fam_censusonehundredthirtyseven_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredthirtyseven.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting texture_paint.seam_bleed as a whole number from 1 to 64, default 2, remainder in open row D8-BLENDER-SPLITB-3752"
  },
  {
   "id": "D8-BLENDER-CENSUS-2047",
@@ -2423,8 +2423,8 @@
   "split_id": "D8-BLENDER-SPLITB-3759",
   "test": "extra::FamCensusOneHundredThirtySevenStudioLightName",
   "program": "blender",
-  "op": "the model setting studio_light.name as text of at most 64 bytes with blanks around it removed, no control characters, an empty text is refused, default \"default\"",
-  "statement": "Dino 8 keeps the Studio Light Selection setting (the name of the studio light chosen for the viewport) as the model setting studio_light.name, text of at most 64 bytes with blanks around it removed, no control characters, an empty text is refused, default \"default\": it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "op": "the model setting studio_light.name as text of at most 64 bytes with blanks around it removed, no control characters, an empty text is accepted, default \"default\"",
+  "statement": "Dino 8 keeps the Studio Light Selection setting (the name of the studio light chosen for the viewport, empty when none is chosen) as the model setting studio_light.name, text of at most 64 bytes with blanks around it removed, no control characters, an empty text is accepted, default \"default\": it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
   "corpus": "fam_censusonehundredthirtyseven_tests.cpp: studio_light.name offered the oracle's accepted and refused texts, saved and reloaded, loaded from 28 settings texts, refused while redo entries are pending, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
@@ -2456,7 +2456,7 @@
     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
    }
   ],
-  "rest": "what the setting does in the application (the name of the studio light chosen for the viewport), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census137 2027-01-01: test extra::FamCensusOneHundredThirtySevenStudioLightName in dino8-kernel/tests/extra/fam_censusonehundredthirtyseven_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredthirtyseven.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting studio_light.name as text of at most 64 bytes with blanks around it removed, no control characters, an empty text is refused, default \"default\", remainder in open row D8-BLENDER-SPLITB-3759"
+  "rest": "what the setting does in the application (the name of the studio light chosen for the viewport, empty when none is chosen), the reference application's own panel, values, ranges and defaults, and its own file format",
+  "notes": "P2 census137 2027-01-01: test extra::FamCensusOneHundredThirtySevenStudioLightName in dino8-kernel/tests/extra/fam_censusonehundredthirtyseven_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredthirtyseven.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting studio_light.name as text of at most 64 bytes with blanks around it removed, no control characters, an empty text is accepted, default \"default\", remainder in open row D8-BLENDER-SPLITB-3759"
  }
 ]
