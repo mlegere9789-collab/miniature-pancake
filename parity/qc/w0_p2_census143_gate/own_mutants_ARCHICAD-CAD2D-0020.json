@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/program_settings_censusonehundredfortythree.h",
+"line": 89,
+"original": "ms::MkChoice(\"gradient.kind\", {\"linear\", \"radial\"}, \"linear\"),",
+"mutated": "ms::MkChoice(\"gradient.kind\", {\"linear\", \"radial\"}, \"radial\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/program_settings_censusonehundredfortythree.h",
+"line": 89,
+"original": "ms::MkChoice(\"gradient.kind\", {\"linear\", \"radial\"}, \"linear\"),",
+"mutated": "ms::MkChoice(\"gradient.kindx\", {\"linear\", \"radial\"}, \"linear\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/program_settings_censusonehundredfortythree.h",
+"line": 89,
+"original": "ms::MkChoice(\"gradient.kind\", {\"linear\", \"radial\"}, \"linear\"),",
+"mutated": "ms::MkChoice(\"gradient.kind\", {\"linearz\", \"radial\"}, \"linear\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/program_settings_censusonehundredfortythree.h",
+"line": 89,
+"original": "ms::MkChoice(\"gradient.kind\", {\"linear\", \"radial\"}, \"linear\"),",
+"mutated": "ms::MkChoice(\"gradient.kind\", {\"linear\"}, \"linear\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/program_settings_censusonehundredfortythree.h",
+"line": 89,
+"original": "ms::MkChoice(\"gradient.kind\", {\"linear\", \"radial\"}, \"linear\"),",
+"mutated": "ms::MkChoice(\"gradient.kind\", {\"linear\", \"radial\", \"zz\"}, \"linear\"),",
+"status": "killed",
+"round": "word added"
+}
+]

@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/program_settings_censusonehundredfortythree.h",
+"line": 87,
+"original": "ms::MkChoice(\"fill.orientation\", {\"project_origin\", \"fill_origin\"}, \"project_origin\"),",
+"mutated": "ms::MkChoice(\"fill.orientation\", {\"project_origin\", \"fill_origin\"}, \"fill_origin\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/program_settings_censusonehundredfortythree.h",
+"line": 87,
+"original": "ms::MkChoice(\"fill.orientation\", {\"project_origin\", \"fill_origin\"}, \"project_origin\"),",
+"mutated": "ms::MkChoice(\"fill.orientationx\", {\"project_origin\", \"fill_origin\"}, \"project_origin\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/program_settings_censusonehundredfortythree.h",
+"line": 87,
+"original": "ms::MkChoice(\"fill.orientation\", {\"project_origin\", \"fill_origin\"}, \"project_origin\"),",
+"mutated": "ms::MkChoice(\"fill.orientation\", {\"project_originz\", \"fill_origin\"}, \"project_origin\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/program_settings_censusonehundredfortythree.h",
+"line": 87,
+"original": "ms::MkChoice(\"fill.orientation\", {\"project_origin\", \"fill_origin\"}, \"project_origin\"),",
+"mutated": "ms::MkChoice(\"fill.orientation\", {\"project_origin\"}, \"project_origin\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/program_settings_censusonehundredfortythree.h",
+"line": 87,
+"original": "ms::MkChoice(\"fill.orientation\", {\"project_origin\", \"fill_origin\"}, \"project_origin\"),",
+"mutated": "ms::MkChoice(\"fill.orientation\", {\"project_origin\", \"fill_origin\", \"zz\"}, \"project_origin\"),",
+"status": "killed",
+"round": "word added"
+}
+]

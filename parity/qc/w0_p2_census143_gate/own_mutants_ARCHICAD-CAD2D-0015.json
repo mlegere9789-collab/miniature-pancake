@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/program_settings_censusonehundredfortythree.h",
+"line": 88,
+"original": "ms::MkChoice(\"elevation.dimension_origin\", {\"project_zero\", \"sea_level\", \"reference_level\"}, \"project_zero\"),",
+"mutated": "ms::MkChoice(\"elevation.dimension_origin\", {\"project_zero\", \"sea_level\", \"reference_level\"}, \"sea_level\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/program_settings_censusonehundredfortythree.h",
+"line": 88,
+"original": "ms::MkChoice(\"elevation.dimension_origin\", {\"project_zero\", \"sea_level\", \"reference_level\"}, \"project_zero\"),",
+"mutated": "ms::MkChoice(\"elevation.dimension_originx\", {\"project_zero\", \"sea_level\", \"reference_level\"}, \"project_zero\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/program_settings_censusonehundredfortythree.h",
+"line": 88,
+"original": "ms::MkChoice(\"elevation.dimension_origin\", {\"project_zero\", \"sea_level\", \"reference_level\"}, \"project_zero\"),",
+"mutated": "ms::MkChoice(\"elevation.dimension_origin\", {\"project_zeroz\", \"sea_level\", \"reference_level\"}, \"project_zero\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/program_settings_censusonehundredfortythree.h",
+"line": 88,
+"original": "ms::MkChoice(\"elevation.dimension_origin\", {\"project_zero\", \"sea_level\", \"reference_level\"}, \"project_zero\"),",
+"mutated": "ms::MkChoice(\"elevation.dimension_origin\", {\"project_zero\", \"sea_level\"}, \"project_zero\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/program_settings_censusonehundredfortythree.h",
+"line": 88,
+"original": "ms::MkChoice(\"elevation.dimension_origin\", {\"project_zero\", \"sea_level\", \"reference_level\"}, \"project_zero\"),",
+"mutated": "ms::MkChoice(\"elevation.dimension_origin\", {\"project_zero\", \"sea_level\", \"reference_level\", \"zz\"}, \"project_zero\"),",
+"status": "killed",
+"round": "word added"
+}
+]

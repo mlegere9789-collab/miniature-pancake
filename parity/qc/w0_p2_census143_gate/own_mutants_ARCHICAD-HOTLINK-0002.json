@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/program_settings_censusonehundredfortythree.h",
+"line": 64,
+"original": "ms::MkChoice(\"hotlink.alignment\", {\"project_origin\", \"survey_point\"}, \"project_origin\"),",
+"mutated": "ms::MkChoice(\"hotlink.alignment\", {\"project_origin\", \"survey_point\"}, \"survey_point\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/program_settings_censusonehundredfortythree.h",
+"line": 64,
+"original": "ms::MkChoice(\"hotlink.alignment\", {\"project_origin\", \"survey_point\"}, \"project_origin\"),",
+"mutated": "ms::MkChoice(\"hotlink.alignmentx\", {\"project_origin\", \"survey_point\"}, \"project_origin\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/program_settings_censusonehundredfortythree.h",
+"line": 64,
+"original": "ms::MkChoice(\"hotlink.alignment\", {\"project_origin\", \"survey_point\"}, \"project_origin\"),",
+"mutated": "ms::MkChoice(\"hotlink.alignment\", {\"project_originz\", \"survey_point\"}, \"project_origin\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/program_settings_censusonehundredfortythree.h",
+"line": 64,
+"original": "ms::MkChoice(\"hotlink.alignment\", {\"project_origin\", \"survey_point\"}, \"project_origin\"),",
+"mutated": "ms::MkChoice(\"hotlink.alignment\", {\"project_origin\"}, \"project_origin\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/program_settings_censusonehundredfortythree.h",
+"line": 64,
+"original": "ms::MkChoice(\"hotlink.alignment\", {\"project_origin\", \"survey_point\"}, \"project_origin\"),",
+"mutated": "ms::MkChoice(\"hotlink.alignment\", {\"project_origin\", \"survey_point\", \"zz\"}, \"project_origin\"),",
+"status": "killed",
+"round": "word added"
+}
+]

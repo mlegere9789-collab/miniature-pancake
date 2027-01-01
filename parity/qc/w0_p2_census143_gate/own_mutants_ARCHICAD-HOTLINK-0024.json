@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/program_settings_censusonehundredfortythree.h",
+"line": 66,
+"original": "ms::MkChoice(\"xref.nested_handling\", {\"attachment\", \"overlay\"}, \"attachment\"),",
+"mutated": "ms::MkChoice(\"xref.nested_handling\", {\"attachment\", \"overlay\"}, \"overlay\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/program_settings_censusonehundredfortythree.h",
+"line": 66,
+"original": "ms::MkChoice(\"xref.nested_handling\", {\"attachment\", \"overlay\"}, \"attachment\"),",
+"mutated": "ms::MkChoice(\"xref.nested_handlingx\", {\"attachment\", \"overlay\"}, \"attachment\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/program_settings_censusonehundredfortythree.h",
+"line": 66,
+"original": "ms::MkChoice(\"xref.nested_handling\", {\"attachment\", \"overlay\"}, \"attachment\"),",
+"mutated": "ms::MkChoice(\"xref.nested_handling\", {\"attachmentz\", \"overlay\"}, \"attachment\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/program_settings_censusonehundredfortythree.h",
+"line": 66,
+"original": "ms::MkChoice(\"xref.nested_handling\", {\"attachment\", \"overlay\"}, \"attachment\"),",
+"mutated": "ms::MkChoice(\"xref.nested_handling\", {\"attachment\"}, \"attachment\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/program_settings_censusonehundredfortythree.h",
+"line": 66,
+"original": "ms::MkChoice(\"xref.nested_handling\", {\"attachment\", \"overlay\"}, \"attachment\"),",
+"mutated": "ms::MkChoice(\"xref.nested_handling\", {\"attachment\", \"overlay\", \"zz\"}, \"attachment\"),",
+"status": "killed",
+"round": "word added"
+}
+]

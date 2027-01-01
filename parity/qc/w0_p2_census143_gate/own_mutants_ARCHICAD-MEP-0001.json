@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/program_settings_censusonehundredfortythree.h",
+"line": 67,
+"original": "ms::MkChoice(\"duct.segment_shape\", {\"rectangular\", \"circular\"}, \"rectangular\"),",
+"mutated": "ms::MkChoice(\"duct.segment_shape\", {\"rectangular\", \"circular\"}, \"circular\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/program_settings_censusonehundredfortythree.h",
+"line": 67,
+"original": "ms::MkChoice(\"duct.segment_shape\", {\"rectangular\", \"circular\"}, \"rectangular\"),",
+"mutated": "ms::MkChoice(\"duct.segment_shapex\", {\"rectangular\", \"circular\"}, \"rectangular\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/program_settings_censusonehundredfortythree.h",
+"line": 67,
+"original": "ms::MkChoice(\"duct.segment_shape\", {\"rectangular\", \"circular\"}, \"rectangular\"),",
+"mutated": "ms::MkChoice(\"duct.segment_shape\", {\"rectangularz\", \"circular\"}, \"rectangular\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/program_settings_censusonehundredfortythree.h",
+"line": 67,
+"original": "ms::MkChoice(\"duct.segment_shape\", {\"rectangular\", \"circular\"}, \"rectangular\"),",
+"mutated": "ms::MkChoice(\"duct.segment_shape\", {\"rectangular\"}, \"rectangular\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/program_settings_censusonehundredfortythree.h",
+"line": 67,
+"original": "ms::MkChoice(\"duct.segment_shape\", {\"rectangular\", \"circular\"}, \"rectangular\"),",
+"mutated": "ms::MkChoice(\"duct.segment_shape\", {\"rectangular\", \"circular\", \"zz\"}, \"rectangular\"),",
+"status": "killed",
+"round": "word added"
+}
+]

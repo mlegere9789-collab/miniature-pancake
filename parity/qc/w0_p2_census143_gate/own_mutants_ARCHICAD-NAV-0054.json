@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/program_settings_censusonehundredfortythree.h",
+"line": 63,
+"original": "ms::MkChoice(\"viewindex.filter\", {\"none\", \"not_on_layout\", \"not_in_publisher\"}, \"none\"),",
+"mutated": "ms::MkChoice(\"viewindex.filter\", {\"none\", \"not_on_layout\", \"not_in_publisher\"}, \"not_on_layout\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/program_settings_censusonehundredfortythree.h",
+"line": 63,
+"original": "ms::MkChoice(\"viewindex.filter\", {\"none\", \"not_on_layout\", \"not_in_publisher\"}, \"none\"),",
+"mutated": "ms::MkChoice(\"viewindex.filterx\", {\"none\", \"not_on_layout\", \"not_in_publisher\"}, \"none\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/program_settings_censusonehundredfortythree.h",
+"line": 63,
+"original": "ms::MkChoice(\"viewindex.filter\", {\"none\", \"not_on_layout\", \"not_in_publisher\"}, \"none\"),",
+"mutated": "ms::MkChoice(\"viewindex.filter\", {\"nonez\", \"not_on_layout\", \"not_in_publisher\"}, \"none\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/program_settings_censusonehundredfortythree.h",
+"line": 63,
+"original": "ms::MkChoice(\"viewindex.filter\", {\"none\", \"not_on_layout\", \"not_in_publisher\"}, \"none\"),",
+"mutated": "ms::MkChoice(\"viewindex.filter\", {\"none\", \"not_on_layout\"}, \"none\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/program_settings_censusonehundredfortythree.h",
+"line": 63,
+"original": "ms::MkChoice(\"viewindex.filter\", {\"none\", \"not_on_layout\", \"not_in_publisher\"}, \"none\"),",
+"mutated": "ms::MkChoice(\"viewindex.filter\", {\"none\", \"not_on_layout\", \"not_in_publisher\", \"zz\"}, \"none\"),",
+"status": "killed",
+"round": "word added"
+}
+]

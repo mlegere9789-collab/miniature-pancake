@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/program_settings_censusonehundredfortythree.h",
+"line": 69,
+"original": "ms::MkChoice(\"mep.plan_display\", {\"projected\", \"full\", \"simplified\", \"schematic\"}, \"projected\"),",
+"mutated": "ms::MkChoice(\"mep.plan_display\", {\"projected\", \"full\", \"simplified\", \"schematic\"}, \"full\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/program_settings_censusonehundredfortythree.h",
+"line": 69,
+"original": "ms::MkChoice(\"mep.plan_display\", {\"projected\", \"full\", \"simplified\", \"schematic\"}, \"projected\"),",
+"mutated": "ms::MkChoice(\"mep.plan_displayx\", {\"projected\", \"full\", \"simplified\", \"schematic\"}, \"projected\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/program_settings_censusonehundredfortythree.h",
+"line": 69,
+"original": "ms::MkChoice(\"mep.plan_display\", {\"projected\", \"full\", \"simplified\", \"schematic\"}, \"projected\"),",
+"mutated": "ms::MkChoice(\"mep.plan_display\", {\"projectedz\", \"full\", \"simplified\", \"schematic\"}, \"projected\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/program_settings_censusonehundredfortythree.h",
+"line": 69,
+"original": "ms::MkChoice(\"mep.plan_display\", {\"projected\", \"full\", \"simplified\", \"schematic\"}, \"projected\"),",
+"mutated": "ms::MkChoice(\"mep.plan_display\", {\"projected\", \"full\", \"simplified\"}, \"projected\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/program_settings_censusonehundredfortythree.h",
+"line": 69,
+"original": "ms::MkChoice(\"mep.plan_display\", {\"projected\", \"full\", \"simplified\", \"schematic\"}, \"projected\"),",
+"mutated": "ms::MkChoice(\"mep.plan_display\", {\"projected\", \"full\", \"simplified\", \"schematic\", \"zz\"}, \"projected\"),",
+"status": "killed",
+"round": "word added"
+}
+]
