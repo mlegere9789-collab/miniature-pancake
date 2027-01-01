@@ -183,6 +183,51 @@ def main():
         new_lines = list(mlines)
         new_lines[pn[0]] = mlines[pn[0]].replace("%.10g", lit)
         rounds.append((name, new_lines, {rid: (pn[0] + 1, mlines[pn[0]].strip(), new_lines[pn[0]].strip()) for rid in real_rows}, MH))
+    # neighbouring-double mutants of the real bounds: the compare line of ParseReal and the registry bounds (a unit in the last place, a relative 1e-12)
+    cmp_n = [n for n, l in enumerate(mlines) if l.strip().startswith("if (v < sp.lo || (sp.lo_excl && v == sp.lo) || v > sp.hi)")]
+    assert len(cmp_n) == 1, cmp_n
+    real_par = {}
+    for k in key_rows:
+        m = re.search(r'MkReal\("%s", ([-\d.e]+), ([-\d.e]+), ([-\d.e]+), (true|false)\)' % re.escape(k), lines[idx[k]])
+        if m:
+            real_par[k] = (float(m.group(2)), float(m.group(3)), m.group(4) == "true")
+    rows_of = lambda pred: [rid for k, ids in key_rows.items() if k in real_par and pred(*real_par[k]) for rid in ids]
+    orig_cmp = mlines[cmp_n[0]]
+    for name, repl, pred in (
+            ("real upper compare loosened by a relative 1e-12", ("v > sp.hi", "v > sp.hi * (1 + 1e-12)"), lambda lo, hi, ex: True),
+            ("real lower compare loosened by a relative 1e-12", ("v < sp.lo ||", "v < sp.lo - 1e-12 * std::fabs(sp.lo) ||"), lambda lo, hi, ex: lo != 0),
+            ("real exclusive lower bound also refuses up to lo + 1e-15", ("(sp.lo_excl && v == sp.lo)", "(sp.lo_excl && v <= sp.lo + 1e-15)"), lambda lo, hi, ex: ex),
+            ("real exclusive lower bound also refuses up to lo + 1e-300", ("(sp.lo_excl && v == sp.lo)", "(sp.lo_excl && v <= sp.lo + 1e-300)"), lambda lo, hi, ex: ex and lo == 0),  # for a non-zero lo, lo + 1e-300 == lo in double precision: the mutant is the original,
+            ("real upper compare tightened by a relative 1e-12", ("v > sp.hi", "v > sp.hi * (1 - 1e-12)"), lambda lo, hi, ex: True),
+            ("real lower compare tightened by a relative 1e-12", ("v < sp.lo ||", "v < sp.lo + 1e-12 * std::fabs(sp.lo) ||"), lambda lo, hi, ex: lo != 0)):
+        rr = rows_of(pred)
+        new_lines = list(mlines)
+        new_lines[cmp_n[0]] = orig_cmp.replace(repl[0], repl[1], 1)
+        assert new_lines[cmp_n[0]] != orig_cmp
+        rounds.append((name, new_lines, {rid: (cmp_n[0] + 1, orig_cmp.strip(), new_lines[cmp_n[0]].strip()) for rid in rr}, MH))
+    import math as _m
+
+    def bound_move(which, steps):
+        def fn(l, k):
+            m = re.search(r'(MkReal\("[^"]+", [-\d.e]+, )([-\d.e]+), ([-\d.e]+)(, (?:true|false)\))', l)
+            if not m:
+                return None
+            lo, hi = float(m.group(2)), float(m.group(3))
+            if which == "lo":
+                lo = _m.nextafter(lo, _m.inf if steps > 0 else -_m.inf)
+            else:
+                hi = _m.nextafter(hi, _m.inf if steps > 0 else -_m.inf)
+            return l[:m.start()] + m.group(1) + repr(lo) + ", " + repr(hi) + m.group(4) + l[m.end():]
+        return fn
+    rnd("registry lower bound one double up", bound_move("lo", 1))
+    rnd("registry lower bound one double down", bound_move("lo", -1))
+    rnd("registry upper bound one double up", bound_move("hi", 1))
+    rnd("registry upper bound one double down", bound_move("hi", -1))
+
+    def hi_rel(l, k):
+        m = re.search(r'(MkReal\("[^"]+", [-\d.e]+, [-\d.e]+, )([-\d.e]+)(, (?:true|false)\))', l)
+        return l[:m.start()] + m.group(1) + repr(float(m.group(2)) * (1 + 1e-12)) + m.group(3) + l[m.end():] if m else None
+    rnd("registry upper bound raised by a relative 1e-12", hi_rel)
     # the overflow guard of the whole-number branch (mutgate2 makes no delete-if-guard mutants): neutralised, a digit string that wraps 64 bits is accepted
     whole_rows = [rid for k, ids in key_rows.items() if re.search(r'^\s+(?:ms::)?MkWhole\("%s",' % re.escape(k), lines[idx[k]]) for rid in ids]
     gn = [n for n, l in enumerate(mlines) if l.strip() == "if (v > lim) { msg = sp.key + \": outside the allowed range\"; return false; }"]
