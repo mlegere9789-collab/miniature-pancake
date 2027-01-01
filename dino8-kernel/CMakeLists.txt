@@ -123,6 +123,7 @@ add_library(dino8_kernel STATIC
   src/rigmath_sq31.cpp
   src/gh_censustwentyfour.cpp
   src/gh_censusfourteen.cpp
+  src/gh_censusonehundredten.cpp
   src/rigsolve_fifteen.cpp
   src/objops_sq29.cpp
   src/meshobj_sq32.cpp
