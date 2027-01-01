@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_parameter_settings_censusonehundredfortyfive.h",
+"line": 90,
+"original": "ms::MkChoice(\"gpencil.editcurve_handle_type\", {\"free\", \"vector\", \"align\", \"auto\"}, \"auto\"),",
+"mutated": "ms::MkChoice(\"gpencil.editcurve_handle_type\", {\"free\", \"vector\", \"align\", \"auto\"}, \"free\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_parameter_settings_censusonehundredfortyfive.h",
+"line": 90,
+"original": "ms::MkChoice(\"gpencil.editcurve_handle_type\", {\"free\", \"vector\", \"align\", \"auto\"}, \"auto\"),",
+"mutated": "ms::MkChoice(\"gpencil.editcurve_handle_typex\", {\"free\", \"vector\", \"align\", \"auto\"}, \"auto\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_parameter_settings_censusonehundredfortyfive.h",
+"line": 90,
+"original": "ms::MkChoice(\"gpencil.editcurve_handle_type\", {\"free\", \"vector\", \"align\", \"auto\"}, \"auto\"),",
+"mutated": "ms::MkChoice(\"gpencil.editcurve_handle_type\", {\"freez\", \"vector\", \"align\", \"auto\"}, \"auto\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_parameter_settings_censusonehundredfortyfive.h",
+"line": 90,
+"original": "ms::MkChoice(\"gpencil.editcurve_handle_type\", {\"free\", \"vector\", \"align\", \"auto\"}, \"auto\"),",
+"mutated": "ms::MkChoice(\"gpencil.editcurve_handle_type\", {\"vector\", \"align\", \"auto\"}, \"auto\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_parameter_settings_censusonehundredfortyfive.h",
+"line": 90,
+"original": "ms::MkChoice(\"gpencil.editcurve_handle_type\", {\"free\", \"vector\", \"align\", \"auto\"}, \"auto\"),",
+"mutated": "ms::MkChoice(\"gpencil.editcurve_handle_type\", {\"free\", \"vector\", \"align\", \"auto\", \"zz\"}, \"auto\"),",
+"status": "killed",
+"round": "word added"
+}
+]

@@ -183,6 +183,14 @@ def main():
         new_lines = list(mlines)
         new_lines[pn[0]] = mlines[pn[0]].replace("%.10g", lit)
         rounds.append((name, new_lines, {rid: (pn[0] + 1, mlines[pn[0]].strip(), new_lines[pn[0]].strip()) for rid in real_rows}, MH))
+    # the overflow guard of the whole-number digit loop (the gate makes no delete-if-guard mutants): claim of every row with a whole-number setting
+    whole_rows = [rid for k, ids in key_rows.items() if re.search(r'^\s+(?:ms::)?MkWhole\("%s",' % re.escape(k), lines[idx[k]]) for rid in ids]
+    gn = [n for n, l in enumerate(mlines) if "if (v > lim) {" in l]
+    assert len(gn) == 1 and whole_rows, (gn, whole_rows)
+    for name, a, b in (("whole overflow guard neutralised", "if (v > lim) {", "if (false && v > lim) {"),):
+        new_lines = list(mlines)
+        new_lines[gn[0]] = mlines[gn[0]].replace(a, b)
+        rounds.append((name, new_lines, {rid: (gn[0] + 1, mlines[gn[0]].strip(), new_lines[gn[0]].strip()) for rid in whole_rows}, MH))
     per_row = {r["id"]: [] for r in rows}
     ovl = os.path.join(scratch, "ovl")
     for name, new, meta, hdr in rounds:
