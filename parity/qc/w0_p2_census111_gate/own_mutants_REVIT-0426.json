@@ -1,0 +1,58 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/schedule_tag_settings_censusonehundredeleven.h",
+"line": 53,
+"original": "ms::MkText(\"multi_category_tag.parameter\", \"Mark\", 64, false),",
+"mutated": "ms::MkText(\"multi_category_tag.parameter\", \"MarkX\", 64, false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/schedule_tag_settings_censusonehundredeleven.h",
+"line": 53,
+"original": "ms::MkText(\"multi_category_tag.parameter\", \"Mark\", 64, false),",
+"mutated": "ms::MkText(\"multi_category_tag.parameterx\", \"Mark\", 64, false),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/schedule_tag_settings_censusonehundredeleven.h",
+"line": 53,
+"original": "ms::MkText(\"multi_category_tag.parameter\", \"Mark\", 64, false),",
+"mutated": "ms::MkText(\"multi_category_tag.parameter\", \"Mark\", 65, false),",
+"status": "killed",
+"round": "text length limit raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/schedule_tag_settings_censusonehundredeleven.h",
+"line": 53,
+"original": "ms::MkText(\"multi_category_tag.parameter\", \"Mark\", 64, false),",
+"mutated": "ms::MkText(\"multi_category_tag.parameter\", \"Mark\", 63, false),",
+"status": "killed",
+"round": "text length limit lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/schedule_tag_settings_censusonehundredeleven.h",
+"line": 53,
+"original": "ms::MkText(\"multi_category_tag.parameter\", \"Mark\", 64, false),",
+"mutated": "ms::MkText(\"multi_category_tag.parameter\", \"Mark\", 64, true),",
+"status": "killed",
+"round": "empty text flag flipped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/schedule_tag_settings_censusonehundredeleven.h",
+"line": 164,
+"original": "values_[sp->key] = canon;",
+"mutated": "if (values_[sp->key] == sp->def) values_[sp->key] = canon;",
+"status": "killed",
+"round": "load first valid line wins"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/schedule_tag_settings_censusonehundredeleven.h",
+"line": 164,
+"original": "values_[sp->key] = canon;",
+"mutated": "if (canon != sp->def) values_[sp->key] = canon;",
+"status": "killed",
+"round": "load skips a line equal to the default"
+}
+]

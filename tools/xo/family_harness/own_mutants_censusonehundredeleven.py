@@ -173,16 +173,6 @@ def main():
     rnd("text length limit raised", maxlen_changed)
     rnd("text length limit lowered", maxlen_lowered)
     rnd("empty text flag flipped", empty_flipped)
-    # the %.10g precision of RealText is a string literal that the generated gate does not mutate: claim of every row with a real setting
-    real_rows = [rid for k, ids in key_rows.items() if re.search(r'^\s+(?:ms::)?MkReal\("%s",' % re.escape(k), lines[idx[k]]) for rid in ids]
-    MH = "dino8-kernel/include/dino8/kernel/model_settings_table.h"
-    mlines = open(os.path.join(wt, MH)).read().split("\n")
-    pn = [n for n, l in enumerate(mlines) if '"%.10g"' in l]
-    assert len(pn) == 1 and real_rows, (pn, real_rows)
-    for name, lit in (("real text precision raised", "%.11g"), ("real text precision lowered", "%.9g"), ("real text precision raised far", "%.17g")):
-        new_lines = list(mlines)
-        new_lines[pn[0]] = mlines[pn[0]].replace("%.10g", lit)
-        rounds.append((name, new_lines, {rid: (pn[0] + 1, mlines[pn[0]].strip(), new_lines[pn[0]].strip()) for rid in real_rows}, MH))
     # Load mutants (hand-made, the generated gate also covers them): the first valid line for a key wins; a line equal to the default is skipped
     ln_assign = [n for n, l in enumerate(lines) if l.strip() == "values_[sp->key] = canon;"]
     assert len(ln_assign) == 1, ln_assign
