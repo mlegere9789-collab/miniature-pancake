@@ -237,7 +237,7 @@ def offers(spec):
         cands = ["#a1B2c3", "a1B2c3", "#000000", "#FFFFFF", " #ff00ff ", "123456", "#abcdef", "ABCDEF", "", "#fff", "#12345", "#1234567", "#GGGGGG", "##112233", "12 456", "#12345g", "rgb(1,2,3)", "#", "0x112233", "#12-456"]
     elif kind == "t":
         mx, empty = par
-        cands = ["x", "  padded  ", "a b", "a" * mx, "a" * (mx + 1), "", "   ", "tab\tinside", "line\nbreak", "ctl\001", "del\177", "\tlead", "trail \t", " ", "\t", "\t\t", "caf\u00e9", "\u00e9" * (mx // 2), "\u00e9" * (mx // 2 + 1), "a" * (mx - 1) + " "]
+        cands = ["x", "  padded  ", "a b", "a" * mx, "a" * (mx + 1), "", "   ", "tab\tinside", "line\nbreak", "ctl\001", "del\177", "\tlead", "trail \t", " ", "\t", "\t\t", "caf\u00e9", "\u00e9" * (mx // 2), "\u00e9" * (mx // 2 + 1), "a" * (mx - 1) + " ", "a" * mx + " ", "\t" + "a" * mx, " \t" + "a" * mx + "\t ", "a" * mx + "\t", "\u00e9" * (mx // 2) + " ", "\t" + "\u00e9" * (mx // 2)]
     # padding that is not a blank or a tab (form feed, carriage return, vertical tab, no-break space, newline) is part of the text and is refused;
     # a NUL byte cannot be written into this table, the test builds those cases itself from the first accepted text
     if kind == "t":
