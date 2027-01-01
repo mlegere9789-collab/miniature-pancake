@@ -1,0 +1,18 @@
+[
+ {
+  "file": "dino8-kernel/src/gh_censusonehundredtwentyseven.cpp",
+  "line": 364,
+  "original": "return {\"minimise\", \"maximise\", \"target\"};",
+  "mutated": "return {\"minimise\", \"maximise\", \"target\", \"reach\"};",
+  "status": "killed",
+  "round": "extra objective word reach declared"
+ },
+ {
+  "file": "dino8-kernel/src/gh_censusonehundredtwentyseven.cpp",
+  "line": 372,
+  "original": "} else if (word == \"target\") {",
+  "mutated": "} else if (word == \"target\" || word == \"reach\") {",
+  "status": "killed",
+  "round": "objective word reach accepted by the conversion"
+ }
+]
