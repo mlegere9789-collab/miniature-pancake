@@ -84,8 +84,8 @@ inline bool ParseWhole(const std::string& t, long long& out) {
 inline bool NameChar(char c, bool dot) {
   return (c >= '0' && c <= '9') || (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || c == '_' || c == '-' || (dot && c == '.');
 }
-inline bool GoodName(const std::string& t, size_t max, bool dot) {
-  if (t.empty() || t.size() > max) return false;
+inline bool GoodName(const std::string& t, size_t limit, bool dot) {
+  if (t.empty() || t.size() > limit) return false;
   for (char c : t)
     if (!NameChar(c, dot)) return false;
   return true;
