@@ -45,7 +45,7 @@ for prog in sorted({r["program"] for r in rows.values()}):
         if p["program"] != prog:
             continue
         par = parents[rid]
-        new = {"id": p["split_id"], "program": [prog],
+        new = {"id": p["split_id"], "program": par["program"],
                "statement": "The part of %s not covered by its narrowed test (modelled with %s): %s; and, for the whole feature, the reference application's own definition of it, equality of its results with the reference application's for the same input, the clear message it gives for invalid input, and one undo step restoring the original." % (rid, p["op"], p["rest"]),
                "source": par["source"], "tier_now": "None", "target": "Strong", "superiority": par.get("superiority", "Match the reference application's tools and exceed them with exact-kernel precision."),
                "acceptance": [{"test_id": "T-" + p["split_id"], "corpus": "to be set by the squad that takes the row; the remainder of %s" % rid,
