@@ -1,0 +1,82 @@
+[
+ {
+  "file": "dino8-kernel/src/gh_censusonehundredtwentynine.cpp",
+  "line": 125,
+  "original": "if (nx < 1 || nx > 100) return \"cell count in x must be 1 to 100\";",
+  "mutated": "if (nx < 1 || nx > 100) return \"cell count in x must be 1 to 100x\";",
+  "status": "killed",
+  "round": "message or word text lengthened by one character"
+ },
+ {
+  "file": "dino8-kernel/src/gh_censusonehundredtwentynine.cpp",
+  "line": 125,
+  "original": "if (nx < 1 || nx > 100) return \"cell count in x must be 1 to 100\";",
+  "mutated": "if (nx < 1 || nx > 100) return \"Zell count in x must be 1 to 100\";",
+  "status": "killed",
+  "round": "first character of the text changed"
+ },
+ {
+  "file": "dino8-kernel/src/gh_censusonehundredtwentynine.cpp",
+  "line": 126,
+  "original": "if (ny < 1 || ny > 100) return \"cell count in y must be 1 to 100\";",
+  "mutated": "if (ny < 1 || ny > 100) return \"cell count in y must be 1 to 100x\";",
+  "status": "killed",
+  "round": "message or word text lengthened by one character"
+ },
+ {
+  "file": "dino8-kernel/src/gh_censusonehundredtwentynine.cpp",
+  "line": 126,
+  "original": "if (ny < 1 || ny > 100) return \"cell count in y must be 1 to 100\";",
+  "mutated": "if (ny < 1 || ny > 100) return \"Zell count in y must be 1 to 100\";",
+  "status": "killed",
+  "round": "first character of the text changed"
+ },
+ {
+  "file": "dino8-kernel/src/gh_censusonehundredtwentynine.cpp",
+  "line": 127,
+  "original": "if (!Positive(sx)) return \"cell size in x must be a number above 0\";",
+  "mutated": "if (!Positive(sx)) return \"cell size in x must be a number above 0x\";",
+  "status": "killed",
+  "round": "message or word text lengthened by one character"
+ },
+ {
+  "file": "dino8-kernel/src/gh_censusonehundredtwentynine.cpp",
+  "line": 127,
+  "original": "if (!Positive(sx)) return \"cell size in x must be a number above 0\";",
+  "mutated": "if (!Positive(sx)) return \"Zell size in x must be a number above 0\";",
+  "status": "killed",
+  "round": "first character of the text changed"
+ },
+ {
+  "file": "dino8-kernel/src/gh_censusonehundredtwentynine.cpp",
+  "line": 128,
+  "original": "if (!Positive(sy)) return \"cell size in y must be a number above 0\";",
+  "mutated": "if (!Positive(sy)) return \"cell size in y must be a number above 0x\";",
+  "status": "killed",
+  "round": "message or word text lengthened by one character"
+ },
+ {
+  "file": "dino8-kernel/src/gh_censusonehundredtwentynine.cpp",
+  "line": 128,
+  "original": "if (!Positive(sy)) return \"cell size in y must be a number above 0\";",
+  "mutated": "if (!Positive(sy)) return \"Zell size in y must be a number above 0\";",
+  "status": "killed",
+  "round": "first character of the text changed"
+ },
+ {
+  "file": "dino8-kernel/src/gh_censusonehundredtwentynine.cpp",
+  "line": 129,
+  "original": "if (!Good(offset)) return \"offset must be a finite number\";",
+  "mutated": "if (!Good(offset)) return \"offset must be a finite numberx\";",
+  "status": "killed",
+  "round": "message or word text lengthened by one character"
+ },
+ {
+  "file": "dino8-kernel/src/gh_censusonehundredtwentynine.cpp",
+  "line": 129,
+  "original": "if (!Good(offset)) return \"offset must be a finite number\";",
+  "mutated": "if (!Good(offset)) return \"Zffset must be a finite number\";",
+  "status": "killed",
+  "round": "first character of the text changed"
+ }
+]

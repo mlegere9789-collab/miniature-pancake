@@ -1,0 +1,50 @@
+[
+ {
+  "file": "dino8-kernel/src/gh_censusonehundredtwentynine.cpp",
+  "line": 153,
+  "original": "if (values.empty()) return \"at least one value is needed\";",
+  "mutated": "if (values.empty()) return \"at least one value is neededx\";",
+  "status": "killed",
+  "round": "message or word text lengthened by one character"
+ },
+ {
+  "file": "dino8-kernel/src/gh_censusonehundredtwentynine.cpp",
+  "line": 153,
+  "original": "if (values.empty()) return \"at least one value is needed\";",
+  "mutated": "if (values.empty()) return \"Zt least one value is needed\";",
+  "status": "killed",
+  "round": "first character of the text changed"
+ },
+ {
+  "file": "dino8-kernel/src/gh_censusonehundredtwentynine.cpp",
+  "line": 154,
+  "original": "if (block < 0) return \"block must be 0 or more\";",
+  "mutated": "if (block < 0) return \"block must be 0 or morex\";",
+  "status": "killed",
+  "round": "message or word text lengthened by one character"
+ },
+ {
+  "file": "dino8-kernel/src/gh_censusonehundredtwentynine.cpp",
+  "line": 154,
+  "original": "if (block < 0) return \"block must be 0 or more\";",
+  "mutated": "if (block < 0) return \"Zlock must be 0 or more\";",
+  "status": "killed",
+  "round": "first character of the text changed"
+ },
+ {
+  "file": "dino8-kernel/src/gh_censusonehundredtwentynine.cpp",
+  "line": 157,
+  "original": "if (n % bl != 0) return \"the number of values must be a multiple of the block\";",
+  "mutated": "if (n % bl != 0) return \"the number of values must be a multiple of the blockx\";",
+  "status": "killed",
+  "round": "message or word text lengthened by one character"
+ },
+ {
+  "file": "dino8-kernel/src/gh_censusonehundredtwentynine.cpp",
+  "line": 157,
+  "original": "if (n % bl != 0) return \"the number of values must be a multiple of the block\";",
+  "mutated": "if (n % bl != 0) return \"Zhe number of values must be a multiple of the block\";",
+  "status": "killed",
+  "round": "first character of the text changed"
+ }
+]

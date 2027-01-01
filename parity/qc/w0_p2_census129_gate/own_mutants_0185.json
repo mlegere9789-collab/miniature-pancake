@@ -1,0 +1,50 @@
+[
+ {
+  "file": "dino8-kernel/src/gh_censusonehundredtwentynine.cpp",
+  "line": 142,
+  "original": "if (!Good(low) || !Good(high)) return \"low and high must be finite numbers\";",
+  "mutated": "if (!Good(low) || !Good(high)) return \"low and high must be finite numbersx\";",
+  "status": "killed",
+  "round": "message or word text lengthened by one character"
+ },
+ {
+  "file": "dino8-kernel/src/gh_censusonehundredtwentynine.cpp",
+  "line": 142,
+  "original": "if (!Good(low) || !Good(high)) return \"low and high must be finite numbers\";",
+  "mutated": "if (!Good(low) || !Good(high)) return \"Zow and high must be finite numbers\";",
+  "status": "killed",
+  "round": "first character of the text changed"
+ },
+ {
+  "file": "dino8-kernel/src/gh_censusonehundredtwentynine.cpp",
+  "line": 143,
+  "original": "if (!(low < high)) return \"low must be below high\";",
+  "mutated": "if (!(low < high)) return \"low must be below highx\";",
+  "status": "killed",
+  "round": "message or word text lengthened by one character"
+ },
+ {
+  "file": "dino8-kernel/src/gh_censusonehundredtwentynine.cpp",
+  "line": 143,
+  "original": "if (!(low < high)) return \"low must be below high\";",
+  "mutated": "if (!(low < high)) return \"Zow must be below high\";",
+  "status": "killed",
+  "round": "first character of the text changed"
+ },
+ {
+  "file": "dino8-kernel/src/gh_censusonehundredtwentynine.cpp",
+  "line": 144,
+  "original": "if (segments < 0 || segments > 256) return \"segments must be 1 to 256\";",
+  "mutated": "if (segments < 0 || segments > 256) return \"segments must be 1 to 256x\";",
+  "status": "killed",
+  "round": "message or word text lengthened by one character"
+ },
+ {
+  "file": "dino8-kernel/src/gh_censusonehundredtwentynine.cpp",
+  "line": 144,
+  "original": "if (segments < 0 || segments > 256) return \"segments must be 1 to 256\";",
+  "mutated": "if (segments < 0 || segments > 256) return \"Zegments must be 1 to 256\";",
+  "status": "killed",
+  "round": "first character of the text changed"
+ }
+]

@@ -1,0 +1,154 @@
+[
+ {
+  "file": "dino8-kernel/src/gh_censusonehundredtwentynine.cpp",
+  "line": 73,
+  "original": "if (!Positive(thickness)) return \"thickness must be a number above 0\";",
+  "mutated": "if (!Positive(thickness)) return \"thickness must be a number above 0x\";",
+  "status": "killed",
+  "round": "message or word text lengthened by one character"
+ },
+ {
+  "file": "dino8-kernel/src/gh_censusonehundredtwentynine.cpp",
+  "line": 73,
+  "original": "if (!Positive(thickness)) return \"thickness must be a number above 0\";",
+  "mutated": "if (!Positive(thickness)) return \"Zhickness must be a number above 0\";",
+  "status": "killed",
+  "round": "first character of the text changed"
+ },
+ {
+  "file": "dino8-kernel/src/gh_censusonehundredtwentynine.cpp",
+  "line": 74,
+  "original": "if (!Positive(conductivity)) return \"conductivity must be a number above 0\";",
+  "mutated": "if (!Positive(conductivity)) return \"conductivity must be a number above 0x\";",
+  "status": "killed",
+  "round": "message or word text lengthened by one character"
+ },
+ {
+  "file": "dino8-kernel/src/gh_censusonehundredtwentynine.cpp",
+  "line": 74,
+  "original": "if (!Positive(conductivity)) return \"conductivity must be a number above 0\";",
+  "mutated": "if (!Positive(conductivity)) return \"Zonductivity must be a number above 0\";",
+  "status": "killed",
+  "round": "first character of the text changed"
+ },
+ {
+  "file": "dino8-kernel/src/gh_censusonehundredtwentynine.cpp",
+  "line": 75,
+  "original": "if (!Positive(density)) return \"density must be a number above 0\";",
+  "mutated": "if (!Positive(density)) return \"density must be a number above 0x\";",
+  "status": "killed",
+  "round": "message or word text lengthened by one character"
+ },
+ {
+  "file": "dino8-kernel/src/gh_censusonehundredtwentynine.cpp",
+  "line": 75,
+  "original": "if (!Positive(density)) return \"density must be a number above 0\";",
+  "mutated": "if (!Positive(density)) return \"Zensity must be a number above 0\";",
+  "status": "killed",
+  "round": "first character of the text changed"
+ },
+ {
+  "file": "dino8-kernel/src/gh_censusonehundredtwentynine.cpp",
+  "line": 76,
+  "original": "if (!Positive(specificHeat)) return \"specific heat must be a number above 0\";",
+  "mutated": "if (!Positive(specificHeat)) return \"specific heat must be a number above 0x\";",
+  "status": "killed",
+  "round": "message or word text lengthened by one character"
+ },
+ {
+  "file": "dino8-kernel/src/gh_censusonehundredtwentynine.cpp",
+  "line": 76,
+  "original": "if (!Positive(specificHeat)) return \"specific heat must be a number above 0\";",
+  "mutated": "if (!Positive(specificHeat)) return \"Zpecific heat must be a number above 0\";",
+  "status": "killed",
+  "round": "first character of the text changed"
+ },
+ {
+  "file": "dino8-kernel/src/gh_censusonehundredtwentynine.cpp",
+  "line": 84,
+  "original": "static const std::vector<std::string> v = {\"rough\", \"medium\", \"smooth\"};",
+  "mutated": "static const std::vector<std::string> v = {\"roughx\", \"medium\", \"smooth\"};",
+  "status": "killed",
+  "round": "message or word text lengthened by one character"
+ },
+ {
+  "file": "dino8-kernel/src/gh_censusonehundredtwentynine.cpp",
+  "line": 84,
+  "original": "static const std::vector<std::string> v = {\"rough\", \"medium\", \"smooth\"};",
+  "mutated": "static const std::vector<std::string> v = {\"Zough\", \"medium\", \"smooth\"};",
+  "status": "killed",
+  "round": "first character of the text changed"
+ },
+ {
+  "file": "dino8-kernel/src/gh_censusonehundredtwentynine.cpp",
+  "line": 84,
+  "original": "static const std::vector<std::string> v = {\"rough\", \"medium\", \"smooth\"};",
+  "mutated": "static const std::vector<std::string> v = {\"rough\", \"mediumx\", \"smooth\"};",
+  "status": "killed",
+  "round": "message or word text lengthened by one character"
+ },
+ {
+  "file": "dino8-kernel/src/gh_censusonehundredtwentynine.cpp",
+  "line": 84,
+  "original": "static const std::vector<std::string> v = {\"rough\", \"medium\", \"smooth\"};",
+  "mutated": "static const std::vector<std::string> v = {\"rough\", \"Zedium\", \"smooth\"};",
+  "status": "killed",
+  "round": "first character of the text changed"
+ },
+ {
+  "file": "dino8-kernel/src/gh_censusonehundredtwentynine.cpp",
+  "line": 84,
+  "original": "static const std::vector<std::string> v = {\"rough\", \"medium\", \"smooth\"};",
+  "mutated": "static const std::vector<std::string> v = {\"rough\", \"medium\", \"smoothx\"};",
+  "status": "killed",
+  "round": "message or word text lengthened by one character"
+ },
+ {
+  "file": "dino8-kernel/src/gh_censusonehundredtwentynine.cpp",
+  "line": 84,
+  "original": "static const std::vector<std::string> v = {\"rough\", \"medium\", \"smooth\"};",
+  "mutated": "static const std::vector<std::string> v = {\"rough\", \"medium\", \"Zmooth\"};",
+  "status": "killed",
+  "round": "first character of the text changed"
+ },
+ {
+  "file": "dino8-kernel/src/gh_censusonehundredtwentynine.cpp",
+  "line": 95,
+  "original": "return \"roughness must be one of rough, medium, smooth\";",
+  "mutated": "return \"roughness must be one of rough, medium, smoothx\";",
+  "status": "killed",
+  "round": "message or word text lengthened by one character"
+ },
+ {
+  "file": "dino8-kernel/src/gh_censusonehundredtwentynine.cpp",
+  "line": 95,
+  "original": "return \"roughness must be one of rough, medium, smooth\";",
+  "mutated": "return \"Zoughness must be one of rough, medium, smooth\";",
+  "status": "killed",
+  "round": "first character of the text changed"
+ },
+ {
+  "file": "dino8-kernel/src/gh_censusonehundredtwentynine.cpp",
+  "line": 84,
+  "original": "static const std::vector<std::string> v = {\"rough\", \"medium\", \"smooth\"};",
+  "mutated": "static const std::vector<std::string> v = {\"rough\", \"medium\", \"smooth\", \"extra\"};",
+  "status": "killed",
+  "round": "undeclared extra word added to the list"
+ },
+ {
+  "file": "dino8-kernel/src/gh_censusonehundredtwentynine.cpp",
+  "line": 84,
+  "original": "static const std::vector<std::string> v = {\"rough\", \"medium\", \"smooth\"};",
+  "mutated": "static const std::vector<std::string> v = {\"rough\", \"medium\"};",
+  "status": "killed",
+  "round": "declared word removed from the list"
+ },
+ {
+  "file": "dino8-kernel/src/gh_censusonehundredtwentynine.cpp",
+  "line": 84,
+  "original": "static const std::vector<std::string> v = {\"rough\", \"medium\", \"smooth\"};",
+  "mutated": "static const std::vector<std::string> v = {\"medium\", \"rough\", \"smooth\"};",
+  "status": "killed",
+  "round": "two words swapped in the list"
+ }
+]

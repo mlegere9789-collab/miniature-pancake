@@ -1,0 +1,34 @@
+[
+ {
+  "file": "dino8-kernel/src/gh_censusonehundredtwentynine.cpp",
+  "line": 64,
+  "original": "if (!Positive(young)) return \"Young's modulus must be a number above 0\";",
+  "mutated": "if (!Positive(young)) return \"Young's modulus must be a number above 0x\";",
+  "status": "killed",
+  "round": "message or word text lengthened by one character"
+ },
+ {
+  "file": "dino8-kernel/src/gh_censusonehundredtwentynine.cpp",
+  "line": 64,
+  "original": "if (!Positive(young)) return \"Young's modulus must be a number above 0\";",
+  "mutated": "if (!Positive(young)) return \"Zoung's modulus must be a number above 0\";",
+  "status": "killed",
+  "round": "first character of the text changed"
+ },
+ {
+  "file": "dino8-kernel/src/gh_censusonehundredtwentynine.cpp",
+  "line": 65,
+  "original": "if (!Good(poisson) || poisson < 0 || poisson >= 0.5) return \"Poisson's ratio must be at least 0 and below 0.5\";",
+  "mutated": "if (!Good(poisson) || poisson < 0 || poisson >= 0.5) return \"Poisson's ratio must be at least 0 and below 0.5x\";",
+  "status": "killed",
+  "round": "message or word text lengthened by one character"
+ },
+ {
+  "file": "dino8-kernel/src/gh_censusonehundredtwentynine.cpp",
+  "line": 65,
+  "original": "if (!Good(poisson) || poisson < 0 || poisson >= 0.5) return \"Poisson's ratio must be at least 0 and below 0.5\";",
+  "mutated": "if (!Good(poisson) || poisson < 0 || poisson >= 0.5) return \"Zoisson's ratio must be at least 0 and below 0.5\";",
+  "status": "killed",
+  "round": "first character of the text changed"
+ }
+]
