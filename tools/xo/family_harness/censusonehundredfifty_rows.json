@@ -128,7 +128,7 @@
   "split_id": "D8-BLENDER-SPLITB-9975",
   "rest": "extruding single edges or vertices, extruding several faces together, the manifold cleanup of the reference program, the gizmo and the mouse",
   "ref": "Blender",
-  "corpus": "fam_censusonehundredfifty_tests.cpp: 262 scripted calls of the model command extrude_closed and its setup (accepted, refused, undone, redone) replayed against the independent model's texts",
+  "corpus": "fam_censusonehundredfifty_tests.cpp: 494 scripted calls of the model command extrude_closed and its setup (accepted, refused, undone, redone) replayed against the independent model's texts",
   "tolerance": {
    "class": "EXACT",
    "threshold": "document texts, refusal messages and depths compared exactly"

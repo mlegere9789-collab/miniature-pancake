@@ -258,7 +258,7 @@ row("D8-BLENDER-CENSUS-0528", "BlenderExtrudeManifoldEditMeshMode", "extrude_clo
      S("face_new 99990 0 0 1 0 1 1", "extrude_closed 1 10"), S("face_new -99999 0 0 1 0 1 1", "extrude_closed 1 99999"), S("face_new -99999 0 0 1 0 1 1", "extrude_closed 1 199998"),
      S(SQ, "select 1", "extrude_closed 1 3"), S(SQ, CW, "select 1 2", "extrude_closed 1 3"), S(SQ, CW, "select 2", "extrude_closed 2 3"), S(SQ, CW, "select 1", "extrude_closed 2 3"),
      S(SQ, "extrude_closed 1 3", "make_component 2 part", "entity_label 2"), S(SQ, "extrude_closed 1 3", "extrude_closed 1 3"), S(SQ, "select 1", "set_origin 5 5 5", "extrude_closed 1 2"),
-     S(SQ, "layer_new roof", "select 1", "move_layer roof", "extrude_closed 1 2"), S(SQ, "select 1", "erase_hide", "extrude_closed 1 2"), S(SQ, "extrude_closed 1 2", "undo", "extrude_closed 1 3")] +
+     S(SQ, "layer_new roof", "select 1", "move_layer roof", "extrude_closed 1 2"), S(SQ, "select 1", "erase_hide", "extrude_closed 1 2"), S(SQ, "extrude_closed 1 2", "undo", "extrude_closed 1 3")] + face_cases() +
     junk(SQ, "extrude_closed", ["1", "2"]) +
     [ur(SQ, "extrude_closed 1 2", "face_new 0 0 0 5 0 5 5", "extrude_closed 3 4", "face_new 1 0 0 2 0 2 2"), ur(TRI, "extrude_closed 1 5", "undo", "redo", "extrude_closed 1 1"),
      S(SQ, "extrude_closed 1 2", "undo", "redo"), S(SQ, "extrude_closed 1 0", "undo")])
