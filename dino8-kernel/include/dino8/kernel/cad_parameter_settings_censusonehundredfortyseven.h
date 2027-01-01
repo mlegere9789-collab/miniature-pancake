@@ -44,7 +44,7 @@ inline std::vector<Spec> BuildRegistry() {
       ms::MkText("profile.current_name", "Default Profile", 64, false),
       ms::MkChoice("layout.space", {"model", "paper"}, "model"),
       ms::MkSwitch("ui.lock_interface", false),
-      ms::MkReal("object.annotation_scale", 1.0, 0.0, 1000000.0, true),
+      ms::MkReal("object.annotation_scale", 1.0, 0.01, 1000.0, false),
       ms::MkWhole("grip.array_levels", 1, 1, 16),
       ms::MkText("idrop.default_handler", "", 64, true),
   };

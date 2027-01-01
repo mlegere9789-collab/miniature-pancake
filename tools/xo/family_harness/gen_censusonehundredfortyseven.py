@@ -42,7 +42,7 @@ SPEC = [
     ('D8-AUTOCAD-CENSUS-0980', 'profile.current_name', 't', 'Default Profile', (64, False), 'Set Current Profile', 'the name of the profile that is active'),
     ('D8-AUTOCAD-CENSUS-1286', 'layout.space', 'c', 'model', ['model', 'paper'], 'Model or Paper Space', 'which of the two spaces of a layout is active'),
     ('D8-AUTOCAD-CENSUS-1289', 'ui.lock_interface', 'b', False, None, 'Lock UI', 'whether the interface is locked against changes'),
-    ('D8-AUTOCAD-CENSUS-1320', 'object.annotation_scale', 'r', 1, (0, 1000000, True), 'Properties Misc Annotation Scale', 'the annotation scale of an object'),
+    ('D8-AUTOCAD-CENSUS-1320', 'object.annotation_scale', 'r', 1, (0.01, 1000, False), 'Properties Misc Annotation Scale', 'the annotation scale of an object'),
     ('D8-AUTOCAD-CENSUS-1370', 'grip.array_levels', 'i', 1, (1, 16), 'Grip Array Levels', 'the number of array levels a grip edits'),
     ('D8-AUTOCAD-CENSUS-1404', 'idrop.default_handler', 't', '', (64, True), 'Set Default Content Handler', 'the name of the default content handler'),
 ]
