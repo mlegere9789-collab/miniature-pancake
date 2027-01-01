@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/rhino_limit_settings_censusonehundredfortytwo.h",
+"line": 45,
+"original": "ms::MkSwitch(\"selection.visible_only\", false),",
+"mutated": "ms::MkSwitch(\"selection.visible_only\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/rhino_limit_settings_censusonehundredfortytwo.h",
+"line": 45,
+"original": "ms::MkSwitch(\"selection.visible_only\", false),",
+"mutated": "ms::MkSwitch(\"selection.visible_onlyx\", false),",
+"status": "killed",
+"round": "key renamed"
+}
+]

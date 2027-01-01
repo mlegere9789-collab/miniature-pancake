@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/rhino_limit_settings_censusonehundredfortytwo.h",
+"line": 54,
+"original": "ms::MkSwitch(\"command.browser_preview\", true),",
+"mutated": "ms::MkSwitch(\"command.browser_preview\", false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/rhino_limit_settings_censusonehundredfortytwo.h",
+"line": 54,
+"original": "ms::MkSwitch(\"command.browser_preview\", true),",
+"mutated": "ms::MkSwitch(\"command.browser_previewx\", true),",
+"status": "killed",
+"round": "key renamed"
+}
+]

@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/rhino_limit_settings_censusonehundredfortytwo.h",
+"line": 70,
+"original": "ms::MkSwitch(\"render.sun_sky_enabled\", true),",
+"mutated": "ms::MkSwitch(\"render.sun_sky_enabled\", false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/rhino_limit_settings_censusonehundredfortytwo.h",
+"line": 70,
+"original": "ms::MkSwitch(\"render.sun_sky_enabled\", true),",
+"mutated": "ms::MkSwitch(\"render.sun_sky_enabledx\", true),",
+"status": "killed",
+"round": "key renamed"
+}
+]

@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/rhino_limit_settings_censusonehundredfortytwo.h",
+"line": 42,
+"original": "ms::MkChoice(\"layerstate.restore_mode\", {\"exact\", \"visibility\"}, \"exact\"),",
+"mutated": "ms::MkChoice(\"layerstate.restore_mode\", {\"exact\", \"visibility\"}, \"visibility\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/rhino_limit_settings_censusonehundredfortytwo.h",
+"line": 42,
+"original": "ms::MkChoice(\"layerstate.restore_mode\", {\"exact\", \"visibility\"}, \"exact\"),",
+"mutated": "ms::MkChoice(\"layerstate.restore_modex\", {\"exact\", \"visibility\"}, \"exact\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/rhino_limit_settings_censusonehundredfortytwo.h",
+"line": 42,
+"original": "ms::MkChoice(\"layerstate.restore_mode\", {\"exact\", \"visibility\"}, \"exact\"),",
+"mutated": "ms::MkChoice(\"layerstate.restore_mode\", {\"exactz\", \"visibility\"}, \"exact\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/rhino_limit_settings_censusonehundredfortytwo.h",
+"line": 42,
+"original": "ms::MkChoice(\"layerstate.restore_mode\", {\"exact\", \"visibility\"}, \"exact\"),",
+"mutated": "ms::MkChoice(\"layerstate.restore_mode\", {\"exact\"}, \"exact\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/rhino_limit_settings_censusonehundredfortytwo.h",
+"line": 42,
+"original": "ms::MkChoice(\"layerstate.restore_mode\", {\"exact\", \"visibility\"}, \"exact\"),",
+"mutated": "ms::MkChoice(\"layerstate.restore_mode\", {\"exact\", \"visibility\", \"zz\"}, \"exact\"),",
+"status": "killed",
+"round": "word added"
+}
+]

@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/rhino_limit_settings_censusonehundredfortytwo.h",
+"line": 51,
+"original": "ms::MkChoice(\"layout.platform_style\", {\"native\", \"classic\", \"unified\"}, \"native\"),",
+"mutated": "ms::MkChoice(\"layout.platform_style\", {\"native\", \"classic\", \"unified\"}, \"classic\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/rhino_limit_settings_censusonehundredfortytwo.h",
+"line": 51,
+"original": "ms::MkChoice(\"layout.platform_style\", {\"native\", \"classic\", \"unified\"}, \"native\"),",
+"mutated": "ms::MkChoice(\"layout.platform_stylex\", {\"native\", \"classic\", \"unified\"}, \"native\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/rhino_limit_settings_censusonehundredfortytwo.h",
+"line": 51,
+"original": "ms::MkChoice(\"layout.platform_style\", {\"native\", \"classic\", \"unified\"}, \"native\"),",
+"mutated": "ms::MkChoice(\"layout.platform_style\", {\"nativez\", \"classic\", \"unified\"}, \"native\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/rhino_limit_settings_censusonehundredfortytwo.h",
+"line": 51,
+"original": "ms::MkChoice(\"layout.platform_style\", {\"native\", \"classic\", \"unified\"}, \"native\"),",
+"mutated": "ms::MkChoice(\"layout.platform_style\", {\"native\", \"classic\"}, \"native\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/rhino_limit_settings_censusonehundredfortytwo.h",
+"line": 51,
+"original": "ms::MkChoice(\"layout.platform_style\", {\"native\", \"classic\", \"unified\"}, \"native\"),",
+"mutated": "ms::MkChoice(\"layout.platform_style\", {\"native\", \"classic\", \"unified\", \"zz\"}, \"native\"),",
+"status": "killed",
+"round": "word added"
+}
+]

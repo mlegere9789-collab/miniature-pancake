@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/rhino_limit_settings_censusonehundredfortytwo.h",
+"line": 78,
+"original": "ms::MkChoice(\"navigation.scheme\", {\"classic\", \"modern\", \"turntable\"}, \"modern\"),",
+"mutated": "ms::MkChoice(\"navigation.scheme\", {\"classic\", \"modern\", \"turntable\"}, \"classic\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/rhino_limit_settings_censusonehundredfortytwo.h",
+"line": 78,
+"original": "ms::MkChoice(\"navigation.scheme\", {\"classic\", \"modern\", \"turntable\"}, \"modern\"),",
+"mutated": "ms::MkChoice(\"navigation.schemex\", {\"classic\", \"modern\", \"turntable\"}, \"modern\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/rhino_limit_settings_censusonehundredfortytwo.h",
+"line": 78,
+"original": "ms::MkChoice(\"navigation.scheme\", {\"classic\", \"modern\", \"turntable\"}, \"modern\"),",
+"mutated": "ms::MkChoice(\"navigation.scheme\", {\"classicz\", \"modern\", \"turntable\"}, \"modern\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/rhino_limit_settings_censusonehundredfortytwo.h",
+"line": 78,
+"original": "ms::MkChoice(\"navigation.scheme\", {\"classic\", \"modern\", \"turntable\"}, \"modern\"),",
+"mutated": "ms::MkChoice(\"navigation.scheme\", {\"classic\", \"modern\"}, \"modern\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/rhino_limit_settings_censusonehundredfortytwo.h",
+"line": 78,
+"original": "ms::MkChoice(\"navigation.scheme\", {\"classic\", \"modern\", \"turntable\"}, \"modern\"),",
+"mutated": "ms::MkChoice(\"navigation.scheme\", {\"classic\", \"modern\", \"turntable\", \"zz\"}, \"modern\"),",
+"status": "killed",
+"round": "word added"
+}
+]

@@ -1,0 +1,58 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/rhino_limit_settings_censusonehundredfortytwo.h",
+"line": 67,
+"original": "ms::MkWhole(\"retopo.guide_curves_max\", 16, 0, 256),",
+"mutated": "ms::MkWhole(\"retopo.guide_curves_max\", 17, 0, 256),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/rhino_limit_settings_censusonehundredfortytwo.h",
+"line": 67,
+"original": "ms::MkWhole(\"retopo.guide_curves_max\", 16, 0, 256),",
+"mutated": "ms::MkWhole(\"retopo.guide_curves_maxx\", 16, 0, 256),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/rhino_limit_settings_censusonehundredfortytwo.h",
+"line": 67,
+"original": "ms::MkWhole(\"retopo.guide_curves_max\", 16, 0, 256),",
+"mutated": "ms::MkWhole(\"retopo.guide_curves_max\", 16, 1, 256),",
+"status": "killed",
+"round": "lower bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/rhino_limit_settings_censusonehundredfortytwo.h",
+"line": 67,
+"original": "ms::MkWhole(\"retopo.guide_curves_max\", 16, 0, 256),",
+"mutated": "ms::MkWhole(\"retopo.guide_curves_max\", 16, -1, 256),",
+"status": "killed",
+"round": "lower bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/rhino_limit_settings_censusonehundredfortytwo.h",
+"line": 67,
+"original": "ms::MkWhole(\"retopo.guide_curves_max\", 16, 0, 256),",
+"mutated": "ms::MkWhole(\"retopo.guide_curves_max\", 16, 0, 257),",
+"status": "killed",
+"round": "upper bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/rhino_limit_settings_censusonehundredfortytwo.h",
+"line": 67,
+"original": "ms::MkWhole(\"retopo.guide_curves_max\", 16, 0, 256),",
+"mutated": "ms::MkWhole(\"retopo.guide_curves_max\", 16, 0, 255),",
+"status": "killed",
+"round": "upper bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+"line": 217,
+"original": "if (v > lim) { msg = sp.key + \": outside the allowed range\"; return false; }",
+"mutated": "if (false) { msg = sp.key + \": outside the allowed range\"; return false; }",
+"status": "killed",
+"round": "overflow guard neutralised"
+}
+]

@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/rhino_limit_settings_censusonehundredfortytwo.h",
+"line": 53,
+"original": "ms::MkChoice(\"onboarding.hint_level\", {\"off\", \"contextual\", \"guided\"}, \"contextual\"),",
+"mutated": "ms::MkChoice(\"onboarding.hint_level\", {\"off\", \"contextual\", \"guided\"}, \"off\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/rhino_limit_settings_censusonehundredfortytwo.h",
+"line": 53,
+"original": "ms::MkChoice(\"onboarding.hint_level\", {\"off\", \"contextual\", \"guided\"}, \"contextual\"),",
+"mutated": "ms::MkChoice(\"onboarding.hint_levelx\", {\"off\", \"contextual\", \"guided\"}, \"contextual\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/rhino_limit_settings_censusonehundredfortytwo.h",
+"line": 53,
+"original": "ms::MkChoice(\"onboarding.hint_level\", {\"off\", \"contextual\", \"guided\"}, \"contextual\"),",
+"mutated": "ms::MkChoice(\"onboarding.hint_level\", {\"offz\", \"contextual\", \"guided\"}, \"contextual\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/rhino_limit_settings_censusonehundredfortytwo.h",
+"line": 53,
+"original": "ms::MkChoice(\"onboarding.hint_level\", {\"off\", \"contextual\", \"guided\"}, \"contextual\"),",
+"mutated": "ms::MkChoice(\"onboarding.hint_level\", {\"off\", \"contextual\"}, \"contextual\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/rhino_limit_settings_censusonehundredfortytwo.h",
+"line": 53,
+"original": "ms::MkChoice(\"onboarding.hint_level\", {\"off\", \"contextual\", \"guided\"}, \"contextual\"),",
+"mutated": "ms::MkChoice(\"onboarding.hint_level\", {\"off\", \"contextual\", \"guided\", \"zz\"}, \"contextual\"),",
+"status": "killed",
+"round": "word added"
+}
+]

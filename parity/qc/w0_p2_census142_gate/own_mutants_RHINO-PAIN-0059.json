@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/rhino_limit_settings_censusonehundredfortytwo.h",
+"line": 44,
+"original": "ms::MkSwitch(\"undo.journal_append_only\", true),",
+"mutated": "ms::MkSwitch(\"undo.journal_append_only\", false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/rhino_limit_settings_censusonehundredfortytwo.h",
+"line": 44,
+"original": "ms::MkSwitch(\"undo.journal_append_only\", true),",
+"mutated": "ms::MkSwitch(\"undo.journal_append_onlyx\", true),",
+"status": "killed",
+"round": "key renamed"
+}
+]

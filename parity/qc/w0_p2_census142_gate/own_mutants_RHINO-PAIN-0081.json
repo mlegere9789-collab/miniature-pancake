@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/rhino_limit_settings_censusonehundredfortytwo.h",
+"line": 56,
+"original": "ms::MkChoice(\"units.default_system\", {\"metric\", \"imperial\"}, \"metric\"),",
+"mutated": "ms::MkChoice(\"units.default_system\", {\"metric\", \"imperial\"}, \"imperial\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/rhino_limit_settings_censusonehundredfortytwo.h",
+"line": 56,
+"original": "ms::MkChoice(\"units.default_system\", {\"metric\", \"imperial\"}, \"metric\"),",
+"mutated": "ms::MkChoice(\"units.default_systemx\", {\"metric\", \"imperial\"}, \"metric\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/rhino_limit_settings_censusonehundredfortytwo.h",
+"line": 56,
+"original": "ms::MkChoice(\"units.default_system\", {\"metric\", \"imperial\"}, \"metric\"),",
+"mutated": "ms::MkChoice(\"units.default_system\", {\"metricz\", \"imperial\"}, \"metric\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/rhino_limit_settings_censusonehundredfortytwo.h",
+"line": 56,
+"original": "ms::MkChoice(\"units.default_system\", {\"metric\", \"imperial\"}, \"metric\"),",
+"mutated": "ms::MkChoice(\"units.default_system\", {\"metric\"}, \"metric\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/rhino_limit_settings_censusonehundredfortytwo.h",
+"line": 56,
+"original": "ms::MkChoice(\"units.default_system\", {\"metric\", \"imperial\"}, \"metric\"),",
+"mutated": "ms::MkChoice(\"units.default_system\", {\"metric\", \"imperial\", \"zz\"}, \"metric\"),",
+"status": "killed",
+"round": "word added"
+}
+]

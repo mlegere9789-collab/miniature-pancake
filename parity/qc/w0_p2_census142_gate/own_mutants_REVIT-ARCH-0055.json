@@ -1,0 +1,74 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_option_settings_censusonehundredtwentytwo.h",
+"line": 50,
+"original": "ms::MkWhole(\"stair_number.start_value\", 1, 0, 100000),",
+"mutated": "ms::MkWhole(\"stair_number.start_value\", 2, 0, 100000),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_option_settings_censusonehundredtwentytwo.h",
+"line": 50,
+"original": "ms::MkWhole(\"stair_number.start_value\", 1, 0, 100000),",
+"mutated": "ms::MkWhole(\"stair_number.start_valuex\", 1, 0, 100000),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_option_settings_censusonehundredtwentytwo.h",
+"line": 50,
+"original": "ms::MkWhole(\"stair_number.start_value\", 1, 0, 100000),",
+"mutated": "ms::MkWhole(\"stair_number.start_value\", 1, 1, 100000),",
+"status": "killed",
+"round": "lower bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_option_settings_censusonehundredtwentytwo.h",
+"line": 50,
+"original": "ms::MkWhole(\"stair_number.start_value\", 1, 0, 100000),",
+"mutated": "ms::MkWhole(\"stair_number.start_value\", 1, -1, 100000),",
+"status": "killed",
+"round": "lower bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_option_settings_censusonehundredtwentytwo.h",
+"line": 50,
+"original": "ms::MkWhole(\"stair_number.start_value\", 1, 0, 100000),",
+"mutated": "ms::MkWhole(\"stair_number.start_value\", 1, 0, 100001),",
+"status": "killed",
+"round": "upper bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_option_settings_censusonehundredtwentytwo.h",
+"line": 50,
+"original": "ms::MkWhole(\"stair_number.start_value\", 1, 0, 100000),",
+"mutated": "ms::MkWhole(\"stair_number.start_value\", 1, 0, 99999),",
+"status": "killed",
+"round": "upper bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_option_settings_censusonehundredtwentytwo.h",
+"line": 171,
+"original": "values_[sp->key] = canon;",
+"mutated": "if (values_[sp->key] == sp->def) values_[sp->key] = canon;",
+"status": "killed",
+"round": "load first valid line wins"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_option_settings_censusonehundredtwentytwo.h",
+"line": 171,
+"original": "values_[sp->key] = canon;",
+"mutated": "if (canon != sp->def) values_[sp->key] = canon;",
+"status": "killed",
+"round": "load skips a line equal to the default"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+"line": 217,
+"original": "if (v > lim) { msg = sp.key + \": outside the allowed range\"; return false; }",
+"mutated": "if (false) { msg = sp.key + \": outside the allowed range\"; return false; }",
+"status": "killed",
+"round": "overflow guard deleted"
+}
+]
