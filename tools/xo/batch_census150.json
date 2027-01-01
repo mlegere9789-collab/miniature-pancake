@@ -1,11 +1,11 @@
 {
  "batch_id": "p2-census150",
  "branch": "w0-p2-census150",
- "scope_note": "These credits cover 21 Blender and SketchUp tool and operator rows with a document-state effect on a small own element store (horizontal faces, solids, layers, trays, components, cursor, axes and selection) with undo and redo: move, rotate, scale, transform, mirror, extrude, push-pull, delete, hide, origin and cursor, trays, layers, components and the undo history; each is rewritten into a measurable clause set (accepted calls and the resulting closed-form document text, refusals with their message, undo and redo depths and round trip) and pinned by tables from an independent Python model; none claims equality with the reference applications; their own behaviour stays in the open remainder rows.",
+ "scope_note": "These credits cover 18 Blender and SketchUp tool and operator rows with a document-state effect on a small own element store (horizontal faces, solids, layers, trays, components, cursor, axes and selection) with undo and redo: move, rotate, scale, transform, mirror, extrude, push-pull, delete, hide, origin and cursor, trays, layers, components and the undo history; each is rewritten into a measurable clause set (accepted calls and the resulting closed-form document text, refusals with their message, undo and redo depths and round trip) and pinned by tables from an independent Python model; none claims equality with the reference applications; their own behaviour stays in the open remainder rows.",
  "claim_map": {
   "file": "dino8-kernel/include/dino8/kernel/modeling_edit_commands.h",
-  "note": "Claimed code: the new header in full, every mutant the tool generates (--max-per-line 100, --max 6000, above the candidate count, nothing sampled out): lines 1-577 (whole-number parsing, name check, area, turn and scale helpers, the text dump, the command splitter and dispatcher, every command, undo and redo, the history answer). The commands that no row names (face_new, select, push_pull, layer_new, cursor_set) are relied on by every row's setup and are gated and tested in the same corpus. Gate runs at the branch tip with a seed different from the tuning runs.",
-  "tests_run": "all 21 tests of the family",
+  "note": "Claimed code: the new header in full, every mutant the tool generates (--max-per-line 100, --max 6000, above the candidate count, nothing sampled out): lines 1-577 (whole-number parsing, name check, area, turn and scale helpers, the text dump, the command splitter and dispatcher, every command, undo and redo, the history answer). The commands that no row names (face_new, select, push_pull, push_pull_copy, push_pull_repeat, erase_hide, layer_new, cursor_set; the last four have no row of this batch because another branch took their rows, their scripted cases run inside the tests of rows 0528 and 0659) are relied on by every row's setup and are gated and tested in the same corpus. Gate runs at the branch tip with a seed different from the tuning runs.",
+  "tests_run": "all 18 tests of the family",
   "groups": [
    {
     "gate": "parity/qc/w0_p2_census150_gate/model.json",
@@ -27,9 +27,6 @@
      "D8-BLENDER-CENSUS-2371",
      "D8-SKETCHUP-CENSUS-0654",
      "D8-SKETCHUP-CENSUS-0659",
-     "D8-SKETCHUP-CENSUS-0106",
-     "D8-SKETCHUP-CENSUS-0116",
-     "D8-SKETCHUP-CENSUS-0120",
      "D8-SKETCHUP-CENSUS-0056",
      "D8-SKETCHUP-CENSUS-0055",
      "D8-SKETCHUP-CENSUS-0599",
@@ -65,7 +62,7 @@
    "own_mutants": 0,
    "own_killed": 0,
    "split_rows": [
-    "D8-BLENDER-SPLITB-9971"
+    "D8-BLENDER-SPLITB-9930"
    ]
   },
   {
@@ -93,7 +90,7 @@
    "own_mutants": 0,
    "own_killed": 0,
    "split_rows": [
-    "D8-BLENDER-SPLITB-9972"
+    "D8-BLENDER-SPLITB-9931"
    ]
   },
   {
@@ -121,7 +118,7 @@
    "own_mutants": 0,
    "own_killed": 0,
    "split_rows": [
-    "D8-BLENDER-SPLITB-9973"
+    "D8-BLENDER-SPLITB-9932"
    ]
   },
   {
@@ -149,7 +146,7 @@
    "own_mutants": 0,
    "own_killed": 0,
    "split_rows": [
-    "D8-BLENDER-SPLITB-9974"
+    "D8-BLENDER-SPLITB-9933"
    ]
   },
   {
@@ -177,7 +174,7 @@
    "own_mutants": 0,
    "own_killed": 0,
    "split_rows": [
-    "D8-BLENDER-SPLITB-9975"
+    "D8-BLENDER-SPLITB-9934"
    ]
   },
   {
@@ -205,7 +202,7 @@
    "own_mutants": 0,
    "own_killed": 0,
    "split_rows": [
-    "D8-BLENDER-SPLITB-9976"
+    "D8-BLENDER-SPLITB-9935"
    ]
   },
   {
@@ -233,7 +230,7 @@
    "own_mutants": 0,
    "own_killed": 0,
    "split_rows": [
-    "D8-BLENDER-SPLITB-9977"
+    "D8-BLENDER-SPLITB-9936"
    ]
   },
   {
@@ -261,7 +258,7 @@
    "own_mutants": 0,
    "own_killed": 0,
    "split_rows": [
-    "D8-BLENDER-SPLITB-9978"
+    "D8-BLENDER-SPLITB-9937"
    ]
   },
   {
@@ -289,7 +286,7 @@
    "own_mutants": 0,
    "own_killed": 0,
    "split_rows": [
-    "D8-BLENDER-SPLITB-9979"
+    "D8-BLENDER-SPLITB-9938"
    ]
   },
   {
@@ -317,7 +314,7 @@
    "own_mutants": 0,
    "own_killed": 0,
    "split_rows": [
-    "D8-BLENDER-SPLITB-9980"
+    "D8-BLENDER-SPLITB-9939"
    ]
   },
   {
@@ -345,7 +342,7 @@
    "own_mutants": 0,
    "own_killed": 0,
    "split_rows": [
-    "D8-BLENDER-SPLITB-9981"
+    "D8-BLENDER-SPLITB-9940"
    ]
   },
   {
@@ -373,7 +370,7 @@
    "own_mutants": 0,
    "own_killed": 0,
    "split_rows": [
-    "D8-SKETCHUP-SPLITB-9971"
+    "D8-SKETCHUP-SPLITB-9930"
    ]
   },
   {
@@ -401,91 +398,7 @@
    "own_mutants": 0,
    "own_killed": 0,
    "split_rows": [
-    "D8-SKETCHUP-SPLITB-9972"
-   ]
-  },
-  {
-   "id": "D8-SKETCHUP-CENSUS-0106",
-   "tests": [
-    "extra::FamCensusOneHundredFiftySketchupHideWithEraser"
-   ],
-   "clauses": [
-    {
-     "id": "c1",
-     "text": "every scripted call that the declared grammar accepts succeeds and leaves the document exactly as the independent model's text says (entities with nodes, heights, layer, hidden flag, component, origin, doubled area and doubled volume; layers, trays, axes, cursor, remembered distance and selection) and answers the model's message with its closed-form number"
-    },
-    {
-     "id": "c2",
-     "text": "every other scripted call is refused with exactly the model's message (it starts with the command name), and the document text and the two depths stay as they were"
-    },
-    {
-     "id": "c3",
-     "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were; the history answer lists the undo steps and the redo steps"
-    }
-   ],
-   "gate_files": [
-    "parity/qc/w0_p2_census150_gate/model.json"
-   ],
-   "own_mutants": 0,
-   "own_killed": 0,
-   "split_rows": [
-    "D8-SKETCHUP-SPLITB-9973"
-   ]
-  },
-  {
-   "id": "D8-SKETCHUP-CENSUS-0116",
-   "tests": [
-    "extra::FamCensusOneHundredFiftySketchupPushPullNewFace"
-   ],
-   "clauses": [
-    {
-     "id": "c1",
-     "text": "every scripted call that the declared grammar accepts succeeds and leaves the document exactly as the independent model's text says (entities with nodes, heights, layer, hidden flag, component, origin, doubled area and doubled volume; layers, trays, axes, cursor, remembered distance and selection) and answers the model's message with its closed-form number"
-    },
-    {
-     "id": "c2",
-     "text": "every other scripted call is refused with exactly the model's message (it starts with the command name), and the document text and the two depths stay as they were"
-    },
-    {
-     "id": "c3",
-     "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were; the history answer lists the undo steps and the redo steps"
-    }
-   ],
-   "gate_files": [
-    "parity/qc/w0_p2_census150_gate/model.json"
-   ],
-   "own_mutants": 0,
-   "own_killed": 0,
-   "split_rows": [
-    "D8-SKETCHUP-SPLITB-9974"
-   ]
-  },
-  {
-   "id": "D8-SKETCHUP-CENSUS-0120",
-   "tests": [
-    "extra::FamCensusOneHundredFiftySketchupPushPullRepeat"
-   ],
-   "clauses": [
-    {
-     "id": "c1",
-     "text": "every scripted call that the declared grammar accepts succeeds and leaves the document exactly as the independent model's text says (entities with nodes, heights, layer, hidden flag, component, origin, doubled area and doubled volume; layers, trays, axes, cursor, remembered distance and selection) and answers the model's message with its closed-form number"
-    },
-    {
-     "id": "c2",
-     "text": "every other scripted call is refused with exactly the model's message (it starts with the command name), and the document text and the two depths stay as they were"
-    },
-    {
-     "id": "c3",
-     "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were; the history answer lists the undo steps and the redo steps"
-    }
-   ],
-   "gate_files": [
-    "parity/qc/w0_p2_census150_gate/model.json"
-   ],
-   "own_mutants": 0,
-   "own_killed": 0,
-   "split_rows": [
-    "D8-SKETCHUP-SPLITB-9975"
+    "D8-SKETCHUP-SPLITB-9931"
    ]
   },
   {
@@ -513,7 +426,7 @@
    "own_mutants": 0,
    "own_killed": 0,
    "split_rows": [
-    "D8-SKETCHUP-SPLITB-9976"
+    "D8-SKETCHUP-SPLITB-9932"
    ]
   },
   {
@@ -541,7 +454,7 @@
    "own_mutants": 0,
    "own_killed": 0,
    "split_rows": [
-    "D8-SKETCHUP-SPLITB-9977"
+    "D8-SKETCHUP-SPLITB-9933"
    ]
   },
   {
@@ -569,7 +482,7 @@
    "own_mutants": 0,
    "own_killed": 0,
    "split_rows": [
-    "D8-SKETCHUP-SPLITB-9978"
+    "D8-SKETCHUP-SPLITB-9934"
    ]
   },
   {
@@ -597,7 +510,7 @@
    "own_mutants": 0,
    "own_killed": 0,
    "split_rows": [
-    "D8-SKETCHUP-SPLITB-9979"
+    "D8-SKETCHUP-SPLITB-9935"
    ]
   },
   {
@@ -625,7 +538,7 @@
    "own_mutants": 0,
    "own_killed": 0,
    "split_rows": [
-    "D8-SKETCHUP-SPLITB-9980"
+    "D8-SKETCHUP-SPLITB-9936"
    ]
   }
  ]

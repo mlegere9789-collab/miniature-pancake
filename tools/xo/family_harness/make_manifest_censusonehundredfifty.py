@@ -60,7 +60,7 @@ def row_gates(rid):
 
 
 manifest = {"batch_id": a.batch_id, "branch": a.branch,
-            "scope_note": "These credits cover 21 Blender and SketchUp tool and operator rows with a document-state effect on a small own element store (horizontal faces, solids, layers, trays, components, cursor, axes and selection) with undo and redo: move, rotate, scale, transform, mirror, extrude, push-pull, delete, hide, origin and cursor, trays, layers, components and the undo history; each is rewritten into a measurable clause set (accepted calls and the resulting closed-form document text, refusals with their message, undo and redo depths and round trip) and pinned by tables from an independent Python model; none claims equality with the reference applications; their own behaviour stays in the open remainder rows.",
+            "scope_note": "These credits cover 18 Blender and SketchUp tool and operator rows with a document-state effect on a small own element store (horizontal faces, solids, layers, trays, components, cursor, axes and selection) with undo and redo: move, rotate, scale, transform, mirror, extrude, push-pull, delete, hide, origin and cursor, trays, layers, components and the undo history; each is rewritten into a measurable clause set (accepted calls and the resulting closed-form document text, refusals with their message, undo and redo depths and round trip) and pinned by tables from an independent Python model; none claims equality with the reference applications; their own behaviour stays in the open remainder rows.",
             "claim_map": claims, "rows": []}
 lines = []
 for r in rows:

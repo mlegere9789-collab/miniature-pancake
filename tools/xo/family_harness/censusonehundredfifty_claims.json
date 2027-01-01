@@ -1,6 +1,6 @@
 {
  "file": "dino8-kernel/include/dino8/kernel/modeling_edit_commands.h",
- "note": "Claimed code: the new header in full, every mutant the tool generates (--max-per-line 100, --max 6000, above the candidate count, nothing sampled out): lines 1-577 (whole-number parsing, name check, area, turn and scale helpers, the text dump, the command splitter and dispatcher, every command, undo and redo, the history answer). The commands that no row names (face_new, select, push_pull, layer_new, cursor_set) are relied on by every row's setup and are gated and tested in the same corpus. Gate runs at the branch tip with a seed different from the tuning runs.",
+ "note": "Claimed code: the new header in full, every mutant the tool generates (--max-per-line 100, --max 6000, above the candidate count, nothing sampled out): lines 1-577 (whole-number parsing, name check, area, turn and scale helpers, the text dump, the command splitter and dispatcher, every command, undo and redo, the history answer). The commands that no row names (face_new, select, push_pull, push_pull_copy, push_pull_repeat, erase_hide, layer_new, cursor_set; the last four have no row of this batch because another branch took their rows, their scripted cases run inside the tests of rows 0528 and 0659) are relied on by every row's setup and are gated and tested in the same corpus. Gate runs at the branch tip with a seed different from the tuning runs.",
  "tests_run": "all 18 tests of the family",
  "groups": [
   {
