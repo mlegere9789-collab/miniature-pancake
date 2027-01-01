@@ -674,7 +674,7 @@
   "statement": "Dino 8 keeps the Push/Pull new face (Ctrl) feature as the command pushpull_keep of its layout and modelling edit model: it pushpull_keep extrudes the face with the given non-zero distance into a new box item (base at the face elevation, height the distance, a negative distance goes down, volume = area times distance size) and leaves the original face where it was, whereas plain pushpull consumes the face and takes it out of the selection; the distance is remembered for the repeat command; a missing or non-face item, a zero distance or a malformed argument is refused; one undo step; it takes only the declared arguments and refuses every other call with a message that starts with the command name, leaving the board and the undo list as they were.",
   "split_id": "D8-SKETCHUP-SPLITB-6574",
   "rest": "the interactive preview, the Ctrl key itself, faces that are not axis-aligned rectangles and the merging of coplanar faces in the reference program",
-  "corpus": "fam_censushundredfive_tests.cpp: 165 scripted calls in 30 cases of the model command pushpull_keep (134 accepted, 124 undo steps, 1 with two redo entries pending; refused, undone, redone) replayed against the independent model's texts",
+  "corpus": "fam_censushundredfive_tests.cpp: 175 scripted calls in 31 cases of the model command pushpull_keep (144 accepted, 134 undo steps, 1 with two redo entries pending; refused, undone, redone) replayed against the independent model's texts",
   "tolerance": {
    "class": "EXACT",
    "threshold": "board texts, messages and depths compared exactly"
