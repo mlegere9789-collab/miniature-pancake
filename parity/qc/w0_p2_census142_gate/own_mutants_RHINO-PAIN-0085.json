@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/rhino_limit_settings_censusonehundredfortytwo.h",
+"line": 57,
+"original": "ms::MkChoice(\"pricing.tier\", {\"maker\", \"standard\", \"pro\"}, \"standard\"),",
+"mutated": "ms::MkChoice(\"pricing.tier\", {\"maker\", \"standard\", \"pro\"}, \"maker\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/rhino_limit_settings_censusonehundredfortytwo.h",
+"line": 57,
+"original": "ms::MkChoice(\"pricing.tier\", {\"maker\", \"standard\", \"pro\"}, \"standard\"),",
+"mutated": "ms::MkChoice(\"pricing.tierx\", {\"maker\", \"standard\", \"pro\"}, \"standard\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/rhino_limit_settings_censusonehundredfortytwo.h",
+"line": 57,
+"original": "ms::MkChoice(\"pricing.tier\", {\"maker\", \"standard\", \"pro\"}, \"standard\"),",
+"mutated": "ms::MkChoice(\"pricing.tier\", {\"makerz\", \"standard\", \"pro\"}, \"standard\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/rhino_limit_settings_censusonehundredfortytwo.h",
+"line": 57,
+"original": "ms::MkChoice(\"pricing.tier\", {\"maker\", \"standard\", \"pro\"}, \"standard\"),",
+"mutated": "ms::MkChoice(\"pricing.tier\", {\"maker\", \"standard\"}, \"standard\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/rhino_limit_settings_censusonehundredfortytwo.h",
+"line": 57,
+"original": "ms::MkChoice(\"pricing.tier\", {\"maker\", \"standard\", \"pro\"}, \"standard\"),",
+"mutated": "ms::MkChoice(\"pricing.tier\", {\"maker\", \"standard\", \"pro\", \"zz\"}, \"standard\"),",
+"status": "killed",
+"round": "word added"
+}
+]

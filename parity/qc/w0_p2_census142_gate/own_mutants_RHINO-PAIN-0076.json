@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/rhino_limit_settings_censusonehundredfortytwo.h",
+"line": 52,
+"original": "ms::MkSwitch(\"panels.group_floating\", true),",
+"mutated": "ms::MkSwitch(\"panels.group_floating\", false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/rhino_limit_settings_censusonehundredfortytwo.h",
+"line": 52,
+"original": "ms::MkSwitch(\"panels.group_floating\", true),",
+"mutated": "ms::MkSwitch(\"panels.group_floatingx\", true),",
+"status": "killed",
+"round": "key renamed"
+}
+]

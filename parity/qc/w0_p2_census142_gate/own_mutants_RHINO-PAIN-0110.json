@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/rhino_limit_settings_censusonehundredfortytwo.h",
+"line": 72,
+"original": "ms::MkChoice(\"view.override_scope\", {\"view\", \"detail\", \"layout\"}, \"view\"),",
+"mutated": "ms::MkChoice(\"view.override_scope\", {\"view\", \"detail\", \"layout\"}, \"detail\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/rhino_limit_settings_censusonehundredfortytwo.h",
+"line": 72,
+"original": "ms::MkChoice(\"view.override_scope\", {\"view\", \"detail\", \"layout\"}, \"view\"),",
+"mutated": "ms::MkChoice(\"view.override_scopex\", {\"view\", \"detail\", \"layout\"}, \"view\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/rhino_limit_settings_censusonehundredfortytwo.h",
+"line": 72,
+"original": "ms::MkChoice(\"view.override_scope\", {\"view\", \"detail\", \"layout\"}, \"view\"),",
+"mutated": "ms::MkChoice(\"view.override_scope\", {\"viewz\", \"detail\", \"layout\"}, \"view\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/rhino_limit_settings_censusonehundredfortytwo.h",
+"line": 72,
+"original": "ms::MkChoice(\"view.override_scope\", {\"view\", \"detail\", \"layout\"}, \"view\"),",
+"mutated": "ms::MkChoice(\"view.override_scope\", {\"view\", \"detail\"}, \"view\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/rhino_limit_settings_censusonehundredfortytwo.h",
+"line": 72,
+"original": "ms::MkChoice(\"view.override_scope\", {\"view\", \"detail\", \"layout\"}, \"view\"),",
+"mutated": "ms::MkChoice(\"view.override_scope\", {\"view\", \"detail\", \"layout\", \"zz\"}, \"view\"),",
+"status": "killed",
+"round": "word added"
+}
+]

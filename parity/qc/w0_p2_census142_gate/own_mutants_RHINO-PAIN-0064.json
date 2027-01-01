@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/rhino_limit_settings_censusonehundredfortytwo.h",
+"line": 46,
+"original": "ms::MkChoice(\"gumball.invalid_edit_policy\", {\"refuse\", \"repair\", \"warn\"}, \"refuse\"),",
+"mutated": "ms::MkChoice(\"gumball.invalid_edit_policy\", {\"refuse\", \"repair\", \"warn\"}, \"repair\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/rhino_limit_settings_censusonehundredfortytwo.h",
+"line": 46,
+"original": "ms::MkChoice(\"gumball.invalid_edit_policy\", {\"refuse\", \"repair\", \"warn\"}, \"refuse\"),",
+"mutated": "ms::MkChoice(\"gumball.invalid_edit_policyx\", {\"refuse\", \"repair\", \"warn\"}, \"refuse\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/rhino_limit_settings_censusonehundredfortytwo.h",
+"line": 46,
+"original": "ms::MkChoice(\"gumball.invalid_edit_policy\", {\"refuse\", \"repair\", \"warn\"}, \"refuse\"),",
+"mutated": "ms::MkChoice(\"gumball.invalid_edit_policy\", {\"refusez\", \"repair\", \"warn\"}, \"refuse\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/rhino_limit_settings_censusonehundredfortytwo.h",
+"line": 46,
+"original": "ms::MkChoice(\"gumball.invalid_edit_policy\", {\"refuse\", \"repair\", \"warn\"}, \"refuse\"),",
+"mutated": "ms::MkChoice(\"gumball.invalid_edit_policy\", {\"refuse\", \"repair\"}, \"refuse\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/rhino_limit_settings_censusonehundredfortytwo.h",
+"line": 46,
+"original": "ms::MkChoice(\"gumball.invalid_edit_policy\", {\"refuse\", \"repair\", \"warn\"}, \"refuse\"),",
+"mutated": "ms::MkChoice(\"gumball.invalid_edit_policy\", {\"refuse\", \"repair\", \"warn\", \"zz\"}, \"refuse\"),",
+"status": "killed",
+"round": "word added"
+}
+]

@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/rhino_limit_settings_censusonehundredfortytwo.h",
+"line": 71,
+"original": "ms::MkChoice(\"featuretree.rebuild_mode\", {\"anywhere\", \"forward\"}, \"anywhere\"),",
+"mutated": "ms::MkChoice(\"featuretree.rebuild_mode\", {\"anywhere\", \"forward\"}, \"forward\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/rhino_limit_settings_censusonehundredfortytwo.h",
+"line": 71,
+"original": "ms::MkChoice(\"featuretree.rebuild_mode\", {\"anywhere\", \"forward\"}, \"anywhere\"),",
+"mutated": "ms::MkChoice(\"featuretree.rebuild_modex\", {\"anywhere\", \"forward\"}, \"anywhere\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/rhino_limit_settings_censusonehundredfortytwo.h",
+"line": 71,
+"original": "ms::MkChoice(\"featuretree.rebuild_mode\", {\"anywhere\", \"forward\"}, \"anywhere\"),",
+"mutated": "ms::MkChoice(\"featuretree.rebuild_mode\", {\"anywherez\", \"forward\"}, \"anywhere\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/rhino_limit_settings_censusonehundredfortytwo.h",
+"line": 71,
+"original": "ms::MkChoice(\"featuretree.rebuild_mode\", {\"anywhere\", \"forward\"}, \"anywhere\"),",
+"mutated": "ms::MkChoice(\"featuretree.rebuild_mode\", {\"anywhere\"}, \"anywhere\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/rhino_limit_settings_censusonehundredfortytwo.h",
+"line": 71,
+"original": "ms::MkChoice(\"featuretree.rebuild_mode\", {\"anywhere\", \"forward\"}, \"anywhere\"),",
+"mutated": "ms::MkChoice(\"featuretree.rebuild_mode\", {\"anywhere\", \"forward\", \"zz\"}, \"anywhere\"),",
+"status": "killed",
+"round": "word added"
+}
+]

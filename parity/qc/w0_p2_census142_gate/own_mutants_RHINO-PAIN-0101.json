@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/rhino_limit_settings_censusonehundredfortytwo.h",
+"line": 66,
+"original": "ms::MkChoice(\"block.nesting_mode\", {\"flatten\", \"instance\", \"automatic\"}, \"automatic\"),",
+"mutated": "ms::MkChoice(\"block.nesting_mode\", {\"flatten\", \"instance\", \"automatic\"}, \"flatten\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/rhino_limit_settings_censusonehundredfortytwo.h",
+"line": 66,
+"original": "ms::MkChoice(\"block.nesting_mode\", {\"flatten\", \"instance\", \"automatic\"}, \"automatic\"),",
+"mutated": "ms::MkChoice(\"block.nesting_modex\", {\"flatten\", \"instance\", \"automatic\"}, \"automatic\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/rhino_limit_settings_censusonehundredfortytwo.h",
+"line": 66,
+"original": "ms::MkChoice(\"block.nesting_mode\", {\"flatten\", \"instance\", \"automatic\"}, \"automatic\"),",
+"mutated": "ms::MkChoice(\"block.nesting_mode\", {\"flattenz\", \"instance\", \"automatic\"}, \"automatic\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/rhino_limit_settings_censusonehundredfortytwo.h",
+"line": 66,
+"original": "ms::MkChoice(\"block.nesting_mode\", {\"flatten\", \"instance\", \"automatic\"}, \"automatic\"),",
+"mutated": "ms::MkChoice(\"block.nesting_mode\", {\"instance\", \"automatic\"}, \"automatic\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/rhino_limit_settings_censusonehundredfortytwo.h",
+"line": 66,
+"original": "ms::MkChoice(\"block.nesting_mode\", {\"flatten\", \"instance\", \"automatic\"}, \"automatic\"),",
+"mutated": "ms::MkChoice(\"block.nesting_mode\", {\"flatten\", \"instance\", \"automatic\", \"zz\"}, \"automatic\"),",
+"status": "killed",
+"round": "word added"
+}
+]

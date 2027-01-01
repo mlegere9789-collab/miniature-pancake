@@ -1,0 +1,82 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/rhino_limit_settings_censusonehundredfortytwo.h",
+"line": 76,
+"original": "ms::MkReal(\"scan.feature_angle_degrees\", 30, 5, 90, true),",
+"mutated": "ms::MkReal(\"scan.feature_angle_degrees\", 30.5, 5, 90, true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/rhino_limit_settings_censusonehundredfortytwo.h",
+"line": 76,
+"original": "ms::MkReal(\"scan.feature_angle_degrees\", 30, 5, 90, true),",
+"mutated": "ms::MkReal(\"scan.feature_angle_degreesx\", 30, 5, 90, true),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/rhino_limit_settings_censusonehundredfortytwo.h",
+"line": 76,
+"original": "ms::MkReal(\"scan.feature_angle_degrees\", 30, 5, 90, true),",
+"mutated": "ms::MkReal(\"scan.feature_angle_degrees\", 30, 5.5, 90, true),",
+"status": "killed",
+"round": "lower bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/rhino_limit_settings_censusonehundredfortytwo.h",
+"line": 76,
+"original": "ms::MkReal(\"scan.feature_angle_degrees\", 30, 5, 90, true),",
+"mutated": "ms::MkReal(\"scan.feature_angle_degrees\", 30, 4.5, 90, true),",
+"status": "killed",
+"round": "lower bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/rhino_limit_settings_censusonehundredfortytwo.h",
+"line": 76,
+"original": "ms::MkReal(\"scan.feature_angle_degrees\", 30, 5, 90, true),",
+"mutated": "ms::MkReal(\"scan.feature_angle_degrees\", 30, 5, 90.09, true),",
+"status": "killed",
+"round": "upper bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/rhino_limit_settings_censusonehundredfortytwo.h",
+"line": 76,
+"original": "ms::MkReal(\"scan.feature_angle_degrees\", 30, 5, 90, true),",
+"mutated": "ms::MkReal(\"scan.feature_angle_degrees\", 30, 5, 89.91, true),",
+"status": "killed",
+"round": "upper bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/rhino_limit_settings_censusonehundredfortytwo.h",
+"line": 76,
+"original": "ms::MkReal(\"scan.feature_angle_degrees\", 30, 5, 90, true),",
+"mutated": "ms::MkReal(\"scan.feature_angle_degrees\", 30, 5, 90, false),",
+"status": "killed",
+"round": "exclusive bound flag flipped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+"line": 77,
+"original": "std::snprintf(b, sizeof b, \"%.10g\", v);",
+"mutated": "std::snprintf(b, sizeof b, \"%.11g\", v);",
+"status": "killed",
+"round": "real text precision raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+"line": 77,
+"original": "std::snprintf(b, sizeof b, \"%.10g\", v);",
+"mutated": "std::snprintf(b, sizeof b, \"%.9g\", v);",
+"status": "killed",
+"round": "real text precision lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+"line": 77,
+"original": "std::snprintf(b, sizeof b, \"%.10g\", v);",
+"mutated": "std::snprintf(b, sizeof b, \"%.17g\", v);",
+"status": "killed",
+"round": "real text precision raised far"
+}
+]
