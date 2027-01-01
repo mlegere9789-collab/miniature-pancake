@@ -40,7 +40,7 @@ inline std::vector<ms::Spec> BuildRegistry() {
       MkWhole("assets.download_retries", 3, 0, 10),
       MkWhole("share.upload_chunk_kb", 1024, 64, 65536),
       MkSwitch("wind.animate_imported_plants", true),
-      MkReal("scatter.max_slope_degrees", 35, 0, 90, false),
+      MkReal("scatter.max_slope_degrees", 35, 0, 90, true),
       MkReal("light.dim_level", 1, 0, 1, false),
       MkWhole("window.watchdog_seconds", 30, 5, 600),
       MkSwitch("runtime.recover_device_loss", true),

@@ -43,7 +43,7 @@ _T = [
     ("D8-ENSCAPE-PAIN-0034", "assets.download_retries", "i", 3, (0, 10), "asset download retries", "how many times a failed asset download is retried in the background before a placeholder is shown"),
     ("D8-ENSCAPE-PAIN-0032", "share.upload_chunk_kb", "i", 1024, (64, 65536), "share upload chunk size", "the size in kilobytes of each resumable chunk of an upload"),
     ("D8-ENSCAPE-PAIN-0035", "wind.animate_imported_plants", "b", True, None, "wind animation of imported plants", "whether imported plants that carry leaf or branch data move in the wind"),
-    ("D8-ENSCAPE-REQ-0011", "scatter.max_slope_degrees", "r", 35.0, (0.0, 90.0, False), "scatter slope limit", "the steepest surface slope in degrees on which scattered assets are placed"),
+    ("D8-ENSCAPE-REQ-0011", "scatter.max_slope_degrees", "r", 35.0, (0.0, 90.0, True), "scatter slope limit", "the steepest surface slope in degrees (above zero) on which scattered assets are placed"),
     ("D8-ENSCAPE-REQ-0001", "light.dim_level", "r", 1.0, (0.0, 1.0, False), "light dimming level", "the fraction of full brightness a light or emissive object shines with"),
     ("D8-ENSCAPE-PAIN-0010", "window.watchdog_seconds", "i", 30, (5, 600), "render window watchdog", "how many seconds a render window may stay stuck before it is restarted"),
     ("D8-ENSCAPE-PAIN-0003", "runtime.recover_device_loss", "b", True, None, "graphics device loss recovery", "whether the renderer rebuilds its resources after a graphics device loss and keeps the session"),
