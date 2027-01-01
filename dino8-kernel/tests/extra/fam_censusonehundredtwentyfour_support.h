@@ -111,21 +111,23 @@ inline void CheckAccepts(const char* row) {
 inline void CheckRefuses(const char* row) {
   const RowCase& c = RowFor(row);
   const auto alt = Alt(c);
-  for (int from_alt = 0; from_alt < 2; ++from_alt) {
+  for (int from_alt = 0; from_alt < 3; ++from_alt) {
     for (const std::string& r : c.refuse) {
       ms::Model m;
       std::string msg, msg2;
       if (from_alt) Ck(m.Set(c.key, alt.first, msg2), row, "alt", "the alternative value is accepted first");
+      if (from_alt == 2) Ck(m.Undo() && m.RedoDepth() == 1, row, "alt", "the accepted change is undone, leaving one redo entry");
       const std::string before = m.Get(c.key);
       const std::string save_before = m.Save();
       const size_t depth = m.UndoDepth();
+      const size_t redo = m.RedoDepth();
       const bool ok = m.Set(c.key, r, msg);
       const std::string label = "refused text #" + Short(r);
       Ck(!ok, row, label.c_str(), "the text is refused");
       Ck(Has(msg, c.key), row, label.c_str(), "the message names the setting, got '" + msg + "'");
       Ck(m.Get(c.key) == before, row, label.c_str(), "the stored value is unchanged");
       Ck(m.Save() == save_before, row, label.c_str(), "the saved text is unchanged");
-      Ck(m.UndoDepth() == depth && m.RedoDepth() == 0, row, label.c_str(), "the lists are unchanged");
+      Ck(m.UndoDepth() == depth && m.RedoDepth() == redo, row, label.c_str(), "the undo and redo lists are unchanged");
     }
   }
   ms::Model m;
