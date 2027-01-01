@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Writes the presubmit manifest and the QC mutants record of the censusonehundredtwentyone family (measurement parameter rows) from censusonehundredtwentyone_rows.json and the mutation-gate JSONs.
+"""Writes the presubmit manifest and the QC mutants record of the censusonehundredtwentyone family (measurable limit and default rows) from censusonehundredtwentyone_rows.json and the mutation-gate JSONs.
 
     python3 tools/xo/family_harness/make_manifest_censusonehundredtwentyone.py --gate normals=S/g/normals.json --gate rings=S/g/rings.json ...
         [--claims claims.json] [--justify TEXT ...] [--scope TEXT]
@@ -62,7 +62,7 @@ def row_gates(rid):
 
 
 manifest = {"batch_id": a.batch_id, "branch": a.branch,
-            "scope_note": "These credits cover 44 census rows of two programs (view, style, scene and visibility option rows of the SketchUp and Revit groups: background, visual style, detail level, discipline, far clip, section type, link and scope-box display, edge, face, section fill, shadow, fog, colour, export and unit settings) whose text names one typed option; each row is rewritten into a measurable clause set on a typed settings table of its own (declared kind, range and default, accepted and refused texts, save and reload, load counting, undo and redo) and pinned by tables from an independent Python model; none claims equality with the reference application and the part of each row that is left is an open remainder row.",
+            "scope_note": "These credits cover 52 PAIN, REQ and UX rows of the Rhino, Grasshopper and Blender groups whose text or acceptance threshold names one measurable limit, default, count, deadline or ordering (line weight range, history depth, snap dwell, search result count, contrast ratio, comment length, frame-rate and deadline budgets, layout modes); each row is rewritten into a measurable clause set on a typed settings table of its own (declared kind, range and default, accepted and refused texts, save and reload, load counting, undo and redo) and pinned by tables from an independent Python model; none claims that the behaviour meets the threshold in the application or equality with any vendor program, and the part of each row that is left is an open remainder row",
             "claim_map": claims, "rows": []}
 lines = []
 for r in rows:
