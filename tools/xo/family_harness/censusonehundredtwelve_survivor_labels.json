@@ -1,48 +1,6 @@
 [
  {
   "file": "cad2d_sq11_text.h",
-  "line": 261,
-  "kind": "equivalent",
-  "reason": "ParseMText: the break ends a case of a switch that is the last statement of the loop body of the reader, so turning it into a continue jumps to the same place (the next loop test)"
- },
- {
-  "file": "cad2d_sq11_text.h",
-  "line": 262,
-  "kind": "equivalent",
-  "reason": "ParseMText: the break ends a case of a switch that is the last statement of the loop body of the reader, so turning it into a continue jumps to the same place (the next loop test)"
- },
- {
-  "file": "cad2d_sq11_text.h",
-  "line": 263,
-  "kind": "equivalent",
-  "reason": "ParseMText: the break ends a case of a switch that is the last statement of the loop body of the reader, so turning it into a continue jumps to the same place (the next loop test)"
- },
- {
-  "file": "cad2d_sq11_text.h",
-  "line": 264,
-  "kind": "equivalent",
-  "reason": "ParseMText: the break ends a case of a switch that is the last statement of the loop body of the reader, so turning it into a continue jumps to the same place (the next loop test)"
- },
- {
-  "file": "cad2d_sq11_text.h",
-  "line": 265,
-  "kind": "equivalent",
-  "reason": "ParseMText: the break ends a case of a switch that is the last statement of the loop body of the reader, so turning it into a continue jumps to the same place (the next loop test)"
- },
- {
-  "file": "cad2d_sq11_text.h",
-  "line": 266,
-  "kind": "equivalent",
-  "reason": "ParseMText: the break ends a case of a switch that is the last statement of the loop body of the reader, so turning it into a continue jumps to the same place (the next loop test)"
- },
- {
-  "file": "cad2d_sq11_text.h",
-  "line": 267,
-  "kind": "equivalent",
-  "reason": "ParseMText: the break ends a case of a switch that is the last statement of the loop body of the reader, so turning it into a continue jumps to the same place (the next loop test)"
- },
- {
-  "file": "cad2d_sq11_text.h",
   "line": 268,
   "kind": "equivalent",
   "reason": "ParseMText: the break ends a case of a switch that is the last statement of the loop body of the reader, so turning it into a continue jumps to the same place (the next loop test)"
@@ -55,25 +13,61 @@
  },
  {
   "file": "cad2d_sq11_text.h",
-  "line": 278,
+  "line": 270,
   "kind": "equivalent",
   "reason": "ParseMText: the break ends a case of a switch that is the last statement of the loop body of the reader, so turning it into a continue jumps to the same place (the next loop test)"
  },
  {
   "file": "cad2d_sq11_text.h",
-  "line": 313,
+  "line": 271,
   "kind": "equivalent",
   "reason": "ParseMText: the break ends a case of a switch that is the last statement of the loop body of the reader, so turning it into a continue jumps to the same place (the next loop test)"
  },
  {
   "file": "cad2d_sq11_text.h",
-  "line": 322,
+  "line": 272,
   "kind": "equivalent",
   "reason": "ParseMText: the break ends a case of a switch that is the last statement of the loop body of the reader, so turning it into a continue jumps to the same place (the next loop test)"
  },
  {
   "file": "cad2d_sq11_text.h",
-  "line": 330,
+  "line": 273,
+  "kind": "equivalent",
+  "reason": "ParseMText: the break ends a case of a switch that is the last statement of the loop body of the reader, so turning it into a continue jumps to the same place (the next loop test)"
+ },
+ {
+  "file": "cad2d_sq11_text.h",
+  "line": 274,
+  "kind": "equivalent",
+  "reason": "ParseMText: the break ends a case of a switch that is the last statement of the loop body of the reader, so turning it into a continue jumps to the same place (the next loop test)"
+ },
+ {
+  "file": "cad2d_sq11_text.h",
+  "line": 275,
+  "kind": "equivalent",
+  "reason": "ParseMText: the break ends a case of a switch that is the last statement of the loop body of the reader, so turning it into a continue jumps to the same place (the next loop test)"
+ },
+ {
+  "file": "cad2d_sq11_text.h",
+  "line": 276,
+  "kind": "equivalent",
+  "reason": "ParseMText: the break ends a case of a switch that is the last statement of the loop body of the reader, so turning it into a continue jumps to the same place (the next loop test)"
+ },
+ {
+  "file": "cad2d_sq11_text.h",
+  "line": 285,
+  "kind": "equivalent",
+  "reason": "ParseMText: the break ends a case of a switch that is the last statement of the loop body of the reader, so turning it into a continue jumps to the same place (the next loop test)"
+ },
+ {
+  "file": "cad2d_sq11_text.h",
+  "line": 320,
+  "kind": "equivalent",
+  "reason": "ParseMText: the break ends a case of a switch that is the last statement of the loop body of the reader, so turning it into a continue jumps to the same place (the next loop test)"
+ },
+ {
+  "file": "cad2d_sq11_text.h",
+  "line": 329,
   "kind": "equivalent",
   "reason": "ParseMText: the break ends a case of a switch that is the last statement of the loop body of the reader, so turning it into a continue jumps to the same place (the next loop test)"
  },
@@ -85,73 +79,79 @@
  },
  {
   "file": "cad2d_sq11_text.h",
-  "line": 354,
+  "line": 344,
   "kind": "equivalent",
   "reason": "ParseMText: the break ends a case of a switch that is the last statement of the loop body of the reader, so turning it into a continue jumps to the same place (the next loop test)"
  },
  {
   "file": "cad2d_sq11_text.h",
-  "line": 304,
+  "line": 361,
+  "kind": "equivalent",
+  "reason": "ParseMText: the break ends a case of a switch that is the last statement of the loop body of the reader, so turning it into a continue jumps to the same place (the next loop test)"
+ },
+ {
+  "file": "cad2d_sq11_text.h",
+  "line": 311,
   "kind": "equivalent",
   "reason": "the option switch of the TrueType font code: the break ends a case of a switch that is the last statement of the loop body of the reader, so turning it into a continue jumps to the same place (the next loop test) (here the loop over the options)"
  },
  {
   "file": "cad2d_sq11_text.h",
-  "line": 305,
+  "line": 312,
   "kind": "equivalent",
   "reason": "the option switch of the TrueType font code: the break ends a case of a switch that is the last statement of the loop body of the reader, so turning it into a continue jumps to the same place (the next loop test) (here the loop over the options)"
  },
  {
   "file": "cad2d_sq11_text.h",
-  "line": 306,
+  "line": 313,
   "kind": "equivalent",
   "reason": "the option switch of the TrueType font code: the break ends a case of a switch that is the last statement of the loop body of the reader, so turning it into a continue jumps to the same place (the next loop test) (here the loop over the options)"
  },
  {
   "file": "cad2d_sq11_text.h",
-  "line": 307,
+  "line": 314,
   "kind": "equivalent",
   "reason": "the option switch of the TrueType font code: the break ends a case of a switch that is the last statement of the loop body of the reader, so turning it into a continue jumps to the same place (the next loop test) (here the loop over the options)"
  },
  {
   "file": "cad2d_sq11_text.h",
-  "line": 257,
+  "line": 264,
   "kind": "equivalent",
   "reason": "the guard for a backslash that is the last character: with '>' or with the literal 0 the guard does not fire at that character, the next statement reads s[i + 1] which is the terminating NUL of the const std::string (a defined read), the switch takes its default branch and returns false exactly as the guard did"
  },
  {
   "file": "cad2d_sq11_text.h",
-  "line": 271,
+  "line": 278,
   "kind": "equivalent",
   "reason": "the initial value of v is overwritten by the ReadNumber call on every path that uses v (a failed call returns from the function before v is read)"
  },
  {
   "file": "cad2d_sq11_text.h",
-  "line": 316,
+  "line": 323,
   "kind": "equivalent",
   "reason": "the initial value of v is overwritten by the ReadNumber call on every path that uses v (a failed call returns from the function before v is read)"
  },
  {
   "file": "cad2d_sq11_text.h",
-  "line": 325,
+  "line": 332,
   "kind": "equivalent",
   "reason": "the initial value of v is overwritten by the ReadNumber call on every path that uses v (a failed call returns from the function before v is read)"
  },
  {
   "file": "cad2d_sq11_text.h",
-  "line": 333,
+  "line": 340,
   "kind": "equivalent",
   "reason": "the initial value of v is overwritten by the ReadNumber call on every path that uses v (a failed call returns from the function before v is read)"
  },
  {
   "file": "cad2d_sq11_text.h",
-  "line": 317,
+  "line": 324,
   "kind": "equivalent",
   "reason": "the initial value of x is overwritten by the ReadNumber call (it sets the flag before returning success); on a failed call the function returns before x is read"
  },
  {
   "file": "cad2d_sq11_text.h",
-  "line": 377,
+  "line": 384,
   "kind": "equivalent",
   "reason": "EscapeText: the extra case of the bound is i + 1 == size, where t[i + 1] is the terminating NUL of the const std::string (a defined read) which is not the second byte of the non-breaking space, so the condition is false as before"
  },

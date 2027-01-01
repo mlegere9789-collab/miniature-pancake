@@ -224,10 +224,7 @@ inline bool ReadNumber(const std::string& s, size_t& i, double& out, bool allow_
     }
     if (digits == 0 || points > 1) return false;
   }
-  char* end = nullptr;
-  const double d = std::strtod(v.c_str(), &end);
-  if (end == v.c_str() || *end != '\0') return false;
-  out = d;
+  out = std::strtod(v.c_str(), nullptr);  // the text was checked above to be a plain decimal, which strtod reads completely
   i = semi + 1;
   return true;
 }

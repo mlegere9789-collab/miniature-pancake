@@ -577,7 +577,7 @@ def valued_row(num, letter, minimum_open, label, extra=None):
     row = M + num
     bs = "\\"
     C = bs + letter
-    good = ["2.5", "1", "0.5", "10", "0.001", "100.75", ".5", "3."]
+    good = ["2.5", "1", "0.5", "10", "0.001", "100.75", ".5", "3.", "9", "0.9", "99.9", "19"]
     for v in good[:5]:
         mt(row, "c1", "ab" + C + v + ";cd")
     mt(row, "c1", C + "2;a" + C + "4;b")
@@ -616,9 +616,9 @@ def valued_row(num, letter, minimum_open, label, extra=None):
 def build_Q_extra(row):
     """Oblique angle code Q shares its program line with W and T: its values (any sign or zero) are pinned with the W row."""
     bs = "\\"
-    for v in ["0", "15", "-15", "0.5", "-0.5", "45.25"]:
+    for v in ["0", "15", "-15", "0.5", "-0.5", "45.25", "-5", "-.5", "-9", "-0.9", "9"]:
         mt(row, "c2", bs + "Q" + v + ";a")
-    for v in ["", "abc", "1.2.3"]:
+    for v in ["", "abc", "1.2.3", "-", ".", "-.", "..", "1..", " 5", "5 ", "+5", "1e1", "0x10", "inf", "nan", "-inf", "--5"]:
         mt(row, "c2", bs + "Q" + v + ";a")
     mt(row, "c4", bs + "Q12;a" + bs + "Q0;b")
     mt_rt(row, "c5", bs + "Q12;ab")
@@ -632,6 +632,7 @@ def build_A():
         mt(row, "c1", s)
     for v in ["0", "1", "2"]:
         mt(row, "c2", bs + "A" + v + ";x")
+    mt(row, "c2", bs + "A" + "00" + ";x")
     for v in ["3", "-1", "1.5", "0.5", "", "a", "10", "12", "1 ", "--1", " 1", "+1", "1e0", "0x1", "1 0", "inf", "nan"]:
         mt(row, "c2", bs + "A" + v + ";x")
     mt(row, "c2", bs + "A1x")
@@ -652,7 +653,7 @@ def build_C():
     bs = "\\"
     for s in ["ab" + bs + "C1;cd", bs + "C3;cd", "ab" + bs + "c255;cd", bs + "C1;a" + bs + "C2;b", bs + "C1;a" + bs + "C1;b", "a" + bs + "C1;", bs + "C1;a" + bs + "c16711680;b", bs + "c16711680;a" + bs + "C7;b"]:
         mt(row, "c1", s)
-    for v in ["0", "1", "255", "256", "007"]:
+    for v in ["0", "1", "9", "99", "255", "256", "007"]:
         mt(row, "c2", bs + "C" + v + ";x")
     for v in ["257", "-1", "1.5", "", "a", "1a", "1000", "2560", "--1", "0.5", " 1", "1 ", "+1", "1e1", "0x1", "inf", "nan"]:
         mt(row, "c2", bs + "C" + v + ";x")
