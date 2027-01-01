@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Writes the presubmit manifest and the QC mutants record of the censusonehundredthree family (AutoCAD rows) from censusonehundredthree_rows.json and the mutation-gate JSONs.
+"""Writes the presubmit manifest and the QC mutants record of the censusonehundredthree family (Archicad rows) from censusonehundredthree_rows.json and the mutation-gate JSONs.
 
     python3 tools/xo/family_harness/make_manifest_censusonehundredthree.py --gate normals=S/g/normals.json --gate rings=S/g/rings.json ...
         [--claims claims.json] [--justify TEXT ...] [--scope TEXT]
@@ -60,7 +60,7 @@ def row_gates(rid):
 
 
 manifest = {"batch_id": a.batch_id, "branch": a.branch,
-            "scope_note": "These credits cover 45 SketchUp and Archicad command rows with a document-state effect (create, delete, move, select, clipboard, hide, lock, group, tags, scenes, stories, pages, undo and redo) and 14 Archicad transformation-script rows; each is rewritten into a measurable clause set (accepted calls and the resulting document text, refusals with their message, undo and redo depths and round trip, closed-form point images for the transformation steps) and pinned by tables from an independent Python model; none claims equality with the reference applications; the reference applications' own behaviour stays in the open remainder rows.",
+            "scope_note": "These credits cover 19 Archicad command rows with a document-state effect on a small own element store (plan polygons, prisms, meshes, windows, profiles, input and tracker origins, saved state and view) with undo and redo: delete, move, copy-free edits of nodes and edges, chamfer, curved edges, face pull and offset, divide, flip, split, point deletion, window mirror, profile creation, origin commands, revert and view fitting; each is rewritten into a measurable clause set (accepted calls and the resulting closed-form document text, refusals with their message, undo and redo depths and round trip) and pinned by tables from an independent Python model; none claims equality with the reference application; its own behaviour stays in the open remainder rows.",
             "claim_map": claims, "rows": []}
 lines = []
 for r in rows:
