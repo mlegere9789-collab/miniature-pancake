@@ -1,0 +1,88 @@
+{
+ "file": "dino8-kernel/include/dino8/kernel/autocad_product_settings_censusonehundredtwentyfour.h; dino8-kernel/include/dino8/kernel/model_settings_table.h",
+ "note": "Claimed code: (1) the whole settings registry header autocad_product_settings_censusonehundredtwentyfour.h, lines 1-147 (BuildRegistry, Registry, FindSpec, Model Has/Get/Number/Set/Undo/Redo/UndoDepth/RedoDepth/Save/Load/Reset); (2) the helpers of model_settings_table.h that the registry and Model rely on: TrimBlanks, Lower, RealText and the MkSwitch, MkChoice, MkWhole and MkReal builders, lines 36-109; (3) AllDigits and the Canonical branches for the switch, word list, whole number and real number kinds, lines 184-267. Unclaimed and ungated: the Kind enum and the Spec struct with its default member initialisers (lines 23-34; no gate covers them, and nothing the rows use depends on the initialisers because every Mk builder sets the fields it needs), the MkColour and MkText builders, and the colour and text branches of Canonical, which no row here uses and which the gate never executed. Not claimed and not gated: BuildRegistry, Registry, FindSpec and Model of model_settings_table.h (lines 111-182 and 269-352), which belong to another lane's settings table and which no row here uses. Every mutant the tool generates is run (--max-per-line 100, --max 3000, above the candidate count, nothing sampled out), at the branch tip, the seed named in each gate file. The Mk builder calls in BuildRegistry (defaults, bounds, words, limits, keys) are additionally covered by hand-made mutants (own_mutants_*.json).",
+ "tests_run": "all 18 tests of the family",
+ "groups": [
+  {
+   "gate": "parity/qc/w0_p2_census124_gate/registry.json",
+   "file": "dino8-kernel/include/dino8/kernel/autocad_product_settings_censusonehundredtwentyfour.h",
+   "lines": "1-147",
+   "what": "the settings registry header with its Model",
+   "excluded": "nothing",
+   "rows": [
+    "D8-AUTOCAD-PAIN-0003",
+    "D8-AUTOCAD-PAIN-0004",
+    "D8-AUTOCAD-PAIN-0007",
+    "D8-AUTOCAD-PAIN-0011",
+    "D8-AUTOCAD-PAIN-0012",
+    "D8-AUTOCAD-PAIN-0016",
+    "D8-AUTOCAD-PAIN-0017",
+    "D8-AUTOCAD-PAIN-0018",
+    "D8-AUTOCAD-PAIN-0022",
+    "D8-AUTOCAD-PAIN-0024",
+    "D8-AUTOCAD-PAIN-0032",
+    "D8-AUTOCAD-PAIN-0033",
+    "D8-AUTOCAD-PAIN-0051",
+    "D8-AUTOCAD-REQ-0002",
+    "D8-AUTOCAD-REQ-0005",
+    "D8-AUTOCAD-REQ-0012",
+    "D8-AUTOCAD-UX-0005",
+    "D8-AUTOCAD-UX-0006"
+   ]
+  },
+  {
+   "gate": "parity/qc/w0_p2_census124_gate/helpers.json",
+   "file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+   "lines": "36-109",
+   "what": "TrimBlanks, Lower, RealText and the Mk builders of the settings table",
+   "excluded": "nothing",
+   "rows": [
+    "D8-AUTOCAD-PAIN-0003",
+    "D8-AUTOCAD-PAIN-0004",
+    "D8-AUTOCAD-PAIN-0007",
+    "D8-AUTOCAD-PAIN-0011",
+    "D8-AUTOCAD-PAIN-0012",
+    "D8-AUTOCAD-PAIN-0016",
+    "D8-AUTOCAD-PAIN-0017",
+    "D8-AUTOCAD-PAIN-0018",
+    "D8-AUTOCAD-PAIN-0022",
+    "D8-AUTOCAD-PAIN-0024",
+    "D8-AUTOCAD-PAIN-0032",
+    "D8-AUTOCAD-PAIN-0033",
+    "D8-AUTOCAD-PAIN-0051",
+    "D8-AUTOCAD-REQ-0002",
+    "D8-AUTOCAD-REQ-0005",
+    "D8-AUTOCAD-REQ-0012",
+    "D8-AUTOCAD-UX-0005",
+    "D8-AUTOCAD-UX-0006"
+   ]
+  },
+  {
+   "gate": "parity/qc/w0_p2_census124_gate/canon.json",
+   "file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+   "lines": "184-267",
+   "what": "AllDigits and Canonical for the switch, word list, whole number and real number kinds",
+   "excluded": "nothing",
+   "rows": [
+    "D8-AUTOCAD-PAIN-0003",
+    "D8-AUTOCAD-PAIN-0004",
+    "D8-AUTOCAD-PAIN-0007",
+    "D8-AUTOCAD-PAIN-0011",
+    "D8-AUTOCAD-PAIN-0012",
+    "D8-AUTOCAD-PAIN-0016",
+    "D8-AUTOCAD-PAIN-0017",
+    "D8-AUTOCAD-PAIN-0018",
+    "D8-AUTOCAD-PAIN-0022",
+    "D8-AUTOCAD-PAIN-0024",
+    "D8-AUTOCAD-PAIN-0032",
+    "D8-AUTOCAD-PAIN-0033",
+    "D8-AUTOCAD-PAIN-0051",
+    "D8-AUTOCAD-REQ-0002",
+    "D8-AUTOCAD-REQ-0005",
+    "D8-AUTOCAD-REQ-0012",
+    "D8-AUTOCAD-UX-0005",
+    "D8-AUTOCAD-UX-0006"
+   ]
+  }
+ ]
+}
