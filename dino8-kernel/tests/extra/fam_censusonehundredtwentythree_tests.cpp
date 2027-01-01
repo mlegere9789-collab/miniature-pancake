@@ -529,7 +529,7 @@ D8_EXTRA_TEST(FamCensusOneHundredTwentyThreeLinetypePatternScale) {
   fam_censusonehundredtwentythree::CheckUndoRedo("D8-SKETCHUP-REQ-0034");
 }
 
-D8_EXTRA_TEST(FamCensusOneHundredTwentyThreeLinePriorityWinner) {
+D8_EXTRA_TEST(FamCensusOneHundredTwentyThreeLineStyleDefaultColour) {
   // clause: D8-SKETCHUP-REQ-0035 c1
   fam_censusonehundredtwentythree::CheckDeclared("D8-SKETCHUP-REQ-0035");
   // clause: D8-SKETCHUP-REQ-0035 c2

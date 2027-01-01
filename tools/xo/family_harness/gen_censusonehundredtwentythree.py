@@ -40,7 +40,7 @@ S = [
  ("PAIN-0062","store_review.decision_days","i",3,(1,30),"Store Review Decision Time","decides extension reviews within a stated number of days"),
  ("PAIN-0063","licence.seat_kind","c","floating",["floating","named"],"Seat Kind","offers floating and named seats"),
  ("REQ-0001","viewport.ink_mode","c","colour",["colour","greyscale","line_only","custom"],"Viewport Ink Mode","switches a sheet viewport to greyscale, line-only or custom ink mapping"),
- ("REQ-0002","font.missing_replacement","t","Sans",(64,False),"Missing Font Replacement","offers one global replacement for a missing font and remembers the mapping"),
+ ("REQ-0002","font.missing_replacement","t","",(64,True),"Missing Font Replacement","offers one global replacement for a missing font and remembers the mapping"),
  ("REQ-0003","spelling.language_tag","t","en",(35,False),"Spelling Language","underlines misspellings in the language the user chose"),
  ("REQ-0005","drafting_aids.visible","b",True,None,"Drafting Aids Visibility","switches rulers, guides and grids on and off from one control"),
  ("REQ-0006","library_item.real_width_m","r",1,(0,10000,True),"Library Item Real Width","stores a real-world size with every library item"),
@@ -57,7 +57,7 @@ S = [
  ("REQ-0030","selection.nesting_mode","c","top_level",["top_level","any_depth"],"Selection Nesting Mode","a selection mode that picks through any nesting level"),
  ("REQ-0033","proxy.detail","c","full",["full","proxy"],"Proxy Detail","swaps heavy objects for lightweight proxies and restores full detail on demand"),
  ("REQ-0034","linetype.pattern_scale","r",1,(0,1000,True),"Linetype Pattern Scale","named linetypes with dashes and dots scaled at every drawing scale"),
- ("REQ-0035","line_priority.winner","c","object",["object","tag","material"],"Line Style Priority","assigns line weight, colour and linetype per object, tag or material with a priority"),
+ ("REQ-0035","line_style.default_colour","k","#000000",None,"Default Line Colour","assigns line weight, colour and linetype per object, tag or material"),
  ("REQ-0039","ground_detection.tolerance_m","r",0.05,(0,100,True),"Point Cloud Ground Tolerance","detects ground in a point cloud"),
  ("REQ-0040","weld.result_kind","c","curve",["curve","polyline"],"Weld Result","a native weld that merges connected edges into one curve or polyline"),
  ("UX-0101","toolbar.default_tool_count","i",8,(1,12),"Default Toolbar Size","a core toolbar of at most 12 default tools"),
@@ -232,7 +232,7 @@ def offers(spec):
         cands += ["%.3e" % mid,"+" + repr(mid), " " + repr(mid) + " ", "." + "5", "5.", "0", "-0", "-0.0", str(int(hi)), str(int(hi) + 1), "1e999", "-1e999", "nan", "inf", "-inf", "", "abc", "1.2.3",
                   "0x1p3", "1,5", "1 2", "e5", ".", "+", "1e", "1e+", "--1", "1d2", "1f", "٣", g12(mid) + "e0", g12(mid) + "E+0", g12(mid) + "e-0", g12(mid) + "e00", g12(mid / 10.0) + "e1", g12(mid * 10.0) + "e-1", "\t" + g12(mid), g12(mid) + "\t"]
     elif kind == "k":
-        cands = ["#a1B2c3", "a1B2c3", "#000000", "#FFFFFF", " #ff00ff ", "123456", "#abcdef", "ABCDEF", "", "#fff", "#12345", "#1234567", "#GGGGGG", "##112233", "12 456", "#12345g", "rgb(1,2,3)", "#", "0x112233", "#12-456"]
+        cands = ["#a1B2c3", "a1B2c3", "#000000", "#FFFFFF", " #ff00ff ", "123456", "#abcdef", "ABCDEF", "", "#fff", "#12345", "#1234567", "#GGGGGG", "##112233", "12 456", "#11223344", "11223344", "#AABBCCDD", "#12345g", "rgb(1,2,3)", "#", "0x112233", "#12-456"]
     elif kind == "t":
         mx, empty = par
         cands = ["x", "  padded  ", "a b", "a" * mx, "a" * (mx + 1), "", "   ", "tab\tinside", "line\nbreak", "ctl\001", "del\177", "\tlead", "trail \t", " ", "\t", "\t\t", "caf\u00e9", "\u00e9" * (mx // 2), "\u00e9" * (mx // 2 + 1), "a" * (mx - 1) + " "]

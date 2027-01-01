@@ -742,8 +742,8 @@
   "split_id": "D8-SKETCHUP-SPLITB-4628",
   "test": "extra::FamCensusOneHundredTwentyThreeFontMissingReplacement",
   "program": "sketchup",
-  "op": "the model setting font.missing_replacement as text of at most 64 bytes with blanks around it removed, no control characters, an empty text is refused, default \"Sans\"",
-  "statement": "Dino 8 keeps the Missing Font Replacement setting (offers one global replacement for a missing font and remembers the mapping) as the model setting font.missing_replacement, text of at most 64 bytes with blanks around it removed, no control characters, an empty text is refused, default \"Sans\": it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "op": "the model setting font.missing_replacement as text of at most 64 bytes with blanks around it removed, no control characters, an empty text is accepted, default \"\"",
+  "statement": "Dino 8 keeps the Missing Font Replacement setting (offers one global replacement for a missing font and remembers the mapping) as the model setting font.missing_replacement, text of at most 64 bytes with blanks around it removed, no control characters, an empty text is accepted, default \"\": it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
   "corpus": "fam_censusonehundredtwentythree_tests.cpp: font.missing_replacement offered the oracle's accepted and refused texts, saved and reloaded, loaded from 22 settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
@@ -776,7 +776,7 @@
    }
   ],
   "rest": "what the setting does in the application (offers one global replacement for a missing font and remembers the mapping), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census123 2026-12-31: test extra::FamCensusOneHundredTwentyThreeFontMissingReplacement in dino8-kernel/tests/extra/fam_censusonehundredtwentythree_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredtwentythree.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting font.missing_replacement as text of at most 64 bytes with blanks around it removed, no control characters, an empty text is refused, default \"Sans\", remainder in open row D8-SKETCHUP-SPLITB-4628"
+  "notes": "P2 census123 2026-12-31: test extra::FamCensusOneHundredTwentyThreeFontMissingReplacement in dino8-kernel/tests/extra/fam_censusonehundredtwentythree_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredtwentythree.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting font.missing_replacement as text of at most 64 bytes with blanks around it removed, no control characters, an empty text is accepted, default \"\", remainder in open row D8-SKETCHUP-SPLITB-4628"
  },
  {
   "id": "D8-SKETCHUP-REQ-0003",
@@ -1437,11 +1437,11 @@
  {
   "id": "D8-SKETCHUP-REQ-0035",
   "split_id": "D8-SKETCHUP-SPLITB-4645",
-  "test": "extra::FamCensusOneHundredTwentyThreeLinePriorityWinner",
+  "test": "extra::FamCensusOneHundredTwentyThreeLineStyleDefaultColour",
   "program": "sketchup",
-  "op": "the model setting line_priority.winner as one of the words object, tag, material (any letter case), default object",
-  "statement": "Dino 8 keeps the Line Style Priority setting (assigns line weight, colour and linetype per object, tag or material with a priority) as the model setting line_priority.winner, one of the words object, tag, material (any letter case), default object: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusonehundredtwentythree_tests.cpp: line_priority.winner offered the oracle's accepted and refused texts, saved and reloaded, loaded from 22 settings texts, and walked through an undo and redo script",
+  "op": "the model setting line_style.default_colour as a colour of six hexadecimal digits with or without a leading #, kept as #RRGGBB in capitals, default #000000",
+  "statement": "Dino 8 keeps the Default Line Colour setting (assigns line weight, colour and linetype per object, tag or material) as the model setting line_style.default_colour, a colour of six hexadecimal digits with or without a leading #, kept as #RRGGBB in capitals, default #000000: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "corpus": "fam_censusonehundredtwentythree_tests.cpp: line_style.default_colour offered the oracle's accepted and refused texts, saved and reloaded, loaded from 22 settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
    "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
@@ -1472,8 +1472,8 @@
     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
    }
   ],
-  "rest": "what the setting does in the application (assigns line weight, colour and linetype per object, tag or material with a priority), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census123 2026-12-31: test extra::FamCensusOneHundredTwentyThreeLinePriorityWinner in dino8-kernel/tests/extra/fam_censusonehundredtwentythree_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredtwentythree.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting line_priority.winner as one of the words object, tag, material (any letter case), default object, remainder in open row D8-SKETCHUP-SPLITB-4645"
+  "rest": "what the setting does in the application (assigns line weight, colour and linetype per object, tag or material), the reference application's own panel, values, ranges and defaults, and its own file format",
+  "notes": "P2 census123 2026-12-31: test extra::FamCensusOneHundredTwentyThreeLineStyleDefaultColour in dino8-kernel/tests/extra/fam_censusonehundredtwentythree_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredtwentythree.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting line_style.default_colour as a colour of six hexadecimal digits with or without a leading #, kept as #RRGGBB in capitals, default #000000, remainder in open row D8-SKETCHUP-SPLITB-4645"
  },
  {
   "id": "D8-SKETCHUP-REQ-0039",
