@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_limit_settings_censusonehundredthirtytwo.h",
+"line": 86,
+"original": "ms::MkChoice(\"checkout.close_mode\", {\"prompt\", \"keep\", \"release\"}, \"prompt\"),",
+"mutated": "ms::MkChoice(\"checkout.close_mode\", {\"prompt\", \"keep\", \"release\"}, \"keep\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_limit_settings_censusonehundredthirtytwo.h",
+"line": 86,
+"original": "ms::MkChoice(\"checkout.close_mode\", {\"prompt\", \"keep\", \"release\"}, \"prompt\"),",
+"mutated": "ms::MkChoice(\"checkout.close_modex\", {\"prompt\", \"keep\", \"release\"}, \"prompt\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_limit_settings_censusonehundredthirtytwo.h",
+"line": 86,
+"original": "ms::MkChoice(\"checkout.close_mode\", {\"prompt\", \"keep\", \"release\"}, \"prompt\"),",
+"mutated": "ms::MkChoice(\"checkout.close_mode\", {\"promptz\", \"keep\", \"release\"}, \"prompt\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_limit_settings_censusonehundredthirtytwo.h",
+"line": 86,
+"original": "ms::MkChoice(\"checkout.close_mode\", {\"prompt\", \"keep\", \"release\"}, \"prompt\"),",
+"mutated": "ms::MkChoice(\"checkout.close_mode\", {\"prompt\", \"keep\"}, \"prompt\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_limit_settings_censusonehundredthirtytwo.h",
+"line": 86,
+"original": "ms::MkChoice(\"checkout.close_mode\", {\"prompt\", \"keep\", \"release\"}, \"prompt\"),",
+"mutated": "ms::MkChoice(\"checkout.close_mode\", {\"prompt\", \"keep\", \"release\", \"zz\"}, \"prompt\"),",
+"status": "killed",
+"round": "word added"
+}
+]
