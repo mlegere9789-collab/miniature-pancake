@@ -1,0 +1,186 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/stroke_layer_doc_census107.h",
+"line": 867,
+"original": "if (!l.lock && !l.hide && HasFrame(l, frame_)) targets.push_back(&l);",
+"mutated": "if (!l.hide && HasFrame(l, frame_)) targets.push_back(&l);",
+"status": "killed",
+"round": "operand dropped: locked layers skipped by frame_duplicate all"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/stroke_layer_doc_census107.h",
+"line": 730,
+"original": "if (others && !o.layers[static_cast<size_t>(i - 1)].hide) {",
+"mutated": "if (others) {",
+"status": "killed",
+"round": "operand dropped: layer_isolate with every layer hidden"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/stroke_layer_doc_census107.h",
+"line": 1294,
+"original": "if (others && !o.hide[static_cast<size_t>(m)]) {",
+"mutated": "if (others) {",
+"status": "killed",
+"round": "operand dropped: material_isolate with every slot hidden"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/stroke_layer_doc_census107.h",
+"line": 1069,
+"original": "if (tf == nullptr && t.frames.size() >= kMaxFrames) Refuse(\"at most 8 frames\");",
+"mutated": "if (t.frames.size() >= kMaxFrames) Refuse(\"at most 8 frames\");",
+"status": "killed",
+"round": "operand dropped: move_to_layer onto a layer with 8 frames that has the frame"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/stroke_layer_doc_census107.h",
+"line": 1223,
+"original": "std::string MaterialSet(long long m) {\n    Ctx c = Strokes(false);",
+"mutated": "std::string MaterialSet(long long m) {\n    Ctx c = Strokes(true);",
+"status": "killed",
+"round": "guard flag flipped: material_set and strokes on locked slots"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/stroke_layer_doc_census107.h",
+"line": 23,
+"original": "kLimit = 99999",
+"mutated": "kLimit = 100000",
+"status": "killed",
+"round": "constant kLimit moved by +1"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/stroke_layer_doc_census107.h",
+"line": 23,
+"original": "kLimit = 99999",
+"mutated": "kLimit = 99998",
+"status": "killed",
+"round": "constant kLimit moved by -1"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/stroke_layer_doc_census107.h",
+"line": 25,
+"original": "kMaxFrameNumber = 9999",
+"mutated": "kMaxFrameNumber = 10000",
+"status": "killed",
+"round": "constant kMaxFrameNumber moved by +1"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/stroke_layer_doc_census107.h",
+"line": 25,
+"original": "kMaxFrameNumber = 9999",
+"mutated": "kMaxFrameNumber = 9998",
+"status": "killed",
+"round": "constant kMaxFrameNumber moved by -1"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/stroke_layer_doc_census107.h",
+"line": 24,
+"original": "kMaxObjects = 4",
+"mutated": "kMaxObjects = 5",
+"status": "killed",
+"round": "constant kMaxObjects moved by +1"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/stroke_layer_doc_census107.h",
+"line": 24,
+"original": "kMaxObjects = 4",
+"mutated": "kMaxObjects = 3",
+"status": "killed",
+"round": "constant kMaxObjects moved by -1"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/stroke_layer_doc_census107.h",
+"line": 24,
+"original": "kMaxLayers = 8",
+"mutated": "kMaxLayers = 9",
+"status": "killed",
+"round": "constant kMaxLayers moved by +1"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/stroke_layer_doc_census107.h",
+"line": 24,
+"original": "kMaxLayers = 8",
+"mutated": "kMaxLayers = 7",
+"status": "killed",
+"round": "constant kMaxLayers moved by -1"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/stroke_layer_doc_census107.h",
+"line": 24,
+"original": "kMaxFrames = 8",
+"mutated": "kMaxFrames = 9",
+"status": "killed",
+"round": "constant kMaxFrames moved by +1"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/stroke_layer_doc_census107.h",
+"line": 24,
+"original": "kMaxFrames = 8",
+"mutated": "kMaxFrames = 7",
+"status": "killed",
+"round": "constant kMaxFrames moved by -1"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/stroke_layer_doc_census107.h",
+"line": 24,
+"original": "kMaxStrokes = 8",
+"mutated": "kMaxStrokes = 9",
+"status": "killed",
+"round": "constant kMaxStrokes moved by +1"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/stroke_layer_doc_census107.h",
+"line": 24,
+"original": "kMaxStrokes = 8",
+"mutated": "kMaxStrokes = 7",
+"status": "killed",
+"round": "constant kMaxStrokes moved by -1"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/stroke_layer_doc_census107.h",
+"line": 24,
+"original": "kMaxPoints = 16",
+"mutated": "kMaxPoints = 17",
+"status": "killed",
+"round": "constant kMaxPoints moved by +1"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/stroke_layer_doc_census107.h",
+"line": 24,
+"original": "kMaxPoints = 16",
+"mutated": "kMaxPoints = 15",
+"status": "killed",
+"round": "constant kMaxPoints moved by -1"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/stroke_layer_doc_census107.h",
+"line": 24,
+"original": "kMaxMods = 6",
+"mutated": "kMaxMods = 7",
+"status": "killed",
+"round": "constant kMaxMods moved by +1"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/stroke_layer_doc_census107.h",
+"line": 24,
+"original": "kMaxMods = 6",
+"mutated": "kMaxMods = 5",
+"status": "killed",
+"round": "constant kMaxMods moved by -1"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/stroke_layer_doc_census107.h",
+"line": 24,
+"original": "kMaxMasks = 7",
+"mutated": "kMaxMasks = 8",
+"status": "killed",
+"round": "constant kMaxMasks moved by +1"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/stroke_layer_doc_census107.h",
+"line": 24,
+"original": "kMaxMasks = 7",
+"mutated": "kMaxMasks = 6",
+"status": "killed",
+"round": "constant kMaxMasks moved by -1"
+}
+]

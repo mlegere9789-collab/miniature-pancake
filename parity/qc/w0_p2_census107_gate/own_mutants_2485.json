@@ -1,0 +1,10 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/stroke_layer_doc_census107.h",
+"line": 1223,
+"original": "std::string MaterialSet(long long m) {\n    Ctx c = Strokes(false);",
+"mutated": "std::string MaterialSet(long long m) {\n    Ctx c = Strokes(true);",
+"status": "killed",
+"round": "guard flag flipped: material_set and strokes on locked slots"
+}
+]
