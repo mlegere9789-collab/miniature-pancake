@@ -1,0 +1,50 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/rhino_grasshopper_limit_settings_censusonehundredthirtythree.h",
+"line": 36,
+"original": "ms::MkWhole(\"recovery.max_lost_operations\", 1, 0, 1000),",
+"mutated": "ms::MkWhole(\"recovery.max_lost_operations\", 2, 0, 1000),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/rhino_grasshopper_limit_settings_censusonehundredthirtythree.h",
+"line": 36,
+"original": "ms::MkWhole(\"recovery.max_lost_operations\", 1, 0, 1000),",
+"mutated": "ms::MkWhole(\"recovery.max_lost_operationsx\", 1, 0, 1000),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/rhino_grasshopper_limit_settings_censusonehundredthirtythree.h",
+"line": 36,
+"original": "ms::MkWhole(\"recovery.max_lost_operations\", 1, 0, 1000),",
+"mutated": "ms::MkWhole(\"recovery.max_lost_operations\", 1, 1, 1000),",
+"status": "killed",
+"round": "lower bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/rhino_grasshopper_limit_settings_censusonehundredthirtythree.h",
+"line": 36,
+"original": "ms::MkWhole(\"recovery.max_lost_operations\", 1, 0, 1000),",
+"mutated": "ms::MkWhole(\"recovery.max_lost_operations\", 1, -1, 1000),",
+"status": "killed",
+"round": "lower bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/rhino_grasshopper_limit_settings_censusonehundredthirtythree.h",
+"line": 36,
+"original": "ms::MkWhole(\"recovery.max_lost_operations\", 1, 0, 1000),",
+"mutated": "ms::MkWhole(\"recovery.max_lost_operations\", 1, 0, 1001),",
+"status": "killed",
+"round": "upper bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/rhino_grasshopper_limit_settings_censusonehundredthirtythree.h",
+"line": 36,
+"original": "ms::MkWhole(\"recovery.max_lost_operations\", 1, 0, 1000),",
+"mutated": "ms::MkWhole(\"recovery.max_lost_operations\", 1, 0, 999),",
+"status": "killed",
+"round": "upper bound lowered"
+}
+]

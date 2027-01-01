@@ -1,0 +1,50 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/rhino_grasshopper_limit_settings_censusonehundredthirtythree.h",
+"line": 82,
+"original": "ms::MkWhole(\"startup.max_seconds\", 5, 1, 3600),",
+"mutated": "ms::MkWhole(\"startup.max_seconds\", 6, 1, 3600),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/rhino_grasshopper_limit_settings_censusonehundredthirtythree.h",
+"line": 82,
+"original": "ms::MkWhole(\"startup.max_seconds\", 5, 1, 3600),",
+"mutated": "ms::MkWhole(\"startup.max_secondsx\", 5, 1, 3600),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/rhino_grasshopper_limit_settings_censusonehundredthirtythree.h",
+"line": 82,
+"original": "ms::MkWhole(\"startup.max_seconds\", 5, 1, 3600),",
+"mutated": "ms::MkWhole(\"startup.max_seconds\", 5, 2, 3600),",
+"status": "killed",
+"round": "lower bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/rhino_grasshopper_limit_settings_censusonehundredthirtythree.h",
+"line": 82,
+"original": "ms::MkWhole(\"startup.max_seconds\", 5, 1, 3600),",
+"mutated": "ms::MkWhole(\"startup.max_seconds\", 5, 0, 3600),",
+"status": "killed",
+"round": "lower bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/rhino_grasshopper_limit_settings_censusonehundredthirtythree.h",
+"line": 82,
+"original": "ms::MkWhole(\"startup.max_seconds\", 5, 1, 3600),",
+"mutated": "ms::MkWhole(\"startup.max_seconds\", 5, 1, 3601),",
+"status": "killed",
+"round": "upper bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/rhino_grasshopper_limit_settings_censusonehundredthirtythree.h",
+"line": 82,
+"original": "ms::MkWhole(\"startup.max_seconds\", 5, 1, 3600),",
+"mutated": "ms::MkWhole(\"startup.max_seconds\", 5, 1, 3599),",
+"status": "killed",
+"round": "upper bound lowered"
+}
+]
