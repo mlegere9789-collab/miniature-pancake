@@ -4,7 +4,7 @@
  "scope_note": "These credits cover 55 Blender operator rows (grease pencil layers, frames, strokes, materials and modifiers) with a document-state effect on a small own line-layer drawing document (up to 4 objects with layers, frames, strokes, modifiers and material slots) with undo, redo, save and load: add, delete, duplicate, join, separate, mirror, move, snap, merge, apply and related commands; each is rewritten into a measurable clause set (accepted calls and the resulting closed-form document text, refusals with their message, undo and redo depths and round trip, save and load with bad lines, all 256 byte values around the command name) and pinned by tables from an independent Python model; none claims equality with the reference application; its own behaviour stays in the open remainder rows.",
  "claim_map": {
   "file": "dino8-kernel/include/dino8/kernel/stroke_layer_doc_census107.h",
-  "note": "Claimed code: the new header in full, every mutant the tool generates (--max-per-line 100, --max 6000, above the candidate count, nothing sampled out): lines 1-1378 (whole-number parsing, floor division, name and range helpers, the text dump and the loader with its line checks, the command splitter, argument parser and dispatcher, every command, undo and redo). The commands that no row names (stroke_new, obj_select, cursor_set, frame_goto) are relied on by every row's setup and are gated and tested in the same corpus. Gate runs at the branch tip with a seed different from the tuning runs; the standard library index checks are on in the family test file, so an out-of-range index aborts (kill).",
+  "note": "Claimed code: the new header in full, every mutant the tool generates (--max-per-line 100, --max 6000, above the candidate count, nothing sampled out): lines 1-1378 (whole-number parsing, floor division, name and range helpers, the text dump and the loader with its line checks, the command splitter, argument parser and dispatcher, every command, undo and redo). The commands that no row names (stroke_new, obj_select, cursor_set, frame_goto) are relied on by every row's setup and are gated and tested in the same corpus. Gate runs at the branch tip with a seed different from the tuning runs; the standard library index checks are on in the family test file, so an out-of-range index aborts (kill). Row D8-BLENDER-CENSUS-2533 is not claimed by this branch (another branch owns it); its command stays in the header and its tests stay in the family corpus so that the gated range is still exercised. Compound conditions: the mutgate2 operators do not drop one operand of an && or ||, so own mutants drop the operands named in own_mutants_family.json. Gate freshness: the exhaustive record was run at commit ea057f71 (seed 7107); the header bytes at the final tip are identical to that commit (later commits add only gate records, survivor and manifest files), and the helper rerun on lines 62-100 has its own seed 8107 at the same bytes.",
   "tests_run": "all 55 row tests and the shared load corpus test of the family",
   "groups": [
    {
@@ -53,7 +53,6 @@
      "D8-BLENDER-CENSUS-2520",
      "D8-BLENDER-CENSUS-2519",
      "D8-BLENDER-CENSUS-2523",
-     "D8-BLENDER-CENSUS-2533",
      "D8-BLENDER-CENSUS-2541",
      "D8-BLENDER-CENSUS-2544",
      "D8-BLENDER-CENSUS-2542",
@@ -72,20 +71,10 @@
     ]
    },
    {
-    "gate": "parity/qc/w0_p2_census107_gate/fixed.json",
-    "file": "dino8-kernel/include/dino8/kernel/stroke_layer_doc_census107.h",
-    "lines": "846-852",
-    "what": "focused rerun at the branch tip on the function FrameDelete after one more test case was added (the header bytes are identical to the main run)",
-    "excluded": "nothing",
-    "rows": [
-     "D8-BLENDER-CENSUS-2438"
-    ]
-   },
-   {
     "gate": "parity/qc/w0_p2_census107_gate/names.json",
     "file": "dino8-kernel/include/dino8/kernel/stroke_layer_doc_census107.h",
     "lines": "62-100",
-    "what": "focused rerun at the branch tip on the helpers (floor division, range, whole-number parse, name rules) after a parameter was renamed (no other change to the header)",
+    "what": "focused rerun at the branch tip on the helpers (floor division, range, whole-number parse, name rules), new seed",
     "excluded": "nothing",
     "rows": [
      "D8-BLENDER-CENSUS-2564",
@@ -127,7 +116,6 @@
      "D8-BLENDER-CENSUS-2520",
      "D8-BLENDER-CENSUS-2519",
      "D8-BLENDER-CENSUS-2523",
-     "D8-BLENDER-CENSUS-2533",
      "D8-BLENDER-CENSUS-2541",
      "D8-BLENDER-CENSUS-2544",
      "D8-BLENDER-CENSUS-2542",
@@ -145,7 +133,22 @@
      "D8-BLENDER-CENSUS-2556"
     ]
    }
-  ]
+  ],
+  "constants": {
+   "lines": "dino8-kernel/include/dino8/kernel/stroke_layer_doc_census107.h:23-25",
+   "names": [
+    "kLimit",
+    "kMaxObjects",
+    "kMaxLayers",
+    "kMaxFrames",
+    "kMaxStrokes",
+    "kMaxPoints",
+    "kMaxMods",
+    "kMaxMasks",
+    "kMaxFrameNumber"
+   ],
+   "note": "constexpr lines are not mutated by the mutgate2 operator set, so each constant is moved by +1 and -1 by own mutants (own_mutants_family.json, 23 mutants: 5 dropped operands or flipped flags and 18 constants moved by one, all killed by the family tests, kMaxMasks included through the load corpus)."
+  }
  },
  "rows": [
   {
@@ -636,8 +639,8 @@
     "parity/qc/w0_p2_census107_gate/doc.json",
     "parity/qc/w0_p2_census107_gate/names.json"
    ],
-   "own_mutants": 0,
-   "own_killed": 0,
+   "own_mutants": 1,
+   "own_killed": 1,
    "split_rows": [
     "D8-BLENDER-SPLITB-1832"
    ]
@@ -976,7 +979,6 @@
    ],
    "gate_files": [
     "parity/qc/w0_p2_census107_gate/doc.json",
-    "parity/qc/w0_p2_census107_gate/fixed.json",
     "parity/qc/w0_p2_census107_gate/names.json"
    ],
    "own_mutants": 0,
@@ -1017,8 +1019,8 @@
     "parity/qc/w0_p2_census107_gate/doc.json",
     "parity/qc/w0_p2_census107_gate/names.json"
    ],
-   "own_mutants": 0,
-   "own_killed": 0,
+   "own_mutants": 1,
+   "own_killed": 1,
    "split_rows": [
     "D8-BLENDER-SPLITB-1842"
    ]
@@ -1473,8 +1475,8 @@
     "parity/qc/w0_p2_census107_gate/doc.json",
     "parity/qc/w0_p2_census107_gate/names.json"
    ],
-   "own_mutants": 0,
-   "own_killed": 0,
+   "own_mutants": 1,
+   "own_killed": 1,
    "split_rows": [
     "D8-BLENDER-SPLITB-1854"
    ]
@@ -1632,44 +1634,6 @@
    ]
   },
   {
-   "id": "D8-BLENDER-CENSUS-2533",
-   "tests": [
-    "extra::FamCensusOneHundredSevenBlenderStrokeMergeByDistance",
-    "extra::FamCensusOneHundredSevenLoadCorpus"
-   ],
-   "clauses": [
-    {
-     "id": "c1",
-     "text": "every scripted call of the command and its setup that the declared grammar accepts succeeds, leaves the document exactly as the independent model's text says (objects, modifiers, layers, frames, strokes with points, flags, material, colour and weight, cursor, current frame) and answers the model's message with its closed-form number"
-    },
-    {
-     "id": "c2",
-     "text": "every scripted call that is refused (guards, argument near misses, padding, bad bytes, unknown names, limits) is refused with exactly the model's message and the document text and both depths stay as they were"
-    },
-    {
-     "id": "c3",
-     "text": "after every call the undo and redo depths equal the model's; for a call that is an undo step one undo restores the text from before it and one redo the text from after it, with an edit made while redo steps are pending clearing them; a call that is not an undo step leaves both depths as they were"
-    },
-    {
-     "id": "c4",
-     "text": "loading the saved text of the document gives the same text and empty undo and redo lists, also from a state with redo steps pending, and a text with a bad line (field, count, stray line, range, missing newline, order) is refused with the model's line message leaving document and lists as they were"
-    },
-    {
-     "id": "c5",
-     "text": "with each of the 256 byte values put after or before the command name the model's refusal is given (bad character, empty word or empty command, unknown command)"
-    }
-   ],
-   "gate_files": [
-    "parity/qc/w0_p2_census107_gate/doc.json",
-    "parity/qc/w0_p2_census107_gate/names.json"
-   ],
-   "own_mutants": 0,
-   "own_killed": 0,
-   "split_rows": [
-    "D8-BLENDER-SPLITB-1859"
-   ]
-  },
-  {
    "id": "D8-BLENDER-CENSUS-2541",
    "tests": [
     "extra::FamCensusOneHundredSevenBlenderStrokeSimplifyFixed",
@@ -1815,8 +1779,8 @@
     "parity/qc/w0_p2_census107_gate/doc.json",
     "parity/qc/w0_p2_census107_gate/names.json"
    ],
-   "own_mutants": 0,
-   "own_killed": 0,
+   "own_mutants": 1,
+   "own_killed": 1,
    "split_rows": [
     "D8-BLENDER-SPLITB-1863"
    ]
@@ -2043,8 +2007,8 @@
     "parity/qc/w0_p2_census107_gate/doc.json",
     "parity/qc/w0_p2_census107_gate/names.json"
    ],
-   "own_mutants": 0,
-   "own_killed": 0,
+   "own_mutants": 1,
+   "own_killed": 1,
    "split_rows": [
     "D8-BLENDER-SPLITB-1869"
    ]

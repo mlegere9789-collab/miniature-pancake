@@ -1,0 +1,10 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/stroke_layer_doc_census107.h",
+"line": 730,
+"original": "if (others && !o.layers[static_cast<size_t>(i - 1)].hide) {",
+"mutated": "if (others) {",
+"status": "killed",
+"round": "operand dropped: layer_isolate with every layer hidden"
+}
+]

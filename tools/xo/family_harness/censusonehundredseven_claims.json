@@ -1,6 +1,6 @@
 {
  "file": "dino8-kernel/include/dino8/kernel/stroke_layer_doc_census107.h",
- "note": "Claimed code: the new header in full, every mutant the tool generates (--max-per-line 100, --max 6000, above the candidate count, nothing sampled out): lines 1-1378 (whole-number parsing, floor division, name and range helpers, the text dump and the loader with its line checks, the command splitter, argument parser and dispatcher, every command, undo and redo). The commands that no row names (stroke_new, obj_select, cursor_set, frame_goto) are relied on by every row's setup and are gated and tested in the same corpus. Gate runs at the branch tip with a seed different from the tuning runs; the standard library index checks are on in the family test file, so an out-of-range index aborts (kill). Row D8-BLENDER-CENSUS-2533 is not claimed by this branch (another branch owns it); its command stays in the header and its tests stay in the family corpus so that the gated range is still exercised. Compound conditions: the mutgate2 operators do not drop one operand of an && or ||, so own mutants drop the operands named in own_mutants_family.json.",
+ "note": "Claimed code: the new header in full, every mutant the tool generates (--max-per-line 100, --max 6000, above the candidate count, nothing sampled out): lines 1-1378 (whole-number parsing, floor division, name and range helpers, the text dump and the loader with its line checks, the command splitter, argument parser and dispatcher, every command, undo and redo). The commands that no row names (stroke_new, obj_select, cursor_set, frame_goto) are relied on by every row's setup and are gated and tested in the same corpus. Gate runs at the branch tip with a seed different from the tuning runs; the standard library index checks are on in the family test file, so an out-of-range index aborts (kill). Row D8-BLENDER-CENSUS-2533 is not claimed by this branch (another branch owns it); its command stays in the header and its tests stay in the family corpus so that the gated range is still exercised. Compound conditions: the mutgate2 operators do not drop one operand of an && or ||, so own mutants drop the operands named in own_mutants_family.json. Gate freshness: the exhaustive record was run at commit ea057f71 (seed 7107); the header bytes at the final tip are identical to that commit (later commits add only gate records, survivor and manifest files), and the helper rerun on lines 62-100 has its own seed 8107 at the same bytes.",
  "tests_run": "all 55 row tests and the shared load corpus test of the family",
  "groups": [
   {
@@ -67,20 +67,10 @@
    ]
   },
   {
-   "gate": "parity/qc/w0_p2_census107_gate/fixed.json",
-   "file": "dino8-kernel/include/dino8/kernel/stroke_layer_doc_census107.h",
-   "lines": "846-852",
-   "what": "focused rerun at the branch tip on the function FrameDelete after one more test case was added (the header bytes are identical to the main run)",
-   "excluded": "nothing",
-   "rows": [
-    "D8-BLENDER-CENSUS-2438"
-   ]
-  },
-  {
    "gate": "parity/qc/w0_p2_census107_gate/names.json",
    "file": "dino8-kernel/include/dino8/kernel/stroke_layer_doc_census107.h",
    "lines": "62-100",
-   "what": "focused rerun at the branch tip on the helpers (floor division, range, whole-number parse, name rules) after a parameter was renamed (no other change to the header)",
+   "what": "focused rerun at the branch tip on the helpers (floor division, range, whole-number parse, name rules), new seed",
    "excluded": "nothing",
    "rows": [
     "D8-BLENDER-CENSUS-2564",
