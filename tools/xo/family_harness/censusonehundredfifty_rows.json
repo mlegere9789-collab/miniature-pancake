@@ -8,7 +8,7 @@
   "split_id": "D8-BLENDER-SPLITB-9971",
   "rest": "the gizmo, snapping, proportional editing, constraint planes and the reference program's handling of parented objects",
   "ref": "Blender",
-  "corpus": "fam_censusonehundredfifty_tests.cpp: 817 scripted calls of the model command move and its setup (accepted, refused, undone, redone) replayed against the independent model's texts",
+  "corpus": "fam_censusonehundredfifty_tests.cpp: 826 scripted calls of the model command move and its setup (accepted, refused, undone, redone) replayed against the independent model's texts",
   "tolerance": {
    "class": "EXACT",
    "threshold": "document texts, refusal messages and depths compared exactly"
@@ -38,7 +38,7 @@
   "split_id": "D8-BLENDER-SPLITB-9972",
   "rest": "turns by other angles, rotation about other axes, pivot modes, the gizmo and the reference program's handling of parents and animation",
   "ref": "Blender",
-  "corpus": "fam_censusonehundredfifty_tests.cpp: 1094 scripted calls of the model command rotate and its setup (accepted, refused, undone, redone) replayed against the independent model's texts",
+  "corpus": "fam_censusonehundredfifty_tests.cpp: 1103 scripted calls of the model command rotate and its setup (accepted, refused, undone, redone) replayed against the independent model's texts",
   "tolerance": {
    "class": "EXACT",
    "threshold": "document texts, refusal messages and depths compared exactly"
@@ -68,7 +68,7 @@
   "split_id": "D8-BLENDER-SPLITB-9973",
   "rest": "negative and zero factors, scaling about other pivots, per-axis factors, proportional falloff, the gizmo and the reference program's rounding of non-whole results",
   "ref": "Blender",
-  "corpus": "fam_censusonehundredfifty_tests.cpp: 1016 scripted calls of the model command scale and its setup (accepted, refused, undone, redone) replayed against the independent model's texts",
+  "corpus": "fam_censusonehundredfifty_tests.cpp: 1070 scripted calls of the model command scale and its setup (accepted, refused, undone, redone) replayed against the independent model's texts",
   "tolerance": {
    "class": "EXACT",
    "threshold": "document texts, refusal messages and depths compared exactly"
@@ -98,7 +98,7 @@
   "split_id": "D8-BLENDER-SPLITB-9974",
   "rest": "a free choice of the order of the three steps, per-axis factors, other pivots, the combined gizmo and the reference program's handling of non-whole results",
   "ref": "Blender",
-  "corpus": "fam_censusonehundredfifty_tests.cpp: 1271 scripted calls of the model command transform and its setup (accepted, refused, undone, redone) replayed against the independent model's texts",
+  "corpus": "fam_censusonehundredfifty_tests.cpp: 1331 scripted calls of the model command transform and its setup (accepted, refused, undone, redone) replayed against the independent model's texts",
   "tolerance": {
    "class": "EXACT",
    "threshold": "document texts, refusal messages and depths compared exactly"
@@ -128,7 +128,7 @@
   "split_id": "D8-BLENDER-SPLITB-9975",
   "rest": "extruding single edges or vertices, extruding several faces together, the manifold cleanup of the reference program, the gizmo and the mouse",
   "ref": "Blender",
-  "corpus": "fam_censusonehundredfifty_tests.cpp: 258 scripted calls of the model command extrude_closed and its setup (accepted, refused, undone, redone) replayed against the independent model's texts",
+  "corpus": "fam_censusonehundredfifty_tests.cpp: 262 scripted calls of the model command extrude_closed and its setup (accepted, refused, undone, redone) replayed against the independent model's texts",
   "tolerance": {
    "class": "EXACT",
    "threshold": "document texts, refusal messages and depths compared exactly"
@@ -158,7 +158,7 @@
   "split_id": "D8-BLENDER-SPLITB-9976",
   "rest": "per-face normals of curved or non-planar faces, extruding several faces each along its own normal, the offset-by-normal factor of the reference program, the gizmo and the mouse",
   "ref": "Blender",
-  "corpus": "fam_censusonehundredfifty_tests.cpp: 245 scripted calls of the model command extrude_normal and its setup (accepted, refused, undone, redone) replayed against the independent model's texts",
+  "corpus": "fam_censusonehundredfifty_tests.cpp: 249 scripted calls of the model command extrude_normal and its setup (accepted, refused, undone, redone) replayed against the independent model's texts",
   "tolerance": {
    "class": "EXACT",
    "threshold": "document texts, refusal messages and depths compared exactly"
@@ -188,7 +188,7 @@
   "split_id": "D8-BLENDER-SPLITB-9977",
   "rest": "the origin choices of the reference program (geometry, centre of mass, cursor, bounds), applying it to several objects, and its effect on children and animation",
   "ref": "Blender",
-  "corpus": "fam_censusonehundredfifty_tests.cpp: 337 scripted calls of the model command set_origin and its setup (accepted, refused, undone, redone) replayed against the independent model's texts",
+  "corpus": "fam_censusonehundredfifty_tests.cpp: 346 scripted calls of the model command set_origin and its setup (accepted, refused, undone, redone) replayed against the independent model's texts",
   "tolerance": {
    "class": "EXACT",
    "threshold": "document texts, refusal messages and depths compared exactly"
@@ -338,7 +338,7 @@
   "split_id": "D8-SKETCHUP-SPLITB-9971",
   "rest": "rotating the axes, aligning them to a face, the axes display, and the reference program's model-wide effects of the axes on new geometry and input",
   "ref": "SketchUp",
-  "corpus": "fam_censusonehundredfifty_tests.cpp: 211 scripted calls of the model command axes_move and its setup (accepted, refused, undone, redone) replayed against the independent model's texts",
+  "corpus": "fam_censusonehundredfifty_tests.cpp: 217 scripted calls of the model command axes_move and its setup (accepted, refused, undone, redone) replayed against the independent model's texts",
   "tolerance": {
    "class": "EXACT",
    "threshold": "document texts, refusal messages and depths compared exactly"
@@ -368,7 +368,7 @@
   "split_id": "D8-SKETCHUP-SPLITB-9972",
   "rest": "deleting inside groups and components, the effect on connected edges and faces, and the reference program's orphan clean-up",
   "ref": "SketchUp",
-  "corpus": "fam_censusonehundredfifty_tests.cpp: 160 scripted calls of the model command delete and its setup (accepted, refused, undone, redone) replayed against the independent model's texts",
+  "corpus": "fam_censusonehundredfifty_tests.cpp: 639 scripted calls of the model command delete and its setup (accepted, refused, undone, redone) replayed against the independent model's texts",
   "tolerance": {
    "class": "EXACT",
    "threshold": "document texts, refusal messages and depths compared exactly"
@@ -428,7 +428,7 @@
   "split_id": "D8-SKETCHUP-SPLITB-9974",
   "rest": "the tool's own click and drag behaviour, faces with holes, inferred directions and the reference program's merging with neighbouring geometry",
   "ref": "SketchUp",
-  "corpus": "fam_censusonehundredfifty_tests.cpp: 236 scripted calls of the model command push_pull_copy and its setup (accepted, refused, undone, redone) replayed against the independent model's texts",
+  "corpus": "fam_censusonehundredfifty_tests.cpp: 240 scripted calls of the model command push_pull_copy and its setup (accepted, refused, undone, redone) replayed against the independent model's texts",
   "tolerance": {
    "class": "EXACT",
    "threshold": "document texts, refusal messages and depths compared exactly"
@@ -458,7 +458,7 @@
   "split_id": "D8-SKETCHUP-SPLITB-9975",
   "rest": "the double-click gesture itself, the inferred face under the pointer, and the reference program's choice of which face receives the repeat",
   "ref": "SketchUp",
-  "corpus": "fam_censusonehundredfifty_tests.cpp: 424 scripted calls of the model command push_pull_repeat and its setup (accepted, refused, undone, redone) replayed against the independent model's texts",
+  "corpus": "fam_censusonehundredfifty_tests.cpp: 432 scripted calls of the model command push_pull_repeat and its setup (accepted, refused, undone, redone) replayed against the independent model's texts",
   "tolerance": {
    "class": "EXACT",
    "threshold": "document texts, refusal messages and depths compared exactly"
@@ -608,7 +608,7 @@
   "split_id": "D8-SKETCHUP-SPLITB-9980",
   "rest": "groups and nested components, the reference program's definition of a component that forms a solid (manifold check), instance counts and the component library",
   "ref": "SketchUp",
-  "corpus": "fam_censusonehundredfifty_tests.cpp: 316 scripted calls of the model command entity_label and make_component and its setup (accepted, refused, undone, redone) replayed against the independent model's texts",
+  "corpus": "fam_censusonehundredfifty_tests.cpp: 318 scripted calls of the model command entity_label and make_component and its setup (accepted, refused, undone, redone) replayed against the independent model's texts",
   "tolerance": {
    "class": "EXACT",
    "threshold": "document texts, refusal messages and depths compared exactly"

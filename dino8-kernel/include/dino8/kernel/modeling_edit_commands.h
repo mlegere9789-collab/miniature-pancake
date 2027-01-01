@@ -176,7 +176,6 @@ class Document {
     sel_ = keep;
   }
   static bool Nums(const std::vector<std::string>& w, size_t from, std::vector<long long>& out) {
-    out.clear();
     for (size_t i = from; i < w.size(); ++i) {
       long long a;
       if (!ParseInt(w[i], a)) return false;
@@ -252,10 +251,11 @@ class Document {
     if (w.size() != want) return Fail(cmd, "needs " + std::to_string(want) + " words");
     std::vector<long long> n;
     int axis = 0;
+    long long mc = 0;
     if (cmd == "mirror") {
       if (w[0] != "x" && w[0] != "y" && w[0] != "z") return Fail(cmd, "the axis must be x, y or z");
-      axis = w[0] == "x" ? 0 : (w[0] == "y" ? 1 : 2);
-      if (!Nums(w, 1, n)) return Fail(cmd, "bad number");
+      axis = w[0][0] - 'x';
+      if (!ParseInt(w[1], mc)) return Fail(cmd, "bad number");
     } else if (!Nums(w, 0, n)) {
       return Fail(cmd, "bad number");
     }
@@ -277,7 +277,7 @@ class Document {
       if (q < 0 || q > 3) return Fail(cmd, "the turn must be 0 to 3 quarter turns");
       if (sn == sd && q == 0 && mx == 0 && my == 0 && mz == 0) return Fail(cmd, "no change");
     } else {
-      if (!InRange(n[0])) return Fail(cmd, "coordinate out of range");
+      if (!InRange(mc)) return Fail(cmd, "coordinate out of range");
     }
     State r = s_;
     for (int id : sel_) {
@@ -285,7 +285,7 @@ class Document {
       for (Ent& x : r.ents)
         if (x.id == id) e = &x;
       if (cmd == "mirror") {
-        const long long c2 = 2 * n[0];
+        const long long c2 = 2 * mc;
         if (axis == 0) {
           for (Pt& p : e->v) p.first = c2 - p.first;
           e->org[0] = c2 - e->org[0];

@@ -78,9 +78,10 @@ def junk(setup, cmd, args, with_wrap=True):
                 a = list(args)
                 a[i] = b
                 out.append(S(setup, " ".join([cmd] + a)))
-        a = list(args)
-        a[i] = "999999999"
-        out.append(S(setup, " ".join([cmd] + a)))
+        for big in ("999999999", "-999999999"):
+            a = list(args)
+            a[i] = big
+            out.append(S(setup, " ".join([cmd] + a)))
     for p in PADS:
         a = list(args)
         a[0] = p % a[0]
@@ -98,6 +99,57 @@ def name_cases(setup, cmd, pre, post=()):
     out = []
     for nm in ["a", "Z", "0", "9", "_", "-", "A" * 32, "a" * 33, "/", ":", "@", "[", "`", "{", "\x1f", "\x7f", "\xa0", "\u00e9", "a\tb", "a\rb", "a\x00b", "a\x0cb", "a.b", "a+b", "a b", "a\x1fb"]:
         out.append(S(setup, " ".join([cmd] + list(pre) + [nm] + list(post))))
+    return out
+
+
+def face_cases():
+    """face_new: arity at every length, bad numbers at every position, range of the height and of every node coordinate, zero area, node counts 3 to 9"""
+    out = [S("face_new"), S("face_new 0"), S("face_new 0 1"), S("face_new 0 1 2"), S("face_new 0 0 0 1 0 1 1 5"), S("face_new 0 0 0 1 0 1"), S("face_new 0 0 0 1 0 1 1 0"), S("face_new 0 0 0 1 0 1 1 0 1 2 3")]
+    nodes = [(0, 0), (4, 0), (6, 2), (6, 4), (4, 6), (0, 6), (-2, 4), (-2, 2), (-1, 1)]
+    for k in range(3, 10):
+        out.append(S("face_new 3 " + " ".join("%d %d" % q for q in nodes[:k])))
+    out.append(S("face_new 3 " + " ".join("%d %d" % q for q in nodes[:8]) + " 1"))
+    for i in range(7):
+        base = ["0", "0", "0", "1", "0", "1", "1"]
+        for b in BADNUM + WRAP + ["999999999", "-999999999"]:
+            a = list(base)
+            a[i] = b
+            out.append(S("face_new " + " ".join(a)))
+    for p in PADS:
+        out.append(S("face_new " + p % "0" + " 0 0 1 0 1 1"))
+        out.append(S("face_new 0 0 0 1 0 1 " + p % "1"))
+    out += [S("face_new 0 0 0 1 0 2 0"), S("face_new 0 0 0 1 1 2 2"), S("face_new 0 0 0 0 0 0 0"), S("face_new 0 0 0 1 0 1 0"), S("face_new 0 5 5 5 5 5 5"), S("face_new 0 0 0 1 0 0 0 1 0"), S("face_new 0 0 0 2 0 1 0 0 0 0 0"),
+            S("face_new 0 0 0 4 0 4 4 0 4", "face_new 0 0 0 0 4 4 4 4 0")]
+    for v in (99999, -99999, 100000, -100000):
+        out.append(S("face_new %d 0 0 1 0 1 1" % v))
+        out.append(S("face_new 0 %d 0 1 0 1 1" % v))
+        out.append(S("face_new 0 0 %d 1 0 1 1" % v))
+        out.append(S("face_new 0 0 0 %d 0 1 1" % v))
+        out.append(S("face_new 0 0 0 1 %d 1 1" % v))
+        out.append(S("face_new 0 0 0 1 0 %d 1" % v))
+        out.append(S("face_new 0 0 0 1 0 1 %d" % v))
+    out += [S("face_new 0 -99999 -99999 99999 -99999 99999 99999", "select 1", "cursor_active"), S("face_new 7 3 9 5 9 5 12 3 12", "select 1", "cursor_active"), S("face_new 7 -3 -9 -5 -9 -5 -12 -3 -12", "select 1", "cursor_active"),
+            S("face_new 0 5 -4 -3 2 1 1", "select 1", "cursor_active"), S("face_new 0 1 5 2 -4 -3 7", "select 1", "cursor_active"), S("face_new -4 0 0 1 0 1 1", "select 1", "cursor_active"),
+            S("face_new 0 0 0 1 0 1 1", "history"), S("face_new 0 0 0 1 0 1 1", "undo", "redo"), S("face_new 0 0 0 1 0 1 1", "face_new 0 0 0 2 0 2 2", "undo", "face_new 0 0 0 3 0 3 3")]
+    return out
+
+
+def select_cases():
+    """select: none, lists of 1 to 3, duplicates in every position, missing entities, bad words"""
+    two = S(SQ, CW, TRI)
+    out = [S(two, "select"), S(two, "select none"), S(two, "select none", "select none"), S(two, "select 1", "select none"), S(two, "select none x"), S(two, "select 1 none"), S(two, "select none 1"), S(two, "select None"), S(two, "select NONE"),
+           S(two, "select 1"), S(two, "select 2"), S(two, "select 3"), S(two, "select 1 2"), S(two, "select 2 1"), S(two, "select 3 1 2"), S(two, "select 1 2 3"), S(two, "select 1 1"), S(two, "select 1 2 1"), S(two, "select 1 2 2"),
+           S(two, "select 2 1 1"), S(two, "select 1 3 3"), S(two, "select 3 2 3"), S(two, "select 4"), S(two, "select 0"), S(two, "select -1"), S(two, "select 1 4"), S(two, "select 4 1"), S(two, "select 1", "select 4"), S(two, "select 1 2 3 4"),
+           S(two, "select 1", "select 2 3"), S(two, "select 1 2", "delete", "select 2"), S(two, "select 1", "delete", "select 1"), S(two, "select 1", "undo"), S("select 1"), S("select none"), S(two, "select 1", "history"), S(two, "select x"),
+           S(two, "select 1 x"), S(two, "select x 1"), S(two, "select 1 1.5"), S(two, "select 1 2 3 3"), S(two, "select 3 3"), S(two, "select 1 2", "extrude_closed 1 2"), S(two, "select 1 2 3", "extrude_closed 1 2", "undo"),
+           S(two, "select 1 2", "delete", "undo"), S(two, "select 3 2", "delete", "undo", "redo"), S(two, "select 1 2", "delete", "select 3", "delete")]
+    for b in BADNUM + WRAP + ["999999999", "-999999999"]:
+        out.append(S(two, "select 1 " + b))
+        out.append(S(two, "select " + b))
+    for p in PADS:
+        out.append(S(two, "select " + p % "1"))
+        out.append(S(two, "select 1 " + p % "2"))
+    out += [S(two, "select  1"), S(two, "select 1 "), S(two, " select 1"), S(two, "select\t1"), S(two, "Select 1"), S(two, "selectx 1"), S(two, "select 1  2")]
     return out
 
 
@@ -170,7 +222,10 @@ row("D8-BLENDER-CENSUS-0515", "BlenderScaleToolObjectMode", "scale", "Scale tool
      S(SQ, "select 1", "set_origin 3 5 7", "scale 1 2 1 1 1"), S(SQ, "select 1", "set_origin 3 5 7", "scale 1 2 1 1 0"), S(SQ, "select 1", "set_origin 2 4 6", "scale 1 2 0 0 0"),
      S(SQ, "select 1", "set_origin 2 4 6", "scale 2 1 0 0 0", "cursor_active"), S("face_new 0 1 0 3 0 3 2", "select 1", "scale 1 2 1 0 0"), S("face_new 0 1 0 3 0 3 2", "select 1", "scale 1 2 0 0 0"),
      S("face_new 0 0 1 4 1 4 3", "select 1", "scale 1 2 0 0 0"), S("face_new 0 0 1 4 1 4 3", "select 1", "scale 1 2 0 1 0"), S("face_new 3 0 0 4 0 4 2", "select 1", "scale 1 3 0 0 0"),
-     S("face_new 3 0 0 4 0 4 2", "select 1", "scale 1 3 0 0 3")] +
+     S("face_new 3 0 0 4 0 4 2", "select 1", "scale 1 3 0 0 3"), S(SEL1, "scale 9998 1 0 0 0"), S(SEL1, "scale 9999 1 0 0 0"), S(SEL1, "scale 1 9998 0 0 0"), S(SEL1, "scale 1 9999 0 0 0"),
+     S(SEL1, "scale 9999 9998 0 0 0"), S(SEL1, "scale 9998 9999 0 0 0"), S(SEL1, "scale 10000 9999 0 0 0"), S(SEL1, "scale 9999 10000 0 0 0"),
+     S("face_new 0 0 0 9998 0 0 9998", "select 1", "scale 1 9998 0 0 0"), S("face_new 0 0 0 9999 0 0 9999", "select 1", "scale 1 9999 0 0 0"), S("face_new 0 0 0 9999 0 0 9999", "select 1", "scale 1 9998 0 0 0"),
+     S("face_new 0 0 0 9999 0 0 9999", "select 1", "scale 1 10000 0 0 0"), S("face_new 0 0 0 9999 0 0 9999", "select 1", "scale 9999 9998 0 0 0")] +
     bounds(["scale 2 1 0 0 0", "scale 1 2 0 0 0", "scale 2 1 99999 99999 99999", "scale 2 1 -99999 -99999 -99999", "scale 3 1 0 0 0", "scale 9999 1 0 0 0", "scale 2 1 1 1 1", "scale 1 1 0 0 0"]) +
     junk(SEL1, "scale", ["2", "1", "3", "4", "5"]) +
     [ur(SEL1, "scale 2 1 0 0 0", "scale 1 2 0 0 0", "scale 3 1 0 0 0", "scale 1 3 0 0 0"), ur(SEL2, "scale 2 1 1 1 1", "move 1 1 1", "select 2", "scale 3 1 0 0 0"),
@@ -181,7 +236,9 @@ row("D8-BLENDER-CENSUS-0516", "BlenderTransformToolObjectMode", "transform", "Tr
     "a free choice of the order of the three steps, per-axis factors, other pivots, the combined gizmo and the reference program's handling of non-whole results",
     [S(SEL1, "transform %d %d %d %d %d %d" % v) for v in [(2, 1, 0, 0, 0, 0), (1, 1, 1, 0, 0, 0), (1, 1, 0, 1, 2, 3), (2, 1, 1, 1, 2, 3), (3, 1, 2, 5, -5, 1), (1, 2, 3, 0, 0, 0), (1, 1, 0, 0, 0, 0), (1, 1, 2, 0, 0, 0),
                                                         (1, 1, 3, 0, 0, 0), (2, 1, 1, 0, 0, 0), (1, 1, 4, 0, 0, 0), (1, 1, -1, 0, 0, 0), (0, 1, 0, 0, 0, 0), (1, 0, 0, 0, 0, 0), (10000, 1, 0, 0, 0, 0), (1, 10000, 0, 0, 0, 0),
-                                                        (3, 2, 0, 0, 0, 0), (1, 2, 1, 1, 1, 1), (4, 1, 3, 2, -2, 0), (2, 2, 0, 0, 0, 1), (2, 2, 0, 0, 1, 0), (2, 2, 0, 1, 0, 0)]] +
+                                                        (3, 2, 0, 0, 0, 0), (1, 2, 1, 1, 1, 1), (4, 1, 3, 2, -2, 0), (2, 2, 0, 0, 0, 1), (2, 2, 0, 0, 1, 0), (2, 2, 0, 1, 0, 0), (9998, 1, 0, 0, 0, 0), (9999, 1, 0, 0, 0, 0), (1, 9998, 0, 0, 0, 0), (1, 9999, 0, 0, 0, 0), (9999, 9998, 0, 0, 0, 0),
+                                                        (10000, 9999, 0, 0, 0, 0), (9999, 10000, 0, 0, 0, 0), (1, 1, 0, 0, 0, 0), (2, 1, 4, 0, 0, 0), (2, 1, -1, 0, 0, 0), (2, 1, 0, 5, 5, 5)]] +
+    [S("face_new 0 0 0 9999 0 0 9999", "select 1", "transform 1 9999 0 0 0 0"), S("face_new 0 0 0 9999 0 0 9999", "select 1", "transform 1 9998 0 0 0 0"), S("face_new 0 0 0 9999 0 0 9999", "select 1", "transform 1 10000 0 0 0 0")] +
     [S(SEL2, "transform 2 1 1 1 1 1"), S(SEL2, "transform 1 1 3 -1 -1 -1"), S(TRI, "select 1", "transform 1 2 1 0 0 0"), S(TRI, "select 1", "transform 1 2 1 1 1 1"), S(SQ, "transform 2 1 1 0 0 0"),
      S(SQ, "select none", "transform 2 1 1 0 0 0"), S(SQ, "select 1", "extrude_closed 1 4", "select 2", "transform 2 1 1 1 1 1"), S(SQ, "select 1", "set_origin 2 4 6", "transform 1 2 1 0 0 0"),
      S(SQ, "select 1", "set_origin 3 4 6", "transform 1 2 1 0 0 0"), S(SQ, "select 1", "set_origin 2 3 6", "transform 1 2 0 0 0 0"), S(SQ, "select 1", "set_origin 2 4 5", "transform 1 2 0 0 0 0"),
@@ -306,7 +363,7 @@ row("D8-SKETCHUP-CENSUS-0659", "SketchupEraseContextMenu", "delete", "Erase (con
      S(SQ, "select 1", "extrude_closed 1 3", "select 2", "delete"), S(SQ, CW, "select 1", "extrude_closed 1 3", "select 2 3", "delete"), S(SQ, CW, "select 1", "extrude_closed 1 3", "select 3", "delete", "select 2", "delete"),
      S(SQ, "select 1", "make_component 1 part", "delete"), S(SQ, "select 1", "erase_hide", "delete"), S(SQ, "select 1", "layer_new a", "move_layer a", "delete"), S(SQ, "select 1", "set_origin 3 3 3", "delete", "cursor_active"),
      S(SQ, "select 1", "delete", "delete", "undo", "undo"), S(SEL1, "delete x"), S(SEL1, "delete 1"), S(SEL1, "delete "), S(SEL1, "delete\t"), S(SEL1, "Delete"), S(SEL1, " delete"), S(SEL1, "delete\xa0"), S(SEL1, "deletex"),
-     S(SEL1, "delete", "history")] +
+     S(SEL1, "delete", "history")] + select_cases() +
     [ur(SEL1, "delete", "face_new 0 0 0 5 0 5 5", "select 2", "delete"), ur(SEL2, "delete", "undo", "redo", "face_new 0 0 0 5 0 5 5"), S(SEL1, "delete", "undo", "redo"), S(SQ, "delete", "undo")])
 
 row("D8-SKETCHUP-CENSUS-0106", "SketchupHideWithEraser", "erase_hide", "Hide with Eraser (Shift)",
