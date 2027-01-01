@@ -31,7 +31,7 @@ bool RhFromDewPoint(double dry_bulb_c, double dew_c, double& rh_percent);
 
 // air temperature -50 to 10 degrees C, wind speed 4.8 up to 200 km/h.
 bool WindChillC(double air_c, double wind_kmh, double& chill_c);
-// air temperature from 26.7 degrees C (80 F) up to 60, relative humidity 40 to 100 percent.
+// air temperature from 26.7 degrees C (about 80 F) up to 60, relative humidity 40 to 100 percent.
 bool HeatIndexC(double air_c, double rh_percent, double& index_c);
 
 struct SunDay {
@@ -90,7 +90,7 @@ struct SpaceFacts {
   double perimeter;
   double volume;
 };
-// closed boundary given by its corners in order (first not repeated), at least three, simple (no crossing or touching between edges that do not share a corner), height above 0.
+// closed boundary given by its corners in order (first not repeated), at least three, simple (no crossing or touching, decided in double arithmetic, between edges that do not share a corner), height above 0.
 bool SpaceOf(const std::vector<std::pair<double, double>>& corners, double height, SpaceFacts& out);
 
 struct DaylightStats {

@@ -164,6 +164,8 @@ for lab, a_ in [("T below range", S(-40.0000001, 50.0, 101325.0)), ("T above ran
                 ("pressure below the vapour pressure", S(20.0, 100.0, 2000.0)), ("pressure zero", S(20.0, 50.0, 0.0)), ("pressure infinite", S(20.0, 50.0, INF))]:
     case("k_humid", lab, "c4", a_, refuse=True)
 case("k_humid", "pressure just above the vapour pressure", "c4", S(20.0, 100.0, 2400.0), want=S(*hum(20.0, 100.0, 2400.0)), tol=RELT)
+case("k_humid", "dry air at a tiny pressure", "c4", S(20.0, 0.0, 0.5), want=S(*hum(20.0, 0.0, 0.5)), tol=RELT)
+case("k_humid", "dry air at zero pressure is refused", "c4", S(20.0, 0.0, 0.0), refuse=True)
 case("k_humid", "pressure at the top of the range", "c4", S(20.0, 100.0, 120000.0), want=S(*hum(20.0, 100.0, 120000.0)), tol=RELT)
 case("k_humid", "lowest dry bulb accepted", "c4", S(-40.0, 0.0, 101325.0), want=S(*hum(-40.0, 0.0, 101325.0)), tol=RELT)
 case("k_humid", "highest dry bulb accepted", "c4", S(60.0, 100.0, 120000.0), want=S(*hum(60.0, 100.0, 120000.0)), tol=RELT)
@@ -201,12 +203,12 @@ def heat(c, rh):
 for c in (26.7, 28, 30, 32, 35, 38, 40, 45, 50, 60):
     for rh in (40, 45, 50, 60, 70, 85, 100):
         case("k_heat", "T %g rh %g" % (c, rh), "c3", S(float(c), float(rh)), want=S(heat(c, rh)), tol=1e-9)
-for lab, a_ in [("just below 80 F", S(26.6, 60.0)), ("cool air", S(10.0, 60.0)), ("humidity just below 40", S(35.0, 39.99)), ("humidity above 100", S(35.0, 100.01)),
+for lab, a_ in [("just below 80 F", S(26.6, 60.0)), ("one step below 26.7", S(math.nextafter(26.7, 0.0), 60.0)), ("cool air", S(10.0, 60.0)), ("humidity just below 40", S(35.0, 39.99)), ("humidity above 100", S(35.0, 100.01)),
                 ("T above 60", S(60.01, 60.0)), ("T not a number", S(NAN, 60.0)), ("humidity not a number", S(35.0, NAN)), ("T infinite", S(INF, 60.0)), ("humidity zero", S(35.0, 0.0)),
                 ("T very low", S(-300.0, 60.0))]:
     case("k_heat", lab, "c4", a_, refuse=True)
 case("k_heat", "humidity exactly 40", "c4", S(35.0, 40.0), want=S(heat(35.0, 40)), tol=1e-9)
-case("k_heat", "T just above 80 F", "c4", S(26.7, 40.0), want=S(heat(26.7, 40)), tol=1e-9)
+case("k_heat", "T exactly 26.7", "c4", S(26.7, 40.0), want=S(heat(26.7, 40)), tol=1e-9)
 case("k_heat", "T exactly 60", "c4", S(60.0, 100.0), want=S(heat(60.0, 100)), tol=1e-9)
 
 
@@ -309,16 +311,29 @@ for lab, a_ in [("x too large", S(100000.01, 0.0, 0.0, 0.0)), ("x too small", S(
                 ("pushed past the antimeridian", S(100000.0, 0.0, 179.99, 0.0)), ("pushed past the west edge", S(-100000.0, 0.0, -179.99, 0.0)), ("north offset from latitude 80 stays below the pole", S(0.0, 100000.0, 0.0, 80.0))]:
     ok_ = lab.startswith("north offset")
     case("k_lonlat", lab, "c4", a_, refuse=not ok_, want=S(*tolon(0.0, 100000.0, 0.0, 80.0)) if ok_ else (), tol=1e-10)
+for lab, a_ in [("anchor longitude just above 180, result inside", S(-100000.0, 0.0, 180.5, 0.0)), ("anchor longitude just below -180, result inside", S(100000.0, 0.0, -180.5, 0.0)),
+                ("anchor latitude just above 80, result inside", S(0.0, -100000.0, 0.0, 80.5)), ("anchor latitude just below -80, result inside", S(0.0, 100000.0, 0.0, -80.5)),
+                ("result longitude just above 180", S(1000.0, 0.0, 179.999, 0.0)), ("result longitude just below -180", S(-1000.0, 0.0, -179.999, 0.0))]:
+    case("k_lonlat", lab, "c4", a_, refuse=True)
+case("k_lonlat", "result longitude exactly 180", "c4", S(0.0, 0.0, 180.0, 0.0), want=S(180.0, 0.0), tol=1e-10)
+case("k_lonlat", "result longitude exactly -180", "c4", S(0.0, 0.0, -180.0, 0.0), want=S(-180.0, 0.0), tol=1e-10)
 case("k_lonlat", "largest offset accepted", "c4", S(100000.0, -100000.0, 0.0, 0.0), want=S(*tolon(100000.0, -100000.0, 0.0, 0.0)), tol=1e-10)
 case("k_lonlat", "anchor latitude exactly 80", "c4", S(10.0, 10.0, 0.0, 80.0), want=S(*tolon(10.0, 10.0, 0.0, 80.0)), tol=1e-10)
 case("k_lonlat", "anchor latitude exactly -80", "c4", S(10.0, 10.0, 0.0, -80.0), want=S(*tolon(10.0, 10.0, 0.0, -80.0)), tol=1e-10)
-for lab, a_ in [("longitude above 180", S(180.01, 0.0, 179.0, 0.0)), ("longitude below -180", S(-180.01, 0.0, -179.0, 0.0)), ("latitude above 90", S(0.0, 90.01, 0.0, 80.0)),
+for lab, a_ in [("longitude just above 180", S(180.01, 0.0, 180.0, 0.0)), ("longitude just below -180", S(-180.01, 0.0, -180.0, 0.0)), ("anchor latitude just above 80", S(0.0, 80.5, 0.0, 80.5)),
+                ("anchor latitude just below -80", S(0.0, -80.5, 0.0, -80.5)), ("anchor longitude just above 180", S(180.5, 0.0, 180.5, 0.0)), ("anchor longitude just below -180", S(-180.5, 0.0, -180.5, 0.0)),
+                ("longitude above 180", S(180.01, 0.0, 179.0, 0.0)), ("longitude below -180", S(-180.01, 0.0, -179.0, 0.0)), ("latitude above 90", S(0.0, 90.01, 0.0, 80.0)),
                 ("latitude below -90", S(0.0, -90.01, 0.0, -80.0)), ("offset beyond 100 km east", S(1.5, 0.0, 0.0, 0.0)), ("offset beyond 100 km north", S(0.0, 1.0, 0.0, 0.0)),
                 ("offset beyond 100 km south", S(0.0, -1.0, 0.0, 0.0)), ("offset beyond 100 km west", S(-1.5, 0.0, 0.0, 0.0)), ("anchor latitude above 80", S(0.0, 0.0, 0.0, 80.5)),
                 ("anchor longitude above 180", S(0.0, 0.0, 181.0, 0.0)), ("longitude not a number", S(NAN, 0.0, 0.0, 0.0)), ("latitude not a number", S(0.0, NAN, 0.0, 0.0)),
                 ("anchor latitude below -80", S(0.0, 0.0, 0.0, -81.0)), ("anchor longitude below -180", S(0.0, 0.0, -181.0, 0.0)), ("latitude infinite", S(0.0, INF, 0.0, 0.0))]:
     case("k_local", lab, "c4", a_, refuse=True)
 r = tolocal(0.8, 0.0, 0.0, 0.0)
+case("k_local", "longitude exactly 180", "c4", S(180.0, 0.0, 180.0, 0.0), want=S(0.0, 0.0), tol=1e-7)
+case("k_local", "longitude exactly -180", "c4", S(-180.0, 0.0, -180.0, 0.0), want=S(0.0, 0.0), tol=1e-7)
+case("k_local", "anchor latitude exactly 80", "c4", S(0.0, 80.0, 0.0, 80.0), want=S(0.0, 0.0), tol=1e-7)
+case("k_local", "anchor latitude exactly -80", "c4", S(0.0, -80.0, 0.0, -80.0), want=S(0.0, 0.0), tol=1e-7)
+case("k_local", "latitude beyond the pole is refused by the offset limit", "c4", S(0.0, 91.0, 0.0, 80.0), refuse=True)
 case("k_local", "offset just inside 100 km east", "c4", S(0.89, 0.0, 0.0, 0.0), want=S(*tolocal(0.89, 0.0, 0.0, 0.0)), tol=1e-7)
 case("k_local", "offset just inside 100 km north", "c4", S(0.0, 0.89, 0.0, 0.0), want=S(*tolocal(0.0, 0.89, 0.0, 0.0)), tol=1e-7)
 case("k_local", "offset just inside 100 km south", "c4", S(0.0, -0.89, 0.0, 0.0), want=S(*tolocal(0.0, -0.89, 0.0, 0.0)), tol=1e-7)
@@ -472,7 +487,7 @@ def seg_touch(a, b_, c, d_):
 
 def space(pts, h):
     n = len(pts)
-    if n < 3 or h <= 0:
+    if n < 3 or h <= 0 or h > 10000 or any(abs(c_) > 1e6 for pt in pts for c_ in pt):
         return None
     for i in range(n):
         if pts[i] == pts[(i + 1) % n]:
@@ -525,7 +540,12 @@ BAD = [
     ("last edge crosses the first", [(0, 0), (4, 0), (4, 4), (2, 4), (2, -2)], 3.0), ("height zero", [(0, 0), (1, 0), (1, 1), (0, 1)], 0.0), ("height negative", [(0, 0), (1, 0), (1, 1), (0, 1)], -1.0),
     ("corner beyond range", [(0, 0), (2e6, 0), (2e6, 1), (0, 1)], 3.0), ("height above range", [(0, 0), (1, 0), (1, 1), (0, 1)], 10000.5)]
 for lab, pts, h in BAD:
-    case("k_space", lab, "c3", S(float(h)), S(*[float(v) for v in flat(pts)]), refuse=True)
+    for rot in range(max(1, len(pts))):
+        for rev in (False, True):
+            q_ = pts[rot:] + pts[:rot]
+            q_ = list(reversed(q_)) if rev else q_
+            assert space(q_, h) is None, lab
+            case("k_space", "%s (start %d%s)" % (lab, rot, ", reversed" if rev else ""), "c3", S(float(h)), S(*[float(v) for v in flat(q_)]), refuse=True)
 for lab, inn, in2 in [("corner not a number", S(3.0), S(0.0, 0.0, NAN, 0.0, 1.0, 1.0)), ("corner infinite", S(3.0), S(0.0, 0.0, INF, 0.0, 1.0, 1.0)), ("height not a number", S(NAN), S(0.0, 0.0, 1.0, 0.0, 1.0, 1.0)),
                       ("height infinite", S(INF), S(0.0, 0.0, 1.0, 0.0, 1.0, 1.0)), ("y not a number", S(3.0), S(0.0, 0.0, 1.0, NAN, 1.0, 1.0))]:
     case("k_space", lab, "c3", inn, in2, refuse=True)

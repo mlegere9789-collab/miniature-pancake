@@ -3,6 +3,7 @@
 #include <algorithm>
 #include <cmath>
 #include <cstddef>
+#include <limits>
 
 namespace dino8::kernel::gh_censusonehundredtwentyseven {
 
@@ -10,8 +11,13 @@ namespace {
 
 constexpr double kPi = 3.14159265358979323846;
 
+constexpr double kNaN = std::numeric_limits<double>::quiet_NaN();
+
 bool Fin(double v) { return std::isfinite(v); }
+// finite and lo <= v <= hi
 bool In(double v, double lo, double hi) { return Fin(v) && v >= lo && v <= hi; }
+// finite and 0 < v <= hi
+bool Pos(double v, double hi) { return Fin(v) && v > 0.0 && v <= hi; }
 
 struct UnitRow {
   int category;
@@ -85,7 +91,7 @@ bool HumidityFromRh(double dry_bulb_c, double rh_percent, double pressure_pa, Hu
   const double pws = Saturation(dry_bulb_c);
   const double pv = rh_percent / 100.0 * pws;
   if (!(pressure_pa > pv)) return false;
-  Humidity h;
+  Humidity h{kNaN, kNaN, kNaN, kNaN};
   h.saturation_pa = pws;
   h.vapour_pa = pv;
   h.ratio = 0.621945 * pv / (pressure_pa - pv);
@@ -95,7 +101,7 @@ bool HumidityFromRh(double dry_bulb_c, double rh_percent, double pressure_pa, Hu
 }
 
 bool DewPointFromRh(double dry_bulb_c, double rh_percent, double& dew_c) {
-  if (!In(dry_bulb_c, -40.0, 60.0) || !Fin(rh_percent) || !(rh_percent > 0.0) || rh_percent > 100.0) return false;
+  if (!In(dry_bulb_c, -40.0, 60.0) || !Pos(rh_percent, 100.0)) return false;
   const double g = std::log(rh_percent / 100.0) + kMagnusB * dry_bulb_c / (dry_bulb_c + kMagnusC);
   dew_c = kMagnusC * g / (kMagnusB - g);
   return true;
@@ -115,9 +121,8 @@ bool WindChillC(double air_c, double wind_kmh, double& chill_c) {
 }
 
 bool HeatIndexC(double air_c, double rh_percent, double& index_c) {
-  if (!In(air_c, -273.0, 60.0) || !In(rh_percent, 40.0, 100.0)) return false;
+  if (!In(air_c, 26.7, 60.0) || !In(rh_percent, 40.0, 100.0)) return false;
   const double t = air_c * 9.0 / 5.0 + 32.0;
-  if (!(t >= 80.0)) return false;
   const double r = rh_percent;
   const double f = -42.379 + 2.04901523 * t + 10.14333127 * r - 0.22475541 * t * r - 6.83783e-3 * t * t - 5.481717e-2 * r * r + 1.22874e-3 * t * t * r +
                    8.5282e-4 * t * r * r - 1.99e-6 * t * t * r * r;
@@ -127,11 +132,12 @@ bool HeatIndexC(double air_c, double rh_percent, double& index_c) {
 
 bool SunDayFacts(double latitude_deg, int day_of_year, double depression_deg, SunDay& out) {
   if (!In(latitude_deg, -89.9, 89.9) || day_of_year < 1 || day_of_year > 365 || !In(depression_deg, 0.0, 18.0)) return false;
-  SunDay d;
+  SunDay d{kNaN, kNaN, kNaN, kNaN, kNaN, -1};
   d.declination_deg = 23.45 * std::sin(Rad(360.0 * (284.0 + day_of_year) / 365.0));
   const double phi = Rad(latitude_deg);
   const double del = Rad(d.declination_deg);
-  const double c = (std::sin(Rad(-depression_deg)) - std::sin(phi) * std::sin(del)) / (std::cos(phi) * std::cos(del));
+  const double raw = (std::sin(Rad(-depression_deg)) - std::sin(phi) * std::sin(del)) / (std::cos(phi) * std::cos(del));
+  const double c = std::min(1.0, std::max(-1.0, raw));
   d.noon_altitude_deg = 90.0 - std::fabs(latitude_deg - d.declination_deg);
   if (c >= 1.0) {
     d.state = 2;
@@ -170,16 +176,15 @@ bool LocalToLonLat(double x_m, double y_m, double anchor_lon_deg, double anchor_
   if (!In(x_m, -100000.0, 100000.0) || !In(y_m, -100000.0, 100000.0) || !In(anchor_lon_deg, -180.0, 180.0) || !In(anchor_lat_deg, -80.0, 80.0)) return false;
   double m, n, c;
   LocalRadii(anchor_lat_deg, m, n, c);
-  const double lat = anchor_lat_deg + Deg(y_m / m);
   const double lon = anchor_lon_deg + Deg(x_m / (n * c));
-  if (!In(lat, -90.0, 90.0) || !In(lon, -180.0, 180.0)) return false;
+  if (!In(lon, -180.0, 180.0)) return false;
   lon_deg = lon;
-  lat_deg = lat;
+  lat_deg = anchor_lat_deg + Deg(y_m / m);
   return true;
 }
 
 bool LonLatToLocal(double lon_deg, double lat_deg, double anchor_lon_deg, double anchor_lat_deg, double& x_m, double& y_m) {
-  if (!In(lon_deg, -180.0, 180.0) || !In(lat_deg, -90.0, 90.0) || !In(anchor_lon_deg, -180.0, 180.0) || !In(anchor_lat_deg, -80.0, 80.0)) return false;
+  if (!In(lon_deg, -180.0, 180.0) || !Fin(lat_deg) || !In(anchor_lon_deg, -180.0, 180.0) || !In(anchor_lat_deg, -80.0, 80.0)) return false;
   double m, n, c;
   LocalRadii(anchor_lat_deg, m, n, c);
   const double x = Rad(lon_deg - anchor_lon_deg) * n * c;
@@ -194,7 +199,7 @@ bool OccupantLoadOf(double people_per_m2, double floor_area_m2, double watts_per
   if (!In(people_per_m2, 0.0, 20.0) || !In(floor_area_m2, 0.0, 1e6) || !In(watts_per_person, 0.0, 1000.0) || !In(latent_fraction, 0.0, 1.0) || !In(radiant_fraction, 0.0, 1.0) ||
       !In(schedule_fraction, 0.0, 1.0))
     return false;
-  OccupantLoad o;
+  OccupantLoad o{kNaN, kNaN, kNaN, kNaN, kNaN, kNaN};
   o.people = people_per_m2 * floor_area_m2 * schedule_fraction;
   o.total_w = o.people * watts_per_person;
   o.latent_w = o.total_w * latent_fraction;
@@ -223,9 +228,7 @@ bool OutdoorAirFlow(double per_person_m3s, double per_area_m3s_m2, double per_zo
 }
 
 bool MassLayer(double thickness_m, double conductivity, double density, double specific_heat, double& resistance, double& capacity) {
-  if (!In(thickness_m, 0.0, 10.0) || !(thickness_m > 0.0) || !In(conductivity, 0.0, 500.0) || !(conductivity > 0.0) || !In(density, 0.0, 30000.0) || !(density > 0.0) ||
-      !In(specific_heat, 0.0, 10000.0) || !(specific_heat > 0.0))
-    return false;
+  if (!Pos(thickness_m, 10.0) || !Pos(conductivity, 500.0) || !Pos(density, 30000.0) || !Pos(specific_heat, 10000.0)) return false;
   resistance = thickness_m / conductivity;
   capacity = density * specific_heat * thickness_m;
   return true;
@@ -236,7 +239,7 @@ bool LayerStack(const std::vector<double>& resistances, const std::vector<double
   double r = r_inside;
   double c = 0.0;
   for (size_t i = 0; i < resistances.size(); ++i) {
-    if (!In(resistances[i], 0.0, 1000.0) || !(resistances[i] > 0.0) || !In(capacities[i], 0.0, 1e9)) return false;
+    if (!Pos(resistances[i], 1000.0) || !In(capacities[i], 0.0, 1e9)) return false;
     r += resistances[i];
     c += capacities[i];
   }
@@ -248,9 +251,9 @@ bool LayerStack(const std::vector<double>& resistances, const std::vector<double
 }
 
 bool WindowCentred(double wall_w, double wall_h, double ratio, Window& out) {
-  if (!In(wall_w, 0.0, 1e4) || !(wall_w > 0.0) || !In(wall_h, 0.0, 1e4) || !(wall_h > 0.0) || !In(ratio, 0.0, 0.95) || !(ratio > 0.0)) return false;
+  if (!Pos(wall_w, 1e4) || !Pos(wall_h, 1e4) || !Pos(ratio, 0.95)) return false;
   const double s = std::sqrt(ratio);
-  Window w;
+  Window w{kNaN, kNaN, kNaN, kNaN};
   w.width = wall_w * s;
   w.height = wall_h * s;
   w.x0 = (wall_w - w.width) / 2.0;
@@ -260,13 +263,11 @@ bool WindowCentred(double wall_w, double wall_h, double ratio, Window& out) {
 }
 
 bool WindowBand(double wall_w, double wall_h, double ratio, double sill, double window_h, Window& out) {
-  if (!In(wall_w, 0.0, 1e4) || !(wall_w > 0.0) || !In(wall_h, 0.0, 1e4) || !(wall_h > 0.0) || !In(ratio, 0.0, 0.95) || !(ratio > 0.0) || !In(sill, 0.0, 1e4) ||
-      !In(window_h, 0.0, 1e4) || !(window_h > 0.0))
-    return false;
+  if (!Pos(wall_w, 1e4) || !Pos(wall_h, 1e4) || !Pos(ratio, 0.95) || !In(sill, 0.0, 1e4) || !Pos(window_h, 1e4)) return false;
   if (sill + window_h > wall_h) return false;
   const double ww = ratio * wall_w * wall_h / window_h;
   if (ww > wall_w) return false;
-  Window w;
+  Window w{kNaN, kNaN, kNaN, kNaN};
   w.width = ww;
   w.height = window_h;
   w.x0 = (wall_w - ww) / 2.0;
@@ -278,47 +279,28 @@ bool WindowBand(double wall_w, double wall_h, double ratio, double sill, double 
 namespace {
 
 double Cross(double ax, double ay, double bx, double by, double cx, double cy) { return (bx - ax) * (cy - ay) - (by - ay) * (cx - ax); }
-int Sign(double v) { return v > 0.0 ? 1 : (v < 0.0 ? -1 : 0); }
-bool OnSegment(double ax, double ay, double bx, double by, double px, double py) {
-  return px >= std::min(ax, bx) && px <= std::max(ax, bx) && py >= std::min(ay, by) && py <= std::max(ay, by);
-}
-// true when the closed segments ab and cd share at least one point
+// the closed intervals [a, b] and [c, d] (ends in any order) share a point
+bool Overlap(double a, double b, double c, double d) { return std::max(std::min(a, b), std::min(c, d)) <= std::min(std::max(a, b), std::max(c, d)); }
+// the closed segments ab and cd share at least one point
 bool SegmentsTouch(double ax, double ay, double bx, double by, double cx, double cy, double dx, double dy) {
-  const int o1 = Sign(Cross(ax, ay, bx, by, cx, cy));
-  const int o2 = Sign(Cross(ax, ay, bx, by, dx, dy));
-  const int o3 = Sign(Cross(cx, cy, dx, dy, ax, ay));
-  const int o4 = Sign(Cross(cx, cy, dx, dy, bx, by));
-  if (o1 != o2 && o3 != o4) return true;
-  if (o1 == 0 && OnSegment(ax, ay, bx, by, cx, cy)) return true;
-  if (o2 == 0 && OnSegment(ax, ay, bx, by, dx, dy)) return true;
-  if (o3 == 0 && OnSegment(cx, cy, dx, dy, ax, ay)) return true;
-  if (o4 == 0 && OnSegment(cx, cy, dx, dy, bx, by)) return true;
-  return false;
+  return Overlap(ax, bx, cx, dx) && Overlap(ay, by, cy, dy) && Cross(ax, ay, bx, by, cx, cy) * Cross(ax, ay, bx, by, dx, dy) <= 0.0 &&
+         Cross(cx, cy, dx, dy, ax, ay) * Cross(cx, cy, dx, dy, bx, by) <= 0.0;
 }
 
 }  // namespace
 
 bool SpaceOf(const std::vector<std::pair<double, double>>& p, double height, SpaceFacts& out) {
   const size_t n = p.size();
-  if (n < 3 || !In(height, 0.0, 1e4) || !(height > 0.0)) return false;
+  if (n < 3 || !Pos(height, 1e4)) return false;
   for (const auto& c : p)
     if (!In(c.first, -1e6, 1e6) || !In(c.second, -1e6, 1e6)) return false;
+  for (size_t i = 0; i < n; ++i)
+    if (p[i] == p[(i + 1) % n]) return false;
+  // edges that do not share a corner must not touch (this also refuses an edge folded back on its neighbour)
   for (size_t i = 0; i < n; ++i) {
-    const auto& a = p[i];
-    const auto& b = p[(i + 1) % n];
-    if (a.first == b.first && a.second == b.second) return false;
-  }
-  for (size_t i = 0; i < n; ++i) {
-    const auto& a = p[i];
-    const auto& b = p[(i + 1) % n];
-    const auto& c = p[(i + 2) % n];
-    // two edges that meet at b must not fold back onto each other
-    if (Cross(a.first, a.second, b.first, b.second, c.first, c.second) == 0.0 && (b.first - a.first) * (c.first - b.first) + (b.second - a.second) * (c.second - b.second) < 0.0) return false;
     for (size_t j = i + 2; j < n; ++j) {
       if (i == 0 && j == n - 1) continue;
-      const auto& e = p[j];
-      const auto& f = p[(j + 1) % n];
-      if (SegmentsTouch(a.first, a.second, b.first, b.second, e.first, e.second, f.first, f.second)) return false;
+      if (SegmentsTouch(p[i].first, p[i].second, p[(i + 1) % n].first, p[(i + 1) % n].second, p[j].first, p[j].second, p[(j + 1) % n].first, p[(j + 1) % n].second)) return false;
     }
   }
   double twice = 0.0;
@@ -338,19 +320,18 @@ bool SpaceOf(const std::vector<std::pair<double, double>>& p, double height, Spa
 }
 
 bool DaylightFactors(const std::vector<double>& sensor_lux, double sky_lux, double target_percent, std::vector<double>& factors, DaylightStats& stats) {
-  if (sensor_lux.empty() || !In(sky_lux, 0.0, 1e6) || !(sky_lux > 0.0) || !In(target_percent, 0.0, 100.0)) return false;
+  if (sensor_lux.empty() || !Pos(sky_lux, 1e6) || !In(target_percent, 0.0, 100.0)) return false;
   std::vector<double> f;
   double sum = 0.0;
-  double lo = 0.0;
   int met = 0;
-  for (size_t i = 0; i < sensor_lux.size(); ++i) {
-    if (!In(sensor_lux[i], 0.0, 1e6)) return false;
-    const double v = 100.0 * sensor_lux[i] / sky_lux;
+  for (double e : sensor_lux) {
+    if (!In(e, 0.0, 1e6)) return false;
+    const double v = 100.0 * e / sky_lux;
     f.push_back(v);
     sum += v;
-    if (i == 0 || v < lo) lo = v;
     if (v >= target_percent) ++met;
   }
+  const double lo = *std::min_element(f.begin(), f.end());
   const double avg = sum / static_cast<double>(f.size());
   if (!(avg > 0.0)) return false;
   factors = f;
@@ -368,7 +349,7 @@ bool SpatialDaylightAutonomy(const std::vector<std::vector<double>>& lux_by_sens
   double total = 0.0;
   double passing = 0.0;
   for (size_t i = 0; i < lux_by_sensor.size(); ++i) {
-    if (lux_by_sensor[i].size() != hours || !In(sensor_area[i], 0.0, 1e6) || !(sensor_area[i] > 0.0)) return false;
+    if (lux_by_sensor[i].size() != hours || !Pos(sensor_area[i], 1e6)) return false;
     size_t count = 0;
     for (double e : lux_by_sensor[i]) {
       if (!In(e, 0.0, 1e6)) return false;
