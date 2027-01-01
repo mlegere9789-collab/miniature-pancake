@@ -6,12 +6,6 @@
 "reason": "TrimBlanks leading-blank loop: with 'a <= b' the extra step is at a == b, where s[a] is the terminating NUL of the string (always valid for a std::string, not a blank), so the loop stops as before; with 'a + 1 < b' the loop stops one blank early only when the single remaining position is a blank that is also the last character, and the trailing-blank loop that follows removes it, so the returned text is the same"
 },
 {
-"file": "model_settings_table.h",
-"line": 51,
-"kind": "equivalent",
-"reason": "MkSwitch sets kind = Switch, which is also the default member initialiser of Spec::kind, so deleting the assignment changes nothing"
-},
-{
 "file": "blender_limit_settings_censusonehundredfortynine.h",
 "line": 101,
 "kind": "equivalent",
