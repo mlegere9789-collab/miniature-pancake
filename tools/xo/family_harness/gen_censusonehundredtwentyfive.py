@@ -175,6 +175,16 @@ def check_spec_defaults():
 
 
 # ------------------------------------------------------------------------------------------------------------------ case lists
+def nxt(x, direction):
+    """the adjacent double of x towards +inf (direction 1) or -inf (-1), from the IEEE 754 bit pattern"""
+    import struct
+    if x == 0.0:
+        return math.copysign(5e-324, direction)
+    n = struct.unpack("<q", struct.pack("<d", x))[0]
+    n += 1 if (x > 0) == (direction > 0) else -1
+    return struct.unpack("<d", struct.pack("<q", n))[0]
+
+
 def offers(spec):
     """(accepted [(input, canonical)], refused [input]) from the model"""
     kind, par = spec[2], spec[4]
@@ -203,6 +213,12 @@ def offers(spec):
         span = max(abs(lo), abs(hi), 1.0)
         for v in (lo, hi, mid, lo + 0.001 * span, hi - 0.001 * span, lo - 0.001 * span, hi + 0.001 * span, lo - 1e-9 * span, hi + 1e-9 * span, lo + 1e-9 * span, hi - 1e-9 * span, lo - 1e-3, lo - 1e-6, hi + 1e-3, hi + 1e-6):
             cands += [repr(v)]
+        # the neighbouring doubles of every bound (exact: math.nextafter-free, via struct): the bound, the double just inside, the double just outside
+        for bound in (lo, hi):
+            for nb in (float(bound), nxt(float(bound), 1), nxt(float(bound), -1)):
+                cands.append(repr(nb))
+        if lo == 0:
+            cands += ["5e-324", "1e-300", "-1e-300", "-5e-324", "0.0", "-0.0e0"]
         # more than ten significant digits: canonical real text is a ten digit rounding (kills a wider precision), 11 digits just above the limit
         for e in (-2, -1, 0, 1, 2, 4, 5):
             for sgn in ("", "-"):
