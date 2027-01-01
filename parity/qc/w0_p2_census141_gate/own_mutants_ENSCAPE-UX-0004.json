@@ -1,0 +1,50 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/crossprogram_limit_settings_censusonehundredfortyone.h",
+"line": 86,
+"original": "ms::MkWhole(\"preview.first_frame_ms\", 500, 1, 10000),",
+"mutated": "ms::MkWhole(\"preview.first_frame_ms\", 501, 1, 10000),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/crossprogram_limit_settings_censusonehundredfortyone.h",
+"line": 86,
+"original": "ms::MkWhole(\"preview.first_frame_ms\", 500, 1, 10000),",
+"mutated": "ms::MkWhole(\"preview.first_frame_msx\", 500, 1, 10000),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/crossprogram_limit_settings_censusonehundredfortyone.h",
+"line": 86,
+"original": "ms::MkWhole(\"preview.first_frame_ms\", 500, 1, 10000),",
+"mutated": "ms::MkWhole(\"preview.first_frame_ms\", 500, 2, 10000),",
+"status": "killed",
+"round": "lower bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/crossprogram_limit_settings_censusonehundredfortyone.h",
+"line": 86,
+"original": "ms::MkWhole(\"preview.first_frame_ms\", 500, 1, 10000),",
+"mutated": "ms::MkWhole(\"preview.first_frame_ms\", 500, 0, 10000),",
+"status": "killed",
+"round": "lower bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/crossprogram_limit_settings_censusonehundredfortyone.h",
+"line": 86,
+"original": "ms::MkWhole(\"preview.first_frame_ms\", 500, 1, 10000),",
+"mutated": "ms::MkWhole(\"preview.first_frame_ms\", 500, 1, 10001),",
+"status": "killed",
+"round": "upper bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/crossprogram_limit_settings_censusonehundredfortyone.h",
+"line": 86,
+"original": "ms::MkWhole(\"preview.first_frame_ms\", 500, 1, 10000),",
+"mutated": "ms::MkWhole(\"preview.first_frame_ms\", 500, 1, 9999),",
+"status": "killed",
+"round": "upper bound lowered"
+}
+]

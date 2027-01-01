@@ -1,0 +1,50 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/crossprogram_limit_settings_censusonehundredfortyone.h",
+"line": 36,
+"original": "ms::MkWhole(\"plan.pause_months_max\", 6, 1, 24),",
+"mutated": "ms::MkWhole(\"plan.pause_months_max\", 7, 1, 24),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/crossprogram_limit_settings_censusonehundredfortyone.h",
+"line": 36,
+"original": "ms::MkWhole(\"plan.pause_months_max\", 6, 1, 24),",
+"mutated": "ms::MkWhole(\"plan.pause_months_maxx\", 6, 1, 24),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/crossprogram_limit_settings_censusonehundredfortyone.h",
+"line": 36,
+"original": "ms::MkWhole(\"plan.pause_months_max\", 6, 1, 24),",
+"mutated": "ms::MkWhole(\"plan.pause_months_max\", 6, 2, 24),",
+"status": "killed",
+"round": "lower bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/crossprogram_limit_settings_censusonehundredfortyone.h",
+"line": 36,
+"original": "ms::MkWhole(\"plan.pause_months_max\", 6, 1, 24),",
+"mutated": "ms::MkWhole(\"plan.pause_months_max\", 6, 0, 24),",
+"status": "killed",
+"round": "lower bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/crossprogram_limit_settings_censusonehundredfortyone.h",
+"line": 36,
+"original": "ms::MkWhole(\"plan.pause_months_max\", 6, 1, 24),",
+"mutated": "ms::MkWhole(\"plan.pause_months_max\", 6, 1, 25),",
+"status": "killed",
+"round": "upper bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/crossprogram_limit_settings_censusonehundredfortyone.h",
+"line": 36,
+"original": "ms::MkWhole(\"plan.pause_months_max\", 6, 1, 24),",
+"mutated": "ms::MkWhole(\"plan.pause_months_max\", 6, 1, 23),",
+"status": "killed",
+"round": "upper bound lowered"
+}
+]
