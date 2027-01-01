@@ -805,13 +805,13 @@ ROWS = [
 
 # candidate offers per property: (accepted offers, refused offers)
 OFFERS = {
-    "color": (["1", "255", "7", " 128 ", "+9", "007", "-0" if False else "0255", "2", "254", "+255"], ["0", "256", "-1", "", "abc", "1.5", "1e2", "0x10", "--1", "1 2", "99999999999999999999", "+", "-", " ", "٣", "256 "]),
-    "linetype": (["Continuous", "Dashed", " Hidden ", "a" * 64, "Center 2", "é", "A.B_C-D", "x"], ["", "   ", "a" * 65, "tab\tinside", "line\nbreak", "ctl\001", "del\177", "é" * 33]),
+    "color": (["1", "255", "7", " 128 ", "+9", "007", "-0" if False else "0255", "2", "254", "+255", "\t7\t"], ["0", "256", "-1", "", "abc", "1.5", "1e2", "0x10", "--1", "1 2", "99999999999999999999", "+", "-", " ", "٣", "256 "]),
+    "linetype": (["Continuous", "Dashed", " Hidden ", "a" * 64, "Center 2", "é", "A.B_C-D", "x", "\tDash\t", " \t x \t "], ["", "   ", " ", "\t", "\t\t", "a" * 65, "tab\tinside", "line\nbreak", "ctl\001", "del\177", "é" * 33]),
     "lineweight": (["-3", "-2", "-1", "0", "5", "9", "13", "211", " 100 ", "25", "+5" if False else "158", "200"], ["1", "4", "6", "210", "212", "-4", "", "05", "abc", "5.0", "5 5", "2000", "+5", "--1", " "]),
-    "transparency": (["0", "90", "45", " 10 ", "+5", "089", "1", "89"], ["91", "-1", "100", "", "abc", "1.5", "1e1", "--1", "9 0", "999999999999999999999", "+", " ", "٣"]),
+    "transparency": (["0", "90", "45", " 10 ", "+5", "089", "1", "89", "\t5\t"], ["91", "-1", "100", "", "abc", "1.5", "1e1", "--1", "9 0", "999999999999999999999", "+", " ", "٣"]),
 }
-NAMES_OK = ["A", "Layout1", "Sheet 1", " padded ", "x" * 255, "caf\u00e9", "a b c", "Plan-View_2", "(copy)", "a.b", "#1", "a'b", "a\u00e9b"]
-NAMES_BAD = ["", "   ", "x" * 256, "\u00e9" * 128, "a\tb", "a\nb", "a\001", "a\177"] + ["a" + c + "b" for c in FORBIDDEN] + [c for c in FORBIDDEN]
+NAMES_OK = ["A", "Layout1", "Sheet 1", " padded ", "x" * 255, "caf\u00e9", "a b c", "Plan-View_2", "(copy)", "a.b", "#1", "a'b", "a\u00e9b", " \tTabbed\t "]
+NAMES_BAD = ["", "   ", " ", "\t", "\t\t", " \t ", "x" * 256, "\u00e9" * 128, "a\tb", "a\nb", "a\001", "a\177"] + ["a" + c + "b" for c in FORBIDDEN] + [c for c in FORBIDDEN]
 
 
 def layer_for(s, vl_scn=None):
@@ -1258,6 +1258,20 @@ def scen_layouts(row):
     s.do("ly.depth")
     s.do("ly.current", "")
     out.append(s)
+    for at_ in range(1, 5):
+        for to_ in range(1, 5):
+            s = Scn(row, "a4", "move layout %d to place %d with each current layout" % (at_, to_))
+            for cur_ in range(0, 5):
+                s = Scn(row, "a4", "move layout %d to place %d with current layout %d" % (at_, to_, cur_))
+                for n in ["L1", "L2", "L3", "L4"]:
+                    s.do("ly.add", n)
+                s.do("ly.current", ["Model", "L1", "L2", "L3", "L4"][cur_])
+                s.do("ly.move", "L%d" % at_, str(to_))
+                s.do("ly.names")
+                s.do("ly.current", "")
+                s.do("ly.undo")
+                s.do("ly.current", "")
+                out.append(s)
     s = Scn(row, "a4", "a list of one layout cannot move")
     s.do("ly.add", "L1")
     s.do("ly.move", "L1", "1")
@@ -1289,6 +1303,22 @@ def scen_layouts(row):
         s.do("ly.current", "")
         s.do("ly.depth")
         out.append(s)
+    s = Scn(row, "a5", "a load clears both lists")
+    s.do("ly.add", "A")
+    s.do("ly.add", "B")
+    s.do("ly.undo")
+    s.do("ly.depth")
+    s.do("ly.load", "layout=Model\n")
+    s.do("ly.depth")
+    s.do("ly.redo")
+    s.do("ly.undo")
+    s.do("ly.add", "C")
+    s.do("ly.undo")
+    s.do("ly.load", "layout=Model\nlayout=Z\n")
+    s.do("ly.depth")
+    s.do("ly.redo")
+    s.do("ly.names")
+    out.append(s)
     s = Scn(row, "a6", "undo and redo walk the list")
     s.do("ly.undo")
     s.do("ly.redo")

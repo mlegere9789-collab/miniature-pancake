@@ -460,6 +460,7 @@ class LayoutList {
       if (!ok) ++bad;
     }
     undo_.clear();
+    redo_.clear();
     return bad;
   }
 
@@ -496,8 +497,6 @@ class LayoutList {
   void Reset() {
     s_ = State();
     s_.names.push_back("Model");
-    undo_.clear();
-    redo_.clear();
   }
 
   State s_;
