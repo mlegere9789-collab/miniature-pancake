@@ -96,10 +96,8 @@ class Board {
       return Refuse(cmd, "expects " + std::to_string(amin) + " arguments");
     }
     const Data before = d_;
-    Reply r = Exec(cmd, w);
-    if (!r.ok) {
-      d_ = before;
-    } else if (rec) {
+    Reply r = Exec(cmd, w);   // every command checks all its arguments and the board before it writes anything, so a refusal has changed nothing
+    if (r.ok && rec) {
       undo_.push_back(before);
       redo_.clear();
     }
