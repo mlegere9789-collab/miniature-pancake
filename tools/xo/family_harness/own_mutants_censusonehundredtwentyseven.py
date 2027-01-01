@@ -19,6 +19,20 @@ MUTANTS = [
     ("D8-GH-LADYBUG-5008", 'return {"average", "total", "maximum", "minimum"};', 'return {"average", "total", "maximum", "minimum", "median"};', "extra aggregation word median declared"),
     ("D8-GH-LADYBUG-5008", 'if (op != "average" && op != "total" && op != "maximum" && op != "minimum") return false;',
      'if (op != "average" && op != "total" && op != "maximum" && op != "minimum" && op != "median") return false;', "aggregation word median accepted by the function"),
+    ("D8-GH-HONEYBEE-5396", "resistances.size() != capacities.size()", "resistances.size() < capacities.size()", "length check refuses only fewer resistances"),
+    ("D8-GH-HONEYBEE-5396", "resistances.size() != capacities.size()", "resistances.size() > capacities.size()", "length check refuses only more resistances"),
+    ("D8-GH-HONEYBEE-5330", "lux_by_sensor.size() != sensor_area.size()", "lux_by_sensor.size() > sensor_area.size()", "row/area check refuses only more rows"),
+    ("D8-GH-HONEYBEE-5330", "lux_by_sensor.size() != sensor_area.size()", "lux_by_sensor.size() < sensor_area.size()", "row/area check refuses only more areas"),
+    ("D8-GH-HONEYBEE-5330", "lux_by_sensor[i].size() != hours", "lux_by_sensor[i].size() < hours", "row length check refuses only shorter rows"),
+    ("D8-GH-HONEYBEE-5330", "lux_by_sensor[i].size() != hours", "lux_by_sensor[i].size() > hours", "row length check refuses only longer rows"),
+    ("D8-GH-HONEYBEE-5330", "static_cast<double>(count) >= min_hour_share * static_cast<double>(hours)", "static_cast<double>(count) >= min_hour_share * static_cast<double>(hours) - 1e-9", "share comparison with a downward epsilon"),
+    ("D8-GH-HONEYBEE-5330", "static_cast<double>(count) >= min_hour_share * static_cast<double>(hours)", "static_cast<double>(count) >= min_hour_share * static_cast<double>(hours) + 1e-9", "share comparison with an upward epsilon"),
+    ("D8-GH-LADYBUG-5045", "    if (r >= 360.0) r = 0.0;  // a tiny negative sum rounds up to exactly 360\n", "", "no mapping of 360 back to zero"),
+    ("D8-GH-VISARQ-8209", "Overlap(ax, bx, cx, dx) && ", "", "x-interval overlap test dropped"),
+    ("D8-GH-VISARQ-8209", "Overlap(ay, by, cy, dy) && ", "", "y-interval overlap test dropped"),
+    ("D8-GH-HERON-7610", "!In(x, -100000.0, 100000.0) || !In(y, -100000.0, 100000.0)", "!In(x, -100001.0, 100001.0) || !In(y, -100001.0, 100001.0)", "result offset limit widened by one metre"),
+    ("D8-GH-HONEYBEE-5305", "!Pos(ratio, 0.95) || !In(sill, 0.0, wall_h)", "!Pos(ratio, 0.951) || !In(sill, 0.0, wall_h)", "band ratio limit widened"),
+    ("D8-GH-HONEYBEE-5305", "if (sill + window_h > wall_h) return false;", "if (sill + window_h > wall_h + 1e-9) return false;", "fit slack of 1e-9"),
 ]
 
 
