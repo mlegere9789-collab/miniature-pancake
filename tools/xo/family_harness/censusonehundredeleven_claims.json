@@ -1,6 +1,6 @@
 {
  "file": "dino8-kernel/include/dino8/kernel/schedule_tag_settings_censusonehundredeleven.h; dino8-kernel/include/dino8/kernel/model_settings_table.h",
- "note": "Claimed code: (1) the whole settings registry header schedule_tag_settings_censusonehundredeleven.h, lines 1-183 (BuildRegistry, Registry, FindSpec, Model Has/Get/Number/Set/Undo/Redo/UndoDepth/RedoDepth/Save/Load/Reset); (2) the helpers of model_settings_table.h that the registry and Model rely on: TrimBlanks, Lower, the Mk builders and RealText, lines 36-108; (3) AllDigits and Canonical of the same header for all six kinds, lines 184-267. Not claimed and not gated: BuildRegistry, Registry, FindSpec and Model of model_settings_table.h (lines 111-182 and 269-352), which belong to another lane's settings table and which no row here uses. Every mutant the tool generates is run (--max-per-line 100, --max 3000, above the candidate count, nothing sampled out), at the branch tip, the seed named in each gate file. The Mk builder calls in BuildRegistry (defaults, bounds, words, limits, keys) are additionally covered by hand-made mutants (own_mutants_*.json).",
+ "note": "Claimed code: (1) the whole settings registry header schedule_tag_settings_censusonehundredeleven.h, lines 1-183 (BuildRegistry, Registry, FindSpec, Model Has/Get/Number/Set/Undo/Redo/UndoDepth/RedoDepth/Save/Load/Reset); (2) the helpers of model_settings_table.h that the registry and Model rely on: TrimBlanks, Lower and the MkSwitch, MkChoice, MkWhole and MkText builders, lines 36-73 and 100-108 (RealText, MkReal and MkColour are used by no setting of this family and are not claimed); (3) AllDigits and the switch, word list, whole number and text branches of Canonical, lines 184-223 and 257-267 (the real-number and colour branches, lines 224-256, are not used by any setting of this family and are not claimed). Not claimed and not gated: BuildRegistry, Registry, FindSpec and Model of model_settings_table.h (lines 111-182 and 269-352), which belong to another lane's settings table and which no row here uses. Every mutant the tool generates is run (--max-per-line 100, --max 3000, above the candidate count, nothing sampled out), at the branch tip, the seed named in each gate file. The Mk builder calls in BuildRegistry (defaults, bounds, words, limits, keys) are additionally covered by hand-made mutants (own_mutants_*.json).",
  "tests_run": "all 54 tests of the family",
  "groups": [
   {
@@ -69,9 +69,9 @@
   {
    "gate": "parity/qc/w0_p2_census111_gate/helpers.json",
    "file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
-   "lines": "36-108",
-   "what": "text helpers and the Mk builders",
-   "excluded": "nothing",
+   "lines": "36-73,100-108",
+   "what": "TrimBlanks, Lower and the MkSwitch, MkChoice, MkWhole and MkText builders",
+   "excluded": "RealText, MkReal and MkColour (lines 75-98): no setting of this family is a real number or a colour, so they are not claimed",
    "rows": [
     "D8-REVIT-CENSUS-0153",
     "D8-REVIT-CENSUS-1026",
@@ -132,9 +132,9 @@
   {
    "gate": "parity/qc/w0_p2_census111_gate/canon.json",
    "file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
-   "lines": "184-267",
-   "what": "AllDigits and Canonical (all six kinds)",
-   "excluded": "nothing",
+   "lines": "184-223,257-267",
+   "what": "AllDigits and Canonical for the four kinds the family uses (switch, word list, whole number, text)",
+   "excluded": "the real-number and colour branches of Canonical (lines 224-256): no setting of this family has those kinds, so they are not claimed",
    "rows": [
     "D8-REVIT-CENSUS-0153",
     "D8-REVIT-CENSUS-1026",

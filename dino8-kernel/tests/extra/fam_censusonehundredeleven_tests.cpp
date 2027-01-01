@@ -49,7 +49,7 @@ D8_EXTRA_TEST(FamCensusOneHundredElevenColumnTagContent) {
   fam_censusonehundredeleven::CheckUndoRedo("D8-REVIT-CENSUS-0154");
 }
 
-D8_EXTRA_TEST(FamCensusOneHundredElevenMultiRebarAnnotationShowCount) {
+D8_EXTRA_TEST(FamCensusOneHundredElevenMultiRebarAnnotationMinBarCount) {
   // clause: D8-REVIT-CENSUS-0177 c1
   fam_censusonehundredeleven::CheckDeclared("D8-REVIT-CENSUS-0177");
   // clause: D8-REVIT-CENSUS-0177 c2
@@ -589,7 +589,7 @@ D8_EXTRA_TEST(FamCensusOneHundredElevenAnalyticalSpaceVolumeDecimals) {
   fam_censusonehundredeleven::CheckUndoRedo("D8-REVIT-CENSUS-0469");
 }
 
-D8_EXTRA_TEST(FamCensusOneHundredElevenColumnScheduleSortOrder) {
+D8_EXTRA_TEST(FamCensusOneHundredElevenColumnScheduleLevelCount) {
   // clause: D8-REVIT-CENSUS-0726 c1
   fam_censusonehundredeleven::CheckDeclared("D8-REVIT-CENSUS-0726");
   // clause: D8-REVIT-CENSUS-0726 c2
@@ -724,7 +724,7 @@ D8_EXTRA_TEST(FamCensusOneHundredElevenPanelScheduleViewCircuitOrder) {
   fam_censusonehundredeleven::CheckUndoRedo("D8-REVIT-CENSUS-2181");
 }
 
-D8_EXTRA_TEST(FamCensusOneHundredElevenPanelScheduleTemplateColumnCount) {
+D8_EXTRA_TEST(FamCensusOneHundredElevenPanelScheduleTemplateRowCount) {
   // clause: D8-REVIT-CENSUS-2182 c1
   fam_censusonehundredeleven::CheckDeclared("D8-REVIT-CENSUS-2182");
   // clause: D8-REVIT-CENSUS-2182 c2

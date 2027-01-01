@@ -125,11 +125,11 @@
  {
   "id": "D8-REVIT-CENSUS-0177",
   "split_id": "D8-REVIT-SPLITB-2643",
-  "test": "extra::FamCensusOneHundredElevenMultiRebarAnnotationShowCount",
+  "test": "extra::FamCensusOneHundredElevenMultiRebarAnnotationMinBarCount",
   "program": "revit",
-  "op": "the model setting multi_rebar_annotation.show_count as a switch (true, false, 1, 0, on or off in any letter case), default true",
-  "statement": "Dino 8 keeps the Multi-Rebar Annotation setting (annotates parallel bars with a dimension and tag) as the model setting multi_rebar_annotation.show_count, a switch (true, false, 1, 0, on or off in any letter case), default true: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusonehundredeleven_tests.cpp: multi_rebar_annotation.show_count offered the oracle's accepted and refused texts, saved and reloaded, loaded from 22 settings texts, and walked through an undo and redo script",
+  "op": "the model setting multi_rebar_annotation.min_bar_count as a whole number from 2 to 1000, default 2",
+  "statement": "Dino 8 keeps the Multi-Rebar Annotation setting (annotates parallel bars with a dimension and tag) as the model setting multi_rebar_annotation.min_bar_count, a whole number from 2 to 1000, default 2: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "corpus": "fam_censusonehundredeleven_tests.cpp: multi_rebar_annotation.min_bar_count offered the oracle's accepted and refused texts, saved and reloaded, loaded from 22 settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
    "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
@@ -161,7 +161,7 @@
    }
   ],
   "rest": "what the setting does in the application (annotates parallel bars with a dimension and tag), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census111 2026-12-31: test extra::FamCensusOneHundredElevenMultiRebarAnnotationShowCount in dino8-kernel/tests/extra/fam_censusonehundredeleven_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredeleven.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting multi_rebar_annotation.show_count as a switch (true, false, 1, 0, on or off in any letter case), default true, remainder in open row D8-REVIT-SPLITB-2643"
+  "notes": "P2 census111 2026-12-31: test extra::FamCensusOneHundredElevenMultiRebarAnnotationMinBarCount in dino8-kernel/tests/extra/fam_censusonehundredeleven_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredeleven.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting multi_rebar_annotation.min_bar_count as a whole number from 2 to 1000, default 2, remainder in open row D8-REVIT-SPLITB-2643"
  },
  {
   "id": "D8-REVIT-CENSUS-0178",
@@ -1111,8 +1111,8 @@
   "split_id": "D8-REVIT-SPLITB-2667",
   "test": "extra::FamCensusOneHundredElevenTagFamilyValueSeparator",
   "program": "revit",
-  "op": "the model setting tag_family.value_separator as text of at most 8 bytes with blanks around it removed, no control characters, an empty text is refused, default \"|\"",
-  "statement": "Dino 8 keeps the Tag Family setting (annotation family that shows parameter values) as the model setting tag_family.value_separator, text of at most 8 bytes with blanks around it removed, no control characters, an empty text is refused, default \"|\": it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "op": "the model setting tag_family.value_separator as text of at most 8 bytes with blanks around it removed, no control characters, an empty text is accepted, default \"|\"",
+  "statement": "Dino 8 keeps the Tag Family setting (annotation family that shows parameter values) as the model setting tag_family.value_separator, text of at most 8 bytes with blanks around it removed, no control characters, an empty text is accepted, default \"|\": it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
   "corpus": "fam_censusonehundredeleven_tests.cpp: tag_family.value_separator offered the oracle's accepted and refused texts, saved and reloaded, loaded from 22 settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
@@ -1145,7 +1145,7 @@
    }
   ],
   "rest": "what the setting does in the application (annotation family that shows parameter values), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census111 2026-12-31: test extra::FamCensusOneHundredElevenTagFamilyValueSeparator in dino8-kernel/tests/extra/fam_censusonehundredeleven_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredeleven.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting tag_family.value_separator as text of at most 8 bytes with blanks around it removed, no control characters, an empty text is refused, default \"|\", remainder in open row D8-REVIT-SPLITB-2667"
+  "notes": "P2 census111 2026-12-31: test extra::FamCensusOneHundredElevenTagFamilyValueSeparator in dino8-kernel/tests/extra/fam_censusonehundredeleven_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredeleven.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting tag_family.value_separator as text of at most 8 bytes with blanks around it removed, no control characters, an empty text is accepted, default \"|\", remainder in open row D8-REVIT-SPLITB-2667"
  },
  {
   "id": "D8-REVIT-CENSUS-0444",
@@ -1601,11 +1601,11 @@
  {
   "id": "D8-REVIT-CENSUS-0726",
   "split_id": "D8-REVIT-SPLITB-2679",
-  "test": "extra::FamCensusOneHundredElevenColumnScheduleSortOrder",
+  "test": "extra::FamCensusOneHundredElevenColumnScheduleLevelCount",
   "program": "revit",
-  "op": "the model setting column_schedule.sort_order as one of the words ascending, descending (any letter case), default ascending",
-  "statement": "Dino 8 keeps the Graphical Column Schedule setting (creates a schedule of column elevations) as the model setting column_schedule.sort_order, one of the words ascending, descending (any letter case), default ascending: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusonehundredeleven_tests.cpp: column_schedule.sort_order offered the oracle's accepted and refused texts, saved and reloaded, loaded from 22 settings texts, and walked through an undo and redo script",
+  "op": "the model setting column_schedule.level_count as a whole number from 1 to 200, default 10",
+  "statement": "Dino 8 keeps the Graphical Column Schedule setting (creates a schedule of column elevations) as the model setting column_schedule.level_count, a whole number from 1 to 200, default 10: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "corpus": "fam_censusonehundredeleven_tests.cpp: column_schedule.level_count offered the oracle's accepted and refused texts, saved and reloaded, loaded from 22 settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
    "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
@@ -1637,7 +1637,7 @@
    }
   ],
   "rest": "what the setting does in the application (creates a schedule of column elevations), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census111 2026-12-31: test extra::FamCensusOneHundredElevenColumnScheduleSortOrder in dino8-kernel/tests/extra/fam_censusonehundredeleven_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredeleven.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting column_schedule.sort_order as one of the words ascending, descending (any letter case), default ascending, remainder in open row D8-REVIT-SPLITB-2679"
+  "notes": "P2 census111 2026-12-31: test extra::FamCensusOneHundredElevenColumnScheduleLevelCount in dino8-kernel/tests/extra/fam_censusonehundredeleven_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredeleven.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting column_schedule.level_count as a whole number from 1 to 200, default 10, remainder in open row D8-REVIT-SPLITB-2679"
  },
  {
   "id": "D8-REVIT-CENSUS-0727",
@@ -1970,11 +1970,11 @@
  {
   "id": "D8-REVIT-CENSUS-2182",
   "split_id": "D8-REVIT-SPLITB-2688",
-  "test": "extra::FamCensusOneHundredElevenPanelScheduleTemplateColumnCount",
+  "test": "extra::FamCensusOneHundredElevenPanelScheduleTemplateRowCount",
   "program": "revit",
-  "op": "the model setting panel_schedule_template.column_count as a whole number from 1 to 3, default 2",
-  "statement": "Dino 8 keeps the PanelScheduleTemplate setting (panel schedule template) as the model setting panel_schedule_template.column_count, a whole number from 1 to 3, default 2: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusonehundredeleven_tests.cpp: panel_schedule_template.column_count offered the oracle's accepted and refused texts, saved and reloaded, loaded from 22 settings texts, and walked through an undo and redo script",
+  "op": "the model setting panel_schedule_template.row_count as a whole number from 1 to 200, default 24",
+  "statement": "Dino 8 keeps the PanelScheduleTemplate setting (panel schedule template) as the model setting panel_schedule_template.row_count, a whole number from 1 to 200, default 24: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "corpus": "fam_censusonehundredeleven_tests.cpp: panel_schedule_template.row_count offered the oracle's accepted and refused texts, saved and reloaded, loaded from 22 settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
    "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
@@ -2006,7 +2006,7 @@
    }
   ],
   "rest": "what the setting does in the application (panel schedule template), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census111 2026-12-31: test extra::FamCensusOneHundredElevenPanelScheduleTemplateColumnCount in dino8-kernel/tests/extra/fam_censusonehundredeleven_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredeleven.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting panel_schedule_template.column_count as a whole number from 1 to 3, default 2, remainder in open row D8-REVIT-SPLITB-2688"
+  "notes": "P2 census111 2026-12-31: test extra::FamCensusOneHundredElevenPanelScheduleTemplateRowCount in dino8-kernel/tests/extra/fam_censusonehundredeleven_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredeleven.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting panel_schedule_template.row_count as a whole number from 1 to 200, default 24, remainder in open row D8-REVIT-SPLITB-2688"
  },
  {
   "id": "D8-REVIT-CENSUS-1138",
