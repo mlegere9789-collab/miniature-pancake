@@ -1,0 +1,509 @@
+[
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "declared unit names per category, exactly"
+   },
+   {
+    "id": "c2",
+    "text": "every ordered pair of names of one category converts by the exact rational factors"
+   },
+   {
+    "id": "c3",
+    "text": "same unit keeps the number and a there-and-back conversion restores it"
+   },
+   {
+    "id": "c4",
+    "text": "unknown, mixed-category, padded, differently cased, non-finite and overflowing inputs are refused"
+   }
+  ],
+  "corpus": "unit conversion table: 8 cases in k_unitnames, 905 cases in k_units",
+  "id": "D8-GH-TTTOOLBX-6811",
+  "notes": "P2 census127 2026-12-31: narrowed to the clauses c1: declared unit names per category, exactly; c2: every ordered pair of names of one category converts by the exact rational factors; c3: same unit keeps the number and a there-and-back conversion restores it; c4: unknown, mixed-category, padded, differently cased, non-finite and overflowing inputs are refused; independent Python oracle in tools/xo/family_harness/gen_censusonehundredtwentyseven.py; remainder row D8-GH-SPLITB-9461.",
+  "op": "UnitNames and ConvertUnit",
+  "program": "grasshopper",
+  "rest": "the reference application's own unit names, unit systems beyond the four categories (volume, mass, temperature, angle, energy), compound and user-defined units, and the component's own port names and drop-down wording",
+  "split_id": "D8-GH-SPLITB-9461",
+  "statement": "Dino 8 provides a unit conversion of a finite number between named units of one category: length (mm, cm, m, km, in, ft, yd, mi), area (mm2, cm2, m2, ha, in2, ft2, ac), force (N, kN, kgf, lbf) and stress (Pa, kPa, MPa, GPa, psi, ksi, kgf/cm2), with the international inch of exactly 0.0254 m, the foot of 12 inches, the yard of 3 feet, the mile of 5280 feet, the acre of 43560 square feet, the hectare of 10000 square metres, the pound-force as 0.45359237 kg times 9.80665 m/s2, the kilogram-force as 9.80665 N, psi as pound-force per square inch, ksi as 1000 psi and kgf/cm2 as kilogram-force per square centimetre; names are matched exactly (case counts, no padding or control characters), a name outside the four lists, two names of different categories, a value that is not a finite number and a result that overflows are refused and leave the output untouched, and a result equals the exact rational conversion within a relative 1e-12.",
+  "test": "extra::FamCensusOneHundredTwentySevenUnits",
+  "tolerance": {
+   "class": "ABSOLUTE_AND_RELATIVE",
+   "threshold": "within a relative 1e-12"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "saturation pressure, vapour pressure, humidity ratio and enthalpy over a grid of temperature, humidity and pressure"
+   },
+   {
+    "id": "c2",
+    "text": "dew point from temperature and relative humidity"
+   },
+   {
+    "id": "c3",
+    "text": "relative humidity from dew point, dew point equals the dry bulb at full saturation, round trip"
+   },
+   {
+    "id": "c4",
+    "text": "out-of-range, non-finite and impossible inputs are refused, range edges accepted"
+   }
+  ],
+  "corpus": "humidity grid and refusals: 198 cases in k_humid, 56 cases in k_dew, 42 cases in k_rhdew",
+  "id": "D8-GH-LADYBUG-5011",
+  "notes": "P2 census127 2026-12-31: narrowed to the clauses c1: saturation pressure, vapour pressure, humidity ratio and enthalpy over a grid of temperature, humidity and pressure; c2: dew point from temperature and relative humidity; c3: relative humidity from dew point, dew point equals the dry bulb at full saturation, round trip; c4: out-of-range, non-finite and impossible inputs are refused, range edges accepted; independent Python oracle in tools/xo/family_harness/gen_censusonehundredtwentyseven.py; remainder row D8-GH-SPLITB-9462.",
+  "op": "HumidityFromRh, DewPointFromRh and RhFromDewPoint",
+  "program": "grasshopper",
+  "rest": "wet-bulb temperature, series input (a list of temperatures and humidities), other saturation formulas, pressure from altitude, agreement with the reference application's values and the component's own port names",
+  "split_id": "D8-GH-SPLITB-9462",
+  "statement": "Dino 8 provides humidity metrics from a dry-bulb temperature T in degrees C (-40 to 60), a relative humidity RH in percent (0 to 100) and an air pressure p in Pa (0 to 120000, and above the vapour pressure): saturation pressure pws = 610.94 exp(17.625 T / (T + 243.04)) Pa, vapour pressure pv = RH/100 pws, humidity ratio W = 0.621945 pv / (p - pv) kg per kg of dry air and enthalpy 1.006 T + W (2501 + 1.86 T) kJ per kg of dry air; the dew point (RH above 0) is the temperature whose saturation pressure equals pv, Td = 243.04 g / (17.625 - g) with g = ln(RH/100) + 17.625 T / (T + 243.04); and the relative humidity from a dew point Td (-80 up to T) is 100 exp(17.625 Td / (Td + 243.04) - 17.625 T / (T + 243.04)); inputs outside the ranges, that are not finite numbers, or with p not above pv are refused and leave the outputs untouched; values agree with the formulas within a relative 1e-12 (dew points within 1e-9 degrees, relative humidities within a relative 1e-10).",
+  "test": "extra::FamCensusOneHundredTwentySevenHumidity",
+  "tolerance": {
+   "class": "ABSOLUTE_AND_RELATIVE",
+   "threshold": "within a relative 1e-12 (dew point within 1e-9 degrees)"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "wind chill over a grid of air temperature and wind speed"
+   },
+   {
+    "id": "c2",
+    "text": "wind chill domain edges and refusals"
+   },
+   {
+    "id": "c3",
+    "text": "heat index over a grid of air temperature and humidity"
+   },
+   {
+    "id": "c4",
+    "text": "heat index domain edges and refusals"
+   }
+  ],
+  "corpus": "feels-like grids: 73 cases in k_chill, 83 cases in k_heat",
+  "id": "D8-GH-LADYBUG-5049",
+  "notes": "P2 census127 2026-12-31: narrowed to the clauses c1: wind chill over a grid of air temperature and wind speed; c2: wind chill domain edges and refusals; c3: heat index over a grid of air temperature and humidity; c4: heat index domain edges and refusals; independent Python oracle in tools/xo/family_harness/gen_censusonehundredtwentyseven.py; remainder row D8-GH-SPLITB-9463.",
+  "op": "WindChillC and HeatIndexC",
+  "program": "grasshopper",
+  "rest": "the wet-bulb globe temperature, the optional mean radiant temperature input, series input over a list of hours, the adjustments that published guidance adds to the heat index near its edges, agreement with the reference application and the component's own port names",
+  "split_id": "D8-GH-SPLITB-9463",
+  "statement": "Dino 8 provides two feels-like temperatures as published regressions: the wind chill in degrees C for an air temperature Ta from -50 to 10 degrees C and a wind speed v from 4.8 to 200 km/h is 13.12 + 0.6215 Ta - 11.37 v^0.16 + 0.3965 Ta v^0.16; and the heat index for an air temperature of at least 80 degrees F (computed as C times 9/5 plus 32, up to 60 degrees C) and a relative humidity from 40 to 100 percent is the nine-coefficient regression in Fahrenheit (-42.379, 2.04901523, 10.14333127, -0.22475541, -6.83783e-3, -5.481717e-2, 1.22874e-3, 8.5282e-4, -1.99e-6 on T, RH, T RH, T^2, RH^2, T^2 RH, T RH^2, T^2 RH^2) converted back to degrees C; inputs outside these domains or not finite are refused and leave the output untouched; values agree within 1e-9 degrees.",
+  "test": "extra::FamCensusOneHundredTwentySevenFeelsLike",
+  "tolerance": {
+   "class": "ABSOLUTE_AND_RELATIVE",
+   "threshold": "within 1e-9 degrees"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "declination, day length, solar sunrise and sunset and noon altitude over a grid of latitude and day"
+   },
+   {
+    "id": "c2",
+    "text": "depression angle widens or narrows the day"
+   },
+   {
+    "id": "c3",
+    "text": "sun up all day and sun down all day states"
+   },
+   {
+    "id": "c4",
+    "text": "noon altitude is 90 minus the distance between latitude and declination"
+   },
+   {
+    "id": "c5",
+    "text": "range edges accepted and out-of-range or non-finite inputs refused"
+   }
+  ],
+  "corpus": "sun facts grid: 207 cases in k_sun",
+  "id": "D8-GH-LADYBUG-5012",
+  "notes": "P2 census127 2026-12-31: narrowed to the clauses c1: declination, day length, solar sunrise and sunset and noon altitude over a grid of latitude and day; c2: depression angle widens or narrows the day; c3: sun up all day and sun down all day states; c4: noon altitude is 90 minus the distance between latitude and declination; c5: range edges accepted and out-of-range or non-finite inputs refused; independent Python oracle in tools/xo/family_harness/gen_censusonehundredtwentyseven.py; remainder row D8-GH-SPLITB-9464.",
+  "op": "SunDayFacts",
+  "program": "grasshopper",
+  "rest": "daylight-saving and time-zone options, equation of time and solar time to clock time, other declination formulas, refraction, series input over a list of days, agreement with the reference application and the component's own port names",
+  "split_id": "D8-GH-SPLITB-9464",
+  "statement": "Dino 8 provides the sun facts of a day from a latitude (-89.9 to 89.9 degrees), a day of the year (1 to 365) and a depression angle of the sun's centre below the horizon (0 to 18 degrees, 0 for the geometric horizon): declination = 23.45 sin(360 (284 + n) / 365) degrees; with cos H0 = (-sin(depression) - sin(lat) sin(dec)) / (cos(lat) cos(dec)) the day length is 2 H0 / 15 hours and the sunrise and sunset in solar time are 12 minus and plus H0/15 hours; when cos H0 is 1 or more the sun stays below (state 2, length 0, sunrise and sunset 12), when it is -1 or less it stays up (state 1, length 24, 0 and 24), otherwise state 0; the noon altitude is 90 - |lat - dec| degrees; inputs outside the ranges or not finite are refused and leave the output untouched; values agree within 1e-9.",
+  "test": "extra::FamCensusOneHundredTwentySevenDayLength",
+  "tolerance": {
+   "class": "ABSOLUTE_AND_RELATIVE",
+   "threshold": "within 1e-9 (hours and degrees)"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "true bearing is magnetic plus declination wrapped to 0 up to 360"
+   },
+   {
+    "id": "c2",
+    "text": "magnetic bearing is true minus declination wrapped to 0 up to 360"
+   },
+   {
+    "id": "c3",
+    "text": "the two conversions undo each other"
+   },
+   {
+    "id": "c4",
+    "text": "bearings outside 0 up to 360, declinations outside -180 to 180 and non-finite inputs are refused"
+   }
+  ],
+  "corpus": "bearing grid: 91 cases in k_bearing, 100 cases in k_backbearing",
+  "id": "D8-GH-LADYBUG-5045",
+  "notes": "P2 census127 2026-12-31: narrowed to the clauses c1: true bearing is magnetic plus declination wrapped to 0 up to 360; c2: magnetic bearing is true minus declination wrapped to 0 up to 360; c3: the two conversions undo each other; c4: bearings outside 0 up to 360, declinations outside -180 to 180 and non-finite inputs are refused; independent Python oracle in tools/xo/family_harness/gen_censusonehundredtwentyseven.py; remainder row D8-GH-SPLITB-9465.",
+  "op": "MagneticToTrue and TrueToMagnetic",
+  "program": "grasshopper",
+  "rest": "the drawn compass and its layout, a declination looked up from a location and date, angles in other units, series input and the component's own port names",
+  "split_id": "D8-GH-SPLITB-9465",
+  "statement": "Dino 8 provides the conversion of a magnetic bearing (0 up to but not including 360 degrees) to a true bearing with a declination (-180 to 180 degrees, east positive) as magnetic plus declination wrapped into 0 up to 360, and the conversion back as true minus declination wrapped the same way; a bearing outside 0 up to 360, a declination outside -180 to 180 and a value that is not a finite number are refused and leave the output untouched; results agree within 1e-9 degrees.",
+  "test": "extra::FamCensusOneHundredTwentySevenTrueNorth",
+  "tolerance": {
+   "class": "ABSOLUTE_AND_RELATIVE",
+   "threshold": "within 1e-9 degrees"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "east and north offsets to longitude and latitude"
+   },
+   {
+    "id": "c2",
+    "text": "longitude and latitude to east and north offsets"
+   },
+   {
+    "id": "c3",
+    "text": "the two conversions undo each other"
+   },
+   {
+    "id": "c4",
+    "text": "offsets and anchors outside the limits, results outside the globe and non-finite inputs are refused, limits accepted"
+   }
+  ],
+  "corpus": "map conversion anchors: 90 cases in k_lonlat, 70 cases in k_local",
+  "id": "D8-GH-HERON-7610",
+  "notes": "P2 census127 2026-12-31: narrowed to the clauses c1: east and north offsets to longitude and latitude; c2: longitude and latitude to east and north offsets; c3: the two conversions undo each other; c4: offsets and anchors outside the limits, results outside the globe and non-finite inputs are refused, limits accepted; independent Python oracle in tools/xo/family_harness/gen_censusonehundredtwentyseven.py; remainder row D8-GH-SPLITB-9466.",
+  "op": "LocalToLonLat and LonLatToLocal",
+  "program": "grasshopper",
+  "rest": "other projections and datums, offsets beyond 100 km, wrap-around over the antimeridian, units other than metres, the anchor stored in a document, series input, agreement with the reference application and the component's own port names",
+  "split_id": "D8-GH-SPLITB-9466",
+  "statement": "Dino 8 provides a local map conversion around an anchor (longitude -180 to 180, latitude -80 to 80 degrees) on the WGS84 ellipsoid (semi-major axis 6378137 m, first eccentricity squared 0.00669437999014): with the anchor's meridian radius M = a (1 - e2) / (1 - e2 sin2 lat0)^1.5 and prime-vertical radius N = a / sqrt(1 - e2 sin2 lat0), an east offset x and north offset y (each within 100000 m) give longitude lon0 + x / (N cos lat0) and latitude lat0 + y / M (in degrees), and a longitude and latitude give x = dlon N cos lat0 and y = dlat M, refused when the offsets are beyond 100000 m; a result longitude outside -180 to 180 or latitude outside -90 to 90, inputs outside their ranges and non-finite values are refused and leave the outputs untouched; values agree within 1e-10 degrees (1e-7 m for offsets).",
+  "test": "extra::FamCensusOneHundredTwentySevenLocalMap",
+  "tolerance": {
+   "class": "ABSOLUTE_AND_RELATIVE",
+   "threshold": "within 1e-10 degrees and 1e-7 m"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "people and the heat gain split for typical and extreme inputs"
+   },
+   {
+    "id": "c2",
+    "text": "latent and radiant fraction grid"
+   },
+   {
+    "id": "c3",
+    "text": "schedule fraction scales people and gains"
+   },
+   {
+    "id": "c4",
+    "text": "out-of-range and non-finite inputs are refused"
+   }
+  ],
+  "corpus": "occupant load cases: 49 cases in k_occ",
+  "id": "D8-GH-HONEYBEE-5353",
+  "notes": "P2 census127 2026-12-31: narrowed to the clauses c1: people and the heat gain split for typical and extreme inputs; c2: latent and radiant fraction grid; c3: schedule fraction scales people and gains; c4: out-of-range and non-finite inputs are refused; independent Python oracle in tools/xo/family_harness/gen_censusonehundredtwentyseven.py; remainder row D8-GH-SPLITB-9467.",
+  "op": "OccupantLoadOf",
+  "program": "grasshopper",
+  "rest": "activity and occupancy schedules as time series, assignment to rooms or program types, the reference application's default gains, and the component's own port names",
+  "split_id": "D8-GH-SPLITB-9467",
+  "statement": "Dino 8 provides the occupant load of a room from a people density (0 to 20 per m2), a floor area (0 to 1000000 m2), a heat gain per person (0 to 1000 W), a latent fraction (0 to 1), a radiant fraction (0 to 1) and a schedule fraction (0 to 1): people = density x area x schedule; total gain = people x watts; latent = total x latent fraction; sensible = total - latent; radiant = sensible x radiant fraction; convective = sensible - radiant; an input outside its range or not a finite number is refused and leaves the output untouched; values agree within a relative 1e-12.",
+  "test": "extra::FamCensusOneHundredTwentySevenOccupantLoad",
+  "tolerance": {
+   "class": "ABSOLUTE_AND_RELATIVE",
+   "threshold": "within a relative 1e-12"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "declared combination words, exactly"
+   },
+   {
+    "id": "c2",
+    "text": "sum and max of the four terms"
+   },
+   {
+    "id": "c3",
+    "text": "each term alone"
+   },
+   {
+    "id": "c4",
+    "text": "out-of-range and non-finite inputs are refused"
+   },
+   {
+    "id": "c5",
+    "text": "any other combination word, padded or differently cased, is refused"
+   }
+  ],
+  "corpus": "outdoor air cases: 1 cases in k_oamodes, 63 cases in k_oa",
+  "id": "D8-GH-HONEYBEE-5354",
+  "notes": "P2 census127 2026-12-31: narrowed to the clauses c1: declared combination words, exactly; c2: sum and max of the four terms; c3: each term alone; c4: out-of-range and non-finite inputs are refused; c5: any other combination word, padded or differently cased, is refused; independent Python oracle in tools/xo/family_harness/gen_censusonehundredtwentyseven.py; remainder row D8-GH-SPLITB-9468.",
+  "op": "OutdoorAirModes and OutdoorAirFlow",
+  "program": "grasshopper",
+  "rest": "the time-varying schedule itself, assignment to rooms or program types, the reference application's default rates and the component's own port names and combination wording",
+  "split_id": "D8-GH-SPLITB-9468",
+  "statement": "Dino 8 provides a minimum outdoor-air flow in m3/s from four terms - a rate per person (0 to 1 m3/s) times the people (0 to 1000000), a rate per floor area (0 to 1 m3/s per m2) times the area (0 to 1000000 m2), a rate per zone (0 to 1000 m3/s) and air changes per hour (0 to 100) times the volume (0 to 10000000 m3) divided by 3600 - combined by the word sum (add the four terms) or max (the largest term; the declared words are exactly sum and max, matched exactly) and multiplied by a schedule fraction (0 to 1); an input outside its range, not a finite number, or any other word is refused and leaves the output untouched; values agree within a relative 1e-12.",
+  "test": "extra::FamCensusOneHundredTwentySevenOutdoorAir",
+  "tolerance": {
+   "class": "ABSOLUTE_AND_RELATIVE",
+   "threshold": "within a relative 1e-12"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "resistance t/k and heat capacity rho c t of a mass layer"
+   },
+   {
+    "id": "c2",
+    "text": "non-positive, too large and non-finite layer numbers are refused"
+   },
+   {
+    "id": "c3",
+    "text": "stack total resistance, U value and total capacity"
+   },
+   {
+    "id": "c4",
+    "text": "empty, ragged, non-positive and non-finite stacks are refused, limits accepted"
+   }
+  ],
+  "corpus": "layer and stack cases: 24 cases in k_mass, 23 cases in k_stack",
+  "id": "D8-GH-HONEYBEE-5396",
+  "notes": "P2 census127 2026-12-31: narrowed to the clauses c1: resistance t/k and heat capacity rho c t of a mass layer; c2: non-positive, too large and non-finite layer numbers are refused; c3: stack total resistance, U value and total capacity; c4: empty, ragged, non-positive and non-finite stacks are refused, limits accepted; independent Python oracle in tools/xo/family_harness/gen_censusonehundredtwentyseven.py; remainder row D8-GH-SPLITB-9469.",
+  "op": "MassLayer and LayerStack",
+  "program": "grasshopper",
+  "rest": "the no-mass, glass, shade, gap and vegetation materials, roughness and absorptances, surface films from orientation, moisture, and the component's own port names",
+  "split_id": "D8-GH-SPLITB-9469",
+  "statement": "Dino 8 provides the thermal numbers of opaque layers: a mass layer of thickness t (above 0 up to 10 m), conductivity k (above 0 up to 500 W/mK), density rho (above 0 up to 30000 kg/m3) and specific heat c (above 0 up to 10000 J/kgK) has a resistance t/k (m2K/W) and a heat capacity per area rho c t (J/m2K); a stack of layers (resistances above 0 up to 1000, capacities 0 up to 1e9, at least one layer, the two lists of equal length) with films on the inside and outside (0 to 10 m2K/W each) has a total resistance equal to the films plus the layer resistances, a U value equal to 1 over that total and a total capacity equal to the sum of the capacities; an input outside its range or not finite is refused and leaves the outputs untouched; values agree within a relative 1e-12.",
+  "test": "extra::FamCensusOneHundredTwentySevenLayerStack",
+  "tolerance": {
+   "class": "ABSOLUTE_AND_RELATIVE",
+   "threshold": "within a relative 1e-12"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "centred window size and position"
+   },
+   {
+    "id": "c2",
+    "text": "area share equals the ratio over a ratio grid"
+   },
+   {
+    "id": "c3",
+    "text": "wall and ratio limits and non-finite inputs are refused"
+   },
+   {
+    "id": "c4",
+    "text": "band window width and position from a given height and sill"
+   },
+   {
+    "id": "c5",
+    "text": "band window that does not fit is refused, fit edges accepted"
+   }
+  ],
+  "corpus": "window cases: 30 cases in k_wcentre, 26 cases in k_wband",
+  "id": "D8-GH-HONEYBEE-5305",
+  "notes": "P2 census127 2026-12-31: narrowed to the clauses c1: centred window size and position; c2: area share equals the ratio over a ratio grid; c3: wall and ratio limits and non-finite inputs are refused; c4: band window width and position from a given height and sill; c5: band window that does not fit is refused, fit edges accepted; independent Python oracle in tools/xo/family_harness/gen_censusonehundredtwentyseven.py; remainder row D8-GH-SPLITB-9470.",
+  "op": "WindowCentred and WindowBand",
+  "program": "grasshopper",
+  "rest": "several windows per wall, subdivision and separations, operability, per-direction ratios, windows on slanted or non-rectangular walls and the component's own port names",
+  "split_id": "D8-GH-SPLITB-9470",
+  "statement": "Dino 8 provides a window for a target glazing ratio on a rectangular wall (width and height above 0 up to 10000, ratio above 0 up to 0.95 of the wall area): a centred window is the wall's shape scaled by the square root of the ratio and centred both ways (so its area is the ratio times the wall area); a band window of a given height above 0 and sill of 0 or more has width ratio x wall width x wall height / window height, is centred across the wall, starts at the sill and is refused when the sill plus height is above the wall height or its width is above the wall width; an input outside its range or not finite is refused and leaves the output untouched; values agree within a relative 1e-12.",
+  "test": "extra::FamCensusOneHundredTwentySevenGlazingWindow",
+  "tolerance": {
+   "class": "ABSOLUTE_AND_RELATIVE",
+   "threshold": "within a relative 1e-12"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "area, perimeter and volume of simple boundaries"
+   },
+   {
+    "id": "c2",
+    "text": "the result does not depend on the direction or the starting corner"
+   },
+   {
+    "id": "c3",
+    "text": "crossing, touching, repeated, folded, degenerate and non-finite boundaries and bad heights are refused"
+   },
+   {
+    "id": "c4",
+    "text": "coordinate and height limits"
+   }
+  ],
+  "corpus": "space boundaries: 77 cases in k_space",
+  "id": "D8-GH-VISARQ-8209",
+  "notes": "P2 census127 2026-12-31: narrowed to the clauses c1: area, perimeter and volume of simple boundaries; c2: the result does not depend on the direction or the starting corner; c3: crossing, touching, repeated, folded, degenerate and non-finite boundaries and bad heights are refused; c4: coordinate and height limits; independent Python oracle in tools/xo/family_harness/gen_censusonehundredtwentyseven.py; remainder row D8-GH-SPLITB-9471.",
+  "op": "SpaceOf",
+  "program": "grasshopper",
+  "rest": "spaces from enclosed walls, boundaries with curves, holes and several loops, quantities per material layer, boundaries that do not lie in a plane and the component's own port names",
+  "split_id": "D8-GH-SPLITB-9471",
+  "statement": "Dino 8 provides the facts of a space from a closed boundary given by its corners in order (at least three, the first not repeated at the end, each coordinate within 1000000 in magnitude) and a height (above 0 up to 10000): area is the absolute value of half the shoelace sum, perimeter is the sum of the edge lengths and volume is area times height; the boundary must be simple - no repeated consecutive corner, no edge folded back on the previous edge, no two edges that do not share a corner touching or crossing each other - and have a positive area; anything else, including a value that is not a finite number, is refused and leaves the output untouched; the result does not depend on the direction or the starting corner; values agree within a relative 1e-12.",
+  "test": "extra::FamCensusOneHundredTwentySevenSpaceFacts",
+  "tolerance": {
+   "class": "ABSOLUTE_AND_RELATIVE",
+   "threshold": "within a relative 1e-12"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "factors, average, minimum, uniformity and fraction meeting the target"
+   },
+   {
+    "id": "c2",
+    "text": "a target grid around the factors, met when the factor is at least the target"
+   },
+   {
+    "id": "c3",
+    "text": "no sensors, dark rooms, out-of-range and non-finite inputs are refused, limits accepted"
+   }
+  ],
+  "corpus": "daylight factor cases: 36 cases in k_df",
+  "id": "D8-GH-EDDY3D-5544",
+  "notes": "P2 census127 2026-12-31: narrowed to the clauses c1: factors, average, minimum, uniformity and fraction meeting the target; c2: a target grid around the factors, met when the factor is at least the target; c3: no sensors, dark rooms, out-of-range and non-finite inputs are refused, limits accepted; independent Python oracle in tools/xo/family_harness/gen_censusonehundredtwentyseven.py; remainder row D8-GH-SPLITB-9472.",
+  "op": "DaylightFactors",
+  "program": "grasshopper",
+  "rest": "the simulation that produces the sensor illuminances, the sky model, area-weighted statistics, the false-colour display and the component's own port names",
+  "split_id": "D8-GH-SPLITB-9472",
+  "statement": "Dino 8 provides daylight factor statistics from sensor illuminances (0 to 1000000 lux, at least one sensor), an unobstructed sky illuminance (above 0 up to 1000000 lux) and a target in percent (0 to 100): each factor is 100 x sensor / sky; the average is their mean, the minimum is the smallest, the uniformity is minimum over average and the fraction meeting the target is the share of sensors whose factor is at least the target; an average of 0, an input outside its range or not finite is refused and leaves the outputs untouched; values agree within a relative 1e-12.",
+  "test": "extra::FamCensusOneHundredTwentySevenDaylightFactor",
+  "tolerance": {
+   "class": "ABSOLUTE_AND_RELATIVE",
+   "threshold": "within a relative 1e-12"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "area share of passing sensors"
+   },
+   {
+    "id": "c2",
+    "text": "a sensor passes when hours at or above the target reach the share of hours, edges both sides"
+   },
+   {
+    "id": "c3",
+    "text": "single hour, many hours, zero target and fractional areas"
+   },
+   {
+    "id": "c4",
+    "text": "empty, ragged, out-of-range and non-finite inputs are refused, limits accepted"
+   }
+  ],
+  "corpus": "autonomy cases: 36 cases in k_sda",
+  "id": "D8-GH-HONEYBEE-5330",
+  "notes": "P2 census127 2026-12-31: narrowed to the clauses c1: area share of passing sensors; c2: a sensor passes when hours at or above the target reach the share of hours, edges both sides; c3: single hour, many hours, zero target and fractional areas; c4: empty, ragged, out-of-range and non-finite inputs are refused, limits accepted; independent Python oracle in tools/xo/family_harness/gen_censusonehundredtwentyseven.py; remainder row D8-GH-SPLITB-9473.",
+  "op": "SpatialDaylightAutonomy",
+  "program": "grasshopper",
+  "rest": "the annual simulation that produces the illuminances, occupancy schedules and daylight-saving rules, blinds, the reference application's fixed 300 lux and 50 percent defaults and the component's own port names",
+  "split_id": "D8-GH-SPLITB-9473",
+  "statement": "Dino 8 provides spatial daylight autonomy from a matrix of illuminances (0 to 1000000 lux, one row per sensor and one entry per occupied hour, at least one sensor and one hour, all rows equally long), a sensor area (above 0 up to 1000000) for every sensor, a lux target (0 to 1000000) and a minimum share of hours (0 to 1): a sensor passes when the number of its hours at or above the lux target is at least the share times the number of hours (in double arithmetic), and the result is the total area of the passing sensors over the total area of all sensors; an input outside its range, not finite or with mismatching sizes is refused and leaves the output untouched; values agree within a relative 1e-12.",
+  "test": "extra::FamCensusOneHundredTwentySevenDaylightAutonomy",
+  "tolerance": {
+   "class": "ABSOLUTE_AND_RELATIVE",
+   "threshold": "within a relative 1e-12"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "declared objective words, exactly"
+   },
+   {
+    "id": "c2",
+    "text": "minimise keeps the value and maximise negates it"
+   },
+   {
+    "id": "c3",
+    "text": "target gives the distance to the target"
+   },
+   {
+    "id": "c4",
+    "text": "any other word, padded or differently cased, and non-finite numbers are refused"
+   }
+  ],
+  "corpus": "objective cases: 1 cases in k_objwords, 121 cases in k_obj",
+  "id": "D8-GH-WALLACEI-6302",
+  "notes": "P2 census127 2026-12-31: narrowed to the clauses c1: declared objective words, exactly; c2: minimise keeps the value and maximise negates it; c3: target gives the distance to the target; c4: any other word, padded or differently cased, and non-finite numbers are refused; independent Python oracle in tools/xo/family_harness/gen_censusonehundredtwentyseven.py; remainder row D8-GH-SPLITB-9474.",
+  "op": "ObjectiveWords and ObjectiveToMinimise",
+  "program": "grasshopper",
+  "rest": "the evolutionary engine, several objectives at once, weighting, constraints, the reference application's own objective wording and the component's own port names",
+  "split_id": "D8-GH-SPLITB-9474",
+  "statement": "Dino 8 provides the conversion of an objective value to a value to be minimised by an objective word (exactly minimise, maximise or target, matched exactly with no padding or control characters) and a finite value and target: minimise keeps the value, maximise gives its negative, target gives the distance |value - target|; any other word and a value or target that is not a finite number are refused and leave the output untouched; values agree within a relative 1e-12.",
+  "test": "extra::FamCensusOneHundredTwentySevenObjectives",
+  "tolerance": {
+   "class": "ABSOLUTE_AND_RELATIVE",
+   "threshold": "within a relative 1e-12"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "declared aggregation words, exactly"
+   },
+   {
+    "id": "c2",
+    "text": "daily groups of 24 over a year of hourly numbers"
+   },
+   {
+    "id": "c3",
+    "text": "monthly groups of a non-leap year"
+   },
+   {
+    "id": "c4",
+    "text": "custom group sizes and degenerate groups"
+   },
+   {
+    "id": "c5",
+    "text": "sizes that do not cover the values, non-finite values and other words are refused"
+   }
+  ],
+  "corpus": "aggregation cases: 1 cases in k_aggwords, 67 cases in k_agg",
+  "id": "D8-GH-LADYBUG-5008",
+  "notes": "P2 census127 2026-12-31: narrowed to the clauses c1: declared aggregation words, exactly; c2: daily groups of 24 over a year of hourly numbers; c3: monthly groups of a non-leap year; c4: custom group sizes and degenerate groups; c5: sizes that do not cover the values, non-finite values and other words are refused; independent Python oracle in tools/xo/family_harness/gen_censusonehundredtwentyseven.py; remainder row D8-GH-SPLITB-9475.",
+  "op": "AggregateWords and AggregateGroups",
+  "program": "grasshopper",
+  "rest": "upsampling to timesteps, rates of change, dates and the calendar (daily and monthly groups from time stamps, leap years), data collections with headers and units, and the component's own port names",
+  "split_id": "D8-GH-SPLITB-9475",
+  "statement": "Dino 8 provides the aggregation of a list of finite numbers into consecutive groups of given sizes (each above 0, summing to the number of values) by a word (exactly average, total, maximum or minimum, matched exactly with no padding or control characters): each group gives its mean, its sum, its largest or its smallest number; sizes that do not cover the values exactly, an empty list of sizes, a value that is not finite and any other word are refused and leave the output untouched; values agree within a relative 1e-12.",
+  "test": "extra::FamCensusOneHundredTwentySevenAggregation",
+  "tolerance": {
+   "class": "ABSOLUTE_AND_RELATIVE",
+   "threshold": "within a relative 1e-12"
+  }
+ }
+]
