@@ -32,7 +32,7 @@ SPEC = [
     ('D8-ARCHICAD-CENSUS-0432', 'fill.spacing', 'r', 10, (0, 10000, True), 'Define Fill Angle', 'the spacing between the lines of a defined fill'),
     ('D8-ARCHICAD-CENSUS-0677', 'find.property_value', 't', '', (128, True), 'Find and Select Property', 'the property value a search criterion filters by'),
     ('D8-ARCHICAD-CENSUS-0689', 'door.marker_visible', 'b', True, None, 'Door Marker', 'whether the plan marker of a door is shown'),
-    ('D8-AUTOCAD-CENSUS-0001', 'point.display_size', 'r', 5, (0, 1000, True), 'Point Style Dialog', 'the display size of a point as a percentage of the screen'),
+    ('D8-AUTOCAD-CENSUS-0001', 'point.display_size', 'r', 5, (0, 1000, False), 'Point Style Dialog', 'the display size of a point as a percentage of the screen'),
     ('D8-AUTOCAD-CENSUS-0678', 'tile.check_state', 'b', False, None, 'Toggle Tile', 'whether a check box tile is ticked'),
     ('D8-AUTOCAD-CENSUS-0688', 'diesel.rtos_precision', 'i', 4, (0, 8), 'Rtos String Function', 'the count of decimals a number is written with when converted to a string'),
     ('D8-AUTOCAD-CENSUS-0749', 'colour.true_colour', 'k', '#FFFFFF', None, 'True Colour Object', 'a true colour value'),

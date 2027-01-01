@@ -34,7 +34,7 @@ inline std::vector<Spec> BuildRegistry() {
       ms::MkReal("fill.spacing", 10.0, 0.0, 10000.0, true),
       ms::MkText("find.property_value", "", 128, true),
       ms::MkSwitch("door.marker_visible", true),
-      ms::MkReal("point.display_size", 5.0, 0.0, 1000.0, true),
+      ms::MkReal("point.display_size", 5.0, 0.0, 1000.0, false),
       ms::MkSwitch("tile.check_state", false),
       ms::MkWhole("diesel.rtos_precision", 4, 0, 8),
       ms::MkColour("colour.true_colour", "#FFFFFF"),
