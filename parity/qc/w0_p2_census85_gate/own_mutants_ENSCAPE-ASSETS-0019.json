@@ -1,0 +1,26 @@
+[
+ {
+  "file": "dino8-kernel/include/dino8/kernel/vantage_option_settings.h",
+  "line": 65,
+  "original": "ms::MkSwitch(\"asset.hidden_in_view\", false),",
+  "mutated": "ms::MkSwitch(\"asset.hidden_in_viewx\", false),",
+  "status": "killed",
+  "round": "key renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/vantage_option_settings.h",
+  "line": 65,
+  "original": "ms::MkSwitch(\"asset.hidden_in_view\", false),",
+  "mutated": "ms::MkSwitch(\"sset.hidden_in_view\", false),",
+  "status": "killed",
+  "round": "key shortened"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/vantage_option_settings.h",
+  "line": 65,
+  "original": "ms::MkSwitch(\"asset.hidden_in_view\", false),",
+  "mutated": "ms::MkSwitch(\"asset.hidden_in_view\", true),",
+  "status": "killed",
+  "round": "default flipped"
+ }
+]

@@ -1,0 +1,50 @@
+[
+ {
+  "file": "dino8-kernel/include/dino8/kernel/vantage_option_settings.h",
+  "line": 40,
+  "original": "ms::MkReal(\"camera.eye_height\", 1.6, 0.1, 10, false),",
+  "mutated": "ms::MkReal(\"camera.eye_heightx\", 1.6, 0.1, 10, false),",
+  "status": "killed",
+  "round": "key renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/vantage_option_settings.h",
+  "line": 40,
+  "original": "ms::MkReal(\"camera.eye_height\", 1.6, 0.1, 10, false),",
+  "mutated": "ms::MkReal(\"amera.eye_height\", 1.6, 0.1, 10, false),",
+  "status": "killed",
+  "round": "key shortened"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/vantage_option_settings.h",
+  "line": 40,
+  "original": "ms::MkReal(\"camera.eye_height\", 1.6, 0.1, 10, false),",
+  "mutated": "ms::MkReal(\"camera.eye_height\", 2.1, 0.1, 10, false),",
+  "status": "killed",
+  "round": "argument 1 changed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/vantage_option_settings.h",
+  "line": 40,
+  "original": "ms::MkReal(\"camera.eye_height\", 1.6, 0.1, 10, false),",
+  "mutated": "ms::MkReal(\"camera.eye_height\", 1.6, 0.6, 10, false),",
+  "status": "killed",
+  "round": "argument 2 changed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/vantage_option_settings.h",
+  "line": 40,
+  "original": "ms::MkReal(\"camera.eye_height\", 1.6, 0.1, 10, false),",
+  "mutated": "ms::MkReal(\"camera.eye_height\", 1.6, 0.1, 11, false),",
+  "status": "killed",
+  "round": "argument 3 changed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/vantage_option_settings.h",
+  "line": 40,
+  "original": "ms::MkReal(\"camera.eye_height\", 1.6, 0.1, 10, false),",
+  "mutated": "ms::MkReal(\"camera.eye_height\", 1.6, 0.1, 10, true),",
+  "status": "killed",
+  "round": "argument 4 changed"
+ }
+]

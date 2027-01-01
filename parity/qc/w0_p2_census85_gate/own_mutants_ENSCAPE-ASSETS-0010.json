@@ -1,0 +1,26 @@
+[
+ {
+  "file": "dino8-kernel/include/dino8/kernel/vantage_option_settings.h",
+  "line": 60,
+  "original": "ms::MkSwitch(\"asset.motion_loop\", true),",
+  "mutated": "ms::MkSwitch(\"asset.motion_loopx\", true),",
+  "status": "killed",
+  "round": "key renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/vantage_option_settings.h",
+  "line": 60,
+  "original": "ms::MkSwitch(\"asset.motion_loop\", true),",
+  "mutated": "ms::MkSwitch(\"sset.motion_loop\", true),",
+  "status": "killed",
+  "round": "key shortened"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/vantage_option_settings.h",
+  "line": 60,
+  "original": "ms::MkSwitch(\"asset.motion_loop\", true),",
+  "mutated": "ms::MkSwitch(\"asset.motion_loop\", false),",
+  "status": "killed",
+  "round": "default flipped"
+ }
+]

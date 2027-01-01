@@ -1,0 +1,42 @@
+[
+ {
+  "file": "dino8-kernel/include/dino8/kernel/vantage_option_settings.h",
+  "line": 72,
+  "original": "ms::MkWhole(\"lens.glare_rays\", 6, 2, 32),",
+  "mutated": "ms::MkWhole(\"lens.glare_raysx\", 6, 2, 32),",
+  "status": "killed",
+  "round": "key renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/vantage_option_settings.h",
+  "line": 72,
+  "original": "ms::MkWhole(\"lens.glare_rays\", 6, 2, 32),",
+  "mutated": "ms::MkWhole(\"ens.glare_rays\", 6, 2, 32),",
+  "status": "killed",
+  "round": "key shortened"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/vantage_option_settings.h",
+  "line": 72,
+  "original": "ms::MkWhole(\"lens.glare_rays\", 6, 2, 32),",
+  "mutated": "ms::MkWhole(\"lens.glare_rays\", 7, 2, 32),",
+  "status": "killed",
+  "round": "argument 1 changed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/vantage_option_settings.h",
+  "line": 72,
+  "original": "ms::MkWhole(\"lens.glare_rays\", 6, 2, 32),",
+  "mutated": "ms::MkWhole(\"lens.glare_rays\", 6, 3, 32),",
+  "status": "killed",
+  "round": "argument 2 changed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/vantage_option_settings.h",
+  "line": 72,
+  "original": "ms::MkWhole(\"lens.glare_rays\", 6, 2, 32),",
+  "mutated": "ms::MkWhole(\"lens.glare_rays\", 6, 2, 33),",
+  "status": "killed",
+  "round": "argument 3 changed"
+ }
+]

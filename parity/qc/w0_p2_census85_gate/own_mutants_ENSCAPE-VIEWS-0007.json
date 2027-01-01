@@ -1,0 +1,26 @@
+[
+ {
+  "file": "dino8-kernel/include/dino8/kernel/vantage_option_settings.h",
+  "line": 34,
+  "original": "ms::MkSwitch(\"view.layer_override\", false),",
+  "mutated": "ms::MkSwitch(\"view.layer_overridex\", false),",
+  "status": "killed",
+  "round": "key renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/vantage_option_settings.h",
+  "line": 34,
+  "original": "ms::MkSwitch(\"view.layer_override\", false),",
+  "mutated": "ms::MkSwitch(\"iew.layer_override\", false),",
+  "status": "killed",
+  "round": "key shortened"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/vantage_option_settings.h",
+  "line": 34,
+  "original": "ms::MkSwitch(\"view.layer_override\", false),",
+  "mutated": "ms::MkSwitch(\"view.layer_override\", true),",
+  "status": "killed",
+  "round": "default flipped"
+ }
+]

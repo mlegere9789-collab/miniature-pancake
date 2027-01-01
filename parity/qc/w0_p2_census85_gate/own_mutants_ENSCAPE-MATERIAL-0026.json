@@ -1,0 +1,50 @@
+[
+ {
+  "file": "dino8-kernel/include/dino8/kernel/vantage_option_settings.h",
+  "line": 70,
+  "original": "ms::MkReal(\"material.metallic\", 0, 0, 1, false),",
+  "mutated": "ms::MkReal(\"material.metallicx\", 0, 0, 1, false),",
+  "status": "killed",
+  "round": "key renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/vantage_option_settings.h",
+  "line": 70,
+  "original": "ms::MkReal(\"material.metallic\", 0, 0, 1, false),",
+  "mutated": "ms::MkReal(\"aterial.metallic\", 0, 0, 1, false),",
+  "status": "killed",
+  "round": "key shortened"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/vantage_option_settings.h",
+  "line": 70,
+  "original": "ms::MkReal(\"material.metallic\", 0, 0, 1, false),",
+  "mutated": "ms::MkReal(\"material.metallic\", 1, 0, 1, false),",
+  "status": "killed",
+  "round": "argument 1 changed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/vantage_option_settings.h",
+  "line": 70,
+  "original": "ms::MkReal(\"material.metallic\", 0, 0, 1, false),",
+  "mutated": "ms::MkReal(\"material.metallic\", 0, 1, 1, false),",
+  "status": "killed",
+  "round": "argument 2 changed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/vantage_option_settings.h",
+  "line": 70,
+  "original": "ms::MkReal(\"material.metallic\", 0, 0, 1, false),",
+  "mutated": "ms::MkReal(\"material.metallic\", 0, 0, 2, false),",
+  "status": "killed",
+  "round": "argument 3 changed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/vantage_option_settings.h",
+  "line": 70,
+  "original": "ms::MkReal(\"material.metallic\", 0, 0, 1, false),",
+  "mutated": "ms::MkReal(\"material.metallic\", 0, 0, 1, true),",
+  "status": "killed",
+  "round": "argument 4 changed"
+ }
+]

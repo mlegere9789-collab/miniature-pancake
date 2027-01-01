@@ -1,0 +1,26 @@
+[
+ {
+  "file": "dino8-kernel/include/dino8/kernel/vantage_option_settings.h",
+  "line": 33,
+  "original": "ms::MkSwitch(\"view.follow_host_camera\", true),",
+  "mutated": "ms::MkSwitch(\"view.follow_host_camerax\", true),",
+  "status": "killed",
+  "round": "key renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/vantage_option_settings.h",
+  "line": 33,
+  "original": "ms::MkSwitch(\"view.follow_host_camera\", true),",
+  "mutated": "ms::MkSwitch(\"iew.follow_host_camera\", true),",
+  "status": "killed",
+  "round": "key shortened"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/vantage_option_settings.h",
+  "line": 33,
+  "original": "ms::MkSwitch(\"view.follow_host_camera\", true),",
+  "mutated": "ms::MkSwitch(\"view.follow_host_camera\", false),",
+  "status": "killed",
+  "round": "default flipped"
+ }
+]
