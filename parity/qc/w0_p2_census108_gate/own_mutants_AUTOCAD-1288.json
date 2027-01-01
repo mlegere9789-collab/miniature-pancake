@@ -1,0 +1,58 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/measurement_settings_censusonehundredeight.h",
+"line": 63,
+"original": "ms::MkChoice(\"status.units_display\", {\"decimal\", \"architectural\", \"engineering\", \"fractional\"}, \"decimal\"),",
+"mutated": "ms::MkChoice(\"status.units_display\", {\"decimal\", \"architectural\", \"engineering\", \"fractional\"}, \"architectural\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/measurement_settings_censusonehundredeight.h",
+"line": 63,
+"original": "ms::MkChoice(\"status.units_display\", {\"decimal\", \"architectural\", \"engineering\", \"fractional\"}, \"decimal\"),",
+"mutated": "ms::MkChoice(\"status.units_displayx\", {\"decimal\", \"architectural\", \"engineering\", \"fractional\"}, \"decimal\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/measurement_settings_censusonehundredeight.h",
+"line": 63,
+"original": "ms::MkChoice(\"status.units_display\", {\"decimal\", \"architectural\", \"engineering\", \"fractional\"}, \"decimal\"),",
+"mutated": "ms::MkChoice(\"status.units_display\", {\"decimalz\", \"architectural\", \"engineering\", \"fractional\"}, \"decimal\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/measurement_settings_censusonehundredeight.h",
+"line": 63,
+"original": "ms::MkChoice(\"status.units_display\", {\"decimal\", \"architectural\", \"engineering\", \"fractional\"}, \"decimal\"),",
+"mutated": "ms::MkChoice(\"status.units_display\", {\"decimal\", \"architectural\", \"engineering\"}, \"decimal\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/measurement_settings_censusonehundredeight.h",
+"line": 63,
+"original": "ms::MkChoice(\"status.units_display\", {\"decimal\", \"architectural\", \"engineering\", \"fractional\"}, \"decimal\"),",
+"mutated": "ms::MkChoice(\"status.units_display\", {\"decimal\", \"architectural\", \"engineering\", \"fractional\", \"zz\"}, \"decimal\"),",
+"status": "killed",
+"round": "word added"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/measurement_settings_censusonehundredeight.h",
+"line": 165,
+"original": "values_[sp->key] = canon;",
+"mutated": "if (values_[sp->key] == sp->def) values_[sp->key] = canon;",
+"status": "killed",
+"round": "load first valid line wins"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/measurement_settings_censusonehundredeight.h",
+"line": 165,
+"original": "values_[sp->key] = canon;",
+"mutated": "if (canon != sp->def) values_[sp->key] = canon;",
+"status": "killed",
+"round": "load skips a line equal to the default"
+}
+]

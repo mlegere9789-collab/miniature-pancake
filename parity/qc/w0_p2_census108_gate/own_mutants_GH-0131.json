@@ -1,0 +1,98 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/measurement_settings_censusonehundredeight.h",
+"line": 57,
+"original": "ms::MkReal(\"kangaroo.angle_goal_deg\", 90, 0, 360, false),",
+"mutated": "ms::MkReal(\"kangaroo.angle_goal_deg\", 90.5, 0, 360, false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/measurement_settings_censusonehundredeight.h",
+"line": 57,
+"original": "ms::MkReal(\"kangaroo.angle_goal_deg\", 90, 0, 360, false),",
+"mutated": "ms::MkReal(\"kangaroo.angle_goal_degx\", 90, 0, 360, false),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/measurement_settings_censusonehundredeight.h",
+"line": 57,
+"original": "ms::MkReal(\"kangaroo.angle_goal_deg\", 90, 0, 360, false),",
+"mutated": "ms::MkReal(\"kangaroo.angle_goal_deg\", 90, 0.001, 360, false),",
+"status": "killed",
+"round": "lower bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/measurement_settings_censusonehundredeight.h",
+"line": 57,
+"original": "ms::MkReal(\"kangaroo.angle_goal_deg\", 90, 0, 360, false),",
+"mutated": "ms::MkReal(\"kangaroo.angle_goal_deg\", 90, -0.001, 360, false),",
+"status": "killed",
+"round": "lower bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/measurement_settings_censusonehundredeight.h",
+"line": 57,
+"original": "ms::MkReal(\"kangaroo.angle_goal_deg\", 90, 0, 360, false),",
+"mutated": "ms::MkReal(\"kangaroo.angle_goal_deg\", 90, 0, 360.36, false),",
+"status": "killed",
+"round": "upper bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/measurement_settings_censusonehundredeight.h",
+"line": 57,
+"original": "ms::MkReal(\"kangaroo.angle_goal_deg\", 90, 0, 360, false),",
+"mutated": "ms::MkReal(\"kangaroo.angle_goal_deg\", 90, 0, 359.64, false),",
+"status": "killed",
+"round": "upper bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/measurement_settings_censusonehundredeight.h",
+"line": 57,
+"original": "ms::MkReal(\"kangaroo.angle_goal_deg\", 90, 0, 360, false),",
+"mutated": "ms::MkReal(\"kangaroo.angle_goal_deg\", 90, 0, 360, true),",
+"status": "killed",
+"round": "exclusive bound flag flipped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+"line": 77,
+"original": "std::snprintf(b, sizeof b, \"%.10g\", v);",
+"mutated": "std::snprintf(b, sizeof b, \"%.11g\", v);",
+"status": "killed",
+"round": "real text precision raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+"line": 77,
+"original": "std::snprintf(b, sizeof b, \"%.10g\", v);",
+"mutated": "std::snprintf(b, sizeof b, \"%.9g\", v);",
+"status": "killed",
+"round": "real text precision lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+"line": 77,
+"original": "std::snprintf(b, sizeof b, \"%.10g\", v);",
+"mutated": "std::snprintf(b, sizeof b, \"%.17g\", v);",
+"status": "killed",
+"round": "real text precision raised far"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/measurement_settings_censusonehundredeight.h",
+"line": 165,
+"original": "values_[sp->key] = canon;",
+"mutated": "if (values_[sp->key] == sp->def) values_[sp->key] = canon;",
+"status": "killed",
+"round": "load first valid line wins"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/measurement_settings_censusonehundredeight.h",
+"line": 165,
+"original": "values_[sp->key] = canon;",
+"mutated": "if (canon != sp->def) values_[sp->key] = canon;",
+"status": "killed",
+"round": "load skips a line equal to the default"
+}
+]
