@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/drafting_option_settings_census101.h",
+"line": 76,
+"original": "MkSwitch(\"dyninput.enabled\", true),",
+"mutated": "MkSwitch(\"dyninput.enabled\", false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/drafting_option_settings_census101.h",
+"line": 76,
+"original": "MkSwitch(\"dyninput.enabled\", true),",
+"mutated": "MkSwitch(\"dyninput.enabledx\", true),",
+"status": "killed",
+"round": "key renamed"
+}
+]

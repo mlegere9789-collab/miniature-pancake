@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/drafting_option_settings_census101.h",
+"line": 58,
+"original": "MkSwitch(\"ui.tooltip_shortcut_keys\", false),",
+"mutated": "MkSwitch(\"ui.tooltip_shortcut_keys\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/drafting_option_settings_census101.h",
+"line": 58,
+"original": "MkSwitch(\"ui.tooltip_shortcut_keys\", false),",
+"mutated": "MkSwitch(\"ui.tooltip_shortcut_keysx\", false),",
+"status": "killed",
+"round": "key renamed"
+}
+]

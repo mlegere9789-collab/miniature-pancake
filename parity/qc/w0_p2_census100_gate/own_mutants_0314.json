@@ -1,0 +1,58 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_settings_censushundred.h",
+"line": 36,
+"original": "ms::MkChoice(\"connector.system_classification\", {\"supply_air\", \"return_air\", \"exhaust_air\", \"hydronic_supply\", \"hydronic_return\", \"domestic_hot_water\", \"domestic_cold_water\", \"sanitary\", \"fire_protection\", \"power_circuit\", \"other\"}, \"other\"),",
+"mutated": "ms::MkChoice(\"connector.system_classification\", {\"supply_air\", \"return_air\", \"exhaust_air\", \"hydronic_supply\", \"hydronic_return\", \"domestic_hot_water\", \"domestic_cold_water\", \"sanitary\", \"fire_protection\", \"power_circuit\", \"other\"}, \"supply_air\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_settings_censushundred.h",
+"line": 36,
+"original": "ms::MkChoice(\"connector.system_classification\", {\"supply_air\", \"return_air\", \"exhaust_air\", \"hydronic_supply\", \"hydronic_return\", \"domestic_hot_water\", \"domestic_cold_water\", \"sanitary\", \"fire_protection\", \"power_circuit\", \"other\"}, \"other\"),",
+"mutated": "ms::MkChoice(\"connector.system_classificationx\", {\"supply_air\", \"return_air\", \"exhaust_air\", \"hydronic_supply\", \"hydronic_return\", \"domestic_hot_water\", \"domestic_cold_water\", \"sanitary\", \"fire_protection\", \"power_circuit\", \"other\"}, \"other\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_settings_censushundred.h",
+"line": 36,
+"original": "ms::MkChoice(\"connector.system_classification\", {\"supply_air\", \"return_air\", \"exhaust_air\", \"hydronic_supply\", \"hydronic_return\", \"domestic_hot_water\", \"domestic_cold_water\", \"sanitary\", \"fire_protection\", \"power_circuit\", \"other\"}, \"other\"),",
+"mutated": "ms::MkChoice(\"connector.system_classification\", {\"supply_airz\", \"return_air\", \"exhaust_air\", \"hydronic_supply\", \"hydronic_return\", \"domestic_hot_water\", \"domestic_cold_water\", \"sanitary\", \"fire_protection\", \"power_circuit\", \"other\"}, \"other\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_settings_censushundred.h",
+"line": 36,
+"original": "ms::MkChoice(\"connector.system_classification\", {\"supply_air\", \"return_air\", \"exhaust_air\", \"hydronic_supply\", \"hydronic_return\", \"domestic_hot_water\", \"domestic_cold_water\", \"sanitary\", \"fire_protection\", \"power_circuit\", \"other\"}, \"other\"),",
+"mutated": "ms::MkChoice(\"connector.system_classification\", {\"return_air\", \"exhaust_air\", \"hydronic_supply\", \"hydronic_return\", \"domestic_hot_water\", \"domestic_cold_water\", \"sanitary\", \"fire_protection\", \"power_circuit\", \"other\"}, \"other\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_settings_censushundred.h",
+"line": 36,
+"original": "ms::MkChoice(\"connector.system_classification\", {\"supply_air\", \"return_air\", \"exhaust_air\", \"hydronic_supply\", \"hydronic_return\", \"domestic_hot_water\", \"domestic_cold_water\", \"sanitary\", \"fire_protection\", \"power_circuit\", \"other\"}, \"other\"),",
+"mutated": "ms::MkChoice(\"connector.system_classification\", {\"supply_air\", \"return_air\", \"exhaust_air\", \"hydronic_supply\", \"hydronic_return\", \"domestic_hot_water\", \"domestic_cold_water\", \"sanitary\", \"fire_protection\", \"power_circuit\", \"other\", \"zz\"}, \"other\"),",
+"status": "killed",
+"round": "word added"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_settings_censushundred.h",
+"line": 148,
+"original": "values_[sp->key] = canon;",
+"mutated": "if (values_[sp->key] == sp->def) values_[sp->key] = canon;",
+"status": "killed",
+"round": "load first valid line wins"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_settings_censushundred.h",
+"line": 148,
+"original": "values_[sp->key] = canon;",
+"mutated": "if (canon != sp->def) values_[sp->key] = canon;",
+"status": "killed",
+"round": "load skips a line equal to the default"
+}
+]
