@@ -6,7 +6,7 @@ tools/xo/family_harness/censusonehundredthirtyeight_rows.json. `--check` fails w
 
 Oracle: the spec table SPEC below, typed here from the Register row texts (what each setting is, its kind, default and bounds are my own
 definitions, not values of any other program). All expected values come from the small Python model in this file: a regular-expression
-grammar for each kind (switch words, a decimal integer, a decimal real, six hex digits, printable text), the bounds, the canonical spelling,
+grammar for each kind present in this batch (switch words, a word list, a whole number, a decimal real), the bounds, the canonical spelling,
 the "key=value" line format, and a journal model for undo and redo. Nothing reads a C++ table.
 """
 import json
@@ -445,8 +445,13 @@ def build_rows(reg):
     return rows
 
 
-def tolerance():
-    return {"class": "EXACT", "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"}
+def tolerance_of(kind):
+    base = "canonical text and refusal of every offer compared exactly"
+    if kind == "r":
+        return {"class": "EXACT", "threshold": base + "; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"}
+    if kind == "i":
+        return {"class": "EXACT", "threshold": base + "; both sides of every bound are offered"}
+    return {"class": "EXACT", "threshold": base}
 
 
 def emit(reg):
@@ -506,10 +511,10 @@ def emit(reg):
 def rows_json(rows):
     out = []
     for r in rows:
-        notes = "P2 census138 2027-01-01: test extra::%s in dino8-kernel/tests/extra/fam_censusonehundredthirtyeight_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredthirtyeight.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses %s all asserted; narrowed to %s, remainder in open row %s" % (
+        notes = "P2 census138 2027-01-01: test extra::%s in dino8-kernel/tests/extra/fam_censusonehundredthirtyeight_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredthirtyeight.py (oracle: a Python model of the setting kinds: switch, word list, whole number, decimal real, key=value lines and an undo journal); clauses %s all asserted; narrowed to %s, remainder in open row %s" % (
             r["test"], ", ".join(sorted(r["clauses"])), r["op"], r["split"])
         out.append({"id": r["id"], "split_id": r["split"], "test": "extra::" + r["test"], "program": r["program_dir"], "op": r["op"], "statement": r["statement"],
-                    "corpus": r["corpus"], "tolerance": tolerance(), "clauses": [{"id": c, "text": r["clauses"][c]} for c in sorted(r["clauses"])],
+                    "corpus": r["corpus"], "tolerance": tolerance_of(r["spec"][2]), "clauses": [{"id": c, "text": r["clauses"][c]} for c in sorted(r["clauses"])],
                     "rest": r["rest"], "notes": notes})
     return out
 

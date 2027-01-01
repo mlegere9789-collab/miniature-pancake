@@ -9,7 +9,7 @@
   "corpus": "fam_censusonehundredthirtyeight_tests.cpp: graph.memory_limit_mb offered the oracle's accepted and refused texts, saved and reloaded, loaded from 22 settings texts, refused while redo entries are pending, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+   "threshold": "canonical text and refusal of every offer compared exactly; both sides of every bound are offered"
   },
   "clauses": [
    {
@@ -38,7 +38,7 @@
    }
   ],
   "rest": "what the setting does in the application (the most memory in megabytes that one run of a visual graph may use before it stops itself), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census138 2027-01-01: test extra::FamCensusOneHundredThirtyEightGraphMemoryLimitMb in dino8-kernel/tests/extra/fam_censusonehundredthirtyeight_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredthirtyeight.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting graph.memory_limit_mb as a whole number from 64 to 65536, default 2048, remainder in open row D8-REVIT-SPLITB-1000"
+  "notes": "P2 census138 2027-01-01: test extra::FamCensusOneHundredThirtyEightGraphMemoryLimitMb in dino8-kernel/tests/extra/fam_censusonehundredthirtyeight_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredthirtyeight.py (oracle: a Python model of the setting kinds: switch, word list, whole number, decimal real, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting graph.memory_limit_mb as a whole number from 64 to 65536, default 2048, remainder in open row D8-REVIT-SPLITB-1000"
  },
  {
   "id": "D8-REVIT-PAIN-0059",
@@ -50,7 +50,7 @@
   "corpus": "fam_censusonehundredthirtyeight_tests.cpp: link.tree_depth_max offered the oracle's accepted and refused texts, saved and reloaded, loaded from 22 settings texts, refused while redo entries are pending, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+   "threshold": "canonical text and refusal of every offer compared exactly; both sides of every bound are offered"
   },
   "clauses": [
    {
@@ -79,7 +79,7 @@
    }
   ],
   "rest": "what the setting does in the application (the deepest level of nested links that the single link tree lists), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census138 2027-01-01: test extra::FamCensusOneHundredThirtyEightLinkTreeDepthMax in dino8-kernel/tests/extra/fam_censusonehundredthirtyeight_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredthirtyeight.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting link.tree_depth_max as a whole number from 1 to 32, default 8, remainder in open row D8-REVIT-SPLITB-1001"
+  "notes": "P2 census138 2027-01-01: test extra::FamCensusOneHundredThirtyEightLinkTreeDepthMax in dino8-kernel/tests/extra/fam_censusonehundredthirtyeight_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredthirtyeight.py (oracle: a Python model of the setting kinds: switch, word list, whole number, decimal real, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting link.tree_depth_max as a whole number from 1 to 32, default 8, remainder in open row D8-REVIT-SPLITB-1001"
  },
  {
   "id": "D8-REVIT-PAIN-0060",
@@ -120,7 +120,7 @@
    }
   ],
   "rest": "what the setting does in the application (how far in percent the import cost shown before an import may differ from the measured cost), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census138 2027-01-01: test extra::FamCensusOneHundredThirtyEightImportEstimateErrorPercent in dino8-kernel/tests/extra/fam_censusonehundredthirtyeight_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredthirtyeight.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting import.estimate_error_percent as a decimal number above 0 up to 100 (bounds compared to double precision), default 10, remainder in open row D8-REVIT-SPLITB-1002"
+  "notes": "P2 census138 2027-01-01: test extra::FamCensusOneHundredThirtyEightImportEstimateErrorPercent in dino8-kernel/tests/extra/fam_censusonehundredthirtyeight_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredthirtyeight.py (oracle: a Python model of the setting kinds: switch, word list, whole number, decimal real, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting import.estimate_error_percent as a decimal number above 0 up to 100 (bounds compared to double precision), default 10, remainder in open row D8-REVIT-SPLITB-1002"
  },
  {
   "id": "D8-REVIT-PAIN-0061",
@@ -132,7 +132,7 @@
   "corpus": "fam_censusonehundredthirtyeight_tests.cpp: profiler.top_list_length offered the oracle's accepted and refused texts, saved and reloaded, loaded from 22 settings texts, refused while redo entries are pending, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+   "threshold": "canonical text and refusal of every offer compared exactly; both sides of every bound are offered"
   },
   "clauses": [
    {
@@ -161,7 +161,7 @@
    }
   ],
   "rest": "what the setting does in the application (how many of the costliest links, families, views, warnings and add-ons the model profiler lists), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census138 2027-01-01: test extra::FamCensusOneHundredThirtyEightProfilerTopListLength in dino8-kernel/tests/extra/fam_censusonehundredthirtyeight_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredthirtyeight.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting profiler.top_list_length as a whole number from 1 to 1000, default 20, remainder in open row D8-REVIT-SPLITB-1003"
+  "notes": "P2 census138 2027-01-01: test extra::FamCensusOneHundredThirtyEightProfilerTopListLength in dino8-kernel/tests/extra/fam_censusonehundredthirtyeight_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredthirtyeight.py (oracle: a Python model of the setting kinds: switch, word list, whole number, decimal real, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting profiler.top_list_length as a whole number from 1 to 1000, default 20, remainder in open row D8-REVIT-SPLITB-1003"
  },
  {
   "id": "D8-REVIT-REQ-0002",
@@ -202,7 +202,7 @@
    }
   ],
   "rest": "what the setting does in the application (the scale factor at which the live preview of a hatch pattern is drawn), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census138 2027-01-01: test extra::FamCensusOneHundredThirtyEightPatternPreviewScale in dino8-kernel/tests/extra/fam_censusonehundredthirtyeight_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredthirtyeight.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting pattern.preview_scale as a decimal number from 0.01 up to 100 (bounds compared to double precision), default 1, remainder in open row D8-REVIT-SPLITB-1004"
+  "notes": "P2 census138 2027-01-01: test extra::FamCensusOneHundredThirtyEightPatternPreviewScale in dino8-kernel/tests/extra/fam_censusonehundredthirtyeight_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredthirtyeight.py (oracle: a Python model of the setting kinds: switch, word list, whole number, decimal real, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting pattern.preview_scale as a decimal number from 0.01 up to 100 (bounds compared to double precision), default 1, remainder in open row D8-REVIT-SPLITB-1004"
  },
  {
   "id": "D8-REVIT-REQ-0004",
@@ -214,7 +214,7 @@
   "corpus": "fam_censusonehundredthirtyeight_tests.cpp: parallel.worker_count offered the oracle's accepted and refused texts, saved and reloaded, loaded from 22 settings texts, refused while redo entries are pending, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+   "threshold": "canonical text and refusal of every offer compared exactly; both sides of every bound are offered"
   },
   "clauses": [
    {
@@ -243,7 +243,7 @@
    }
   ],
   "rest": "what the setting does in the application (the number of cores that regeneration, schedule updates and exports use in parallel), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census138 2027-01-01: test extra::FamCensusOneHundredThirtyEightParallelWorkerCount in dino8-kernel/tests/extra/fam_censusonehundredthirtyeight_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredthirtyeight.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting parallel.worker_count as a whole number from 1 to 256, default 8, remainder in open row D8-REVIT-SPLITB-1005"
+  "notes": "P2 census138 2027-01-01: test extra::FamCensusOneHundredThirtyEightParallelWorkerCount in dino8-kernel/tests/extra/fam_censusonehundredthirtyeight_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredthirtyeight.py (oracle: a Python model of the setting kinds: switch, word list, whole number, decimal real, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting parallel.worker_count as a whole number from 1 to 256, default 8, remainder in open row D8-REVIT-SPLITB-1005"
  },
  {
   "id": "D8-REVIT-REQ-0005",
@@ -284,7 +284,7 @@
    }
   ],
   "rest": "what the setting does in the application (the smallest contrast ratio between text and background that menus and dialogs of a theme must reach), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census138 2027-01-01: test extra::FamCensusOneHundredThirtyEightThemeMenuContrast in dino8-kernel/tests/extra/fam_censusonehundredthirtyeight_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredthirtyeight.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting theme.menu_contrast as a decimal number from 1 up to 21 (bounds compared to double precision), default 4.5, remainder in open row D8-REVIT-SPLITB-1006"
+  "notes": "P2 census138 2027-01-01: test extra::FamCensusOneHundredThirtyEightThemeMenuContrast in dino8-kernel/tests/extra/fam_censusonehundredthirtyeight_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredthirtyeight.py (oracle: a Python model of the setting kinds: switch, word list, whole number, decimal real, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting theme.menu_contrast as a decimal number from 1 up to 21 (bounds compared to double precision), default 4.5, remainder in open row D8-REVIT-SPLITB-1006"
  },
  {
   "id": "D8-REVIT-REQ-0006",
@@ -296,7 +296,7 @@
   "corpus": "fam_censusonehundredthirtyeight_tests.cpp: workspace.saved_max offered the oracle's accepted and refused texts, saved and reloaded, loaded from 22 settings texts, refused while redo entries are pending, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+   "threshold": "canonical text and refusal of every offer compared exactly; both sides of every bound are offered"
   },
   "clauses": [
    {
@@ -325,7 +325,7 @@
    }
   ],
   "rest": "what the setting does in the application (the most role-based workspaces a user may save), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census138 2027-01-01: test extra::FamCensusOneHundredThirtyEightWorkspaceSavedMax in dino8-kernel/tests/extra/fam_censusonehundredthirtyeight_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredthirtyeight.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting workspace.saved_max as a whole number from 1 to 100, default 16, remainder in open row D8-REVIT-SPLITB-1007"
+  "notes": "P2 census138 2027-01-01: test extra::FamCensusOneHundredThirtyEightWorkspaceSavedMax in dino8-kernel/tests/extra/fam_censusonehundredthirtyeight_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredthirtyeight.py (oracle: a Python model of the setting kinds: switch, word list, whole number, decimal real, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting workspace.saved_max as a whole number from 1 to 100, default 16, remainder in open row D8-REVIT-SPLITB-1007"
  },
  {
   "id": "D8-REVIT-REQ-0007",
@@ -366,7 +366,7 @@
    }
   ],
   "rest": "what the setting does in the application (the largest angle in degrees from the vertical to which a wall may be sloped or tilted), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census138 2027-01-01: test extra::FamCensusOneHundredThirtyEightWallTiltLimitDegrees in dino8-kernel/tests/extra/fam_censusonehundredthirtyeight_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredthirtyeight.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting wall.tilt_limit_degrees as a decimal number above 0 up to 90 (bounds compared to double precision), default 30, remainder in open row D8-REVIT-SPLITB-1008"
+  "notes": "P2 census138 2027-01-01: test extra::FamCensusOneHundredThirtyEightWallTiltLimitDegrees in dino8-kernel/tests/extra/fam_censusonehundredthirtyeight_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredthirtyeight.py (oracle: a Python model of the setting kinds: switch, word list, whole number, decimal real, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting wall.tilt_limit_degrees as a decimal number above 0 up to 90 (bounds compared to double precision), default 30, remainder in open row D8-REVIT-SPLITB-1008"
  },
  {
   "id": "D8-REVIT-REQ-0008",
@@ -407,7 +407,7 @@
    }
   ],
   "rest": "what the setting does in the application (the distance in millimetres between balusters along a railing path), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census138 2027-01-01: test extra::FamCensusOneHundredThirtyEightRailingBalusterSpacingMm in dino8-kernel/tests/extra/fam_censusonehundredthirtyeight_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredthirtyeight.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting railing.baluster_spacing_mm as a decimal number from 1 up to 1000 (bounds compared to double precision), default 100, remainder in open row D8-REVIT-SPLITB-1009"
+  "notes": "P2 census138 2027-01-01: test extra::FamCensusOneHundredThirtyEightRailingBalusterSpacingMm in dino8-kernel/tests/extra/fam_censusonehundredthirtyeight_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredthirtyeight.py (oracle: a Python model of the setting kinds: switch, word list, whole number, decimal real, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting railing.baluster_spacing_mm as a decimal number from 1 up to 1000 (bounds compared to double precision), default 100, remainder in open row D8-REVIT-SPLITB-1009"
  },
  {
   "id": "D8-REVIT-REQ-0009",
@@ -419,7 +419,7 @@
   "corpus": "fam_censusonehundredthirtyeight_tests.cpp: stair.stringer_count offered the oracle's accepted and refused texts, saved and reloaded, loaded from 22 settings texts, refused while redo entries are pending, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+   "threshold": "canonical text and refusal of every offer compared exactly; both sides of every bound are offered"
   },
   "clauses": [
    {
@@ -448,7 +448,7 @@
    }
   ],
   "rest": "what the setting does in the application (the number of stringers a parametric stair carries), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census138 2027-01-01: test extra::FamCensusOneHundredThirtyEightStairStringerCount in dino8-kernel/tests/extra/fam_censusonehundredthirtyeight_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredthirtyeight.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting stair.stringer_count as a whole number from 0 to 6, default 2, remainder in open row D8-REVIT-SPLITB-1010"
+  "notes": "P2 census138 2027-01-01: test extra::FamCensusOneHundredThirtyEightStairStringerCount in dino8-kernel/tests/extra/fam_censusonehundredthirtyeight_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredthirtyeight.py (oracle: a Python model of the setting kinds: switch, word list, whole number, decimal real, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting stair.stringer_count as a whole number from 0 to 6, default 2, remainder in open row D8-REVIT-SPLITB-1010"
  },
  {
   "id": "D8-REVIT-REQ-0010",
@@ -460,7 +460,7 @@
   "corpus": "fam_censusonehundredthirtyeight_tests.cpp: format.rules_per_column_max offered the oracle's accepted and refused texts, saved and reloaded, loaded from 22 settings texts, refused while redo entries are pending, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+   "threshold": "canonical text and refusal of every offer compared exactly; both sides of every bound are offered"
   },
   "clauses": [
    {
@@ -489,7 +489,7 @@
    }
   ],
   "rest": "what the setting does in the application (the most conditional format rules that one schedule column may carry), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census138 2027-01-01: test extra::FamCensusOneHundredThirtyEightFormatRulesPerColumnMax in dino8-kernel/tests/extra/fam_censusonehundredthirtyeight_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredthirtyeight.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting format.rules_per_column_max as a whole number from 1 to 64, default 8, remainder in open row D8-REVIT-SPLITB-1011"
+  "notes": "P2 census138 2027-01-01: test extra::FamCensusOneHundredThirtyEightFormatRulesPerColumnMax in dino8-kernel/tests/extra/fam_censusonehundredthirtyeight_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredthirtyeight.py (oracle: a Python model of the setting kinds: switch, word list, whole number, decimal real, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting format.rules_per_column_max as a whole number from 1 to 64, default 8, remainder in open row D8-REVIT-SPLITB-1011"
  },
  {
   "id": "D8-REVIT-REQ-0011",
@@ -501,7 +501,7 @@
   "corpus": "fam_censusonehundredthirtyeight_tests.cpp: schedule.formula_chain_max offered the oracle's accepted and refused texts, saved and reloaded, loaded from 22 settings texts, refused while redo entries are pending, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+   "threshold": "canonical text and refusal of every offer compared exactly; both sides of every bound are offered"
   },
   "clauses": [
    {
@@ -530,7 +530,7 @@
    }
   ],
   "rest": "what the setting does in the application (the longest chain of schedule formulas in which one result drives the next), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census138 2027-01-01: test extra::FamCensusOneHundredThirtyEightScheduleFormulaChainMax in dino8-kernel/tests/extra/fam_censusonehundredthirtyeight_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredthirtyeight.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting schedule.formula_chain_max as a whole number from 1 to 32, default 5, remainder in open row D8-REVIT-SPLITB-1012"
+  "notes": "P2 census138 2027-01-01: test extra::FamCensusOneHundredThirtyEightScheduleFormulaChainMax in dino8-kernel/tests/extra/fam_censusonehundredthirtyeight_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredthirtyeight.py (oracle: a Python model of the setting kinds: switch, word list, whole number, decimal real, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting schedule.formula_chain_max as a whole number from 1 to 32, default 5, remainder in open row D8-REVIT-SPLITB-1012"
  },
  {
   "id": "D8-REVIT-REQ-0012",
@@ -542,7 +542,7 @@
   "corpus": "fam_censusonehundredthirtyeight_tests.cpp: legend.rotation_step_degrees offered the oracle's accepted and refused texts, saved and reloaded, loaded from 22 settings texts, refused while redo entries are pending, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+   "threshold": "canonical text and refusal of every offer compared exactly; both sides of every bound are offered"
   },
   "clauses": [
    {
@@ -571,7 +571,7 @@
    }
   ],
   "rest": "what the setting does in the application (the angle step in degrees at which a component in a legend is rotated), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census138 2027-01-01: test extra::FamCensusOneHundredThirtyEightLegendRotationStepDegrees in dino8-kernel/tests/extra/fam_censusonehundredthirtyeight_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredthirtyeight.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting legend.rotation_step_degrees as a whole number from 1 to 90, default 15, remainder in open row D8-REVIT-SPLITB-1013"
+  "notes": "P2 census138 2027-01-01: test extra::FamCensusOneHundredThirtyEightLegendRotationStepDegrees in dino8-kernel/tests/extra/fam_censusonehundredthirtyeight_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredthirtyeight.py (oracle: a Python model of the setting kinds: switch, word list, whole number, decimal real, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting legend.rotation_step_degrees as a whole number from 1 to 90, default 15, remainder in open row D8-REVIT-SPLITB-1013"
  },
  {
   "id": "D8-REVIT-REQ-0013",
@@ -583,7 +583,7 @@
   "corpus": "fam_censusonehundredthirtyeight_tests.cpp: filter.override_source offered the oracle's accepted and refused texts, saved and reloaded, loaded from 22 settings texts, refused while redo entries are pending, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+   "threshold": "canonical text and refusal of every offer compared exactly"
   },
   "clauses": [
    {
@@ -612,7 +612,7 @@
    }
   ],
   "rest": "what the setting does in the application (where the graphic overrides of a filter are stored: on the filter itself, in the template or in the view), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census138 2027-01-01: test extra::FamCensusOneHundredThirtyEightFilterOverrideSource in dino8-kernel/tests/extra/fam_censusonehundredthirtyeight_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredthirtyeight.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting filter.override_source as one of the words filter, template, view (any letter case), default filter, remainder in open row D8-REVIT-SPLITB-1014"
+  "notes": "P2 census138 2027-01-01: test extra::FamCensusOneHundredThirtyEightFilterOverrideSource in dino8-kernel/tests/extra/fam_censusonehundredthirtyeight_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredthirtyeight.py (oracle: a Python model of the setting kinds: switch, word list, whole number, decimal real, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting filter.override_source as one of the words filter, template, view (any letter case), default filter, remainder in open row D8-REVIT-SPLITB-1014"
  },
  {
   "id": "D8-REVIT-REQ-0014",
@@ -624,7 +624,7 @@
   "corpus": "fam_censusonehundredthirtyeight_tests.cpp: linked.override_scope offered the oracle's accepted and refused texts, saved and reloaded, loaded from 22 settings texts, refused while redo entries are pending, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+   "threshold": "canonical text and refusal of every offer compared exactly"
   },
   "clauses": [
    {
@@ -653,7 +653,7 @@
    }
   ],
   "rest": "what the setting does in the application (whether a filter override on a linked model acts on the whole linked model or on the elements inside it), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census138 2027-01-01: test extra::FamCensusOneHundredThirtyEightLinkedOverrideScope in dino8-kernel/tests/extra/fam_censusonehundredthirtyeight_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredthirtyeight.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting linked.override_scope as one of the words model, element (any letter case), default element, remainder in open row D8-REVIT-SPLITB-1015"
+  "notes": "P2 census138 2027-01-01: test extra::FamCensusOneHundredThirtyEightLinkedOverrideScope in dino8-kernel/tests/extra/fam_censusonehundredthirtyeight_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredthirtyeight.py (oracle: a Python model of the setting kinds: switch, word list, whole number, decimal real, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting linked.override_scope as one of the words model, element (any letter case), default element, remainder in open row D8-REVIT-SPLITB-1015"
  },
  {
   "id": "D8-REVIT-REQ-0015",
@@ -665,7 +665,7 @@
   "corpus": "fam_censusonehundredthirtyeight_tests.cpp: template.multi_edit_max offered the oracle's accepted and refused texts, saved and reloaded, loaded from 22 settings texts, refused while redo entries are pending, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+   "threshold": "canonical text and refusal of every offer compared exactly; both sides of every bound are offered"
   },
   "clauses": [
    {
@@ -694,7 +694,7 @@
    }
   ],
   "rest": "what the setting does in the application (the most view templates that may be edited together in one step), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census138 2027-01-01: test extra::FamCensusOneHundredThirtyEightTemplateMultiEditMax in dino8-kernel/tests/extra/fam_censusonehundredthirtyeight_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredthirtyeight.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting template.multi_edit_max as a whole number from 1 to 100, default 10, remainder in open row D8-REVIT-SPLITB-1016"
+  "notes": "P2 census138 2027-01-01: test extra::FamCensusOneHundredThirtyEightTemplateMultiEditMax in dino8-kernel/tests/extra/fam_censusonehundredthirtyeight_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredthirtyeight.py (oracle: a Python model of the setting kinds: switch, word list, whole number, decimal real, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting template.multi_edit_max as a whole number from 1 to 100, default 10, remainder in open row D8-REVIT-SPLITB-1016"
  },
  {
   "id": "D8-REVIT-REQ-0016",
@@ -706,7 +706,7 @@
   "corpus": "fam_censusonehundredthirtyeight_tests.cpp: leader.snap_angle_degrees offered the oracle's accepted and refused texts, saved and reloaded, loaded from 22 settings texts, refused while redo entries are pending, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+   "threshold": "canonical text and refusal of every offer compared exactly; both sides of every bound are offered"
   },
   "clauses": [
    {
@@ -735,7 +735,7 @@
    }
   ],
   "rest": "what the setting does in the application (the angle step in degrees to which a tag leader snaps), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census138 2027-01-01: test extra::FamCensusOneHundredThirtyEightLeaderSnapAngleDegrees in dino8-kernel/tests/extra/fam_censusonehundredthirtyeight_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredthirtyeight.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting leader.snap_angle_degrees as a whole number from 1 to 90, default 15, remainder in open row D8-REVIT-SPLITB-1017"
+  "notes": "P2 census138 2027-01-01: test extra::FamCensusOneHundredThirtyEightLeaderSnapAngleDegrees in dino8-kernel/tests/extra/fam_censusonehundredthirtyeight_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredthirtyeight.py (oracle: a Python model of the setting kinds: switch, word list, whole number, decimal real, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting leader.snap_angle_degrees as a whole number from 1 to 90, default 15, remainder in open row D8-REVIT-SPLITB-1017"
  },
  {
   "id": "D8-REVIT-REQ-0017",
@@ -776,7 +776,7 @@
    }
   ],
   "rest": "what the setting does in the application (the smallest gap in millimetres that automatic tag placement leaves between two tags), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census138 2027-01-01: test extra::FamCensusOneHundredThirtyEightTagMinGapMm in dino8-kernel/tests/extra/fam_censusonehundredthirtyeight_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredthirtyeight.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting tag.min_gap_mm as a decimal number from 0 up to 50 (bounds compared to double precision), default 2, remainder in open row D8-REVIT-SPLITB-1018"
+  "notes": "P2 census138 2027-01-01: test extra::FamCensusOneHundredThirtyEightTagMinGapMm in dino8-kernel/tests/extra/fam_censusonehundredthirtyeight_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredthirtyeight.py (oracle: a Python model of the setting kinds: switch, word list, whole number, decimal real, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting tag.min_gap_mm as a decimal number from 0 up to 50 (bounds compared to double precision), default 2, remainder in open row D8-REVIT-SPLITB-1018"
  },
  {
   "id": "D8-REVIT-REQ-0019",
@@ -788,7 +788,7 @@
   "corpus": "fam_censusonehundredthirtyeight_tests.cpp: option.concurrent_editors_max offered the oracle's accepted and refused texts, saved and reloaded, loaded from 22 settings texts, refused while redo entries are pending, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+   "threshold": "canonical text and refusal of every offer compared exactly; both sides of every bound are offered"
   },
   "clauses": [
    {
@@ -817,7 +817,7 @@
    }
   ],
   "rest": "what the setting does in the application (the most people who may edit elements inside one design option at the same time), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census138 2027-01-01: test extra::FamCensusOneHundredThirtyEightOptionConcurrentEditorsMax in dino8-kernel/tests/extra/fam_censusonehundredthirtyeight_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredthirtyeight.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting option.concurrent_editors_max as a whole number from 1 to 100, default 10, remainder in open row D8-REVIT-SPLITB-1019"
+  "notes": "P2 census138 2027-01-01: test extra::FamCensusOneHundredThirtyEightOptionConcurrentEditorsMax in dino8-kernel/tests/extra/fam_censusonehundredthirtyeight_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredthirtyeight.py (oracle: a Python model of the setting kinds: switch, word list, whole number, decimal real, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting option.concurrent_editors_max as a whole number from 1 to 100, default 10, remainder in open row D8-REVIT-SPLITB-1019"
  },
  {
   "id": "D8-REVIT-REQ-0021",
@@ -829,7 +829,7 @@
   "corpus": "fam_censusonehundredthirtyeight_tests.cpp: export.remember_scope offered the oracle's accepted and refused texts, saved and reloaded, loaded from 22 settings texts, refused while redo entries are pending, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+   "threshold": "canonical text and refusal of every offer compared exactly"
   },
   "clauses": [
    {
@@ -858,7 +858,7 @@
    }
   ],
   "rest": "what the setting does in the application (whether the export dialog remembers its settings per project, per user or not at all), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census138 2027-01-01: test extra::FamCensusOneHundredThirtyEightExportRememberScope in dino8-kernel/tests/extra/fam_censusonehundredthirtyeight_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredthirtyeight.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting export.remember_scope as one of the words project, user, none (any letter case), default project, remainder in open row D8-REVIT-SPLITB-1020"
+  "notes": "P2 census138 2027-01-01: test extra::FamCensusOneHundredThirtyEightExportRememberScope in dino8-kernel/tests/extra/fam_censusonehundredthirtyeight_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredthirtyeight.py (oracle: a Python model of the setting kinds: switch, word list, whole number, decimal real, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting export.remember_scope as one of the words project, user, none (any letter case), default project, remainder in open row D8-REVIT-SPLITB-1020"
  },
  {
   "id": "D8-REVIT-REQ-0022",
@@ -870,7 +870,7 @@
   "corpus": "fam_censusonehundredthirtyeight_tests.cpp: dwg.sheets_per_file offered the oracle's accepted and refused texts, saved and reloaded, loaded from 22 settings texts, refused while redo entries are pending, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+   "threshold": "canonical text and refusal of every offer compared exactly; both sides of every bound are offered"
   },
   "clauses": [
    {
@@ -899,7 +899,7 @@
    }
   ],
   "rest": "what the setting does in the application (the number of sheets written into one multi-sheet DWG file), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census138 2027-01-01: test extra::FamCensusOneHundredThirtyEightDwgSheetsPerFile in dino8-kernel/tests/extra/fam_censusonehundredthirtyeight_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredthirtyeight.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting dwg.sheets_per_file as a whole number from 1 to 500, default 1, remainder in open row D8-REVIT-SPLITB-1021"
+  "notes": "P2 census138 2027-01-01: test extra::FamCensusOneHundredThirtyEightDwgSheetsPerFile in dino8-kernel/tests/extra/fam_censusonehundredthirtyeight_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredthirtyeight.py (oracle: a Python model of the setting kinds: switch, word list, whole number, decimal real, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting dwg.sheets_per_file as a whole number from 1 to 500, default 1, remainder in open row D8-REVIT-SPLITB-1021"
  },
  {
   "id": "D8-REVIT-REQ-0023",
@@ -911,7 +911,7 @@
   "corpus": "fam_censusonehundredthirtyeight_tests.cpp: linked.sheet_export_enabled offered the oracle's accepted and refused texts, saved and reloaded, loaded from 22 settings texts, refused while redo entries are pending, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+   "threshold": "canonical text and refusal of every offer compared exactly"
   },
   "clauses": [
    {
@@ -940,7 +940,7 @@
    }
   ],
   "rest": "what the setting does in the application (whether sheets that live in a linked model may be printed and exported from the host project), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census138 2027-01-01: test extra::FamCensusOneHundredThirtyEightLinkedSheetExportEnabled in dino8-kernel/tests/extra/fam_censusonehundredthirtyeight_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredthirtyeight.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting linked.sheet_export_enabled as a switch (true, false, 1, 0, on or off in any letter case), default true, remainder in open row D8-REVIT-SPLITB-1022"
+  "notes": "P2 census138 2027-01-01: test extra::FamCensusOneHundredThirtyEightLinkedSheetExportEnabled in dino8-kernel/tests/extra/fam_censusonehundredthirtyeight_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredthirtyeight.py (oracle: a Python model of the setting kinds: switch, word list, whole number, decimal real, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting linked.sheet_export_enabled as a switch (true, false, 1, 0, on or off in any letter case), default true, remainder in open row D8-REVIT-SPLITB-1022"
  },
  {
   "id": "D8-REVIT-REQ-0024",
@@ -952,7 +952,7 @@
   "corpus": "fam_censusonehundredthirtyeight_tests.cpp: rebar.split_length_mm offered the oracle's accepted and refused texts, saved and reloaded, loaded from 22 settings texts, refused while redo entries are pending, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+   "threshold": "canonical text and refusal of every offer compared exactly; both sides of every bound are offered"
   },
   "clauses": [
    {
@@ -981,7 +981,7 @@
    }
   ],
   "rest": "what the setting does in the application (the length in millimetres at which automatic bar splitting cuts a bar), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census138 2027-01-01: test extra::FamCensusOneHundredThirtyEightRebarSplitLengthMm in dino8-kernel/tests/extra/fam_censusonehundredthirtyeight_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredthirtyeight.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting rebar.split_length_mm as a whole number from 1000 to 24000, default 12000, remainder in open row D8-REVIT-SPLITB-1023"
+  "notes": "P2 census138 2027-01-01: test extra::FamCensusOneHundredThirtyEightRebarSplitLengthMm in dino8-kernel/tests/extra/fam_censusonehundredthirtyeight_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredthirtyeight.py (oracle: a Python model of the setting kinds: switch, word list, whole number, decimal real, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting rebar.split_length_mm as a whole number from 1000 to 24000, default 12000, remainder in open row D8-REVIT-SPLITB-1023"
  },
  {
   "id": "D8-REVIT-REQ-0025",
@@ -993,7 +993,7 @@
   "corpus": "fam_censusonehundredthirtyeight_tests.cpp: rebar.shape_library offered the oracle's accepted and refused texts, saved and reloaded, loaded from 22 settings texts, refused while redo entries are pending, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+   "threshold": "canonical text and refusal of every offer compared exactly"
   },
   "clauses": [
    {
@@ -1022,7 +1022,7 @@
    }
   ],
   "rest": "what the setting does in the application (which national shape-code library the bar shape list is taken from: metric, imperial or a user-defined one), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census138 2027-01-01: test extra::FamCensusOneHundredThirtyEightRebarShapeLibrary in dino8-kernel/tests/extra/fam_censusonehundredthirtyeight_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredthirtyeight.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting rebar.shape_library as one of the words metric, imperial, custom (any letter case), default metric, remainder in open row D8-REVIT-SPLITB-1024"
+  "notes": "P2 census138 2027-01-01: test extra::FamCensusOneHundredThirtyEightRebarShapeLibrary in dino8-kernel/tests/extra/fam_censusonehundredthirtyeight_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredthirtyeight.py (oracle: a Python model of the setting kinds: switch, word list, whole number, decimal real, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting rebar.shape_library as one of the words metric, imperial, custom (any letter case), default metric, remainder in open row D8-REVIT-SPLITB-1024"
  },
  {
   "id": "D8-REVIT-REQ-0026",
@@ -1034,7 +1034,7 @@
   "corpus": "fam_censusonehundredthirtyeight_tests.cpp: curtain.mullion_segments offered the oracle's accepted and refused texts, saved and reloaded, loaded from 22 settings texts, refused while redo entries are pending, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+   "threshold": "canonical text and refusal of every offer compared exactly; both sides of every bound are offered"
   },
   "clauses": [
    {
@@ -1063,7 +1063,7 @@
    }
   ],
   "rest": "what the setting does in the application (the number of segments that approximate a truly curved mullion or panel edge), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census138 2027-01-01: test extra::FamCensusOneHundredThirtyEightCurtainMullionSegments in dino8-kernel/tests/extra/fam_censusonehundredthirtyeight_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredthirtyeight.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting curtain.mullion_segments as a whole number from 2 to 512, default 16, remainder in open row D8-REVIT-SPLITB-1025"
+  "notes": "P2 census138 2027-01-01: test extra::FamCensusOneHundredThirtyEightCurtainMullionSegments in dino8-kernel/tests/extra/fam_censusonehundredthirtyeight_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredthirtyeight.py (oracle: a Python model of the setting kinds: switch, word list, whole number, decimal real, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting curtain.mullion_segments as a whole number from 2 to 512, default 16, remainder in open row D8-REVIT-SPLITB-1025"
  },
  {
   "id": "D8-REVIT-REQ-0027",
@@ -1075,7 +1075,7 @@
   "corpus": "fam_censusonehundredthirtyeight_tests.cpp: wall.independent_faces offered the oracle's accepted and refused texts, saved and reloaded, loaded from 22 settings texts, refused while redo entries are pending, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+   "threshold": "canonical text and refusal of every offer compared exactly"
   },
   "clauses": [
    {
@@ -1104,7 +1104,7 @@
    }
   ],
   "rest": "what the setting does in the application (whether the top and bottom faces of a curved wall may slope independently of each other), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census138 2027-01-01: test extra::FamCensusOneHundredThirtyEightWallIndependentFaces in dino8-kernel/tests/extra/fam_censusonehundredthirtyeight_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredthirtyeight.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting wall.independent_faces as a switch (true, false, 1, 0, on or off in any letter case), default false, remainder in open row D8-REVIT-SPLITB-1026"
+  "notes": "P2 census138 2027-01-01: test extra::FamCensusOneHundredThirtyEightWallIndependentFaces in dino8-kernel/tests/extra/fam_censusonehundredthirtyeight_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredthirtyeight.py (oracle: a Python model of the setting kinds: switch, word list, whole number, decimal real, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting wall.independent_faces as a switch (true, false, 1, 0, on or off in any letter case), default false, remainder in open row D8-REVIT-SPLITB-1026"
  },
  {
   "id": "D8-REVIT-REQ-0028",
@@ -1116,7 +1116,7 @@
   "corpus": "fam_censusonehundredthirtyeight_tests.cpp: sweep.path_chain_max offered the oracle's accepted and refused texts, saved and reloaded, loaded from 22 settings texts, refused while redo entries are pending, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+   "threshold": "canonical text and refusal of every offer compared exactly; both sides of every bound are offered"
   },
   "clauses": [
    {
@@ -1145,7 +1145,7 @@
    }
   ],
   "rest": "what the setting does in the application (the most curves that one chained sweep or blend path may consist of), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census138 2027-01-01: test extra::FamCensusOneHundredThirtyEightSweepPathChainMax in dino8-kernel/tests/extra/fam_censusonehundredthirtyeight_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredthirtyeight.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting sweep.path_chain_max as a whole number from 1 to 1000, default 32, remainder in open row D8-REVIT-SPLITB-1027"
+  "notes": "P2 census138 2027-01-01: test extra::FamCensusOneHundredThirtyEightSweepPathChainMax in dino8-kernel/tests/extra/fam_censusonehundredthirtyeight_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredthirtyeight.py (oracle: a Python model of the setting kinds: switch, word list, whole number, decimal real, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting sweep.path_chain_max as a whole number from 1 to 1000, default 32, remainder in open row D8-REVIT-SPLITB-1027"
  },
  {
   "id": "D8-REVIT-REQ-0029",
@@ -1157,7 +1157,7 @@
   "corpus": "fam_censusonehundredthirtyeight_tests.cpp: family.types_editor_modal offered the oracle's accepted and refused texts, saved and reloaded, loaded from 22 settings texts, refused while redo entries are pending, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+   "threshold": "canonical text and refusal of every offer compared exactly"
   },
   "clauses": [
    {
@@ -1186,7 +1186,7 @@
    }
   ],
   "rest": "what the setting does in the application (whether the family types editor blocks the rest of the interface while it is open), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census138 2027-01-01: test extra::FamCensusOneHundredThirtyEightFamilyTypesEditorModal in dino8-kernel/tests/extra/fam_censusonehundredthirtyeight_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredthirtyeight.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting family.types_editor_modal as a switch (true, false, 1, 0, on or off in any letter case), default false, remainder in open row D8-REVIT-SPLITB-1028"
+  "notes": "P2 census138 2027-01-01: test extra::FamCensusOneHundredThirtyEightFamilyTypesEditorModal in dino8-kernel/tests/extra/fam_censusonehundredthirtyeight_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredthirtyeight.py (oracle: a Python model of the setting kinds: switch, word list, whole number, decimal real, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting family.types_editor_modal as a switch (true, false, 1, 0, on or off in any letter case), default false, remainder in open row D8-REVIT-SPLITB-1028"
  },
  {
   "id": "D8-REVIT-REQ-0030",
@@ -1198,7 +1198,7 @@
   "corpus": "fam_censusonehundredthirtyeight_tests.cpp: family.type_choices_max offered the oracle's accepted and refused texts, saved and reloaded, loaded from 22 settings texts, refused while redo entries are pending, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+   "threshold": "canonical text and refusal of every offer compared exactly; both sides of every bound are offered"
   },
   "clauses": [
    {
@@ -1227,7 +1227,7 @@
    }
   ],
   "rest": "what the setting does in the application (the most nested families that one family-type parameter may offer), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census138 2027-01-01: test extra::FamCensusOneHundredThirtyEightFamilyTypeChoicesMax in dino8-kernel/tests/extra/fam_censusonehundredthirtyeight_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredthirtyeight.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting family.type_choices_max as a whole number from 1 to 500, default 20, remainder in open row D8-REVIT-SPLITB-1029"
+  "notes": "P2 census138 2027-01-01: test extra::FamCensusOneHundredThirtyEightFamilyTypeChoicesMax in dino8-kernel/tests/extra/fam_censusonehundredthirtyeight_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredthirtyeight.py (oracle: a Python model of the setting kinds: switch, word list, whole number, decimal real, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting family.type_choices_max as a whole number from 1 to 500, default 20, remainder in open row D8-REVIT-SPLITB-1029"
  },
  {
   "id": "D8-REVIT-REQ-0031",
@@ -1239,7 +1239,7 @@
   "corpus": "fam_censusonehundredthirtyeight_tests.cpp: parameter.help_text_max_chars offered the oracle's accepted and refused texts, saved and reloaded, loaded from 22 settings texts, refused while redo entries are pending, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+   "threshold": "canonical text and refusal of every offer compared exactly; both sides of every bound are offered"
   },
   "clauses": [
    {
@@ -1268,7 +1268,7 @@
    }
   ],
   "rest": "what the setting does in the application (the most characters of help text that one family parameter may carry), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census138 2027-01-01: test extra::FamCensusOneHundredThirtyEightParameterHelpTextMaxChars in dino8-kernel/tests/extra/fam_censusonehundredthirtyeight_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredthirtyeight.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting parameter.help_text_max_chars as a whole number from 0 to 2000, default 200, remainder in open row D8-REVIT-SPLITB-1030"
+  "notes": "P2 census138 2027-01-01: test extra::FamCensusOneHundredThirtyEightParameterHelpTextMaxChars in dino8-kernel/tests/extra/fam_censusonehundredthirtyeight_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredthirtyeight.py (oracle: a Python model of the setting kinds: switch, word list, whole number, decimal real, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting parameter.help_text_max_chars as a whole number from 0 to 2000, default 200, remainder in open row D8-REVIT-SPLITB-1030"
  },
  {
   "id": "D8-REVIT-REQ-0033",
@@ -1280,7 +1280,7 @@
   "corpus": "fam_censusonehundredthirtyeight_tests.cpp: parameter.family_only_warnings offered the oracle's accepted and refused texts, saved and reloaded, loaded from 22 settings texts, refused while redo entries are pending, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+   "threshold": "canonical text and refusal of every offer compared exactly"
   },
   "clauses": [
    {
@@ -1309,7 +1309,7 @@
    }
   ],
   "rest": "what the setting does in the application (whether a family-only parameter raises a warning about project binding), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census138 2027-01-01: test extra::FamCensusOneHundredThirtyEightParameterFamilyOnlyWarnings in dino8-kernel/tests/extra/fam_censusonehundredthirtyeight_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredthirtyeight.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting parameter.family_only_warnings as a switch (true, false, 1, 0, on or off in any letter case), default false, remainder in open row D8-REVIT-SPLITB-1031"
+  "notes": "P2 census138 2027-01-01: test extra::FamCensusOneHundredThirtyEightParameterFamilyOnlyWarnings in dino8-kernel/tests/extra/fam_censusonehundredthirtyeight_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredthirtyeight.py (oracle: a Python model of the setting kinds: switch, word list, whole number, decimal real, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting parameter.family_only_warnings as a switch (true, false, 1, 0, on or off in any letter case), default false, remainder in open row D8-REVIT-SPLITB-1031"
  },
  {
   "id": "D8-REVIT-REQ-0036",
@@ -1321,7 +1321,7 @@
   "corpus": "fam_censusonehundredthirtyeight_tests.cpp: dimension.override_policy offered the oracle's accepted and refused texts, saved and reloaded, loaded from 22 settings texts, refused while redo entries are pending, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+   "threshold": "canonical text and refusal of every offer compared exactly"
   },
   "clauses": [
    {
@@ -1350,7 +1350,7 @@
    }
   ],
   "rest": "what the setting does in the application (what happens to a dimension text override when its reference changes: it is kept, cleared or the user is asked), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census138 2027-01-01: test extra::FamCensusOneHundredThirtyEightDimensionOverridePolicy in dino8-kernel/tests/extra/fam_censusonehundredthirtyeight_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredthirtyeight.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting dimension.override_policy as one of the words keep, clear, ask (any letter case), default keep, remainder in open row D8-REVIT-SPLITB-1032"
+  "notes": "P2 census138 2027-01-01: test extra::FamCensusOneHundredThirtyEightDimensionOverridePolicy in dino8-kernel/tests/extra/fam_censusonehundredthirtyeight_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredthirtyeight.py (oracle: a Python model of the setting kinds: switch, word list, whole number, decimal real, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting dimension.override_policy as one of the words keep, clear, ask (any letter case), default keep, remainder in open row D8-REVIT-SPLITB-1032"
  },
  {
   "id": "D8-REVIT-REQ-0037",
@@ -1362,7 +1362,7 @@
   "corpus": "fam_censusonehundredthirtyeight_tests.cpp: dimension.snap_tolerance_px offered the oracle's accepted and refused texts, saved and reloaded, loaded from 22 settings texts, refused while redo entries are pending, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+   "threshold": "canonical text and refusal of every offer compared exactly; both sides of every bound are offered"
   },
   "clauses": [
    {
@@ -1391,7 +1391,7 @@
    }
   ],
   "rest": "what the setting does in the application (the distance in pixels within which a dimension pick snaps to a candidate point), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census138 2027-01-01: test extra::FamCensusOneHundredThirtyEightDimensionSnapTolerancePx in dino8-kernel/tests/extra/fam_censusonehundredthirtyeight_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredthirtyeight.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting dimension.snap_tolerance_px as a whole number from 1 to 50, default 8, remainder in open row D8-REVIT-SPLITB-1033"
+  "notes": "P2 census138 2027-01-01: test extra::FamCensusOneHundredThirtyEightDimensionSnapTolerancePx in dino8-kernel/tests/extra/fam_censusonehundredthirtyeight_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredthirtyeight.py (oracle: a Python model of the setting kinds: switch, word list, whole number, decimal real, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting dimension.snap_tolerance_px as a whole number from 1 to 50, default 8, remainder in open row D8-REVIT-SPLITB-1033"
  },
  {
   "id": "D8-REVIT-REQ-0038",
@@ -1403,7 +1403,7 @@
   "corpus": "fam_censusonehundredthirtyeight_tests.cpp: constraint.equality_always offered the oracle's accepted and refused texts, saved and reloaded, loaded from 22 settings texts, refused while redo entries are pending, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+   "threshold": "canonical text and refusal of every offer compared exactly"
   },
   "clauses": [
    {
@@ -1432,7 +1432,7 @@
    }
   ],
   "rest": "what the setting does in the application (whether the equality constraint is offered on every temporary dimension), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census138 2027-01-01: test extra::FamCensusOneHundredThirtyEightConstraintEqualityAlways in dino8-kernel/tests/extra/fam_censusonehundredthirtyeight_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredthirtyeight.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting constraint.equality_always as a switch (true, false, 1, 0, on or off in any letter case), default true, remainder in open row D8-REVIT-SPLITB-1034"
+  "notes": "P2 census138 2027-01-01: test extra::FamCensusOneHundredThirtyEightConstraintEqualityAlways in dino8-kernel/tests/extra/fam_censusonehundredthirtyeight_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredthirtyeight.py (oracle: a Python model of the setting kinds: switch, word list, whole number, decimal real, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting constraint.equality_always as a switch (true, false, 1, 0, on or off in any letter case), default true, remainder in open row D8-REVIT-SPLITB-1034"
  },
  {
   "id": "D8-REVIT-REQ-0041",
@@ -1444,7 +1444,7 @@
   "corpus": "fam_censusonehundredthirtyeight_tests.cpp: linked.select_similar_enabled offered the oracle's accepted and refused texts, saved and reloaded, loaded from 22 settings texts, refused while redo entries are pending, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+   "threshold": "canonical text and refusal of every offer compared exactly"
   },
   "clauses": [
    {
@@ -1473,7 +1473,7 @@
    }
   ],
   "rest": "what the setting does in the application (whether multi-select and select-similar work on elements inside a linked model), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census138 2027-01-01: test extra::FamCensusOneHundredThirtyEightLinkedSelectSimilarEnabled in dino8-kernel/tests/extra/fam_censusonehundredthirtyeight_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredthirtyeight.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting linked.select_similar_enabled as a switch (true, false, 1, 0, on or off in any letter case), default true, remainder in open row D8-REVIT-SPLITB-1035"
+  "notes": "P2 census138 2027-01-01: test extra::FamCensusOneHundredThirtyEightLinkedSelectSimilarEnabled in dino8-kernel/tests/extra/fam_censusonehundredthirtyeight_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredthirtyeight.py (oracle: a Python model of the setting kinds: switch, word list, whole number, decimal real, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting linked.select_similar_enabled as a switch (true, false, 1, 0, on or off in any letter case), default true, remainder in open row D8-REVIT-SPLITB-1035"
  },
  {
   "id": "D8-REVIT-REQ-0042",
@@ -1485,7 +1485,7 @@
   "corpus": "fam_censusonehundredthirtyeight_tests.cpp: browser.dock_count_max offered the oracle's accepted and refused texts, saved and reloaded, loaded from 22 settings texts, refused while redo entries are pending, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+   "threshold": "canonical text and refusal of every offer compared exactly; both sides of every bound are offered"
   },
   "clauses": [
    {
@@ -1514,7 +1514,7 @@
    }
   ],
   "rest": "what the setting does in the application (the most browsers that may be docked in one window), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census138 2027-01-01: test extra::FamCensusOneHundredThirtyEightBrowserDockCountMax in dino8-kernel/tests/extra/fam_censusonehundredthirtyeight_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredthirtyeight.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting browser.dock_count_max as a whole number from 1 to 16, default 4, remainder in open row D8-REVIT-SPLITB-1036"
+  "notes": "P2 census138 2027-01-01: test extra::FamCensusOneHundredThirtyEightBrowserDockCountMax in dino8-kernel/tests/extra/fam_censusonehundredthirtyeight_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredthirtyeight.py (oracle: a Python model of the setting kinds: switch, word list, whole number, decimal real, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting browser.dock_count_max as a whole number from 1 to 16, default 4, remainder in open row D8-REVIT-SPLITB-1036"
  },
  {
   "id": "D8-REVIT-REQ-0044",
@@ -1526,7 +1526,7 @@
   "corpus": "fam_censusonehundredthirtyeight_tests.cpp: tier.entry_filter_overrides offered the oracle's accepted and refused texts, saved and reloaded, loaded from 22 settings texts, refused while redo entries are pending, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+   "threshold": "canonical text and refusal of every offer compared exactly"
   },
   "clauses": [
    {
@@ -1555,7 +1555,7 @@
    }
   ],
   "rest": "what the setting does in the application (whether the entry-level tier allows view filter overrides), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census138 2027-01-01: test extra::FamCensusOneHundredThirtyEightTierEntryFilterOverrides in dino8-kernel/tests/extra/fam_censusonehundredthirtyeight_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredthirtyeight.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting tier.entry_filter_overrides as a switch (true, false, 1, 0, on or off in any letter case), default true, remainder in open row D8-REVIT-SPLITB-1037"
+  "notes": "P2 census138 2027-01-01: test extra::FamCensusOneHundredThirtyEightTierEntryFilterOverrides in dino8-kernel/tests/extra/fam_censusonehundredthirtyeight_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredthirtyeight.py (oracle: a Python model of the setting kinds: switch, word list, whole number, decimal real, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting tier.entry_filter_overrides as a switch (true, false, 1, 0, on or off in any letter case), default true, remainder in open row D8-REVIT-SPLITB-1037"
  },
  {
   "id": "D8-REVIT-REQ-0046",
@@ -1596,7 +1596,7 @@
    }
   ],
   "rest": "what the setting does in the application (the largest deviation in millimetres with which a solid may still be exported as an extrusion instead of a boundary representation), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census138 2027-01-01: test extra::FamCensusOneHundredThirtyEightIfcExtrusionToleranceMm in dino8-kernel/tests/extra/fam_censusonehundredthirtyeight_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredthirtyeight.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting ifc.extrusion_tolerance_mm as a decimal number above 0 up to 10 (bounds compared to double precision), default 0.01, remainder in open row D8-REVIT-SPLITB-1038"
+  "notes": "P2 census138 2027-01-01: test extra::FamCensusOneHundredThirtyEightIfcExtrusionToleranceMm in dino8-kernel/tests/extra/fam_censusonehundredthirtyeight_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredthirtyeight.py (oracle: a Python model of the setting kinds: switch, word list, whole number, decimal real, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting ifc.extrusion_tolerance_mm as a decimal number above 0 up to 10 (bounds compared to double precision), default 0.01, remainder in open row D8-REVIT-SPLITB-1038"
  },
  {
   "id": "D8-REVIT-UX-0001",
@@ -1608,7 +1608,7 @@
   "corpus": "fam_censusonehundredthirtyeight_tests.cpp: workspace.command_groups_max offered the oracle's accepted and refused texts, saved and reloaded, loaded from 22 settings texts, refused while redo entries are pending, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+   "threshold": "canonical text and refusal of every offer compared exactly; both sides of every bound are offered"
   },
   "clauses": [
    {
@@ -1637,7 +1637,7 @@
    }
   ],
   "rest": "what the setting does in the application (the most command groups that one role-based workspace may hold), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census138 2027-01-01: test extra::FamCensusOneHundredThirtyEightWorkspaceCommandGroupsMax in dino8-kernel/tests/extra/fam_censusonehundredthirtyeight_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredthirtyeight.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting workspace.command_groups_max as a whole number from 1 to 100, default 12, remainder in open row D8-REVIT-SPLITB-1039"
+  "notes": "P2 census138 2027-01-01: test extra::FamCensusOneHundredThirtyEightWorkspaceCommandGroupsMax in dino8-kernel/tests/extra/fam_censusonehundredthirtyeight_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredthirtyeight.py (oracle: a Python model of the setting kinds: switch, word list, whole number, decimal real, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting workspace.command_groups_max as a whole number from 1 to 100, default 12, remainder in open row D8-REVIT-SPLITB-1039"
  },
  {
   "id": "D8-REVIT-UX-0002",
@@ -1649,7 +1649,7 @@
   "corpus": "fam_censusonehundredthirtyeight_tests.cpp: theme.tone_step offered the oracle's accepted and refused texts, saved and reloaded, loaded from 22 settings texts, refused while redo entries are pending, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+   "threshold": "canonical text and refusal of every offer compared exactly; both sides of every bound are offered"
   },
   "clauses": [
    {
@@ -1678,7 +1678,7 @@
    }
   ],
   "rest": "what the setting does in the application (the step from 0 to 10 of the user setting for the tone of a theme), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census138 2027-01-01: test extra::FamCensusOneHundredThirtyEightThemeToneStep in dino8-kernel/tests/extra/fam_censusonehundredthirtyeight_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredthirtyeight.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting theme.tone_step as a whole number from 0 to 10, default 3, remainder in open row D8-REVIT-SPLITB-1040"
+  "notes": "P2 census138 2027-01-01: test extra::FamCensusOneHundredThirtyEightThemeToneStep in dino8-kernel/tests/extra/fam_censusonehundredthirtyeight_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredthirtyeight.py (oracle: a Python model of the setting kinds: switch, word list, whole number, decimal real, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting theme.tone_step as a whole number from 0 to 10, default 3, remainder in open row D8-REVIT-SPLITB-1040"
  },
  {
   "id": "D8-REVIT-UX-0006",
@@ -1690,7 +1690,7 @@
   "corpus": "fam_censusonehundredthirtyeight_tests.cpp: browser.saved_organisations_max offered the oracle's accepted and refused texts, saved and reloaded, loaded from 22 settings texts, refused while redo entries are pending, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+   "threshold": "canonical text and refusal of every offer compared exactly; both sides of every bound are offered"
   },
   "clauses": [
    {
@@ -1719,7 +1719,7 @@
    }
   ],
   "rest": "what the setting does in the application (the most saved organisations of the project browser), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census138 2027-01-01: test extra::FamCensusOneHundredThirtyEightBrowserSavedOrganisationsMax in dino8-kernel/tests/extra/fam_censusonehundredthirtyeight_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredthirtyeight.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting browser.saved_organisations_max as a whole number from 1 to 200, default 20, remainder in open row D8-REVIT-SPLITB-1041"
+  "notes": "P2 census138 2027-01-01: test extra::FamCensusOneHundredThirtyEightBrowserSavedOrganisationsMax in dino8-kernel/tests/extra/fam_censusonehundredthirtyeight_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredthirtyeight.py (oracle: a Python model of the setting kinds: switch, word list, whole number, decimal real, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting browser.saved_organisations_max as a whole number from 1 to 200, default 20, remainder in open row D8-REVIT-SPLITB-1041"
  },
  {
   "id": "D8-REVIT-UX-0007",
@@ -1731,7 +1731,7 @@
   "corpus": "fam_censusonehundredthirtyeight_tests.cpp: request.release_link_days offered the oracle's accepted and refused texts, saved and reloaded, loaded from 22 settings texts, refused while redo entries are pending, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+   "threshold": "canonical text and refusal of every offer compared exactly; both sides of every bound are offered"
   },
   "clauses": [
    {
@@ -1760,7 +1760,7 @@
    }
   ],
   "rest": "what the setting does in the application (the most days after a request ships until its release link is shown), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census138 2027-01-01: test extra::FamCensusOneHundredThirtyEightRequestReleaseLinkDays in dino8-kernel/tests/extra/fam_censusonehundredthirtyeight_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredthirtyeight.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting request.release_link_days as a whole number from 1 to 365, default 30, remainder in open row D8-REVIT-SPLITB-1042"
+  "notes": "P2 census138 2027-01-01: test extra::FamCensusOneHundredThirtyEightRequestReleaseLinkDays in dino8-kernel/tests/extra/fam_censusonehundredthirtyeight_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredthirtyeight.py (oracle: a Python model of the setting kinds: switch, word list, whole number, decimal real, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting request.release_link_days as a whole number from 1 to 365, default 30, remainder in open row D8-REVIT-SPLITB-1042"
  },
  {
   "id": "D8-REVIT-UX-0008",
@@ -1772,7 +1772,7 @@
   "corpus": "fam_censusonehundredthirtyeight_tests.cpp: properties.pinned_max offered the oracle's accepted and refused texts, saved and reloaded, loaded from 22 settings texts, refused while redo entries are pending, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+   "threshold": "canonical text and refusal of every offer compared exactly; both sides of every bound are offered"
   },
   "clauses": [
    {
@@ -1801,7 +1801,7 @@
    }
   ],
   "rest": "what the setting does in the application (the most properties that may be pinned to the top of a properties list), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census138 2027-01-01: test extra::FamCensusOneHundredThirtyEightPropertiesPinnedMax in dino8-kernel/tests/extra/fam_censusonehundredthirtyeight_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredthirtyeight.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting properties.pinned_max as a whole number from 0 to 100, default 10, remainder in open row D8-REVIT-SPLITB-1043"
+  "notes": "P2 census138 2027-01-01: test extra::FamCensusOneHundredThirtyEightPropertiesPinnedMax in dino8-kernel/tests/extra/fam_censusonehundredthirtyeight_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredthirtyeight.py (oracle: a Python model of the setting kinds: switch, word list, whole number, decimal real, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting properties.pinned_max as a whole number from 0 to 100, default 10, remainder in open row D8-REVIT-SPLITB-1043"
  },
  {
   "id": "D8-REVIT-UX-0009",
@@ -1813,7 +1813,7 @@
   "corpus": "fam_censusonehundredthirtyeight_tests.cpp: selection.filter_bar_mode offered the oracle's accepted and refused texts, saved and reloaded, loaded from 22 settings texts, refused while redo entries are pending, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+   "threshold": "canonical text and refusal of every offer compared exactly"
   },
   "clauses": [
    {
@@ -1842,7 +1842,7 @@
    }
   ],
   "rest": "what the setting does in the application (how much of the selection filter bar is shown: none, a compact form or the full form), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census138 2027-01-01: test extra::FamCensusOneHundredThirtyEightSelectionFilterBarMode in dino8-kernel/tests/extra/fam_censusonehundredthirtyeight_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredthirtyeight.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting selection.filter_bar_mode as one of the words off, compact, full (any letter case), default compact, remainder in open row D8-REVIT-SPLITB-1044"
+  "notes": "P2 census138 2027-01-01: test extra::FamCensusOneHundredThirtyEightSelectionFilterBarMode in dino8-kernel/tests/extra/fam_censusonehundredthirtyeight_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredthirtyeight.py (oracle: a Python model of the setting kinds: switch, word list, whole number, decimal real, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting selection.filter_bar_mode as one of the words off, compact, full (any letter case), default compact, remainder in open row D8-REVIT-SPLITB-1044"
  },
  {
   "id": "D8-REVIT-UX-0010",
@@ -1854,7 +1854,7 @@
   "corpus": "fam_censusonehundredthirtyeight_tests.cpp: types_editor.live_link offered the oracle's accepted and refused texts, saved and reloaded, loaded from 22 settings texts, refused while redo entries are pending, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+   "threshold": "canonical text and refusal of every offer compared exactly"
   },
   "clauses": [
    {
@@ -1883,7 +1883,7 @@
    }
   ],
   "rest": "what the setting does in the application (whether the family types editor follows the family view live while it stays open), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census138 2027-01-01: test extra::FamCensusOneHundredThirtyEightTypesEditorLiveLink in dino8-kernel/tests/extra/fam_censusonehundredthirtyeight_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredthirtyeight.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting types_editor.live_link as a switch (true, false, 1, 0, on or off in any letter case), default true, remainder in open row D8-REVIT-SPLITB-1045"
+  "notes": "P2 census138 2027-01-01: test extra::FamCensusOneHundredThirtyEightTypesEditorLiveLink in dino8-kernel/tests/extra/fam_censusonehundredthirtyeight_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredthirtyeight.py (oracle: a Python model of the setting kinds: switch, word list, whole number, decimal real, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting types_editor.live_link as a switch (true, false, 1, 0, on or off in any letter case), default true, remainder in open row D8-REVIT-SPLITB-1045"
  },
  {
   "id": "D8-REVIT-UX-0011",
@@ -1895,7 +1895,7 @@
   "corpus": "fam_censusonehundredthirtyeight_tests.cpp: interface.scale_percent offered the oracle's accepted and refused texts, saved and reloaded, loaded from 22 settings texts, refused while redo entries are pending, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+   "threshold": "canonical text and refusal of every offer compared exactly; both sides of every bound are offered"
   },
   "clauses": [
    {
@@ -1924,7 +1924,7 @@
    }
   ],
   "rest": "what the setting does in the application (the user-set scale of the interface in percent), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census138 2027-01-01: test extra::FamCensusOneHundredThirtyEightInterfaceScalePercent in dino8-kernel/tests/extra/fam_censusonehundredthirtyeight_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredthirtyeight.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting interface.scale_percent as a whole number from 50 to 400, default 100, remainder in open row D8-REVIT-SPLITB-1046"
+  "notes": "P2 census138 2027-01-01: test extra::FamCensusOneHundredThirtyEightInterfaceScalePercent in dino8-kernel/tests/extra/fam_censusonehundredthirtyeight_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredthirtyeight.py (oracle: a Python model of the setting kinds: switch, word list, whole number, decimal real, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting interface.scale_percent as a whole number from 50 to 400, default 100, remainder in open row D8-REVIT-SPLITB-1046"
  },
  {
   "id": "D8-REVIT-UX-0012",
@@ -1936,7 +1936,7 @@
   "corpus": "fam_censusonehundredthirtyeight_tests.cpp: warning.words_max offered the oracle's accepted and refused texts, saved and reloaded, loaded from 22 settings texts, refused while redo entries are pending, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+   "threshold": "canonical text and refusal of every offer compared exactly; both sides of every bound are offered"
   },
   "clauses": [
    {
@@ -1965,7 +1965,7 @@
    }
   ],
   "rest": "what the setting does in the application (the most words of a warning message before its detail text begins), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census138 2027-01-01: test extra::FamCensusOneHundredThirtyEightWarningWordsMax in dino8-kernel/tests/extra/fam_censusonehundredthirtyeight_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredthirtyeight.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting warning.words_max as a whole number from 1 to 200, default 25, remainder in open row D8-REVIT-SPLITB-1047"
+  "notes": "P2 census138 2027-01-01: test extra::FamCensusOneHundredThirtyEightWarningWordsMax in dino8-kernel/tests/extra/fam_censusonehundredthirtyeight_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredthirtyeight.py (oracle: a Python model of the setting kinds: switch, word list, whole number, decimal real, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting warning.words_max as a whole number from 1 to 200, default 25, remainder in open row D8-REVIT-SPLITB-1047"
  },
  {
   "id": "D8-REVIT-UX-0013",
@@ -1977,7 +1977,7 @@
   "corpus": "fam_censusonehundredthirtyeight_tests.cpp: routing.failure_report offered the oracle's accepted and refused texts, saved and reloaded, loaded from 22 settings texts, refused while redo entries are pending, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+   "threshold": "canonical text and refusal of every offer compared exactly"
   },
   "clauses": [
    {
@@ -2006,7 +2006,7 @@
    }
   ],
   "rest": "what the setting does in the application (what a routing failure message leads with: the cause, a proposed fix or the manual fallback), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census138 2027-01-01: test extra::FamCensusOneHundredThirtyEightRoutingFailureReport in dino8-kernel/tests/extra/fam_censusonehundredthirtyeight_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredthirtyeight.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting routing.failure_report as one of the words cause, fix, manual (any letter case), default cause, remainder in open row D8-REVIT-SPLITB-1048"
+  "notes": "P2 census138 2027-01-01: test extra::FamCensusOneHundredThirtyEightRoutingFailureReport in dino8-kernel/tests/extra/fam_censusonehundredthirtyeight_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredthirtyeight.py (oracle: a Python model of the setting kinds: switch, word list, whole number, decimal real, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting routing.failure_report as one of the words cause, fix, manual (any letter case), default cause, remainder in open row D8-REVIT-SPLITB-1048"
  },
  {
   "id": "D8-REVIT-UX-0014",
@@ -2018,7 +2018,7 @@
   "corpus": "fam_censusonehundredthirtyeight_tests.cpp: visibility.source_display offered the oracle's accepted and refused texts, saved and reloaded, loaded from 22 settings texts, refused while redo entries are pending, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+   "threshold": "canonical text and refusal of every offer compared exactly"
   },
   "clauses": [
    {
@@ -2047,7 +2047,7 @@
    }
   ],
   "rest": "what the setting does in the application (whether each visibility item shows which template or view controls it), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census138 2027-01-01: test extra::FamCensusOneHundredThirtyEightVisibilitySourceDisplay in dino8-kernel/tests/extra/fam_censusonehundredthirtyeight_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredthirtyeight.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting visibility.source_display as a switch (true, false, 1, 0, on or off in any letter case), default true, remainder in open row D8-REVIT-SPLITB-1049"
+  "notes": "P2 census138 2027-01-01: test extra::FamCensusOneHundredThirtyEightVisibilitySourceDisplay in dino8-kernel/tests/extra/fam_censusonehundredthirtyeight_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredthirtyeight.py (oracle: a Python model of the setting kinds: switch, word list, whole number, decimal real, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting visibility.source_display as a switch (true, false, 1, 0, on or off in any letter case), default true, remainder in open row D8-REVIT-SPLITB-1049"
  },
  {
   "id": "D8-REVIT-UX-0015",
@@ -2059,7 +2059,7 @@
   "corpus": "fam_censusonehundredthirtyeight_tests.cpp: schedule.header_rotation_degrees offered the oracle's accepted and refused texts, saved and reloaded, loaded from 22 settings texts, refused while redo entries are pending, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+   "threshold": "canonical text and refusal of every offer compared exactly; both sides of every bound are offered"
   },
   "clauses": [
    {
@@ -2088,7 +2088,7 @@
    }
   ],
   "rest": "what the setting does in the application (the angle in degrees at which schedule column headers are rotated), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census138 2027-01-01: test extra::FamCensusOneHundredThirtyEightScheduleHeaderRotationDegrees in dino8-kernel/tests/extra/fam_censusonehundredthirtyeight_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredthirtyeight.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting schedule.header_rotation_degrees as a whole number from 0 to 90, default 0, remainder in open row D8-REVIT-SPLITB-1050"
+  "notes": "P2 census138 2027-01-01: test extra::FamCensusOneHundredThirtyEightScheduleHeaderRotationDegrees in dino8-kernel/tests/extra/fam_censusonehundredthirtyeight_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredthirtyeight.py (oracle: a Python model of the setting kinds: switch, word list, whole number, decimal real, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting schedule.header_rotation_degrees as a whole number from 0 to 90, default 0, remainder in open row D8-REVIT-SPLITB-1050"
  },
  {
   "id": "D8-REVIT-UX-0016",
@@ -2100,7 +2100,7 @@
   "corpus": "fam_censusonehundredthirtyeight_tests.cpp: export.dialog_remember offered the oracle's accepted and refused texts, saved and reloaded, loaded from 22 settings texts, refused while redo entries are pending, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+   "threshold": "canonical text and refusal of every offer compared exactly"
   },
   "clauses": [
    {
@@ -2129,7 +2129,7 @@
    }
   ],
   "rest": "what the setting does in the application (whether the single export dialog remembers all of its settings per project), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census138 2027-01-01: test extra::FamCensusOneHundredThirtyEightExportDialogRemember in dino8-kernel/tests/extra/fam_censusonehundredthirtyeight_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredthirtyeight.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting export.dialog_remember as a switch (true, false, 1, 0, on or off in any letter case), default true, remainder in open row D8-REVIT-SPLITB-1051"
+  "notes": "P2 census138 2027-01-01: test extra::FamCensusOneHundredThirtyEightExportDialogRemember in dino8-kernel/tests/extra/fam_censusonehundredthirtyeight_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredthirtyeight.py (oracle: a Python model of the setting kinds: switch, word list, whole number, decimal real, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting export.dialog_remember as a switch (true, false, 1, 0, on or off in any letter case), default true, remainder in open row D8-REVIT-SPLITB-1051"
  },
  {
   "id": "D8-REVIT-UX-0020",
@@ -2170,7 +2170,7 @@
    }
   ],
   "rest": "what the setting does in the application (the distance in millimetres within which an annotation snaps to an alignment guide), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census138 2027-01-01: test extra::FamCensusOneHundredThirtyEightAnnotationSnapDistanceMm in dino8-kernel/tests/extra/fam_censusonehundredthirtyeight_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredthirtyeight.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting annotation.snap_distance_mm as a decimal number above 0 up to 100 (bounds compared to double precision), default 2, remainder in open row D8-REVIT-SPLITB-1052"
+  "notes": "P2 census138 2027-01-01: test extra::FamCensusOneHundredThirtyEightAnnotationSnapDistanceMm in dino8-kernel/tests/extra/fam_censusonehundredthirtyeight_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredthirtyeight.py (oracle: a Python model of the setting kinds: switch, word list, whole number, decimal real, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting annotation.snap_distance_mm as a decimal number above 0 up to 100 (bounds compared to double precision), default 2, remainder in open row D8-REVIT-SPLITB-1052"
  },
  {
   "id": "D8-REVIT-UX-0023",
@@ -2182,7 +2182,7 @@
   "corpus": "fam_censusonehundredthirtyeight_tests.cpp: context_menu.scope_default offered the oracle's accepted and refused texts, saved and reloaded, loaded from 22 settings texts, refused while redo entries are pending, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+   "threshold": "canonical text and refusal of every offer compared exactly"
   },
   "clauses": [
    {
@@ -2211,7 +2211,7 @@
    }
   ],
   "rest": "what the setting does in the application (which level the context menu acts on first: category, family, type or instance), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census138 2027-01-01: test extra::FamCensusOneHundredThirtyEightContextMenuScopeDefault in dino8-kernel/tests/extra/fam_censusonehundredthirtyeight_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredthirtyeight.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting context_menu.scope_default as one of the words category, family, type, instance (any letter case), default type, remainder in open row D8-REVIT-SPLITB-1053"
+  "notes": "P2 census138 2027-01-01: test extra::FamCensusOneHundredThirtyEightContextMenuScopeDefault in dino8-kernel/tests/extra/fam_censusonehundredthirtyeight_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredthirtyeight.py (oracle: a Python model of the setting kinds: switch, word list, whole number, decimal real, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting context_menu.scope_default as one of the words category, family, type, instance (any letter case), default type, remainder in open row D8-REVIT-SPLITB-1053"
  },
  {
   "id": "D8-REVIT-UX-0024",
@@ -2223,7 +2223,7 @@
   "corpus": "fam_censusonehundredthirtyeight_tests.cpp: ribbon.reset_enabled offered the oracle's accepted and refused texts, saved and reloaded, loaded from 22 settings texts, refused while redo entries are pending, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+   "threshold": "canonical text and refusal of every offer compared exactly"
   },
   "clauses": [
    {
@@ -2252,7 +2252,7 @@
    }
   ],
   "rest": "what the setting does in the application (whether a single reset action for the ribbon state is offered), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census138 2027-01-01: test extra::FamCensusOneHundredThirtyEightRibbonResetEnabled in dino8-kernel/tests/extra/fam_censusonehundredthirtyeight_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredthirtyeight.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting ribbon.reset_enabled as a switch (true, false, 1, 0, on or off in any letter case), default true, remainder in open row D8-REVIT-SPLITB-1054"
+  "notes": "P2 census138 2027-01-01: test extra::FamCensusOneHundredThirtyEightRibbonResetEnabled in dino8-kernel/tests/extra/fam_censusonehundredthirtyeight_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredthirtyeight.py (oracle: a Python model of the setting kinds: switch, word list, whole number, decimal real, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting ribbon.reset_enabled as a switch (true, false, 1, 0, on or off in any letter case), default true, remainder in open row D8-REVIT-SPLITB-1054"
  },
  {
   "id": "D8-REVIT-UX-0025",
@@ -2264,7 +2264,7 @@
   "corpus": "fam_censusonehundredthirtyeight_tests.cpp: icons.set offered the oracle's accepted and refused texts, saved and reloaded, loaded from 22 settings texts, refused while redo entries are pending, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+   "threshold": "canonical text and refusal of every offer compared exactly"
   },
   "clauses": [
    {
@@ -2293,7 +2293,7 @@
    }
   ],
   "rest": "what the setting does in the application (which of the skinnable icon sets the interface draws), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census138 2027-01-01: test extra::FamCensusOneHundredThirtyEightIconsSet in dino8-kernel/tests/extra/fam_censusonehundredthirtyeight_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredthirtyeight.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting icons.set as one of the words line, solid, duotone (any letter case), default line, remainder in open row D8-REVIT-SPLITB-1055"
+  "notes": "P2 census138 2027-01-01: test extra::FamCensusOneHundredThirtyEightIconsSet in dino8-kernel/tests/extra/fam_censusonehundredthirtyeight_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredthirtyeight.py (oracle: a Python model of the setting kinds: switch, word list, whole number, decimal real, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting icons.set as one of the words line, solid, duotone (any letter case), default line, remainder in open row D8-REVIT-SPLITB-1055"
  },
  {
   "id": "D8-REVIT-UX-0026",
@@ -2305,7 +2305,7 @@
   "corpus": "fam_censusonehundredthirtyeight_tests.cpp: parameter.groups_max offered the oracle's accepted and refused texts, saved and reloaded, loaded from 22 settings texts, refused while redo entries are pending, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+   "threshold": "canonical text and refusal of every offer compared exactly; both sides of every bound are offered"
   },
   "clauses": [
    {
@@ -2334,7 +2334,7 @@
    }
   ],
   "rest": "what the setting does in the application (the most groups that a family author may sort parameters into), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census138 2027-01-01: test extra::FamCensusOneHundredThirtyEightParameterGroupsMax in dino8-kernel/tests/extra/fam_censusonehundredthirtyeight_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredthirtyeight.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting parameter.groups_max as a whole number from 1 to 200, default 30, remainder in open row D8-REVIT-SPLITB-1056"
+  "notes": "P2 census138 2027-01-01: test extra::FamCensusOneHundredThirtyEightParameterGroupsMax in dino8-kernel/tests/extra/fam_censusonehundredthirtyeight_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredthirtyeight.py (oracle: a Python model of the setting kinds: switch, word list, whole number, decimal real, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting parameter.groups_max as a whole number from 1 to 200, default 30, remainder in open row D8-REVIT-SPLITB-1056"
  },
  {
   "id": "D8-REVIT-UX-0028",
@@ -2346,7 +2346,7 @@
   "corpus": "fam_censusonehundredthirtyeight_tests.cpp: teamwork.presence_seconds offered the oracle's accepted and refused texts, saved and reloaded, loaded from 22 settings texts, refused while redo entries are pending, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+   "threshold": "canonical text and refusal of every offer compared exactly; both sides of every bound are offered"
   },
   "clauses": [
    {
@@ -2375,7 +2375,7 @@
    }
   ],
   "rest": "what the setting does in the application (the seconds between refreshes of the presence and ownership display), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census138 2027-01-01: test extra::FamCensusOneHundredThirtyEightTeamworkPresenceSeconds in dino8-kernel/tests/extra/fam_censusonehundredthirtyeight_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredthirtyeight.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting teamwork.presence_seconds as a whole number from 1 to 300, default 5, remainder in open row D8-REVIT-SPLITB-1057"
+  "notes": "P2 census138 2027-01-01: test extra::FamCensusOneHundredThirtyEightTeamworkPresenceSeconds in dino8-kernel/tests/extra/fam_censusonehundredthirtyeight_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredthirtyeight.py (oracle: a Python model of the setting kinds: switch, word list, whole number, decimal real, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting teamwork.presence_seconds as a whole number from 1 to 300, default 5, remainder in open row D8-REVIT-SPLITB-1057"
  },
  {
   "id": "D8-REVIT-UX-0030",
@@ -2416,7 +2416,7 @@
    }
   ],
   "rest": "what the setting does in the application (the distance in millimetres at which small dimension text may be placed away from its line), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census138 2027-01-01: test extra::FamCensusOneHundredThirtyEightDimensionTextOffsetMm in dino8-kernel/tests/extra/fam_censusonehundredthirtyeight_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredthirtyeight.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting dimension.text_offset_mm as a decimal number from 0 up to 500 (bounds compared to double precision), default 3, remainder in open row D8-REVIT-SPLITB-1058"
+  "notes": "P2 census138 2027-01-01: test extra::FamCensusOneHundredThirtyEightDimensionTextOffsetMm in dino8-kernel/tests/extra/fam_censusonehundredthirtyeight_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredthirtyeight.py (oracle: a Python model of the setting kinds: switch, word list, whole number, decimal real, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting dimension.text_offset_mm as a decimal number from 0 up to 500 (bounds compared to double precision), default 3, remainder in open row D8-REVIT-SPLITB-1058"
  },
  {
   "id": "D8-REVIT-UX-0031",
@@ -2428,7 +2428,7 @@
   "corpus": "fam_censusonehundredthirtyeight_tests.cpp: feedback.vote_limit offered the oracle's accepted and refused texts, saved and reloaded, loaded from 22 settings texts, refused while redo entries are pending, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+   "threshold": "canonical text and refusal of every offer compared exactly; both sides of every bound are offered"
   },
   "clauses": [
    {
@@ -2457,6 +2457,6 @@
    }
   ],
   "rest": "what the setting does in the application (the most votes that one user may hold on requests at the same time), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census138 2027-01-01: test extra::FamCensusOneHundredThirtyEightFeedbackVoteLimit in dino8-kernel/tests/extra/fam_censusonehundredthirtyeight_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredthirtyeight.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting feedback.vote_limit as a whole number from 1 to 1000, default 10, remainder in open row D8-REVIT-SPLITB-1059"
+  "notes": "P2 census138 2027-01-01: test extra::FamCensusOneHundredThirtyEightFeedbackVoteLimit in dino8-kernel/tests/extra/fam_censusonehundredthirtyeight_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredthirtyeight.py (oracle: a Python model of the setting kinds: switch, word list, whole number, decimal real, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting feedback.vote_limit as a whole number from 1 to 1000, default 10, remainder in open row D8-REVIT-SPLITB-1059"
  }
 ]
