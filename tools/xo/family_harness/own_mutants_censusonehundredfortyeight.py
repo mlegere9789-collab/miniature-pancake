@@ -186,8 +186,9 @@ def main():
     # the overflow guard of the whole-number digit loop (the gate makes no delete-if-guard mutants): claim of every row with a whole-number setting
     whole_rows = [rid for k, ids in key_rows.items() if re.search(r'^\s+(?:ms::)?MkWhole\("%s",' % re.escape(k), lines[idx[k]]) for rid in ids]
     gn = [n for n, l in enumerate(mlines) if "if (v > lim) {" in l]
-    assert len(gn) == 1 and whole_rows, (gn, whole_rows)
-    for name, a, b in (("whole overflow guard neutralised", "if (v > lim) {", "if (false && v > lim) {"),):
+    assert len(gn) == 1, gn
+    # no row of this family has a whole-number setting, so the guard is not claimed and no round is made for it
+    for name, a, b in (("whole overflow guard neutralised", "if (v > lim) {", "if (false && v > lim) {"),) if whole_rows else ():
         new_lines = list(mlines)
         new_lines[gn[0]] = mlines[gn[0]].replace(a, b)
         rounds.append((name, new_lines, {rid: (gn[0] + 1, mlines[gn[0]].strip(), new_lines[gn[0]].strip()) for rid in whole_rows}, MH))
