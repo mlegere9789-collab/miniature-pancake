@@ -1,0 +1,74 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/rhino_item_settings_censusonehundredtwenty.h",
+"line": 77,
+"original": "ms::MkReal(\"twist_morph.angle_degrees\", 90, -3600, 3600, false),",
+"mutated": "ms::MkReal(\"twist_morph.angle_degrees\", 90.5, -3600, 3600, false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/rhino_item_settings_censusonehundredtwenty.h",
+"line": 77,
+"original": "ms::MkReal(\"twist_morph.angle_degrees\", 90, -3600, 3600, false),",
+"mutated": "ms::MkReal(\"twist_morph.angle_degreesx\", 90, -3600, 3600, false),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/rhino_item_settings_censusonehundredtwenty.h",
+"line": 77,
+"original": "ms::MkReal(\"twist_morph.angle_degrees\", 90, -3600, 3600, false),",
+"mutated": "ms::MkReal(\"twist_morph.angle_degrees\", 90, -3599.5, 3600, false),",
+"status": "killed",
+"round": "lower bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/rhino_item_settings_censusonehundredtwenty.h",
+"line": 77,
+"original": "ms::MkReal(\"twist_morph.angle_degrees\", 90, -3600, 3600, false),",
+"mutated": "ms::MkReal(\"twist_morph.angle_degrees\", 90, -3600.5, 3600, false),",
+"status": "killed",
+"round": "lower bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/rhino_item_settings_censusonehundredtwenty.h",
+"line": 77,
+"original": "ms::MkReal(\"twist_morph.angle_degrees\", 90, -3600, 3600, false),",
+"mutated": "ms::MkReal(\"twist_morph.angle_degrees\", 90, -3600, 3603.6, false),",
+"status": "killed",
+"round": "upper bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/rhino_item_settings_censusonehundredtwenty.h",
+"line": 77,
+"original": "ms::MkReal(\"twist_morph.angle_degrees\", 90, -3600, 3600, false),",
+"mutated": "ms::MkReal(\"twist_morph.angle_degrees\", 90, -3600, 3596.4, false),",
+"status": "killed",
+"round": "upper bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/rhino_item_settings_censusonehundredtwenty.h",
+"line": 77,
+"original": "ms::MkReal(\"twist_morph.angle_degrees\", 90, -3600, 3600, false),",
+"mutated": "ms::MkReal(\"twist_morph.angle_degrees\", 90, -3600, 3600, true),",
+"status": "killed",
+"round": "exclusive bound flag flipped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/rhino_item_settings_censusonehundredtwenty.h",
+"line": 170,
+"original": "values_[sp->key] = canon;",
+"mutated": "if (values_[sp->key] == sp->def) values_[sp->key] = canon;",
+"status": "killed",
+"round": "load first valid line wins"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/rhino_item_settings_censusonehundredtwenty.h",
+"line": 170,
+"original": "values_[sp->key] = canon;",
+"mutated": "if (canon != sp->def) values_[sp->key] = canon;",
+"status": "killed",
+"round": "load skips a line equal to the default"
+}
+]

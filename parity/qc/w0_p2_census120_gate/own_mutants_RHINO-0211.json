@@ -1,0 +1,58 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/rhino_item_settings_censusonehundredtwenty.h",
+"line": 65,
+"original": "ms::MkChoice(\"linear_dimension.end_mark\", {\"arrow\", \"tick\", \"dot\", \"none\"}, \"arrow\"),",
+"mutated": "ms::MkChoice(\"linear_dimension.end_mark\", {\"arrow\", \"tick\", \"dot\", \"none\"}, \"tick\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/rhino_item_settings_censusonehundredtwenty.h",
+"line": 65,
+"original": "ms::MkChoice(\"linear_dimension.end_mark\", {\"arrow\", \"tick\", \"dot\", \"none\"}, \"arrow\"),",
+"mutated": "ms::MkChoice(\"linear_dimension.end_markx\", {\"arrow\", \"tick\", \"dot\", \"none\"}, \"arrow\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/rhino_item_settings_censusonehundredtwenty.h",
+"line": 65,
+"original": "ms::MkChoice(\"linear_dimension.end_mark\", {\"arrow\", \"tick\", \"dot\", \"none\"}, \"arrow\"),",
+"mutated": "ms::MkChoice(\"linear_dimension.end_mark\", {\"arrowz\", \"tick\", \"dot\", \"none\"}, \"arrow\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/rhino_item_settings_censusonehundredtwenty.h",
+"line": 65,
+"original": "ms::MkChoice(\"linear_dimension.end_mark\", {\"arrow\", \"tick\", \"dot\", \"none\"}, \"arrow\"),",
+"mutated": "ms::MkChoice(\"linear_dimension.end_mark\", {\"arrow\", \"tick\", \"dot\"}, \"arrow\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/rhino_item_settings_censusonehundredtwenty.h",
+"line": 65,
+"original": "ms::MkChoice(\"linear_dimension.end_mark\", {\"arrow\", \"tick\", \"dot\", \"none\"}, \"arrow\"),",
+"mutated": "ms::MkChoice(\"linear_dimension.end_mark\", {\"arrow\", \"tick\", \"dot\", \"none\", \"zz\"}, \"arrow\"),",
+"status": "killed",
+"round": "word added"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/rhino_item_settings_censusonehundredtwenty.h",
+"line": 170,
+"original": "values_[sp->key] = canon;",
+"mutated": "if (values_[sp->key] == sp->def) values_[sp->key] = canon;",
+"status": "killed",
+"round": "load first valid line wins"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/rhino_item_settings_censusonehundredtwenty.h",
+"line": 170,
+"original": "values_[sp->key] = canon;",
+"mutated": "if (canon != sp->def) values_[sp->key] = canon;",
+"status": "killed",
+"round": "load skips a line equal to the default"
+}
+]
