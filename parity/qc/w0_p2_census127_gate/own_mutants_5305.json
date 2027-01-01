@@ -1,0 +1,18 @@
+[
+ {
+  "file": "dino8-kernel/src/gh_censusonehundredtwentyseven.cpp",
+  "line": 269,
+  "original": "!Pos(ratio, 0.95) || !In(sill, 0.0, wall_h)",
+  "mutated": "!Pos(ratio, 0.951) || !In(sill, 0.0, wall_h)",
+  "status": "killed",
+  "round": "band ratio limit widened"
+ },
+ {
+  "file": "dino8-kernel/src/gh_censusonehundredtwentyseven.cpp",
+  "line": 270,
+  "original": "if (sill + window_h > wall_h) return false;",
+  "mutated": "if (sill + window_h > wall_h + 1e-9) return false;",
+  "status": "killed",
+  "round": "fit slack of 1e-9"
+ }
+]

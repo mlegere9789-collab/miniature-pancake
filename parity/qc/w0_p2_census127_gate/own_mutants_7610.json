@@ -1,0 +1,10 @@
+[
+ {
+  "file": "dino8-kernel/src/gh_censusonehundredtwentyseven.cpp",
+  "line": 195,
+  "original": "!In(x, -100000.0, 100000.0) || !In(y, -100000.0, 100000.0)",
+  "mutated": "!In(x, -100001.0, 100001.0) || !In(y, -100001.0, 100001.0)",
+  "status": "killed",
+  "round": "result offset limit widened by one metre"
+ }
+]

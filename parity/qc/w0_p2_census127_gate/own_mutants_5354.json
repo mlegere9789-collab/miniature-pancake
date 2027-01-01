@@ -1,0 +1,18 @@
+[
+ {
+  "file": "dino8-kernel/src/gh_censusonehundredtwentyseven.cpp",
+  "line": 216,
+  "original": "return {\"sum\", \"max\"};",
+  "mutated": "return {\"sum\", \"max\", \"min\"};",
+  "status": "killed",
+  "round": "extra combination word min declared"
+ },
+ {
+  "file": "dino8-kernel/src/gh_censusonehundredtwentyseven.cpp",
+  "line": 223,
+  "original": "if (mode != \"sum\" && mode != \"max\") return false;",
+  "mutated": "if (mode != \"sum\" && mode != \"max\" && mode != \"min\") return false;",
+  "status": "killed",
+  "round": "combination word min accepted by the flow function"
+ }
+]

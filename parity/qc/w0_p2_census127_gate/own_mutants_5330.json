@@ -1,0 +1,50 @@
+[
+ {
+  "file": "dino8-kernel/src/gh_censusonehundredtwentyseven.cpp",
+  "line": 348,
+  "original": "lux_by_sensor.size() != sensor_area.size()",
+  "mutated": "lux_by_sensor.size() > sensor_area.size()",
+  "status": "killed",
+  "round": "row/area check refuses only more rows"
+ },
+ {
+  "file": "dino8-kernel/src/gh_censusonehundredtwentyseven.cpp",
+  "line": 348,
+  "original": "lux_by_sensor.size() != sensor_area.size()",
+  "mutated": "lux_by_sensor.size() < sensor_area.size()",
+  "status": "killed (address sanitizer abort on the test input: two sensor rows, one area)",
+  "round": "row/area check refuses only more areas"
+ },
+ {
+  "file": "dino8-kernel/src/gh_censusonehundredtwentyseven.cpp",
+  "line": 354,
+  "original": "lux_by_sensor[i].size() != hours",
+  "mutated": "lux_by_sensor[i].size() < hours",
+  "status": "killed",
+  "round": "row length check refuses only shorter rows"
+ },
+ {
+  "file": "dino8-kernel/src/gh_censusonehundredtwentyseven.cpp",
+  "line": 354,
+  "original": "lux_by_sensor[i].size() != hours",
+  "mutated": "lux_by_sensor[i].size() > hours",
+  "status": "killed",
+  "round": "row length check refuses only longer rows"
+ },
+ {
+  "file": "dino8-kernel/src/gh_censusonehundredtwentyseven.cpp",
+  "line": 361,
+  "original": "static_cast<double>(count) >= min_hour_share * static_cast<double>(hours)",
+  "mutated": "static_cast<double>(count) >= min_hour_share * static_cast<double>(hours) - 1e-9",
+  "status": "killed",
+  "round": "share comparison with a downward epsilon"
+ },
+ {
+  "file": "dino8-kernel/src/gh_censusonehundredtwentyseven.cpp",
+  "line": 361,
+  "original": "static_cast<double>(count) >= min_hour_share * static_cast<double>(hours)",
+  "mutated": "static_cast<double>(count) >= min_hour_share * static_cast<double>(hours) + 1e-9",
+  "status": "killed",
+  "round": "share comparison with an upward epsilon"
+ }
+]

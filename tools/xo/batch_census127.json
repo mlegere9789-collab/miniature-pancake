@@ -1,0 +1,608 @@
+{
+ "batch_id": "p2-census127",
+ "branch": "w0-p2-census127",
+ "scope_note": "These credits cover 15 Grasshopper census rows (unit conversion, humidity metrics, wind chill and heat index, day length, true-north bearing, local map coordinates, occupant load, outdoor air, opaque layer stacks, glazing-ratio windows, space area and volume, daylight factor, spatial daylight autonomy, objective conversion, grouped aggregation), each rewritten into a measurable clause set and pinned by tables from independent Python oracles; none claims equality with the reference application output.",
+ "claim_map": {
+  "file": "dino8-kernel/src/gh_censusonehundredtwentyseven.cpp",
+  "note": "Claimed code: every function of gh_censusonehundredtwentyseven.cpp and its helpers (lines 8-423: the anonymous-namespace helpers Fin, In, Pos, the unit table kUnits and FindUnit, the Magnus constants and Saturation, Deg, Rad, Wrap360, the WGS84 constants and LocalRadii, and later Cross, Overlap and SegmentsTouch), gated with every mutant the tool generates (max-per-line 60, max 3000), in three line ranges that together cover the whole implementation, each at the branch tip.",
+  "tests_run": "all 15 tests of the family",
+  "groups": [
+   {
+    "gate": "parity/qc/w0_p2_census127_gate/g1.json",
+    "file": "dino8-kernel/src/gh_censusonehundredtwentyseven.cpp",
+    "lines": "8-143",
+    "what": "UnitNames, ConvertUnit, HumidityFromRh, DewPointFromRh, RhFromDewPoint, WindChillC, HeatIndexC, SunDayFacts and the helpers and tables they use",
+    "excluded": "nothing inside the listed lines",
+    "rows": [
+     "D8-GH-TTTOOLBX-6811",
+     "D8-GH-LADYBUG-5011",
+     "D8-GH-LADYBUG-5049",
+     "D8-GH-LADYBUG-5012",
+     "D8-GH-LADYBUG-5045",
+     "D8-GH-HERON-7610",
+     "D8-GH-HONEYBEE-5353",
+     "D8-GH-HONEYBEE-5354",
+     "D8-GH-HONEYBEE-5396",
+     "D8-GH-HONEYBEE-5305",
+     "D8-GH-VISARQ-8209",
+     "D8-GH-EDDY3D-5544",
+     "D8-GH-HONEYBEE-5330",
+     "D8-GH-WALLACEI-6302",
+     "D8-GH-LADYBUG-5008"
+    ]
+   },
+   {
+    "gate": "parity/qc/w0_p2_census127_gate/g2.json",
+    "file": "dino8-kernel/src/gh_censusonehundredtwentyseven.cpp",
+    "lines": "144-303",
+    "what": "MagneticToTrue, TrueToMagnetic, LocalToLonLat, LonLatToLocal, OccupantLoadOf, OutdoorAirModes, OutdoorAirFlow, MassLayer, LayerStack, WindowCentred, WindowBand and the segment helpers",
+    "excluded": "nothing inside the listed lines",
+    "rows": [
+     "D8-GH-TTTOOLBX-6811",
+     "D8-GH-LADYBUG-5011",
+     "D8-GH-LADYBUG-5049",
+     "D8-GH-LADYBUG-5012",
+     "D8-GH-LADYBUG-5045",
+     "D8-GH-HERON-7610",
+     "D8-GH-HONEYBEE-5353",
+     "D8-GH-HONEYBEE-5354",
+     "D8-GH-HONEYBEE-5396",
+     "D8-GH-HONEYBEE-5305",
+     "D8-GH-VISARQ-8209",
+     "D8-GH-EDDY3D-5544",
+     "D8-GH-HONEYBEE-5330",
+     "D8-GH-WALLACEI-6302",
+     "D8-GH-LADYBUG-5008"
+    ]
+   },
+   {
+    "gate": "parity/qc/w0_p2_census127_gate/g3.json",
+    "file": "dino8-kernel/src/gh_censusonehundredtwentyseven.cpp",
+    "lines": "304-423",
+    "what": "SpaceOf, DaylightFactors, SpatialDaylightAutonomy, ObjectiveWords, ObjectiveToMinimise, AggregateWords, AggregateGroups",
+    "excluded": "nothing inside the listed lines",
+    "rows": [
+     "D8-GH-TTTOOLBX-6811",
+     "D8-GH-LADYBUG-5011",
+     "D8-GH-LADYBUG-5049",
+     "D8-GH-LADYBUG-5012",
+     "D8-GH-LADYBUG-5045",
+     "D8-GH-HERON-7610",
+     "D8-GH-HONEYBEE-5353",
+     "D8-GH-HONEYBEE-5354",
+     "D8-GH-HONEYBEE-5396",
+     "D8-GH-HONEYBEE-5305",
+     "D8-GH-VISARQ-8209",
+     "D8-GH-EDDY3D-5544",
+     "D8-GH-HONEYBEE-5330",
+     "D8-GH-WALLACEI-6302",
+     "D8-GH-LADYBUG-5008"
+    ]
+   }
+  ]
+ },
+ "rows": [
+  {
+   "id": "D8-GH-TTTOOLBX-6811",
+   "tests": [
+    "extra::FamCensusOneHundredTwentySevenUnits"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "declared unit names per category, exactly"
+    },
+    {
+     "id": "c2",
+     "text": "every ordered pair of names of one category converts by the exact rational factors"
+    },
+    {
+     "id": "c3",
+     "text": "same unit keeps the number and a there-and-back conversion restores it"
+    },
+    {
+     "id": "c4",
+     "text": "unknown, mixed-category, padded, differently cased, non-finite and overflowing inputs are refused"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census127_gate/g1.json",
+    "parity/qc/w0_p2_census127_gate/g2.json",
+    "parity/qc/w0_p2_census127_gate/g3.json"
+   ],
+   "own_mutants": 2,
+   "own_killed": 2,
+   "split_rows": [
+    "D8-GH-SPLITB-9461"
+   ]
+  },
+  {
+   "id": "D8-GH-LADYBUG-5011",
+   "tests": [
+    "extra::FamCensusOneHundredTwentySevenHumidity"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "saturation pressure, vapour pressure, humidity ratio and enthalpy over a grid of temperature, humidity and pressure"
+    },
+    {
+     "id": "c2",
+     "text": "dew point from temperature and relative humidity"
+    },
+    {
+     "id": "c3",
+     "text": "relative humidity from dew point, dew point equals the dry bulb at full saturation, round trip"
+    },
+    {
+     "id": "c4",
+     "text": "out-of-range, non-finite and impossible inputs are refused, range edges accepted"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census127_gate/g1.json",
+    "parity/qc/w0_p2_census127_gate/g2.json",
+    "parity/qc/w0_p2_census127_gate/g3.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-GH-SPLITB-9462"
+   ]
+  },
+  {
+   "id": "D8-GH-LADYBUG-5049",
+   "tests": [
+    "extra::FamCensusOneHundredTwentySevenFeelsLike"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "wind chill over a grid of air temperature and wind speed"
+    },
+    {
+     "id": "c2",
+     "text": "wind chill domain edges and refusals"
+    },
+    {
+     "id": "c3",
+     "text": "heat index over a grid of air temperature and humidity"
+    },
+    {
+     "id": "c4",
+     "text": "heat index domain edges and refusals"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census127_gate/g1.json",
+    "parity/qc/w0_p2_census127_gate/g2.json",
+    "parity/qc/w0_p2_census127_gate/g3.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-GH-SPLITB-9463"
+   ]
+  },
+  {
+   "id": "D8-GH-LADYBUG-5012",
+   "tests": [
+    "extra::FamCensusOneHundredTwentySevenDayLength"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "declination, day length, solar sunrise and sunset and noon altitude over a grid of latitude and day"
+    },
+    {
+     "id": "c2",
+     "text": "depression angle widens or narrows the day"
+    },
+    {
+     "id": "c3",
+     "text": "sun up all day and sun down all day states"
+    },
+    {
+     "id": "c4",
+     "text": "noon altitude is 90 minus the distance between latitude and declination"
+    },
+    {
+     "id": "c5",
+     "text": "range edges accepted and out-of-range or non-finite inputs refused"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census127_gate/g1.json",
+    "parity/qc/w0_p2_census127_gate/g2.json",
+    "parity/qc/w0_p2_census127_gate/g3.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-GH-SPLITB-9464"
+   ]
+  },
+  {
+   "id": "D8-GH-LADYBUG-5045",
+   "tests": [
+    "extra::FamCensusOneHundredTwentySevenTrueNorth"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "true bearing is magnetic plus declination wrapped to 0 up to 360"
+    },
+    {
+     "id": "c2",
+     "text": "magnetic bearing is true minus declination wrapped to 0 up to 360"
+    },
+    {
+     "id": "c3",
+     "text": "the two conversions undo each other"
+    },
+    {
+     "id": "c4",
+     "text": "bearings outside 0 up to 360, declinations outside -180 to 180 and non-finite inputs are refused"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census127_gate/g1.json",
+    "parity/qc/w0_p2_census127_gate/g2.json",
+    "parity/qc/w0_p2_census127_gate/g3.json"
+   ],
+   "own_mutants": 1,
+   "own_killed": 1,
+   "split_rows": [
+    "D8-GH-SPLITB-9465"
+   ]
+  },
+  {
+   "id": "D8-GH-HERON-7610",
+   "tests": [
+    "extra::FamCensusOneHundredTwentySevenLocalMap"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "east and north offsets to longitude and latitude"
+    },
+    {
+     "id": "c2",
+     "text": "longitude and latitude to east and north offsets"
+    },
+    {
+     "id": "c3",
+     "text": "the two conversions undo each other"
+    },
+    {
+     "id": "c4",
+     "text": "offsets and anchors outside the limits, results outside the globe and non-finite inputs are refused, limits accepted"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census127_gate/g1.json",
+    "parity/qc/w0_p2_census127_gate/g2.json",
+    "parity/qc/w0_p2_census127_gate/g3.json"
+   ],
+   "own_mutants": 1,
+   "own_killed": 1,
+   "split_rows": [
+    "D8-GH-SPLITB-9466"
+   ]
+  },
+  {
+   "id": "D8-GH-HONEYBEE-5353",
+   "tests": [
+    "extra::FamCensusOneHundredTwentySevenOccupantLoad"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "people and the heat gain split for typical and extreme inputs"
+    },
+    {
+     "id": "c2",
+     "text": "latent and radiant fraction grid"
+    },
+    {
+     "id": "c3",
+     "text": "schedule fraction scales people and gains"
+    },
+    {
+     "id": "c4",
+     "text": "out-of-range and non-finite inputs are refused"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census127_gate/g1.json",
+    "parity/qc/w0_p2_census127_gate/g2.json",
+    "parity/qc/w0_p2_census127_gate/g3.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-GH-SPLITB-9467"
+   ]
+  },
+  {
+   "id": "D8-GH-HONEYBEE-5354",
+   "tests": [
+    "extra::FamCensusOneHundredTwentySevenOutdoorAir"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "declared combination words, exactly"
+    },
+    {
+     "id": "c2",
+     "text": "sum and max of the four terms"
+    },
+    {
+     "id": "c3",
+     "text": "each term alone"
+    },
+    {
+     "id": "c4",
+     "text": "out-of-range and non-finite inputs are refused"
+    },
+    {
+     "id": "c5",
+     "text": "any other combination word, padded or differently cased, is refused"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census127_gate/g1.json",
+    "parity/qc/w0_p2_census127_gate/g2.json",
+    "parity/qc/w0_p2_census127_gate/g3.json"
+   ],
+   "own_mutants": 2,
+   "own_killed": 2,
+   "split_rows": [
+    "D8-GH-SPLITB-9468"
+   ]
+  },
+  {
+   "id": "D8-GH-HONEYBEE-5396",
+   "tests": [
+    "extra::FamCensusOneHundredTwentySevenLayerStack"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "resistance t/k and heat capacity rho c t of a mass layer"
+    },
+    {
+     "id": "c2",
+     "text": "non-positive, too large and non-finite layer numbers are refused"
+    },
+    {
+     "id": "c3",
+     "text": "stack total resistance, U value and total capacity"
+    },
+    {
+     "id": "c4",
+     "text": "empty, ragged, non-positive and non-finite stacks are refused, limits accepted"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census127_gate/g1.json",
+    "parity/qc/w0_p2_census127_gate/g2.json",
+    "parity/qc/w0_p2_census127_gate/g3.json"
+   ],
+   "own_mutants": 2,
+   "own_killed": 2,
+   "split_rows": [
+    "D8-GH-SPLITB-9469"
+   ]
+  },
+  {
+   "id": "D8-GH-HONEYBEE-5305",
+   "tests": [
+    "extra::FamCensusOneHundredTwentySevenGlazingWindow"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "centred window size and position"
+    },
+    {
+     "id": "c2",
+     "text": "area share equals the ratio over a ratio grid"
+    },
+    {
+     "id": "c3",
+     "text": "wall and ratio limits and non-finite inputs are refused"
+    },
+    {
+     "id": "c4",
+     "text": "band window width and position from a given height and sill"
+    },
+    {
+     "id": "c5",
+     "text": "band window that does not fit is refused, fit edges accepted"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census127_gate/g1.json",
+    "parity/qc/w0_p2_census127_gate/g2.json",
+    "parity/qc/w0_p2_census127_gate/g3.json"
+   ],
+   "own_mutants": 2,
+   "own_killed": 2,
+   "split_rows": [
+    "D8-GH-SPLITB-9470"
+   ]
+  },
+  {
+   "id": "D8-GH-VISARQ-8209",
+   "tests": [
+    "extra::FamCensusOneHundredTwentySevenSpaceFacts"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "area, perimeter and volume of simple boundaries"
+    },
+    {
+     "id": "c2",
+     "text": "the result does not depend on the direction or the starting corner"
+    },
+    {
+     "id": "c3",
+     "text": "crossing, touching, repeated, folded, degenerate and non-finite boundaries and bad heights are refused"
+    },
+    {
+     "id": "c4",
+     "text": "coordinate and height limits"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census127_gate/g1.json",
+    "parity/qc/w0_p2_census127_gate/g2.json",
+    "parity/qc/w0_p2_census127_gate/g3.json"
+   ],
+   "own_mutants": 2,
+   "own_killed": 2,
+   "split_rows": [
+    "D8-GH-SPLITB-9471"
+   ]
+  },
+  {
+   "id": "D8-GH-EDDY3D-5544",
+   "tests": [
+    "extra::FamCensusOneHundredTwentySevenDaylightFactor"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "factors, average, minimum, uniformity and fraction meeting the target"
+    },
+    {
+     "id": "c2",
+     "text": "a target grid around the factors, met when the factor is at least the target"
+    },
+    {
+     "id": "c3",
+     "text": "no sensors, dark rooms, out-of-range and non-finite inputs are refused, limits accepted"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census127_gate/g1.json",
+    "parity/qc/w0_p2_census127_gate/g2.json",
+    "parity/qc/w0_p2_census127_gate/g3.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-GH-SPLITB-9472"
+   ]
+  },
+  {
+   "id": "D8-GH-HONEYBEE-5330",
+   "tests": [
+    "extra::FamCensusOneHundredTwentySevenDaylightAutonomy"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "area share of passing sensors"
+    },
+    {
+     "id": "c2",
+     "text": "a sensor passes when hours at or above the target reach the share of hours, edges both sides"
+    },
+    {
+     "id": "c3",
+     "text": "single hour, many hours, zero target and fractional areas"
+    },
+    {
+     "id": "c4",
+     "text": "empty, ragged, out-of-range and non-finite inputs are refused, limits accepted"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census127_gate/g1.json",
+    "parity/qc/w0_p2_census127_gate/g2.json",
+    "parity/qc/w0_p2_census127_gate/g3.json"
+   ],
+   "own_mutants": 6,
+   "own_killed": 6,
+   "split_rows": [
+    "D8-GH-SPLITB-9473"
+   ]
+  },
+  {
+   "id": "D8-GH-WALLACEI-6302",
+   "tests": [
+    "extra::FamCensusOneHundredTwentySevenObjectives"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "declared objective words, exactly"
+    },
+    {
+     "id": "c2",
+     "text": "minimise keeps the value and maximise negates it"
+    },
+    {
+     "id": "c3",
+     "text": "target gives the distance to the target"
+    },
+    {
+     "id": "c4",
+     "text": "any other word, padded or differently cased, and non-finite numbers are refused"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census127_gate/g1.json",
+    "parity/qc/w0_p2_census127_gate/g2.json",
+    "parity/qc/w0_p2_census127_gate/g3.json"
+   ],
+   "own_mutants": 2,
+   "own_killed": 2,
+   "split_rows": [
+    "D8-GH-SPLITB-9474"
+   ]
+  },
+  {
+   "id": "D8-GH-LADYBUG-5008",
+   "tests": [
+    "extra::FamCensusOneHundredTwentySevenAggregation"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "declared aggregation words, exactly"
+    },
+    {
+     "id": "c2",
+     "text": "daily groups of 24 over a year of hourly numbers"
+    },
+    {
+     "id": "c3",
+     "text": "monthly groups of a non-leap year"
+    },
+    {
+     "id": "c4",
+     "text": "custom group sizes and degenerate groups"
+    },
+    {
+     "id": "c5",
+     "text": "sizes that do not cover the values, non-finite values and other words are refused"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census127_gate/g1.json",
+    "parity/qc/w0_p2_census127_gate/g2.json",
+    "parity/qc/w0_p2_census127_gate/g3.json"
+   ],
+   "own_mutants": 2,
+   "own_killed": 2,
+   "split_rows": [
+    "D8-GH-SPLITB-9475"
+   ]
+  }
+ ]
+}
