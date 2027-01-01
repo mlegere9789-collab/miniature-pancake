@@ -4,7 +4,7 @@
  "scope_note": "These credits cover 16 Grasshopper census rows (tolerance comparison, date and time to seconds, number smoothing, complex numbers, cross reference, pattern combine, stepped series, character series, key lookup, text trim, tree clean, tree match, neighbour items, colour from fractions, colour split, colour blend), each rewritten into a measurable clause set and pinned by tables from independent Python oracles; none claims equality with the reference application output.",
  "claim_map": {
   "file": "dino8-kernel/src/gh_censusonehundredten.cpp",
-  "note": "Claimed code: every function of gh_censusonehundredten.cpp and its helpers (lines 10-248, the anonymous-namespace helpers LeapYear, DaysInMonth, DaysFromCivil, Byte, Mix, ValidRgba and the trim set included), gated with every mutant the tool generates for those lines (--max-per-line 100, --max 3000, both above the candidate count, so nothing is sampled out), at the branch tip, seed 303; earlier runs used seeds 101 and 202. Survivors are labelled in censusonehundredten_survivor_labels.json. The header declares the functions and holds no logic.",
+  "note": "Claimed code: every function of gh_censusonehundredten.cpp and its helpers (lines 10-248, the anonymous-namespace helpers LeapYear, DaysInMonth, DaysFromCivil, Byte, Mix, ValidRgba and the trim set included), gated with every mutant the tool generates for those lines (--max-per-line 100, --max 3000, both above the candidate count, so nothing is sampled out), at the branch tip, seed 404; earlier runs used seeds 101, 202 and 303. Survivors are labelled in censusonehundredten_survivor_labels.json. The header declares the functions and holds no logic.",
   "tests_run": "all 16 tests of the family",
   "groups": [
    {
@@ -544,6 +544,10 @@
     {
      "id": "c4",
      "text": "refusals"
+    },
+    {
+     "id": "c5",
+     "text": "general t (not a multiple of 2^-20) away from half bytes"
     }
    ],
    "gate_files": [
