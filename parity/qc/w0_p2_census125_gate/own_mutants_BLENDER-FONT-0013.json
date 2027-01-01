@@ -1,0 +1,58 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_data_settings_censusonehundredtwentyfive.h",
+"line": 59,
+"original": "ms::MkChoice(\"text.style_kind\", {\"regular\", \"bold\", \"italic\", \"underline\", \"small_caps\"}, \"regular\"),",
+"mutated": "ms::MkChoice(\"text.style_kind\", {\"regular\", \"bold\", \"italic\", \"underline\", \"small_caps\"}, \"bold\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_data_settings_censusonehundredtwentyfive.h",
+"line": 59,
+"original": "ms::MkChoice(\"text.style_kind\", {\"regular\", \"bold\", \"italic\", \"underline\", \"small_caps\"}, \"regular\"),",
+"mutated": "ms::MkChoice(\"text.style_kindx\", {\"regular\", \"bold\", \"italic\", \"underline\", \"small_caps\"}, \"regular\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_data_settings_censusonehundredtwentyfive.h",
+"line": 59,
+"original": "ms::MkChoice(\"text.style_kind\", {\"regular\", \"bold\", \"italic\", \"underline\", \"small_caps\"}, \"regular\"),",
+"mutated": "ms::MkChoice(\"text.style_kind\", {\"regularz\", \"bold\", \"italic\", \"underline\", \"small_caps\"}, \"regular\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_data_settings_censusonehundredtwentyfive.h",
+"line": 59,
+"original": "ms::MkChoice(\"text.style_kind\", {\"regular\", \"bold\", \"italic\", \"underline\", \"small_caps\"}, \"regular\"),",
+"mutated": "ms::MkChoice(\"text.style_kind\", {\"regular\", \"bold\", \"italic\", \"underline\"}, \"regular\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_data_settings_censusonehundredtwentyfive.h",
+"line": 59,
+"original": "ms::MkChoice(\"text.style_kind\", {\"regular\", \"bold\", \"italic\", \"underline\", \"small_caps\"}, \"regular\"),",
+"mutated": "ms::MkChoice(\"text.style_kind\", {\"regular\", \"bold\", \"italic\", \"underline\", \"small_caps\", \"zz\"}, \"regular\"),",
+"status": "killed",
+"round": "word added"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_data_settings_censusonehundredtwentyfive.h",
+"line": 149,
+"original": "values_[sp->key] = canon;",
+"mutated": "if (values_[sp->key] == sp->def) values_[sp->key] = canon;",
+"status": "killed",
+"round": "load first valid line wins"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_data_settings_censusonehundredtwentyfive.h",
+"line": 149,
+"original": "values_[sp->key] = canon;",
+"mutated": "if (canon != sp->def) values_[sp->key] = canon;",
+"status": "killed",
+"round": "load skips a line equal to the default"
+}
+]

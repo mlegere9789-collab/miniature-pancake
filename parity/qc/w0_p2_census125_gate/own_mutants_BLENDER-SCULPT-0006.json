@@ -1,0 +1,74 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_data_settings_censusonehundredtwentyfive.h",
+"line": 36,
+"original": "ms::MkReal(\"sculpt.detail_size_pixels\", 10.0, 0.5, 40.0, false),",
+"mutated": "ms::MkReal(\"sculpt.detail_size_pixels\", 10.5, 0.5, 40.0, false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_data_settings_censusonehundredtwentyfive.h",
+"line": 36,
+"original": "ms::MkReal(\"sculpt.detail_size_pixels\", 10.0, 0.5, 40.0, false),",
+"mutated": "ms::MkReal(\"sculpt.detail_size_pixelsx\", 10.0, 0.5, 40.0, false),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_data_settings_censusonehundredtwentyfive.h",
+"line": 36,
+"original": "ms::MkReal(\"sculpt.detail_size_pixels\", 10.0, 0.5, 40.0, false),",
+"mutated": "ms::MkReal(\"sculpt.detail_size_pixels\", 10.0, 0.501, 40.0, false),",
+"status": "killed",
+"round": "lower bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_data_settings_censusonehundredtwentyfive.h",
+"line": 36,
+"original": "ms::MkReal(\"sculpt.detail_size_pixels\", 10.0, 0.5, 40.0, false),",
+"mutated": "ms::MkReal(\"sculpt.detail_size_pixels\", 10.0, 0.499, 40.0, false),",
+"status": "killed",
+"round": "lower bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_data_settings_censusonehundredtwentyfive.h",
+"line": 36,
+"original": "ms::MkReal(\"sculpt.detail_size_pixels\", 10.0, 0.5, 40.0, false),",
+"mutated": "ms::MkReal(\"sculpt.detail_size_pixels\", 10.0, 0.5, 40.04, false),",
+"status": "killed",
+"round": "upper bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_data_settings_censusonehundredtwentyfive.h",
+"line": 36,
+"original": "ms::MkReal(\"sculpt.detail_size_pixels\", 10.0, 0.5, 40.0, false),",
+"mutated": "ms::MkReal(\"sculpt.detail_size_pixels\", 10.0, 0.5, 39.96, false),",
+"status": "killed",
+"round": "upper bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_data_settings_censusonehundredtwentyfive.h",
+"line": 36,
+"original": "ms::MkReal(\"sculpt.detail_size_pixels\", 10.0, 0.5, 40.0, false),",
+"mutated": "ms::MkReal(\"sculpt.detail_size_pixels\", 10.0, 0.5, 40.0, true),",
+"status": "killed",
+"round": "exclusive bound flag flipped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_data_settings_censusonehundredtwentyfive.h",
+"line": 149,
+"original": "values_[sp->key] = canon;",
+"mutated": "if (values_[sp->key] == sp->def) values_[sp->key] = canon;",
+"status": "killed",
+"round": "load first valid line wins"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_data_settings_censusonehundredtwentyfive.h",
+"line": 149,
+"original": "values_[sp->key] = canon;",
+"mutated": "if (canon != sp->def) values_[sp->key] = canon;",
+"status": "killed",
+"round": "load skips a line equal to the default"
+}
+]
