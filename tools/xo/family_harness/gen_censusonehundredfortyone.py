@@ -47,7 +47,7 @@ SPEC = [
     ('D8-AUTOCAD-REQ-0016', 'fonts.embed_mode', 'c', 'used', ('off', 'used', 'all'), 'Font Embedding Mode', 'which fonts a drawing carries with it so that shared drawings look the same everywhere'),
     ('D8-AUTOCAD-REQ-0017', 'installer.shared_downgrade', 'b', False, (), 'Shared Component Downgrade', 'whether an install may replace a shared component by an older version'),
     ('D8-AUTOCAD-UX-0001', 'layout.kept_on_update', 'b', True, (), 'Layout Kept On Update', 'whether the layout a person picked is kept when the program is updated'),
-    ('D8-AUTOCAD-UX-0002', 'commandsearch.find_seconds', 'i', 5, (1, 60), 'Command Search Time', 'the time in seconds within which a newcomer finds a named command'),
+    ('D8-AUTOCAD-UX-0002', 'commandsearch.find_seconds', 'r', 5, (0, 60, False), 'Command Search Time', 'the time in seconds within which a newcomer finds a named command'),
     ('D8-AUTOCAD-UX-0007', 'display.scale_percent_max', 'i', 400, (100, 800), 'Display Scale Ceiling', 'the largest display scale in percent at which the interface stays crisp'),
     ('D8-AUTOCAD-UX-0010', 'workspace.reshape_seconds', 'i', 30, (1, 600), 'Workspace Reshape Time', 'the most seconds a person needs to reshape the interface into a personal workspace'),
     ('D8-AUTOCAD-UX-0011', 'print.preview_first', 'b', True, (), 'Print Preview First', 'whether the print dialog shows the final output before anything is sent'),

@@ -906,8 +906,8 @@
   "split_id": "D8-AUTOCAD-SPLITB-9722",
   "test": "extra::FamCensusOneHundredFortyOneCommandsearchFindSeconds",
   "program": "autocad",
-  "op": "the model setting commandsearch.find_seconds as a whole number from 1 to 60, default 5",
-  "statement": "Dino 8 keeps the Command Search Time setting (the time in seconds within which a newcomer finds a named command) as the model setting commandsearch.find_seconds, a whole number from 1 to 60, default 5: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "op": "the model setting commandsearch.find_seconds as a decimal number from 0 up to 60 (bounds compared to double precision), default 5",
+  "statement": "Dino 8 keeps the Command Search Time setting (the time in seconds within which a newcomer finds a named command) as the model setting commandsearch.find_seconds, a decimal number from 0 up to 60 (bounds compared to double precision), default 5: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
   "corpus": "fam_censusonehundredfortyone_tests.cpp: commandsearch.find_seconds offered the oracle's accepted and refused texts, saved and reloaded, loaded from 22 settings texts, refused while redo entries are pending, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
@@ -940,7 +940,7 @@
    }
   ],
   "rest": "what the setting does in the application (the time in seconds within which a newcomer finds a named command), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census141 2027-01-01: test extra::FamCensusOneHundredFortyOneCommandsearchFindSeconds in dino8-kernel/tests/extra/fam_censusonehundredfortyone_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfortyone.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting commandsearch.find_seconds as a whole number from 1 to 60, default 5, remainder in open row D8-AUTOCAD-SPLITB-9722"
+  "notes": "P2 census141 2027-01-01: test extra::FamCensusOneHundredFortyOneCommandsearchFindSeconds in dino8-kernel/tests/extra/fam_censusonehundredfortyone_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfortyone.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting commandsearch.find_seconds as a decimal number from 0 up to 60 (bounds compared to double precision), default 5, remainder in open row D8-AUTOCAD-SPLITB-9722"
  },
  {
   "id": "D8-AUTOCAD-UX-0007",

@@ -49,7 +49,7 @@ inline std::vector<Spec> BuildRegistry() {
       ms::MkChoice("fonts.embed_mode", {"off", "used", "all"}, "used"),
       ms::MkSwitch("installer.shared_downgrade", false),
       ms::MkSwitch("layout.kept_on_update", true),
-      ms::MkWhole("commandsearch.find_seconds", 5, 1, 60),
+      ms::MkReal("commandsearch.find_seconds", 5.0, 0.0, 60.0, false),
       ms::MkWhole("display.scale_percent_max", 400, 100, 800),
       ms::MkWhole("workspace.reshape_seconds", 30, 1, 600),
       ms::MkSwitch("print.preview_first", true),
