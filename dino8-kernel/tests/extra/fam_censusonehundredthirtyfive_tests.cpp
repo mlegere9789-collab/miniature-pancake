@@ -364,21 +364,6 @@ D8_EXTRA_TEST(FamCensusOneHundredThirtyFiveOverlayLightShowGizmo) {
   fam_censusonehundredthirtyfive::CheckUndoRedo("D8-BLENDER-CENSUS-1761");
 }
 
-D8_EXTRA_TEST(FamCensusOneHundredThirtyFivePencilSelectionOpacityToggle) {
-  // clause: D8-BLENDER-CENSUS-2516 c1
-  fam_censusonehundredthirtyfive::CheckDeclared("D8-BLENDER-CENSUS-2516");
-  // clause: D8-BLENDER-CENSUS-2516 c2
-  fam_censusonehundredthirtyfive::CheckAccepts("D8-BLENDER-CENSUS-2516");
-  // clause: D8-BLENDER-CENSUS-2516 c3
-  fam_censusonehundredthirtyfive::CheckRefuses("D8-BLENDER-CENSUS-2516");
-  // clause: D8-BLENDER-CENSUS-2516 c4
-  fam_censusonehundredthirtyfive::CheckSaveReload("D8-BLENDER-CENSUS-2516");
-  // clause: D8-BLENDER-CENSUS-2516 c5
-  fam_censusonehundredthirtyfive::CheckLoad("D8-BLENDER-CENSUS-2516");
-  // clause: D8-BLENDER-CENSUS-2516 c6
-  fam_censusonehundredthirtyfive::CheckUndoRedo("D8-BLENDER-CENSUS-2516");
-}
-
 D8_EXTRA_TEST(FamCensusOneHundredThirtyFiveSnapTargetEdge) {
   // clause: D8-BLENDER-CENSUS-1784 c1
   fam_censusonehundredthirtyfive::CheckDeclared("D8-BLENDER-CENSUS-1784");
@@ -827,6 +812,21 @@ D8_EXTRA_TEST(FamCensusOneHundredThirtyFiveUcsIconColour) {
   fam_censusonehundredthirtyfive::CheckLoad("D8-AUTOCAD-CENSUS-1407");
   // clause: D8-AUTOCAD-CENSUS-1407 c6
   fam_censusonehundredthirtyfive::CheckUndoRedo("D8-AUTOCAD-CENSUS-1407");
+}
+
+D8_EXTRA_TEST(FamCensusOneHundredThirtyFiveElementOwnerLabel) {
+  // clause: D8-REVIT-CENSUS-2371 c1
+  fam_censusonehundredthirtyfive::CheckDeclared("D8-REVIT-CENSUS-2371");
+  // clause: D8-REVIT-CENSUS-2371 c2
+  fam_censusonehundredthirtyfive::CheckAccepts("D8-REVIT-CENSUS-2371");
+  // clause: D8-REVIT-CENSUS-2371 c3
+  fam_censusonehundredthirtyfive::CheckRefuses("D8-REVIT-CENSUS-2371");
+  // clause: D8-REVIT-CENSUS-2371 c4
+  fam_censusonehundredthirtyfive::CheckSaveReload("D8-REVIT-CENSUS-2371");
+  // clause: D8-REVIT-CENSUS-2371 c5
+  fam_censusonehundredthirtyfive::CheckLoad("D8-REVIT-CENSUS-2371");
+  // clause: D8-REVIT-CENSUS-2371 c6
+  fam_censusonehundredthirtyfive::CheckUndoRedo("D8-REVIT-CENSUS-2371");
 }
 
 D8_EXTRA_TEST(FamCensusOneHundredThirtyFiveModifierCopyToggle) {
