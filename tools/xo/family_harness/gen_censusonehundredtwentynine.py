@@ -567,7 +567,7 @@ def poly_row(rid, key, test, adapter, name, cname, fn, polys, ncorners, word, st
     r = Row(rid, key, test, adapter, name,
             [("c1", "a " + word + " gives " + faces_per + ", each a flat list of corner coordinates in the stated order, with the new corners at the stated means"),
              ("c2", "the areas of the new faces add up to the area of the original polygon for flat and for tilted polygons, and a polygon listed from its next corner gives the faces of that start"),
-             ("c3", "a list of the wrong length, a non-finite coordinate, or two neighbouring corners (the last with the first) at the same place is refused with a message")],
+             ("c3", "a list of the wrong length, a non-finite coordinate, or two neighbouring corners (the last with the first) at the same place is refused with a message, while neighbouring corners that differ in the x, the y or the z coordinate alone are accepted")],
             "TOLERANCE", "coordinates within an absolute 1e-12 (scaled by 1e-13 of the largest coordinate); area sums within a relative 1e-12; messages equal exactly",
             "the mesh types of the reference application (vertex welding, normals, colours, n-gon input, whole-mesh input and boundary handling) and its face and vertex ordering",
             statement)
@@ -589,6 +589,14 @@ def poly_row(rid, key, test, adapter, name, cname, fn, polys, ncorners, word, st
         j = (i + 1) % ncorners
         bad[3 * j:3 * j + 3] = bad[3 * i:3 * i + 3]
         r.add("c3", "corners %d and %d the same" % (i, j), bad, err="neighbouring corners must differ")
+    for axis, an in enumerate("xyz"):
+        for i in range(ncorners):
+            j = (i + 1) % ncorners
+            alone = list(polys[0][1])
+            alone[3 * j:3 * j + 3] = alone[3 * i:3 * i + 3]
+            alone[3 * j + axis] += 2.5
+            faces = fn(alone)
+            r.add("c3", "corners %d and %d differ in %s alone" % (i, j, an), alone, enc(faces), tol=close_tol(alone + [c for f in faces for c in f]))
     return r
 
 
@@ -764,7 +772,7 @@ r = Row("D8-GH-CENSUS-0143", "spring", "SpringFromLine", "AdSpring", "Spring Fro
          ("c3", "a point without 3 finite numbers, a stiffness not above 0 or not finite, a source line of no length or two coincident current points is refused with a message naming the value")],
         "TOLERANCE", "forces and energy within an absolute 1e-12 (relative 1e-13 of the largest); messages equal exactly",
         "the reference application's solver loop and unit conversions, the component's own ports (line lists, rest-length factors) and its particle indexing",
-        "Dino 8 provides Spring From Line (Kangaroo2) as the closed-form Hooke law of one spring: the rest length L0 is the length of the source line a0-a1 (above 0), the current points are q0 and q1 at distance L (above 0) and the stiffness is k (above 0); the force on q0 is k(L-L0) times the unit vector from q0 to q1, the force on q1 is its negative, and the stored energy is k(L-L0)^2/2; a point without three finite coordinates, a non-positive or non-finite stiffness, a source line of zero length or coincident current points is refused with a message naming the value and the result is left unchanged.")
+        "Dino 8 provides Spring From Line (Kangaroo2) as the closed-form linear spring law of one spring: the rest length L0 is the length of the source line a0-a1 (above 0), the current points are q0 and q1 at distance L (above 0) and the stiffness is k (above 0); the force on q0 is k(L-L0) times the unit vector from q0 to q1, the force on q1 is its negative, and the stored energy is k(L-L0)^2/2; a point without three finite coordinates, a non-positive or non-finite stiffness, a source line of zero length or coincident current points is refused with a message naming the value and the result is left unchanged.")
 for a0, a1, q0, q1, k in [([0.0, 0.0, 0.0], [1.0, 0.0, 0.0], [0.0, 0.0, 0.0], [3.0, 0.0, 0.0], 2.0), ([0.0, 0.0, 0.0], [3.0, 4.0, 0.0], [1.0, 1.0, 1.0], [1.0, 1.0, 8.0], 0.5),
                           ([1.0, 2.0, 3.0], [1.0, 2.0, 13.0], [-1.0, -1.0, -1.0], [2.0, 3.0, 11.0], 10.0), ([0.0, 0.0, 0.0], [10.0, 0.0, 0.0], [0.0, 0.0, 0.0], [1.0, 1.0, 1.0], 3.0),
                           ([5.0, 5.0, 5.0], [5.0, 6.0, 5.0], [0.0, 0.0, 0.0], [0.0, 0.0, 1e-3], 1e3)]:

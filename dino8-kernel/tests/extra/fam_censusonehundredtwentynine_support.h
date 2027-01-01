@@ -155,6 +155,22 @@ inline Vec TakePoint(const Vec& in, std::size_t& pos) {
   return p;
 }
 
+// Result structs and face lists are handed to the function pre-filled with a sentinel; after a refusal the adapter leaves the one-number sentinel
+// result alone only when every field of the real result object is still the sentinel, otherwise it reports the changed fields plus two extra
+// numbers so that the runner's unchanged-on-refusal check fails.
+inline void Report(const std::string& e, Vec& out, const Vec& fields, const Vec& prefill) {
+  if (e.empty()) {
+    out = fields;
+    return;
+  }
+  if (fields != prefill) {
+    out = fields;
+    out.push_back(SentinelValue());
+    out.push_back(SentinelValue());
+  }
+}
+inline k::Faces PrefilledFaces() { return k::Faces{Vec{SentinelValue()}}; }
+
 inline std::string AdPeriod(const Vec& in, Vec& out) {
   k::PeriodSpec p;
   if (in.size() > 0) p.startMonth = I(in[0]);
@@ -164,9 +180,9 @@ inline std::string AdPeriod(const Vec& in, Vec& out) {
   if (in.size() > 4) p.endDay = I(in[4]);
   if (in.size() > 5) p.endHour = I(in[5]);
   if (in.size() > 6) p.timestep = I(in[6]);
-  long steps = 0;
+  long steps = -777;
   const std::string e = k::AnalysisPeriodSteps(p, steps);
-  if (e.empty()) out = {static_cast<double>(steps)};
+  Report(e, out, {static_cast<double>(steps)}, {-777.0});
   return e;
 }
 inline std::string AdChoices(const Vec&, Vec& out) {
@@ -176,33 +192,38 @@ inline std::string AdChoices(const Vec&, Vec& out) {
 }
 inline std::string AdJulian(const Vec& in, Vec& out) {
   k::Date d;
+  d.year = d.month = d.day = -777;
   const std::string e = k::JulianToGregorian(I(in[0]), I(in[1]), I(in[2]), d);
-  if (e.empty()) out = {static_cast<double>(d.year), static_cast<double>(d.month), static_cast<double>(d.day)};
+  Report(e, out, {static_cast<double>(d.year), static_cast<double>(d.month), static_cast<double>(d.day)}, {-777.0, -777.0, -777.0});
   return e;
 }
 inline std::string AdElastic(const Vec& in, Vec& out) {
   k::Elastic r;
+  r.shear = r.bulk = r.lame = SentinelValue();
   const std::string e = k::ElasticConstants(in[0], in[1], r);
-  if (e.empty()) out = {r.shear, r.bulk, r.lame};
+  Report(e, out, {r.shear, r.bulk, r.lame}, {SentinelValue(), SentinelValue(), SentinelValue()});
   return e;
 }
 inline std::string AdLayer(const Vec& in, Vec& out) {
   k::Layer r;
+  r.resistance = r.massPerArea = r.heatCapacityPerArea = SentinelValue();
   const std::string e = k::OpaqueLayer(in[0], in[1], in[2], in[3], r);
-  if (e.empty()) out = {r.resistance, r.massPerArea, r.heatCapacityPerArea};
+  Report(e, out, {r.resistance, r.massPerArea, r.heatCapacityPerArea}, {SentinelValue(), SentinelValue(), SentinelValue()});
   return e;
 }
 inline std::string AdAssembly(const Vec& in, Vec& out) {
   k::Assembly r;
+  r.totalResistance = r.transmittance = SentinelValue();
   const double inside = in[0], outside = in[1];
   const std::string e = k::OpaqueAssembly(Tail(in, 2), std::isnan(inside) ? nullptr : &inside, std::isnan(outside) ? nullptr : &outside, r);
-  if (e.empty()) out = {r.totalResistance, r.transmittance};
+  Report(e, out, {r.totalResistance, r.transmittance}, {SentinelValue(), SentinelValue()});
   return e;
 }
 inline std::string AdThermal(const Vec& in, Vec& out) {
   k::Thermal r;
+  r.strain = r.force = SentinelValue();
   const std::string e = k::TemperatureLoad(in[0], in[1], in[2], in[3], r);
-  if (e.empty()) out = {r.strain, r.force};
+  Report(e, out, {r.strain, r.force}, {SentinelValue(), SentinelValue()});
   return e;
 }
 inline std::string AdGrid(const Vec& in, Vec& out) { return k::PointGrid(I(in[0]), I(in[1]), in[2], in[3], in[4], out); }
@@ -210,41 +231,48 @@ inline std::string AdLegend(const Vec& in, Vec& out) { return k::LegendBreaks(in
 inline std::string AdAverage(const Vec& in, Vec& out) { return k::AverageBlocks(Tail(in, 1), I(in[0]), out); }
 
 inline std::string Faced(const std::string& e, const k::Faces& faces, Vec& out) {
-  if (e.empty()) out = Flatten(faces);
+  const bool untouched = faces.size() == 1 && faces[0].size() == 1 && faces[0][0] == SentinelValue();
+  if (e.empty() || !untouched) {
+    out = Flatten(faces);
+    if (!e.empty()) {
+      out.push_back(SentinelValue());
+      out.push_back(SentinelValue());
+    }
+  }
   return e;
 }
 inline std::string AdSplitTri(const Vec& in, Vec& out) {
-  k::Faces f;
+  k::Faces f = PrefilledFaces();
   const std::string e = k::SplitTriangle(in, f);
   return Faced(e, f, out);
 }
 inline std::string AdSplitQuad(const Vec& in, Vec& out) {
-  k::Faces f;
+  k::Faces f = PrefilledFaces();
   const std::string e = k::SplitQuad(in, f);
   return Faced(e, f, out);
 }
 inline std::string AdMidEdge(const Vec& in, Vec& out) {
-  k::Faces f;
+  k::Faces f = PrefilledFaces();
   const std::string e = k::MidEdgeTriangle(in, f);
   return Faced(e, f, out);
 }
 inline std::string AdQuadPanels(const Vec& in, Vec& out) {
-  k::Faces f;
+  k::Faces f = PrefilledFaces();
   const std::string e = k::QuadPanels(in[0], in[1], I(in[2]), I(in[3]), f);
   return Faced(e, f, out);
 }
 inline std::string AdTriPanels(const Vec& in, Vec& out) {
-  k::Faces f;
+  k::Faces f = PrefilledFaces();
   const std::string e = k::TrianglePanels(in[0], in[1], I(in[2]), I(in[3]), f);
   return Faced(e, f, out);
 }
 inline std::string AdDiamondPanels(const Vec& in, Vec& out) {
-  k::Faces f;
+  k::Faces f = PrefilledFaces();
   const std::string e = k::DiamondPanels(in[0], in[1], I(in[2]), I(in[3]), f);
   return Faced(e, f, out);
 }
 inline std::string AdStaggeredPanels(const Vec& in, Vec& out) {
-  k::Faces f;
+  k::Faces f = PrefilledFaces();
   const std::string e = k::StaggeredPanels(in[0], in[1], I(in[2]), I(in[3]), f);
   return Faced(e, f, out);
 }
