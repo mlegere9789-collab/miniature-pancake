@@ -1,5 +1,5 @@
 {
- "note": "Survivors of the mutgate2 runs at the branch tip (seed 8613). Every survivor is either provably equivalent (proof given), outside what the rows claim (reason given), or an out-of-range loop bound that is undefined behaviour and was killed in a sanitizer run (AddressSanitizer, abort = kill). Nothing is excluded from the gated ranges; counts per label are taken from the gate files.",
+ "note": "Survivors of the mutgate2 runs at the branch tip (seed 8621). Every survivor is either provably equivalent (proof given), outside what the rows claim (reason given), or an out-of-range loop bound that is undefined behaviour and was killed in a sanitizer run (AddressSanitizer, abort = kill). Nothing is excluded from the gated ranges; counts per label are taken from the gate files.",
  "gate_groups": {
   "shared": {
    "tried": 66,
@@ -7,7 +7,7 @@
    "survived": 0,
    "compile_failed": 4,
    "kill_rate": 1.0,
-   "seed": "8613"
+   "seed": "8621"
   },
   "layerstore": {
    "tried": 300,
@@ -15,7 +15,7 @@
    "survived": 11,
    "compile_failed": 43,
    "kill_rate": 0.9572,
-   "seed": "8613"
+   "seed": "8621"
   },
   "layouts": {
    "tried": 171,
@@ -23,7 +23,7 @@
    "survived": 9,
    "compile_failed": 19,
    "kill_rate": 0.9408,
-   "seed": "8613"
+   "seed": "8621"
   },
   "paperviewports": {
    "tried": 305,
@@ -31,7 +31,7 @@
    "survived": 11,
    "compile_failed": 26,
    "kill_rate": 0.9606,
-   "seed": "8613"
+   "seed": "8621"
   },
   "helpers": {
    "tried": 42,
@@ -39,7 +39,7 @@
    "survived": 4,
    "compile_failed": 0,
    "kill_rate": 0.9048,
-   "seed": "8613"
+   "seed": "8621"
   },
   "canon": {
    "tried": 161,
@@ -47,7 +47,7 @@
    "survived": 4,
    "compile_failed": 12,
    "kill_rate": 0.9732,
-   "seed": "8613"
+   "seed": "8621"
   }
  },
  "sanitizer_runs": [
@@ -68,7 +68,7 @@
    "file": "model_settings_table.h",
    "line": 38,
    "mutants": 2,
-   "reason": "At a == b the index is the size of the string (the first loop starts with b = size), and s[size()] is the terminating zero character, which is neither a blank nor a tab, so the loop ends at the same place."
+   "reason": "The loop stops one place early only on the last character: if that character is a blank or tab the second loop (trailing blanks) removes it, and if it is not, the original loop stops there too, so the trimmed text is the same."
   },
   {
    "file": "model_settings_table.h",
@@ -138,127 +138,127 @@
   },
   {
    "file": "plot_layout_model_censuseightysix.h",
-   "line": 275,
+   "line": 276,
    "mutants": 1,
    "reason": "The initial value of this local is always overwritten before any read: every path that reads it first calls a function that assigns it (a path on which that function fails returns before the read), so no input can observe the initial value."
   },
   {
    "file": "plot_layout_model_censuseightysix.h",
-   "line": 278,
+   "line": 279,
    "mutants": 1,
    "reason": "The initial value of this local is always overwritten before any read: every path that reads it first calls a function that assigns it (a path on which that function fails returns before the read), so no input can observe the initial value."
   },
   {
    "file": "plot_layout_model_censuseightysix.h",
-   "line": 281,
+   "line": 282,
    "mutants": 2,
    "reason": "Lowering the lowest accepted viewport number of the O line to 0 or -1 changes nothing: the next test needs the number to be in the set of viewports, and that set only ever holds numbers of 1 or more (AddViewport and the V lines use the lowest bound 1)."
   },
   {
    "file": "plot_layout_model_censuseightysix.h",
-   "line": 361,
+   "line": 362,
    "mutants": 1,
    "reason": "The initial value of this local is always overwritten before any read: every path that reads it first calls a function that assigns it (a path on which that function fails returns before the read), so no input can observe the initial value."
   },
   {
    "file": "plot_layout_model_censuseightysix.h",
-   "line": 374,
+   "line": 375,
    "mutants": 1,
    "reason": "The initial value of this local is always overwritten before any read: every path that reads it first calls a function that assigns it (a path on which that function fails returns before the read), so no input can observe the initial value."
   },
   {
    "file": "plot_layout_model_censuseightysix.h",
-   "line": 380,
+   "line": 381,
    "mutants": 1,
    "reason": "The branch before it (n.current == at) already handled equality, so in the else-branch n.current >= at and n.current > at are the same condition."
   },
   {
    "file": "plot_layout_model_censuseightysix.h",
-   "line": 387,
+   "line": 388,
    "mutants": 1,
    "reason": "The initial value of this local is always overwritten before any read: every path that reads it first calls a function that assigns it (a path on which that function fails returns before the read), so no input can observe the initial value."
-  },
-  {
-   "file": "plot_layout_model_censuseightysix.h",
-   "line": 401,
-   "mutants": 2,
-   "reason": "Equality c == at was taken by the branch before it, so in this else-branch c >= at and c > at are the same condition."
   },
   {
    "file": "plot_layout_model_censuseightysix.h",
    "line": 402,
    "mutants": 2,
-   "reason": "Equality c == at was taken by the branch before it, so in this else-branch c <= at and c < at are the same condition."
+   "reason": "When at == to the range (at, to] is empty, so requiring at < to or at <= to selects the same layouts."
   },
   {
    "file": "plot_layout_model_censuseightysix.h",
-   "line": 410,
+   "line": 403,
+   "mutants": 2,
+   "reason": "When at == to the range [to, at) is empty, so at > to and at >= to select the same layouts."
+  },
+  {
+   "file": "plot_layout_model_censuseightysix.h",
+   "line": 411,
    "mutants": 1,
    "reason": "The initial value of this local is always overwritten before any read: every path that reads it first calls a function that assigns it (a path on which that function fails returns before the read), so no input can observe the initial value."
   },
   {
    "file": "plot_layout_model_censuseightysix.h",
-   "line": 554,
+   "line": 555,
    "mutants": 1,
    "reason": "return {} for a pointer result value-initialises the pointer, which is a null pointer: the same value as nullptr."
   },
   {
    "file": "plot_layout_model_censuseightysix.h",
-   "line": 559,
+   "line": 560,
    "mutants": 1,
    "reason": "The initial value of this local is always overwritten before any read: every path that reads it first calls a function that assigns it (a path on which that function fails returns before the read), so no input can observe the initial value."
   },
   {
    "file": "plot_layout_model_censuseightysix.h",
-   "line": 581,
+   "line": 582,
    "mutants": 1,
    "reason": "The initial value of this local is always overwritten before any read: every path that reads it first calls a function that assigns it (a path on which that function fails returns before the read), so no input can observe the initial value."
   },
   {
    "file": "plot_layout_model_censuseightysix.h",
-   "line": 590,
+   "line": 591,
    "mutants": 1,
    "reason": "The initial value of this local is always overwritten before any read: every path that reads it first calls a function that assigns it (a path on which that function fails returns before the read), so no input can observe the initial value."
   },
   {
    "file": "plot_layout_model_censuseightysix.h",
-   "line": 594,
+   "line": 595,
    "mutants": 1,
    "reason": "The initial value of this local is always overwritten before any read: every path that reads it first calls a function that assigns it (a path on which that function fails returns before the read), so no input can observe the initial value."
   },
   {
    "file": "plot_layout_model_censuseightysix.h",
-   "line": 604,
+   "line": 605,
    "mutants": 1,
    "reason": "The initial value of this local is always overwritten before any read: every path that reads it first calls a function that assigns it (a path on which that function fails returns before the read), so no input can observe the initial value."
   },
   {
    "file": "plot_layout_model_censuseightysix.h",
-   "line": 618,
+   "line": 619,
    "mutants": 1,
    "reason": "The initial value of this local is always overwritten before any read: every path that reads it first calls a function that assigns it (a path on which that function fails returns before the read), so no input can observe the initial value."
   },
   {
    "file": "plot_layout_model_censuseightysix.h",
-   "line": 628,
+   "line": 629,
    "mutants": 1,
    "reason": "The initial value of this local is always overwritten before any read: every path that reads it first calls a function that assigns it (a path on which that function fails returns before the read), so no input can observe the initial value."
   },
   {
    "file": "plot_layout_model_censuseightysix.h",
-   "line": 632,
+   "line": 633,
    "mutants": 1,
    "reason": "The initial value of this local is always overwritten before any read: every path that reads it first calls a function that assigns it (a path on which that function fails returns before the read), so no input can observe the initial value."
   },
   {
    "file": "plot_layout_model_censuseightysix.h",
-   "line": 641,
+   "line": 642,
    "mutants": 1,
    "reason": "The initial value of this local is always overwritten before any read: every path that reads it first calls a function that assigns it (a path on which that function fails returns before the read), so no input can observe the initial value."
   },
   {
    "file": "plot_layout_model_censuseightysix.h",
-   "line": 693,
+   "line": 694,
    "mutants": 1,
    "reason": "The initial value of this local is always overwritten before any read: every path that reads it first calls a function that assigns it (a path on which that function fails returns before the read), so no input can observe the initial value."
   }
