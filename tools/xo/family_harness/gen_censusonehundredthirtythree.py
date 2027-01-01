@@ -226,6 +226,14 @@ def offers(spec):
         span = max(abs(lo), abs(hi), 1.0)
         for v in (lo, hi, mid, lo + 0.001 * span, hi - 0.001 * span, lo - 0.001 * span, hi + 0.001 * span, lo - 1e-9 * span, hi + 1e-9 * span, lo + 1e-9 * span, hi - 1e-9 * span, lo - 1e-3, lo - 1e-6, hi + 1e-3, hi + 1e-6):
             cands += [repr(v)]
+        # neighbours at double precision: the bound itself and the next double inside it are accepted, the next double outside it is refused
+        # (kills a comparison that has a small absolute slack); an exclusive lower bound also takes a tiny positive value
+        for v in (math.nextafter(hi, math.inf), math.nextafter(lo, -math.inf), math.nextafter(hi, -math.inf), math.nextafter(lo, math.inf)):
+            cands.append(repr(v))
+        if excl:
+            cands += ["1e-300", "5e-324", "1e-12", "1e-13"]
+        else:
+            cands += ["%r" % (lo + 0.0), "%r" % (hi + 0.0)]
         # more than ten significant digits: canonical real text is a ten digit rounding (kills a wider precision), 11 digits just above the limit
         eh = int(math.floor(math.log10(hi))) if hi > 0 else 0  # exponents just below the top of the range, so long inputs are accepted for ranges far from 1
         for e in sorted({-2, -1, 0, 1, 2, 4, 5, eh - 1, eh - 2}):
