@@ -1,0 +1,197 @@
+{
+ "note": "Survivors of the mutgate2 runs at the branch tip (seed 5302). Every survivor is either provably equivalent (proof given), outside what the rows claim (reason given), or an out-of-range loop bound that is undefined behaviour and was killed in a sanitizer run (AddressSanitizer, abort = kill). Nothing is excluded from the gated ranges; counts per label are taken from the gate files.",
+ "gate_groups": {
+  "family": {
+   "tried": 1174,
+   "killed": 1091,
+   "survived": 28,
+   "compile_failed": 55,
+   "kill_rate": 0.975,
+   "seed": "5302"
+  }
+ },
+ "sanitizer_runs": [
+  {
+   "file": "dino8-kernel/src/calc_censusonehundredfiftythree.cpp",
+   "line": 138,
+   "original": "  for (std::size_t t = 0; t < nt; ++t) {",
+   "mutated": "  for (std::size_t t = 0; t <= nt; ++t) {",
+   "operator": "relational",
+   "status": "killed (sanitizer or library assertion abort)",
+   "abort": "ok: D8-ARCHICAD-CENSUS-0458 [size 9007199254740992] the /usr/include/c++/13/bits/stl_vector.h:1147: std::vector<_Tp, _Alloc>::const_reference std::vector<_Tp, _Alloc>::operator[](size_type) const [with _Tp = double; _Alloc = std::allocator<double>; const_reference = const double&; size_type = long u",
+   "group": "family",
+   "method": "the mutated file compiled with -fsanitize=address and linked with the family tests; the out-of-range read is inside an uninstrumented library call, so the run adds -D_GLIBCXX_ASSERTIONS and the vector index check aborts"
+  },
+  {
+   "file": "dino8-kernel/src/calc_censusonehundredfiftythree.cpp",
+   "line": 187,
+   "original": "std::string ColorRed(const Vec& in, Vec& out) { return Channel(in, out, 16); }",
+   "mutated": "std::string ColorRed(const Vec& in, Vec& out) { return Channel(in, out, -16); }",
+   "operator": "unary-minus",
+   "status": "killed (sanitizer or library assertion abort)",
+   "abort": "ok: D8-R/tmp/claude-0/s/459424957204/scratchpad/l2asan/mutated_src.cpp:87:33: runtime error: shift exponent -16 is negative",
+   "group": "family",
+   "method": "the mutated file compiled with -fsanitize=address and linked with the family tests; the out-of-range read is inside an uninstrumented library call, so the run adds -D_GLIBCXX_ASSERTIONS and the vector index check aborts"
+  }
+ ],
+ "equivalent": [
+  {
+   "file": "calc_censusonehundredfiftythree.cpp",
+   "line": 33,
+   "mutants": 1,
+   "reason": "the mutant changes 'return \"\";' into 'return {}'; for std::string the value {} is the empty string, the same value as \"\", so the function behaves identically"
+  },
+  {
+   "file": "calc_censusonehundredfiftythree.cpp",
+   "line": 39,
+   "mutants": 1,
+   "reason": "the mutant changes 'return \"\";' into 'return {}'; for std::string the value {} is the empty string, the same value as \"\", so the function behaves identically"
+  },
+  {
+   "file": "calc_censusonehundredfiftythree.cpp",
+   "line": 45,
+   "mutants": 1,
+   "reason": "the mutant changes 'return \"\";' into 'return {}'; for std::string the value {} is the empty string, the same value as \"\", so the function behaves identically"
+  },
+  {
+   "file": "calc_censusonehundredfiftythree.cpp",
+   "line": 57,
+   "mutants": 1,
+   "reason": "the mutant changes 'return \"\";' into 'return {}'; for std::string the value {} is the empty string, the same value as \"\", so the function behaves identically"
+  },
+  {
+   "file": "calc_censusonehundredfiftythree.cpp",
+   "line": 68,
+   "mutants": 1,
+   "reason": "the mutant changes 'return \"\";' into 'return {}'; for std::string the value {} is the empty string, the same value as \"\", so the function behaves identically"
+  },
+  {
+   "file": "calc_censusonehundredfiftythree.cpp",
+   "line": 75,
+   "mutants": 1,
+   "reason": "the mutant changes 'return \"\";' into 'return {}'; for std::string the value {} is the empty string, the same value as \"\", so the function behaves identically"
+  },
+  {
+   "file": "calc_censusonehundredfiftythree.cpp",
+   "line": 88,
+   "mutants": 1,
+   "reason": "the mutant changes 'return \"\";' into 'return {}'; for std::string the value {} is the empty string, the same value as \"\", so the function behaves identically"
+  },
+  {
+   "file": "calc_censusonehundredfiftythree.cpp",
+   "line": 109,
+   "mutants": 1,
+   "reason": "the mutant starts the finite check of the vertex coordinates at index 1 instead of 2; index 1 is the triangle count, which the call before it (Whole) has already shown to be a finite whole number, so the check on it can never fail and the result is the same"
+  },
+  {
+   "file": "calc_censusonehundredfiftythree.cpp",
+   "line": 127,
+   "mutants": 1,
+   "reason": "the mutant changes 'return \"\";' into 'return {}'; for std::string the value {} is the empty string, the same value as \"\", so the function behaves identically"
+  },
+  {
+   "file": "calc_censusonehundredfiftythree.cpp",
+   "line": 167,
+   "mutants": 1,
+   "reason": "the mutant changes 'return \"\";' into 'return {}'; for std::string the value {} is the empty string, the same value as \"\", so the function behaves identically"
+  },
+  {
+   "file": "calc_censusonehundredfiftythree.cpp",
+   "line": 198,
+   "mutants": 1,
+   "reason": "the mutant changes 'return \"\";' into 'return {}'; for std::string the value {} is the empty string, the same value as \"\", so the function behaves identically"
+  },
+  {
+   "file": "calc_censusonehundredfiftythree.cpp",
+   "line": 209,
+   "mutants": 1,
+   "reason": "the mutant changes 'return \"\";' into 'return {}'; for std::string the value {} is the empty string, the same value as \"\", so the function behaves identically"
+  },
+  {
+   "file": "calc_censusonehundredfiftythree.cpp",
+   "line": 217,
+   "mutants": 1,
+   "reason": "the mutant changes 'return \"\";' into 'return {}'; for std::string the value {} is the empty string, the same value as \"\", so the function behaves identically"
+  },
+  {
+   "file": "calc_censusonehundredfiftythree.cpp",
+   "line": 246,
+   "mutants": 1,
+   "reason": "the mutant changes 'return \"\";' into 'return {}'; for std::string the value {} is the empty string, the same value as \"\", so the function behaves identically"
+  },
+  {
+   "file": "calc_censusonehundredfiftythree.cpp",
+   "line": 254,
+   "mutants": 1,
+   "reason": "the mutant changes 'return \"\";' into 'return {}'; for std::string the value {} is the empty string, the same value as \"\", so the function behaves identically"
+  },
+  {
+   "file": "calc_censusonehundredfiftythree.cpp",
+   "line": 264,
+   "mutants": 1,
+   "reason": "the mutant changes 'return \"\";' into 'return {}'; for std::string the value {} is the empty string, the same value as \"\", so the function behaves identically"
+  },
+  {
+   "file": "calc_censusonehundredfiftythree.cpp",
+   "line": 274,
+   "mutants": 1,
+   "reason": "with a segment of zero length the mutant divides 0 by 0, which is NaN under IEEE arithmetic (no trap, no undefined behaviour); std::max(0.0, NaN) returns its first argument 0.0 and std::min(1.0, 0.0) is 0.0, so t is 0, the same value as the guard gives"
+  },
+  {
+   "file": "calc_censusonehundredfiftythree.cpp",
+   "line": 276,
+   "mutants": 1,
+   "reason": "the mutant changes 'return \"\";' into 'return {}'; for std::string the value {} is the empty string, the same value as \"\", so the function behaves identically"
+  },
+  {
+   "file": "calc_censusonehundredfiftythree.cpp",
+   "line": 286,
+   "mutants": 1,
+   "reason": "the mutant changes 'return \"\";' into 'return {}'; for std::string the value {} is the empty string, the same value as \"\", so the function behaves identically"
+  },
+  {
+   "file": "calc_censusonehundredfiftythree.cpp",
+   "line": 313,
+   "mutants": 1,
+   "reason": "the mutant changes 'return \"\";' into 'return {}'; for std::string the value {} is the empty string, the same value as \"\", so the function behaves identically"
+  },
+  {
+   "file": "calc_censusonehundredfiftythree.cpp",
+   "line": 322,
+   "mutants": 1,
+   "reason": "the mutant changes 'return \"\";' into 'return {}'; for std::string the value {} is the empty string, the same value as \"\", so the function behaves identically"
+  },
+  {
+   "file": "calc_censusonehundredfiftythree.cpp",
+   "line": 330,
+   "mutants": 1,
+   "reason": "the mutant changes 'return \"\";' into 'return {}'; for std::string the value {} is the empty string, the same value as \"\", so the function behaves identically"
+  },
+  {
+   "file": "calc_censusonehundredfiftythree.cpp",
+   "line": 335,
+   "mutants": 1,
+   "reason": "the mutant changes 'return \"\";' into 'return {}'; for std::string the value {} is the empty string, the same value as \"\", so the function behaves identically"
+  },
+  {
+   "file": "calc_censusonehundredfiftythree.cpp",
+   "line": 342,
+   "mutants": 1,
+   "reason": "the mutant changes 'return \"\";' into 'return {}'; for std::string the value {} is the empty string, the same value as \"\", so the function behaves identically"
+  },
+  {
+   "file": "calc_censusonehundredfiftythree.cpp",
+   "line": 351,
+   "mutants": 1,
+   "reason": "the mutant changes 'from >= size' to 'from > size'; for from equal to the size std::string::substr(size, n) is legal and returns the empty string, the same value as the std::string() the original returns"
+  },
+  {
+   "file": "calc_censusonehundredfiftythree.cpp",
+   "line": 352,
+   "mutants": 1,
+   "reason": "the mutant changes 'return \"\";' into 'return {}'; for std::string the value {} is the empty string, the same value as \"\", so the function behaves identically"
+  }
+ ],
+ "outside_claim": [],
+ "not_pinned": []
+}

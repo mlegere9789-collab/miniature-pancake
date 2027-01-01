@@ -1,0 +1,158 @@
+[
+ {
+  "file": "calc_censusonehundredfiftythree.cpp",
+  "line": 33,
+  "kind": "equivalent",
+  "reason": "the mutant changes 'return \"\";' into 'return {}'; for std::string the value {} is the empty string, the same value as \"\", so the function behaves identically"
+ },
+ {
+  "file": "calc_censusonehundredfiftythree.cpp",
+  "line": 39,
+  "kind": "equivalent",
+  "reason": "the mutant changes 'return \"\";' into 'return {}'; for std::string the value {} is the empty string, the same value as \"\", so the function behaves identically"
+ },
+ {
+  "file": "calc_censusonehundredfiftythree.cpp",
+  "line": 45,
+  "kind": "equivalent",
+  "reason": "the mutant changes 'return \"\";' into 'return {}'; for std::string the value {} is the empty string, the same value as \"\", so the function behaves identically"
+ },
+ {
+  "file": "calc_censusonehundredfiftythree.cpp",
+  "line": 57,
+  "kind": "equivalent",
+  "reason": "the mutant changes 'return \"\";' into 'return {}'; for std::string the value {} is the empty string, the same value as \"\", so the function behaves identically"
+ },
+ {
+  "file": "calc_censusonehundredfiftythree.cpp",
+  "line": 68,
+  "kind": "equivalent",
+  "reason": "the mutant changes 'return \"\";' into 'return {}'; for std::string the value {} is the empty string, the same value as \"\", so the function behaves identically"
+ },
+ {
+  "file": "calc_censusonehundredfiftythree.cpp",
+  "line": 75,
+  "kind": "equivalent",
+  "reason": "the mutant changes 'return \"\";' into 'return {}'; for std::string the value {} is the empty string, the same value as \"\", so the function behaves identically"
+ },
+ {
+  "file": "calc_censusonehundredfiftythree.cpp",
+  "line": 88,
+  "kind": "equivalent",
+  "reason": "the mutant changes 'return \"\";' into 'return {}'; for std::string the value {} is the empty string, the same value as \"\", so the function behaves identically"
+ },
+ {
+  "file": "calc_censusonehundredfiftythree.cpp",
+  "line": 109,
+  "kind": "equivalent",
+  "reason": "the mutant starts the finite check of the vertex coordinates at index 1 instead of 2; index 1 is the triangle count, which the call before it (Whole) has already shown to be a finite whole number, so the check on it can never fail and the result is the same"
+ },
+ {
+  "file": "calc_censusonehundredfiftythree.cpp",
+  "line": 127,
+  "kind": "equivalent",
+  "reason": "the mutant changes 'return \"\";' into 'return {}'; for std::string the value {} is the empty string, the same value as \"\", so the function behaves identically"
+ },
+ {
+  "file": "calc_censusonehundredfiftythree.cpp",
+  "line": 167,
+  "kind": "equivalent",
+  "reason": "the mutant changes 'return \"\";' into 'return {}'; for std::string the value {} is the empty string, the same value as \"\", so the function behaves identically"
+ },
+ {
+  "file": "calc_censusonehundredfiftythree.cpp",
+  "line": 198,
+  "kind": "equivalent",
+  "reason": "the mutant changes 'return \"\";' into 'return {}'; for std::string the value {} is the empty string, the same value as \"\", so the function behaves identically"
+ },
+ {
+  "file": "calc_censusonehundredfiftythree.cpp",
+  "line": 209,
+  "kind": "equivalent",
+  "reason": "the mutant changes 'return \"\";' into 'return {}'; for std::string the value {} is the empty string, the same value as \"\", so the function behaves identically"
+ },
+ {
+  "file": "calc_censusonehundredfiftythree.cpp",
+  "line": 217,
+  "kind": "equivalent",
+  "reason": "the mutant changes 'return \"\";' into 'return {}'; for std::string the value {} is the empty string, the same value as \"\", so the function behaves identically"
+ },
+ {
+  "file": "calc_censusonehundredfiftythree.cpp",
+  "line": 246,
+  "kind": "equivalent",
+  "reason": "the mutant changes 'return \"\";' into 'return {}'; for std::string the value {} is the empty string, the same value as \"\", so the function behaves identically"
+ },
+ {
+  "file": "calc_censusonehundredfiftythree.cpp",
+  "line": 254,
+  "kind": "equivalent",
+  "reason": "the mutant changes 'return \"\";' into 'return {}'; for std::string the value {} is the empty string, the same value as \"\", so the function behaves identically"
+ },
+ {
+  "file": "calc_censusonehundredfiftythree.cpp",
+  "line": 264,
+  "kind": "equivalent",
+  "reason": "the mutant changes 'return \"\";' into 'return {}'; for std::string the value {} is the empty string, the same value as \"\", so the function behaves identically"
+ },
+ {
+  "file": "calc_censusonehundredfiftythree.cpp",
+  "line": 274,
+  "kind": "equivalent",
+  "reason": "with a segment of zero length the mutant divides 0 by 0, which is NaN under IEEE arithmetic (no trap, no undefined behaviour); std::max(0.0, NaN) returns its first argument 0.0 and std::min(1.0, 0.0) is 0.0, so t is 0, the same value as the guard gives"
+ },
+ {
+  "file": "calc_censusonehundredfiftythree.cpp",
+  "line": 276,
+  "kind": "equivalent",
+  "reason": "the mutant changes 'return \"\";' into 'return {}'; for std::string the value {} is the empty string, the same value as \"\", so the function behaves identically"
+ },
+ {
+  "file": "calc_censusonehundredfiftythree.cpp",
+  "line": 286,
+  "kind": "equivalent",
+  "reason": "the mutant changes 'return \"\";' into 'return {}'; for std::string the value {} is the empty string, the same value as \"\", so the function behaves identically"
+ },
+ {
+  "file": "calc_censusonehundredfiftythree.cpp",
+  "line": 313,
+  "kind": "equivalent",
+  "reason": "the mutant changes 'return \"\";' into 'return {}'; for std::string the value {} is the empty string, the same value as \"\", so the function behaves identically"
+ },
+ {
+  "file": "calc_censusonehundredfiftythree.cpp",
+  "line": 322,
+  "kind": "equivalent",
+  "reason": "the mutant changes 'return \"\";' into 'return {}'; for std::string the value {} is the empty string, the same value as \"\", so the function behaves identically"
+ },
+ {
+  "file": "calc_censusonehundredfiftythree.cpp",
+  "line": 330,
+  "kind": "equivalent",
+  "reason": "the mutant changes 'return \"\";' into 'return {}'; for std::string the value {} is the empty string, the same value as \"\", so the function behaves identically"
+ },
+ {
+  "file": "calc_censusonehundredfiftythree.cpp",
+  "line": 335,
+  "kind": "equivalent",
+  "reason": "the mutant changes 'return \"\";' into 'return {}'; for std::string the value {} is the empty string, the same value as \"\", so the function behaves identically"
+ },
+ {
+  "file": "calc_censusonehundredfiftythree.cpp",
+  "line": 342,
+  "kind": "equivalent",
+  "reason": "the mutant changes 'return \"\";' into 'return {}'; for std::string the value {} is the empty string, the same value as \"\", so the function behaves identically"
+ },
+ {
+  "file": "calc_censusonehundredfiftythree.cpp",
+  "line": 351,
+  "kind": "equivalent",
+  "reason": "the mutant changes 'from >= size' to 'from > size'; for from equal to the size std::string::substr(size, n) is legal and returns the empty string, the same value as the std::string() the original returns"
+ },
+ {
+  "file": "calc_censusonehundredfiftythree.cpp",
+  "line": 352,
+  "kind": "equivalent",
+  "reason": "the mutant changes 'return \"\";' into 'return {}'; for std::string the value {} is the empty string, the same value as \"\", so the function behaves identically"
+ }
+]

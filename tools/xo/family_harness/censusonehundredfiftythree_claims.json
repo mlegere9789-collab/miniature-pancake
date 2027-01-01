@@ -1,12 +1,12 @@
 {
  "file": "dino8-kernel/src/calc_censusonehundredfiftythree.cpp",
- "note": "Claimed code: every function of calc_censusonehundredfiftythree.cpp (lines 1-365, the whole file; the header declares the functions and holds no logic), gated with every mutant the tool generates (--max-per-line 100, --max 3000, above the candidate count, so nothing is sampled out), at the branch tip. Survivors are labelled in censusonehundredfiftythree_survivor_labels.json.",
+ "note": "Claimed code: every function of calc_censusonehundredfiftythree.cpp (lines 1-355, the whole file; the header declares the functions and holds no logic), gated with every mutant the tool generates (--max-per-line 100, --max 3000, above the candidate count, so nothing is sampled out), at the branch tip. Survivors are labelled in censusonehundredfiftythree_survivor_labels.json.",
  "tests_run": "all 27 tests of the family",
  "groups": [
   {
    "gate": "parity/qc/w0_p2_census153_gate/family.json",
    "file": "dino8-kernel/src/calc_censusonehundredfiftythree.cpp",
-   "lines": "1-365",
+   "lines": "1-355",
    "what": "axis vectors, vector subtraction, world planes, bounding box corners, colour channels, lightness, saturation, components and range sampling, closed-mesh volume and centroid, point to segment distance, polyline closure and equal division, point equality, rounding, the three text functions and all shared helpers (number text, counts, finite and whole-number checks, colour parsing, mesh checking, integration)",
    "excluded": "nothing inside the file",
    "rows": [

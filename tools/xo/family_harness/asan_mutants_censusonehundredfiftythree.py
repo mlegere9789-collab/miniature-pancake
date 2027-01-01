@@ -31,7 +31,7 @@ def main():
     orig = open(os.path.join(wt, SRC)).read().split("\n")
     recs = []
     for s in g["survivors"]:
-        if s["line"] not in lines_wanted or s["operator"] not in ("relational", "literal-int", "loop-bound"):
+        if s["line"] not in lines_wanted or s["operator"] not in ("relational", "literal-int", "loop-bound", "unary-minus"):
             continue
         mut = list(orig)
         assert mut[s["line"] - 1].strip() == s["original"].strip(), (s["line"], s["original"])

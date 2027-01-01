@@ -1,0 +1,790 @@
+{
+ "batch_id": "p2-census153",
+ "branch": "w0-p2-census153",
+ "scope_note": "These credits cover 27 census rows (Dynamo-style vector axes and subtraction, world planes, bounding box corners, colour channels, lightness, saturation and range sampling, closed-mesh volume and centroid, point to segment distance, polyline closure and equal division, point equality within a tolerance, and the GDL-style rounding and text functions), each rewritten into a measurable clause set of this model's own definition and pinned by tables from independent Python oracles; none claims equality with the reference application output.",
+ "claim_map": {
+  "file": "dino8-kernel/src/calc_censusonehundredfiftythree.cpp",
+  "note": "Claimed code: every function of calc_censusonehundredfiftythree.cpp (lines 1-355, the whole file; the header declares the functions and holds no logic), gated with every mutant the tool generates (--max-per-line 100, --max 3000, above the candidate count, so nothing is sampled out), at the branch tip. Survivors are labelled in censusonehundredfiftythree_survivor_labels.json.",
+  "tests_run": "all 27 tests of the family",
+  "groups": [
+   {
+    "gate": "parity/qc/w0_p2_census153_gate/family.json",
+    "file": "dino8-kernel/src/calc_censusonehundredfiftythree.cpp",
+    "lines": "1-355",
+    "what": "axis vectors, vector subtraction, world planes, bounding box corners, colour channels, lightness, saturation, components and range sampling, closed-mesh volume and centroid, point to segment distance, polyline closure and equal division, point equality, rounding, the three text functions and all shared helpers (number text, counts, finite and whole-number checks, colour parsing, mesh checking, integration)",
+    "excluded": "nothing inside the file",
+    "rows": [
+     "D8-REVIT-CENSUS-1668",
+     "D8-REVIT-CENSUS-1669",
+     "D8-REVIT-CENSUS-1670",
+     "D8-REVIT-CENSUS-1672",
+     "D8-REVIT-CENSUS-1685",
+     "D8-REVIT-CENSUS-1686",
+     "D8-REVIT-CENSUS-1687",
+     "D8-REVIT-CENSUS-1696",
+     "D8-REVIT-CENSUS-1697",
+     "D8-REVIT-CENSUS-1724",
+     "D8-REVIT-CENSUS-1725",
+     "D8-REVIT-CENSUS-1726",
+     "D8-REVIT-CENSUS-1727",
+     "D8-REVIT-CENSUS-1728",
+     "D8-REVIT-CENSUS-1729",
+     "D8-REVIT-CENSUS-1731",
+     "D8-REVIT-CENSUS-1733",
+     "D8-REVIT-CENSUS-1635",
+     "D8-REVIT-CENSUS-1636",
+     "D8-REVIT-CENSUS-1658",
+     "D8-REVIT-CENSUS-1604",
+     "D8-REVIT-CENSUS-1610",
+     "D8-REVIT-CENSUS-1663",
+     "D8-ARCHICAD-CENSUS-0458",
+     "D8-ARCHICAD-CENSUS-0453",
+     "D8-ARCHICAD-CENSUS-0454",
+     "D8-ARCHICAD-CENSUS-0455"
+    ]
+   }
+  ]
+ },
+ "rows": [
+  {
+   "id": "D8-REVIT-CENSUS-1668",
+   "tests": [
+    "extra::FamCensusOneHundredFiftyThreeVectorXAxis"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the result is the three numbers of the unit vector along the world x axis, one 1 and two 0"
+    },
+    {
+     "id": "c2",
+     "text": "the function takes no input: any input number, finite or not, is refused with a message that names how many numbers were given, and a pre-filled result is left unchanged"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census153_gate/family.json"
+   ],
+   "own_mutants": 9,
+   "own_killed": 9,
+   "split_rows": [
+    "D8-REVIT-SPLITB-0704"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-1669",
+   "tests": [
+    "extra::FamCensusOneHundredFiftyThreeVectorYAxis"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the result is the three numbers of the unit vector along the world y axis, one 1 and two 0"
+    },
+    {
+     "id": "c2",
+     "text": "the function takes no input: any input number, finite or not, is refused with a message that names how many numbers were given, and a pre-filled result is left unchanged"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census153_gate/family.json"
+   ],
+   "own_mutants": 9,
+   "own_killed": 9,
+   "split_rows": [
+    "D8-REVIT-SPLITB-0705"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-1670",
+   "tests": [
+    "extra::FamCensusOneHundredFiftyThreeVectorZAxis"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the result is the three numbers of the unit vector along the world z axis, one 1 and two 0"
+    },
+    {
+     "id": "c2",
+     "text": "the function takes no input: any input number, finite or not, is refused with a message that names how many numbers were given, and a pre-filled result is left unchanged"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census153_gate/family.json"
+   ],
+   "own_mutants": 9,
+   "own_killed": 9,
+   "split_rows": [
+    "D8-REVIT-SPLITB-0706"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-1672",
+   "tests": [
+    "extra::FamCensusOneHundredFiftyThreeVectorSubtract"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the result is the first vector minus the second, component by component"
+    },
+    {
+     "id": "c2",
+     "text": "the order matters (a-b is the negative of b-a), subtracting a vector from itself gives zeros and subtracting zeros changes nothing"
+    },
+    {
+     "id": "c3",
+     "text": "other than six numbers, or any number not finite, is refused with a message naming the count or the first offending number"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census153_gate/family.json"
+   ],
+   "own_mutants": 11,
+   "own_killed": 11,
+   "split_rows": [
+    "D8-REVIT-SPLITB-0707"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-1685",
+   "tests": [
+    "extra::FamCensusOneHundredFiftyThreeWorldPlaneXY"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "with no input the result is the twelve numbers origin (0,0,0), x axis [1.0, 0.0, 0.0], y axis [0.0, 1.0, 0.0], normal [0.0, 0.0, 1.0]"
+    },
+    {
+     "id": "c2",
+     "text": "an origin of three numbers moves the plane: the origin is the given point and the axes and normal do not change"
+    },
+    {
+     "id": "c3",
+     "text": "an input of any other count than 0 or 3, or an origin with a number that is not finite, is refused with a message naming the count or the offending number"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census153_gate/family.json"
+   ],
+   "own_mutants": 11,
+   "own_killed": 11,
+   "split_rows": [
+    "D8-REVIT-SPLITB-0708"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-1686",
+   "tests": [
+    "extra::FamCensusOneHundredFiftyThreeWorldPlaneXZ"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "with no input the result is the twelve numbers origin (0,0,0), x axis [1.0, 0.0, 0.0], y axis [0.0, 0.0, 1.0], normal [0.0, -1.0, 0.0]"
+    },
+    {
+     "id": "c2",
+     "text": "an origin of three numbers moves the plane: the origin is the given point and the axes and normal do not change"
+    },
+    {
+     "id": "c3",
+     "text": "an input of any other count than 0 or 3, or an origin with a number that is not finite, is refused with a message naming the count or the offending number"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census153_gate/family.json"
+   ],
+   "own_mutants": 11,
+   "own_killed": 11,
+   "split_rows": [
+    "D8-REVIT-SPLITB-0709"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-1687",
+   "tests": [
+    "extra::FamCensusOneHundredFiftyThreeWorldPlaneYZ"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "with no input the result is the twelve numbers origin (0,0,0), x axis [0.0, 1.0, 0.0], y axis [0.0, 0.0, 1.0], normal [1.0, 0.0, 0.0]"
+    },
+    {
+     "id": "c2",
+     "text": "an origin of three numbers moves the plane: the origin is the given point and the axes and normal do not change"
+    },
+    {
+     "id": "c3",
+     "text": "an input of any other count than 0 or 3, or an origin with a number that is not finite, is refused with a message naming the count or the offending number"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census153_gate/family.json"
+   ],
+   "own_mutants": 11,
+   "own_killed": 11,
+   "split_rows": [
+    "D8-REVIT-SPLITB-0710"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-1696",
+   "tests": [
+    "extra::FamCensusOneHundredFiftyThreeBoxMinPoint"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the result is the lowest corner of the axis-aligned box of the points: for each of x, y and z the smallest value over all points"
+    },
+    {
+     "id": "c2",
+     "text": "a single point is its own box, and the result does not depend on the order of the points or on which point supplies each coordinate"
+    },
+    {
+     "id": "c3",
+     "text": "a list of no numbers, a length that is not a multiple of 3, or a number that is not finite is refused with a message naming the count or the number"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census153_gate/family.json"
+   ],
+   "own_mutants": 12,
+   "own_killed": 12,
+   "split_rows": [
+    "D8-REVIT-SPLITB-0711"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-1697",
+   "tests": [
+    "extra::FamCensusOneHundredFiftyThreeBoxMaxPoint"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the result is the highest corner of the axis-aligned box of the points: for each of x, y and z the largest value over all points"
+    },
+    {
+     "id": "c2",
+     "text": "a single point is its own box, and the result does not depend on the order of the points or on which point supplies each coordinate"
+    },
+    {
+     "id": "c3",
+     "text": "a list of no numbers, a length that is not a multiple of 3, or a number that is not finite is refused with a message naming the count or the number"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census153_gate/family.json"
+   ],
+   "own_mutants": 12,
+   "own_killed": 12,
+   "split_rows": [
+    "D8-REVIT-SPLITB-0712"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-1724",
+   "tests": [
+    "extra::FamCensusOneHundredFiftyThreeColorAlpha"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "a colour is one whole number from 0 to 4294967295 whose four bytes from the top are alpha, red, green and blue, and the result is its alpha (the top byte) byte as a number from 0 to 255"
+    },
+    {
+     "id": "c2",
+     "text": "the bytes 0 and 255 in that place, the other bytes being any value, and the smallest and largest colour give the exact byte, so no other byte leaks into the result"
+    },
+    {
+     "id": "c3",
+     "text": "a number that is not whole, not finite, below 0 or above 4294967295 (including values that would wrap around in 32 or 64 bits) is refused with a message naming the value, and a count other than one number is refused; the result is left unchanged"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census153_gate/family.json"
+   ],
+   "own_mutants": 16,
+   "own_killed": 16,
+   "split_rows": [
+    "D8-REVIT-SPLITB-0713"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-1725",
+   "tests": [
+    "extra::FamCensusOneHundredFiftyThreeColorRed"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "a colour is one whole number from 0 to 4294967295 whose four bytes from the top are alpha, red, green and blue, and the result is its red (the second byte) byte as a number from 0 to 255"
+    },
+    {
+     "id": "c2",
+     "text": "the bytes 0 and 255 in that place, the other bytes being any value, and the smallest and largest colour give the exact byte, so no other byte leaks into the result"
+    },
+    {
+     "id": "c3",
+     "text": "a number that is not whole, not finite, below 0 or above 4294967295 (including values that would wrap around in 32 or 64 bits) is refused with a message naming the value, and a count other than one number is refused; the result is left unchanged"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census153_gate/family.json"
+   ],
+   "own_mutants": 16,
+   "own_killed": 16,
+   "split_rows": [
+    "D8-REVIT-SPLITB-0714"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-1726",
+   "tests": [
+    "extra::FamCensusOneHundredFiftyThreeColorGreen"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "a colour is one whole number from 0 to 4294967295 whose four bytes from the top are alpha, red, green and blue, and the result is its green (the third byte) byte as a number from 0 to 255"
+    },
+    {
+     "id": "c2",
+     "text": "the bytes 0 and 255 in that place, the other bytes being any value, and the smallest and largest colour give the exact byte, so no other byte leaks into the result"
+    },
+    {
+     "id": "c3",
+     "text": "a number that is not whole, not finite, below 0 or above 4294967295 (including values that would wrap around in 32 or 64 bits) is refused with a message naming the value, and a count other than one number is refused; the result is left unchanged"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census153_gate/family.json"
+   ],
+   "own_mutants": 16,
+   "own_killed": 16,
+   "split_rows": [
+    "D8-REVIT-SPLITB-0715"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-1727",
+   "tests": [
+    "extra::FamCensusOneHundredFiftyThreeColorBlue"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "a colour is one whole number from 0 to 4294967295 whose four bytes from the top are alpha, red, green and blue, and the result is its blue (the lowest byte) byte as a number from 0 to 255"
+    },
+    {
+     "id": "c2",
+     "text": "the bytes 0 and 255 in that place, the other bytes being any value, and the smallest and largest colour give the exact byte, so no other byte leaks into the result"
+    },
+    {
+     "id": "c3",
+     "text": "a number that is not whole, not finite, below 0 or above 4294967295 (including values that would wrap around in 32 or 64 bits) is refused with a message naming the value, and a count other than one number is refused; the result is left unchanged"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census153_gate/family.json"
+   ],
+   "own_mutants": 16,
+   "own_killed": 16,
+   "split_rows": [
+    "D8-REVIT-SPLITB-0716"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-1728",
+   "tests": [
+    "extra::FamCensusOneHundredFiftyThreeColorBrightness"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the result is the lightness, (largest channel + smallest channel) / 2 over 255 (the HSL lightness, 0 for black and 1 for white), for the red, green and blue bytes of the colour and ignoring alpha"
+    },
+    {
+     "id": "c2",
+     "text": "alpha does not change the result, greys, black and white, pure primaries and the smallest step between two channels give the exact value"
+    },
+    {
+     "id": "c3",
+     "text": "a number that is not whole, not finite, below 0 or above 4294967295 (including wrap-around values) is refused with a message naming the value, and a count other than one number is refused; the result is left unchanged"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census153_gate/family.json"
+   ],
+   "own_mutants": 16,
+   "own_killed": 16,
+   "split_rows": [
+    "D8-REVIT-SPLITB-0717"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-1729",
+   "tests": [
+    "extra::FamCensusOneHundredFiftyThreeColorSaturation"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the result is the HSL saturation: 0 for a grey, otherwise (largest - smallest) over 255 - |largest + smallest - 255|, for the red, green and blue bytes of the colour and ignoring alpha"
+    },
+    {
+     "id": "c2",
+     "text": "alpha does not change the result, greys, black and white, pure primaries and the smallest step between two channels give the exact value"
+    },
+    {
+     "id": "c3",
+     "text": "a number that is not whole, not finite, below 0 or above 4294967295 (including wrap-around values) is refused with a message naming the value, and a count other than one number is refused; the result is left unchanged"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census153_gate/family.json"
+   ],
+   "own_mutants": 16,
+   "own_killed": 16,
+   "split_rows": [
+    "D8-REVIT-SPLITB-0718"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-1731",
+   "tests": [
+    "extra::FamCensusOneHundredFiftyThreeColorComponents"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the result is the four numbers alpha, red, green, blue, each a byte 0 to 255, in that order"
+    },
+    {
+     "id": "c2",
+     "text": "the four numbers rebuilt as alpha*2^24 + red*2^16 + green*2^8 + blue give the colour back, including the smallest and largest colour"
+    },
+    {
+     "id": "c3",
+     "text": "a number that is not whole, not finite, below 0 or above 4294967295 (including wrap-around values) is refused with a message naming the value, and a count other than one number is refused; the result is left unchanged"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census153_gate/family.json"
+   ],
+   "own_mutants": 16,
+   "own_killed": 16,
+   "split_rows": [
+    "D8-REVIT-SPLITB-0719"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-1733",
+   "tests": [
+    "extra::FamCensusOneHundredFiftyThreeColorRangeAtParameter"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "between two stops every channel (alpha, red, green, blue) is the straight-line blend of the two stop channels at the fraction (t - p0) / (p1 - p0), rounded to the nearest whole number with halves upward, and the result is one colour number"
+    },
+    {
+     "id": "c2",
+     "text": "at a stop parameter the result is exactly that stop's colour, a parameter below the first stop or above the last gives the first or last colour, and with more than two stops the blend uses the pair of stops that encloses the parameter"
+    },
+    {
+     "id": "c3",
+     "text": "a stop count that is not whole or outside 2 to 32, a number count that does not fit the stops, a parameter not finite, stop parameters outside 0 to 1 or not strictly increasing, or a stop colour that is not a whole number 0 to 4294967295 is refused with a message naming the value; the result is left unchanged"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census153_gate/family.json"
+   ],
+   "own_mutants": 41,
+   "own_killed": 41,
+   "split_rows": [
+    "D8-REVIT-SPLITB-0720"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-1635",
+   "tests": [
+    "extra::FamCensusOneHundredFiftyThreeSolidVolume"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "for a closed triangle mesh the result is the sum over all triangles of the determinant of its three vertices divided by 6, taken as an absolute value: the volume of the solid"
+    },
+    {
+     "id": "c2",
+     "text": "the result does not depend on the orientation (outward or inward), on the position of the solid or on the order of the triangles, and a closed mesh that encloses no space gives 0"
+    },
+    {
+     "id": "c3",
+     "text": "a vertex count outside 4 to 10000 or a triangle count outside 4 to 20000 or not a whole number (including wrap-around values), a length that does not fit the counts, a coordinate not finite, a vertex index that is not a whole number inside the list, a triangle using a vertex twice, or triangles that do not form a closed, consistently oriented surface (an edge without its opposite edge or an edge used twice in one direction) is refused with a message naming the value or the edge; the result is left unchanged"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census153_gate/family.json"
+   ],
+   "own_mutants": 44,
+   "own_killed": 44,
+   "split_rows": [
+    "D8-REVIT-SPLITB-0721"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-1636",
+   "tests": [
+    "extra::FamCensusOneHundredFiftyThreeSolidCentroid"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "for a closed triangle mesh the result is the volume-weighted centre: the sum over triangles of (determinant / 6) times the mean of the tetrahedron corners (origin and the three vertices) divided by the signed volume"
+    },
+    {
+     "id": "c2",
+     "text": "the result does not depend on orientation (outward or inward) or triangle order, moves with the solid when it is moved, and equals the box centre for a box"
+    },
+    {
+     "id": "c3",
+     "text": "every refusal of the volume function (counts, lengths, coordinates, indices, repeated vertices, open or inconsistently oriented surfaces) is refused here with the same message, and a closed mesh that encloses no space is refused with the message 'the solid has no volume'; the result is left unchanged"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census153_gate/family.json"
+   ],
+   "own_mutants": 46,
+   "own_killed": 46,
+   "split_rows": [
+    "D8-REVIT-SPLITB-0722"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-1658",
+   "tests": [
+    "extra::FamCensusOneHundredFiftyThreeGeometryDistance"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the result is the shortest distance from the point to the segment: to the foot of the perpendicular when it falls inside the segment, otherwise to the nearer end"
+    },
+    {
+     "id": "c2",
+     "text": "a point on the segment gives 0, a point beyond either end gives the distance to that end, a segment of zero length is a point, and swapping the two ends changes nothing"
+    },
+    {
+     "id": "c3",
+     "text": "other than nine numbers, or a number not finite, is refused with a message naming the count or the number"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census153_gate/family.json"
+   ],
+   "own_mutants": 11,
+   "own_killed": 11,
+   "split_rows": [
+    "D8-REVIT-SPLITB-0723"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-1604",
+   "tests": [
+    "extra::FamCensusOneHundredFiftyThreeCurveIsClosed"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "a polyline of at least three points whose last point lies within 1e-9 of its first (distance at most 1e-9) is closed and gives 1, otherwise it gives 0"
+    },
+    {
+     "id": "c2",
+     "text": "both sides of the limit: a gap of exactly 1e-9 is closed, a gap just above it is open; a two-point polyline is never closed, even when both points coincide; the gap is the distance in all three directions"
+    },
+    {
+     "id": "c3",
+     "text": "a list of fewer than two points or a length that is not a multiple of 3, or a number that is not finite, is refused with a message naming the count or the number"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census153_gate/family.json"
+   ],
+   "own_mutants": 14,
+   "own_killed": 14,
+   "split_rows": [
+    "D8-REVIT-SPLITB-0724"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-1610",
+   "tests": [
+    "extra::FamCensusOneHundredFiftyThreeCurveDivideEqually"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the result is k+1 points (first number k, 1 to 1000, then the polyline) at equal distances measured along the polyline from its start, the first being the start point and the last the end point"
+    },
+    {
+     "id": "c2",
+     "text": "a point that falls on a corner of the polyline is that corner, one part gives just the two end points, and a polyline with repeated points is treated as its distinct path"
+    },
+    {
+     "id": "c3",
+     "text": "a part count that is not a whole number, outside 1 to 1000 (including wrap-around values), a polyline of fewer than two points or a length that is not a multiple of 3, a number that is not finite, or a polyline of no length is refused with a message naming the value or the count"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census153_gate/family.json"
+   ],
+   "own_mutants": 27,
+   "own_killed": 27,
+   "split_rows": [
+    "D8-REVIT-SPLITB-0725"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-1663",
+   "tests": [
+    "extra::FamCensusOneHundredFiftyThreeGeometryAlmostEqual"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "for two points and a tolerance the result is 1 when the straight-line distance between the points is at most the tolerance and 0 otherwise"
+    },
+    {
+     "id": "c2",
+     "text": "both sides of the limit: a distance exactly equal to the tolerance gives 1, the next larger distance gives 0, a tolerance of 0 accepts only identical points, and the order of the points does not matter"
+    },
+    {
+     "id": "c3",
+     "text": "other than seven numbers, a point number not finite, or a tolerance below 0 or not finite is refused with a message naming the count or the number"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census153_gate/family.json"
+   ],
+   "own_mutants": 15,
+   "own_killed": 15,
+   "split_rows": [
+    "D8-REVIT-SPLITB-0726"
+   ]
+  },
+  {
+   "id": "D8-ARCHICAD-CENSUS-0458",
+   "tests": [
+    "extra::FamCensusOneHundredFiftyThreeRoundInt"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the result is the whole number nearest to the argument, and a fraction of exactly one half rounds away from zero (2.5 gives 3 and -2.5 gives -3)"
+    },
+    {
+     "id": "c2",
+     "text": "values just below and just above one half (0.49999999999999994 and 0.5000000000000001) round down and up, whole numbers are unchanged, and the limits of 9007199254740991 in size are accepted"
+    },
+    {
+     "id": "c3",
+     "text": "other than one number, a number not finite, or a number larger than 9007199254740991 in size is refused with a message naming the count or the number"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census153_gate/family.json"
+   ],
+   "own_mutants": 15,
+   "own_killed": 15,
+   "split_rows": [
+    "D8-ARCHICAD-SPLITB-0727"
+   ]
+  },
+  {
+   "id": "D8-ARCHICAD-CENSUS-0453",
+   "tests": [
+    "extra::FamCensusOneHundredFiftyThreeStrLen"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the result is the number of bytes of the text (UTF-8 bytes, so a letter with an accent counts 2 and a character of three bytes counts 3), 0 for the empty text"
+    },
+    {
+     "id": "c2",
+     "text": "blanks, tabs, line breaks, control characters and no-break spaces all count as bytes, and the length is the same for a text padded with blanks on either side plus their count"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census153_gate/family.json"
+   ],
+   "own_mutants": 7,
+   "own_killed": 7,
+   "split_rows": [
+    "D8-ARCHICAD-SPLITB-0728"
+   ]
+  },
+  {
+   "id": "D8-ARCHICAD-CENSUS-0454",
+   "tests": [
+    "extra::FamCensusOneHundredFiftyThreeStrStr"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the result is the position, counting from 1, of the first place where the text to find occurs inside the text, and 0 when it does not occur"
+    },
+    {
+     "id": "c2",
+     "text": "the match is by bytes and case sensitive, overlapping occurrences give the first one, a needle as long as the text matches only the whole text, a longer needle gives 0, and a needle with blanks, tabs or control characters is matched literally"
+    },
+    {
+     "id": "c3",
+     "text": "an empty text to find is refused with the message 'the text to find must not be empty' and the result is left unchanged"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census153_gate/family.json"
+   ],
+   "own_mutants": 9,
+   "own_killed": 9,
+   "split_rows": [
+    "D8-ARCHICAD-SPLITB-0729"
+   ]
+  },
+  {
+   "id": "D8-ARCHICAD-CENSUS-0455",
+   "tests": [
+    "extra::FamCensusOneHundredFiftyThreeStrSub"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the result is the part of the text that starts at the given position (counting bytes from 1) and is as long as the given length, or shorter when the text ends first"
+    },
+    {
+     "id": "c2",
+     "text": "a length of 0 or a start beyond the end of the text gives the empty text, the first and last byte can be taken, and the whole text is returned for start 1 and a length of at least its size"
+    },
+    {
+     "id": "c3",
+     "text": "a start that is not a whole number or outside 1 to 2147483647, or a length that is not a whole number or outside 0 to 2147483647 (including wrap-around values and values that are not finite), is refused with a message naming the value and the result is left unchanged"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census153_gate/family.json"
+   ],
+   "own_mutants": 21,
+   "own_killed": 21,
+   "split_rows": [
+    "D8-ARCHICAD-SPLITB-0730"
+   ]
+  }
+ ]
+}
