@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_parameter_settings_censusonehundredfortyfive.h",
+"line": 78,
+"original": "ms::MkText(\"prefs.script_folder\", \"\", 256, true),",
+"mutated": "ms::MkText(\"prefs.script_folder\", \"X\", 256, true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_parameter_settings_censusonehundredfortyfive.h",
+"line": 78,
+"original": "ms::MkText(\"prefs.script_folder\", \"\", 256, true),",
+"mutated": "ms::MkText(\"prefs.script_folderx\", \"\", 256, true),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_parameter_settings_censusonehundredfortyfive.h",
+"line": 78,
+"original": "ms::MkText(\"prefs.script_folder\", \"\", 256, true),",
+"mutated": "ms::MkText(\"prefs.script_folder\", \"\", 257, true),",
+"status": "killed",
+"round": "text length limit raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_parameter_settings_censusonehundredfortyfive.h",
+"line": 78,
+"original": "ms::MkText(\"prefs.script_folder\", \"\", 256, true),",
+"mutated": "ms::MkText(\"prefs.script_folder\", \"\", 255, true),",
+"status": "killed",
+"round": "text length limit lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_parameter_settings_censusonehundredfortyfive.h",
+"line": 78,
+"original": "ms::MkText(\"prefs.script_folder\", \"\", 256, true),",
+"mutated": "ms::MkText(\"prefs.script_folder\", \"\", 256, false),",
+"status": "killed",
+"round": "empty text flag flipped"
+}
+]

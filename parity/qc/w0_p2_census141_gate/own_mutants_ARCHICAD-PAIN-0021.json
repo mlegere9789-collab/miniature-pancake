@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/crossprogram_limit_settings_censusonehundredfortyone.h",
+"line": 62,
+"original": "ms::MkSwitch(\"dimension.text_position_kept\", true),",
+"mutated": "ms::MkSwitch(\"dimension.text_position_kept\", false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/crossprogram_limit_settings_censusonehundredfortyone.h",
+"line": 62,
+"original": "ms::MkSwitch(\"dimension.text_position_kept\", true),",
+"mutated": "ms::MkSwitch(\"dimension.text_position_keptx\", true),",
+"status": "killed",
+"round": "key renamed"
+}
+]

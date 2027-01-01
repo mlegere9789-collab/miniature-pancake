@@ -1,0 +1,58 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/model_family_settings_censusonehundredforty.h",
+"line": 55,
+"original": "ms::MkChoice(\"ideal_air.economiser\", {\"off\", \"temperature\", \"enthalpy\"}, \"off\"),",
+"mutated": "ms::MkChoice(\"ideal_air.economiser\", {\"off\", \"temperature\", \"enthalpy\"}, \"temperature\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_family_settings_censusonehundredforty.h",
+"line": 55,
+"original": "ms::MkChoice(\"ideal_air.economiser\", {\"off\", \"temperature\", \"enthalpy\"}, \"off\"),",
+"mutated": "ms::MkChoice(\"ideal_air.economiserx\", {\"off\", \"temperature\", \"enthalpy\"}, \"off\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_family_settings_censusonehundredforty.h",
+"line": 55,
+"original": "ms::MkChoice(\"ideal_air.economiser\", {\"off\", \"temperature\", \"enthalpy\"}, \"off\"),",
+"mutated": "ms::MkChoice(\"ideal_air.economiser\", {\"offz\", \"temperature\", \"enthalpy\"}, \"off\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_family_settings_censusonehundredforty.h",
+"line": 55,
+"original": "ms::MkChoice(\"ideal_air.economiser\", {\"off\", \"temperature\", \"enthalpy\"}, \"off\"),",
+"mutated": "ms::MkChoice(\"ideal_air.economiser\", {\"off\", \"temperature\"}, \"off\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_family_settings_censusonehundredforty.h",
+"line": 55,
+"original": "ms::MkChoice(\"ideal_air.economiser\", {\"off\", \"temperature\", \"enthalpy\"}, \"off\"),",
+"mutated": "ms::MkChoice(\"ideal_air.economiser\", {\"off\", \"temperature\", \"enthalpy\", \"zz\"}, \"off\"),",
+"status": "killed",
+"round": "word added"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_family_settings_censusonehundredforty.h",
+"line": 168,
+"original": "values_[sp->key] = canon;",
+"mutated": "if (values_[sp->key] == sp->def) values_[sp->key] = canon;",
+"status": "killed",
+"round": "load first valid line wins"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_family_settings_censusonehundredforty.h",
+"line": 168,
+"original": "values_[sp->key] = canon;",
+"mutated": "if (canon != sp->def) values_[sp->key] = canon;",
+"status": "killed",
+"round": "load skips a line equal to the default"
+}
+]

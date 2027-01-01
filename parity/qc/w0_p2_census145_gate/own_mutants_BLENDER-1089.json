@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_parameter_settings_censusonehundredfortyfive.h",
+"line": 71,
+"original": "ms::MkColour(\"theme.outliner_colour\", \"#252525\"),",
+"mutated": "ms::MkColour(\"theme.outliner_colour\", \"#052525\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_parameter_settings_censusonehundredfortyfive.h",
+"line": 71,
+"original": "ms::MkColour(\"theme.outliner_colour\", \"#252525\"),",
+"mutated": "ms::MkColour(\"theme.outliner_colourx\", \"#252525\"),",
+"status": "killed",
+"round": "key renamed"
+}
+]

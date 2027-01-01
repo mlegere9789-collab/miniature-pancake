@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_parameter_settings_censusonehundredfortyfive.h",
+"line": 54,
+"original": "ms::MkChoice(\"material.volume_shader\", {\"none\", \"absorption\", \"scatter\", \"principled\"}, \"none\"),",
+"mutated": "ms::MkChoice(\"material.volume_shader\", {\"none\", \"absorption\", \"scatter\", \"principled\"}, \"absorption\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_parameter_settings_censusonehundredfortyfive.h",
+"line": 54,
+"original": "ms::MkChoice(\"material.volume_shader\", {\"none\", \"absorption\", \"scatter\", \"principled\"}, \"none\"),",
+"mutated": "ms::MkChoice(\"material.volume_shaderx\", {\"none\", \"absorption\", \"scatter\", \"principled\"}, \"none\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_parameter_settings_censusonehundredfortyfive.h",
+"line": 54,
+"original": "ms::MkChoice(\"material.volume_shader\", {\"none\", \"absorption\", \"scatter\", \"principled\"}, \"none\"),",
+"mutated": "ms::MkChoice(\"material.volume_shader\", {\"nonez\", \"absorption\", \"scatter\", \"principled\"}, \"none\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_parameter_settings_censusonehundredfortyfive.h",
+"line": 54,
+"original": "ms::MkChoice(\"material.volume_shader\", {\"none\", \"absorption\", \"scatter\", \"principled\"}, \"none\"),",
+"mutated": "ms::MkChoice(\"material.volume_shader\", {\"none\", \"absorption\", \"scatter\"}, \"none\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_parameter_settings_censusonehundredfortyfive.h",
+"line": 54,
+"original": "ms::MkChoice(\"material.volume_shader\", {\"none\", \"absorption\", \"scatter\", \"principled\"}, \"none\"),",
+"mutated": "ms::MkChoice(\"material.volume_shader\", {\"none\", \"absorption\", \"scatter\", \"principled\", \"zz\"}, \"none\"),",
+"status": "killed",
+"round": "word added"
+}
+]

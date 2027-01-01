@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/crossprogram_limit_settings_censusonehundredfortyone.h",
+"line": 50,
+"original": "ms::MkSwitch(\"installer.shared_downgrade\", false),",
+"mutated": "ms::MkSwitch(\"installer.shared_downgrade\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/crossprogram_limit_settings_censusonehundredfortyone.h",
+"line": 50,
+"original": "ms::MkSwitch(\"installer.shared_downgrade\", false),",
+"mutated": "ms::MkSwitch(\"installer.shared_downgradex\", false),",
+"status": "killed",
+"round": "key renamed"
+}
+]

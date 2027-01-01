@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_parameter_settings_censusonehundredfortyfive.h",
+"line": 81,
+"original": "ms::MkChoice(\"brush.falloff_preset\", {\"smooth\", \"round\", \"root\", \"sharp\", \"line\", \"max\"}, \"smooth\"),",
+"mutated": "ms::MkChoice(\"brush.falloff_preset\", {\"smooth\", \"round\", \"root\", \"sharp\", \"line\", \"max\"}, \"round\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_parameter_settings_censusonehundredfortyfive.h",
+"line": 81,
+"original": "ms::MkChoice(\"brush.falloff_preset\", {\"smooth\", \"round\", \"root\", \"sharp\", \"line\", \"max\"}, \"smooth\"),",
+"mutated": "ms::MkChoice(\"brush.falloff_presetx\", {\"smooth\", \"round\", \"root\", \"sharp\", \"line\", \"max\"}, \"smooth\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_parameter_settings_censusonehundredfortyfive.h",
+"line": 81,
+"original": "ms::MkChoice(\"brush.falloff_preset\", {\"smooth\", \"round\", \"root\", \"sharp\", \"line\", \"max\"}, \"smooth\"),",
+"mutated": "ms::MkChoice(\"brush.falloff_preset\", {\"smoothz\", \"round\", \"root\", \"sharp\", \"line\", \"max\"}, \"smooth\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_parameter_settings_censusonehundredfortyfive.h",
+"line": 81,
+"original": "ms::MkChoice(\"brush.falloff_preset\", {\"smooth\", \"round\", \"root\", \"sharp\", \"line\", \"max\"}, \"smooth\"),",
+"mutated": "ms::MkChoice(\"brush.falloff_preset\", {\"smooth\", \"round\", \"root\", \"sharp\", \"line\"}, \"smooth\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_parameter_settings_censusonehundredfortyfive.h",
+"line": 81,
+"original": "ms::MkChoice(\"brush.falloff_preset\", {\"smooth\", \"round\", \"root\", \"sharp\", \"line\", \"max\"}, \"smooth\"),",
+"mutated": "ms::MkChoice(\"brush.falloff_preset\", {\"smooth\", \"round\", \"root\", \"sharp\", \"line\", \"max\", \"zz\"}, \"smooth\"),",
+"status": "killed",
+"round": "word added"
+}
+]

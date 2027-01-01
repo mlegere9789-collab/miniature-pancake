@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_parameter_settings_censusonehundredfortyfive.h",
+"line": 39,
+"original": "ms::MkSwitch(\"viewlayer.pass_volume_direct\", false),",
+"mutated": "ms::MkSwitch(\"viewlayer.pass_volume_direct\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_parameter_settings_censusonehundredfortyfive.h",
+"line": 39,
+"original": "ms::MkSwitch(\"viewlayer.pass_volume_direct\", false),",
+"mutated": "ms::MkSwitch(\"viewlayer.pass_volume_directx\", false),",
+"status": "killed",
+"round": "key renamed"
+}
+]

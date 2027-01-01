@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/crossprogram_limit_settings_censusonehundredfortyone.h",
+"line": 63,
+"original": "ms::MkSwitch(\"library.verify_before_save\", true),",
+"mutated": "ms::MkSwitch(\"library.verify_before_save\", false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/crossprogram_limit_settings_censusonehundredfortyone.h",
+"line": 63,
+"original": "ms::MkSwitch(\"library.verify_before_save\", true),",
+"mutated": "ms::MkSwitch(\"library.verify_before_savex\", true),",
+"status": "killed",
+"round": "key renamed"
+}
+]

@@ -1,0 +1,58 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/model_family_settings_censusonehundredforty.h",
+"line": 72,
+"original": "ms::MkText(\"sheet_writer.start_cell\", \"A1\", 12, false),",
+"mutated": "ms::MkText(\"sheet_writer.start_cell\", \"A1X\", 12, false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_family_settings_censusonehundredforty.h",
+"line": 72,
+"original": "ms::MkText(\"sheet_writer.start_cell\", \"A1\", 12, false),",
+"mutated": "ms::MkText(\"sheet_writer.start_cellx\", \"A1\", 12, false),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_family_settings_censusonehundredforty.h",
+"line": 72,
+"original": "ms::MkText(\"sheet_writer.start_cell\", \"A1\", 12, false),",
+"mutated": "ms::MkText(\"sheet_writer.start_cell\", \"A1\", 13, false),",
+"status": "killed",
+"round": "text length limit raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_family_settings_censusonehundredforty.h",
+"line": 72,
+"original": "ms::MkText(\"sheet_writer.start_cell\", \"A1\", 12, false),",
+"mutated": "ms::MkText(\"sheet_writer.start_cell\", \"A1\", 11, false),",
+"status": "killed",
+"round": "text length limit lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_family_settings_censusonehundredforty.h",
+"line": 72,
+"original": "ms::MkText(\"sheet_writer.start_cell\", \"A1\", 12, false),",
+"mutated": "ms::MkText(\"sheet_writer.start_cell\", \"A1\", 12, true),",
+"status": "killed",
+"round": "empty text flag flipped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_family_settings_censusonehundredforty.h",
+"line": 168,
+"original": "values_[sp->key] = canon;",
+"mutated": "if (values_[sp->key] == sp->def) values_[sp->key] = canon;",
+"status": "killed",
+"round": "load first valid line wins"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_family_settings_censusonehundredforty.h",
+"line": 168,
+"original": "values_[sp->key] = canon;",
+"mutated": "if (canon != sp->def) values_[sp->key] = canon;",
+"status": "killed",
+"round": "load skips a line equal to the default"
+}
+]

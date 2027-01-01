@@ -812,6 +812,13 @@ OFFERS = {
     "lineweight": (["-3", "-2", "-1", "0", "5", "9", "13", "211", " 100 ", "25", "+5" if False else "158", "200"], ["1", "4", "6", "210", "212", "-4", "", "05", "abc", "5.0", "5 5", "2000", "+5", "--1", " "]),
     "transparency": (["0", "90", "45", " 10 ", "+5", "089", "1", "89", "\t5\t"], ["91", "-1", "100", "", "abc", "1.5", "1e1", "--1", "9 0", "999999999999999999999", "+", " ", "٣"]),
 }
+# wrap-around digit strings above the upper bound of each whole-number property (2^64 plus a bound, 2^63 + 1, 2^65 + 1); the model refuses every value above hi.
+# OFFERS_PRE keeps the lists as they were, for the other property drawn in the random scripts, so the scripts of the other properties stay as they were.
+OFFERS_PRE = {p_: (list(v[0]), list(v[1])) for p_, v in OFFERS.items()}
+for _p in PROP_ORDER:
+    if PROPS[_p][0] == "i":
+        _lo, _hi = PROPS[_p][2]
+        OFFERS[_p][1].extend(str(b) for b in (2 ** 64 + _lo, 2 ** 64 + (_lo + _hi) // 2, 2 ** 64 + _hi, 2 ** 63 + 1, 2 ** 65 + 1) if b > _hi)
 NAMES_OK = ["A", "Layout1", "Sheet 1", " padded ", "x" * 255, "caf\u00e9", "a b c", "Plan-View_2", "(copy)", "a.b", "#1", "a'b", "a\u00e9b", " \tTabbed\t "]
 NAMES_BAD = ["", "   ", " ", "\t", "\t\t", " \t ", "x" * 256, "\u00e9" * 128, "a\tb", "a\nb", "a\001", "a\177"] + ["a" + c + "b" for c in FORBIDDEN] + [c for c in FORBIDDEN]
 
@@ -1146,7 +1153,7 @@ def scen_vlayer(row, prop):
             elif r < 0.50:
                 s.do("vl.set", rnd.choice(vps), rnd.choice(lnames), prop, rnd.choice(acc + rej))
             elif r < 0.58:
-                s.do("vl.set", rnd.choice(vps), rnd.choice(lnames), other, rnd.choice(OFFERS[other][0] + OFFERS[other][1]))
+                s.do("vl.set", rnd.choice(vps), rnd.choice(lnames), other, rnd.choice(OFFERS_PRE[other][0] + OFFERS_PRE[other][1]))
             elif r < 0.66:
                 s.do("vl.clear", rnd.choice(vps), rnd.choice(lnames), rnd.choice([prop, other, "zz"]))
             elif r < 0.78:
