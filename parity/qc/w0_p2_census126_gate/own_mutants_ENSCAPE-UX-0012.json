@@ -1,0 +1,58 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/render_review_option_settings_census126.h",
+"line": 39,
+"original": "MkChoice(\"window.layout_mode\", {\"docked\", \"floating\", \"multi_monitor\"}, \"docked\"),",
+"mutated": "MkChoice(\"window.layout_mode\", {\"docked\", \"floating\", \"multi_monitor\"}, \"floating\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_review_option_settings_census126.h",
+"line": 39,
+"original": "MkChoice(\"window.layout_mode\", {\"docked\", \"floating\", \"multi_monitor\"}, \"docked\"),",
+"mutated": "MkChoice(\"window.layout_modex\", {\"docked\", \"floating\", \"multi_monitor\"}, \"docked\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_review_option_settings_census126.h",
+"line": 39,
+"original": "MkChoice(\"window.layout_mode\", {\"docked\", \"floating\", \"multi_monitor\"}, \"docked\"),",
+"mutated": "MkChoice(\"window.layout_mode\", {\"dockedz\", \"floating\", \"multi_monitor\"}, \"docked\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_review_option_settings_census126.h",
+"line": 39,
+"original": "MkChoice(\"window.layout_mode\", {\"docked\", \"floating\", \"multi_monitor\"}, \"docked\"),",
+"mutated": "MkChoice(\"window.layout_mode\", {\"docked\", \"floating\"}, \"docked\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_review_option_settings_census126.h",
+"line": 39,
+"original": "MkChoice(\"window.layout_mode\", {\"docked\", \"floating\", \"multi_monitor\"}, \"docked\"),",
+"mutated": "MkChoice(\"window.layout_mode\", {\"docked\", \"floating\", \"multi_monitor\", \"auto\"}, \"docked\"),",
+"status": "killed",
+"round": "extra word appended"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_review_option_settings_census126.h",
+"line": 39,
+"original": "MkChoice(\"window.layout_mode\", {\"docked\", \"floating\", \"multi_monitor\"}, \"docked\"),",
+"mutated": "MkChoice(\"window.layout_mode\", {\"none\", \"docked\", \"floating\", \"multi_monitor\"}, \"docked\"),",
+"status": "killed",
+"round": "extra word prepended"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_review_option_settings_census126.h",
+"line": 39,
+"original": "MkChoice(\"window.layout_mode\", {\"docked\", \"floating\", \"multi_monitor\"}, \"docked\"),",
+"mutated": "MkChoice(\"window.layout_mode\", {\"multi_monitor\", \"floating\", \"docked\"}, \"docked\"),",
+"status": "killed",
+"round": "first and last word swapped"
+}
+]

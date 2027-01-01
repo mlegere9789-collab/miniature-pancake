@@ -60,7 +60,7 @@ def row_gates(rid):
 
 
 manifest = {"batch_id": a.batch_id, "branch": a.branch,
-            "scope_note": "These credits cover 60 AutoCAD census rows (system variables and Options dialog settings) whose feature the kernel has as a typed drafting and system option settings table; each row is rewritten into a measurable clause set (declared kind and default, accepted and refused texts, save and reload, load counting, undo and redo) and pinned by tables from an independent Python model; none claims that a drawing or an edit equals the reference application result.",
+            "scope_note": "These credits cover 39 Enscape and Forma rows (the product, performance, licensing, import and analysis rows whose text names one typed parameter, default, limit or choice) that the kernel now holds as typed render, review and site settings; each row is rewritten into a measurable clause set (declared kind and default, accepted and refused texts, save and reload, load counting, undo and redo) and pinned by tables from an independent Python model; none claims that any rendering, analysis or import result equals the reference program, and what each setting does to the rest of the program stays in an open remainder row.",
             "claim_map": claims, "rows": []}
 lines = []
 for r in rows:

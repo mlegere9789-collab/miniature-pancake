@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/render_review_option_settings_census126.h",
+"line": 48,
+"original": "MkSwitch(\"import.optimise_heavy_meshes\", true),",
+"mutated": "MkSwitch(\"import.optimise_heavy_meshes\", false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_review_option_settings_census126.h",
+"line": 48,
+"original": "MkSwitch(\"import.optimise_heavy_meshes\", true),",
+"mutated": "MkSwitch(\"import.optimise_heavy_meshesx\", true),",
+"status": "killed",
+"round": "key renamed"
+}
+]
