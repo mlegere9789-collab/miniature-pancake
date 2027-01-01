@@ -1,5 +1,5 @@
 {
- "note": "Survivors of the mutgate2 runs at the branch tip (seed 9176). Every survivor is either provably equivalent (proof given), outside what the rows claim (reason given), or an out-of-range loop bound that is undefined behaviour and was killed in a sanitizer run (the family tests built with the standard library assertions, -D_GLIBCXX_ASSERTIONS, plus the address and undefined-behaviour sanitizers; abort = kill; plain -fsanitize=address alone does NOT kill the mutant of TrimBlanks line 39, the assertion does). Nothing is excluded from the gated ranges; counts per label are taken from the gate files.",
+ "note": "Survivors of the mutgate2 runs at the branch tip (seed 4421). Every survivor is either provably equivalent (proof given), outside what the rows claim (reason given), or an out-of-range loop bound that is undefined behaviour and was killed in a sanitizer run (the family tests built with the standard library assertions, -D_GLIBCXX_ASSERTIONS, plus the address and undefined-behaviour sanitizers; abort = kill; plain -fsanitize=address alone does NOT kill the mutant of TrimBlanks line 39, the assertion does). Nothing is excluded from the gated ranges; counts per label are taken from the gate files.",
  "gate_groups": {
   "registry": {
    "tried": 81,
@@ -7,7 +7,7 @@
    "survived": 2,
    "compile_failed": 5,
    "kill_rate": 0.9737,
-   "seed": "9176"
+   "seed": "4421"
   },
   "helpers": {
    "tried": 57,
@@ -15,7 +15,7 @@
    "survived": 4,
    "compile_failed": 0,
    "kill_rate": 0.9298,
-   "seed": "9176"
+   "seed": "4421"
   },
   "canon": {
    "tried": 200,
@@ -23,7 +23,7 @@
    "survived": 4,
    "compile_failed": 16,
    "kill_rate": 0.9783,
-   "seed": "9176"
+   "seed": "4421"
   }
  },
  "sanitizer_runs": [
