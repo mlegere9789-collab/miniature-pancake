@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/program_settings_censusonehundredfortythree.h",
+"line": 80,
+"original": "ms::MkSwitch(\"reno.exclude_annotations\", true),",
+"mutated": "ms::MkSwitch(\"reno.exclude_annotations\", false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/program_settings_censusonehundredfortythree.h",
+"line": 80,
+"original": "ms::MkSwitch(\"reno.exclude_annotations\", true),",
+"mutated": "ms::MkSwitch(\"reno.exclude_annotationsx\", true),",
+"status": "killed",
+"round": "key renamed"
+}
+]

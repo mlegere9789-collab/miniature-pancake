@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/sketchup_parameter_settings_censusonehundredfortyeight.h",
+"line": 34,
+"original": "ms::MkSwitch(\"select.triple_click_connected\", true),",
+"mutated": "ms::MkSwitch(\"select.triple_click_connected\", false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/sketchup_parameter_settings_censusonehundredfortyeight.h",
+"line": 34,
+"original": "ms::MkSwitch(\"select.triple_click_connected\", true),",
+"mutated": "ms::MkSwitch(\"select.triple_click_connectedx\", true),",
+"status": "killed",
+"round": "key renamed"
+}
+]

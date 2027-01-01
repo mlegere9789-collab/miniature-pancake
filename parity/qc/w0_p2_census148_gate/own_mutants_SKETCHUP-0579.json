@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/sketchup_parameter_settings_censusonehundredfortyeight.h",
+"line": 69,
+"original": "ms::MkText(\"layout.viewport_visible_tags\", \"\", 256, true),",
+"mutated": "ms::MkText(\"layout.viewport_visible_tags\", \"X\", 256, true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/sketchup_parameter_settings_censusonehundredfortyeight.h",
+"line": 69,
+"original": "ms::MkText(\"layout.viewport_visible_tags\", \"\", 256, true),",
+"mutated": "ms::MkText(\"layout.viewport_visible_tagsx\", \"\", 256, true),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/sketchup_parameter_settings_censusonehundredfortyeight.h",
+"line": 69,
+"original": "ms::MkText(\"layout.viewport_visible_tags\", \"\", 256, true),",
+"mutated": "ms::MkText(\"layout.viewport_visible_tags\", \"\", 257, true),",
+"status": "killed",
+"round": "text length limit raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/sketchup_parameter_settings_censusonehundredfortyeight.h",
+"line": 69,
+"original": "ms::MkText(\"layout.viewport_visible_tags\", \"\", 256, true),",
+"mutated": "ms::MkText(\"layout.viewport_visible_tags\", \"\", 255, true),",
+"status": "killed",
+"round": "text length limit lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/sketchup_parameter_settings_censusonehundredfortyeight.h",
+"line": 69,
+"original": "ms::MkText(\"layout.viewport_visible_tags\", \"\", 256, true),",
+"mutated": "ms::MkText(\"layout.viewport_visible_tags\", \"\", 256, false),",
+"status": "killed",
+"round": "empty text flag flipped"
+}
+]

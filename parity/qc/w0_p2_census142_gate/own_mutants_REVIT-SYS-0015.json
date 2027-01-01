@@ -1,0 +1,58 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_option_settings_censusonehundredtwentytwo.h",
+"line": 35,
+"original": "ms::MkChoice(\"fitting.allowed_angles\", {\"any\", \"step_15\", \"step_30\", \"step_45\", \"step_60\", \"step_90\"}, \"any\"),",
+"mutated": "ms::MkChoice(\"fitting.allowed_angles\", {\"any\", \"step_15\", \"step_30\", \"step_45\", \"step_60\", \"step_90\"}, \"step_15\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_option_settings_censusonehundredtwentytwo.h",
+"line": 35,
+"original": "ms::MkChoice(\"fitting.allowed_angles\", {\"any\", \"step_15\", \"step_30\", \"step_45\", \"step_60\", \"step_90\"}, \"any\"),",
+"mutated": "ms::MkChoice(\"fitting.allowed_anglesx\", {\"any\", \"step_15\", \"step_30\", \"step_45\", \"step_60\", \"step_90\"}, \"any\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_option_settings_censusonehundredtwentytwo.h",
+"line": 35,
+"original": "ms::MkChoice(\"fitting.allowed_angles\", {\"any\", \"step_15\", \"step_30\", \"step_45\", \"step_60\", \"step_90\"}, \"any\"),",
+"mutated": "ms::MkChoice(\"fitting.allowed_angles\", {\"anyz\", \"step_15\", \"step_30\", \"step_45\", \"step_60\", \"step_90\"}, \"any\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_option_settings_censusonehundredtwentytwo.h",
+"line": 35,
+"original": "ms::MkChoice(\"fitting.allowed_angles\", {\"any\", \"step_15\", \"step_30\", \"step_45\", \"step_60\", \"step_90\"}, \"any\"),",
+"mutated": "ms::MkChoice(\"fitting.allowed_angles\", {\"any\", \"step_15\", \"step_30\", \"step_45\", \"step_60\"}, \"any\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_option_settings_censusonehundredtwentytwo.h",
+"line": 35,
+"original": "ms::MkChoice(\"fitting.allowed_angles\", {\"any\", \"step_15\", \"step_30\", \"step_45\", \"step_60\", \"step_90\"}, \"any\"),",
+"mutated": "ms::MkChoice(\"fitting.allowed_angles\", {\"any\", \"step_15\", \"step_30\", \"step_45\", \"step_60\", \"step_90\", \"zz\"}, \"any\"),",
+"status": "killed",
+"round": "word added"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_option_settings_censusonehundredtwentytwo.h",
+"line": 171,
+"original": "values_[sp->key] = canon;",
+"mutated": "if (values_[sp->key] == sp->def) values_[sp->key] = canon;",
+"status": "killed",
+"round": "load first valid line wins"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_option_settings_censusonehundredtwentytwo.h",
+"line": 171,
+"original": "values_[sp->key] = canon;",
+"mutated": "if (canon != sp->def) values_[sp->key] = canon;",
+"status": "killed",
+"round": "load skips a line equal to the default"
+}
+]

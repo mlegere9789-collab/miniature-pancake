@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/program_settings_censusonehundredfortythree.h",
+"line": 58,
+"original": "ms::MkChoice(\"print.scaling\", {\"fit_to_page\", \"percent\"}, \"fit_to_page\"),",
+"mutated": "ms::MkChoice(\"print.scaling\", {\"fit_to_page\", \"percent\"}, \"percent\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/program_settings_censusonehundredfortythree.h",
+"line": 58,
+"original": "ms::MkChoice(\"print.scaling\", {\"fit_to_page\", \"percent\"}, \"fit_to_page\"),",
+"mutated": "ms::MkChoice(\"print.scalingx\", {\"fit_to_page\", \"percent\"}, \"fit_to_page\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/program_settings_censusonehundredfortythree.h",
+"line": 58,
+"original": "ms::MkChoice(\"print.scaling\", {\"fit_to_page\", \"percent\"}, \"fit_to_page\"),",
+"mutated": "ms::MkChoice(\"print.scaling\", {\"fit_to_pagez\", \"percent\"}, \"fit_to_page\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/program_settings_censusonehundredfortythree.h",
+"line": 58,
+"original": "ms::MkChoice(\"print.scaling\", {\"fit_to_page\", \"percent\"}, \"fit_to_page\"),",
+"mutated": "ms::MkChoice(\"print.scaling\", {\"fit_to_page\"}, \"fit_to_page\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/program_settings_censusonehundredfortythree.h",
+"line": 58,
+"original": "ms::MkChoice(\"print.scaling\", {\"fit_to_page\", \"percent\"}, \"fit_to_page\"),",
+"mutated": "ms::MkChoice(\"print.scaling\", {\"fit_to_page\", \"percent\", \"zz\"}, \"fit_to_page\"),",
+"status": "killed",
+"round": "word added"
+}
+]

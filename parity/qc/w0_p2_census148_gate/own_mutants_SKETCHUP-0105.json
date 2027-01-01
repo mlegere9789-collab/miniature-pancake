@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/sketchup_parameter_settings_censusonehundredfortyeight.h",
+"line": 37,
+"original": "ms::MkSwitch(\"paint.sample_mode\", false),",
+"mutated": "ms::MkSwitch(\"paint.sample_mode\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/sketchup_parameter_settings_censusonehundredfortyeight.h",
+"line": 37,
+"original": "ms::MkSwitch(\"paint.sample_mode\", false),",
+"mutated": "ms::MkSwitch(\"paint.sample_modex\", false),",
+"status": "killed",
+"round": "key renamed"
+}
+]

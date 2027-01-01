@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/program_settings_censusonehundredfortythree.h",
+"line": 54,
+"original": "ms::MkChoice(\"drawing.update_mode\", {\"auto\", \"manual\"}, \"auto\"),",
+"mutated": "ms::MkChoice(\"drawing.update_mode\", {\"auto\", \"manual\"}, \"manual\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/program_settings_censusonehundredfortythree.h",
+"line": 54,
+"original": "ms::MkChoice(\"drawing.update_mode\", {\"auto\", \"manual\"}, \"auto\"),",
+"mutated": "ms::MkChoice(\"drawing.update_modex\", {\"auto\", \"manual\"}, \"auto\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/program_settings_censusonehundredfortythree.h",
+"line": 54,
+"original": "ms::MkChoice(\"drawing.update_mode\", {\"auto\", \"manual\"}, \"auto\"),",
+"mutated": "ms::MkChoice(\"drawing.update_mode\", {\"autoz\", \"manual\"}, \"auto\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/program_settings_censusonehundredfortythree.h",
+"line": 54,
+"original": "ms::MkChoice(\"drawing.update_mode\", {\"auto\", \"manual\"}, \"auto\"),",
+"mutated": "ms::MkChoice(\"drawing.update_mode\", {\"auto\"}, \"auto\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/program_settings_censusonehundredfortythree.h",
+"line": 54,
+"original": "ms::MkChoice(\"drawing.update_mode\", {\"auto\", \"manual\"}, \"auto\"),",
+"mutated": "ms::MkChoice(\"drawing.update_mode\", {\"auto\", \"manual\", \"zz\"}, \"auto\"),",
+"status": "killed",
+"round": "word added"
+}
+]

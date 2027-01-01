@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/sketchup_parameter_settings_censusonehundredfortyeight.h",
+"line": 44,
+"original": "ms::MkSwitch(\"orbit.pan_while_orbiting\", false),",
+"mutated": "ms::MkSwitch(\"orbit.pan_while_orbiting\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/sketchup_parameter_settings_censusonehundredfortyeight.h",
+"line": 44,
+"original": "ms::MkSwitch(\"orbit.pan_while_orbiting\", false),",
+"mutated": "ms::MkSwitch(\"orbit.pan_while_orbitingx\", false),",
+"status": "killed",
+"round": "key renamed"
+}
+]

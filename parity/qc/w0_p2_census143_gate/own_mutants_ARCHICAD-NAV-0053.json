@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/program_settings_censusonehundredfortythree.h",
+"line": 62,
+"original": "ms::MkChoice(\"arrange.sequence\", {\"name\", \"id\", \"navigator_position\"}, \"name\"),",
+"mutated": "ms::MkChoice(\"arrange.sequence\", {\"name\", \"id\", \"navigator_position\"}, \"id\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/program_settings_censusonehundredfortythree.h",
+"line": 62,
+"original": "ms::MkChoice(\"arrange.sequence\", {\"name\", \"id\", \"navigator_position\"}, \"name\"),",
+"mutated": "ms::MkChoice(\"arrange.sequencex\", {\"name\", \"id\", \"navigator_position\"}, \"name\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/program_settings_censusonehundredfortythree.h",
+"line": 62,
+"original": "ms::MkChoice(\"arrange.sequence\", {\"name\", \"id\", \"navigator_position\"}, \"name\"),",
+"mutated": "ms::MkChoice(\"arrange.sequence\", {\"namez\", \"id\", \"navigator_position\"}, \"name\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/program_settings_censusonehundredfortythree.h",
+"line": 62,
+"original": "ms::MkChoice(\"arrange.sequence\", {\"name\", \"id\", \"navigator_position\"}, \"name\"),",
+"mutated": "ms::MkChoice(\"arrange.sequence\", {\"name\", \"id\"}, \"name\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/program_settings_censusonehundredfortythree.h",
+"line": 62,
+"original": "ms::MkChoice(\"arrange.sequence\", {\"name\", \"id\", \"navigator_position\"}, \"name\"),",
+"mutated": "ms::MkChoice(\"arrange.sequence\", {\"name\", \"id\", \"navigator_position\", \"zz\"}, \"name\"),",
+"status": "killed",
+"round": "word added"
+}
+]

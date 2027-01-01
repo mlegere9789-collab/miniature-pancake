@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/sketchup_parameter_settings_censusonehundredfortyeight.h",
+"line": 41,
+"original": "ms::MkSwitch(\"pushpull.keep_original_face\", false),",
+"mutated": "ms::MkSwitch(\"pushpull.keep_original_face\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/sketchup_parameter_settings_censusonehundredfortyeight.h",
+"line": 41,
+"original": "ms::MkSwitch(\"pushpull.keep_original_face\", false),",
+"mutated": "ms::MkSwitch(\"pushpull.keep_original_facex\", false),",
+"status": "killed",
+"round": "key renamed"
+}
+]

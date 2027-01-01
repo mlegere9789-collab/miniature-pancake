@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/sketchup_parameter_settings_censusonehundredfortyeight.h",
+"line": 63,
+"original": "ms::MkSwitch(\"materials.list_view\", false),",
+"mutated": "ms::MkSwitch(\"materials.list_view\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/sketchup_parameter_settings_censusonehundredfortyeight.h",
+"line": 63,
+"original": "ms::MkSwitch(\"materials.list_view\", false),",
+"mutated": "ms::MkSwitch(\"materials.list_viewx\", false),",
+"status": "killed",
+"round": "key renamed"
+}
+]

@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/cad_parameter_settings_censusonehundredfortyseven.h",
+"line": 43,
+"original": "ms::MkText(\"profile.rename_text\", \"Profile\", 64, false),",
+"mutated": "ms::MkText(\"profile.rename_text\", \"ProfileX\", 64, false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/cad_parameter_settings_censusonehundredfortyseven.h",
+"line": 43,
+"original": "ms::MkText(\"profile.rename_text\", \"Profile\", 64, false),",
+"mutated": "ms::MkText(\"profile.rename_textx\", \"Profile\", 64, false),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/cad_parameter_settings_censusonehundredfortyseven.h",
+"line": 43,
+"original": "ms::MkText(\"profile.rename_text\", \"Profile\", 64, false),",
+"mutated": "ms::MkText(\"profile.rename_text\", \"Profile\", 65, false),",
+"status": "killed",
+"round": "text length limit raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/cad_parameter_settings_censusonehundredfortyseven.h",
+"line": 43,
+"original": "ms::MkText(\"profile.rename_text\", \"Profile\", 64, false),",
+"mutated": "ms::MkText(\"profile.rename_text\", \"Profile\", 63, false),",
+"status": "killed",
+"round": "text length limit lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/cad_parameter_settings_censusonehundredfortyseven.h",
+"line": 43,
+"original": "ms::MkText(\"profile.rename_text\", \"Profile\", 64, false),",
+"mutated": "ms::MkText(\"profile.rename_text\", \"Profile\", 64, true),",
+"status": "killed",
+"round": "empty text flag flipped"
+}
+]

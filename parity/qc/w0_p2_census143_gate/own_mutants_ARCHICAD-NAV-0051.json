@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/program_settings_censusonehundredfortythree.h",
+"line": 61,
+"original": "ms::MkChoice(\"publish.target\", {\"whole_set\", \"selected_items\", \"current_transmittal\"}, \"whole_set\"),",
+"mutated": "ms::MkChoice(\"publish.target\", {\"whole_set\", \"selected_items\", \"current_transmittal\"}, \"selected_items\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/program_settings_censusonehundredfortythree.h",
+"line": 61,
+"original": "ms::MkChoice(\"publish.target\", {\"whole_set\", \"selected_items\", \"current_transmittal\"}, \"whole_set\"),",
+"mutated": "ms::MkChoice(\"publish.targetx\", {\"whole_set\", \"selected_items\", \"current_transmittal\"}, \"whole_set\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/program_settings_censusonehundredfortythree.h",
+"line": 61,
+"original": "ms::MkChoice(\"publish.target\", {\"whole_set\", \"selected_items\", \"current_transmittal\"}, \"whole_set\"),",
+"mutated": "ms::MkChoice(\"publish.target\", {\"whole_setz\", \"selected_items\", \"current_transmittal\"}, \"whole_set\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/program_settings_censusonehundredfortythree.h",
+"line": 61,
+"original": "ms::MkChoice(\"publish.target\", {\"whole_set\", \"selected_items\", \"current_transmittal\"}, \"whole_set\"),",
+"mutated": "ms::MkChoice(\"publish.target\", {\"whole_set\", \"selected_items\"}, \"whole_set\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/program_settings_censusonehundredfortythree.h",
+"line": 61,
+"original": "ms::MkChoice(\"publish.target\", {\"whole_set\", \"selected_items\", \"current_transmittal\"}, \"whole_set\"),",
+"mutated": "ms::MkChoice(\"publish.target\", {\"whole_set\", \"selected_items\", \"current_transmittal\", \"zz\"}, \"whole_set\"),",
+"status": "killed",
+"round": "word added"
+}
+]

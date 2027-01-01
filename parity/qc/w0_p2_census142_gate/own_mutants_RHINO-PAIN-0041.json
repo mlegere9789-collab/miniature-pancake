@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/rhino_limit_settings_censusonehundredfortytwo.h",
+"line": 37,
+"original": "ms::MkChoice(\"loft.seam_alignment\", {\"automatic\", \"manual\", \"off\"}, \"automatic\"),",
+"mutated": "ms::MkChoice(\"loft.seam_alignment\", {\"automatic\", \"manual\", \"off\"}, \"manual\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/rhino_limit_settings_censusonehundredfortytwo.h",
+"line": 37,
+"original": "ms::MkChoice(\"loft.seam_alignment\", {\"automatic\", \"manual\", \"off\"}, \"automatic\"),",
+"mutated": "ms::MkChoice(\"loft.seam_alignmentx\", {\"automatic\", \"manual\", \"off\"}, \"automatic\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/rhino_limit_settings_censusonehundredfortytwo.h",
+"line": 37,
+"original": "ms::MkChoice(\"loft.seam_alignment\", {\"automatic\", \"manual\", \"off\"}, \"automatic\"),",
+"mutated": "ms::MkChoice(\"loft.seam_alignment\", {\"automaticz\", \"manual\", \"off\"}, \"automatic\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/rhino_limit_settings_censusonehundredfortytwo.h",
+"line": 37,
+"original": "ms::MkChoice(\"loft.seam_alignment\", {\"automatic\", \"manual\", \"off\"}, \"automatic\"),",
+"mutated": "ms::MkChoice(\"loft.seam_alignment\", {\"automatic\", \"manual\"}, \"automatic\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/rhino_limit_settings_censusonehundredfortytwo.h",
+"line": 37,
+"original": "ms::MkChoice(\"loft.seam_alignment\", {\"automatic\", \"manual\", \"off\"}, \"automatic\"),",
+"mutated": "ms::MkChoice(\"loft.seam_alignment\", {\"automatic\", \"manual\", \"off\", \"zz\"}, \"automatic\"),",
+"status": "killed",
+"round": "word added"
+}
+]

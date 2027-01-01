@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/rhino_limit_settings_censusonehundredfortytwo.h",
+"line": 41,
+"original": "ms::MkChoice(\"text.shaping_mode\", {\"simple\", \"complex\"}, \"complex\"),",
+"mutated": "ms::MkChoice(\"text.shaping_mode\", {\"simple\", \"complex\"}, \"simple\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/rhino_limit_settings_censusonehundredfortytwo.h",
+"line": 41,
+"original": "ms::MkChoice(\"text.shaping_mode\", {\"simple\", \"complex\"}, \"complex\"),",
+"mutated": "ms::MkChoice(\"text.shaping_modex\", {\"simple\", \"complex\"}, \"complex\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/rhino_limit_settings_censusonehundredfortytwo.h",
+"line": 41,
+"original": "ms::MkChoice(\"text.shaping_mode\", {\"simple\", \"complex\"}, \"complex\"),",
+"mutated": "ms::MkChoice(\"text.shaping_mode\", {\"simplez\", \"complex\"}, \"complex\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/rhino_limit_settings_censusonehundredfortytwo.h",
+"line": 41,
+"original": "ms::MkChoice(\"text.shaping_mode\", {\"simple\", \"complex\"}, \"complex\"),",
+"mutated": "ms::MkChoice(\"text.shaping_mode\", {\"complex\"}, \"complex\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/rhino_limit_settings_censusonehundredfortytwo.h",
+"line": 41,
+"original": "ms::MkChoice(\"text.shaping_mode\", {\"simple\", \"complex\"}, \"complex\"),",
+"mutated": "ms::MkChoice(\"text.shaping_mode\", {\"simple\", \"complex\", \"zz\"}, \"complex\"),",
+"status": "killed",
+"round": "word added"
+}
+]

@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/rhino_limit_settings_censusonehundredfortytwo.h",
+"line": 34,
+"original": "ms::MkChoice(\"reference.load_mode\", {\"eager\", \"lazy\"}, \"lazy\"),",
+"mutated": "ms::MkChoice(\"reference.load_mode\", {\"eager\", \"lazy\"}, \"eager\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/rhino_limit_settings_censusonehundredfortytwo.h",
+"line": 34,
+"original": "ms::MkChoice(\"reference.load_mode\", {\"eager\", \"lazy\"}, \"lazy\"),",
+"mutated": "ms::MkChoice(\"reference.load_modex\", {\"eager\", \"lazy\"}, \"lazy\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/rhino_limit_settings_censusonehundredfortytwo.h",
+"line": 34,
+"original": "ms::MkChoice(\"reference.load_mode\", {\"eager\", \"lazy\"}, \"lazy\"),",
+"mutated": "ms::MkChoice(\"reference.load_mode\", {\"eagerz\", \"lazy\"}, \"lazy\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/rhino_limit_settings_censusonehundredfortytwo.h",
+"line": 34,
+"original": "ms::MkChoice(\"reference.load_mode\", {\"eager\", \"lazy\"}, \"lazy\"),",
+"mutated": "ms::MkChoice(\"reference.load_mode\", {\"lazy\"}, \"lazy\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/rhino_limit_settings_censusonehundredfortytwo.h",
+"line": 34,
+"original": "ms::MkChoice(\"reference.load_mode\", {\"eager\", \"lazy\"}, \"lazy\"),",
+"mutated": "ms::MkChoice(\"reference.load_mode\", {\"eager\", \"lazy\", \"zz\"}, \"lazy\"),",
+"status": "killed",
+"round": "word added"
+}
+]

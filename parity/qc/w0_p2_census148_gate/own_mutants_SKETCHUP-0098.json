@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/sketchup_parameter_settings_censusonehundredfortyeight.h",
+"line": 33,
+"original": "ms::MkSwitch(\"select.double_click_face_edges\", true),",
+"mutated": "ms::MkSwitch(\"select.double_click_face_edges\", false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/sketchup_parameter_settings_censusonehundredfortyeight.h",
+"line": 33,
+"original": "ms::MkSwitch(\"select.double_click_face_edges\", true),",
+"mutated": "ms::MkSwitch(\"select.double_click_face_edgesx\", true),",
+"status": "killed",
+"round": "key renamed"
+}
+]
