@@ -1,0 +1,50 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/crossprogram_limit_settings_censusonehundredfortyone.h",
+"line": 89,
+"original": "ms::MkWhole(\"gis.stream_batch\", 10000, 1, 1000000),",
+"mutated": "ms::MkWhole(\"gis.stream_batch\", 10001, 1, 1000000),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/crossprogram_limit_settings_censusonehundredfortyone.h",
+"line": 89,
+"original": "ms::MkWhole(\"gis.stream_batch\", 10000, 1, 1000000),",
+"mutated": "ms::MkWhole(\"gis.stream_batchx\", 10000, 1, 1000000),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/crossprogram_limit_settings_censusonehundredfortyone.h",
+"line": 89,
+"original": "ms::MkWhole(\"gis.stream_batch\", 10000, 1, 1000000),",
+"mutated": "ms::MkWhole(\"gis.stream_batch\", 10000, 2, 1000000),",
+"status": "killed",
+"round": "lower bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/crossprogram_limit_settings_censusonehundredfortyone.h",
+"line": 89,
+"original": "ms::MkWhole(\"gis.stream_batch\", 10000, 1, 1000000),",
+"mutated": "ms::MkWhole(\"gis.stream_batch\", 10000, 0, 1000000),",
+"status": "killed",
+"round": "lower bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/crossprogram_limit_settings_censusonehundredfortyone.h",
+"line": 89,
+"original": "ms::MkWhole(\"gis.stream_batch\", 10000, 1, 1000000),",
+"mutated": "ms::MkWhole(\"gis.stream_batch\", 10000, 1, 1000001),",
+"status": "killed",
+"round": "upper bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/crossprogram_limit_settings_censusonehundredfortyone.h",
+"line": 89,
+"original": "ms::MkWhole(\"gis.stream_batch\", 10000, 1, 1000000),",
+"mutated": "ms::MkWhole(\"gis.stream_batch\", 10000, 1, 999999),",
+"status": "killed",
+"round": "upper bound lowered"
+}
+]

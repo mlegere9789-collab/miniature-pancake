@@ -1,0 +1,50 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/crossprogram_limit_settings_censusonehundredfortyone.h",
+"line": 60,
+"original": "ms::MkWhole(\"signin.prompts_max\", 1, 0, 10),",
+"mutated": "ms::MkWhole(\"signin.prompts_max\", 2, 0, 10),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/crossprogram_limit_settings_censusonehundredfortyone.h",
+"line": 60,
+"original": "ms::MkWhole(\"signin.prompts_max\", 1, 0, 10),",
+"mutated": "ms::MkWhole(\"signin.prompts_maxx\", 1, 0, 10),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/crossprogram_limit_settings_censusonehundredfortyone.h",
+"line": 60,
+"original": "ms::MkWhole(\"signin.prompts_max\", 1, 0, 10),",
+"mutated": "ms::MkWhole(\"signin.prompts_max\", 1, 1, 10),",
+"status": "killed",
+"round": "lower bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/crossprogram_limit_settings_censusonehundredfortyone.h",
+"line": 60,
+"original": "ms::MkWhole(\"signin.prompts_max\", 1, 0, 10),",
+"mutated": "ms::MkWhole(\"signin.prompts_max\", 1, -1, 10),",
+"status": "killed",
+"round": "lower bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/crossprogram_limit_settings_censusonehundredfortyone.h",
+"line": 60,
+"original": "ms::MkWhole(\"signin.prompts_max\", 1, 0, 10),",
+"mutated": "ms::MkWhole(\"signin.prompts_max\", 1, 0, 11),",
+"status": "killed",
+"round": "upper bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/crossprogram_limit_settings_censusonehundredfortyone.h",
+"line": 60,
+"original": "ms::MkWhole(\"signin.prompts_max\", 1, 0, 10),",
+"mutated": "ms::MkWhole(\"signin.prompts_max\", 1, 0, 9),",
+"status": "killed",
+"round": "upper bound lowered"
+}
+]
