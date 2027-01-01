@@ -4,7 +4,7 @@ standard library assertions and the address and undefined-behaviour sanitizers; 
 
     asan_mutants_censushundredfive.py <worktree> <scratch dir> <out json> FILE:LINE:GATE_JSON [FILE:LINE:GATE_JSON ...]
 
-The mutated line is taken verbatim from the gate file (the survivor with the relational operator on that line). Python 3.9, standard library only."""
+The mutated line is taken verbatim from the gate file (the survivor with the relational operator on that line). ASAN_DESC (comma separated survivor descriptions) limits the run to those mutants. Python 3.9, standard library only."""
 import json
 import os
 import shutil
@@ -57,7 +57,10 @@ def main():
         g = json.load(open(gate))
         cands = [s for s in g["survivors"] if s["file"] == path and s["line"] == line]
         assert cands, spec
+        only = [x for x in os.environ.get("ASAN_DESC", "").split(",") if x]
         for s in cands:
+            if only and s["desc"] not in only:
+                continue
             one(wt, scratch, T, inc, main_cpp, flags, path, line, s, recs)
         continue
     json.dump(recs, open(out, "w"), indent=1)

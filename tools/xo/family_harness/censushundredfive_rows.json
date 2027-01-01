@@ -1,448 +1,13 @@
 [
  {
-  "id": "D8-SKETCHUP-CENSUS-0517",
-  "test": "extra::FamCensusHundredFiveLayoutBringToFront",
-  "program": "sketchup",
-  "op": "the model command bring_to_front: moves every selected rectangle to the top of its own layer's stack, keeping the order among the selected, so that the order of the other rectangles of that layer is unchanged, and is refused when nothing is selected, when the selection holds anything but rectangles, or when no rectangle would change place; one undo step",
-  "statement": "Dino 8 keeps the Bring to Front feature as the command bring_to_front of its layout and modelling edit model: it moves every selected rectangle to the top of its own layer's stack, keeping the order among the selected, so that the order of the other rectangles of that layer is unchanged, and is refused when nothing is selected, when the selection holds anything but rectangles, or when no rectangle would change place; one undo step; it takes only the declared arguments and refuses every other call with a message that starts with the command name, leaving the board and the undo list as they were.",
-  "split_id": "D8-SKETCHUP-SPLITB-6551",
-  "rest": "the reference program's own stacking across layers and page-level z order",
-  "corpus": "fam_censushundredfive_tests.cpp: 177 scripted calls in 22 cases of the model command bring_to_front (144 accepted, 119 undo steps, 1 with two redo entries pending; refused, undone, redone) replayed against the independent model's texts",
-  "tolerance": {
-   "class": "EXACT",
-   "threshold": "board texts, messages and depths compared exactly"
-  },
-  "clauses": [
-   {
-    "id": "c1",
-    "text": "every scripted call that the declared grammar accepts succeeds, answers the model's message and leaves the board exactly as the independent model's text says (items in stacking order with kind, numbers, flags, matrix, layers, selection, axes, the two remembered distances, the two modes, the edit context)"
-   },
-   {
-    "id": "c2",
-    "text": "every other scripted call (wrong argument count, number or name outside the declared form, missing item, wrong item kind, empty selection, refused effect) is refused with exactly the model's message, and the board text and the two undo depths stay as they were"
-   },
-   {
-    "id": "c3",
-    "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call (modes and context kept) and after one redo the text from after it; a call that is not an undo step leaves both depths as they were; a recorded call made after two undos clears the two pending redo entries"
-   }
-  ],
-  "notes": "P2 census105 2026-12-31: test extra::FamCensusHundredFiveLayoutBringToFront in dino8-kernel/tests/extra/fam_censushundredfive_tests.cpp, tables from tools/xo/family_harness/gen_censushundredfive.py (oracle: censushundredfive_oracle.py, a Python model with exact rational arithmetic and a copied-state undo journal); clauses c1, c2, c3 all asserted; narrowed to the model command bring_to_front of the layout and modelling edit model, remainder in open row D8-SKETCHUP-SPLITB-6551"
- },
- {
-  "id": "D8-SKETCHUP-CENSUS-0518",
-  "test": "extra::FamCensusHundredFiveLayoutBringForward",
-  "program": "sketchup",
-  "op": "the model command bring_forward: swaps every selected rectangle that has an unselected rectangle directly above it on its layer with that neighbour, scanning from the top, so a selected block moves up one place at a time, and is refused when nothing is selected, when the selection holds anything but rectangles, or when no rectangle would change place; one undo step",
-  "statement": "Dino 8 keeps the Bring Forward feature as the command bring_forward of its layout and modelling edit model: it swaps every selected rectangle that has an unselected rectangle directly above it on its layer with that neighbour, scanning from the top, so a selected block moves up one place at a time, and is refused when nothing is selected, when the selection holds anything but rectangles, or when no rectangle would change place; one undo step; it takes only the declared arguments and refuses every other call with a message that starts with the command name, leaving the board and the undo list as they were.",
-  "split_id": "D8-SKETCHUP-SPLITB-6552",
-  "rest": "the reference program's definition of one place for entities of different kinds",
-  "corpus": "fam_censushundredfive_tests.cpp: 177 scripted calls in 22 cases of the model command bring_forward (145 accepted, 120 undo steps, 1 with two redo entries pending; refused, undone, redone) replayed against the independent model's texts",
-  "tolerance": {
-   "class": "EXACT",
-   "threshold": "board texts, messages and depths compared exactly"
-  },
-  "clauses": [
-   {
-    "id": "c1",
-    "text": "every scripted call that the declared grammar accepts succeeds, answers the model's message and leaves the board exactly as the independent model's text says (items in stacking order with kind, numbers, flags, matrix, layers, selection, axes, the two remembered distances, the two modes, the edit context)"
-   },
-   {
-    "id": "c2",
-    "text": "every other scripted call (wrong argument count, number or name outside the declared form, missing item, wrong item kind, empty selection, refused effect) is refused with exactly the model's message, and the board text and the two undo depths stay as they were"
-   },
-   {
-    "id": "c3",
-    "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call (modes and context kept) and after one redo the text from after it; a call that is not an undo step leaves both depths as they were; a recorded call made after two undos clears the two pending redo entries"
-   }
-  ],
-  "notes": "P2 census105 2026-12-31: test extra::FamCensusHundredFiveLayoutBringForward in dino8-kernel/tests/extra/fam_censushundredfive_tests.cpp, tables from tools/xo/family_harness/gen_censushundredfive.py (oracle: censushundredfive_oracle.py, a Python model with exact rational arithmetic and a copied-state undo journal); clauses c1, c2, c3 all asserted; narrowed to the model command bring_forward of the layout and modelling edit model, remainder in open row D8-SKETCHUP-SPLITB-6552"
- },
- {
-  "id": "D8-SKETCHUP-CENSUS-0519",
-  "test": "extra::FamCensusHundredFiveLayoutSendBackward",
-  "program": "sketchup",
-  "op": "the model command send_backward: swaps every selected rectangle that has an unselected rectangle directly below it on its layer with that neighbour, scanning from the bottom, and is refused when nothing is selected, when the selection holds anything but rectangles, or when no rectangle would change place; one undo step",
-  "statement": "Dino 8 keeps the Send Backward feature as the command send_backward of its layout and modelling edit model: it swaps every selected rectangle that has an unselected rectangle directly below it on its layer with that neighbour, scanning from the bottom, and is refused when nothing is selected, when the selection holds anything but rectangles, or when no rectangle would change place; one undo step; it takes only the declared arguments and refuses every other call with a message that starts with the command name, leaving the board and the undo list as they were.",
-  "split_id": "D8-SKETCHUP-SPLITB-6553",
-  "rest": "the reference program's definition of one place for entities of different kinds",
-  "corpus": "fam_censushundredfive_tests.cpp: 177 scripted calls in 22 cases of the model command send_backward (145 accepted, 120 undo steps, 1 with two redo entries pending; refused, undone, redone) replayed against the independent model's texts",
-  "tolerance": {
-   "class": "EXACT",
-   "threshold": "board texts, messages and depths compared exactly"
-  },
-  "clauses": [
-   {
-    "id": "c1",
-    "text": "every scripted call that the declared grammar accepts succeeds, answers the model's message and leaves the board exactly as the independent model's text says (items in stacking order with kind, numbers, flags, matrix, layers, selection, axes, the two remembered distances, the two modes, the edit context)"
-   },
-   {
-    "id": "c2",
-    "text": "every other scripted call (wrong argument count, number or name outside the declared form, missing item, wrong item kind, empty selection, refused effect) is refused with exactly the model's message, and the board text and the two undo depths stay as they were"
-   },
-   {
-    "id": "c3",
-    "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call (modes and context kept) and after one redo the text from after it; a call that is not an undo step leaves both depths as they were; a recorded call made after two undos clears the two pending redo entries"
-   }
-  ],
-  "notes": "P2 census105 2026-12-31: test extra::FamCensusHundredFiveLayoutSendBackward in dino8-kernel/tests/extra/fam_censushundredfive_tests.cpp, tables from tools/xo/family_harness/gen_censushundredfive.py (oracle: censushundredfive_oracle.py, a Python model with exact rational arithmetic and a copied-state undo journal); clauses c1, c2, c3 all asserted; narrowed to the model command send_backward of the layout and modelling edit model, remainder in open row D8-SKETCHUP-SPLITB-6553"
- },
- {
-  "id": "D8-SKETCHUP-CENSUS-0520",
-  "test": "extra::FamCensusHundredFiveLayoutSendToBack",
-  "program": "sketchup",
-  "op": "the model command send_to_back: moves every selected rectangle to the bottom of its own layer's stack, keeping the order among the selected, and is refused when nothing is selected, when the selection holds anything but rectangles, or when no rectangle would change place; one undo step",
-  "statement": "Dino 8 keeps the Send to Back feature as the command send_to_back of its layout and modelling edit model: it moves every selected rectangle to the bottom of its own layer's stack, keeping the order among the selected, and is refused when nothing is selected, when the selection holds anything but rectangles, or when no rectangle would change place; one undo step; it takes only the declared arguments and refuses every other call with a message that starts with the command name, leaving the board and the undo list as they were.",
-  "split_id": "D8-SKETCHUP-SPLITB-6554",
-  "rest": "the reference program's own stacking across layers and page-level z order",
-  "corpus": "fam_censushundredfive_tests.cpp: 177 scripted calls in 22 cases of the model command send_to_back (144 accepted, 119 undo steps, 1 with two redo entries pending; refused, undone, redone) replayed against the independent model's texts",
-  "tolerance": {
-   "class": "EXACT",
-   "threshold": "board texts, messages and depths compared exactly"
-  },
-  "clauses": [
-   {
-    "id": "c1",
-    "text": "every scripted call that the declared grammar accepts succeeds, answers the model's message and leaves the board exactly as the independent model's text says (items in stacking order with kind, numbers, flags, matrix, layers, selection, axes, the two remembered distances, the two modes, the edit context)"
-   },
-   {
-    "id": "c2",
-    "text": "every other scripted call (wrong argument count, number or name outside the declared form, missing item, wrong item kind, empty selection, refused effect) is refused with exactly the model's message, and the board text and the two undo depths stay as they were"
-   },
-   {
-    "id": "c3",
-    "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call (modes and context kept) and after one redo the text from after it; a call that is not an undo step leaves both depths as they were; a recorded call made after two undos clears the two pending redo entries"
-   }
-  ],
-  "notes": "P2 census105 2026-12-31: test extra::FamCensusHundredFiveLayoutSendToBack in dino8-kernel/tests/extra/fam_censushundredfive_tests.cpp, tables from tools/xo/family_harness/gen_censushundredfive.py (oracle: censushundredfive_oracle.py, a Python model with exact rational arithmetic and a copied-state undo journal); clauses c1, c2, c3 all asserted; narrowed to the model command send_to_back of the layout and modelling edit model, remainder in open row D8-SKETCHUP-SPLITB-6554"
- },
- {
-  "id": "D8-SKETCHUP-CENSUS-0523",
-  "test": "extra::FamCensusHundredFiveLayoutAlignLeft",
-  "program": "sketchup",
-  "op": "the model command align_left: moves every selected rectangle sideways so that its left edge lies on the smallest left edge of the selection, keeps every size, and is refused with fewer than two selected rectangles, a non-rectangle in the selection, or when nothing would move; one undo step",
-  "statement": "Dino 8 keeps the Align Left feature as the command align_left of its layout and modelling edit model: it moves every selected rectangle sideways so that its left edge lies on the smallest left edge of the selection, keeps every size, and is refused with fewer than two selected rectangles, a non-rectangle in the selection, or when nothing would move; one undo step; it takes only the declared arguments and refuses every other call with a message that starts with the command name, leaving the board and the undo list as they were.",
-  "split_id": "D8-SKETCHUP-SPLITB-6555",
-  "rest": "alignment to the page, to a key object and the reference program's own handling of rotated entities",
-  "corpus": "fam_censushundredfive_tests.cpp: 115 scripted calls in 17 cases of the model command align_left (104 accepted, 84 undo steps, 1 with two redo entries pending; refused, undone, redone) replayed against the independent model's texts",
-  "tolerance": {
-   "class": "EXACT",
-   "threshold": "board texts, messages and depths compared exactly"
-  },
-  "clauses": [
-   {
-    "id": "c1",
-    "text": "every scripted call that the declared grammar accepts succeeds, answers the model's message and leaves the board exactly as the independent model's text says (items in stacking order with kind, numbers, flags, matrix, layers, selection, axes, the two remembered distances, the two modes, the edit context)"
-   },
-   {
-    "id": "c2",
-    "text": "every other scripted call (wrong argument count, number or name outside the declared form, missing item, wrong item kind, empty selection, refused effect) is refused with exactly the model's message, and the board text and the two undo depths stay as they were"
-   },
-   {
-    "id": "c3",
-    "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call (modes and context kept) and after one redo the text from after it; a call that is not an undo step leaves both depths as they were; a recorded call made after two undos clears the two pending redo entries"
-   }
-  ],
-  "notes": "P2 census105 2026-12-31: test extra::FamCensusHundredFiveLayoutAlignLeft in dino8-kernel/tests/extra/fam_censushundredfive_tests.cpp, tables from tools/xo/family_harness/gen_censushundredfive.py (oracle: censushundredfive_oracle.py, a Python model with exact rational arithmetic and a copied-state undo journal); clauses c1, c2, c3 all asserted; narrowed to the model command align_left of the layout and modelling edit model, remainder in open row D8-SKETCHUP-SPLITB-6555"
- },
- {
-  "id": "D8-SKETCHUP-CENSUS-0524",
-  "test": "extra::FamCensusHundredFiveLayoutAlignRight",
-  "program": "sketchup",
-  "op": "the model command align_right: moves every selected rectangle sideways so that its right edge lies on the largest right edge of the selection, keeps every size, and is refused with fewer than two selected rectangles, a non-rectangle in the selection, or when nothing would move; one undo step",
-  "statement": "Dino 8 keeps the Align Right feature as the command align_right of its layout and modelling edit model: it moves every selected rectangle sideways so that its right edge lies on the largest right edge of the selection, keeps every size, and is refused with fewer than two selected rectangles, a non-rectangle in the selection, or when nothing would move; one undo step; it takes only the declared arguments and refuses every other call with a message that starts with the command name, leaving the board and the undo list as they were.",
-  "split_id": "D8-SKETCHUP-SPLITB-6556",
-  "rest": "alignment to the page, to a key object and the reference program's own handling of rotated entities",
-  "corpus": "fam_censushundredfive_tests.cpp: 115 scripted calls in 17 cases of the model command align_right (105 accepted, 85 undo steps, 1 with two redo entries pending; refused, undone, redone) replayed against the independent model's texts",
-  "tolerance": {
-   "class": "EXACT",
-   "threshold": "board texts, messages and depths compared exactly"
-  },
-  "clauses": [
-   {
-    "id": "c1",
-    "text": "every scripted call that the declared grammar accepts succeeds, answers the model's message and leaves the board exactly as the independent model's text says (items in stacking order with kind, numbers, flags, matrix, layers, selection, axes, the two remembered distances, the two modes, the edit context)"
-   },
-   {
-    "id": "c2",
-    "text": "every other scripted call (wrong argument count, number or name outside the declared form, missing item, wrong item kind, empty selection, refused effect) is refused with exactly the model's message, and the board text and the two undo depths stay as they were"
-   },
-   {
-    "id": "c3",
-    "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call (modes and context kept) and after one redo the text from after it; a call that is not an undo step leaves both depths as they were; a recorded call made after two undos clears the two pending redo entries"
-   }
-  ],
-  "notes": "P2 census105 2026-12-31: test extra::FamCensusHundredFiveLayoutAlignRight in dino8-kernel/tests/extra/fam_censushundredfive_tests.cpp, tables from tools/xo/family_harness/gen_censushundredfive.py (oracle: censushundredfive_oracle.py, a Python model with exact rational arithmetic and a copied-state undo journal); clauses c1, c2, c3 all asserted; narrowed to the model command align_right of the layout and modelling edit model, remainder in open row D8-SKETCHUP-SPLITB-6556"
- },
- {
-  "id": "D8-SKETCHUP-CENSUS-0525",
-  "test": "extra::FamCensusHundredFiveLayoutAlignTop",
-  "program": "sketchup",
-  "op": "the model command align_top: moves every selected rectangle up or down so that its top edge lies on the largest top edge of the selection (y grows upward), keeps every size, and is refused with fewer than two selected rectangles, a non-rectangle in the selection, or when nothing would move; one undo step",
-  "statement": "Dino 8 keeps the Align Top feature as the command align_top of its layout and modelling edit model: it moves every selected rectangle up or down so that its top edge lies on the largest top edge of the selection (y grows upward), keeps every size, and is refused with fewer than two selected rectangles, a non-rectangle in the selection, or when nothing would move; one undo step; it takes only the declared arguments and refuses every other call with a message that starts with the command name, leaving the board and the undo list as they were.",
-  "split_id": "D8-SKETCHUP-SPLITB-6557",
-  "rest": "alignment to the page, to a key object and the reference program's own handling of rotated entities",
-  "corpus": "fam_censushundredfive_tests.cpp: 115 scripted calls in 17 cases of the model command align_top (106 accepted, 86 undo steps, 1 with two redo entries pending; refused, undone, redone) replayed against the independent model's texts",
-  "tolerance": {
-   "class": "EXACT",
-   "threshold": "board texts, messages and depths compared exactly"
-  },
-  "clauses": [
-   {
-    "id": "c1",
-    "text": "every scripted call that the declared grammar accepts succeeds, answers the model's message and leaves the board exactly as the independent model's text says (items in stacking order with kind, numbers, flags, matrix, layers, selection, axes, the two remembered distances, the two modes, the edit context)"
-   },
-   {
-    "id": "c2",
-    "text": "every other scripted call (wrong argument count, number or name outside the declared form, missing item, wrong item kind, empty selection, refused effect) is refused with exactly the model's message, and the board text and the two undo depths stay as they were"
-   },
-   {
-    "id": "c3",
-    "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call (modes and context kept) and after one redo the text from after it; a call that is not an undo step leaves both depths as they were; a recorded call made after two undos clears the two pending redo entries"
-   }
-  ],
-  "notes": "P2 census105 2026-12-31: test extra::FamCensusHundredFiveLayoutAlignTop in dino8-kernel/tests/extra/fam_censushundredfive_tests.cpp, tables from tools/xo/family_harness/gen_censushundredfive.py (oracle: censushundredfive_oracle.py, a Python model with exact rational arithmetic and a copied-state undo journal); clauses c1, c2, c3 all asserted; narrowed to the model command align_top of the layout and modelling edit model, remainder in open row D8-SKETCHUP-SPLITB-6557"
- },
- {
-  "id": "D8-SKETCHUP-CENSUS-0526",
-  "test": "extra::FamCensusHundredFiveLayoutAlignBottom",
-  "program": "sketchup",
-  "op": "the model command align_bottom: moves every selected rectangle up or down so that its bottom edge lies on the smallest bottom edge of the selection, keeps every size, and is refused with fewer than two selected rectangles, a non-rectangle in the selection, or when nothing would move; one undo step",
-  "statement": "Dino 8 keeps the Align Bottom feature as the command align_bottom of its layout and modelling edit model: it moves every selected rectangle up or down so that its bottom edge lies on the smallest bottom edge of the selection, keeps every size, and is refused with fewer than two selected rectangles, a non-rectangle in the selection, or when nothing would move; one undo step; it takes only the declared arguments and refuses every other call with a message that starts with the command name, leaving the board and the undo list as they were.",
-  "split_id": "D8-SKETCHUP-SPLITB-6558",
-  "rest": "alignment to the page, to a key object and the reference program's own handling of rotated entities",
-  "corpus": "fam_censushundredfive_tests.cpp: 115 scripted calls in 17 cases of the model command align_bottom (106 accepted, 86 undo steps, 1 with two redo entries pending; refused, undone, redone) replayed against the independent model's texts",
-  "tolerance": {
-   "class": "EXACT",
-   "threshold": "board texts, messages and depths compared exactly"
-  },
-  "clauses": [
-   {
-    "id": "c1",
-    "text": "every scripted call that the declared grammar accepts succeeds, answers the model's message and leaves the board exactly as the independent model's text says (items in stacking order with kind, numbers, flags, matrix, layers, selection, axes, the two remembered distances, the two modes, the edit context)"
-   },
-   {
-    "id": "c2",
-    "text": "every other scripted call (wrong argument count, number or name outside the declared form, missing item, wrong item kind, empty selection, refused effect) is refused with exactly the model's message, and the board text and the two undo depths stay as they were"
-   },
-   {
-    "id": "c3",
-    "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call (modes and context kept) and after one redo the text from after it; a call that is not an undo step leaves both depths as they were; a recorded call made after two undos clears the two pending redo entries"
-   }
-  ],
-  "notes": "P2 census105 2026-12-31: test extra::FamCensusHundredFiveLayoutAlignBottom in dino8-kernel/tests/extra/fam_censushundredfive_tests.cpp, tables from tools/xo/family_harness/gen_censushundredfive.py (oracle: censushundredfive_oracle.py, a Python model with exact rational arithmetic and a copied-state undo journal); clauses c1, c2, c3 all asserted; narrowed to the model command align_bottom of the layout and modelling edit model, remainder in open row D8-SKETCHUP-SPLITB-6558"
- },
- {
-  "id": "D8-SKETCHUP-CENSUS-0527",
-  "test": "extra::FamCensusHundredFiveLayoutAlignHcenter",
-  "program": "sketchup",
-  "op": "the model command align_hcenter: moves every selected rectangle sideways so that its centre lies on the vertical line through the centre of the selection's bounding box (half-unit results are exact), keeps every size, and is refused with fewer than two selected rectangles, a non-rectangle in the selection, or when nothing would move; one undo step",
-  "statement": "Dino 8 keeps the Align Horizontal Centers feature as the command align_hcenter of its layout and modelling edit model: it moves every selected rectangle sideways so that its centre lies on the vertical line through the centre of the selection's bounding box (half-unit results are exact), keeps every size, and is refused with fewer than two selected rectangles, a non-rectangle in the selection, or when nothing would move; one undo step; it takes only the declared arguments and refuses every other call with a message that starts with the command name, leaving the board and the undo list as they were.",
-  "split_id": "D8-SKETCHUP-SPLITB-6559",
-  "rest": "alignment to the page, to a key object and the reference program's own handling of rotated entities",
-  "corpus": "fam_censushundredfive_tests.cpp: 115 scripted calls in 17 cases of the model command align_hcenter (105 accepted, 85 undo steps, 1 with two redo entries pending; refused, undone, redone) replayed against the independent model's texts",
-  "tolerance": {
-   "class": "EXACT",
-   "threshold": "board texts, messages and depths compared exactly"
-  },
-  "clauses": [
-   {
-    "id": "c1",
-    "text": "every scripted call that the declared grammar accepts succeeds, answers the model's message and leaves the board exactly as the independent model's text says (items in stacking order with kind, numbers, flags, matrix, layers, selection, axes, the two remembered distances, the two modes, the edit context)"
-   },
-   {
-    "id": "c2",
-    "text": "every other scripted call (wrong argument count, number or name outside the declared form, missing item, wrong item kind, empty selection, refused effect) is refused with exactly the model's message, and the board text and the two undo depths stay as they were"
-   },
-   {
-    "id": "c3",
-    "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call (modes and context kept) and after one redo the text from after it; a call that is not an undo step leaves both depths as they were; a recorded call made after two undos clears the two pending redo entries"
-   }
-  ],
-  "notes": "P2 census105 2026-12-31: test extra::FamCensusHundredFiveLayoutAlignHcenter in dino8-kernel/tests/extra/fam_censushundredfive_tests.cpp, tables from tools/xo/family_harness/gen_censushundredfive.py (oracle: censushundredfive_oracle.py, a Python model with exact rational arithmetic and a copied-state undo journal); clauses c1, c2, c3 all asserted; narrowed to the model command align_hcenter of the layout and modelling edit model, remainder in open row D8-SKETCHUP-SPLITB-6559"
- },
- {
-  "id": "D8-SKETCHUP-CENSUS-0528",
-  "test": "extra::FamCensusHundredFiveLayoutAlignVcenter",
-  "program": "sketchup",
-  "op": "the model command align_vcenter: moves every selected rectangle up or down so that its centre lies on the horizontal line through the centre of the selection's bounding box (half-unit results are exact), keeps every size, and is refused with fewer than two selected rectangles, a non-rectangle in the selection, or when nothing would move; one undo step",
-  "statement": "Dino 8 keeps the Align Vertical Centers feature as the command align_vcenter of its layout and modelling edit model: it moves every selected rectangle up or down so that its centre lies on the horizontal line through the centre of the selection's bounding box (half-unit results are exact), keeps every size, and is refused with fewer than two selected rectangles, a non-rectangle in the selection, or when nothing would move; one undo step; it takes only the declared arguments and refuses every other call with a message that starts with the command name, leaving the board and the undo list as they were.",
-  "split_id": "D8-SKETCHUP-SPLITB-6560",
-  "rest": "alignment to the page, to a key object and the reference program's own handling of rotated entities",
-  "corpus": "fam_censushundredfive_tests.cpp: 115 scripted calls in 17 cases of the model command align_vcenter (106 accepted, 86 undo steps, 1 with two redo entries pending; refused, undone, redone) replayed against the independent model's texts",
-  "tolerance": {
-   "class": "EXACT",
-   "threshold": "board texts, messages and depths compared exactly"
-  },
-  "clauses": [
-   {
-    "id": "c1",
-    "text": "every scripted call that the declared grammar accepts succeeds, answers the model's message and leaves the board exactly as the independent model's text says (items in stacking order with kind, numbers, flags, matrix, layers, selection, axes, the two remembered distances, the two modes, the edit context)"
-   },
-   {
-    "id": "c2",
-    "text": "every other scripted call (wrong argument count, number or name outside the declared form, missing item, wrong item kind, empty selection, refused effect) is refused with exactly the model's message, and the board text and the two undo depths stay as they were"
-   },
-   {
-    "id": "c3",
-    "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call (modes and context kept) and after one redo the text from after it; a call that is not an undo step leaves both depths as they were; a recorded call made after two undos clears the two pending redo entries"
-   }
-  ],
-  "notes": "P2 census105 2026-12-31: test extra::FamCensusHundredFiveLayoutAlignVcenter in dino8-kernel/tests/extra/fam_censushundredfive_tests.cpp, tables from tools/xo/family_harness/gen_censushundredfive.py (oracle: censushundredfive_oracle.py, a Python model with exact rational arithmetic and a copied-state undo journal); clauses c1, c2, c3 all asserted; narrowed to the model command align_vcenter of the layout and modelling edit model, remainder in open row D8-SKETCHUP-SPLITB-6560"
- },
- {
-  "id": "D8-SKETCHUP-CENSUS-0521",
-  "test": "extra::FamCensusHundredFiveLayoutFlipH",
-  "program": "sketchup",
-  "op": "the model command flip_h: mirrors the selected rectangles left to right inside the bounding box of the selection (x becomes the sum of the smallest left and largest right edge minus x) and toggles each one's horizontal-flip flag, so two flips restore the board; refused when nothing is selected or the selection holds a non-rectangle; one undo step",
-  "statement": "Dino 8 keeps the Flip Horizontal feature as the command flip_h of its layout and modelling edit model: it mirrors the selected rectangles left to right inside the bounding box of the selection (x becomes the sum of the smallest left and largest right edge minus x) and toggles each one's horizontal-flip flag, so two flips restore the board; refused when nothing is selected or the selection holds a non-rectangle; one undo step; it takes only the declared arguments and refuses every other call with a message that starts with the command name, leaving the board and the undo list as they were.",
-  "split_id": "D8-SKETCHUP-SPLITB-6561",
-  "rest": "how the reference program flips the pixels, text and line ends of each entity kind",
-  "corpus": "fam_censushundredfive_tests.cpp: 73 scripted calls in 12 cases of the model command flip_h (70 accepted, 54 undo steps, 1 with two redo entries pending; refused, undone, redone) replayed against the independent model's texts",
-  "tolerance": {
-   "class": "EXACT",
-   "threshold": "board texts, messages and depths compared exactly"
-  },
-  "clauses": [
-   {
-    "id": "c1",
-    "text": "every scripted call that the declared grammar accepts succeeds, answers the model's message and leaves the board exactly as the independent model's text says (items in stacking order with kind, numbers, flags, matrix, layers, selection, axes, the two remembered distances, the two modes, the edit context)"
-   },
-   {
-    "id": "c2",
-    "text": "every other scripted call (wrong argument count, number or name outside the declared form, missing item, wrong item kind, empty selection, refused effect) is refused with exactly the model's message, and the board text and the two undo depths stay as they were"
-   },
-   {
-    "id": "c3",
-    "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call (modes and context kept) and after one redo the text from after it; a call that is not an undo step leaves both depths as they were; a recorded call made after two undos clears the two pending redo entries"
-   }
-  ],
-  "notes": "P2 census105 2026-12-31: test extra::FamCensusHundredFiveLayoutFlipH in dino8-kernel/tests/extra/fam_censushundredfive_tests.cpp, tables from tools/xo/family_harness/gen_censushundredfive.py (oracle: censushundredfive_oracle.py, a Python model with exact rational arithmetic and a copied-state undo journal); clauses c1, c2, c3 all asserted; narrowed to the model command flip_h of the layout and modelling edit model, remainder in open row D8-SKETCHUP-SPLITB-6561"
- },
- {
-  "id": "D8-SKETCHUP-CENSUS-0522",
-  "test": "extra::FamCensusHundredFiveLayoutFlipV",
-  "program": "sketchup",
-  "op": "the model command flip_v: mirrors the selected rectangles top to bottom inside the bounding box of the selection and toggles each one's vertical-flip flag, so two flips restore the board; refused when nothing is selected or the selection holds a non-rectangle; one undo step",
-  "statement": "Dino 8 keeps the Flip Vertical feature as the command flip_v of its layout and modelling edit model: it mirrors the selected rectangles top to bottom inside the bounding box of the selection and toggles each one's vertical-flip flag, so two flips restore the board; refused when nothing is selected or the selection holds a non-rectangle; one undo step; it takes only the declared arguments and refuses every other call with a message that starts with the command name, leaving the board and the undo list as they were.",
-  "split_id": "D8-SKETCHUP-SPLITB-6562",
-  "rest": "how the reference program flips the pixels, text and line ends of each entity kind",
-  "corpus": "fam_censushundredfive_tests.cpp: 73 scripted calls in 12 cases of the model command flip_v (70 accepted, 54 undo steps, 1 with two redo entries pending; refused, undone, redone) replayed against the independent model's texts",
-  "tolerance": {
-   "class": "EXACT",
-   "threshold": "board texts, messages and depths compared exactly"
-  },
-  "clauses": [
-   {
-    "id": "c1",
-    "text": "every scripted call that the declared grammar accepts succeeds, answers the model's message and leaves the board exactly as the independent model's text says (items in stacking order with kind, numbers, flags, matrix, layers, selection, axes, the two remembered distances, the two modes, the edit context)"
-   },
-   {
-    "id": "c2",
-    "text": "every other scripted call (wrong argument count, number or name outside the declared form, missing item, wrong item kind, empty selection, refused effect) is refused with exactly the model's message, and the board text and the two undo depths stay as they were"
-   },
-   {
-    "id": "c3",
-    "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call (modes and context kept) and after one redo the text from after it; a call that is not an undo step leaves both depths as they were; a recorded call made after two undos clears the two pending redo entries"
-   }
-  ],
-  "notes": "P2 census105 2026-12-31: test extra::FamCensusHundredFiveLayoutFlipV in dino8-kernel/tests/extra/fam_censushundredfive_tests.cpp, tables from tools/xo/family_harness/gen_censushundredfive.py (oracle: censushundredfive_oracle.py, a Python model with exact rational arithmetic and a copied-state undo journal); clauses c1, c2, c3 all asserted; narrowed to the model command flip_v of the layout and modelling edit model, remainder in open row D8-SKETCHUP-SPLITB-6562"
- },
- {
-  "id": "D8-SKETCHUP-CENSUS-0531",
-  "test": "extra::FamCensusHundredFiveLayoutMoveToLayer",
-  "program": "sketchup",
-  "op": "the model command move_to_layer: moves every selected rectangle to the named layer and places the moved ones, in their old relative order, directly above the topmost rectangle left on that layer (at the end of the list when the layer has none), and is refused for a bad or unknown layer name, an empty or non-rectangle selection, or when every selected rectangle is already there; one undo step",
-  "statement": "Dino 8 keeps the Move to Layer feature as the command move_to_layer of its layout and modelling edit model: it moves every selected rectangle to the named layer and places the moved ones, in their old relative order, directly above the topmost rectangle left on that layer (at the end of the list when the layer has none), and is refused for a bad or unknown layer name, an empty or non-rectangle selection, or when every selected rectangle is already there; one undo step; it takes only the declared arguments and refuses every other call with a message that starts with the command name, leaving the board and the undo list as they were.",
-  "split_id": "D8-SKETCHUP-SPLITB-6563",
-  "rest": "the reference program's layer lock, visibility and sharing rules",
-  "corpus": "fam_censushundredfive_tests.cpp: 362 scripted calls in 46 cases of the model command move_to_layer (336 accepted, 287 undo steps, 1 with two redo entries pending; refused, undone, redone) replayed against the independent model's texts",
-  "tolerance": {
-   "class": "EXACT",
-   "threshold": "board texts, messages and depths compared exactly"
-  },
-  "clauses": [
-   {
-    "id": "c1",
-    "text": "every scripted call that the declared grammar accepts succeeds, answers the model's message and leaves the board exactly as the independent model's text says (items in stacking order with kind, numbers, flags, matrix, layers, selection, axes, the two remembered distances, the two modes, the edit context)"
-   },
-   {
-    "id": "c2",
-    "text": "every other scripted call (wrong argument count, number or name outside the declared form, missing item, wrong item kind, empty selection, refused effect) is refused with exactly the model's message, and the board text and the two undo depths stay as they were"
-   },
-   {
-    "id": "c3",
-    "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call (modes and context kept) and after one redo the text from after it; a call that is not an undo step leaves both depths as they were; a recorded call made after two undos clears the two pending redo entries"
-   }
-  ],
-  "notes": "P2 census105 2026-12-31: test extra::FamCensusHundredFiveLayoutMoveToLayer in dino8-kernel/tests/extra/fam_censushundredfive_tests.cpp, tables from tools/xo/family_harness/gen_censushundredfive.py (oracle: censushundredfive_oracle.py, a Python model with exact rational arithmetic and a copied-state undo journal); clauses c1, c2, c3 all asserted; narrowed to the model command move_to_layer of the layout and modelling edit model, remainder in open row D8-SKETCHUP-SPLITB-6563"
- },
- {
-  "id": "D8-SKETCHUP-CENSUS-0599",
-  "test": "extra::FamCensusHundredFiveLayoutDeleteLayer",
-  "program": "sketchup",
-  "op": "the model command layer_delete: removes the named layer together with every rectangle on it, takes the removed rectangles out of the selection, and is refused for a bad or unknown name or when it is the only layer; one undo step (undo brings the layer, its rectangles and the selection back)",
-  "statement": "Dino 8 keeps the Delete Layer feature as the command layer_delete of its layout and modelling edit model: it removes the named layer together with every rectangle on it, takes the removed rectangles out of the selection, and is refused for a bad or unknown name or when it is the only layer; one undo step (undo brings the layer, its rectangles and the selection back); it takes only the declared arguments and refuses every other call with a message that starts with the command name, leaving the board and the undo list as they were.",
-  "split_id": "D8-SKETCHUP-SPLITB-6564",
-  "rest": "the reference program's prompt to move entities to another layer and its handling of shared layers",
-  "corpus": "fam_censushundredfive_tests.cpp: 220 scripted calls in 58 cases of the model command layer_delete (174 accepted, 167 undo steps, 1 with two redo entries pending; refused, undone, redone) replayed against the independent model's texts",
-  "tolerance": {
-   "class": "EXACT",
-   "threshold": "board texts, messages and depths compared exactly"
-  },
-  "clauses": [
-   {
-    "id": "c1",
-    "text": "every scripted call that the declared grammar accepts succeeds, answers the model's message and leaves the board exactly as the independent model's text says (items in stacking order with kind, numbers, flags, matrix, layers, selection, axes, the two remembered distances, the two modes, the edit context)"
-   },
-   {
-    "id": "c2",
-    "text": "every other scripted call (wrong argument count, number or name outside the declared form, missing item, wrong item kind, empty selection, refused effect) is refused with exactly the model's message, and the board text and the two undo depths stay as they were"
-   },
-   {
-    "id": "c3",
-    "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call (modes and context kept) and after one redo the text from after it; a call that is not an undo step leaves both depths as they were; a recorded call made after two undos clears the two pending redo entries"
-   }
-  ],
-  "notes": "P2 census105 2026-12-31: test extra::FamCensusHundredFiveLayoutDeleteLayer in dino8-kernel/tests/extra/fam_censushundredfive_tests.cpp, tables from tools/xo/family_harness/gen_censushundredfive.py (oracle: censushundredfive_oracle.py, a Python model with exact rational arithmetic and a copied-state undo journal); clauses c1, c2, c3 all asserted; narrowed to the model command layer_delete of the layout and modelling edit model, remainder in open row D8-SKETCHUP-SPLITB-6564"
- },
- {
-  "id": "D8-SKETCHUP-CENSUS-0659",
-  "test": "extra::FamCensusHundredFiveContextErase",
-  "program": "sketchup",
-  "op": "the model command erase: deletes every selected item of any kind, empties the selection, never reuses an item number, and is refused when nothing is selected; one undo step (undo brings the items and the selection back)",
-  "statement": "Dino 8 keeps the Erase (context menu) feature as the command erase of its layout and modelling edit model: it deletes every selected item of any kind, empties the selection, never reuses an item number, and is refused when nothing is selected; one undo step (undo brings the items and the selection back); it takes only the declared arguments and refuses every other call with a message that starts with the command name, leaving the board and the undo list as they were.",
-  "split_id": "D8-SKETCHUP-SPLITB-6565",
-  "rest": "the reference program's confirmation, locked-item and dependent-item rules",
-  "corpus": "fam_censushundredfive_tests.cpp: 79 scripted calls in 10 cases of the model command erase (76 accepted, 63 undo steps, 1 with two redo entries pending; refused, undone, redone) replayed against the independent model's texts",
-  "tolerance": {
-   "class": "EXACT",
-   "threshold": "board texts, messages and depths compared exactly"
-  },
-  "clauses": [
-   {
-    "id": "c1",
-    "text": "every scripted call that the declared grammar accepts succeeds, answers the model's message and leaves the board exactly as the independent model's text says (items in stacking order with kind, numbers, flags, matrix, layers, selection, axes, the two remembered distances, the two modes, the edit context)"
-   },
-   {
-    "id": "c2",
-    "text": "every other scripted call (wrong argument count, number or name outside the declared form, missing item, wrong item kind, empty selection, refused effect) is refused with exactly the model's message, and the board text and the two undo depths stay as they were"
-   },
-   {
-    "id": "c3",
-    "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call (modes and context kept) and after one redo the text from after it; a call that is not an undo step leaves both depths as they were; a recorded call made after two undos clears the two pending redo entries"
-   }
-  ],
-  "notes": "P2 census105 2026-12-31: test extra::FamCensusHundredFiveContextErase in dino8-kernel/tests/extra/fam_censushundredfive_tests.cpp, tables from tools/xo/family_harness/gen_censushundredfive.py (oracle: censushundredfive_oracle.py, a Python model with exact rational arithmetic and a copied-state undo journal); clauses c1, c2, c3 all asserted; narrowed to the model command erase of the layout and modelling edit model, remainder in open row D8-SKETCHUP-SPLITB-6565"
- },
- {
   "id": "D8-SKETCHUP-CENSUS-0123",
   "test": "extra::FamCensusHundredFiveFlipGroupRed",
   "program": "sketchup",
-  "op": "the model command flip_group_red: mirrors every selected group about its own local x axis through the centre of its local box (the matrix column of that axis changes sign and the translation moves by twice the box centre times that column, so the world position of the box centre stays), and is refused when nothing is selected or the selection holds anything but groups; one undo step, and two flips restore the matrix",
-  "statement": "Dino 8 keeps the Flip Along Group's Red feature as the command flip_group_red of its layout and modelling edit model: it mirrors every selected group about its own local x axis through the centre of its local box (the matrix column of that axis changes sign and the translation moves by twice the box centre times that column, so the world position of the box centre stays), and is refused when nothing is selected or the selection holds anything but groups; one undo step, and two flips restore the matrix; it takes only the declared arguments and refuses every other call with a message that starts with the command name, leaving the board and the undo list as they were.",
-  "split_id": "D8-SKETCHUP-SPLITB-6566",
+  "op": "the model command flip_group_red: mirrors every selected group about its own local x axis through the centre of its local box (the matrix column of that axis changes sign and the translation moves by twice the box centre times that column, so the world position of the box centre stays), and is refused when nothing is selected or the selection holds anything but groups or when a value would leave the range of 1e10; one undo step, and two flips restore the matrix",
+  "statement": "Dino 8 keeps the Flip Along Group's Red feature as the command flip_group_red of its layout and modelling edit model: it mirrors every selected group about its own local x axis through the centre of its local box (the matrix column of that axis changes sign and the translation moves by twice the box centre times that column, so the world position of the box centre stays), and is refused when nothing is selected or the selection holds anything but groups or when a value would leave the range of 1e10; one undo step, and two flips restore the matrix; it takes only the declared arguments and refuses every other call (a line with an empty word is refused as malformed) with a message that starts with the command name, leaving the board and the undo list as they were.",
+  "split_id": "D8-SKETCHUP-SPLITB-6551",
   "rest": "the reference program's own axis definition for groups and components, nested instances and the context menu",
-  "corpus": "fam_censushundredfive_tests.cpp: 150 scripted calls in 18 cases of the model command flip_group_red (123 accepted, 98 undo steps, 1 with two redo entries pending; refused, undone, redone) replayed against the independent model's texts",
+  "corpus": "fam_censushundredfive_tests.cpp: 614 scripted calls in 70 cases of the model command flip_group_red (508 accepted, 419 undo steps, 2 with two redo entries pending; refused, undone, redone) replayed against the independent model's texts",
   "tolerance": {
    "class": "EXACT",
    "threshold": "board texts, messages and depths compared exactly"
@@ -450,28 +15,28 @@
   "clauses": [
    {
     "id": "c1",
-    "text": "every scripted call that the declared grammar accepts succeeds, answers the model's message and leaves the board exactly as the independent model's text says (items in stacking order with kind, numbers, flags, matrix, layers, selection, axes, the two remembered distances, the two modes, the edit context)"
+    "text": "every scripted call that the declared grammar accepts succeeds, answers the model's message and leaves the board exactly as the independent model's text says (items in creation order with kind, numbers and matrix, the selection, the two remembered distances)"
    },
    {
     "id": "c2",
-    "text": "every other scripted call (wrong argument count, number or name outside the declared form, missing item, wrong item kind, empty selection, refused effect) is refused with exactly the model's message, and the board text and the two undo depths stay as they were"
+    "text": "every other scripted call (wrong argument count, number outside the declared form, missing item, wrong item kind, empty selection, refused effect, unknown command, malformed line) is refused with exactly the model's message, and the board text and the two undo depths stay as they were"
    },
    {
     "id": "c3",
-    "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call (modes and context kept) and after one redo the text from after it; a call that is not an undo step leaves both depths as they were; a recorded call made after two undos clears the two pending redo entries"
+    "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were; a recorded call made after two undos clears the two pending redo entries"
    }
   ],
-  "notes": "P2 census105 2026-12-31: test extra::FamCensusHundredFiveFlipGroupRed in dino8-kernel/tests/extra/fam_censushundredfive_tests.cpp, tables from tools/xo/family_harness/gen_censushundredfive.py (oracle: censushundredfive_oracle.py, a Python model with exact rational arithmetic and a copied-state undo journal); clauses c1, c2, c3 all asserted; narrowed to the model command flip_group_red of the layout and modelling edit model, remainder in open row D8-SKETCHUP-SPLITB-6566"
+  "notes": "P2 census105 2026-12-31: test extra::FamCensusHundredFiveFlipGroupRed in dino8-kernel/tests/extra/fam_censushundredfive_tests.cpp, tables from tools/xo/family_harness/gen_censushundredfive.py (oracle: censushundredfive_oracle.py, a Python model with exact rational arithmetic and a copied-state undo journal); clauses c1, c2, c3 all asserted; narrowed to the model command flip_group_red of the layout and modelling edit model, remainder in open row D8-SKETCHUP-SPLITB-6551"
  },
  {
   "id": "D8-SKETCHUP-CENSUS-0124",
   "test": "extra::FamCensusHundredFiveFlipGroupGreen",
   "program": "sketchup",
-  "op": "the model command flip_group_green: mirrors every selected group about its own local y axis through the centre of its local box (the matrix column of that axis changes sign and the translation moves by twice the box centre times that column, so the world position of the box centre stays), and is refused when nothing is selected or the selection holds anything but groups; one undo step, and two flips restore the matrix",
-  "statement": "Dino 8 keeps the Flip Along Group's Green feature as the command flip_group_green of its layout and modelling edit model: it mirrors every selected group about its own local y axis through the centre of its local box (the matrix column of that axis changes sign and the translation moves by twice the box centre times that column, so the world position of the box centre stays), and is refused when nothing is selected or the selection holds anything but groups; one undo step, and two flips restore the matrix; it takes only the declared arguments and refuses every other call with a message that starts with the command name, leaving the board and the undo list as they were.",
-  "split_id": "D8-SKETCHUP-SPLITB-6567",
+  "op": "the model command flip_group_green: mirrors every selected group about its own local y axis through the centre of its local box (the matrix column of that axis changes sign and the translation moves by twice the box centre times that column, so the world position of the box centre stays), and is refused when nothing is selected or the selection holds anything but groups or when a value would leave the range of 1e10; one undo step, and two flips restore the matrix",
+  "statement": "Dino 8 keeps the Flip Along Group's Green feature as the command flip_group_green of its layout and modelling edit model: it mirrors every selected group about its own local y axis through the centre of its local box (the matrix column of that axis changes sign and the translation moves by twice the box centre times that column, so the world position of the box centre stays), and is refused when nothing is selected or the selection holds anything but groups or when a value would leave the range of 1e10; one undo step, and two flips restore the matrix; it takes only the declared arguments and refuses every other call (a line with an empty word is refused as malformed) with a message that starts with the command name, leaving the board and the undo list as they were.",
+  "split_id": "D8-SKETCHUP-SPLITB-6552",
   "rest": "the reference program's own axis definition for groups and components, nested instances and the context menu",
-  "corpus": "fam_censushundredfive_tests.cpp: 150 scripted calls in 18 cases of the model command flip_group_green (124 accepted, 99 undo steps, 1 with two redo entries pending; refused, undone, redone) replayed against the independent model's texts",
+  "corpus": "fam_censushundredfive_tests.cpp: 158 scripted calls in 20 cases of the model command flip_group_green (152 accepted, 126 undo steps, 1 with two redo entries pending; refused, undone, redone) replayed against the independent model's texts",
   "tolerance": {
    "class": "EXACT",
    "threshold": "board texts, messages and depths compared exactly"
@@ -479,28 +44,28 @@
   "clauses": [
    {
     "id": "c1",
-    "text": "every scripted call that the declared grammar accepts succeeds, answers the model's message and leaves the board exactly as the independent model's text says (items in stacking order with kind, numbers, flags, matrix, layers, selection, axes, the two remembered distances, the two modes, the edit context)"
+    "text": "every scripted call that the declared grammar accepts succeeds, answers the model's message and leaves the board exactly as the independent model's text says (items in creation order with kind, numbers and matrix, the selection, the two remembered distances)"
    },
    {
     "id": "c2",
-    "text": "every other scripted call (wrong argument count, number or name outside the declared form, missing item, wrong item kind, empty selection, refused effect) is refused with exactly the model's message, and the board text and the two undo depths stay as they were"
+    "text": "every other scripted call (wrong argument count, number outside the declared form, missing item, wrong item kind, empty selection, refused effect, unknown command, malformed line) is refused with exactly the model's message, and the board text and the two undo depths stay as they were"
    },
    {
     "id": "c3",
-    "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call (modes and context kept) and after one redo the text from after it; a call that is not an undo step leaves both depths as they were; a recorded call made after two undos clears the two pending redo entries"
+    "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were; a recorded call made after two undos clears the two pending redo entries"
    }
   ],
-  "notes": "P2 census105 2026-12-31: test extra::FamCensusHundredFiveFlipGroupGreen in dino8-kernel/tests/extra/fam_censushundredfive_tests.cpp, tables from tools/xo/family_harness/gen_censushundredfive.py (oracle: censushundredfive_oracle.py, a Python model with exact rational arithmetic and a copied-state undo journal); clauses c1, c2, c3 all asserted; narrowed to the model command flip_group_green of the layout and modelling edit model, remainder in open row D8-SKETCHUP-SPLITB-6567"
+  "notes": "P2 census105 2026-12-31: test extra::FamCensusHundredFiveFlipGroupGreen in dino8-kernel/tests/extra/fam_censushundredfive_tests.cpp, tables from tools/xo/family_harness/gen_censushundredfive.py (oracle: censushundredfive_oracle.py, a Python model with exact rational arithmetic and a copied-state undo journal); clauses c1, c2, c3 all asserted; narrowed to the model command flip_group_green of the layout and modelling edit model, remainder in open row D8-SKETCHUP-SPLITB-6552"
  },
  {
   "id": "D8-SKETCHUP-CENSUS-0125",
   "test": "extra::FamCensusHundredFiveFlipGroupBlue",
   "program": "sketchup",
-  "op": "the model command flip_group_blue: mirrors every selected group about its own local z axis through the centre of its local box (the matrix column of that axis changes sign and the translation moves by twice the box centre times that column, so the world position of the box centre stays), and is refused when nothing is selected or the selection holds anything but groups; one undo step, and two flips restore the matrix",
-  "statement": "Dino 8 keeps the Flip Along Group's Blue feature as the command flip_group_blue of its layout and modelling edit model: it mirrors every selected group about its own local z axis through the centre of its local box (the matrix column of that axis changes sign and the translation moves by twice the box centre times that column, so the world position of the box centre stays), and is refused when nothing is selected or the selection holds anything but groups; one undo step, and two flips restore the matrix; it takes only the declared arguments and refuses every other call with a message that starts with the command name, leaving the board and the undo list as they were.",
-  "split_id": "D8-SKETCHUP-SPLITB-6568",
+  "op": "the model command flip_group_blue: mirrors every selected group about its own local z axis through the centre of its local box (the matrix column of that axis changes sign and the translation moves by twice the box centre times that column, so the world position of the box centre stays), and is refused when nothing is selected or the selection holds anything but groups or when a value would leave the range of 1e10; one undo step, and two flips restore the matrix",
+  "statement": "Dino 8 keeps the Flip Along Group's Blue feature as the command flip_group_blue of its layout and modelling edit model: it mirrors every selected group about its own local z axis through the centre of its local box (the matrix column of that axis changes sign and the translation moves by twice the box centre times that column, so the world position of the box centre stays), and is refused when nothing is selected or the selection holds anything but groups or when a value would leave the range of 1e10; one undo step, and two flips restore the matrix; it takes only the declared arguments and refuses every other call (a line with an empty word is refused as malformed) with a message that starts with the command name, leaving the board and the undo list as they were.",
+  "split_id": "D8-SKETCHUP-SPLITB-6553",
   "rest": "the reference program's own axis definition for groups and components, nested instances and the context menu",
-  "corpus": "fam_censushundredfive_tests.cpp: 150 scripted calls in 18 cases of the model command flip_group_blue (124 accepted, 99 undo steps, 1 with two redo entries pending; refused, undone, redone) replayed against the independent model's texts",
+  "corpus": "fam_censushundredfive_tests.cpp: 158 scripted calls in 20 cases of the model command flip_group_blue (152 accepted, 126 undo steps, 1 with two redo entries pending; refused, undone, redone) replayed against the independent model's texts",
   "tolerance": {
    "class": "EXACT",
    "threshold": "board texts, messages and depths compared exactly"
@@ -508,28 +73,28 @@
   "clauses": [
    {
     "id": "c1",
-    "text": "every scripted call that the declared grammar accepts succeeds, answers the model's message and leaves the board exactly as the independent model's text says (items in stacking order with kind, numbers, flags, matrix, layers, selection, axes, the two remembered distances, the two modes, the edit context)"
+    "text": "every scripted call that the declared grammar accepts succeeds, answers the model's message and leaves the board exactly as the independent model's text says (items in creation order with kind, numbers and matrix, the selection, the two remembered distances)"
    },
    {
     "id": "c2",
-    "text": "every other scripted call (wrong argument count, number or name outside the declared form, missing item, wrong item kind, empty selection, refused effect) is refused with exactly the model's message, and the board text and the two undo depths stay as they were"
+    "text": "every other scripted call (wrong argument count, number outside the declared form, missing item, wrong item kind, empty selection, refused effect, unknown command, malformed line) is refused with exactly the model's message, and the board text and the two undo depths stay as they were"
    },
    {
     "id": "c3",
-    "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call (modes and context kept) and after one redo the text from after it; a call that is not an undo step leaves both depths as they were; a recorded call made after two undos clears the two pending redo entries"
+    "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were; a recorded call made after two undos clears the two pending redo entries"
    }
   ],
-  "notes": "P2 census105 2026-12-31: test extra::FamCensusHundredFiveFlipGroupBlue in dino8-kernel/tests/extra/fam_censushundredfive_tests.cpp, tables from tools/xo/family_harness/gen_censushundredfive.py (oracle: censushundredfive_oracle.py, a Python model with exact rational arithmetic and a copied-state undo journal); clauses c1, c2, c3 all asserted; narrowed to the model command flip_group_blue of the layout and modelling edit model, remainder in open row D8-SKETCHUP-SPLITB-6568"
+  "notes": "P2 census105 2026-12-31: test extra::FamCensusHundredFiveFlipGroupBlue in dino8-kernel/tests/extra/fam_censushundredfive_tests.cpp, tables from tools/xo/family_harness/gen_censushundredfive.py (oracle: censushundredfive_oracle.py, a Python model with exact rational arithmetic and a copied-state undo journal); clauses c1, c2, c3 all asserted; narrowed to the model command flip_group_blue of the layout and modelling edit model, remainder in open row D8-SKETCHUP-SPLITB-6553"
  },
  {
   "id": "D8-SKETCHUP-CENSUS-0126",
   "test": "extra::FamCensusHundredFiveFlipComponentRed",
   "program": "sketchup",
-  "op": "the model command flip_component_red: mirrors every selected component about its own local x axis through the centre of its local box (the matrix column of that axis changes sign and the translation moves by twice the box centre times that column, so the world position of the box centre stays), and is refused when nothing is selected or the selection holds anything but components; one undo step, and two flips restore the matrix",
-  "statement": "Dino 8 keeps the Flip Along Component's Red feature as the command flip_component_red of its layout and modelling edit model: it mirrors every selected component about its own local x axis through the centre of its local box (the matrix column of that axis changes sign and the translation moves by twice the box centre times that column, so the world position of the box centre stays), and is refused when nothing is selected or the selection holds anything but components; one undo step, and two flips restore the matrix; it takes only the declared arguments and refuses every other call with a message that starts with the command name, leaving the board and the undo list as they were.",
-  "split_id": "D8-SKETCHUP-SPLITB-6569",
+  "op": "the model command flip_component_red: mirrors every selected component about its own local x axis through the centre of its local box (the matrix column of that axis changes sign and the translation moves by twice the box centre times that column, so the world position of the box centre stays), and is refused when nothing is selected or the selection holds anything but components or when a value would leave the range of 1e10; one undo step, and two flips restore the matrix",
+  "statement": "Dino 8 keeps the Flip Along Component's Red feature as the command flip_component_red of its layout and modelling edit model: it mirrors every selected component about its own local x axis through the centre of its local box (the matrix column of that axis changes sign and the translation moves by twice the box centre times that column, so the world position of the box centre stays), and is refused when nothing is selected or the selection holds anything but components or when a value would leave the range of 1e10; one undo step, and two flips restore the matrix; it takes only the declared arguments and refuses every other call (a line with an empty word is refused as malformed) with a message that starts with the command name, leaving the board and the undo list as they were.",
+  "split_id": "D8-SKETCHUP-SPLITB-6554",
   "rest": "the reference program's own axis definition for groups and components, nested instances and the context menu",
-  "corpus": "fam_censushundredfive_tests.cpp: 150 scripted calls in 18 cases of the model command flip_component_red (122 accepted, 97 undo steps, 1 with two redo entries pending; refused, undone, redone) replayed against the independent model's texts",
+  "corpus": "fam_censushundredfive_tests.cpp: 158 scripted calls in 20 cases of the model command flip_component_red (148 accepted, 122 undo steps, 1 with two redo entries pending; refused, undone, redone) replayed against the independent model's texts",
   "tolerance": {
    "class": "EXACT",
    "threshold": "board texts, messages and depths compared exactly"
@@ -537,28 +102,28 @@
   "clauses": [
    {
     "id": "c1",
-    "text": "every scripted call that the declared grammar accepts succeeds, answers the model's message and leaves the board exactly as the independent model's text says (items in stacking order with kind, numbers, flags, matrix, layers, selection, axes, the two remembered distances, the two modes, the edit context)"
+    "text": "every scripted call that the declared grammar accepts succeeds, answers the model's message and leaves the board exactly as the independent model's text says (items in creation order with kind, numbers and matrix, the selection, the two remembered distances)"
    },
    {
     "id": "c2",
-    "text": "every other scripted call (wrong argument count, number or name outside the declared form, missing item, wrong item kind, empty selection, refused effect) is refused with exactly the model's message, and the board text and the two undo depths stay as they were"
+    "text": "every other scripted call (wrong argument count, number outside the declared form, missing item, wrong item kind, empty selection, refused effect, unknown command, malformed line) is refused with exactly the model's message, and the board text and the two undo depths stay as they were"
    },
    {
     "id": "c3",
-    "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call (modes and context kept) and after one redo the text from after it; a call that is not an undo step leaves both depths as they were; a recorded call made after two undos clears the two pending redo entries"
+    "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were; a recorded call made after two undos clears the two pending redo entries"
    }
   ],
-  "notes": "P2 census105 2026-12-31: test extra::FamCensusHundredFiveFlipComponentRed in dino8-kernel/tests/extra/fam_censushundredfive_tests.cpp, tables from tools/xo/family_harness/gen_censushundredfive.py (oracle: censushundredfive_oracle.py, a Python model with exact rational arithmetic and a copied-state undo journal); clauses c1, c2, c3 all asserted; narrowed to the model command flip_component_red of the layout and modelling edit model, remainder in open row D8-SKETCHUP-SPLITB-6569"
+  "notes": "P2 census105 2026-12-31: test extra::FamCensusHundredFiveFlipComponentRed in dino8-kernel/tests/extra/fam_censushundredfive_tests.cpp, tables from tools/xo/family_harness/gen_censushundredfive.py (oracle: censushundredfive_oracle.py, a Python model with exact rational arithmetic and a copied-state undo journal); clauses c1, c2, c3 all asserted; narrowed to the model command flip_component_red of the layout and modelling edit model, remainder in open row D8-SKETCHUP-SPLITB-6554"
  },
  {
   "id": "D8-SKETCHUP-CENSUS-0127",
   "test": "extra::FamCensusHundredFiveFlipComponentGreen",
   "program": "sketchup",
-  "op": "the model command flip_component_green: mirrors every selected component about its own local y axis through the centre of its local box (the matrix column of that axis changes sign and the translation moves by twice the box centre times that column, so the world position of the box centre stays), and is refused when nothing is selected or the selection holds anything but components; one undo step, and two flips restore the matrix",
-  "statement": "Dino 8 keeps the Flip Along Component's Green feature as the command flip_component_green of its layout and modelling edit model: it mirrors every selected component about its own local y axis through the centre of its local box (the matrix column of that axis changes sign and the translation moves by twice the box centre times that column, so the world position of the box centre stays), and is refused when nothing is selected or the selection holds anything but components; one undo step, and two flips restore the matrix; it takes only the declared arguments and refuses every other call with a message that starts with the command name, leaving the board and the undo list as they were.",
-  "split_id": "D8-SKETCHUP-SPLITB-6570",
+  "op": "the model command flip_component_green: mirrors every selected component about its own local y axis through the centre of its local box (the matrix column of that axis changes sign and the translation moves by twice the box centre times that column, so the world position of the box centre stays), and is refused when nothing is selected or the selection holds anything but components or when a value would leave the range of 1e10; one undo step, and two flips restore the matrix",
+  "statement": "Dino 8 keeps the Flip Along Component's Green feature as the command flip_component_green of its layout and modelling edit model: it mirrors every selected component about its own local y axis through the centre of its local box (the matrix column of that axis changes sign and the translation moves by twice the box centre times that column, so the world position of the box centre stays), and is refused when nothing is selected or the selection holds anything but components or when a value would leave the range of 1e10; one undo step, and two flips restore the matrix; it takes only the declared arguments and refuses every other call (a line with an empty word is refused as malformed) with a message that starts with the command name, leaving the board and the undo list as they were.",
+  "split_id": "D8-SKETCHUP-SPLITB-6555",
   "rest": "the reference program's own axis definition for groups and components, nested instances and the context menu",
-  "corpus": "fam_censushundredfive_tests.cpp: 150 scripted calls in 18 cases of the model command flip_component_green (123 accepted, 98 undo steps, 1 with two redo entries pending; refused, undone, redone) replayed against the independent model's texts",
+  "corpus": "fam_censushundredfive_tests.cpp: 158 scripted calls in 20 cases of the model command flip_component_green (149 accepted, 123 undo steps, 1 with two redo entries pending; refused, undone, redone) replayed against the independent model's texts",
   "tolerance": {
    "class": "EXACT",
    "threshold": "board texts, messages and depths compared exactly"
@@ -566,28 +131,28 @@
   "clauses": [
    {
     "id": "c1",
-    "text": "every scripted call that the declared grammar accepts succeeds, answers the model's message and leaves the board exactly as the independent model's text says (items in stacking order with kind, numbers, flags, matrix, layers, selection, axes, the two remembered distances, the two modes, the edit context)"
+    "text": "every scripted call that the declared grammar accepts succeeds, answers the model's message and leaves the board exactly as the independent model's text says (items in creation order with kind, numbers and matrix, the selection, the two remembered distances)"
    },
    {
     "id": "c2",
-    "text": "every other scripted call (wrong argument count, number or name outside the declared form, missing item, wrong item kind, empty selection, refused effect) is refused with exactly the model's message, and the board text and the two undo depths stay as they were"
+    "text": "every other scripted call (wrong argument count, number outside the declared form, missing item, wrong item kind, empty selection, refused effect, unknown command, malformed line) is refused with exactly the model's message, and the board text and the two undo depths stay as they were"
    },
    {
     "id": "c3",
-    "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call (modes and context kept) and after one redo the text from after it; a call that is not an undo step leaves both depths as they were; a recorded call made after two undos clears the two pending redo entries"
+    "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were; a recorded call made after two undos clears the two pending redo entries"
    }
   ],
-  "notes": "P2 census105 2026-12-31: test extra::FamCensusHundredFiveFlipComponentGreen in dino8-kernel/tests/extra/fam_censushundredfive_tests.cpp, tables from tools/xo/family_harness/gen_censushundredfive.py (oracle: censushundredfive_oracle.py, a Python model with exact rational arithmetic and a copied-state undo journal); clauses c1, c2, c3 all asserted; narrowed to the model command flip_component_green of the layout and modelling edit model, remainder in open row D8-SKETCHUP-SPLITB-6570"
+  "notes": "P2 census105 2026-12-31: test extra::FamCensusHundredFiveFlipComponentGreen in dino8-kernel/tests/extra/fam_censushundredfive_tests.cpp, tables from tools/xo/family_harness/gen_censushundredfive.py (oracle: censushundredfive_oracle.py, a Python model with exact rational arithmetic and a copied-state undo journal); clauses c1, c2, c3 all asserted; narrowed to the model command flip_component_green of the layout and modelling edit model, remainder in open row D8-SKETCHUP-SPLITB-6555"
  },
  {
   "id": "D8-SKETCHUP-CENSUS-0128",
   "test": "extra::FamCensusHundredFiveFlipComponentBlue",
   "program": "sketchup",
-  "op": "the model command flip_component_blue: mirrors every selected component about its own local z axis through the centre of its local box (the matrix column of that axis changes sign and the translation moves by twice the box centre times that column, so the world position of the box centre stays), and is refused when nothing is selected or the selection holds anything but components; one undo step, and two flips restore the matrix",
-  "statement": "Dino 8 keeps the Flip Along Component's Blue feature as the command flip_component_blue of its layout and modelling edit model: it mirrors every selected component about its own local z axis through the centre of its local box (the matrix column of that axis changes sign and the translation moves by twice the box centre times that column, so the world position of the box centre stays), and is refused when nothing is selected or the selection holds anything but components; one undo step, and two flips restore the matrix; it takes only the declared arguments and refuses every other call with a message that starts with the command name, leaving the board and the undo list as they were.",
-  "split_id": "D8-SKETCHUP-SPLITB-6571",
+  "op": "the model command flip_component_blue: mirrors every selected component about its own local z axis through the centre of its local box (the matrix column of that axis changes sign and the translation moves by twice the box centre times that column, so the world position of the box centre stays), and is refused when nothing is selected or the selection holds anything but components or when a value would leave the range of 1e10; one undo step, and two flips restore the matrix",
+  "statement": "Dino 8 keeps the Flip Along Component's Blue feature as the command flip_component_blue of its layout and modelling edit model: it mirrors every selected component about its own local z axis through the centre of its local box (the matrix column of that axis changes sign and the translation moves by twice the box centre times that column, so the world position of the box centre stays), and is refused when nothing is selected or the selection holds anything but components or when a value would leave the range of 1e10; one undo step, and two flips restore the matrix; it takes only the declared arguments and refuses every other call (a line with an empty word is refused as malformed) with a message that starts with the command name, leaving the board and the undo list as they were.",
+  "split_id": "D8-SKETCHUP-SPLITB-6556",
   "rest": "the reference program's own axis definition for groups and components, nested instances and the context menu",
-  "corpus": "fam_censushundredfive_tests.cpp: 150 scripted calls in 18 cases of the model command flip_component_blue (123 accepted, 98 undo steps, 1 with two redo entries pending; refused, undone, redone) replayed against the independent model's texts",
+  "corpus": "fam_censushundredfive_tests.cpp: 158 scripted calls in 20 cases of the model command flip_component_blue (149 accepted, 123 undo steps, 1 with two redo entries pending; refused, undone, redone) replayed against the independent model's texts",
   "tolerance": {
    "class": "EXACT",
    "threshold": "board texts, messages and depths compared exactly"
@@ -595,115 +160,28 @@
   "clauses": [
    {
     "id": "c1",
-    "text": "every scripted call that the declared grammar accepts succeeds, answers the model's message and leaves the board exactly as the independent model's text says (items in stacking order with kind, numbers, flags, matrix, layers, selection, axes, the two remembered distances, the two modes, the edit context)"
+    "text": "every scripted call that the declared grammar accepts succeeds, answers the model's message and leaves the board exactly as the independent model's text says (items in creation order with kind, numbers and matrix, the selection, the two remembered distances)"
    },
    {
     "id": "c2",
-    "text": "every other scripted call (wrong argument count, number or name outside the declared form, missing item, wrong item kind, empty selection, refused effect) is refused with exactly the model's message, and the board text and the two undo depths stay as they were"
+    "text": "every other scripted call (wrong argument count, number outside the declared form, missing item, wrong item kind, empty selection, refused effect, unknown command, malformed line) is refused with exactly the model's message, and the board text and the two undo depths stay as they were"
    },
    {
     "id": "c3",
-    "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call (modes and context kept) and after one redo the text from after it; a call that is not an undo step leaves both depths as they were; a recorded call made after two undos clears the two pending redo entries"
+    "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were; a recorded call made after two undos clears the two pending redo entries"
    }
   ],
-  "notes": "P2 census105 2026-12-31: test extra::FamCensusHundredFiveFlipComponentBlue in dino8-kernel/tests/extra/fam_censushundredfive_tests.cpp, tables from tools/xo/family_harness/gen_censushundredfive.py (oracle: censushundredfive_oracle.py, a Python model with exact rational arithmetic and a copied-state undo journal); clauses c1, c2, c3 all asserted; narrowed to the model command flip_component_blue of the layout and modelling edit model, remainder in open row D8-SKETCHUP-SPLITB-6571"
- },
- {
-  "id": "D8-SKETCHUP-CENSUS-0113",
-  "test": "extra::FamCensusHundredFiveCopyToggleMoveRotate",
-  "program": "sketchup",
-  "op": "the model command copy_toggle: flips the copy mode (shown on the modes line, not an undo step); with the mode off, move and rotate_z change the selected groups and components in place (move adds the vector to the translation, rotate_z turns the matrix by whole quarter turns about the vertical line through the given point), with it on they leave the originals and add copies, with the next free numbers in ascending source order, that have the moved or rotated matrix and make the copies the selection; a zero move, a whole number of full turns, an empty or other-kind selection and a result beyond the number range are refused; one undo step",
-  "statement": "Dino 8 keeps the Copy toggle (Ctrl) feature as the command copy_toggle of its layout and modelling edit model: it flips the copy mode (shown on the modes line, not an undo step); with the mode off, move and rotate_z change the selected groups and components in place (move adds the vector to the translation, rotate_z turns the matrix by whole quarter turns about the vertical line through the given point), with it on they leave the originals and add copies, with the next free numbers in ascending source order, that have the moved or rotated matrix and make the copies the selection; a zero move, a whole number of full turns, an empty or other-kind selection and a result beyond the number range are refused; one undo step; it takes only the declared arguments and refuses every other call with a message that starts with the command name, leaving the board and the undo list as they were.",
-  "split_id": "D8-SKETCHUP-SPLITB-6572",
-  "rest": "the modifier key itself, the tool state of the reference program and the preview of the copy while the tool is active",
-  "corpus": "fam_censushundredfive_tests.cpp: 384 scripted calls in 50 cases of the model command copy_toggle (366 accepted, 294 undo steps, 1 with two redo entries pending; refused, undone, redone) replayed against the independent model's texts",
-  "tolerance": {
-   "class": "EXACT",
-   "threshold": "board texts, messages and depths compared exactly"
-  },
-  "clauses": [
-   {
-    "id": "c1",
-    "text": "every scripted call that the declared grammar accepts succeeds, answers the model's message and leaves the board exactly as the independent model's text says (items in stacking order with kind, numbers, flags, matrix, layers, selection, axes, the two remembered distances, the two modes, the edit context)"
-   },
-   {
-    "id": "c2",
-    "text": "every other scripted call (wrong argument count, number or name outside the declared form, missing item, wrong item kind, empty selection, refused effect) is refused with exactly the model's message, and the board text and the two undo depths stay as they were"
-   },
-   {
-    "id": "c3",
-    "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call (modes and context kept) and after one redo the text from after it; a call that is not an undo step leaves both depths as they were; a recorded call made after two undos clears the two pending redo entries"
-   }
-  ],
-  "notes": "P2 census105 2026-12-31: test extra::FamCensusHundredFiveCopyToggleMoveRotate in dino8-kernel/tests/extra/fam_censushundredfive_tests.cpp, tables from tools/xo/family_harness/gen_censushundredfive.py (oracle: censushundredfive_oracle.py, a Python model with exact rational arithmetic and a copied-state undo journal); clauses c1, c2, c3 all asserted; narrowed to the model command copy_toggle of the layout and modelling edit model, remainder in open row D8-SKETCHUP-SPLITB-6572"
- },
- {
-  "id": "D8-SKETCHUP-CENSUS-0115",
-  "test": "extra::FamCensusHundredFiveUniformScaleToggle",
-  "program": "sketchup",
-  "op": "the model command uniform_toggle: flips the uniform mode (shown on the modes line, not an undo step); scale_grip with an axis x, y or z and a factor n or n/d (n from 1 to 999, d one of 1, 2, 4, 8) scales every selected group or component about the centre of its local box, along that axis only when the mode is off and along all three axes when it is on, by multiplying the matrix columns and moving the translation so that the local box centre stays; a factor of one, a bad axis or factor, an empty or other-kind selection, and a result finer than 1/64 or beyond 1e12 are refused; one undo step",
-  "statement": "Dino 8 keeps the Uniform scale (Shift) feature as the command uniform_toggle of its layout and modelling edit model: it flips the uniform mode (shown on the modes line, not an undo step); scale_grip with an axis x, y or z and a factor n or n/d (n from 1 to 999, d one of 1, 2, 4, 8) scales every selected group or component about the centre of its local box, along that axis only when the mode is off and along all three axes when it is on, by multiplying the matrix columns and moving the translation so that the local box centre stays; a factor of one, a bad axis or factor, an empty or other-kind selection, and a result finer than 1/64 or beyond 1e12 are refused; one undo step; it takes only the declared arguments and refuses every other call with a message that starts with the command name, leaving the board and the undo list as they were.",
-  "split_id": "D8-SKETCHUP-SPLITB-6573",
-  "rest": "the grip handles, the live preview and the mouse-driven scaling of the reference program",
-  "corpus": "fam_censushundredfive_tests.cpp: 253 scripted calls in 38 cases of the model command uniform_toggle (230 accepted, 179 undo steps, 1 with two redo entries pending; refused, undone, redone) replayed against the independent model's texts",
-  "tolerance": {
-   "class": "EXACT",
-   "threshold": "board texts, messages and depths compared exactly"
-  },
-  "clauses": [
-   {
-    "id": "c1",
-    "text": "every scripted call that the declared grammar accepts succeeds, answers the model's message and leaves the board exactly as the independent model's text says (items in stacking order with kind, numbers, flags, matrix, layers, selection, axes, the two remembered distances, the two modes, the edit context)"
-   },
-   {
-    "id": "c2",
-    "text": "every other scripted call (wrong argument count, number or name outside the declared form, missing item, wrong item kind, empty selection, refused effect) is refused with exactly the model's message, and the board text and the two undo depths stay as they were"
-   },
-   {
-    "id": "c3",
-    "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call (modes and context kept) and after one redo the text from after it; a call that is not an undo step leaves both depths as they were; a recorded call made after two undos clears the two pending redo entries"
-   }
-  ],
-  "notes": "P2 census105 2026-12-31: test extra::FamCensusHundredFiveUniformScaleToggle in dino8-kernel/tests/extra/fam_censushundredfive_tests.cpp, tables from tools/xo/family_harness/gen_censushundredfive.py (oracle: censushundredfive_oracle.py, a Python model with exact rational arithmetic and a copied-state undo journal); clauses c1, c2, c3 all asserted; narrowed to the model command uniform_toggle of the layout and modelling edit model, remainder in open row D8-SKETCHUP-SPLITB-6573"
- },
- {
-  "id": "D8-SKETCHUP-CENSUS-0116",
-  "test": "extra::FamCensusHundredFivePushPullNewFace",
-  "program": "sketchup",
-  "op": "the model command pushpull_keep: pushpull_keep extrudes the face with the given non-zero distance into a new box item (base at the face elevation, height the distance, a negative distance goes down, volume = area times distance size) and leaves the original face where it was, whereas plain pushpull consumes the face and takes it out of the selection; the distance is remembered for the repeat command; a missing or non-face item, a zero distance or a malformed argument is refused; one undo step",
-  "statement": "Dino 8 keeps the Push/Pull new face (Ctrl) feature as the command pushpull_keep of its layout and modelling edit model: it pushpull_keep extrudes the face with the given non-zero distance into a new box item (base at the face elevation, height the distance, a negative distance goes down, volume = area times distance size) and leaves the original face where it was, whereas plain pushpull consumes the face and takes it out of the selection; the distance is remembered for the repeat command; a missing or non-face item, a zero distance or a malformed argument is refused; one undo step; it takes only the declared arguments and refuses every other call with a message that starts with the command name, leaving the board and the undo list as they were.",
-  "split_id": "D8-SKETCHUP-SPLITB-6574",
-  "rest": "the interactive preview, the Ctrl key itself, faces that are not axis-aligned rectangles and the merging of coplanar faces in the reference program",
-  "corpus": "fam_censushundredfive_tests.cpp: 175 scripted calls in 31 cases of the model command pushpull_keep (144 accepted, 134 undo steps, 1 with two redo entries pending; refused, undone, redone) replayed against the independent model's texts",
-  "tolerance": {
-   "class": "EXACT",
-   "threshold": "board texts, messages and depths compared exactly"
-  },
-  "clauses": [
-   {
-    "id": "c1",
-    "text": "every scripted call that the declared grammar accepts succeeds, answers the model's message and leaves the board exactly as the independent model's text says (items in stacking order with kind, numbers, flags, matrix, layers, selection, axes, the two remembered distances, the two modes, the edit context)"
-   },
-   {
-    "id": "c2",
-    "text": "every other scripted call (wrong argument count, number or name outside the declared form, missing item, wrong item kind, empty selection, refused effect) is refused with exactly the model's message, and the board text and the two undo depths stay as they were"
-   },
-   {
-    "id": "c3",
-    "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call (modes and context kept) and after one redo the text from after it; a call that is not an undo step leaves both depths as they were; a recorded call made after two undos clears the two pending redo entries"
-   }
-  ],
-  "notes": "P2 census105 2026-12-31: test extra::FamCensusHundredFivePushPullNewFace in dino8-kernel/tests/extra/fam_censushundredfive_tests.cpp, tables from tools/xo/family_harness/gen_censushundredfive.py (oracle: censushundredfive_oracle.py, a Python model with exact rational arithmetic and a copied-state undo journal); clauses c1, c2, c3 all asserted; narrowed to the model command pushpull_keep of the layout and modelling edit model, remainder in open row D8-SKETCHUP-SPLITB-6574"
+  "notes": "P2 census105 2026-12-31: test extra::FamCensusHundredFiveFlipComponentBlue in dino8-kernel/tests/extra/fam_censushundredfive_tests.cpp, tables from tools/xo/family_harness/gen_censushundredfive.py (oracle: censushundredfive_oracle.py, a Python model with exact rational arithmetic and a copied-state undo journal); clauses c1, c2, c3 all asserted; narrowed to the model command flip_component_blue of the layout and modelling edit model, remainder in open row D8-SKETCHUP-SPLITB-6556"
  },
  {
   "id": "D8-SKETCHUP-CENSUS-0120",
   "test": "extra::FamCensusHundredFivePushPullRepeat",
   "program": "sketchup",
-  "op": "the model command pushpull_repeat: pushpull_repeat extrudes the named face by the distance of the last pushpull or pushpull_keep (the remembered distance is part of the board and is restored by undo), consuming the face like plain pushpull, and is refused when no distance has been used yet, for a missing or non-face item; one undo step",
-  "statement": "Dino 8 keeps the Push/Pull double-click repeat feature as the command pushpull_repeat of its layout and modelling edit model: it pushpull_repeat extrudes the named face by the distance of the last pushpull or pushpull_keep (the remembered distance is part of the board and is restored by undo), consuming the face like plain pushpull, and is refused when no distance has been used yet, for a missing or non-face item; one undo step; it takes only the declared arguments and refuses every other call with a message that starts with the command name, leaving the board and the undo list as they were.",
-  "split_id": "D8-SKETCHUP-SPLITB-6575",
+  "op": "the model command pushpull_repeat: pushpull_repeat extrudes the named face by the distance of the last pushpull or pushpull_keep (the remembered distance is part of the board and is restored by undo), into a box from the face height to height plus that distance (volume = rectangle area times the distance size, a negative distance goes down), consuming the face like plain pushpull, and is refused when no distance has been used yet, for a missing or non-face item, or when the distance is zero; one undo step",
+  "statement": "Dino 8 keeps the Push/Pull double-click repeat feature as the command pushpull_repeat of its layout and modelling edit model: it pushpull_repeat extrudes the named face by the distance of the last pushpull or pushpull_keep (the remembered distance is part of the board and is restored by undo), into a box from the face height to height plus that distance (volume = rectangle area times the distance size, a negative distance goes down), consuming the face like plain pushpull, and is refused when no distance has been used yet, for a missing or non-face item, or when the distance is zero; one undo step; it takes only the declared arguments and refuses every other call (a line with an empty word is refused as malformed) with a message that starts with the command name, leaving the board and the undo list as they were.",
+  "split_id": "D8-SKETCHUP-SPLITB-6557",
   "rest": "the double-click gesture and the reference program's own rule for what counts as the last extrusion",
-  "corpus": "fam_censushundredfive_tests.cpp: 96 scripted calls in 17 cases of the model command pushpull_repeat (85 accepted, 80 undo steps, 1 with two redo entries pending; refused, undone, redone) replayed against the independent model's texts",
+  "corpus": "fam_censushundredfive_tests.cpp: 247 scripted calls in 46 cases of the model command pushpull_repeat (212 accepted, 197 undo steps, 1 with two redo entries pending; refused, undone, redone) replayed against the independent model's texts",
   "tolerance": {
    "class": "EXACT",
    "threshold": "board texts, messages and depths compared exactly"
@@ -711,28 +189,28 @@
   "clauses": [
    {
     "id": "c1",
-    "text": "every scripted call that the declared grammar accepts succeeds, answers the model's message and leaves the board exactly as the independent model's text says (items in stacking order with kind, numbers, flags, matrix, layers, selection, axes, the two remembered distances, the two modes, the edit context)"
+    "text": "every scripted call that the declared grammar accepts succeeds, answers the model's message and leaves the board exactly as the independent model's text says (items in creation order with kind, numbers and matrix, the selection, the two remembered distances)"
    },
    {
     "id": "c2",
-    "text": "every other scripted call (wrong argument count, number or name outside the declared form, missing item, wrong item kind, empty selection, refused effect) is refused with exactly the model's message, and the board text and the two undo depths stay as they were"
+    "text": "every other scripted call (wrong argument count, number outside the declared form, missing item, wrong item kind, empty selection, refused effect, unknown command, malformed line) is refused with exactly the model's message, and the board text and the two undo depths stay as they were"
    },
    {
     "id": "c3",
-    "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call (modes and context kept) and after one redo the text from after it; a call that is not an undo step leaves both depths as they were; a recorded call made after two undos clears the two pending redo entries"
+    "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were; a recorded call made after two undos clears the two pending redo entries"
    }
   ],
-  "notes": "P2 census105 2026-12-31: test extra::FamCensusHundredFivePushPullRepeat in dino8-kernel/tests/extra/fam_censushundredfive_tests.cpp, tables from tools/xo/family_harness/gen_censushundredfive.py (oracle: censushundredfive_oracle.py, a Python model with exact rational arithmetic and a copied-state undo journal); clauses c1, c2, c3 all asserted; narrowed to the model command pushpull_repeat of the layout and modelling edit model, remainder in open row D8-SKETCHUP-SPLITB-6575"
+  "notes": "P2 census105 2026-12-31: test extra::FamCensusHundredFivePushPullRepeat in dino8-kernel/tests/extra/fam_censushundredfive_tests.cpp, tables from tools/xo/family_harness/gen_censushundredfive.py (oracle: censushundredfive_oracle.py, a Python model with exact rational arithmetic and a copied-state undo journal); clauses c1, c2, c3 all asserted; narrowed to the model command pushpull_repeat of the layout and modelling edit model, remainder in open row D8-SKETCHUP-SPLITB-6557"
  },
  {
   "id": "D8-SKETCHUP-CENSUS-0121",
   "test": "extra::FamCensusHundredFiveOffsetRepeat",
   "program": "sketchup",
-  "op": "the model command offset_repeat: offset adds, for the given non-zero distance, a new face on the same plane whose rectangle is the original grown by the distance on every side (a negative distance shrinks it, a result with no area is refused) and keeps the original; offset_repeat does the same to the named face with the remembered distance of the last offset (restored by undo) and is refused when none has been used, for a missing or non-face item; one undo step",
-  "statement": "Dino 8 keeps the Offset double-click repeat feature as the command offset_repeat of its layout and modelling edit model: it offset adds, for the given non-zero distance, a new face on the same plane whose rectangle is the original grown by the distance on every side (a negative distance shrinks it, a result with no area is refused) and keeps the original; offset_repeat does the same to the named face with the remembered distance of the last offset (restored by undo) and is refused when none has been used, for a missing or non-face item; one undo step; it takes only the declared arguments and refuses every other call with a message that starts with the command name, leaving the board and the undo list as they were.",
-  "split_id": "D8-SKETCHUP-SPLITB-6576",
+  "op": "the model command offset_repeat: offset adds, for the given non-zero distance, a new face at the same height whose rectangle is the original grown by the distance on every side (a negative distance shrinks it, a result with no area is refused) and keeps the original; offset_repeat does the same to the named face with the remembered distance of the last offset (restored by undo) and is refused when none has been used, for a missing or non-face item; one undo step",
+  "statement": "Dino 8 keeps the Offset double-click repeat feature as the command offset_repeat of its layout and modelling edit model: it offset adds, for the given non-zero distance, a new face at the same height whose rectangle is the original grown by the distance on every side (a negative distance shrinks it, a result with no area is refused) and keeps the original; offset_repeat does the same to the named face with the remembered distance of the last offset (restored by undo) and is refused when none has been used, for a missing or non-face item; one undo step; it takes only the declared arguments and refuses every other call (a line with an empty word is refused as malformed) with a message that starts with the command name, leaving the board and the undo list as they were.",
+  "split_id": "D8-SKETCHUP-SPLITB-6558",
   "rest": "the double-click gesture, non-rectangular faces and the reference program's own offset of curves and holes",
-  "corpus": "fam_censushundredfive_tests.cpp: 131 scripted calls in 27 cases of the model command offset_repeat (107 accepted, 102 undo steps, 1 with two redo entries pending; refused, undone, redone) replayed against the independent model's texts",
+  "corpus": "fam_censushundredfive_tests.cpp: 202 scripted calls in 36 cases of the model command offset_repeat (172 accepted, 162 undo steps, 1 with two redo entries pending; refused, undone, redone) replayed against the independent model's texts",
   "tolerance": {
    "class": "EXACT",
    "threshold": "board texts, messages and depths compared exactly"
@@ -740,249 +218,17 @@
   "clauses": [
    {
     "id": "c1",
-    "text": "every scripted call that the declared grammar accepts succeeds, answers the model's message and leaves the board exactly as the independent model's text says (items in stacking order with kind, numbers, flags, matrix, layers, selection, axes, the two remembered distances, the two modes, the edit context)"
+    "text": "every scripted call that the declared grammar accepts succeeds, answers the model's message and leaves the board exactly as the independent model's text says (items in creation order with kind, numbers and matrix, the selection, the two remembered distances)"
    },
    {
     "id": "c2",
-    "text": "every other scripted call (wrong argument count, number or name outside the declared form, missing item, wrong item kind, empty selection, refused effect) is refused with exactly the model's message, and the board text and the two undo depths stay as they were"
+    "text": "every other scripted call (wrong argument count, number outside the declared form, missing item, wrong item kind, empty selection, refused effect, unknown command, malformed line) is refused with exactly the model's message, and the board text and the two undo depths stay as they were"
    },
    {
     "id": "c3",
-    "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call (modes and context kept) and after one redo the text from after it; a call that is not an undo step leaves both depths as they were; a recorded call made after two undos clears the two pending redo entries"
+    "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were; a recorded call made after two undos clears the two pending redo entries"
    }
   ],
-  "notes": "P2 census105 2026-12-31: test extra::FamCensusHundredFiveOffsetRepeat in dino8-kernel/tests/extra/fam_censushundredfive_tests.cpp, tables from tools/xo/family_harness/gen_censushundredfive.py (oracle: censushundredfive_oracle.py, a Python model with exact rational arithmetic and a copied-state undo journal); clauses c1, c2, c3 all asserted; narrowed to the model command offset_repeat of the layout and modelling edit model, remainder in open row D8-SKETCHUP-SPLITB-6576"
- },
- {
-  "id": "D8-SKETCHUP-CENSUS-0106",
-  "test": "extra::FamCensusHundredFiveEraserHide",
-  "program": "sketchup",
-  "op": "the model command erase_hide: sets the hidden flag of the named item of any kind and keeps it in the list (it is not deleted, numbers and selection are untouched), and is refused for a missing item, a malformed number, or an item that is already hidden; one undo step",
-  "statement": "Dino 8 keeps the Hide with Eraser (Shift) feature as the command erase_hide of its layout and modelling edit model: it sets the hidden flag of the named item of any kind and keeps it in the list (it is not deleted, numbers and selection are untouched), and is refused for a missing item, a malformed number, or an item that is already hidden; one undo step; it takes only the declared arguments and refuses every other call with a message that starts with the command name, leaving the board and the undo list as they were.",
-  "split_id": "D8-SKETCHUP-SPLITB-6577",
-  "rest": "the modifier key itself, picking by cursor, and the reference program's own rule for what is hidden together with an item",
-  "corpus": "fam_censushundredfive_tests.cpp: 130 scripted calls in 21 cases of the model command erase_hide (121 accepted, 114 undo steps, 1 with two redo entries pending; refused, undone, redone) replayed against the independent model's texts",
-  "tolerance": {
-   "class": "EXACT",
-   "threshold": "board texts, messages and depths compared exactly"
-  },
-  "clauses": [
-   {
-    "id": "c1",
-    "text": "every scripted call that the declared grammar accepts succeeds, answers the model's message and leaves the board exactly as the independent model's text says (items in stacking order with kind, numbers, flags, matrix, layers, selection, axes, the two remembered distances, the two modes, the edit context)"
-   },
-   {
-    "id": "c2",
-    "text": "every other scripted call (wrong argument count, number or name outside the declared form, missing item, wrong item kind, empty selection, refused effect) is refused with exactly the model's message, and the board text and the two undo depths stay as they were"
-   },
-   {
-    "id": "c3",
-    "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call (modes and context kept) and after one redo the text from after it; a call that is not an undo step leaves both depths as they were; a recorded call made after two undos clears the two pending redo entries"
-   }
-  ],
-  "notes": "P2 census105 2026-12-31: test extra::FamCensusHundredFiveEraserHide in dino8-kernel/tests/extra/fam_censushundredfive_tests.cpp, tables from tools/xo/family_harness/gen_censushundredfive.py (oracle: censushundredfive_oracle.py, a Python model with exact rational arithmetic and a copied-state undo journal); clauses c1, c2, c3 all asserted; narrowed to the model command erase_hide of the layout and modelling edit model, remainder in open row D8-SKETCHUP-SPLITB-6577"
- },
- {
-  "id": "D8-SKETCHUP-CENSUS-0107",
-  "test": "extra::FamCensusHundredFiveEraserSoften",
-  "program": "sketchup",
-  "op": "the model command erase_soften: sets the soft flag of the named edge and leaves it in place (nothing is deleted or hidden), and is refused for a missing item, a malformed number, an item that is not an edge, or an edge that is already soft; one undo step",
-  "statement": "Dino 8 keeps the Soften with Eraser (Ctrl) feature as the command erase_soften of its layout and modelling edit model: it sets the soft flag of the named edge and leaves it in place (nothing is deleted or hidden), and is refused for a missing item, a malformed number, an item that is not an edge, or an edge that is already soft; one undo step; it takes only the declared arguments and refuses every other call with a message that starts with the command name, leaving the board and the undo list as they were.",
-  "split_id": "D8-SKETCHUP-SPLITB-6578",
-  "rest": "the modifier key itself, smoothing of the adjoining faces and the reference program's own soften angle rule",
-  "corpus": "fam_censushundredfive_tests.cpp: 166 scripted calls in 21 cases of the model command erase_soften (143 accepted, 138 undo steps, 1 with two redo entries pending; refused, undone, redone) replayed against the independent model's texts",
-  "tolerance": {
-   "class": "EXACT",
-   "threshold": "board texts, messages and depths compared exactly"
-  },
-  "clauses": [
-   {
-    "id": "c1",
-    "text": "every scripted call that the declared grammar accepts succeeds, answers the model's message and leaves the board exactly as the independent model's text says (items in stacking order with kind, numbers, flags, matrix, layers, selection, axes, the two remembered distances, the two modes, the edit context)"
-   },
-   {
-    "id": "c2",
-    "text": "every other scripted call (wrong argument count, number or name outside the declared form, missing item, wrong item kind, empty selection, refused effect) is refused with exactly the model's message, and the board text and the two undo depths stay as they were"
-   },
-   {
-    "id": "c3",
-    "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call (modes and context kept) and after one redo the text from after it; a call that is not an undo step leaves both depths as they were; a recorded call made after two undos clears the two pending redo entries"
-   }
-  ],
-  "notes": "P2 census105 2026-12-31: test extra::FamCensusHundredFiveEraserSoften in dino8-kernel/tests/extra/fam_censushundredfive_tests.cpp, tables from tools/xo/family_harness/gen_censushundredfive.py (oracle: censushundredfive_oracle.py, a Python model with exact rational arithmetic and a copied-state undo journal); clauses c1, c2, c3 all asserted; narrowed to the model command erase_soften of the layout and modelling edit model, remainder in open row D8-SKETCHUP-SPLITB-6578"
- },
- {
-  "id": "D8-SKETCHUP-CENSUS-0096",
-  "test": "extra::FamCensusHundredFiveSelectToggle",
-  "program": "sketchup",
-  "op": "the model command select_toggle: flips the selection state of every distinct item number listed (a number named twice counts once) and keeps the selection in ascending order, refuses the whole call when a number is missing or malformed or the list is empty, and is not an undo step",
-  "statement": "Dino 8 keeps the Toggle selection (Shift) feature as the command select_toggle of its layout and modelling edit model: it flips the selection state of every distinct item number listed (a number named twice counts once) and keeps the selection in ascending order, refuses the whole call when a number is missing or malformed or the list is empty, and is not an undo step; it takes only the declared arguments and refuses every other call with a message that starts with the command name, leaving the board and the undo list as they were.",
-  "split_id": "D8-SKETCHUP-SPLITB-6579",
-  "rest": "the click-based gesture and what the reference program does with items inside open groups",
-  "corpus": "fam_censushundredfive_tests.cpp: 178 scripted calls in 26 cases of the model command select_toggle (140 accepted, 105 undo steps, 1 with two redo entries pending; refused, undone, redone) replayed against the independent model's texts",
-  "tolerance": {
-   "class": "EXACT",
-   "threshold": "board texts, messages and depths compared exactly"
-  },
-  "clauses": [
-   {
-    "id": "c1",
-    "text": "every scripted call that the declared grammar accepts succeeds, answers the model's message and leaves the board exactly as the independent model's text says (items in stacking order with kind, numbers, flags, matrix, layers, selection, axes, the two remembered distances, the two modes, the edit context)"
-   },
-   {
-    "id": "c2",
-    "text": "every other scripted call (wrong argument count, number or name outside the declared form, missing item, wrong item kind, empty selection, refused effect) is refused with exactly the model's message, and the board text and the two undo depths stay as they were"
-   },
-   {
-    "id": "c3",
-    "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call (modes and context kept) and after one redo the text from after it; a call that is not an undo step leaves both depths as they were; a recorded call made after two undos clears the two pending redo entries"
-   }
-  ],
-  "notes": "P2 census105 2026-12-31: test extra::FamCensusHundredFiveSelectToggle in dino8-kernel/tests/extra/fam_censushundredfive_tests.cpp, tables from tools/xo/family_harness/gen_censushundredfive.py (oracle: censushundredfive_oracle.py, a Python model with exact rational arithmetic and a copied-state undo journal); clauses c1, c2, c3 all asserted; narrowed to the model command select_toggle of the layout and modelling edit model, remainder in open row D8-SKETCHUP-SPLITB-6579"
- },
- {
-  "id": "D8-SKETCHUP-CENSUS-0162",
-  "test": "extra::FamCensusHundredFiveSectionReverse",
-  "program": "sketchup",
-  "op": "the model command section_reverse: flips the cut side of the named section plane (side +1 becomes -1 and back; the plane normal and offset stay), so that the query section_side ID PX PY PZ, which answers cut when side * (normal . point - offset) is positive, kept when negative and on when zero, answers the opposite for every point off the plane and the same for a point on it; refused for a missing item, a malformed number or an item that is not a section plane; one undo step",
-  "statement": "Dino 8 keeps the Reverse (section plane) feature as the command section_reverse of its layout and modelling edit model: it flips the cut side of the named section plane (side +1 becomes -1 and back; the plane normal and offset stay), so that the query section_side ID PX PY PZ, which answers cut when side * (normal . point - offset) is positive, kept when negative and on when zero, answers the opposite for every point off the plane and the same for a point on it; refused for a missing item, a malformed number or an item that is not a section plane; one undo step; it takes only the declared arguments and refuses every other call with a message that starts with the command name, leaving the board and the undo list as they were.",
-  "split_id": "D8-SKETCHUP-SPLITB-6580",
-  "rest": "the interactive cut display, fill and the reference program's own definition of which side is cut",
-  "corpus": "fam_censushundredfive_tests.cpp: 110 scripted calls in 23 cases of the model command section_reverse (91 accepted, 61 undo steps, 1 with two redo entries pending; refused, undone, redone) replayed against the independent model's texts",
-  "tolerance": {
-   "class": "EXACT",
-   "threshold": "board texts, messages and depths compared exactly"
-  },
-  "clauses": [
-   {
-    "id": "c1",
-    "text": "every scripted call that the declared grammar accepts succeeds, answers the model's message and leaves the board exactly as the independent model's text says (items in stacking order with kind, numbers, flags, matrix, layers, selection, axes, the two remembered distances, the two modes, the edit context)"
-   },
-   {
-    "id": "c2",
-    "text": "every other scripted call (wrong argument count, number or name outside the declared form, missing item, wrong item kind, empty selection, refused effect) is refused with exactly the model's message, and the board text and the two undo depths stay as they were"
-   },
-   {
-    "id": "c3",
-    "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call (modes and context kept) and after one redo the text from after it; a call that is not an undo step leaves both depths as they were; a recorded call made after two undos clears the two pending redo entries"
-   }
-  ],
-  "notes": "P2 census105 2026-12-31: test extra::FamCensusHundredFiveSectionReverse in dino8-kernel/tests/extra/fam_censushundredfive_tests.cpp, tables from tools/xo/family_harness/gen_censushundredfive.py (oracle: censushundredfive_oracle.py, a Python model with exact rational arithmetic and a copied-state undo journal); clauses c1, c2, c3 all asserted; narrowed to the model command section_reverse of the layout and modelling edit model, remainder in open row D8-SKETCHUP-SPLITB-6580"
- },
- {
-  "id": "D8-SKETCHUP-CENSUS-0654",
-  "test": "extra::FamCensusHundredFiveAxesMove",
-  "program": "sketchup",
-  "op": "the model command axes_move: adds the typed whole-number vector to the position of the model axes, accumulating over calls, and is refused for a zero vector or a malformed vector; one undo step",
-  "statement": "Dino 8 keeps the Move (axes) feature as the command axes_move of its layout and modelling edit model: it adds the typed whole-number vector to the position of the model axes, accumulating over calls, and is refused for a zero vector or a malformed vector; one undo step; it takes only the declared arguments and refuses every other call with a message that starts with the command name, leaving the board and the undo list as they were.",
-  "split_id": "D8-SKETCHUP-SPLITB-6581",
-  "rest": "rotating the axes, the interactive placement and the reference program's own effect of moving axes on component axes",
-  "corpus": "fam_censushundredfive_tests.cpp: 33 scripted calls in 17 cases of the model command axes_move (27 accepted, 22 undo steps, 1 with two redo entries pending; refused, undone, redone) replayed against the independent model's texts",
-  "tolerance": {
-   "class": "EXACT",
-   "threshold": "board texts, messages and depths compared exactly"
-  },
-  "clauses": [
-   {
-    "id": "c1",
-    "text": "every scripted call that the declared grammar accepts succeeds, answers the model's message and leaves the board exactly as the independent model's text says (items in stacking order with kind, numbers, flags, matrix, layers, selection, axes, the two remembered distances, the two modes, the edit context)"
-   },
-   {
-    "id": "c2",
-    "text": "every other scripted call (wrong argument count, number or name outside the declared form, missing item, wrong item kind, empty selection, refused effect) is refused with exactly the model's message, and the board text and the two undo depths stay as they were"
-   },
-   {
-    "id": "c3",
-    "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call (modes and context kept) and after one redo the text from after it; a call that is not an undo step leaves both depths as they were; a recorded call made after two undos clears the two pending redo entries"
-   }
-  ],
-  "notes": "P2 census105 2026-12-31: test extra::FamCensusHundredFiveAxesMove in dino8-kernel/tests/extra/fam_censushundredfive_tests.cpp, tables from tools/xo/family_harness/gen_censushundredfive.py (oracle: censushundredfive_oracle.py, a Python model with exact rational arithmetic and a copied-state undo journal); clauses c1, c2, c3 all asserted; narrowed to the model command axes_move of the layout and modelling edit model, remainder in open row D8-SKETCHUP-SPLITB-6581"
- },
- {
-  "id": "D8-SKETCHUP-CENSUS-0656",
-  "test": "extra::FamCensusHundredFiveTextureRotate",
-  "program": "sketchup",
-  "op": "the model command texture_rotate: adds 90, 180 or 270 degrees to the texture angle of the named face modulo 360 (angles accumulate and wrap to 0), and is refused for any other angle, a missing item, a malformed number or an item that is not a face; one undo step",
-  "statement": "Dino 8 keeps the Rotate (texture) feature as the command texture_rotate of its layout and modelling edit model: it adds 90, 180 or 270 degrees to the texture angle of the named face modulo 360 (angles accumulate and wrap to 0), and is refused for any other angle, a missing item, a malformed number or an item that is not a face; one undo step; it takes only the declared arguments and refuses every other call with a message that starts with the command name, leaving the board and the undo list as they were.",
-  "split_id": "D8-SKETCHUP-SPLITB-6582",
-  "rest": "the interactive texture handles, pin mode and the reference program's own rotation centre",
-  "corpus": "fam_censushundredfive_tests.cpp: 90 scripted calls in 25 cases of the model command texture_rotate (74 accepted, 69 undo steps, 1 with two redo entries pending; refused, undone, redone) replayed against the independent model's texts",
-  "tolerance": {
-   "class": "EXACT",
-   "threshold": "board texts, messages and depths compared exactly"
-  },
-  "clauses": [
-   {
-    "id": "c1",
-    "text": "every scripted call that the declared grammar accepts succeeds, answers the model's message and leaves the board exactly as the independent model's text says (items in stacking order with kind, numbers, flags, matrix, layers, selection, axes, the two remembered distances, the two modes, the edit context)"
-   },
-   {
-    "id": "c2",
-    "text": "every other scripted call (wrong argument count, number or name outside the declared form, missing item, wrong item kind, empty selection, refused effect) is refused with exactly the model's message, and the board text and the two undo depths stay as they were"
-   },
-   {
-    "id": "c3",
-    "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call (modes and context kept) and after one redo the text from after it; a call that is not an undo step leaves both depths as they were; a recorded call made after two undos clears the two pending redo entries"
-   }
-  ],
-  "notes": "P2 census105 2026-12-31: test extra::FamCensusHundredFiveTextureRotate in dino8-kernel/tests/extra/fam_censushundredfive_tests.cpp, tables from tools/xo/family_harness/gen_censushundredfive.py (oracle: censushundredfive_oracle.py, a Python model with exact rational arithmetic and a copied-state undo journal); clauses c1, c2, c3 all asserted; narrowed to the model command texture_rotate of the layout and modelling edit model, remainder in open row D8-SKETCHUP-SPLITB-6582"
- },
- {
-  "id": "D8-SKETCHUP-CENSUS-0138",
-  "test": "extra::FamCensusHundredFiveTextureResetPosition",
-  "program": "sketchup",
-  "op": "the model command texture_reset: sets the texture angle and the texture offset (changed by texture_move ID DX DY) of the named face back to zero, and is refused when they already are zero, for a missing item, a malformed number or an item that is not a face; one undo step (undo brings the angle and offset back)",
-  "statement": "Dino 8 keeps the Texture > Reset Position feature as the command texture_reset of its layout and modelling edit model: it sets the texture angle and the texture offset (changed by texture_move ID DX DY) of the named face back to zero, and is refused when they already are zero, for a missing item, a malformed number or an item that is not a face; one undo step (undo brings the angle and offset back); it takes only the declared arguments and refuses every other call with a message that starts with the command name, leaving the board and the undo list as they were.",
-  "split_id": "D8-SKETCHUP-SPLITB-6583",
-  "rest": "the position of the texture image on the face and projected textures in the reference program",
-  "corpus": "fam_censushundredfive_tests.cpp: 135 scripted calls in 25 cases of the model command texture_reset (118 accepted, 113 undo steps, 1 with two redo entries pending; refused, undone, redone) replayed against the independent model's texts",
-  "tolerance": {
-   "class": "EXACT",
-   "threshold": "board texts, messages and depths compared exactly"
-  },
-  "clauses": [
-   {
-    "id": "c1",
-    "text": "every scripted call that the declared grammar accepts succeeds, answers the model's message and leaves the board exactly as the independent model's text says (items in stacking order with kind, numbers, flags, matrix, layers, selection, axes, the two remembered distances, the two modes, the edit context)"
-   },
-   {
-    "id": "c2",
-    "text": "every other scripted call (wrong argument count, number or name outside the declared form, missing item, wrong item kind, empty selection, refused effect) is refused with exactly the model's message, and the board text and the two undo depths stay as they were"
-   },
-   {
-    "id": "c3",
-    "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call (modes and context kept) and after one redo the text from after it; a call that is not an undo step leaves both depths as they were; a recorded call made after two undos clears the two pending redo entries"
-   }
-  ],
-  "notes": "P2 census105 2026-12-31: test extra::FamCensusHundredFiveTextureResetPosition in dino8-kernel/tests/extra/fam_censushundredfive_tests.cpp, tables from tools/xo/family_harness/gen_censushundredfive.py (oracle: censushundredfive_oracle.py, a Python model with exact rational arithmetic and a copied-state undo journal); clauses c1, c2, c3 all asserted; narrowed to the model command texture_reset of the layout and modelling edit model, remainder in open row D8-SKETCHUP-SPLITB-6583"
- },
- {
-  "id": "D8-SKETCHUP-CENSUS-0029",
-  "test": "extra::FamCensusHundredFiveCloseGroupContext",
-  "program": "sketchup",
-  "op": "the model command edit_close: leaves the innermost open group or component (edit_open ID opens one, nesting as deep as wanted, the context line lists the open ones outermost first), is refused when none is open, and a context entry whose item no longer exists is dropped; neither command is an undo step",
-  "statement": "Dino 8 keeps the Close Group/Component feature as the command edit_close of its layout and modelling edit model: it leaves the innermost open group or component (edit_open ID opens one, nesting as deep as wanted, the context line lists the open ones outermost first), is refused when none is open, and a context entry whose item no longer exists is dropped; neither command is an undo step; it takes only the declared arguments and refuses every other call with a message that starts with the command name, leaving the board and the undo list as they were.",
-  "split_id": "D8-SKETCHUP-SPLITB-6584",
-  "rest": "the interface's breadcrumbs, the dimming of the outside model and what the reference program shows while a group is open",
-  "corpus": "fam_censushundredfive_tests.cpp: 143 scripted calls in 22 cases of the model command edit_close (129 accepted, 89 undo steps, 1 with two redo entries pending; refused, undone, redone) replayed against the independent model's texts",
-  "tolerance": {
-   "class": "EXACT",
-   "threshold": "board texts, messages and depths compared exactly"
-  },
-  "clauses": [
-   {
-    "id": "c1",
-    "text": "every scripted call that the declared grammar accepts succeeds, answers the model's message and leaves the board exactly as the independent model's text says (items in stacking order with kind, numbers, flags, matrix, layers, selection, axes, the two remembered distances, the two modes, the edit context)"
-   },
-   {
-    "id": "c2",
-    "text": "every other scripted call (wrong argument count, number or name outside the declared form, missing item, wrong item kind, empty selection, refused effect) is refused with exactly the model's message, and the board text and the two undo depths stay as they were"
-   },
-   {
-    "id": "c3",
-    "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call (modes and context kept) and after one redo the text from after it; a call that is not an undo step leaves both depths as they were; a recorded call made after two undos clears the two pending redo entries"
-   }
-  ],
-  "notes": "P2 census105 2026-12-31: test extra::FamCensusHundredFiveCloseGroupContext in dino8-kernel/tests/extra/fam_censushundredfive_tests.cpp, tables from tools/xo/family_harness/gen_censushundredfive.py (oracle: censushundredfive_oracle.py, a Python model with exact rational arithmetic and a copied-state undo journal); clauses c1, c2, c3 all asserted; narrowed to the model command edit_close of the layout and modelling edit model, remainder in open row D8-SKETCHUP-SPLITB-6584"
+  "notes": "P2 census105 2026-12-31: test extra::FamCensusHundredFiveOffsetRepeat in dino8-kernel/tests/extra/fam_censushundredfive_tests.cpp, tables from tools/xo/family_harness/gen_censushundredfive.py (oracle: censushundredfive_oracle.py, a Python model with exact rational arithmetic and a copied-state undo journal); clauses c1, c2, c3 all asserted; narrowed to the model command offset_repeat of the layout and modelling edit model, remainder in open row D8-SKETCHUP-SPLITB-6558"
  }
 ]
