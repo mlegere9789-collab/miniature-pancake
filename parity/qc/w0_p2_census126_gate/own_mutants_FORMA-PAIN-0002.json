@@ -1,0 +1,58 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/render_review_option_settings_census126.h",
+"line": 51,
+"original": "MkChoice(\"wind.comfort_criterion\", {\"nen_8100\", \"lawson\", \"davenport\"}, \"lawson\"),",
+"mutated": "MkChoice(\"wind.comfort_criterion\", {\"nen_8100\", \"lawson\", \"davenport\"}, \"nen_8100\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_review_option_settings_census126.h",
+"line": 51,
+"original": "MkChoice(\"wind.comfort_criterion\", {\"nen_8100\", \"lawson\", \"davenport\"}, \"lawson\"),",
+"mutated": "MkChoice(\"wind.comfort_criterionx\", {\"nen_8100\", \"lawson\", \"davenport\"}, \"lawson\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_review_option_settings_census126.h",
+"line": 51,
+"original": "MkChoice(\"wind.comfort_criterion\", {\"nen_8100\", \"lawson\", \"davenport\"}, \"lawson\"),",
+"mutated": "MkChoice(\"wind.comfort_criterion\", {\"nen_8100z\", \"lawson\", \"davenport\"}, \"lawson\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_review_option_settings_census126.h",
+"line": 51,
+"original": "MkChoice(\"wind.comfort_criterion\", {\"nen_8100\", \"lawson\", \"davenport\"}, \"lawson\"),",
+"mutated": "MkChoice(\"wind.comfort_criterion\", {\"nen_8100\", \"lawson\"}, \"lawson\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_review_option_settings_census126.h",
+"line": 51,
+"original": "MkChoice(\"wind.comfort_criterion\", {\"nen_8100\", \"lawson\", \"davenport\"}, \"lawson\"),",
+"mutated": "MkChoice(\"wind.comfort_criterion\", {\"nen_8100\", \"lawson\", \"davenport\", \"auto\"}, \"lawson\"),",
+"status": "killed",
+"round": "extra word appended"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_review_option_settings_census126.h",
+"line": 51,
+"original": "MkChoice(\"wind.comfort_criterion\", {\"nen_8100\", \"lawson\", \"davenport\"}, \"lawson\"),",
+"mutated": "MkChoice(\"wind.comfort_criterion\", {\"none\", \"nen_8100\", \"lawson\", \"davenport\"}, \"lawson\"),",
+"status": "killed",
+"round": "extra word prepended"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_review_option_settings_census126.h",
+"line": 51,
+"original": "MkChoice(\"wind.comfort_criterion\", {\"nen_8100\", \"lawson\", \"davenport\"}, \"lawson\"),",
+"mutated": "MkChoice(\"wind.comfort_criterion\", {\"davenport\", \"lawson\", \"nen_8100\"}, \"lawson\"),",
+"status": "killed",
+"round": "first and last word swapped"
+}
+]

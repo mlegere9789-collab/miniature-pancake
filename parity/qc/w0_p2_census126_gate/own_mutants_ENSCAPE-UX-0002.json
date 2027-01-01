@@ -1,0 +1,50 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/render_review_option_settings_census126.h",
+"line": 38,
+"original": "MkWhole(\"link.update_budget_ms\", 500, 1, 999),",
+"mutated": "MkWhole(\"link.update_budget_ms\", 501, 1, 999),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_review_option_settings_census126.h",
+"line": 38,
+"original": "MkWhole(\"link.update_budget_ms\", 500, 1, 999),",
+"mutated": "MkWhole(\"link.update_budget_msx\", 500, 1, 999),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_review_option_settings_census126.h",
+"line": 38,
+"original": "MkWhole(\"link.update_budget_ms\", 500, 1, 999),",
+"mutated": "MkWhole(\"link.update_budget_ms\", 500, 2, 999),",
+"status": "killed",
+"round": "lower bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_review_option_settings_census126.h",
+"line": 38,
+"original": "MkWhole(\"link.update_budget_ms\", 500, 1, 999),",
+"mutated": "MkWhole(\"link.update_budget_ms\", 500, 0, 999),",
+"status": "killed",
+"round": "lower bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_review_option_settings_census126.h",
+"line": 38,
+"original": "MkWhole(\"link.update_budget_ms\", 500, 1, 999),",
+"mutated": "MkWhole(\"link.update_budget_ms\", 500, 1, 1000),",
+"status": "killed",
+"round": "upper bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_review_option_settings_census126.h",
+"line": 38,
+"original": "MkWhole(\"link.update_budget_ms\", 500, 1, 999),",
+"mutated": "MkWhole(\"link.update_budget_ms\", 500, 1, 998),",
+"status": "killed",
+"round": "upper bound lowered"
+}
+]

@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/render_review_option_settings_census126.h",
+"line": 46,
+"original": "MkSwitch(\"runtime.recover_device_loss\", true),",
+"mutated": "MkSwitch(\"runtime.recover_device_loss\", false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_review_option_settings_census126.h",
+"line": 46,
+"original": "MkSwitch(\"runtime.recover_device_loss\", true),",
+"mutated": "MkSwitch(\"runtime.recover_device_lossx\", true),",
+"status": "killed",
+"round": "key renamed"
+}
+]

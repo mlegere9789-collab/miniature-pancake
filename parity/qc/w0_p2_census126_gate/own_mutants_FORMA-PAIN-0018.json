@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/render_review_option_settings_census126.h",
+"line": 52,
+"original": "MkSwitch(\"context.flag_estimated_heights\", true),",
+"mutated": "MkSwitch(\"context.flag_estimated_heights\", false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_review_option_settings_census126.h",
+"line": 52,
+"original": "MkSwitch(\"context.flag_estimated_heights\", true),",
+"mutated": "MkSwitch(\"context.flag_estimated_heightsx\", true),",
+"status": "killed",
+"round": "key renamed"
+}
+]

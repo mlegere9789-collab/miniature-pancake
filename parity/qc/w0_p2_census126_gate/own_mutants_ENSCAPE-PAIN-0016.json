@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/render_review_option_settings_census126.h",
+"line": 29,
+"original": "MkSwitch(\"section.removed_geometry_blocks_light\", false),",
+"mutated": "MkSwitch(\"section.removed_geometry_blocks_light\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_review_option_settings_census126.h",
+"line": 29,
+"original": "MkSwitch(\"section.removed_geometry_blocks_light\", false),",
+"mutated": "MkSwitch(\"section.removed_geometry_blocks_lightx\", false),",
+"status": "killed",
+"round": "key renamed"
+}
+]
