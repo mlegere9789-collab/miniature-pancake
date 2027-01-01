@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/publish_print_settings_census94.h",
+"line": 39,
+"original": "ms::MkChoice(\"layout.regen_mode\", {\"on_tab_switch\", \"cache_model_tab\", \"cache_all_tabs\"}, \"cache_model_tab\"),",
+"mutated": "ms::MkChoice(\"layout.regen_mode\", {\"on_tab_switch\", \"cache_model_tab\", \"cache_all_tabs\"}, \"on_tab_switch\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/publish_print_settings_census94.h",
+"line": 39,
+"original": "ms::MkChoice(\"layout.regen_mode\", {\"on_tab_switch\", \"cache_model_tab\", \"cache_all_tabs\"}, \"cache_model_tab\"),",
+"mutated": "ms::MkChoice(\"layout.regen_modex\", {\"on_tab_switch\", \"cache_model_tab\", \"cache_all_tabs\"}, \"cache_model_tab\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/publish_print_settings_census94.h",
+"line": 39,
+"original": "ms::MkChoice(\"layout.regen_mode\", {\"on_tab_switch\", \"cache_model_tab\", \"cache_all_tabs\"}, \"cache_model_tab\"),",
+"mutated": "ms::MkChoice(\"layout.regen_mode\", {\"on_tab_switchz\", \"cache_model_tab\", \"cache_all_tabs\"}, \"cache_model_tab\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/publish_print_settings_census94.h",
+"line": 39,
+"original": "ms::MkChoice(\"layout.regen_mode\", {\"on_tab_switch\", \"cache_model_tab\", \"cache_all_tabs\"}, \"cache_model_tab\"),",
+"mutated": "ms::MkChoice(\"layout.regen_mode\", {\"on_tab_switch\", \"cache_model_tab\"}, \"cache_model_tab\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/publish_print_settings_census94.h",
+"line": 39,
+"original": "ms::MkChoice(\"layout.regen_mode\", {\"on_tab_switch\", \"cache_model_tab\", \"cache_all_tabs\"}, \"cache_model_tab\"),",
+"mutated": "ms::MkChoice(\"layout.regen_mode\", {\"on_tab_switch\", \"cache_model_tab\", \"cache_all_tabs\", \"zz\"}, \"cache_model_tab\"),",
+"status": "killed",
+"round": "word added"
+}
+]

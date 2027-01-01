@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/publish_print_settings_census94.h",
+"line": 51,
+"original": "ms::MkSwitch(\"plotstyle.adaptive_adjustment\", false),",
+"mutated": "ms::MkSwitch(\"plotstyle.adaptive_adjustment\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/publish_print_settings_census94.h",
+"line": 51,
+"original": "ms::MkSwitch(\"plotstyle.adaptive_adjustment\", false),",
+"mutated": "ms::MkSwitch(\"plotstyle.adaptive_adjustmentx\", false),",
+"status": "killed",
+"round": "key renamed"
+}
+]

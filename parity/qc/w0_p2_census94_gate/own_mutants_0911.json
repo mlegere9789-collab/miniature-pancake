@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/publish_print_settings_census94.h",
+"line": 35,
+"original": "ms::MkText(\"plot.object_style\", \"ByLayer\", 64, false),",
+"mutated": "ms::MkText(\"plot.object_style\", \"ByLayerX\", 64, false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/publish_print_settings_census94.h",
+"line": 35,
+"original": "ms::MkText(\"plot.object_style\", \"ByLayer\", 64, false),",
+"mutated": "ms::MkText(\"plot.object_stylex\", \"ByLayer\", 64, false),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/publish_print_settings_census94.h",
+"line": 35,
+"original": "ms::MkText(\"plot.object_style\", \"ByLayer\", 64, false),",
+"mutated": "ms::MkText(\"plot.object_style\", \"ByLayer\", 65, false),",
+"status": "killed",
+"round": "text length limit raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/publish_print_settings_census94.h",
+"line": 35,
+"original": "ms::MkText(\"plot.object_style\", \"ByLayer\", 64, false),",
+"mutated": "ms::MkText(\"plot.object_style\", \"ByLayer\", 63, false),",
+"status": "killed",
+"round": "text length limit lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/publish_print_settings_census94.h",
+"line": 35,
+"original": "ms::MkText(\"plot.object_style\", \"ByLayer\", 64, false),",
+"mutated": "ms::MkText(\"plot.object_style\", \"ByLayer\", 64, true),",
+"status": "killed",
+"round": "empty text flag flipped"
+}
+]

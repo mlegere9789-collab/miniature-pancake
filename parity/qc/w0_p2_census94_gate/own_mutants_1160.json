@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/publish_print_settings_census94.h",
+"line": 41,
+"original": "ms::MkSwitch(\"linetype.use_paper_units\", true),",
+"mutated": "ms::MkSwitch(\"linetype.use_paper_units\", false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/publish_print_settings_census94.h",
+"line": 41,
+"original": "ms::MkSwitch(\"linetype.use_paper_units\", true),",
+"mutated": "ms::MkSwitch(\"linetype.use_paper_unitsx\", true),",
+"status": "killed",
+"round": "key renamed"
+}
+]
