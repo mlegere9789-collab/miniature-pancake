@@ -45,8 +45,8 @@
   "split_id": "D8-AUTOCAD-SPLITB-4161",
   "test": "extra::FamCensusOneHundredTwentyFourComputeWorkerThreads",
   "program": "autocad",
-  "op": "the model setting compute.worker_threads as a whole number from 1 to 256, default 4",
-  "statement": "Dino 8 keeps the Worker Thread Count setting (spreads display, selection, regeneration, load, save, plotting and geometry work across the available cores) as the model setting compute.worker_threads, a whole number from 1 to 256, default 4: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "op": "the model setting compute.worker_threads as a whole number from -1 to 256, default 4",
+  "statement": "Dino 8 keeps the Worker Thread Count setting (spreads display, selection, regeneration, load, save, plotting and geometry work across the available cores, a count of minus one standing for all of them) as the model setting compute.worker_threads, a whole number from -1 to 256, default 4: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
   "corpus": "fam_censusonehundredtwentyfour_tests.cpp: compute.worker_threads offered the oracle's accepted and refused texts, saved and reloaded, loaded from 24 settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
@@ -78,8 +78,8 @@
     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
    }
   ],
-  "rest": "what the setting does in the application (spreads display, selection, regeneration, load, save, plotting and geometry work across the available cores), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census124 2027-01-01: test extra::FamCensusOneHundredTwentyFourComputeWorkerThreads in dino8-kernel/tests/extra/fam_censusonehundredtwentyfour_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredtwentyfour.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting compute.worker_threads as a whole number from 1 to 256, default 4, remainder in open row D8-AUTOCAD-SPLITB-4161"
+  "rest": "what the setting does in the application (spreads display, selection, regeneration, load, save, plotting and geometry work across the available cores, a count of minus one standing for all of them), the reference application's own panel, values, ranges and defaults, and its own file format",
+  "notes": "P2 census124 2027-01-01: test extra::FamCensusOneHundredTwentyFourComputeWorkerThreads in dino8-kernel/tests/extra/fam_censusonehundredtwentyfour_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredtwentyfour.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting compute.worker_threads as a whole number from -1 to 256, default 4, remainder in open row D8-AUTOCAD-SPLITB-4161"
  },
  {
   "id": "D8-AUTOCAD-PAIN-0007",
@@ -453,11 +453,11 @@
  {
   "id": "D8-AUTOCAD-PAIN-0033",
   "split_id": "D8-AUTOCAD-SPLITB-4171",
-  "test": "extra::FamCensusOneHundredTwentyFourAnnotationScaleFollowsViewport",
+  "test": "extra::FamCensusOneHundredTwentyFourAnnotationPlotHeightToleranceMm",
   "program": "autocad",
-  "op": "the model setting annotation.scale_follows_viewport as a switch (true, false, 1, 0, on or off in any letter case), default true",
-  "statement": "Dino 8 keeps the Annotation Scale Follows Viewport setting (ties annotation scale to the viewport scale by default) as the model setting annotation.scale_follows_viewport, a switch (true, false, 1, 0, on or off in any letter case), default true: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusonehundredtwentyfour_tests.cpp: annotation.scale_follows_viewport offered the oracle's accepted and refused texts, saved and reloaded, loaded from 24 settings texts, and walked through an undo and redo script",
+  "op": "the model setting annotation.plot_height_tolerance_mm as a decimal number from 0 up to 5 (bounds compared to double precision), default 0.01",
+  "statement": "Dino 8 keeps the Plotted Text Height Tolerance setting (ties annotation scale to the viewport scale so that plotted text height matches the specified height within a tolerance) as the model setting annotation.plot_height_tolerance_mm, a decimal number from 0 up to 5 (bounds compared to double precision), default 0.01: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "corpus": "fam_censusonehundredtwentyfour_tests.cpp: annotation.plot_height_tolerance_mm offered the oracle's accepted and refused texts, saved and reloaded, loaded from 24 settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
    "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
@@ -488,8 +488,8 @@
     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
    }
   ],
-  "rest": "what the setting does in the application (ties annotation scale to the viewport scale by default), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census124 2027-01-01: test extra::FamCensusOneHundredTwentyFourAnnotationScaleFollowsViewport in dino8-kernel/tests/extra/fam_censusonehundredtwentyfour_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredtwentyfour.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting annotation.scale_follows_viewport as a switch (true, false, 1, 0, on or off in any letter case), default true, remainder in open row D8-AUTOCAD-SPLITB-4171"
+  "rest": "what the setting does in the application (ties annotation scale to the viewport scale so that plotted text height matches the specified height within a tolerance), the reference application's own panel, values, ranges and defaults, and its own file format",
+  "notes": "P2 census124 2027-01-01: test extra::FamCensusOneHundredTwentyFourAnnotationPlotHeightToleranceMm in dino8-kernel/tests/extra/fam_censusonehundredtwentyfour_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredtwentyfour.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting annotation.plot_height_tolerance_mm as a decimal number from 0 up to 5 (bounds compared to double precision), default 0.01, remainder in open row D8-AUTOCAD-SPLITB-4171"
  },
  {
   "id": "D8-AUTOCAD-PAIN-0051",

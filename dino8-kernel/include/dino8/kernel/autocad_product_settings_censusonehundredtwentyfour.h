@@ -28,7 +28,7 @@ using ms::Spec;
 inline std::vector<Spec> BuildRegistry() {
   return {
       ms::MkWhole("references.search_timeout_seconds", 5, 1, 300),
-      ms::MkWhole("compute.worker_threads", 4, 1, 256),
+      ms::MkWhole("compute.worker_threads", 4, -1, 256),
       ms::MkSwitch("updates.check_only_while_open", true),
       ms::MkSwitch("startup.safe_mode_on_fault", true),
       ms::MkWhole("command.watchdog_seconds", 30, 1, 600),
@@ -38,7 +38,7 @@ inline std::vector<Spec> BuildRegistry() {
       ms::MkWhole("licence.renewal_notice_days", 90, 90, 365),
       ms::MkWhole("licence.offline_cache_days", 30, 1, 365),
       ms::MkReal("detection.preview_score_threshold", 0.9, 0.5, 1.0, true),
-      ms::MkSwitch("annotation.scale_follows_viewport", true),
+      ms::MkReal("annotation.plot_height_tolerance_mm", 0.01, 0.0, 5.0, false),
       ms::MkWhole("board.team_reply_days", 14, 1, 60),
       ms::MkChoice("interface.layout", {"classic", "ribbon", "command_first"}, "classic"),
       ms::MkSwitch("stacking.lock_selected", false),

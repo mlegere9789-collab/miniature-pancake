@@ -23,7 +23,7 @@ BASE_REF = "origin/claude/pdf-audit-i2bvwm"
 # (row id, key, kind, default, params, feature name, what the row says it does)
 S = [
  ("PAIN-0003","references.search_timeout_seconds","i",5,(1,300),"Reference Search Timeout","resolves missing reference paths within a user-set timeout"),
- ("PAIN-0004","compute.worker_threads","i",4,(1,256),"Worker Thread Count","spreads display, selection, regeneration, load, save, plotting and geometry work across the available cores"),
+ ("PAIN-0004","compute.worker_threads","i",4,(-1,256),"Worker Thread Count","spreads display, selection, regeneration, load, save, plotting and geometry work across the available cores, a count of minus one standing for all of them"),
  ("PAIN-0007","updates.check_only_while_open","b",True,None,"Update Check While Open","checks for updates only while the app is open and installs no always-on background process"),
  ("PAIN-0011","startup.safe_mode_on_fault","b",True,None,"Safe Start On Fault","starts in a safe state when a setting or add-on fails at launch and names the failing component"),
  ("PAIN-0012","command.watchdog_seconds","i",30,(1,600),"Command Watchdog Time","runs commands as cancellable jobs under a watchdog so the interface stays responsive"),
@@ -33,7 +33,7 @@ S = [
  ("PAIN-0022","licence.renewal_notice_days","i",90,(90,365),"Renewal Notice Days","shows a renewal notice in the app at least 90 days before renewal"),
  ("PAIN-0024","licence.offline_cache_days","i",30,(1,365),"Offline Licence Cache","starts from a cached licence for offline use"),
  ("PAIN-0032","detection.preview_score_threshold","r",0.9,(0.5,1,True),"Detection Score Threshold","shows every automatic detection with a confidence score and previews it before applying"),
- ("PAIN-0033","annotation.scale_follows_viewport","b",True,None,"Annotation Scale Follows Viewport","ties annotation scale to the viewport scale by default"),
+ ("PAIN-0033","annotation.plot_height_tolerance_mm","r",0.01,(0,5,False),"Plotted Text Height Tolerance","ties annotation scale to the viewport scale so that plotted text height matches the specified height within a tolerance"),
  ("PAIN-0051","board.team_reply_days","i",14,(1,60),"Board Reply Window","gives a written team reply to an idea or bug item within a stated number of days"),
  ("REQ-0002","interface.layout","c","classic",["classic","ribbon","command_first"],"Interface Layout","offers a classic menu-and-toolbar layout, a ribbon layout and a command-first layout, switchable live"),
  ("REQ-0005","stacking.lock_selected","b",False,None,"Lock Stacking Position","locks the stacking position of selected objects against any order change"),

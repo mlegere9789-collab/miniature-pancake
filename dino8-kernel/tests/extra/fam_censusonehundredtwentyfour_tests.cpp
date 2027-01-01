@@ -169,7 +169,7 @@ D8_EXTRA_TEST(FamCensusOneHundredTwentyFourDetectionPreviewScoreThreshold) {
   fam_censusonehundredtwentyfour::CheckUndoRedo("D8-AUTOCAD-PAIN-0032");
 }
 
-D8_EXTRA_TEST(FamCensusOneHundredTwentyFourAnnotationScaleFollowsViewport) {
+D8_EXTRA_TEST(FamCensusOneHundredTwentyFourAnnotationPlotHeightToleranceMm) {
   // clause: D8-AUTOCAD-PAIN-0033 c1
   fam_censusonehundredtwentyfour::CheckDeclared("D8-AUTOCAD-PAIN-0033");
   // clause: D8-AUTOCAD-PAIN-0033 c2
