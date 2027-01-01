@@ -121,33 +121,6 @@ D8_EXTRA_TEST(FamCensusOneHundredFiftySketchupEraseContextMenu) {
   fam_censusonehundredfifty::CheckDoc("D8-SKETCHUP-CENSUS-0659", 3);
 }
 
-D8_EXTRA_TEST(FamCensusOneHundredFiftySketchupHideWithEraser) {
-  // clause: D8-SKETCHUP-CENSUS-0106 c1
-  fam_censusonehundredfifty::CheckDoc("D8-SKETCHUP-CENSUS-0106", 1);
-  // clause: D8-SKETCHUP-CENSUS-0106 c2
-  fam_censusonehundredfifty::CheckDoc("D8-SKETCHUP-CENSUS-0106", 2);
-  // clause: D8-SKETCHUP-CENSUS-0106 c3
-  fam_censusonehundredfifty::CheckDoc("D8-SKETCHUP-CENSUS-0106", 3);
-}
-
-D8_EXTRA_TEST(FamCensusOneHundredFiftySketchupPushPullNewFace) {
-  // clause: D8-SKETCHUP-CENSUS-0116 c1
-  fam_censusonehundredfifty::CheckDoc("D8-SKETCHUP-CENSUS-0116", 1);
-  // clause: D8-SKETCHUP-CENSUS-0116 c2
-  fam_censusonehundredfifty::CheckDoc("D8-SKETCHUP-CENSUS-0116", 2);
-  // clause: D8-SKETCHUP-CENSUS-0116 c3
-  fam_censusonehundredfifty::CheckDoc("D8-SKETCHUP-CENSUS-0116", 3);
-}
-
-D8_EXTRA_TEST(FamCensusOneHundredFiftySketchupPushPullRepeat) {
-  // clause: D8-SKETCHUP-CENSUS-0120 c1
-  fam_censusonehundredfifty::CheckDoc("D8-SKETCHUP-CENSUS-0120", 1);
-  // clause: D8-SKETCHUP-CENSUS-0120 c2
-  fam_censusonehundredfifty::CheckDoc("D8-SKETCHUP-CENSUS-0120", 2);
-  // clause: D8-SKETCHUP-CENSUS-0120 c3
-  fam_censusonehundredfifty::CheckDoc("D8-SKETCHUP-CENSUS-0120", 3);
-}
-
 D8_EXTRA_TEST(FamCensusOneHundredFiftySketchupNewTray) {
   // clause: D8-SKETCHUP-CENSUS-0056 c1
   fam_censusonehundredfifty::CheckDoc("D8-SKETCHUP-CENSUS-0056", 1);

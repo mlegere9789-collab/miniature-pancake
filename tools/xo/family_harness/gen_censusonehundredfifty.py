@@ -156,7 +156,16 @@ def select_cases():
 ROWS = []
 
 
+DROPPED = {"D8-SKETCHUP-CENSUS-0106": "D8-SKETCHUP-CENSUS-0659", "D8-SKETCHUP-CENSUS-0116": "D8-BLENDER-CENSUS-0528", "D8-SKETCHUP-CENSUS-0120": "D8-BLENDER-CENSUS-0528"}
+STASH = {}
+
+
 def row(rid, test, cmd, name, effect, rest, cases):
+    """rows already taken by another branch (eraser hide, push-pull new face and repeat: settings rows of census148) claim nothing here; their scripted cases stay as setup
+    coverage of the commands erase_hide, push_pull_copy, push_pull and push_pull_repeat inside the tests of the rows named in DROPPED"""
+    if rid in DROPPED:
+        STASH[rid] = cases
+        return
     prog = "blender" if "BLENDER" in rid else "sketchup"
     ROWS.append({"id": rid, "test": test, "cmd": cmd, "name": name, "effect": effect, "rest": rest, "cases": cases, "program": prog})
 
@@ -464,6 +473,11 @@ row("D8-SKETCHUP-CENSUS-0316", "SketchupSolidComponentLabel", "entity_label and 
     name_cases(SQ, "make_component", ["1"]) + [S(SQ, "make_component 1 " + p % "a") for p in PADS] + junk(SQ, "entity_label", ["1"]) + junk(SQ, "make_component", ["1", "a"], with_wrap=True)[:0] +
     [S(SQ, "make_component " + b + " a") for b in BADNUM + WRAP] + [S(SQ, "make_component " + p % "1" + " a") for p in PADS] +
     [ur(SQ, "make_component 1 a", "face_new 0 0 0 5 0 5 5", "make_component 2 b", "extrude_closed 2 2"), S(SQ, "extrude_closed 1 3", "make_component 2 a", "undo", "redo")])
+
+
+for _rid, _dest in DROPPED.items():
+    assert _rid in STASH
+    [r for r in ROWS if r["id"] == _dest][0]["cases"].extend(STASH[_rid])
 
 
 # ------------------------------------------------------------------------------------------------------------------------------ run the oracle
