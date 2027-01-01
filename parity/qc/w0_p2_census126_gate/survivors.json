@@ -1,5 +1,5 @@
 {
- "note": "Survivors of the mutgate2 runs at the branch tip (seed 12611,12612). Every survivor is either provably equivalent (proof given), outside what the rows claim (reason given), or an out-of-range loop bound that is undefined behaviour and was killed in a sanitizer run (AddressSanitizer, abort = kill). Nothing is excluded from the gated ranges; counts per label are taken from the gate files.",
+ "note": "Survivors of the mutgate2 runs at the branch tip (seed 12621,12622). Every survivor is either provably equivalent (proof given), outside what the rows claim (reason given), or an out-of-range loop bound that is undefined behaviour and was killed in a checked run (the library assertions switched on with -D_GLIBCXX_ASSERTIONS, plus AddressSanitizer; abort = kill; the line-39 case is killed by the library assertion alone, plain AddressSanitizer does not see it). Nothing is excluded from the gated ranges; counts per label are taken from the gate files.",
  "gate_groups": {
   "settings": {
    "tried": 81,
@@ -7,7 +7,7 @@
    "survived": 2,
    "compile_failed": 5,
    "kill_rate": 0.9737,
-   "seed": "12611"
+   "seed": "12621"
   },
   "table": {
    "tried": 206,
@@ -15,7 +15,7 @@
    "survived": 8,
    "compile_failed": 10,
    "kill_rate": 0.9592,
-   "seed": "12612"
+   "seed": "12622"
   }
  },
  "sanitizer_runs": [
@@ -25,10 +25,10 @@
    "original": "  while (b > a && (s[b - 1] == ' ' || s[b - 1] == '\\t')) --b;",
    "mutated": "  while (b >= a && (s[b - 1] == ' ' || s[b - 1] == '\\t')) --b;",
    "operator": "relational",
-   "status": "killed (sanitizer or library assertion abort)",
+   "status": "killed by the standard library assertion (-D_GLIBCXX_ASSERTIONS); plain AddressSanitizer alone does not abort on it",
    "abort": "ok: D8-F/usr/include/c++/13/bits/basic_string.h:1238: std::__cxx11::basic_string<_CharT, _Traits, _Alloc>::const_reference std::__cxx11::basic_string<_CharT, _Traits, _Alloc>::operator[](size_type) const [with _CharT = char; _Traits = std::char_traits<char>; _Alloc = std::allocator<char>; const_refe",
    "group": "table",
-   "method": "the mutated file compiled with -fsanitize=address and linked with the family tests; the out-of-range read is inside an uninstrumented library call, so the run adds -D_GLIBCXX_ASSERTIONS and the vector index check aborts"
+   "method": "the mutated file is compiled with -fsanitize=address and linked with the family tests, and run once with and once without -D_GLIBCXX_ASSERTIONS. Without it the run is clean: the read s[-1] of an empty std::string stays inside the string object, so AddressSanitizer sees nothing. With -D_GLIBCXX_ASSERTIONS the string index precondition check aborts, and that library assertion is the kill"
   }
  ],
  "equivalent": [
