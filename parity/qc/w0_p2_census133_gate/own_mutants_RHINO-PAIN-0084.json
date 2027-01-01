@@ -1,0 +1,50 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/rhino_grasshopper_limit_settings_censusonehundredthirtythree.h",
+"line": 62,
+"original": "ms::MkWhole(\"upgrade.free_months\", 24, 0, 600),",
+"mutated": "ms::MkWhole(\"upgrade.free_months\", 25, 0, 600),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/rhino_grasshopper_limit_settings_censusonehundredthirtythree.h",
+"line": 62,
+"original": "ms::MkWhole(\"upgrade.free_months\", 24, 0, 600),",
+"mutated": "ms::MkWhole(\"upgrade.free_monthsx\", 24, 0, 600),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/rhino_grasshopper_limit_settings_censusonehundredthirtythree.h",
+"line": 62,
+"original": "ms::MkWhole(\"upgrade.free_months\", 24, 0, 600),",
+"mutated": "ms::MkWhole(\"upgrade.free_months\", 24, 1, 600),",
+"status": "killed",
+"round": "lower bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/rhino_grasshopper_limit_settings_censusonehundredthirtythree.h",
+"line": 62,
+"original": "ms::MkWhole(\"upgrade.free_months\", 24, 0, 600),",
+"mutated": "ms::MkWhole(\"upgrade.free_months\", 24, -1, 600),",
+"status": "killed",
+"round": "lower bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/rhino_grasshopper_limit_settings_censusonehundredthirtythree.h",
+"line": 62,
+"original": "ms::MkWhole(\"upgrade.free_months\", 24, 0, 600),",
+"mutated": "ms::MkWhole(\"upgrade.free_months\", 24, 0, 601),",
+"status": "killed",
+"round": "upper bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/rhino_grasshopper_limit_settings_censusonehundredthirtythree.h",
+"line": 62,
+"original": "ms::MkWhole(\"upgrade.free_months\", 24, 0, 600),",
+"mutated": "ms::MkWhole(\"upgrade.free_months\", 24, 0, 599),",
+"status": "killed",
+"round": "upper bound lowered"
+}
+]
