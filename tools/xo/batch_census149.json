@@ -598,7 +598,7 @@
   {
    "id": "D8-BLENDER-PAIN-0033",
    "tests": [
-    "extra::FamCensusOneHundredFortyNineGpuDeviceMax"
+    "extra::FamCensusOneHundredFortyNineGpuDeviceErrorMax"
    ],
    "clauses": [
     {

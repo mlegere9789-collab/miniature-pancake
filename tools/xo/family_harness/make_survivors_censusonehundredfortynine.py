@@ -86,8 +86,11 @@ out["own_mutant_equivalents"] = [{"file": "dino8-kernel/include/dino8/kernel/mod
     "mutant": "overflow guard of the whole-number branch compared against lim * 1e12 instead of lim",
     "label": "observably equivalent (alive in the reviewer's run, and alive in ours)",
     "reason": "the largest whole-number bound of the family is 1000000, so the mutated guard refuses at 1e18. A prefix below 1e18 times ten plus a digit stays below 1e19 + 10; only a prefix above 9.22e17 can overflow the signed 64-bit sum, and that wraps to a negative number (1e19 + 10 minus 2^64 is below -8.4e18), which the final range check refuses, as does the sign flip for a leading minus. A digit string that would wrap to an in-range value needs a total of at least 2^64, whose 19 digit prefix is above 1.8e18 and is refused by the mutated guard before the wrap. So under two's complement wrap no input changes outcome; the mutant is not pinned by any test and no row claims the form of the guard beyond the neutralised-guard mutant, which is killed (own mutants)."}]
+eq_mut = sum(e["mutants"] for e in out["equivalent"])
+out["note"] += " Totals: %d survivors in all, %d equivalent mutants on %d labelled lines (the survivor count of each line is its 'mutants' field) and %d killed under the sanitizer." % (
+    eq_mut + sum(e["mutants"] for e in out["outside_claim"]) + len(asan_used), eq_mut, len(out["equivalent"]), len(asan_used))
 os.makedirs(os.path.dirname(a.out), exist_ok=True)
 with open(a.out, "w", encoding="utf-8", newline="\n") as f:
     json.dump(out, f, indent=1)
     f.write("\n")
-print("survivors: %d labelled lines (%d equivalent, %d outside the claim), %d sanitizer kills" % (len(by_key), len(out["equivalent"]), len(out["outside_claim"]), len(out["sanitizer_runs"])))
+print("survivors: %d labelled lines (%d equivalent mutants on %d lines, %d outside the claim), %d sanitizer kills" % (len(by_key), eq_mut, len(out["equivalent"]), len(out["outside_claim"]), len(asan_used)))
