@@ -65,6 +65,16 @@ SPEC = [
 ]
 TOKEN = {}
 EFFECT = {"1350": "blend", "1479": "stepped", "1476": "coef"}
+EFFECT_STATEMENT = {
+    "blend": "; with the stored influence a target value laid over a base value gives base + (target - base) * influence",
+    "stepped": "; with the stored step a frame is held at floor(frame / step) * step",
+    "coef": "; a polynomial of the stored order has order + 1 coefficients",
+}
+EFFECT_THRESHOLD = {
+    "blend": "; the blended value is compared with exact rational arithmetic for influences 0, 1 and dyadic fractions in between",
+    "stepped": "; the held frame is compared with exact rational arithmetic, for frames on a step multiple, just below one, and negative",
+    "coef": "; the coefficient count is compared as an exact whole number for the orders 1 to 20",
+}
 
 
 def q(s):
@@ -413,7 +423,7 @@ def build_rows(reg):
         rows.append({
             "id": P + suffix, "suffix": suffix, "effect": eff, "key": key, "token": tok, "test": test, "spec": spec,
             "op": op, "name": name, "does": does, "clauses": cl, "split": "D8-BLENDER-SPLITB-%d" % (SPLIT0 + idx),
-            "statement": "Dino 8 keeps one parameter of %s (%s) as the modifier and constraint setting %s, %s: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change." % (name, does, key, type_text(spec)),
+            "statement": "Dino 8 keeps one parameter of %s (%s) as the modifier and constraint setting %s, %s: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change%s." % (name, does, key, type_text(spec), EFFECT_STATEMENT.get(eff, "")),
             "rest": "what the setting does to an animated, rigged or simulated result (%s), the reference application\'s own panel, values, ranges, defaults and file format, and equality of any evaluated result with it" % does,
             "corpus": "fam_censusonehundredthirteen_tests.cpp: %s offered the oracle's accepted and refused texts%s, saved and reloaded, loaded from %d settings texts (including two lines for the key with distinct values, the later one wanted, and a refused later line), and walked through an undo and redo script%s%s" % (
                 key, " (for a word list: foreign words from the other word rows, auto, none and default, are refused)" if spec[2] == "c" else "", nload, "; the declared word list compared word for word" if spec[2] == "c" else "", "" if not eff else "; effect cases of the stored setting" ),
@@ -421,16 +431,18 @@ def build_rows(reg):
     return rows
 
 
-def tolerance(spec):
+def tolerance(spec, eff=None):
     kind = spec[2]
     base = "canonical text and refusal of every offer compared exactly"
     if kind == "r":
-        return {"class": "EXACT", "threshold": base + "; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"}
+        return {"class": "EXACT", "threshold": base + EFFECT_THRESHOLD.get(eff, "") + "; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"}
     if kind == "i":
-        return {"class": "EXACT", "threshold": base + "; whole numbers are compared as exact text and both sides of each bound are offered"}
+        return {"class": "EXACT", "threshold": base + EFFECT_THRESHOLD.get(eff, "") + "; whole numbers are compared as exact text and both sides of each bound are offered"}
     if kind == "c":
         return {"class": "EXACT", "threshold": base + "; the declared word list is compared word for word and in order, and words outside it are refused"}
-    return {"class": "EXACT", "threshold": base + "; the two switch spellings groups (true, 1, on and false, 0, off) are compared as exact text"}
+    if kind == "k":
+        return {"class": "EXACT", "threshold": base + "; colours are six hexadecimal digits, with or without a leading #, and are stored as # followed by six capital digits; both the 3-digit and the 8-digit spellings are offered and refused"}
+    return {"class": "EXACT", "threshold": base + "; the switch spellings (true, 1, on and false, 0, off, in any letter case) are compared as exact text"}
 
 
 def emit(reg):
@@ -562,7 +574,7 @@ def rows_json(rows):
         notes = "P2 census113 2027-01-01: test extra::%s in dino8-kernel/tests/extra/fam_censusonehundredthirteen_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredthirteen.py (oracle: a Python model of the setting kinds: word, whole number and decimal grammar, bounds, the canonical spelling, key=value lines and an undo journal, and exact rational arithmetic for the three effects); clauses %s all asserted; narrowed to %s, remainder in open row %s" % (
             r["test"], ", ".join(sorted(r["clauses"])), r["op"], r["split"])
         out.append({"id": r["id"], "split_id": r["split"], "test": "extra::" + r["test"], "program": "blender", "op": r["op"], "statement": r["statement"],
-                    "corpus": r["corpus"], "tolerance": tolerance(r["spec"]), "clauses": [{"id": c, "text": r["clauses"][c]} for c in sorted(r["clauses"])],
+                    "corpus": r["corpus"], "tolerance": tolerance(r["spec"], r["effect"]), "clauses": [{"id": c, "text": r["clauses"][c]} for c in sorted(r["clauses"])],
                     "rest": r["rest"], "notes": notes})
     return out
 

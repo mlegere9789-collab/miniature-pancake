@@ -337,7 +337,7 @@
   "corpus": "fam_censusonehundredthirteen_tests.cpp: gpmod.lineart_legacy.use_contour offered the oracle's accepted and refused texts, saved and reloaded, loaded from 23 settings texts (including two lines for the key with distinct values, the later one wanted, and a refused later line), and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; the two switch spellings groups (true, 1, on and false, 0, off) are compared as exact text"
+   "threshold": "canonical text and refusal of every offer compared exactly; the switch spellings (true, 1, on and false, 0, off, in any letter case) are compared as exact text"
   },
   "clauses": [
    {
@@ -538,11 +538,11 @@
   "test": "extra::FamCensusOneHundredThirteenConstraintInfluence",
   "program": "blender",
   "op": "the modifier and constraint setting constraint.influence as a decimal number from 0 up to 1, default 1",
-  "statement": "Dino 8 keeps one parameter of \"Constraint\" (constraint base) as the modifier and constraint setting constraint.influence, a decimal number from 0 up to 1, default 1: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "statement": "Dino 8 keeps one parameter of \"Constraint\" (constraint base) as the modifier and constraint setting constraint.influence, a decimal number from 0 up to 1, default 1: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change; with the stored influence a target value laid over a base value gives base + (target - base) * influence.",
   "corpus": "fam_censusonehundredthirteen_tests.cpp: constraint.influence offered the oracle's accepted and refused texts, saved and reloaded, loaded from 23 settings texts (including two lines for the key with distinct values, the later one wanted, and a refused later line), and walked through an undo and redo script; effect cases of the stored setting",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+   "threshold": "canonical text and refusal of every offer compared exactly; the blended value is compared with exact rational arithmetic for influences 0, 1 and dyadic fractions in between; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
   },
   "clauses": [
    {
@@ -587,7 +587,7 @@
   "corpus": "fam_censusonehundredthirteen_tests.cpp: modifier.show_viewport offered the oracle's accepted and refused texts, saved and reloaded, loaded from 23 settings texts (including two lines for the key with distinct values, the later one wanted, and a refused later line), and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; the two switch spellings groups (true, 1, on and false, 0, off) are compared as exact text"
+   "threshold": "canonical text and refusal of every offer compared exactly; the switch spellings (true, 1, on and false, 0, off, in any letter case) are compared as exact text"
   },
   "clauses": [
    {
@@ -874,7 +874,7 @@
   "corpus": "fam_censusonehundredthirteen_tests.cpp: seqmod.white_balance.target offered the oracle's accepted and refused texts, saved and reloaded, loaded from 23 settings texts (including two lines for the key with distinct values, the later one wanted, and a refused later line), and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; the two switch spellings groups (true, 1, on and false, 0, off) are compared as exact text"
+   "threshold": "canonical text and refusal of every offer compared exactly; colours are six hexadecimal digits, with or without a leading #, and are stored as # followed by six capital digits; both the 3-digit and the 8-digit spellings are offered and refused"
   },
   "clauses": [
    {
@@ -1075,11 +1075,11 @@
   "test": "extra::FamCensusOneHundredThirteenFmodifierGeneratorOrder",
   "program": "blender",
   "op": "the modifier and constraint setting fmodifier.generator.order as a whole number from 1 to 20, default 1",
-  "statement": "Dino 8 keeps one parameter of \"FModifierGenerator\" (polynomial generator modifier) as the modifier and constraint setting fmodifier.generator.order, a whole number from 1 to 20, default 1: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "statement": "Dino 8 keeps one parameter of \"FModifierGenerator\" (polynomial generator modifier) as the modifier and constraint setting fmodifier.generator.order, a whole number from 1 to 20, default 1: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change; a polynomial of the stored order has order + 1 coefficients.",
   "corpus": "fam_censusonehundredthirteen_tests.cpp: fmodifier.generator.order offered the oracle's accepted and refused texts, saved and reloaded, loaded from 23 settings texts (including two lines for the key with distinct values, the later one wanted, and a refused later line), and walked through an undo and redo script; effect cases of the stored setting",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; whole numbers are compared as exact text and both sides of each bound are offered"
+   "threshold": "canonical text and refusal of every offer compared exactly; the coefficient count is compared as an exact whole number for the orders 1 to 20; whole numbers are compared as exact text and both sides of each bound are offered"
   },
   "clauses": [
    {
@@ -1124,7 +1124,7 @@
   "corpus": "fam_censusonehundredthirteen_tests.cpp: fmodifier.limits.use_max_y offered the oracle's accepted and refused texts, saved and reloaded, loaded from 23 settings texts (including two lines for the key with distinct values, the later one wanted, and a refused later line), and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; the two switch spellings groups (true, 1, on and false, 0, off) are compared as exact text"
+   "threshold": "canonical text and refusal of every offer compared exactly; the switch spellings (true, 1, on and false, 0, off, in any letter case) are compared as exact text"
   },
   "clauses": [
    {
@@ -1202,11 +1202,11 @@
   "test": "extra::FamCensusOneHundredThirteenFmodifierSteppedFrameStep",
   "program": "blender",
   "op": "the modifier and constraint setting fmodifier.stepped.frame_step as a decimal number above 0 up to 1000, default 2",
-  "statement": "Dino 8 keeps one parameter of \"FModifierStepped\" (stepped modifier) as the modifier and constraint setting fmodifier.stepped.frame_step, a decimal number above 0 up to 1000, default 2: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "statement": "Dino 8 keeps one parameter of \"FModifierStepped\" (stepped modifier) as the modifier and constraint setting fmodifier.stepped.frame_step, a decimal number above 0 up to 1000, default 2: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change; with the stored step a frame is held at floor(frame / step) * step.",
   "corpus": "fam_censusonehundredthirteen_tests.cpp: fmodifier.stepped.frame_step offered the oracle's accepted and refused texts, saved and reloaded, loaded from 23 settings texts (including two lines for the key with distinct values, the later one wanted, and a refused later line), and walked through an undo and redo script; effect cases of the stored setting",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+   "threshold": "canonical text and refusal of every offer compared exactly; the held frame is compared with exact rational arithmetic, for frames on a step multiple, just below one, and negative; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
   },
   "clauses": [
    {
@@ -1333,7 +1333,7 @@
   "corpus": "fam_censusonehundredthirteen_tests.cpp: linestyle.alpha_modifier.invert offered the oracle's accepted and refused texts, saved and reloaded, loaded from 23 settings texts (including two lines for the key with distinct values, the later one wanted, and a refused later line), and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; the two switch spellings groups (true, 1, on and false, 0, off) are compared as exact text"
+   "threshold": "canonical text and refusal of every offer compared exactly; the switch spellings (true, 1, on and false, 0, off, in any letter case) are compared as exact text"
   },
   "clauses": [
    {
@@ -1456,7 +1456,7 @@
   "corpus": "fam_censusonehundredthirteen_tests.cpp: overlay.uv_edit.show_modified_edges offered the oracle's accepted and refused texts, saved and reloaded, loaded from 23 settings texts (including two lines for the key with distinct values, the later one wanted, and a refused later line), and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; the two switch spellings groups (true, 1, on and false, 0, off) are compared as exact text"
+   "threshold": "canonical text and refusal of every offer compared exactly; the switch spellings (true, 1, on and false, 0, off, in any letter case) are compared as exact text"
   },
   "clauses": [
    {
