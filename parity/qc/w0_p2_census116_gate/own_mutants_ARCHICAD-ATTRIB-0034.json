@@ -1,0 +1,74 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/analysis_report_settings_censusonehundredsixteen.h",
+"line": 75,
+"original": "ms::MkReal(\"project_location.latitude\", 0.0, -90.0, 90.0, false),",
+"mutated": "ms::MkReal(\"project_location.latitude\", 0.5, -90.0, 90.0, false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/analysis_report_settings_censusonehundredsixteen.h",
+"line": 75,
+"original": "ms::MkReal(\"project_location.latitude\", 0.0, -90.0, 90.0, false),",
+"mutated": "ms::MkReal(\"project_location.latitudex\", 0.0, -90.0, 90.0, false),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/analysis_report_settings_censusonehundredsixteen.h",
+"line": 75,
+"original": "ms::MkReal(\"project_location.latitude\", 0.0, -90.0, 90.0, false),",
+"mutated": "ms::MkReal(\"project_location.latitude\", 0.0, -89.5, 90.0, false),",
+"status": "killed",
+"round": "lower bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/analysis_report_settings_censusonehundredsixteen.h",
+"line": 75,
+"original": "ms::MkReal(\"project_location.latitude\", 0.0, -90.0, 90.0, false),",
+"mutated": "ms::MkReal(\"project_location.latitude\", 0.0, -90.5, 90.0, false),",
+"status": "killed",
+"round": "lower bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/analysis_report_settings_censusonehundredsixteen.h",
+"line": 75,
+"original": "ms::MkReal(\"project_location.latitude\", 0.0, -90.0, 90.0, false),",
+"mutated": "ms::MkReal(\"project_location.latitude\", 0.0, -90.0, 90.09, false),",
+"status": "killed",
+"round": "upper bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/analysis_report_settings_censusonehundredsixteen.h",
+"line": 75,
+"original": "ms::MkReal(\"project_location.latitude\", 0.0, -90.0, 90.0, false),",
+"mutated": "ms::MkReal(\"project_location.latitude\", 0.0, -90.0, 89.91, false),",
+"status": "killed",
+"round": "upper bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/analysis_report_settings_censusonehundredsixteen.h",
+"line": 75,
+"original": "ms::MkReal(\"project_location.latitude\", 0.0, -90.0, 90.0, false),",
+"mutated": "ms::MkReal(\"project_location.latitude\", 0.0, -90.0, 90.0, true),",
+"status": "killed",
+"round": "exclusive bound flag flipped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/analysis_report_settings_censusonehundredsixteen.h",
+"line": 164,
+"original": "values_[sp->key] = canon;",
+"mutated": "if (values_[sp->key] == sp->def) values_[sp->key] = canon;",
+"status": "killed",
+"round": "load first valid line wins"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/analysis_report_settings_censusonehundredsixteen.h",
+"line": 164,
+"original": "values_[sp->key] = canon;",
+"mutated": "if (canon != sp->def) values_[sp->key] = canon;",
+"status": "killed",
+"round": "load skips a line equal to the default"
+}
+]

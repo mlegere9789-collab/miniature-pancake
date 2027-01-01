@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/modifier_constraint_params_census113.h",
+"line": 33,
+"original": "MkChoice(\"gpmod.build.mode\", {\"sequential\", \"concurrent\", \"additive\"}, \"sequential\"),",
+"mutated": "MkChoice(\"gpmod.build.mode\", {\"sequential\", \"concurrent\", \"additive\"}, \"concurrent\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/modifier_constraint_params_census113.h",
+"line": 33,
+"original": "MkChoice(\"gpmod.build.mode\", {\"sequential\", \"concurrent\", \"additive\"}, \"sequential\"),",
+"mutated": "MkChoice(\"gpmod.build.modex\", {\"sequential\", \"concurrent\", \"additive\"}, \"sequential\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/modifier_constraint_params_census113.h",
+"line": 33,
+"original": "MkChoice(\"gpmod.build.mode\", {\"sequential\", \"concurrent\", \"additive\"}, \"sequential\"),",
+"mutated": "MkChoice(\"gpmod.build.mode\", {\"sequentialz\", \"concurrent\", \"additive\"}, \"sequential\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/modifier_constraint_params_census113.h",
+"line": 33,
+"original": "MkChoice(\"gpmod.build.mode\", {\"sequential\", \"concurrent\", \"additive\"}, \"sequential\"),",
+"mutated": "MkChoice(\"gpmod.build.mode\", {\"sequential\", \"concurrent\"}, \"sequential\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/modifier_constraint_params_census113.h",
+"line": 33,
+"original": "MkChoice(\"gpmod.build.mode\", {\"sequential\", \"concurrent\", \"additive\"}, \"sequential\"),",
+"mutated": "MkChoice(\"gpmod.build.mode\", {\"sequential\", \"concurrent\", \"additive\", \"zz\"}, \"sequential\"),",
+"status": "killed",
+"round": "word added"
+}
+]

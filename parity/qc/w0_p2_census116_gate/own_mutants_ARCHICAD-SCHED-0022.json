@@ -1,0 +1,58 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/analysis_report_settings_censusonehundredsixteen.h",
+"line": 54,
+"original": "ms::MkChoice(\"door_window_schedule.size_basis\", {\"nominal\", \"leaf\", \"egress\", \"frame\"}, \"nominal\"),",
+"mutated": "ms::MkChoice(\"door_window_schedule.size_basis\", {\"nominal\", \"leaf\", \"egress\", \"frame\"}, \"leaf\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/analysis_report_settings_censusonehundredsixteen.h",
+"line": 54,
+"original": "ms::MkChoice(\"door_window_schedule.size_basis\", {\"nominal\", \"leaf\", \"egress\", \"frame\"}, \"nominal\"),",
+"mutated": "ms::MkChoice(\"door_window_schedule.size_basisx\", {\"nominal\", \"leaf\", \"egress\", \"frame\"}, \"nominal\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/analysis_report_settings_censusonehundredsixteen.h",
+"line": 54,
+"original": "ms::MkChoice(\"door_window_schedule.size_basis\", {\"nominal\", \"leaf\", \"egress\", \"frame\"}, \"nominal\"),",
+"mutated": "ms::MkChoice(\"door_window_schedule.size_basis\", {\"nominalz\", \"leaf\", \"egress\", \"frame\"}, \"nominal\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/analysis_report_settings_censusonehundredsixteen.h",
+"line": 54,
+"original": "ms::MkChoice(\"door_window_schedule.size_basis\", {\"nominal\", \"leaf\", \"egress\", \"frame\"}, \"nominal\"),",
+"mutated": "ms::MkChoice(\"door_window_schedule.size_basis\", {\"nominal\", \"leaf\", \"egress\"}, \"nominal\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/analysis_report_settings_censusonehundredsixteen.h",
+"line": 54,
+"original": "ms::MkChoice(\"door_window_schedule.size_basis\", {\"nominal\", \"leaf\", \"egress\", \"frame\"}, \"nominal\"),",
+"mutated": "ms::MkChoice(\"door_window_schedule.size_basis\", {\"nominal\", \"leaf\", \"egress\", \"frame\", \"zz\"}, \"nominal\"),",
+"status": "killed",
+"round": "word added"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/analysis_report_settings_censusonehundredsixteen.h",
+"line": 164,
+"original": "values_[sp->key] = canon;",
+"mutated": "if (values_[sp->key] == sp->def) values_[sp->key] = canon;",
+"status": "killed",
+"round": "load first valid line wins"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/analysis_report_settings_censusonehundredsixteen.h",
+"line": 164,
+"original": "values_[sp->key] = canon;",
+"mutated": "if (canon != sp->def) values_[sp->key] = canon;",
+"status": "killed",
+"round": "load skips a line equal to the default"
+}
+]

@@ -1,0 +1,2000 @@
+[
+ {
+  "id": "D8-BLENDER-CENSUS-2564",
+  "test": "extra::FamCensusOneHundredSevenBlenderObjAdd",
+  "program": "blender",
+  "op": "the model command obj_add: adds an object with no layers, named by the one argument (1 to 16 of A-Z a-z 0-9 _ -, not used by another object), at most 4 objects, and makes it the active object; it answers its number",
+  "statement": "Dino 8 keeps the Gpencil Add operator of its line-layer drawing document as the command obj_add: it adds an object with no layers, named by the one argument (1 to 16 of A-Z a-z 0-9 _ -, not used by another object), at most 4 objects, and makes it the active object; it answers its number; it takes only the declared arguments and refuses every other call that has a well-formed command name (no padding, no empty word) with a message that starts with the command name, leaving the document and the undo list as they were; the saved text of the document loads back to the same text.",
+  "split_id": "D8-BLENDER-SPLITB-1820",
+  "rest": "the reference application's placement, rotation and default layers of a new drawing object",
+  "corpus": "fam_censusonehundredseven_tests.cpp: 82 scripted calls of the model command obj_add and its setup in 9 scripts (accepted, refused, guarded, near-miss arguments, undone, redone, saved and loaded) and a byte loop, replayed against the independent model's texts",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "document texts, refusal messages and depths compared exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "every scripted call of the command and its setup that the declared grammar accepts succeeds, leaves the document exactly as the independent model's text says (objects, modifiers, layers, frames, strokes with points, flags, material, colour and weight, cursor, current frame) and answers the model's message with its closed-form number"
+   },
+   {
+    "id": "c2",
+    "text": "every scripted call that is refused (guards, argument near misses, padding, bad bytes, unknown names, limits) is refused with exactly the model's message and the document text and both depths stay as they were"
+   },
+   {
+    "id": "c3",
+    "text": "after every call the undo and redo depths equal the model's; for a call that is an undo step one undo restores the text from before it and one redo the text from after it, with an edit made while redo steps are pending clearing them; a call that is not an undo step leaves both depths as they were"
+   },
+   {
+    "id": "c4",
+    "text": "loading the saved text of the document gives the same text and empty undo and redo lists, also from a state with redo steps pending, and a text with a bad line (field, count, stray line, range, missing newline, order) is refused with the model's line message leaving document and lists as they were"
+   },
+   {
+    "id": "c5",
+    "text": "with each of the 256 byte values put after or before the command name the model's refusal is given (bad character, empty word or empty command, unknown command)"
+   }
+  ],
+  "notes": "P2 census107 2027-01-01: test extra::FamCensusOneHundredSevenBlenderObjAdd in dino8-kernel/tests/extra/fam_censusonehundredseven_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredseven.py (oracle: censusonehundredseven_oracle.py, a Python model of the drawing document with a copied-state undo journal, floor division and closed-form transforms); clauses c1 to c5 asserted; narrowed to the model command obj_add, remainder in open row D8-BLENDER-SPLITB-1820"
+ },
+ {
+  "id": "D8-BLENDER-CENSUS-2565",
+  "test": "extra::FamCensusOneHundredSevenBlenderModAdd",
+  "program": "blender",
+  "op": "the model command mod_add: adds a modifier at the end of the active object's stack (at most 6): offset with three whole numbers or scale with one percentage 1 to 1000, named by its type with .001 style suffixes to stay unique; it answers its place",
+  "statement": "Dino 8 keeps the Gpencil Modifier Add operator of its line-layer drawing document as the command mod_add: it adds a modifier at the end of the active object's stack (at most 6): offset with three whole numbers or scale with one percentage 1 to 1000, named by its type with .001 style suffixes to stay unique; it answers its place; it takes only the declared arguments and refuses every other call that has a well-formed command name (no padding, no empty word) with a message that starts with the command name, leaving the document and the undo list as they were; the saved text of the document loads back to the same text.",
+  "split_id": "D8-BLENDER-SPLITB-1821",
+  "rest": "the reference application's modifier types, their properties and evaluation",
+  "corpus": "fam_censusonehundredseven_tests.cpp: 149 scripted calls of the model command mod_add and its setup in 8 scripts (accepted, refused, guarded, near-miss arguments, undone, redone, saved and loaded) and a byte loop, replayed against the independent model's texts",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "document texts, refusal messages and depths compared exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "every scripted call of the command and its setup that the declared grammar accepts succeeds, leaves the document exactly as the independent model's text says (objects, modifiers, layers, frames, strokes with points, flags, material, colour and weight, cursor, current frame) and answers the model's message with its closed-form number"
+   },
+   {
+    "id": "c2",
+    "text": "every scripted call that is refused (guards, argument near misses, padding, bad bytes, unknown names, limits) is refused with exactly the model's message and the document text and both depths stay as they were"
+   },
+   {
+    "id": "c3",
+    "text": "after every call the undo and redo depths equal the model's; for a call that is an undo step one undo restores the text from before it and one redo the text from after it, with an edit made while redo steps are pending clearing them; a call that is not an undo step leaves both depths as they were"
+   },
+   {
+    "id": "c4",
+    "text": "loading the saved text of the document gives the same text and empty undo and redo lists, also from a state with redo steps pending, and a text with a bad line (field, count, stray line, range, missing newline, order) is refused with the model's line message leaving document and lists as they were"
+   },
+   {
+    "id": "c5",
+    "text": "with each of the 256 byte values put after or before the command name the model's refusal is given (bad character, empty word or empty command, unknown command)"
+   }
+  ],
+  "notes": "P2 census107 2027-01-01: test extra::FamCensusOneHundredSevenBlenderModAdd in dino8-kernel/tests/extra/fam_censusonehundredseven_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredseven.py (oracle: censusonehundredseven_oracle.py, a Python model of the drawing document with a copied-state undo journal, floor division and closed-form transforms); clauses c1 to c5 asserted; narrowed to the model command mod_add, remainder in open row D8-BLENDER-SPLITB-1821"
+ },
+ {
+  "id": "D8-BLENDER-CENSUS-2570",
+  "test": "extra::FamCensusOneHundredSevenBlenderModRemove",
+  "program": "blender",
+  "op": "the model command mod_remove: removes modifier i of the active object's stack (1 to 6), refused when there is none; the later ones move up by one",
+  "statement": "Dino 8 keeps the Gpencil Modifier Remove operator of its line-layer drawing document as the command mod_remove: it removes modifier i of the active object's stack (1 to 6), refused when there is none; the later ones move up by one; it takes only the declared arguments and refuses every other call that has a well-formed command name (no padding, no empty word) with a message that starts with the command name, leaving the document and the undo list as they were; the saved text of the document loads back to the same text.",
+  "split_id": "D8-BLENDER-SPLITB-1822",
+  "rest": "the reference application's modifier panel and the effect on the evaluated drawing",
+  "corpus": "fam_censusonehundredseven_tests.cpp: 130 scripted calls of the model command mod_remove and its setup in 13 scripts (accepted, refused, guarded, near-miss arguments, undone, redone, saved and loaded) and a byte loop, replayed against the independent model's texts",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "document texts, refusal messages and depths compared exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "every scripted call of the command and its setup that the declared grammar accepts succeeds, leaves the document exactly as the independent model's text says (objects, modifiers, layers, frames, strokes with points, flags, material, colour and weight, cursor, current frame) and answers the model's message with its closed-form number"
+   },
+   {
+    "id": "c2",
+    "text": "every scripted call that is refused (guards, argument near misses, padding, bad bytes, unknown names, limits) is refused with exactly the model's message and the document text and both depths stay as they were"
+   },
+   {
+    "id": "c3",
+    "text": "after every call the undo and redo depths equal the model's; for a call that is an undo step one undo restores the text from before it and one redo the text from after it, with an edit made while redo steps are pending clearing them; a call that is not an undo step leaves both depths as they were"
+   },
+   {
+    "id": "c4",
+    "text": "loading the saved text of the document gives the same text and empty undo and redo lists, also from a state with redo steps pending, and a text with a bad line (field, count, stray line, range, missing newline, order) is refused with the model's line message leaving document and lists as they were"
+   },
+   {
+    "id": "c5",
+    "text": "with each of the 256 byte values put after or before the command name the model's refusal is given (bad character, empty word or empty command, unknown command)"
+   }
+  ],
+  "notes": "P2 census107 2027-01-01: test extra::FamCensusOneHundredSevenBlenderModRemove in dino8-kernel/tests/extra/fam_censusonehundredseven_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredseven.py (oracle: censusonehundredseven_oracle.py, a Python model of the drawing document with a copied-state undo journal, floor division and closed-form transforms); clauses c1 to c5 asserted; narrowed to the model command mod_remove, remainder in open row D8-BLENDER-SPLITB-1822"
+ },
+ {
+  "id": "D8-BLENDER-CENSUS-2567",
+  "test": "extra::FamCensusOneHundredSevenBlenderModCopy",
+  "program": "blender",
+  "op": "the model command mod_copy: copies modifier i of the stack directly after it with a unique name (at most 6 modifiers, refused when there is no modifier i)",
+  "statement": "Dino 8 keeps the Gpencil Modifier Copy operator of its line-layer drawing document as the command mod_copy: it copies modifier i of the stack directly after it with a unique name (at most 6 modifiers, refused when there is no modifier i); it takes only the declared arguments and refuses every other call that has a well-formed command name (no padding, no empty word) with a message that starts with the command name, leaving the document and the undo list as they were; the saved text of the document loads back to the same text.",
+  "split_id": "D8-BLENDER-SPLITB-1823",
+  "rest": "the reference application's copy of modifier settings to other objects",
+  "corpus": "fam_censusonehundredseven_tests.cpp: 117 scripted calls of the model command mod_copy and its setup in 13 scripts (accepted, refused, guarded, near-miss arguments, undone, redone, saved and loaded) and a byte loop, replayed against the independent model's texts",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "document texts, refusal messages and depths compared exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "every scripted call of the command and its setup that the declared grammar accepts succeeds, leaves the document exactly as the independent model's text says (objects, modifiers, layers, frames, strokes with points, flags, material, colour and weight, cursor, current frame) and answers the model's message with its closed-form number"
+   },
+   {
+    "id": "c2",
+    "text": "every scripted call that is refused (guards, argument near misses, padding, bad bytes, unknown names, limits) is refused with exactly the model's message and the document text and both depths stay as they were"
+   },
+   {
+    "id": "c3",
+    "text": "after every call the undo and redo depths equal the model's; for a call that is an undo step one undo restores the text from before it and one redo the text from after it, with an edit made while redo steps are pending clearing them; a call that is not an undo step leaves both depths as they were"
+   },
+   {
+    "id": "c4",
+    "text": "loading the saved text of the document gives the same text and empty undo and redo lists, also from a state with redo steps pending, and a text with a bad line (field, count, stray line, range, missing newline, order) is refused with the model's line message leaving document and lists as they were"
+   },
+   {
+    "id": "c5",
+    "text": "with each of the 256 byte values put after or before the command name the model's refusal is given (bad character, empty word or empty command, unknown command)"
+   }
+  ],
+  "notes": "P2 census107 2027-01-01: test extra::FamCensusOneHundredSevenBlenderModCopy in dino8-kernel/tests/extra/fam_censusonehundredseven_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredseven.py (oracle: censusonehundredseven_oracle.py, a Python model of the drawing document with a copied-state undo journal, floor division and closed-form transforms); clauses c1 to c5 asserted; narrowed to the model command mod_copy, remainder in open row D8-BLENDER-SPLITB-1823"
+ },
+ {
+  "id": "D8-BLENDER-CENSUS-2569",
+  "test": "extra::FamCensusOneHundredSevenBlenderModUp",
+  "program": "blender",
+  "op": "the model command mod_up: swaps modifier i of the stack with the one before it (refused for the first one and for a number with no modifier)",
+  "statement": "Dino 8 keeps the Gpencil Modifier Move Up operator of its line-layer drawing document as the command mod_up: it swaps modifier i of the stack with the one before it (refused for the first one and for a number with no modifier); it takes only the declared arguments and refuses every other call that has a well-formed command name (no padding, no empty word) with a message that starts with the command name, leaving the document and the undo list as they were; the saved text of the document loads back to the same text.",
+  "split_id": "D8-BLENDER-SPLITB-1824",
+  "rest": "the reference application's ordering of modifier evaluation on the drawing",
+  "corpus": "fam_censusonehundredseven_tests.cpp: 122 scripted calls of the model command mod_up and its setup in 12 scripts (accepted, refused, guarded, near-miss arguments, undone, redone, saved and loaded) and a byte loop, replayed against the independent model's texts",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "document texts, refusal messages and depths compared exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "every scripted call of the command and its setup that the declared grammar accepts succeeds, leaves the document exactly as the independent model's text says (objects, modifiers, layers, frames, strokes with points, flags, material, colour and weight, cursor, current frame) and answers the model's message with its closed-form number"
+   },
+   {
+    "id": "c2",
+    "text": "every scripted call that is refused (guards, argument near misses, padding, bad bytes, unknown names, limits) is refused with exactly the model's message and the document text and both depths stay as they were"
+   },
+   {
+    "id": "c3",
+    "text": "after every call the undo and redo depths equal the model's; for a call that is an undo step one undo restores the text from before it and one redo the text from after it, with an edit made while redo steps are pending clearing them; a call that is not an undo step leaves both depths as they were"
+   },
+   {
+    "id": "c4",
+    "text": "loading the saved text of the document gives the same text and empty undo and redo lists, also from a state with redo steps pending, and a text with a bad line (field, count, stray line, range, missing newline, order) is refused with the model's line message leaving document and lists as they were"
+   },
+   {
+    "id": "c5",
+    "text": "with each of the 256 byte values put after or before the command name the model's refusal is given (bad character, empty word or empty command, unknown command)"
+   }
+  ],
+  "notes": "P2 census107 2027-01-01: test extra::FamCensusOneHundredSevenBlenderModUp in dino8-kernel/tests/extra/fam_censusonehundredseven_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredseven.py (oracle: censusonehundredseven_oracle.py, a Python model of the drawing document with a copied-state undo journal, floor division and closed-form transforms); clauses c1 to c5 asserted; narrowed to the model command mod_up, remainder in open row D8-BLENDER-SPLITB-1824"
+ },
+ {
+  "id": "D8-BLENDER-CENSUS-2568",
+  "test": "extra::FamCensusOneHundredSevenBlenderModDown",
+  "program": "blender",
+  "op": "the model command mod_down: swaps modifier i of the stack with the one after it (refused for the last one and for a number with no modifier)",
+  "statement": "Dino 8 keeps the Gpencil Modifier Move Down operator of its line-layer drawing document as the command mod_down: it swaps modifier i of the stack with the one after it (refused for the last one and for a number with no modifier); it takes only the declared arguments and refuses every other call that has a well-formed command name (no padding, no empty word) with a message that starts with the command name, leaving the document and the undo list as they were; the saved text of the document loads back to the same text.",
+  "split_id": "D8-BLENDER-SPLITB-1825",
+  "rest": "the reference application's ordering of modifier evaluation on the drawing",
+  "corpus": "fam_censusonehundredseven_tests.cpp: 122 scripted calls of the model command mod_down and its setup in 12 scripts (accepted, refused, guarded, near-miss arguments, undone, redone, saved and loaded) and a byte loop, replayed against the independent model's texts",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "document texts, refusal messages and depths compared exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "every scripted call of the command and its setup that the declared grammar accepts succeeds, leaves the document exactly as the independent model's text says (objects, modifiers, layers, frames, strokes with points, flags, material, colour and weight, cursor, current frame) and answers the model's message with its closed-form number"
+   },
+   {
+    "id": "c2",
+    "text": "every scripted call that is refused (guards, argument near misses, padding, bad bytes, unknown names, limits) is refused with exactly the model's message and the document text and both depths stay as they were"
+   },
+   {
+    "id": "c3",
+    "text": "after every call the undo and redo depths equal the model's; for a call that is an undo step one undo restores the text from before it and one redo the text from after it, with an edit made while redo steps are pending clearing them; a call that is not an undo step leaves both depths as they were"
+   },
+   {
+    "id": "c4",
+    "text": "loading the saved text of the document gives the same text and empty undo and redo lists, also from a state with redo steps pending, and a text with a bad line (field, count, stray line, range, missing newline, order) is refused with the model's line message leaving document and lists as they were"
+   },
+   {
+    "id": "c5",
+    "text": "with each of the 256 byte values put after or before the command name the model's refusal is given (bad character, empty word or empty command, unknown command)"
+   }
+  ],
+  "notes": "P2 census107 2027-01-01: test extra::FamCensusOneHundredSevenBlenderModDown in dino8-kernel/tests/extra/fam_censusonehundredseven_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredseven.py (oracle: censusonehundredseven_oracle.py, a Python model of the drawing document with a copied-state undo journal, floor division and closed-form transforms); clauses c1 to c5 asserted; narrowed to the model command mod_down, remainder in open row D8-BLENDER-SPLITB-1825"
+ },
+ {
+  "id": "D8-BLENDER-CENSUS-2566",
+  "test": "extra::FamCensusOneHundredSevenBlenderModApply",
+  "program": "blender",
+  "op": "the model command mod_apply: applies modifier i to every point of every stroke of the active object (offset adds its three numbers, scale multiplies by the percentage and rounds down) and removes it; refused when a result leaves 99999; it answers the number of points",
+  "statement": "Dino 8 keeps the Gpencil Modifier Apply operator of its line-layer drawing document as the command mod_apply: it applies modifier i to every point of every stroke of the active object (offset adds its three numbers, scale multiplies by the percentage and rounds down) and removes it; refused when a result leaves 99999; it answers the number of points; it takes only the declared arguments and refuses every other call that has a well-formed command name (no padding, no empty word) with a message that starts with the command name, leaving the document and the undo list as they were; the saved text of the document loads back to the same text.",
+  "split_id": "D8-BLENDER-SPLITB-1826",
+  "rest": "the reference application's evaluation of modifiers, its per-layer and per-frame options and its apply flags",
+  "corpus": "fam_censusonehundredseven_tests.cpp: 293 scripted calls of the model command mod_apply and its setup in 19 scripts (accepted, refused, guarded, near-miss arguments, undone, redone, saved and loaded) and a byte loop, replayed against the independent model's texts",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "document texts, refusal messages and depths compared exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "every scripted call of the command and its setup that the declared grammar accepts succeeds, leaves the document exactly as the independent model's text says (objects, modifiers, layers, frames, strokes with points, flags, material, colour and weight, cursor, current frame) and answers the model's message with its closed-form number"
+   },
+   {
+    "id": "c2",
+    "text": "every scripted call that is refused (guards, argument near misses, padding, bad bytes, unknown names, limits) is refused with exactly the model's message and the document text and both depths stay as they were"
+   },
+   {
+    "id": "c3",
+    "text": "after every call the undo and redo depths equal the model's; for a call that is an undo step one undo restores the text from before it and one redo the text from after it, with an edit made while redo steps are pending clearing them; a call that is not an undo step leaves both depths as they were"
+   },
+   {
+    "id": "c4",
+    "text": "loading the saved text of the document gives the same text and empty undo and redo lists, also from a state with redo steps pending, and a text with a bad line (field, count, stray line, range, missing newline, order) is refused with the model's line message leaving document and lists as they were"
+   },
+   {
+    "id": "c5",
+    "text": "with each of the 256 byte values put after or before the command name the model's refusal is given (bad character, empty word or empty command, unknown command)"
+   }
+  ],
+  "notes": "P2 census107 2027-01-01: test extra::FamCensusOneHundredSevenBlenderModApply in dino8-kernel/tests/extra/fam_censusonehundredseven_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredseven.py (oracle: censusonehundredseven_oracle.py, a Python model of the drawing document with a copied-state undo journal, floor division and closed-form transforms); clauses c1 to c5 asserted; narrowed to the model command mod_apply, remainder in open row D8-BLENDER-SPLITB-1826"
+ },
+ {
+  "id": "D8-BLENDER-CENSUS-2467",
+  "test": "extra::FamCensusOneHundredSevenBlenderLayerAdd",
+  "program": "blender",
+  "op": "the model command layer_add: adds a layer with the given name (1 to 16 of A-Z a-z 0-9 _ -, unused in the object, at most 8 layers) directly above the active layer and makes it active; it answers its number",
+  "statement": "Dino 8 keeps the Layer Add operator of its line-layer drawing document as the command layer_add: it adds a layer with the given name (1 to 16 of A-Z a-z 0-9 _ -, unused in the object, at most 8 layers) directly above the active layer and makes it active; it answers its number; it takes only the declared arguments and refuses every other call that has a well-formed command name (no padding, no empty word) with a message that starts with the command name, leaving the document and the undo list as they were; the saved text of the document loads back to the same text.",
+  "split_id": "D8-BLENDER-SPLITB-1827",
+  "rest": "the reference application's layer defaults (opacity, blend, tint) and its viewport behaviour",
+  "corpus": "fam_censusonehundredseven_tests.cpp: 77 scripted calls of the model command layer_add and its setup in 8 scripts (accepted, refused, guarded, near-miss arguments, undone, redone, saved and loaded) and a byte loop, replayed against the independent model's texts",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "document texts, refusal messages and depths compared exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "every scripted call of the command and its setup that the declared grammar accepts succeeds, leaves the document exactly as the independent model's text says (objects, modifiers, layers, frames, strokes with points, flags, material, colour and weight, cursor, current frame) and answers the model's message with its closed-form number"
+   },
+   {
+    "id": "c2",
+    "text": "every scripted call that is refused (guards, argument near misses, padding, bad bytes, unknown names, limits) is refused with exactly the model's message and the document text and both depths stay as they were"
+   },
+   {
+    "id": "c3",
+    "text": "after every call the undo and redo depths equal the model's; for a call that is an undo step one undo restores the text from before it and one redo the text from after it, with an edit made while redo steps are pending clearing them; a call that is not an undo step leaves both depths as they were"
+   },
+   {
+    "id": "c4",
+    "text": "loading the saved text of the document gives the same text and empty undo and redo lists, also from a state with redo steps pending, and a text with a bad line (field, count, stray line, range, missing newline, order) is refused with the model's line message leaving document and lists as they were"
+   },
+   {
+    "id": "c5",
+    "text": "with each of the 256 byte values put after or before the command name the model's refusal is given (bad character, empty word or empty command, unknown command)"
+   }
+  ],
+  "notes": "P2 census107 2027-01-01: test extra::FamCensusOneHundredSevenBlenderLayerAdd in dino8-kernel/tests/extra/fam_censusonehundredseven_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredseven.py (oracle: censusonehundredseven_oracle.py, a Python model of the drawing document with a copied-state undo journal, floor division and closed-form transforms); clauses c1 to c5 asserted; narrowed to the model command layer_add, remainder in open row D8-BLENDER-SPLITB-1827"
+ },
+ {
+  "id": "D8-BLENDER-CENSUS-2476",
+  "test": "extra::FamCensusOneHundredSevenBlenderLayerRemove",
+  "program": "blender",
+  "op": "the model command layer_remove: removes layer i (1 to 8, refused when there is none), drops its name from every layer's mask list and moves the active layer by a closed rule (the layer before it when the active one is removed, otherwise the same layer)",
+  "statement": "Dino 8 keeps the Layer Remove operator of its line-layer drawing document as the command layer_remove: it removes layer i (1 to 8, refused when there is none), drops its name from every layer's mask list and moves the active layer by a closed rule (the layer before it when the active one is removed, otherwise the same layer); it takes only the declared arguments and refuses every other call that has a well-formed command name (no padding, no empty word) with a message that starts with the command name, leaving the document and the undo list as they were; the saved text of the document loads back to the same text.",
+  "split_id": "D8-BLENDER-SPLITB-1828",
+  "rest": "the reference application's removal of the strokes' animation data and its confirmation",
+  "corpus": "fam_censusonehundredseven_tests.cpp: 166 scripted calls of the model command layer_remove and its setup in 18 scripts (accepted, refused, guarded, near-miss arguments, undone, redone, saved and loaded) and a byte loop, replayed against the independent model's texts",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "document texts, refusal messages and depths compared exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "every scripted call of the command and its setup that the declared grammar accepts succeeds, leaves the document exactly as the independent model's text says (objects, modifiers, layers, frames, strokes with points, flags, material, colour and weight, cursor, current frame) and answers the model's message with its closed-form number"
+   },
+   {
+    "id": "c2",
+    "text": "every scripted call that is refused (guards, argument near misses, padding, bad bytes, unknown names, limits) is refused with exactly the model's message and the document text and both depths stay as they were"
+   },
+   {
+    "id": "c3",
+    "text": "after every call the undo and redo depths equal the model's; for a call that is an undo step one undo restores the text from before it and one redo the text from after it, with an edit made while redo steps are pending clearing them; a call that is not an undo step leaves both depths as they were"
+   },
+   {
+    "id": "c4",
+    "text": "loading the saved text of the document gives the same text and empty undo and redo lists, also from a state with redo steps pending, and a text with a bad line (field, count, stray line, range, missing newline, order) is refused with the model's line message leaving document and lists as they were"
+   },
+   {
+    "id": "c5",
+    "text": "with each of the 256 byte values put after or before the command name the model's refusal is given (bad character, empty word or empty command, unknown command)"
+   }
+  ],
+  "notes": "P2 census107 2027-01-01: test extra::FamCensusOneHundredSevenBlenderLayerRemove in dino8-kernel/tests/extra/fam_censusonehundredseven_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredseven.py (oracle: censusonehundredseven_oracle.py, a Python model of the drawing document with a copied-state undo journal, floor division and closed-form transforms); clauses c1 to c5 asserted; narrowed to the model command layer_remove, remainder in open row D8-BLENDER-SPLITB-1828"
+ },
+ {
+  "id": "D8-BLENDER-CENSUS-2468",
+  "test": "extra::FamCensusOneHundredSevenBlenderLayerDuplicate",
+  "program": "blender",
+  "op": "the model command layer_duplicate: duplicates layer i with all frames, strokes and masks directly above it under a unique name (the old name plus .001 style suffix) and makes the copy active; at most 8 layers",
+  "statement": "Dino 8 keeps the Layer Duplicate operator of its line-layer drawing document as the command layer_duplicate: it duplicates layer i with all frames, strokes and masks directly above it under a unique name (the old name plus .001 style suffix) and makes the copy active; at most 8 layers; it takes only the declared arguments and refuses every other call that has a well-formed command name (no padding, no empty word) with a message that starts with the command name, leaving the document and the undo list as they were; the saved text of the document loads back to the same text.",
+  "split_id": "D8-BLENDER-SPLITB-1829",
+  "rest": "the reference application's copy of layer settings other than names, frames and strokes",
+  "corpus": "fam_censusonehundredseven_tests.cpp: 239 scripted calls of the model command layer_duplicate and its setup in 15 scripts (accepted, refused, guarded, near-miss arguments, undone, redone, saved and loaded) and a byte loop, replayed against the independent model's texts",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "document texts, refusal messages and depths compared exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "every scripted call of the command and its setup that the declared grammar accepts succeeds, leaves the document exactly as the independent model's text says (objects, modifiers, layers, frames, strokes with points, flags, material, colour and weight, cursor, current frame) and answers the model's message with its closed-form number"
+   },
+   {
+    "id": "c2",
+    "text": "every scripted call that is refused (guards, argument near misses, padding, bad bytes, unknown names, limits) is refused with exactly the model's message and the document text and both depths stay as they were"
+   },
+   {
+    "id": "c3",
+    "text": "after every call the undo and redo depths equal the model's; for a call that is an undo step one undo restores the text from before it and one redo the text from after it, with an edit made while redo steps are pending clearing them; a call that is not an undo step leaves both depths as they were"
+   },
+   {
+    "id": "c4",
+    "text": "loading the saved text of the document gives the same text and empty undo and redo lists, also from a state with redo steps pending, and a text with a bad line (field, count, stray line, range, missing newline, order) is refused with the model's line message leaving document and lists as they were"
+   },
+   {
+    "id": "c5",
+    "text": "with each of the 256 byte values put after or before the command name the model's refusal is given (bad character, empty word or empty command, unknown command)"
+   }
+  ],
+  "notes": "P2 census107 2027-01-01: test extra::FamCensusOneHundredSevenBlenderLayerDuplicate in dino8-kernel/tests/extra/fam_censusonehundredseven_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredseven.py (oracle: censusonehundredseven_oracle.py, a Python model of the drawing document with a copied-state undo journal, floor division and closed-form transforms); clauses c1 to c5 asserted; narrowed to the model command layer_duplicate, remainder in open row D8-BLENDER-SPLITB-1829"
+ },
+ {
+  "id": "D8-BLENDER-CENSUS-2475",
+  "test": "extra::FamCensusOneHundredSevenBlenderLayerMove",
+  "program": "blender",
+  "op": "the model command layer_move: swaps layer i with its upper or lower neighbour (up or down), refused at the top or bottom; the active layer stays the same layer",
+  "statement": "Dino 8 keeps the Layer Move operator of its line-layer drawing document as the command layer_move: it swaps layer i with its upper or lower neighbour (up or down), refused at the top or bottom; the active layer stays the same layer; it takes only the declared arguments and refuses every other call that has a well-formed command name (no padding, no empty word) with a message that starts with the command name, leaving the document and the undo list as they were; the saved text of the document loads back to the same text.",
+  "split_id": "D8-BLENDER-SPLITB-1830",
+  "rest": "the reference application's drag ordering in the layer list",
+  "corpus": "fam_censusonehundredseven_tests.cpp: 145 scripted calls of the model command layer_move and its setup in 14 scripts (accepted, refused, guarded, near-miss arguments, undone, redone, saved and loaded) and a byte loop, replayed against the independent model's texts",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "document texts, refusal messages and depths compared exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "every scripted call of the command and its setup that the declared grammar accepts succeeds, leaves the document exactly as the independent model's text says (objects, modifiers, layers, frames, strokes with points, flags, material, colour and weight, cursor, current frame) and answers the model's message with its closed-form number"
+   },
+   {
+    "id": "c2",
+    "text": "every scripted call that is refused (guards, argument near misses, padding, bad bytes, unknown names, limits) is refused with exactly the model's message and the document text and both depths stay as they were"
+   },
+   {
+    "id": "c3",
+    "text": "after every call the undo and redo depths equal the model's; for a call that is an undo step one undo restores the text from before it and one redo the text from after it, with an edit made while redo steps are pending clearing them; a call that is not an undo step leaves both depths as they were"
+   },
+   {
+    "id": "c4",
+    "text": "loading the saved text of the document gives the same text and empty undo and redo lists, also from a state with redo steps pending, and a text with a bad line (field, count, stray line, range, missing newline, order) is refused with the model's line message leaving document and lists as they were"
+   },
+   {
+    "id": "c5",
+    "text": "with each of the 256 byte values put after or before the command name the model's refusal is given (bad character, empty word or empty command, unknown command)"
+   }
+  ],
+  "notes": "P2 census107 2027-01-01: test extra::FamCensusOneHundredSevenBlenderLayerMove in dino8-kernel/tests/extra/fam_censusonehundredseven_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredseven.py (oracle: censusonehundredseven_oracle.py, a Python model of the drawing document with a copied-state undo journal, floor division and closed-form transforms); clauses c1 to c5 asserted; narrowed to the model command layer_move, remainder in open row D8-BLENDER-SPLITB-1830"
+ },
+ {
+  "id": "D8-BLENDER-CENSUS-2466",
+  "test": "extra::FamCensusOneHundredSevenBlenderLayerActive",
+  "program": "blender",
+  "op": "the model command layer_active: makes layer i the active layer (refused when there is none); it is not an undo step",
+  "statement": "Dino 8 keeps the Layer Active operator of its line-layer drawing document as the command layer_active: it makes layer i the active layer (refused when there is none); it is not an undo step; it takes only the declared arguments and refuses every other call that has a well-formed command name (no padding, no empty word) with a message that starts with the command name, leaving the document and the undo list as they were; the saved text of the document loads back to the same text.",
+  "split_id": "D8-BLENDER-SPLITB-1831",
+  "rest": "the reference application's selection of layers from the layer list",
+  "corpus": "fam_censusonehundredseven_tests.cpp: 134 scripted calls of the model command layer_active and its setup in 14 scripts (accepted, refused, guarded, near-miss arguments, undone, redone, saved and loaded) and a byte loop, replayed against the independent model's texts",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "document texts, refusal messages and depths compared exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "every scripted call of the command and its setup that the declared grammar accepts succeeds, leaves the document exactly as the independent model's text says (objects, modifiers, layers, frames, strokes with points, flags, material, colour and weight, cursor, current frame) and answers the model's message with its closed-form number"
+   },
+   {
+    "id": "c2",
+    "text": "every scripted call that is refused (guards, argument near misses, padding, bad bytes, unknown names, limits) is refused with exactly the model's message and the document text and both depths stay as they were"
+   },
+   {
+    "id": "c3",
+    "text": "after every call the undo and redo depths equal the model's; for a call that is an undo step one undo restores the text from before it and one redo the text from after it, with an edit made while redo steps are pending clearing them; a call that is not an undo step leaves both depths as they were"
+   },
+   {
+    "id": "c4",
+    "text": "loading the saved text of the document gives the same text and empty undo and redo lists, also from a state with redo steps pending, and a text with a bad line (field, count, stray line, range, missing newline, order) is refused with the model's line message leaving document and lists as they were"
+   },
+   {
+    "id": "c5",
+    "text": "with each of the 256 byte values put after or before the command name the model's refusal is given (bad character, empty word or empty command, unknown command)"
+   }
+  ],
+  "notes": "P2 census107 2027-01-01: test extra::FamCensusOneHundredSevenBlenderLayerActive in dino8-kernel/tests/extra/fam_censusonehundredseven_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredseven.py (oracle: censusonehundredseven_oracle.py, a Python model of the drawing document with a copied-state undo journal, floor division and closed-form transforms); clauses c1 to c5 asserted; narrowed to the model command layer_active, remainder in open row D8-BLENDER-SPLITB-1831"
+ },
+ {
+  "id": "D8-BLENDER-CENSUS-2470",
+  "test": "extra::FamCensusOneHundredSevenBlenderLayerIsolate",
+  "program": "blender",
+  "op": "the model command layer_isolate: hides every layer except layer i and shows it; a second call while exactly that layer is the visible one shows all layers again",
+  "statement": "Dino 8 keeps the Layer Isolate operator of its line-layer drawing document as the command layer_isolate: it hides every layer except layer i and shows it; a second call while exactly that layer is the visible one shows all layers again; it takes only the declared arguments and refuses every other call that has a well-formed command name (no padding, no empty word) with a message that starts with the command name, leaving the document and the undo list as they were; the saved text of the document loads back to the same text.",
+  "split_id": "D8-BLENDER-SPLITB-1832",
+  "rest": "the reference application's isolate of layers in its editors",
+  "corpus": "fam_censusonehundredseven_tests.cpp: 191 scripted calls of the model command layer_isolate and its setup in 20 scripts (accepted, refused, guarded, near-miss arguments, undone, redone, saved and loaded) and a byte loop, replayed against the independent model's texts",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "document texts, refusal messages and depths compared exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "every scripted call of the command and its setup that the declared grammar accepts succeeds, leaves the document exactly as the independent model's text says (objects, modifiers, layers, frames, strokes with points, flags, material, colour and weight, cursor, current frame) and answers the model's message with its closed-form number"
+   },
+   {
+    "id": "c2",
+    "text": "every scripted call that is refused (guards, argument near misses, padding, bad bytes, unknown names, limits) is refused with exactly the model's message and the document text and both depths stay as they were"
+   },
+   {
+    "id": "c3",
+    "text": "after every call the undo and redo depths equal the model's; for a call that is an undo step one undo restores the text from before it and one redo the text from after it, with an edit made while redo steps are pending clearing them; a call that is not an undo step leaves both depths as they were"
+   },
+   {
+    "id": "c4",
+    "text": "loading the saved text of the document gives the same text and empty undo and redo lists, also from a state with redo steps pending, and a text with a bad line (field, count, stray line, range, missing newline, order) is refused with the model's line message leaving document and lists as they were"
+   },
+   {
+    "id": "c5",
+    "text": "with each of the 256 byte values put after or before the command name the model's refusal is given (bad character, empty word or empty command, unknown command)"
+   }
+  ],
+  "notes": "P2 census107 2027-01-01: test extra::FamCensusOneHundredSevenBlenderLayerIsolate in dino8-kernel/tests/extra/fam_censusonehundredseven_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredseven.py (oracle: censusonehundredseven_oracle.py, a Python model of the drawing document with a copied-state undo journal, floor division and closed-form transforms); clauses c1 to c5 asserted; narrowed to the model command layer_isolate, remainder in open row D8-BLENDER-SPLITB-1832"
+ },
+ {
+  "id": "D8-BLENDER-CENSUS-2471",
+  "test": "extra::FamCensusOneHundredSevenBlenderLayerLockAll",
+  "program": "blender",
+  "op": "the model command layer_lock_all: locks or unlocks every layer of the active object (lock or unlock), refused when it has no layers; it answers how many layers it set",
+  "statement": "Dino 8 keeps the Layer Lock All operator of its line-layer drawing document as the command layer_lock_all: it locks or unlocks every layer of the active object (lock or unlock), refused when it has no layers; it answers how many layers it set; it takes only the declared arguments and refuses every other call that has a well-formed command name (no padding, no empty word) with a message that starts with the command name, leaving the document and the undo list as they were; the saved text of the document loads back to the same text.",
+  "split_id": "D8-BLENDER-SPLITB-1833",
+  "rest": "the reference application's per-layer lock flag in its list and its protection of strokes",
+  "corpus": "fam_censusonehundredseven_tests.cpp: 86 scripted calls of the model command layer_lock_all and its setup in 8 scripts (accepted, refused, guarded, near-miss arguments, undone, redone, saved and loaded) and a byte loop, replayed against the independent model's texts",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "document texts, refusal messages and depths compared exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "every scripted call of the command and its setup that the declared grammar accepts succeeds, leaves the document exactly as the independent model's text says (objects, modifiers, layers, frames, strokes with points, flags, material, colour and weight, cursor, current frame) and answers the model's message with its closed-form number"
+   },
+   {
+    "id": "c2",
+    "text": "every scripted call that is refused (guards, argument near misses, padding, bad bytes, unknown names, limits) is refused with exactly the model's message and the document text and both depths stay as they were"
+   },
+   {
+    "id": "c3",
+    "text": "after every call the undo and redo depths equal the model's; for a call that is an undo step one undo restores the text from before it and one redo the text from after it, with an edit made while redo steps are pending clearing them; a call that is not an undo step leaves both depths as they were"
+   },
+   {
+    "id": "c4",
+    "text": "loading the saved text of the document gives the same text and empty undo and redo lists, also from a state with redo steps pending, and a text with a bad line (field, count, stray line, range, missing newline, order) is refused with the model's line message leaving document and lists as they were"
+   },
+   {
+    "id": "c5",
+    "text": "with each of the 256 byte values put after or before the command name the model's refusal is given (bad character, empty word or empty command, unknown command)"
+   }
+  ],
+  "notes": "P2 census107 2027-01-01: test extra::FamCensusOneHundredSevenBlenderLayerLockAll in dino8-kernel/tests/extra/fam_censusonehundredseven_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredseven.py (oracle: censusonehundredseven_oracle.py, a Python model of the drawing document with a copied-state undo journal, floor division and closed-form transforms); clauses c1 to c5 asserted; narrowed to the model command layer_lock_all, remainder in open row D8-BLENDER-SPLITB-1833"
+ },
+ {
+  "id": "D8-BLENDER-CENSUS-2461",
+  "test": "extra::FamCensusOneHundredSevenBlenderHide",
+  "program": "blender",
+  "op": "the model command hide: hides the active layer (refused when there is none or it is hidden already)",
+  "statement": "Dino 8 keeps the Hide operator of its line-layer drawing document as the command hide: it hides the active layer (refused when there is none or it is hidden already); it takes only the declared arguments and refuses every other call that has a well-formed command name (no padding, no empty word) with a message that starts with the command name, leaving the document and the undo list as they were; the saved text of the document loads back to the same text.",
+  "split_id": "D8-BLENDER-SPLITB-1834",
+  "rest": "the reference application's hide options for strokes and its viewport redraw",
+  "corpus": "fam_censusonehundredseven_tests.cpp: 79 scripted calls of the model command hide and its setup in 8 scripts (accepted, refused, guarded, near-miss arguments, undone, redone, saved and loaded) and a byte loop, replayed against the independent model's texts",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "document texts, refusal messages and depths compared exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "every scripted call of the command and its setup that the declared grammar accepts succeeds, leaves the document exactly as the independent model's text says (objects, modifiers, layers, frames, strokes with points, flags, material, colour and weight, cursor, current frame) and answers the model's message with its closed-form number"
+   },
+   {
+    "id": "c2",
+    "text": "every scripted call that is refused (guards, argument near misses, padding, bad bytes, unknown names, limits) is refused with exactly the model's message and the document text and both depths stay as they were"
+   },
+   {
+    "id": "c3",
+    "text": "after every call the undo and redo depths equal the model's; for a call that is an undo step one undo restores the text from before it and one redo the text from after it, with an edit made while redo steps are pending clearing them; a call that is not an undo step leaves both depths as they were"
+   },
+   {
+    "id": "c4",
+    "text": "loading the saved text of the document gives the same text and empty undo and redo lists, also from a state with redo steps pending, and a text with a bad line (field, count, stray line, range, missing newline, order) is refused with the model's line message leaving document and lists as they were"
+   },
+   {
+    "id": "c5",
+    "text": "with each of the 256 byte values put after or before the command name the model's refusal is given (bad character, empty word or empty command, unknown command)"
+   }
+  ],
+  "notes": "P2 census107 2027-01-01: test extra::FamCensusOneHundredSevenBlenderHide in dino8-kernel/tests/extra/fam_censusonehundredseven_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredseven.py (oracle: censusonehundredseven_oracle.py, a Python model of the drawing document with a copied-state undo journal, floor division and closed-form transforms); clauses c1 to c5 asserted; narrowed to the model command hide, remainder in open row D8-BLENDER-SPLITB-1834"
+ },
+ {
+  "id": "D8-BLENDER-CENSUS-2499",
+  "test": "extra::FamCensusOneHundredSevenBlenderReveal",
+  "program": "blender",
+  "op": "the model command reveal: shows every hidden layer of the active object (refused when none is hidden); it answers how many",
+  "statement": "Dino 8 keeps the Reveal operator of its line-layer drawing document as the command reveal: it shows every hidden layer of the active object (refused when none is hidden); it answers how many; it takes only the declared arguments and refuses every other call that has a well-formed command name (no padding, no empty word) with a message that starts with the command name, leaving the document and the undo list as they were; the saved text of the document loads back to the same text.",
+  "split_id": "D8-BLENDER-SPLITB-1835",
+  "rest": "the reference application's reveal options for layers and strokes and its selection of what it shows",
+  "corpus": "fam_censusonehundredseven_tests.cpp: 95 scripted calls of the model command reveal and its setup in 8 scripts (accepted, refused, guarded, near-miss arguments, undone, redone, saved and loaded) and a byte loop, replayed against the independent model's texts",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "document texts, refusal messages and depths compared exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "every scripted call of the command and its setup that the declared grammar accepts succeeds, leaves the document exactly as the independent model's text says (objects, modifiers, layers, frames, strokes with points, flags, material, colour and weight, cursor, current frame) and answers the model's message with its closed-form number"
+   },
+   {
+    "id": "c2",
+    "text": "every scripted call that is refused (guards, argument near misses, padding, bad bytes, unknown names, limits) is refused with exactly the model's message and the document text and both depths stay as they were"
+   },
+   {
+    "id": "c3",
+    "text": "after every call the undo and redo depths equal the model's; for a call that is an undo step one undo restores the text from before it and one redo the text from after it, with an edit made while redo steps are pending clearing them; a call that is not an undo step leaves both depths as they were"
+   },
+   {
+    "id": "c4",
+    "text": "loading the saved text of the document gives the same text and empty undo and redo lists, also from a state with redo steps pending, and a text with a bad line (field, count, stray line, range, missing newline, order) is refused with the model's line message leaving document and lists as they were"
+   },
+   {
+    "id": "c5",
+    "text": "with each of the 256 byte values put after or before the command name the model's refusal is given (bad character, empty word or empty command, unknown command)"
+   }
+  ],
+  "notes": "P2 census107 2027-01-01: test extra::FamCensusOneHundredSevenBlenderReveal in dino8-kernel/tests/extra/fam_censusonehundredseven_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredseven.py (oracle: censusonehundredseven_oracle.py, a Python model of the drawing document with a copied-state undo journal, floor division and closed-form transforms); clauses c1 to c5 asserted; narrowed to the model command reveal, remainder in open row D8-BLENDER-SPLITB-1835"
+ },
+ {
+  "id": "D8-BLENDER-CENSUS-2474",
+  "test": "extra::FamCensusOneHundredSevenBlenderLayerMerge",
+  "program": "blender",
+  "op": "the model command layer_merge: merges layer i into the layer below it (frames of equal number join with the upper strokes after the lower ones, other frames are added in order, at most 8 frames and 8 strokes a frame), removes layer i from the masks and makes the lower layer active; refused for layer 1 and for a locked layer",
+  "statement": "Dino 8 keeps the Layer Merge operator of its line-layer drawing document as the command layer_merge: it merges layer i into the layer below it (frames of equal number join with the upper strokes after the lower ones, other frames are added in order, at most 8 frames and 8 strokes a frame), removes layer i from the masks and makes the lower layer active; refused for layer 1 and for a locked layer; it takes only the declared arguments and refuses every other call that has a well-formed command name (no padding, no empty word) with a message that starts with the command name, leaving the document and the undo list as they were; the saved text of the document loads back to the same text.",
+  "split_id": "D8-BLENDER-SPLITB-1836",
+  "rest": "the reference application's merge of opacity, tint and blend into the result",
+  "corpus": "fam_censusonehundredseven_tests.cpp: 427 scripted calls of the model command layer_merge and its setup in 27 scripts (accepted, refused, guarded, near-miss arguments, undone, redone, saved and loaded) and a byte loop, replayed against the independent model's texts",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "document texts, refusal messages and depths compared exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "every scripted call of the command and its setup that the declared grammar accepts succeeds, leaves the document exactly as the independent model's text says (objects, modifiers, layers, frames, strokes with points, flags, material, colour and weight, cursor, current frame) and answers the model's message with its closed-form number"
+   },
+   {
+    "id": "c2",
+    "text": "every scripted call that is refused (guards, argument near misses, padding, bad bytes, unknown names, limits) is refused with exactly the model's message and the document text and both depths stay as they were"
+   },
+   {
+    "id": "c3",
+    "text": "after every call the undo and redo depths equal the model's; for a call that is an undo step one undo restores the text from before it and one redo the text from after it, with an edit made while redo steps are pending clearing them; a call that is not an undo step leaves both depths as they were"
+   },
+   {
+    "id": "c4",
+    "text": "loading the saved text of the document gives the same text and empty undo and redo lists, also from a state with redo steps pending, and a text with a bad line (field, count, stray line, range, missing newline, order) is refused with the model's line message leaving document and lists as they were"
+   },
+   {
+    "id": "c5",
+    "text": "with each of the 256 byte values put after or before the command name the model's refusal is given (bad character, empty word or empty command, unknown command)"
+   }
+  ],
+  "notes": "P2 census107 2027-01-01: test extra::FamCensusOneHundredSevenBlenderLayerMerge in dino8-kernel/tests/extra/fam_censusonehundredseven_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredseven.py (oracle: censusonehundredseven_oracle.py, a Python model of the drawing document with a copied-state undo journal, floor division and closed-form transforms); clauses c1 to c5 asserted; narrowed to the model command layer_merge, remainder in open row D8-BLENDER-SPLITB-1836"
+ },
+ {
+  "id": "D8-BLENDER-CENSUS-2472",
+  "test": "extra::FamCensusOneHundredSevenBlenderLayerMaskAdd",
+  "program": "blender",
+  "op": "the model command layer_mask_add: adds layer j to the mask list of layer i (refused for i equal to j, for a layer that is missing and for one already in the list)",
+  "statement": "Dino 8 keeps the Layer Mask Add operator of its line-layer drawing document as the command layer_mask_add: it adds layer j to the mask list of layer i (refused for i equal to j, for a layer that is missing and for one already in the list); it takes only the declared arguments and refuses every other call that has a well-formed command name (no padding, no empty word) with a message that starts with the command name, leaving the document and the undo list as they were; the saved text of the document loads back to the same text.",
+  "split_id": "D8-BLENDER-SPLITB-1837",
+  "rest": "the reference application's evaluation of masks when it draws",
+  "corpus": "fam_censusonehundredseven_tests.cpp: 189 scripted calls of the model command layer_mask_add and its setup in 21 scripts (accepted, refused, guarded, near-miss arguments, undone, redone, saved and loaded) and a byte loop, replayed against the independent model's texts",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "document texts, refusal messages and depths compared exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "every scripted call of the command and its setup that the declared grammar accepts succeeds, leaves the document exactly as the independent model's text says (objects, modifiers, layers, frames, strokes with points, flags, material, colour and weight, cursor, current frame) and answers the model's message with its closed-form number"
+   },
+   {
+    "id": "c2",
+    "text": "every scripted call that is refused (guards, argument near misses, padding, bad bytes, unknown names, limits) is refused with exactly the model's message and the document text and both depths stay as they were"
+   },
+   {
+    "id": "c3",
+    "text": "after every call the undo and redo depths equal the model's; for a call that is an undo step one undo restores the text from before it and one redo the text from after it, with an edit made while redo steps are pending clearing them; a call that is not an undo step leaves both depths as they were"
+   },
+   {
+    "id": "c4",
+    "text": "loading the saved text of the document gives the same text and empty undo and redo lists, also from a state with redo steps pending, and a text with a bad line (field, count, stray line, range, missing newline, order) is refused with the model's line message leaving document and lists as they were"
+   },
+   {
+    "id": "c5",
+    "text": "with each of the 256 byte values put after or before the command name the model's refusal is given (bad character, empty word or empty command, unknown command)"
+   }
+  ],
+  "notes": "P2 census107 2027-01-01: test extra::FamCensusOneHundredSevenBlenderLayerMaskAdd in dino8-kernel/tests/extra/fam_censusonehundredseven_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredseven.py (oracle: censusonehundredseven_oracle.py, a Python model of the drawing document with a copied-state undo journal, floor division and closed-form transforms); clauses c1 to c5 asserted; narrowed to the model command layer_mask_add, remainder in open row D8-BLENDER-SPLITB-1837"
+ },
+ {
+  "id": "D8-BLENDER-CENSUS-2473",
+  "test": "extra::FamCensusOneHundredSevenBlenderLayerMaskRemove",
+  "program": "blender",
+  "op": "the model command layer_mask_remove: removes layer j from the mask list of layer i (refused when it is not in the list or a layer is missing)",
+  "statement": "Dino 8 keeps the Layer Mask Remove operator of its line-layer drawing document as the command layer_mask_remove: it removes layer j from the mask list of layer i (refused when it is not in the list or a layer is missing); it takes only the declared arguments and refuses every other call that has a well-formed command name (no padding, no empty word) with a message that starts with the command name, leaving the document and the undo list as they were; the saved text of the document loads back to the same text.",
+  "split_id": "D8-BLENDER-SPLITB-1838",
+  "rest": "the reference application's mask invert and evaluation flags",
+  "corpus": "fam_censusonehundredseven_tests.cpp: 236 scripted calls of the model command layer_mask_remove and its setup in 22 scripts (accepted, refused, guarded, near-miss arguments, undone, redone, saved and loaded) and a byte loop, replayed against the independent model's texts",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "document texts, refusal messages and depths compared exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "every scripted call of the command and its setup that the declared grammar accepts succeeds, leaves the document exactly as the independent model's text says (objects, modifiers, layers, frames, strokes with points, flags, material, colour and weight, cursor, current frame) and answers the model's message with its closed-form number"
+   },
+   {
+    "id": "c2",
+    "text": "every scripted call that is refused (guards, argument near misses, padding, bad bytes, unknown names, limits) is refused with exactly the model's message and the document text and both depths stay as they were"
+   },
+   {
+    "id": "c3",
+    "text": "after every call the undo and redo depths equal the model's; for a call that is an undo step one undo restores the text from before it and one redo the text from after it, with an edit made while redo steps are pending clearing them; a call that is not an undo step leaves both depths as they were"
+   },
+   {
+    "id": "c4",
+    "text": "loading the saved text of the document gives the same text and empty undo and redo lists, also from a state with redo steps pending, and a text with a bad line (field, count, stray line, range, missing newline, order) is refused with the model's line message leaving document and lists as they were"
+   },
+   {
+    "id": "c5",
+    "text": "with each of the 256 byte values put after or before the command name the model's refusal is given (bad character, empty word or empty command, unknown command)"
+   }
+  ],
+  "notes": "P2 census107 2027-01-01: test extra::FamCensusOneHundredSevenBlenderLayerMaskRemove in dino8-kernel/tests/extra/fam_censusonehundredseven_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredseven.py (oracle: censusonehundredseven_oracle.py, a Python model of the drawing document with a copied-state undo journal, floor division and closed-form transforms); clauses c1 to c5 asserted; narrowed to the model command layer_mask_remove, remainder in open row D8-BLENDER-SPLITB-1838"
+ },
+ {
+  "id": "D8-BLENDER-CENSUS-2469",
+  "test": "extra::FamCensusOneHundredSevenBlenderLayerDuplicateObject",
+  "program": "blender",
+  "op": "the model command layer_duplicate_object: copies the active layer to the end of another object's layers (1 to 4, not the active one, at most 8 layers there) under a name unique in that object and makes the copy that object's active layer",
+  "statement": "Dino 8 keeps the Layer Duplicate Object operator of its line-layer drawing document as the command layer_duplicate_object: it copies the active layer to the end of another object's layers (1 to 4, not the active one, at most 8 layers there) under a name unique in that object and makes the copy that object's active layer; it takes only the declared arguments and refuses every other call that has a well-formed command name (no padding, no empty word) with a message that starts with the command name, leaving the document and the undo list as they were; the saved text of the document loads back to the same text.",
+  "split_id": "D8-BLENDER-SPLITB-1839",
+  "rest": "the reference application's choice of target by a menu and its copy of materials",
+  "corpus": "fam_censusonehundredseven_tests.cpp: 225 scripted calls of the model command layer_duplicate_object and its setup in 12 scripts (accepted, refused, guarded, near-miss arguments, undone, redone, saved and loaded) and a byte loop, replayed against the independent model's texts",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "document texts, refusal messages and depths compared exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "every scripted call of the command and its setup that the declared grammar accepts succeeds, leaves the document exactly as the independent model's text says (objects, modifiers, layers, frames, strokes with points, flags, material, colour and weight, cursor, current frame) and answers the model's message with its closed-form number"
+   },
+   {
+    "id": "c2",
+    "text": "every scripted call that is refused (guards, argument near misses, padding, bad bytes, unknown names, limits) is refused with exactly the model's message and the document text and both depths stay as they were"
+   },
+   {
+    "id": "c3",
+    "text": "after every call the undo and redo depths equal the model's; for a call that is an undo step one undo restores the text from before it and one redo the text from after it, with an edit made while redo steps are pending clearing them; a call that is not an undo step leaves both depths as they were"
+   },
+   {
+    "id": "c4",
+    "text": "loading the saved text of the document gives the same text and empty undo and redo lists, also from a state with redo steps pending, and a text with a bad line (field, count, stray line, range, missing newline, order) is refused with the model's line message leaving document and lists as they were"
+   },
+   {
+    "id": "c5",
+    "text": "with each of the 256 byte values put after or before the command name the model's refusal is given (bad character, empty word or empty command, unknown command)"
+   }
+  ],
+  "notes": "P2 census107 2027-01-01: test extra::FamCensusOneHundredSevenBlenderLayerDuplicateObject in dino8-kernel/tests/extra/fam_censusonehundredseven_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredseven.py (oracle: censusonehundredseven_oracle.py, a Python model of the drawing document with a copied-state undo journal, floor division and closed-form transforms); clauses c1 to c5 asserted; narrowed to the model command layer_duplicate_object, remainder in open row D8-BLENDER-SPLITB-1839"
+ },
+ {
+  "id": "D8-BLENDER-CENSUS-2441",
+  "test": "extra::FamCensusOneHundredSevenBlenderBlankFrameAdd",
+  "program": "blender",
+  "op": "the model command blank_frame_add: adds an empty frame at the current frame number to the active layer (frames stay ordered, at most 8 a layer, refused when that frame exists or the layer is hidden or locked)",
+  "statement": "Dino 8 keeps the Blank Frame Add operator of its line-layer drawing document as the command blank_frame_add: it adds an empty frame at the current frame number to the active layer (frames stay ordered, at most 8 a layer, refused when that frame exists or the layer is hidden or locked); it takes only the declared arguments and refuses every other call that has a well-formed command name (no padding, no empty word) with a message that starts with the command name, leaving the document and the undo list as they were; the saved text of the document loads back to the same text.",
+  "split_id": "D8-BLENDER-SPLITB-1840",
+  "rest": "the reference application's frame insertion options (all layers, duplicate, shift of keys)",
+  "corpus": "fam_censusonehundredseven_tests.cpp: 143 scripted calls of the model command blank_frame_add and its setup in 18 scripts (accepted, refused, guarded, near-miss arguments, undone, redone, saved and loaded) and a byte loop, replayed against the independent model's texts",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "document texts, refusal messages and depths compared exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "every scripted call of the command and its setup that the declared grammar accepts succeeds, leaves the document exactly as the independent model's text says (objects, modifiers, layers, frames, strokes with points, flags, material, colour and weight, cursor, current frame) and answers the model's message with its closed-form number"
+   },
+   {
+    "id": "c2",
+    "text": "every scripted call that is refused (guards, argument near misses, padding, bad bytes, unknown names, limits) is refused with exactly the model's message and the document text and both depths stay as they were"
+   },
+   {
+    "id": "c3",
+    "text": "after every call the undo and redo depths equal the model's; for a call that is an undo step one undo restores the text from before it and one redo the text from after it, with an edit made while redo steps are pending clearing them; a call that is not an undo step leaves both depths as they were"
+   },
+   {
+    "id": "c4",
+    "text": "loading the saved text of the document gives the same text and empty undo and redo lists, also from a state with redo steps pending, and a text with a bad line (field, count, stray line, range, missing newline, order) is refused with the model's line message leaving document and lists as they were"
+   },
+   {
+    "id": "c5",
+    "text": "with each of the 256 byte values put after or before the command name the model's refusal is given (bad character, empty word or empty command, unknown command)"
+   }
+  ],
+  "notes": "P2 census107 2027-01-01: test extra::FamCensusOneHundredSevenBlenderBlankFrameAdd in dino8-kernel/tests/extra/fam_censusonehundredseven_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredseven.py (oracle: censusonehundredseven_oracle.py, a Python model of the drawing document with a copied-state undo journal, floor division and closed-form transforms); clauses c1 to c5 asserted; narrowed to the model command blank_frame_add, remainder in open row D8-BLENDER-SPLITB-1840"
+ },
+ {
+  "id": "D8-BLENDER-CENSUS-2438",
+  "test": "extra::FamCensusOneHundredSevenBlenderFrameDelete",
+  "program": "blender",
+  "op": "the model command frame_delete: deletes the active layer's frame at the current frame number with its strokes (refused when there is none or the layer is hidden or locked)",
+  "statement": "Dino 8 keeps the Active Frame Delete operator of its line-layer drawing document as the command frame_delete: it deletes the active layer's frame at the current frame number with its strokes (refused when there is none or the layer is hidden or locked); it takes only the declared arguments and refuses every other call that has a well-formed command name (no padding, no empty word) with a message that starts with the command name, leaving the document and the undo list as they were; the saved text of the document loads back to the same text.",
+  "split_id": "D8-BLENDER-SPLITB-1841",
+  "rest": "the reference application's deletion across layers and its effect on animation keys",
+  "corpus": "fam_censusonehundredseven_tests.cpp: 112 scripted calls of the model command frame_delete and its setup in 12 scripts (accepted, refused, guarded, near-miss arguments, undone, redone, saved and loaded) and a byte loop, replayed against the independent model's texts",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "document texts, refusal messages and depths compared exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "every scripted call of the command and its setup that the declared grammar accepts succeeds, leaves the document exactly as the independent model's text says (objects, modifiers, layers, frames, strokes with points, flags, material, colour and weight, cursor, current frame) and answers the model's message with its closed-form number"
+   },
+   {
+    "id": "c2",
+    "text": "every scripted call that is refused (guards, argument near misses, padding, bad bytes, unknown names, limits) is refused with exactly the model's message and the document text and both depths stay as they were"
+   },
+   {
+    "id": "c3",
+    "text": "after every call the undo and redo depths equal the model's; for a call that is an undo step one undo restores the text from before it and one redo the text from after it, with an edit made while redo steps are pending clearing them; a call that is not an undo step leaves both depths as they were"
+   },
+   {
+    "id": "c4",
+    "text": "loading the saved text of the document gives the same text and empty undo and redo lists, also from a state with redo steps pending, and a text with a bad line (field, count, stray line, range, missing newline, order) is refused with the model's line message leaving document and lists as they were"
+   },
+   {
+    "id": "c5",
+    "text": "with each of the 256 byte values put after or before the command name the model's refusal is given (bad character, empty word or empty command, unknown command)"
+   }
+  ],
+  "notes": "P2 census107 2027-01-01: test extra::FamCensusOneHundredSevenBlenderFrameDelete in dino8-kernel/tests/extra/fam_censusonehundredseven_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredseven.py (oracle: censusonehundredseven_oracle.py, a Python model of the drawing document with a copied-state undo journal, floor division and closed-form transforms); clauses c1 to c5 asserted; narrowed to the model command frame_delete, remainder in open row D8-BLENDER-SPLITB-1841"
+ },
+ {
+  "id": "D8-BLENDER-CENSUS-2459",
+  "test": "extra::FamCensusOneHundredSevenBlenderFrameDuplicate",
+  "program": "blender",
+  "op": "the model command frame_duplicate: copies the frame at the current number to the next frame number for the active layer or for every visible unlocked layer that has one (active or all), refused when a target exists, past 9999, or over 8 frames",
+  "statement": "Dino 8 keeps the Frame Duplicate operator of its line-layer drawing document as the command frame_duplicate: it copies the frame at the current number to the next frame number for the active layer or for every visible unlocked layer that has one (active or all), refused when a target exists, past 9999, or over 8 frames; it takes only the declared arguments and refuses every other call that has a well-formed command name (no padding, no empty word) with a message that starts with the command name, leaving the document and the undo list as they were; the saved text of the document loads back to the same text.",
+  "split_id": "D8-BLENDER-SPLITB-1842",
+  "rest": "the reference application's duplicate of keys and its choice of next key",
+  "corpus": "fam_censusonehundredseven_tests.cpp: 218 scripted calls of the model command frame_duplicate and its setup in 19 scripts (accepted, refused, guarded, near-miss arguments, undone, redone, saved and loaded) and a byte loop, replayed against the independent model's texts",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "document texts, refusal messages and depths compared exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "every scripted call of the command and its setup that the declared grammar accepts succeeds, leaves the document exactly as the independent model's text says (objects, modifiers, layers, frames, strokes with points, flags, material, colour and weight, cursor, current frame) and answers the model's message with its closed-form number"
+   },
+   {
+    "id": "c2",
+    "text": "every scripted call that is refused (guards, argument near misses, padding, bad bytes, unknown names, limits) is refused with exactly the model's message and the document text and both depths stay as they were"
+   },
+   {
+    "id": "c3",
+    "text": "after every call the undo and redo depths equal the model's; for a call that is an undo step one undo restores the text from before it and one redo the text from after it, with an edit made while redo steps are pending clearing them; a call that is not an undo step leaves both depths as they were"
+   },
+   {
+    "id": "c4",
+    "text": "loading the saved text of the document gives the same text and empty undo and redo lists, also from a state with redo steps pending, and a text with a bad line (field, count, stray line, range, missing newline, order) is refused with the model's line message leaving document and lists as they were"
+   },
+   {
+    "id": "c5",
+    "text": "with each of the 256 byte values put after or before the command name the model's refusal is given (bad character, empty word or empty command, unknown command)"
+   }
+  ],
+  "notes": "P2 census107 2027-01-01: test extra::FamCensusOneHundredSevenBlenderFrameDuplicate in dino8-kernel/tests/extra/fam_censusonehundredseven_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredseven.py (oracle: censusonehundredseven_oracle.py, a Python model of the drawing document with a copied-state undo journal, floor division and closed-form transforms); clauses c1 to c5 asserted; narrowed to the model command frame_duplicate, remainder in open row D8-BLENDER-SPLITB-1842"
+ },
+ {
+  "id": "D8-BLENDER-CENSUS-2456",
+  "test": "extra::FamCensusOneHundredSevenBlenderFrameCleanDuplicate",
+  "program": "blender",
+  "op": "the model command frame_clean_duplicate: removes from the active layer every frame whose strokes equal those of the frame before it (points, cyclic flag, material, colour and weight; selection is ignored), refused when there is none",
+  "statement": "Dino 8 keeps the Frame Clean Duplicate operator of its line-layer drawing document as the command frame_clean_duplicate: it removes from the active layer every frame whose strokes equal those of the frame before it (points, cyclic flag, material, colour and weight; selection is ignored), refused when there is none; it takes only the declared arguments and refuses every other call that has a well-formed command name (no padding, no empty word) with a message that starts with the command name, leaving the document and the undo list as they were; the saved text of the document loads back to the same text.",
+  "split_id": "D8-BLENDER-SPLITB-1843",
+  "rest": "the reference application's tolerance and its choice of what to keep",
+  "corpus": "fam_censusonehundredseven_tests.cpp: 372 scripted calls of the model command frame_clean_duplicate and its setup in 28 scripts (accepted, refused, guarded, near-miss arguments, undone, redone, saved and loaded) and a byte loop, replayed against the independent model's texts",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "document texts, refusal messages and depths compared exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "every scripted call of the command and its setup that the declared grammar accepts succeeds, leaves the document exactly as the independent model's text says (objects, modifiers, layers, frames, strokes with points, flags, material, colour and weight, cursor, current frame) and answers the model's message with its closed-form number"
+   },
+   {
+    "id": "c2",
+    "text": "every scripted call that is refused (guards, argument near misses, padding, bad bytes, unknown names, limits) is refused with exactly the model's message and the document text and both depths stay as they were"
+   },
+   {
+    "id": "c3",
+    "text": "after every call the undo and redo depths equal the model's; for a call that is an undo step one undo restores the text from before it and one redo the text from after it, with an edit made while redo steps are pending clearing them; a call that is not an undo step leaves both depths as they were"
+   },
+   {
+    "id": "c4",
+    "text": "loading the saved text of the document gives the same text and empty undo and redo lists, also from a state with redo steps pending, and a text with a bad line (field, count, stray line, range, missing newline, order) is refused with the model's line message leaving document and lists as they were"
+   },
+   {
+    "id": "c5",
+    "text": "with each of the 256 byte values put after or before the command name the model's refusal is given (bad character, empty word or empty command, unknown command)"
+   }
+  ],
+  "notes": "P2 census107 2027-01-01: test extra::FamCensusOneHundredSevenBlenderFrameCleanDuplicate in dino8-kernel/tests/extra/fam_censusonehundredseven_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredseven.py (oracle: censusonehundredseven_oracle.py, a Python model of the drawing document with a copied-state undo journal, floor division and closed-form transforms); clauses c1 to c5 asserted; narrowed to the model command frame_clean_duplicate, remainder in open row D8-BLENDER-SPLITB-1843"
+ },
+ {
+  "id": "D8-BLENDER-CENSUS-2458",
+  "test": "extra::FamCensusOneHundredSevenBlenderFrameCleanLoose",
+  "program": "blender",
+  "op": "the model command frame_clean_loose: removes from every frame of the active layer the strokes with at most k points (k 1 to 16), refused when none; it answers how many",
+  "statement": "Dino 8 keeps the Frame Clean Loose operator of its line-layer drawing document as the command frame_clean_loose: it removes from every frame of the active layer the strokes with at most k points (k 1 to 16), refused when none; it answers how many; it takes only the declared arguments and refuses every other call that has a well-formed command name (no padding, no empty word) with a message that starts with the command name, leaving the document and the undo list as they were; the saved text of the document loads back to the same text.",
+  "split_id": "D8-BLENDER-SPLITB-1844",
+  "rest": "the reference application's definition of loose points and its threshold unit",
+  "corpus": "fam_censusonehundredseven_tests.cpp: 277 scripted calls of the model command frame_clean_loose and its setup in 26 scripts (accepted, refused, guarded, near-miss arguments, undone, redone, saved and loaded) and a byte loop, replayed against the independent model's texts",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "document texts, refusal messages and depths compared exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "every scripted call of the command and its setup that the declared grammar accepts succeeds, leaves the document exactly as the independent model's text says (objects, modifiers, layers, frames, strokes with points, flags, material, colour and weight, cursor, current frame) and answers the model's message with its closed-form number"
+   },
+   {
+    "id": "c2",
+    "text": "every scripted call that is refused (guards, argument near misses, padding, bad bytes, unknown names, limits) is refused with exactly the model's message and the document text and both depths stay as they were"
+   },
+   {
+    "id": "c3",
+    "text": "after every call the undo and redo depths equal the model's; for a call that is an undo step one undo restores the text from before it and one redo the text from after it, with an edit made while redo steps are pending clearing them; a call that is not an undo step leaves both depths as they were"
+   },
+   {
+    "id": "c4",
+    "text": "loading the saved text of the document gives the same text and empty undo and redo lists, also from a state with redo steps pending, and a text with a bad line (field, count, stray line, range, missing newline, order) is refused with the model's line message leaving document and lists as they were"
+   },
+   {
+    "id": "c5",
+    "text": "with each of the 256 byte values put after or before the command name the model's refusal is given (bad character, empty word or empty command, unknown command)"
+   }
+  ],
+  "notes": "P2 census107 2027-01-01: test extra::FamCensusOneHundredSevenBlenderFrameCleanLoose in dino8-kernel/tests/extra/fam_censusonehundredseven_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredseven.py (oracle: censusonehundredseven_oracle.py, a Python model of the drawing document with a copied-state undo journal, floor division and closed-form transforms); clauses c1 to c5 asserted; narrowed to the model command frame_clean_loose, remainder in open row D8-BLENDER-SPLITB-1844"
+ },
+ {
+  "id": "D8-BLENDER-CENSUS-2503",
+  "test": "extra::FamCensusOneHundredSevenBlenderSelectAll",
+  "program": "blender",
+  "op": "the model command select_all: selects, deselects, inverts or toggles the strokes of the current frame of the active layer; strokes of a hidden material are never selected by select or invert; it answers how many are selected afterwards (toggle deselects when any is selected)",
+  "statement": "Dino 8 keeps the Select All operator of its line-layer drawing document as the command select_all: it selects, deselects, inverts or toggles the strokes of the current frame of the active layer; strokes of a hidden material are never selected by select or invert; it answers how many are selected afterwards (toggle deselects when any is selected); it takes only the declared arguments and refuses every other call that has a well-formed command name (no padding, no empty word) with a message that starts with the command name, leaving the document and the undo list as they were; the saved text of the document loads back to the same text.",
+  "split_id": "D8-BLENDER-SPLITB-1845",
+  "rest": "the reference application's point and segment selection modes and its viewport highlight",
+  "corpus": "fam_censusonehundredseven_tests.cpp: 141 scripted calls of the model command select_all and its setup in 12 scripts (accepted, refused, guarded, near-miss arguments, undone, redone, saved and loaded) and a byte loop, replayed against the independent model's texts",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "document texts, refusal messages and depths compared exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "every scripted call of the command and its setup that the declared grammar accepts succeeds, leaves the document exactly as the independent model's text says (objects, modifiers, layers, frames, strokes with points, flags, material, colour and weight, cursor, current frame) and answers the model's message with its closed-form number"
+   },
+   {
+    "id": "c2",
+    "text": "every scripted call that is refused (guards, argument near misses, padding, bad bytes, unknown names, limits) is refused with exactly the model's message and the document text and both depths stay as they were"
+   },
+   {
+    "id": "c3",
+    "text": "after every call the undo and redo depths equal the model's; for a call that is an undo step one undo restores the text from before it and one redo the text from after it, with an edit made while redo steps are pending clearing them; a call that is not an undo step leaves both depths as they were"
+   },
+   {
+    "id": "c4",
+    "text": "loading the saved text of the document gives the same text and empty undo and redo lists, also from a state with redo steps pending, and a text with a bad line (field, count, stray line, range, missing newline, order) is refused with the model's line message leaving document and lists as they were"
+   },
+   {
+    "id": "c5",
+    "text": "with each of the 256 byte values put after or before the command name the model's refusal is given (bad character, empty word or empty command, unknown command)"
+   }
+  ],
+  "notes": "P2 census107 2027-01-01: test extra::FamCensusOneHundredSevenBlenderSelectAll in dino8-kernel/tests/extra/fam_censusonehundredseven_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredseven.py (oracle: censusonehundredseven_oracle.py, a Python model of the drawing document with a copied-state undo journal, floor division and closed-form transforms); clauses c1 to c5 asserted; narrowed to the model command select_all, remainder in open row D8-BLENDER-SPLITB-1845"
+ },
+ {
+  "id": "D8-BLENDER-CENSUS-2446",
+  "test": "extra::FamCensusOneHundredSevenBlenderDelete",
+  "program": "blender",
+  "op": "the model command delete: deletes the selected strokes of the current frame of the active layer (refused when none is selected or a selected stroke uses a locked material); it answers how many",
+  "statement": "Dino 8 keeps the Delete operator of its line-layer drawing document as the command delete: it deletes the selected strokes of the current frame of the active layer (refused when none is selected or a selected stroke uses a locked material); it answers how many; it takes only the declared arguments and refuses every other call that has a well-formed command name (no padding, no empty word) with a message that starts with the command name, leaving the document and the undo list as they were; the saved text of the document loads back to the same text.",
+  "split_id": "D8-BLENDER-SPLITB-1846",
+  "rest": "the reference application's point level deletion and its dissolve options",
+  "corpus": "fam_censusonehundredseven_tests.cpp: 157 scripted calls of the model command delete and its setup in 15 scripts (accepted, refused, guarded, near-miss arguments, undone, redone, saved and loaded) and a byte loop, replayed against the independent model's texts",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "document texts, refusal messages and depths compared exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "every scripted call of the command and its setup that the declared grammar accepts succeeds, leaves the document exactly as the independent model's text says (objects, modifiers, layers, frames, strokes with points, flags, material, colour and weight, cursor, current frame) and answers the model's message with its closed-form number"
+   },
+   {
+    "id": "c2",
+    "text": "every scripted call that is refused (guards, argument near misses, padding, bad bytes, unknown names, limits) is refused with exactly the model's message and the document text and both depths stay as they were"
+   },
+   {
+    "id": "c3",
+    "text": "after every call the undo and redo depths equal the model's; for a call that is an undo step one undo restores the text from before it and one redo the text from after it, with an edit made while redo steps are pending clearing them; a call that is not an undo step leaves both depths as they were"
+   },
+   {
+    "id": "c4",
+    "text": "loading the saved text of the document gives the same text and empty undo and redo lists, also from a state with redo steps pending, and a text with a bad line (field, count, stray line, range, missing newline, order) is refused with the model's line message leaving document and lists as they were"
+   },
+   {
+    "id": "c5",
+    "text": "with each of the 256 byte values put after or before the command name the model's refusal is given (bad character, empty word or empty command, unknown command)"
+   }
+  ],
+  "notes": "P2 census107 2027-01-01: test extra::FamCensusOneHundredSevenBlenderDelete in dino8-kernel/tests/extra/fam_censusonehundredseven_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredseven.py (oracle: censusonehundredseven_oracle.py, a Python model of the drawing document with a copied-state undo journal, floor division and closed-form transforms); clauses c1 to c5 asserted; narrowed to the model command delete, remainder in open row D8-BLENDER-SPLITB-1846"
+ },
+ {
+  "id": "D8-BLENDER-CENSUS-2449",
+  "test": "extra::FamCensusOneHundredSevenBlenderDuplicate",
+  "program": "blender",
+  "op": "the model command duplicate: appends copies of the selected strokes to the current frame (at most 8 strokes), selects the copies and deselects the originals; it answers how many",
+  "statement": "Dino 8 keeps the Duplicate operator of its line-layer drawing document as the command duplicate: it appends copies of the selected strokes to the current frame (at most 8 strokes), selects the copies and deselects the originals; it answers how many; it takes only the declared arguments and refuses every other call that has a well-formed command name (no padding, no empty word) with a message that starts with the command name, leaving the document and the undo list as they were; the saved text of the document loads back to the same text.",
+  "split_id": "D8-BLENDER-SPLITB-1847",
+  "rest": "the reference application's duplicate of points and its interactive move",
+  "corpus": "fam_censusonehundredseven_tests.cpp: 149 scripted calls of the model command duplicate and its setup in 14 scripts (accepted, refused, guarded, near-miss arguments, undone, redone, saved and loaded) and a byte loop, replayed against the independent model's texts",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "document texts, refusal messages and depths compared exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "every scripted call of the command and its setup that the declared grammar accepts succeeds, leaves the document exactly as the independent model's text says (objects, modifiers, layers, frames, strokes with points, flags, material, colour and weight, cursor, current frame) and answers the model's message with its closed-form number"
+   },
+   {
+    "id": "c2",
+    "text": "every scripted call that is refused (guards, argument near misses, padding, bad bytes, unknown names, limits) is refused with exactly the model's message and the document text and both depths stay as they were"
+   },
+   {
+    "id": "c3",
+    "text": "after every call the undo and redo depths equal the model's; for a call that is an undo step one undo restores the text from before it and one redo the text from after it, with an edit made while redo steps are pending clearing them; a call that is not an undo step leaves both depths as they were"
+   },
+   {
+    "id": "c4",
+    "text": "loading the saved text of the document gives the same text and empty undo and redo lists, also from a state with redo steps pending, and a text with a bad line (field, count, stray line, range, missing newline, order) is refused with the model's line message leaving document and lists as they were"
+   },
+   {
+    "id": "c5",
+    "text": "with each of the 256 byte values put after or before the command name the model's refusal is given (bad character, empty word or empty command, unknown command)"
+   }
+  ],
+  "notes": "P2 census107 2027-01-01: test extra::FamCensusOneHundredSevenBlenderDuplicate in dino8-kernel/tests/extra/fam_censusonehundredseven_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredseven.py (oracle: censusonehundredseven_oracle.py, a Python model of the drawing document with a copied-state undo journal, floor division and closed-form transforms); clauses c1 to c5 asserted; narrowed to the model command duplicate, remainder in open row D8-BLENDER-SPLITB-1847"
+ },
+ {
+  "id": "D8-BLENDER-CENSUS-2450",
+  "test": "extra::FamCensusOneHundredSevenBlenderDuplicateMove",
+  "program": "blender",
+  "op": "the model command duplicate_move: duplicates the selected strokes as duplicate does and moves the copies by the vector dx dy dz (not all zero, every coordinate staying within 99999)",
+  "statement": "Dino 8 keeps the Duplicate Move operator of its line-layer drawing document as the command duplicate_move: it duplicates the selected strokes as duplicate does and moves the copies by the vector dx dy dz (not all zero, every coordinate staying within 99999); it takes only the declared arguments and refuses every other call that has a well-formed command name (no padding, no empty word) with a message that starts with the command name, leaving the document and the undo list as they were; the saved text of the document loads back to the same text.",
+  "split_id": "D8-BLENDER-SPLITB-1848",
+  "rest": "the reference application's interactive transform, snapping and constraint options",
+  "corpus": "fam_censusonehundredseven_tests.cpp: 275 scripted calls of the model command duplicate_move and its setup in 19 scripts (accepted, refused, guarded, near-miss arguments, undone, redone, saved and loaded) and a byte loop, replayed against the independent model's texts",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "document texts, refusal messages and depths compared exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "every scripted call of the command and its setup that the declared grammar accepts succeeds, leaves the document exactly as the independent model's text says (objects, modifiers, layers, frames, strokes with points, flags, material, colour and weight, cursor, current frame) and answers the model's message with its closed-form number"
+   },
+   {
+    "id": "c2",
+    "text": "every scripted call that is refused (guards, argument near misses, padding, bad bytes, unknown names, limits) is refused with exactly the model's message and the document text and both depths stay as they were"
+   },
+   {
+    "id": "c3",
+    "text": "after every call the undo and redo depths equal the model's; for a call that is an undo step one undo restores the text from before it and one redo the text from after it, with an edit made while redo steps are pending clearing them; a call that is not an undo step leaves both depths as they were"
+   },
+   {
+    "id": "c4",
+    "text": "loading the saved text of the document gives the same text and empty undo and redo lists, also from a state with redo steps pending, and a text with a bad line (field, count, stray line, range, missing newline, order) is refused with the model's line message leaving document and lists as they were"
+   },
+   {
+    "id": "c5",
+    "text": "with each of the 256 byte values put after or before the command name the model's refusal is given (bad character, empty word or empty command, unknown command)"
+   }
+  ],
+  "notes": "P2 census107 2027-01-01: test extra::FamCensusOneHundredSevenBlenderDuplicateMove in dino8-kernel/tests/extra/fam_censusonehundredseven_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredseven.py (oracle: censusonehundredseven_oracle.py, a Python model of the drawing document with a copied-state undo journal, floor division and closed-form transforms); clauses c1 to c5 asserted; narrowed to the model command duplicate_move, remainder in open row D8-BLENDER-SPLITB-1848"
+ },
+ {
+  "id": "D8-BLENDER-CENSUS-2487",
+  "test": "extra::FamCensusOneHundredSevenBlenderMirror",
+  "program": "blender",
+  "op": "the model command mirror: reflects every point of the selected strokes across the plane of the axis x, y or z through the origin or the cursor (v becomes 2c minus v, refused when a result leaves 99999)",
+  "statement": "Dino 8 keeps the Mirror operator of its line-layer drawing document as the command mirror: it reflects every point of the selected strokes across the plane of the axis x, y or z through the origin or the cursor (v becomes 2c minus v, refused when a result leaves 99999); it takes only the declared arguments and refuses every other call that has a well-formed command name (no padding, no empty word) with a message that starts with the command name, leaving the document and the undo list as they were; the saved text of the document loads back to the same text.",
+  "split_id": "D8-BLENDER-SPLITB-1849",
+  "rest": "the reference application's pivot points, orientations and proportional options",
+  "corpus": "fam_censusonehundredseven_tests.cpp: 252 scripted calls of the model command mirror and its setup in 20 scripts (accepted, refused, guarded, near-miss arguments, undone, redone, saved and loaded) and a byte loop, replayed against the independent model's texts",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "document texts, refusal messages and depths compared exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "every scripted call of the command and its setup that the declared grammar accepts succeeds, leaves the document exactly as the independent model's text says (objects, modifiers, layers, frames, strokes with points, flags, material, colour and weight, cursor, current frame) and answers the model's message with its closed-form number"
+   },
+   {
+    "id": "c2",
+    "text": "every scripted call that is refused (guards, argument near misses, padding, bad bytes, unknown names, limits) is refused with exactly the model's message and the document text and both depths stay as they were"
+   },
+   {
+    "id": "c3",
+    "text": "after every call the undo and redo depths equal the model's; for a call that is an undo step one undo restores the text from before it and one redo the text from after it, with an edit made while redo steps are pending clearing them; a call that is not an undo step leaves both depths as they were"
+   },
+   {
+    "id": "c4",
+    "text": "loading the saved text of the document gives the same text and empty undo and redo lists, also from a state with redo steps pending, and a text with a bad line (field, count, stray line, range, missing newline, order) is refused with the model's line message leaving document and lists as they were"
+   },
+   {
+    "id": "c5",
+    "text": "with each of the 256 byte values put after or before the command name the model's refusal is given (bad character, empty word or empty command, unknown command)"
+   }
+  ],
+  "notes": "P2 census107 2027-01-01: test extra::FamCensusOneHundredSevenBlenderMirror in dino8-kernel/tests/extra/fam_censusonehundredseven_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredseven.py (oracle: censusonehundredseven_oracle.py, a Python model of the drawing document with a copied-state undo journal, floor division and closed-form transforms); clauses c1 to c5 asserted; narrowed to the model command mirror, remainder in open row D8-BLENDER-SPLITB-1849"
+ },
+ {
+  "id": "D8-BLENDER-CENSUS-2530",
+  "test": "extra::FamCensusOneHundredSevenBlenderStrokeFlip",
+  "program": "blender",
+  "op": "the model command stroke_flip: reverses the order of the points of every selected stroke",
+  "statement": "Dino 8 keeps the Stroke Flip operator of its line-layer drawing document as the command stroke_flip: it reverses the order of the points of every selected stroke; it takes only the declared arguments and refuses every other call that has a well-formed command name (no padding, no empty word) with a message that starts with the command name, leaving the document and the undo list as they were; the saved text of the document loads back to the same text.",
+  "split_id": "D8-BLENDER-SPLITB-1850",
+  "rest": "the reference application's flip of direction used by its fills and brushes",
+  "corpus": "fam_censusonehundredseven_tests.cpp: 156 scripted calls of the model command stroke_flip and its setup in 15 scripts (accepted, refused, guarded, near-miss arguments, undone, redone, saved and loaded) and a byte loop, replayed against the independent model's texts",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "document texts, refusal messages and depths compared exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "every scripted call of the command and its setup that the declared grammar accepts succeeds, leaves the document exactly as the independent model's text says (objects, modifiers, layers, frames, strokes with points, flags, material, colour and weight, cursor, current frame) and answers the model's message with its closed-form number"
+   },
+   {
+    "id": "c2",
+    "text": "every scripted call that is refused (guards, argument near misses, padding, bad bytes, unknown names, limits) is refused with exactly the model's message and the document text and both depths stay as they were"
+   },
+   {
+    "id": "c3",
+    "text": "after every call the undo and redo depths equal the model's; for a call that is an undo step one undo restores the text from before it and one redo the text from after it, with an edit made while redo steps are pending clearing them; a call that is not an undo step leaves both depths as they were"
+   },
+   {
+    "id": "c4",
+    "text": "loading the saved text of the document gives the same text and empty undo and redo lists, also from a state with redo steps pending, and a text with a bad line (field, count, stray line, range, missing newline, order) is refused with the model's line message leaving document and lists as they were"
+   },
+   {
+    "id": "c5",
+    "text": "with each of the 256 byte values put after or before the command name the model's refusal is given (bad character, empty word or empty command, unknown command)"
+   }
+  ],
+  "notes": "P2 census107 2027-01-01: test extra::FamCensusOneHundredSevenBlenderStrokeFlip in dino8-kernel/tests/extra/fam_censusonehundredseven_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredseven.py (oracle: censusonehundredseven_oracle.py, a Python model of the drawing document with a copied-state undo journal, floor division and closed-form transforms); clauses c1 to c5 asserted; narrowed to the model command stroke_flip, remainder in open row D8-BLENDER-SPLITB-1850"
+ },
+ {
+  "id": "D8-BLENDER-CENSUS-2527",
+  "test": "extra::FamCensusOneHundredSevenBlenderStrokeCyclicalSet",
+  "program": "blender",
+  "op": "the model command stroke_cyclical_set: opens, closes or toggles the cyclic flag of the selected strokes; closing needs 3 points, a call that changes nothing is refused; it answers how many changed",
+  "statement": "Dino 8 keeps the Stroke Cyclical Set operator of its line-layer drawing document as the command stroke_cyclical_set: it opens, closes or toggles the cyclic flag of the selected strokes; closing needs 3 points, a call that changes nothing is refused; it answers how many changed; it takes only the declared arguments and refuses every other call that has a well-formed command name (no padding, no empty word) with a message that starts with the command name, leaving the document and the undo list as they were; the saved text of the document loads back to the same text.",
+  "split_id": "D8-BLENDER-SPLITB-1851",
+  "rest": "the reference application's geometry of a closed stroke and its fill",
+  "corpus": "fam_censusonehundredseven_tests.cpp: 174 scripted calls of the model command stroke_cyclical_set and its setup in 15 scripts (accepted, refused, guarded, near-miss arguments, undone, redone, saved and loaded) and a byte loop, replayed against the independent model's texts",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "document texts, refusal messages and depths compared exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "every scripted call of the command and its setup that the declared grammar accepts succeeds, leaves the document exactly as the independent model's text says (objects, modifiers, layers, frames, strokes with points, flags, material, colour and weight, cursor, current frame) and answers the model's message with its closed-form number"
+   },
+   {
+    "id": "c2",
+    "text": "every scripted call that is refused (guards, argument near misses, padding, bad bytes, unknown names, limits) is refused with exactly the model's message and the document text and both depths stay as they were"
+   },
+   {
+    "id": "c3",
+    "text": "after every call the undo and redo depths equal the model's; for a call that is an undo step one undo restores the text from before it and one redo the text from after it, with an edit made while redo steps are pending clearing them; a call that is not an undo step leaves both depths as they were"
+   },
+   {
+    "id": "c4",
+    "text": "loading the saved text of the document gives the same text and empty undo and redo lists, also from a state with redo steps pending, and a text with a bad line (field, count, stray line, range, missing newline, order) is refused with the model's line message leaving document and lists as they were"
+   },
+   {
+    "id": "c5",
+    "text": "with each of the 256 byte values put after or before the command name the model's refusal is given (bad character, empty word or empty command, unknown command)"
+   }
+  ],
+  "notes": "P2 census107 2027-01-01: test extra::FamCensusOneHundredSevenBlenderStrokeCyclicalSet in dino8-kernel/tests/extra/fam_censusonehundredseven_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredseven.py (oracle: censusonehundredseven_oracle.py, a Python model of the drawing document with a copied-state undo journal, floor division and closed-form transforms); clauses c1 to c5 asserted; narrowed to the model command stroke_cyclical_set, remainder in open row D8-BLENDER-SPLITB-1851"
+ },
+ {
+  "id": "D8-BLENDER-CENSUS-2531",
+  "test": "extra::FamCensusOneHundredSevenBlenderStrokeJoin",
+  "program": "blender",
+  "op": "the model command stroke_join: joins the selected strokes (at least 2, at most 16 points together) into the first selected one in frame order, open, keeping its material, colour and weight",
+  "statement": "Dino 8 keeps the Stroke Join operator of its line-layer drawing document as the command stroke_join: it joins the selected strokes (at least 2, at most 16 points together) into the first selected one in frame order, open, keeping its material, colour and weight; it takes only the declared arguments and refuses every other call that has a well-formed command name (no padding, no empty word) with a message that starts with the command name, leaving the document and the undo list as they were; the saved text of the document loads back to the same text.",
+  "split_id": "D8-BLENDER-SPLITB-1852",
+  "rest": "the reference application's join of end points, fitting and its options for combine and connect",
+  "corpus": "fam_censusonehundredseven_tests.cpp: 177 scripted calls of the model command stroke_join and its setup in 17 scripts (accepted, refused, guarded, near-miss arguments, undone, redone, saved and loaded) and a byte loop, replayed against the independent model's texts",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "document texts, refusal messages and depths compared exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "every scripted call of the command and its setup that the declared grammar accepts succeeds, leaves the document exactly as the independent model's text says (objects, modifiers, layers, frames, strokes with points, flags, material, colour and weight, cursor, current frame) and answers the model's message with its closed-form number"
+   },
+   {
+    "id": "c2",
+    "text": "every scripted call that is refused (guards, argument near misses, padding, bad bytes, unknown names, limits) is refused with exactly the model's message and the document text and both depths stay as they were"
+   },
+   {
+    "id": "c3",
+    "text": "after every call the undo and redo depths equal the model's; for a call that is an undo step one undo restores the text from before it and one redo the text from after it, with an edit made while redo steps are pending clearing them; a call that is not an undo step leaves both depths as they were"
+   },
+   {
+    "id": "c4",
+    "text": "loading the saved text of the document gives the same text and empty undo and redo lists, also from a state with redo steps pending, and a text with a bad line (field, count, stray line, range, missing newline, order) is refused with the model's line message leaving document and lists as they were"
+   },
+   {
+    "id": "c5",
+    "text": "with each of the 256 byte values put after or before the command name the model's refusal is given (bad character, empty word or empty command, unknown command)"
+   }
+  ],
+  "notes": "P2 census107 2027-01-01: test extra::FamCensusOneHundredSevenBlenderStrokeJoin in dino8-kernel/tests/extra/fam_censusonehundredseven_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredseven.py (oracle: censusonehundredseven_oracle.py, a Python model of the drawing document with a copied-state undo journal, floor division and closed-form transforms); clauses c1 to c5 asserted; narrowed to the model command stroke_join, remainder in open row D8-BLENDER-SPLITB-1852"
+ },
+ {
+  "id": "D8-BLENDER-CENSUS-2539",
+  "test": "extra::FamCensusOneHundredSevenBlenderStrokeSeparate",
+  "program": "blender",
+  "op": "the model command stroke_separate: moves the selected strokes to a new layer with a unique name directly above the active layer (same frame number, at most 8 layers) and makes it active; it answers how many",
+  "statement": "Dino 8 keeps the Stroke Separate operator of its line-layer drawing document as the command stroke_separate: it moves the selected strokes to a new layer with a unique name directly above the active layer (same frame number, at most 8 layers) and makes it active; it answers how many; it takes only the declared arguments and refuses every other call that has a well-formed command name (no padding, no empty word) with a message that starts with the command name, leaving the document and the undo list as they were; the saved text of the document loads back to the same text.",
+  "split_id": "D8-BLENDER-SPLITB-1853",
+  "rest": "the reference application's separate modes (selected, by layer, by material) and its object level result",
+  "corpus": "fam_censusonehundredseven_tests.cpp: 169 scripted calls of the model command stroke_separate and its setup in 15 scripts (accepted, refused, guarded, near-miss arguments, undone, redone, saved and loaded) and a byte loop, replayed against the independent model's texts",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "document texts, refusal messages and depths compared exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "every scripted call of the command and its setup that the declared grammar accepts succeeds, leaves the document exactly as the independent model's text says (objects, modifiers, layers, frames, strokes with points, flags, material, colour and weight, cursor, current frame) and answers the model's message with its closed-form number"
+   },
+   {
+    "id": "c2",
+    "text": "every scripted call that is refused (guards, argument near misses, padding, bad bytes, unknown names, limits) is refused with exactly the model's message and the document text and both depths stay as they were"
+   },
+   {
+    "id": "c3",
+    "text": "after every call the undo and redo depths equal the model's; for a call that is an undo step one undo restores the text from before it and one redo the text from after it, with an edit made while redo steps are pending clearing them; a call that is not an undo step leaves both depths as they were"
+   },
+   {
+    "id": "c4",
+    "text": "loading the saved text of the document gives the same text and empty undo and redo lists, also from a state with redo steps pending, and a text with a bad line (field, count, stray line, range, missing newline, order) is refused with the model's line message leaving document and lists as they were"
+   },
+   {
+    "id": "c5",
+    "text": "with each of the 256 byte values put after or before the command name the model's refusal is given (bad character, empty word or empty command, unknown command)"
+   }
+  ],
+  "notes": "P2 census107 2027-01-01: test extra::FamCensusOneHundredSevenBlenderStrokeSeparate in dino8-kernel/tests/extra/fam_censusonehundredseven_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredseven.py (oracle: censusonehundredseven_oracle.py, a Python model of the drawing document with a copied-state undo journal, floor division and closed-form transforms); clauses c1 to c5 asserted; narrowed to the model command stroke_separate, remainder in open row D8-BLENDER-SPLITB-1853"
+ },
+ {
+  "id": "D8-BLENDER-CENSUS-2488",
+  "test": "extra::FamCensusOneHundredSevenBlenderMoveToLayer",
+  "program": "blender",
+  "op": "the model command move_to_layer: moves the selected strokes to the same frame number of layer j (created when missing, at most 8 frames and 8 strokes there), refused for the active layer itself; the strokes stay selected",
+  "statement": "Dino 8 keeps the Move To Layer operator of its line-layer drawing document as the command move_to_layer: it moves the selected strokes to the same frame number of layer j (created when missing, at most 8 frames and 8 strokes there), refused for the active layer itself; the strokes stay selected; it takes only the declared arguments and refuses every other call that has a well-formed command name (no padding, no empty word) with a message that starts with the command name, leaving the document and the undo list as they were; the saved text of the document loads back to the same text.",
+  "split_id": "D8-BLENDER-SPLITB-1854",
+  "rest": "the reference application's choice of layer by a menu and its keeping of frame data",
+  "corpus": "fam_censusonehundredseven_tests.cpp: 445 scripted calls of the model command move_to_layer and its setup in 28 scripts (accepted, refused, guarded, near-miss arguments, undone, redone, saved and loaded) and a byte loop, replayed against the independent model's texts",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "document texts, refusal messages and depths compared exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "every scripted call of the command and its setup that the declared grammar accepts succeeds, leaves the document exactly as the independent model's text says (objects, modifiers, layers, frames, strokes with points, flags, material, colour and weight, cursor, current frame) and answers the model's message with its closed-form number"
+   },
+   {
+    "id": "c2",
+    "text": "every scripted call that is refused (guards, argument near misses, padding, bad bytes, unknown names, limits) is refused with exactly the model's message and the document text and both depths stay as they were"
+   },
+   {
+    "id": "c3",
+    "text": "after every call the undo and redo depths equal the model's; for a call that is an undo step one undo restores the text from before it and one redo the text from after it, with an edit made while redo steps are pending clearing them; a call that is not an undo step leaves both depths as they were"
+   },
+   {
+    "id": "c4",
+    "text": "loading the saved text of the document gives the same text and empty undo and redo lists, also from a state with redo steps pending, and a text with a bad line (field, count, stray line, range, missing newline, order) is refused with the model's line message leaving document and lists as they were"
+   },
+   {
+    "id": "c5",
+    "text": "with each of the 256 byte values put after or before the command name the model's refusal is given (bad character, empty word or empty command, unknown command)"
+   }
+  ],
+  "notes": "P2 census107 2027-01-01: test extra::FamCensusOneHundredSevenBlenderMoveToLayer in dino8-kernel/tests/extra/fam_censusonehundredseven_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredseven.py (oracle: censusonehundredseven_oracle.py, a Python model of the drawing document with a copied-state undo journal, floor division and closed-form transforms); clauses c1 to c5 asserted; narrowed to the model command move_to_layer, remainder in open row D8-BLENDER-SPLITB-1854"
+ },
+ {
+  "id": "D8-BLENDER-CENSUS-2521",
+  "test": "extra::FamCensusOneHundredSevenBlenderSnapToGrid",
+  "program": "blender",
+  "op": "the model command snap_to_grid: moves every coordinate of the selected strokes to the nearest multiple of g (1 to 1000), a tie going up, refused when a result leaves 99999",
+  "statement": "Dino 8 keeps the Snap To Grid operator of its line-layer drawing document as the command snap_to_grid: it moves every coordinate of the selected strokes to the nearest multiple of g (1 to 1000), a tie going up, refused when a result leaves 99999; it takes only the declared arguments and refuses every other call that has a well-formed command name (no padding, no empty word) with a message that starts with the command name, leaving the document and the undo list as they were; the saved text of the document loads back to the same text.",
+  "split_id": "D8-BLENDER-SPLITB-1855",
+  "rest": "the reference application's grid size, units and its snap of the cursor",
+  "corpus": "fam_censusonehundredseven_tests.cpp: 10260 scripted calls of the model command snap_to_grid and its setup in 1021 scripts (accepted, refused, guarded, near-miss arguments, undone, redone, saved and loaded) and a byte loop, replayed against the independent model's texts",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "document texts, refusal messages and depths compared exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "every scripted call of the command and its setup that the declared grammar accepts succeeds, leaves the document exactly as the independent model's text says (objects, modifiers, layers, frames, strokes with points, flags, material, colour and weight, cursor, current frame) and answers the model's message with its closed-form number"
+   },
+   {
+    "id": "c2",
+    "text": "every scripted call that is refused (guards, argument near misses, padding, bad bytes, unknown names, limits) is refused with exactly the model's message and the document text and both depths stay as they were"
+   },
+   {
+    "id": "c3",
+    "text": "after every call the undo and redo depths equal the model's; for a call that is an undo step one undo restores the text from before it and one redo the text from after it, with an edit made while redo steps are pending clearing them; a call that is not an undo step leaves both depths as they were"
+   },
+   {
+    "id": "c4",
+    "text": "loading the saved text of the document gives the same text and empty undo and redo lists, also from a state with redo steps pending, and a text with a bad line (field, count, stray line, range, missing newline, order) is refused with the model's line message leaving document and lists as they were"
+   },
+   {
+    "id": "c5",
+    "text": "with each of the 256 byte values put after or before the command name the model's refusal is given (bad character, empty word or empty command, unknown command)"
+   }
+  ],
+  "notes": "P2 census107 2027-01-01: test extra::FamCensusOneHundredSevenBlenderSnapToGrid in dino8-kernel/tests/extra/fam_censusonehundredseven_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredseven.py (oracle: censusonehundredseven_oracle.py, a Python model of the drawing document with a copied-state undo journal, floor division and closed-form transforms); clauses c1 to c5 asserted; narrowed to the model command snap_to_grid, remainder in open row D8-BLENDER-SPLITB-1855"
+ },
+ {
+  "id": "D8-BLENDER-CENSUS-2520",
+  "test": "extra::FamCensusOneHundredSevenBlenderSnapToCursor",
+  "program": "blender",
+  "op": "the model command snap_to_cursor: moves every point of the selected strokes onto the cursor",
+  "statement": "Dino 8 keeps the Snap To Cursor operator of its line-layer drawing document as the command snap_to_cursor: it moves every point of the selected strokes onto the cursor; it takes only the declared arguments and refuses every other call that has a well-formed command name (no padding, no empty word) with a message that starts with the command name, leaving the document and the undo list as they were; the saved text of the document loads back to the same text.",
+  "split_id": "D8-BLENDER-SPLITB-1856",
+  "rest": "the reference application's offset option and its handling of the cursor location",
+  "corpus": "fam_censusonehundredseven_tests.cpp: 143 scripted calls of the model command snap_to_cursor and its setup in 13 scripts (accepted, refused, guarded, near-miss arguments, undone, redone, saved and loaded) and a byte loop, replayed against the independent model's texts",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "document texts, refusal messages and depths compared exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "every scripted call of the command and its setup that the declared grammar accepts succeeds, leaves the document exactly as the independent model's text says (objects, modifiers, layers, frames, strokes with points, flags, material, colour and weight, cursor, current frame) and answers the model's message with its closed-form number"
+   },
+   {
+    "id": "c2",
+    "text": "every scripted call that is refused (guards, argument near misses, padding, bad bytes, unknown names, limits) is refused with exactly the model's message and the document text and both depths stay as they were"
+   },
+   {
+    "id": "c3",
+    "text": "after every call the undo and redo depths equal the model's; for a call that is an undo step one undo restores the text from before it and one redo the text from after it, with an edit made while redo steps are pending clearing them; a call that is not an undo step leaves both depths as they were"
+   },
+   {
+    "id": "c4",
+    "text": "loading the saved text of the document gives the same text and empty undo and redo lists, also from a state with redo steps pending, and a text with a bad line (field, count, stray line, range, missing newline, order) is refused with the model's line message leaving document and lists as they were"
+   },
+   {
+    "id": "c5",
+    "text": "with each of the 256 byte values put after or before the command name the model's refusal is given (bad character, empty word or empty command, unknown command)"
+   }
+  ],
+  "notes": "P2 census107 2027-01-01: test extra::FamCensusOneHundredSevenBlenderSnapToCursor in dino8-kernel/tests/extra/fam_censusonehundredseven_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredseven.py (oracle: censusonehundredseven_oracle.py, a Python model of the drawing document with a copied-state undo journal, floor division and closed-form transforms); clauses c1 to c5 asserted; narrowed to the model command snap_to_cursor, remainder in open row D8-BLENDER-SPLITB-1856"
+ },
+ {
+  "id": "D8-BLENDER-CENSUS-2519",
+  "test": "extra::FamCensusOneHundredSevenBlenderSnapCursorToSelected",
+  "program": "blender",
+  "op": "the model command snap_cursor_to_selected: sets the cursor to the mean of all points of the selected strokes, each coordinate rounded down; it is an undo step",
+  "statement": "Dino 8 keeps the Snap Cursor To Selected operator of its line-layer drawing document as the command snap_cursor_to_selected: it sets the cursor to the mean of all points of the selected strokes, each coordinate rounded down; it is an undo step; it takes only the declared arguments and refuses every other call that has a well-formed command name (no padding, no empty word) with a message that starts with the command name, leaving the document and the undo list as they were; the saved text of the document loads back to the same text.",
+  "split_id": "D8-BLENDER-SPLITB-1857",
+  "rest": "the reference application's pivot choice (median, bounding box) and selection of points",
+  "corpus": "fam_censusonehundredseven_tests.cpp: 179 scripted calls of the model command snap_cursor_to_selected and its setup in 17 scripts (accepted, refused, guarded, near-miss arguments, undone, redone, saved and loaded) and a byte loop, replayed against the independent model's texts",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "document texts, refusal messages and depths compared exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "every scripted call of the command and its setup that the declared grammar accepts succeeds, leaves the document exactly as the independent model's text says (objects, modifiers, layers, frames, strokes with points, flags, material, colour and weight, cursor, current frame) and answers the model's message with its closed-form number"
+   },
+   {
+    "id": "c2",
+    "text": "every scripted call that is refused (guards, argument near misses, padding, bad bytes, unknown names, limits) is refused with exactly the model's message and the document text and both depths stay as they were"
+   },
+   {
+    "id": "c3",
+    "text": "after every call the undo and redo depths equal the model's; for a call that is an undo step one undo restores the text from before it and one redo the text from after it, with an edit made while redo steps are pending clearing them; a call that is not an undo step leaves both depths as they were"
+   },
+   {
+    "id": "c4",
+    "text": "loading the saved text of the document gives the same text and empty undo and redo lists, also from a state with redo steps pending, and a text with a bad line (field, count, stray line, range, missing newline, order) is refused with the model's line message leaving document and lists as they were"
+   },
+   {
+    "id": "c5",
+    "text": "with each of the 256 byte values put after or before the command name the model's refusal is given (bad character, empty word or empty command, unknown command)"
+   }
+  ],
+  "notes": "P2 census107 2027-01-01: test extra::FamCensusOneHundredSevenBlenderSnapCursorToSelected in dino8-kernel/tests/extra/fam_censusonehundredseven_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredseven.py (oracle: censusonehundredseven_oracle.py, a Python model of the drawing document with a copied-state undo journal, floor division and closed-form transforms); clauses c1 to c5 asserted; narrowed to the model command snap_cursor_to_selected, remainder in open row D8-BLENDER-SPLITB-1857"
+ },
+ {
+  "id": "D8-BLENDER-CENSUS-2523",
+  "test": "extra::FamCensusOneHundredSevenBlenderStrokeArrange",
+  "program": "blender",
+  "op": "the model command stroke_arrange: moves the selected strokes of the current frame to the top or bottom of the stack or one step up or down (order of the others kept), refused when the order would not change",
+  "statement": "Dino 8 keeps the Stroke Arrange operator of its line-layer drawing document as the command stroke_arrange: it moves the selected strokes of the current frame to the top or bottom of the stack or one step up or down (order of the others kept), refused when the order would not change; it takes only the declared arguments and refuses every other call that has a well-formed command name (no padding, no empty word) with a message that starts with the command name, leaving the document and the undo list as they were; the saved text of the document loads back to the same text.",
+  "split_id": "D8-BLENDER-SPLITB-1858",
+  "rest": "the reference application's draw order and its effect on fills",
+  "corpus": "fam_censusonehundredseven_tests.cpp: 201 scripted calls of the model command stroke_arrange and its setup in 17 scripts (accepted, refused, guarded, near-miss arguments, undone, redone, saved and loaded) and a byte loop, replayed against the independent model's texts",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "document texts, refusal messages and depths compared exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "every scripted call of the command and its setup that the declared grammar accepts succeeds, leaves the document exactly as the independent model's text says (objects, modifiers, layers, frames, strokes with points, flags, material, colour and weight, cursor, current frame) and answers the model's message with its closed-form number"
+   },
+   {
+    "id": "c2",
+    "text": "every scripted call that is refused (guards, argument near misses, padding, bad bytes, unknown names, limits) is refused with exactly the model's message and the document text and both depths stay as they were"
+   },
+   {
+    "id": "c3",
+    "text": "after every call the undo and redo depths equal the model's; for a call that is an undo step one undo restores the text from before it and one redo the text from after it, with an edit made while redo steps are pending clearing them; a call that is not an undo step leaves both depths as they were"
+   },
+   {
+    "id": "c4",
+    "text": "loading the saved text of the document gives the same text and empty undo and redo lists, also from a state with redo steps pending, and a text with a bad line (field, count, stray line, range, missing newline, order) is refused with the model's line message leaving document and lists as they were"
+   },
+   {
+    "id": "c5",
+    "text": "with each of the 256 byte values put after or before the command name the model's refusal is given (bad character, empty word or empty command, unknown command)"
+   }
+  ],
+  "notes": "P2 census107 2027-01-01: test extra::FamCensusOneHundredSevenBlenderStrokeArrange in dino8-kernel/tests/extra/fam_censusonehundredseven_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredseven.py (oracle: censusonehundredseven_oracle.py, a Python model of the drawing document with a copied-state undo journal, floor division and closed-form transforms); clauses c1 to c5 asserted; narrowed to the model command stroke_arrange, remainder in open row D8-BLENDER-SPLITB-1858"
+ },
+ {
+  "id": "D8-BLENDER-CENSUS-2541",
+  "test": "extra::FamCensusOneHundredSevenBlenderStrokeSimplifyFixed",
+  "program": "blender",
+  "op": "the model command stroke_simplify_fixed: keeps of each selected stroke the points whose index is a multiple of n+1 and the last point (n 1 to 8), refused when no point is removed; it answers how many were removed",
+  "statement": "Dino 8 keeps the Stroke Simplify Fixed operator of its line-layer drawing document as the command stroke_simplify_fixed: it keeps of each selected stroke the points whose index is a multiple of n+1 and the last point (n 1 to 8), refused when no point is removed; it answers how many were removed; it takes only the declared arguments and refuses every other call that has a well-formed command name (no padding, no empty word) with a message that starts with the command name, leaving the document and the undo list as they were; the saved text of the document loads back to the same text.",
+  "split_id": "D8-BLENDER-SPLITB-1860",
+  "rest": "the reference application's iterative simplify and its error limit",
+  "corpus": "fam_censusonehundredseven_tests.cpp: 238 scripted calls of the model command stroke_simplify_fixed and its setup in 21 scripts (accepted, refused, guarded, near-miss arguments, undone, redone, saved and loaded) and a byte loop, replayed against the independent model's texts",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "document texts, refusal messages and depths compared exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "every scripted call of the command and its setup that the declared grammar accepts succeeds, leaves the document exactly as the independent model's text says (objects, modifiers, layers, frames, strokes with points, flags, material, colour and weight, cursor, current frame) and answers the model's message with its closed-form number"
+   },
+   {
+    "id": "c2",
+    "text": "every scripted call that is refused (guards, argument near misses, padding, bad bytes, unknown names, limits) is refused with exactly the model's message and the document text and both depths stay as they were"
+   },
+   {
+    "id": "c3",
+    "text": "after every call the undo and redo depths equal the model's; for a call that is an undo step one undo restores the text from before it and one redo the text from after it, with an edit made while redo steps are pending clearing them; a call that is not an undo step leaves both depths as they were"
+   },
+   {
+    "id": "c4",
+    "text": "loading the saved text of the document gives the same text and empty undo and redo lists, also from a state with redo steps pending, and a text with a bad line (field, count, stray line, range, missing newline, order) is refused with the model's line message leaving document and lists as they were"
+   },
+   {
+    "id": "c5",
+    "text": "with each of the 256 byte values put after or before the command name the model's refusal is given (bad character, empty word or empty command, unknown command)"
+   }
+  ],
+  "notes": "P2 census107 2027-01-01: test extra::FamCensusOneHundredSevenBlenderStrokeSimplifyFixed in dino8-kernel/tests/extra/fam_censusonehundredseven_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredseven.py (oracle: censusonehundredseven_oracle.py, a Python model of the drawing document with a copied-state undo journal, floor division and closed-form transforms); clauses c1 to c5 asserted; narrowed to the model command stroke_simplify_fixed, remainder in open row D8-BLENDER-SPLITB-1860"
+ },
+ {
+  "id": "D8-BLENDER-CENSUS-2544",
+  "test": "extra::FamCensusOneHundredSevenBlenderStrokeSubdivide",
+  "program": "blender",
+  "op": "the model command stroke_subdivide: inserts n points (1 to 4) between every pair of neighbours of each selected stroke (also the closing pair of a cyclic one), on the line at t over n+1 with each coordinate rounded down, refused over 16 points or when nothing is added",
+  "statement": "Dino 8 keeps the Stroke Subdivide operator of its line-layer drawing document as the command stroke_subdivide: it inserts n points (1 to 4) between every pair of neighbours of each selected stroke (also the closing pair of a cyclic one), on the line at t over n+1 with each coordinate rounded down, refused over 16 points or when nothing is added; it takes only the declared arguments and refuses every other call that has a well-formed command name (no padding, no empty word) with a message that starts with the command name, leaving the document and the undo list as they were; the saved text of the document loads back to the same text.",
+  "split_id": "D8-BLENDER-SPLITB-1861",
+  "rest": "the reference application's smoothing and pressure interpolation of new points",
+  "corpus": "fam_censusonehundredseven_tests.cpp: 287 scripted calls of the model command stroke_subdivide and its setup in 24 scripts (accepted, refused, guarded, near-miss arguments, undone, redone, saved and loaded) and a byte loop, replayed against the independent model's texts",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "document texts, refusal messages and depths compared exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "every scripted call of the command and its setup that the declared grammar accepts succeeds, leaves the document exactly as the independent model's text says (objects, modifiers, layers, frames, strokes with points, flags, material, colour and weight, cursor, current frame) and answers the model's message with its closed-form number"
+   },
+   {
+    "id": "c2",
+    "text": "every scripted call that is refused (guards, argument near misses, padding, bad bytes, unknown names, limits) is refused with exactly the model's message and the document text and both depths stay as they were"
+   },
+   {
+    "id": "c3",
+    "text": "after every call the undo and redo depths equal the model's; for a call that is an undo step one undo restores the text from before it and one redo the text from after it, with an edit made while redo steps are pending clearing them; a call that is not an undo step leaves both depths as they were"
+   },
+   {
+    "id": "c4",
+    "text": "loading the saved text of the document gives the same text and empty undo and redo lists, also from a state with redo steps pending, and a text with a bad line (field, count, stray line, range, missing newline, order) is refused with the model's line message leaving document and lists as they were"
+   },
+   {
+    "id": "c5",
+    "text": "with each of the 256 byte values put after or before the command name the model's refusal is given (bad character, empty word or empty command, unknown command)"
+   }
+  ],
+  "notes": "P2 census107 2027-01-01: test extra::FamCensusOneHundredSevenBlenderStrokeSubdivide in dino8-kernel/tests/extra/fam_censusonehundredseven_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredseven.py (oracle: censusonehundredseven_oracle.py, a Python model of the drawing document with a copied-state undo journal, floor division and closed-form transforms); clauses c1 to c5 asserted; narrowed to the model command stroke_subdivide, remainder in open row D8-BLENDER-SPLITB-1861"
+ },
+ {
+  "id": "D8-BLENDER-CENSUS-2542",
+  "test": "extra::FamCensusOneHundredSevenBlenderStrokeSmooth",
+  "program": "blender",
+  "op": "the model command stroke_smooth: replaces each interior point (every point of a cyclic stroke) of the selected strokes by the rounded down weighted mean (previous + 2 * point + next) / 4, refused when nothing changes; it answers how many strokes changed",
+  "statement": "Dino 8 keeps the Stroke Smooth operator of its line-layer drawing document as the command stroke_smooth: it replaces each interior point (every point of a cyclic stroke) of the selected strokes by the rounded down weighted mean (previous + 2 * point + next) / 4, refused when nothing changes; it answers how many strokes changed; it takes only the declared arguments and refuses every other call that has a well-formed command name (no padding, no empty word) with a message that starts with the command name, leaving the document and the undo list as they were; the saved text of the document loads back to the same text.",
+  "split_id": "D8-BLENDER-SPLITB-1862",
+  "rest": "the reference application's smoothing factor, repeats and options for thickness and pressure",
+  "corpus": "fam_censusonehundredseven_tests.cpp: 208 scripted calls of the model command stroke_smooth and its setup in 19 scripts (accepted, refused, guarded, near-miss arguments, undone, redone, saved and loaded) and a byte loop, replayed against the independent model's texts",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "document texts, refusal messages and depths compared exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "every scripted call of the command and its setup that the declared grammar accepts succeeds, leaves the document exactly as the independent model's text says (objects, modifiers, layers, frames, strokes with points, flags, material, colour and weight, cursor, current frame) and answers the model's message with its closed-form number"
+   },
+   {
+    "id": "c2",
+    "text": "every scripted call that is refused (guards, argument near misses, padding, bad bytes, unknown names, limits) is refused with exactly the model's message and the document text and both depths stay as they were"
+   },
+   {
+    "id": "c3",
+    "text": "after every call the undo and redo depths equal the model's; for a call that is an undo step one undo restores the text from before it and one redo the text from after it, with an edit made while redo steps are pending clearing them; a call that is not an undo step leaves both depths as they were"
+   },
+   {
+    "id": "c4",
+    "text": "loading the saved text of the document gives the same text and empty undo and redo lists, also from a state with redo steps pending, and a text with a bad line (field, count, stray line, range, missing newline, order) is refused with the model's line message leaving document and lists as they were"
+   },
+   {
+    "id": "c5",
+    "text": "with each of the 256 byte values put after or before the command name the model's refusal is given (bad character, empty word or empty command, unknown command)"
+   }
+  ],
+  "notes": "P2 census107 2027-01-01: test extra::FamCensusOneHundredSevenBlenderStrokeSmooth in dino8-kernel/tests/extra/fam_censusonehundredseven_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredseven.py (oracle: censusonehundredseven_oracle.py, a Python model of the drawing document with a copied-state undo journal, floor division and closed-form transforms); clauses c1 to c5 asserted; narrowed to the model command stroke_smooth, remainder in open row D8-BLENDER-SPLITB-1862"
+ },
+ {
+  "id": "D8-BLENDER-CENSUS-2485",
+  "test": "extra::FamCensusOneHundredSevenBlenderMaterialSet",
+  "program": "blender",
+  "op": "the model command material_set: sets the material slot of the selected strokes (0 to 7), refused when the target slot is locked (a selected stroke that sits on a locked slot is still moved)",
+  "statement": "Dino 8 keeps the Material Set operator of its line-layer drawing document as the command material_set: it sets the material slot of the selected strokes (0 to 7), refused when the target slot is locked (a selected stroke that sits on a locked slot is still moved); it takes only the declared arguments and refuses every other call that has a well-formed command name (no padding, no empty word) with a message that starts with the command name, leaving the document and the undo list as they were; the saved text of the document loads back to the same text.",
+  "split_id": "D8-BLENDER-SPLITB-1863",
+  "rest": "the reference application's material assignment from its slots and palettes",
+  "corpus": "fam_censusonehundredseven_tests.cpp: 191 scripted calls of the model command material_set and its setup in 15 scripts (accepted, refused, guarded, near-miss arguments, undone, redone, saved and loaded) and a byte loop, replayed against the independent model's texts",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "document texts, refusal messages and depths compared exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "every scripted call of the command and its setup that the declared grammar accepts succeeds, leaves the document exactly as the independent model's text says (objects, modifiers, layers, frames, strokes with points, flags, material, colour and weight, cursor, current frame) and answers the model's message with its closed-form number"
+   },
+   {
+    "id": "c2",
+    "text": "every scripted call that is refused (guards, argument near misses, padding, bad bytes, unknown names, limits) is refused with exactly the model's message and the document text and both depths stay as they were"
+   },
+   {
+    "id": "c3",
+    "text": "after every call the undo and redo depths equal the model's; for a call that is an undo step one undo restores the text from before it and one redo the text from after it, with an edit made while redo steps are pending clearing them; a call that is not an undo step leaves both depths as they were"
+   },
+   {
+    "id": "c4",
+    "text": "loading the saved text of the document gives the same text and empty undo and redo lists, also from a state with redo steps pending, and a text with a bad line (field, count, stray line, range, missing newline, order) is refused with the model's line message leaving document and lists as they were"
+   },
+   {
+    "id": "c5",
+    "text": "with each of the 256 byte values put after or before the command name the model's refusal is given (bad character, empty word or empty command, unknown command)"
+   }
+  ],
+  "notes": "P2 census107 2027-01-01: test extra::FamCensusOneHundredSevenBlenderMaterialSet in dino8-kernel/tests/extra/fam_censusonehundredseven_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredseven.py (oracle: censusonehundredseven_oracle.py, a Python model of the drawing document with a copied-state undo journal, floor division and closed-form transforms); clauses c1 to c5 asserted; narrowed to the model command material_set, remainder in open row D8-BLENDER-SPLITB-1863"
+ },
+ {
+  "id": "D8-BLENDER-CENSUS-2481",
+  "test": "extra::FamCensusOneHundredSevenBlenderMaterialLockAll",
+  "program": "blender",
+  "op": "the model command material_lock_all: locks all 8 material slots of the active object, refused when all are locked already; the commands delete and stroke_flip refuse strokes of a locked material",
+  "statement": "Dino 8 keeps the Material Lock All operator of its line-layer drawing document as the command material_lock_all: it locks all 8 material slots of the active object, refused when all are locked already; the commands delete and stroke_flip refuse strokes of a locked material; it takes only the declared arguments and refuses every other call that has a well-formed command name (no padding, no empty word) with a message that starts with the command name, leaving the document and the undo list as they were; the saved text of the document loads back to the same text.",
+  "split_id": "D8-BLENDER-SPLITB-1864",
+  "rest": "the reference application's lock flags in its material list and its viewport effect, and whether any other editing command (material_set, the stroke moves and transforms) refuses strokes of a locked material",
+  "corpus": "fam_censusonehundredseven_tests.cpp: 114 scripted calls of the model command material_lock_all and its setup in 8 scripts (accepted, refused, guarded, near-miss arguments, undone, redone, saved and loaded) and a byte loop, replayed against the independent model's texts",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "document texts, refusal messages and depths compared exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "every scripted call of the command and its setup that the declared grammar accepts succeeds, leaves the document exactly as the independent model's text says (objects, modifiers, layers, frames, strokes with points, flags, material, colour and weight, cursor, current frame) and answers the model's message with its closed-form number"
+   },
+   {
+    "id": "c2",
+    "text": "every scripted call that is refused (guards, argument near misses, padding, bad bytes, unknown names, limits) is refused with exactly the model's message and the document text and both depths stay as they were"
+   },
+   {
+    "id": "c3",
+    "text": "after every call the undo and redo depths equal the model's; for a call that is an undo step one undo restores the text from before it and one redo the text from after it, with an edit made while redo steps are pending clearing them; a call that is not an undo step leaves both depths as they were"
+   },
+   {
+    "id": "c4",
+    "text": "loading the saved text of the document gives the same text and empty undo and redo lists, also from a state with redo steps pending, and a text with a bad line (field, count, stray line, range, missing newline, order) is refused with the model's line message leaving document and lists as they were"
+   },
+   {
+    "id": "c5",
+    "text": "with each of the 256 byte values put after or before the command name the model's refusal is given (bad character, empty word or empty command, unknown command)"
+   }
+  ],
+  "notes": "P2 census107 2027-01-01: test extra::FamCensusOneHundredSevenBlenderMaterialLockAll in dino8-kernel/tests/extra/fam_censusonehundredseven_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredseven.py (oracle: censusonehundredseven_oracle.py, a Python model of the drawing document with a copied-state undo journal, floor division and closed-form transforms); clauses c1 to c5 asserted; narrowed to the model command material_lock_all, remainder in open row D8-BLENDER-SPLITB-1864"
+ },
+ {
+  "id": "D8-BLENDER-CENSUS-2486",
+  "test": "extra::FamCensusOneHundredSevenBlenderMaterialUnlockAll",
+  "program": "blender",
+  "op": "the model command material_unlock_all: unlocks all 8 material slots of the active object, refused when none is locked",
+  "statement": "Dino 8 keeps the Material Unlock All operator of its line-layer drawing document as the command material_unlock_all: it unlocks all 8 material slots of the active object, refused when none is locked; it takes only the declared arguments and refuses every other call that has a well-formed command name (no padding, no empty word) with a message that starts with the command name, leaving the document and the undo list as they were; the saved text of the document loads back to the same text.",
+  "split_id": "D8-BLENDER-SPLITB-1865",
+  "rest": "the reference application's lock flags in its material list and its viewport effect",
+  "corpus": "fam_censusonehundredseven_tests.cpp: 121 scripted calls of the model command material_unlock_all and its setup in 9 scripts (accepted, refused, guarded, near-miss arguments, undone, redone, saved and loaded) and a byte loop, replayed against the independent model's texts",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "document texts, refusal messages and depths compared exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "every scripted call of the command and its setup that the declared grammar accepts succeeds, leaves the document exactly as the independent model's text says (objects, modifiers, layers, frames, strokes with points, flags, material, colour and weight, cursor, current frame) and answers the model's message with its closed-form number"
+   },
+   {
+    "id": "c2",
+    "text": "every scripted call that is refused (guards, argument near misses, padding, bad bytes, unknown names, limits) is refused with exactly the model's message and the document text and both depths stay as they were"
+   },
+   {
+    "id": "c3",
+    "text": "after every call the undo and redo depths equal the model's; for a call that is an undo step one undo restores the text from before it and one redo the text from after it, with an edit made while redo steps are pending clearing them; a call that is not an undo step leaves both depths as they were"
+   },
+   {
+    "id": "c4",
+    "text": "loading the saved text of the document gives the same text and empty undo and redo lists, also from a state with redo steps pending, and a text with a bad line (field, count, stray line, range, missing newline, order) is refused with the model's line message leaving document and lists as they were"
+   },
+   {
+    "id": "c5",
+    "text": "with each of the 256 byte values put after or before the command name the model's refusal is given (bad character, empty word or empty command, unknown command)"
+   }
+  ],
+  "notes": "P2 census107 2027-01-01: test extra::FamCensusOneHundredSevenBlenderMaterialUnlockAll in dino8-kernel/tests/extra/fam_censusonehundredseven_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredseven.py (oracle: censusonehundredseven_oracle.py, a Python model of the drawing document with a copied-state undo journal, floor division and closed-form transforms); clauses c1 to c5 asserted; narrowed to the model command material_unlock_all, remainder in open row D8-BLENDER-SPLITB-1865"
+ },
+ {
+  "id": "D8-BLENDER-CENSUS-2482",
+  "test": "extra::FamCensusOneHundredSevenBlenderMaterialLockUnused",
+  "program": "blender",
+  "op": "the model command material_lock_unused: locks every material slot that no stroke of the active object uses and leaves the others as they are, refused when none changes; it answers how many it locked",
+  "statement": "Dino 8 keeps the Material Lock Unused operator of its line-layer drawing document as the command material_lock_unused: it locks every material slot that no stroke of the active object uses and leaves the others as they are, refused when none changes; it answers how many it locked; it takes only the declared arguments and refuses every other call that has a well-formed command name (no padding, no empty word) with a message that starts with the command name, leaving the document and the undo list as they were; the saved text of the document loads back to the same text.",
+  "split_id": "D8-BLENDER-SPLITB-1866",
+  "rest": "the reference application's detection of used slots in linked data",
+  "corpus": "fam_censusonehundredseven_tests.cpp: 117 scripted calls of the model command material_lock_unused and its setup in 10 scripts (accepted, refused, guarded, near-miss arguments, undone, redone, saved and loaded) and a byte loop, replayed against the independent model's texts",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "document texts, refusal messages and depths compared exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "every scripted call of the command and its setup that the declared grammar accepts succeeds, leaves the document exactly as the independent model's text says (objects, modifiers, layers, frames, strokes with points, flags, material, colour and weight, cursor, current frame) and answers the model's message with its closed-form number"
+   },
+   {
+    "id": "c2",
+    "text": "every scripted call that is refused (guards, argument near misses, padding, bad bytes, unknown names, limits) is refused with exactly the model's message and the document text and both depths stay as they were"
+   },
+   {
+    "id": "c3",
+    "text": "after every call the undo and redo depths equal the model's; for a call that is an undo step one undo restores the text from before it and one redo the text from after it, with an edit made while redo steps are pending clearing them; a call that is not an undo step leaves both depths as they were"
+   },
+   {
+    "id": "c4",
+    "text": "loading the saved text of the document gives the same text and empty undo and redo lists, also from a state with redo steps pending, and a text with a bad line (field, count, stray line, range, missing newline, order) is refused with the model's line message leaving document and lists as they were"
+   },
+   {
+    "id": "c5",
+    "text": "with each of the 256 byte values put after or before the command name the model's refusal is given (bad character, empty word or empty command, unknown command)"
+   }
+  ],
+  "notes": "P2 census107 2027-01-01: test extra::FamCensusOneHundredSevenBlenderMaterialLockUnused in dino8-kernel/tests/extra/fam_censusonehundredseven_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredseven.py (oracle: censusonehundredseven_oracle.py, a Python model of the drawing document with a copied-state undo journal, floor division and closed-form transforms); clauses c1 to c5 asserted; narrowed to the model command material_lock_unused, remainder in open row D8-BLENDER-SPLITB-1866"
+ },
+ {
+  "id": "D8-BLENDER-CENSUS-2479",
+  "test": "extra::FamCensusOneHundredSevenBlenderMaterialHide",
+  "program": "blender",
+  "op": "the model command material_hide: hides material slot m (0 to 7) and deselects the strokes that use it, refused when it is hidden already; select all and invert skip hidden slots",
+  "statement": "Dino 8 keeps the Material Hide operator of its line-layer drawing document as the command material_hide: it hides material slot m (0 to 7) and deselects the strokes that use it, refused when it is hidden already; select all and invert skip hidden slots; it takes only the declared arguments and refuses every other call that has a well-formed command name (no padding, no empty word) with a message that starts with the command name, leaving the document and the undo list as they were; the saved text of the document loads back to the same text.",
+  "split_id": "D8-BLENDER-SPLITB-1867",
+  "rest": "the reference application's hide for strokes on other layers and its viewport display",
+  "corpus": "fam_censusonehundredseven_tests.cpp: 125 scripted calls of the model command material_hide and its setup in 7 scripts (accepted, refused, guarded, near-miss arguments, undone, redone, saved and loaded) and a byte loop, replayed against the independent model's texts",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "document texts, refusal messages and depths compared exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "every scripted call of the command and its setup that the declared grammar accepts succeeds, leaves the document exactly as the independent model's text says (objects, modifiers, layers, frames, strokes with points, flags, material, colour and weight, cursor, current frame) and answers the model's message with its closed-form number"
+   },
+   {
+    "id": "c2",
+    "text": "every scripted call that is refused (guards, argument near misses, padding, bad bytes, unknown names, limits) is refused with exactly the model's message and the document text and both depths stay as they were"
+   },
+   {
+    "id": "c3",
+    "text": "after every call the undo and redo depths equal the model's; for a call that is an undo step one undo restores the text from before it and one redo the text from after it, with an edit made while redo steps are pending clearing them; a call that is not an undo step leaves both depths as they were"
+   },
+   {
+    "id": "c4",
+    "text": "loading the saved text of the document gives the same text and empty undo and redo lists, also from a state with redo steps pending, and a text with a bad line (field, count, stray line, range, missing newline, order) is refused with the model's line message leaving document and lists as they were"
+   },
+   {
+    "id": "c5",
+    "text": "with each of the 256 byte values put after or before the command name the model's refusal is given (bad character, empty word or empty command, unknown command)"
+   }
+  ],
+  "notes": "P2 census107 2027-01-01: test extra::FamCensusOneHundredSevenBlenderMaterialHide in dino8-kernel/tests/extra/fam_censusonehundredseven_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredseven.py (oracle: censusonehundredseven_oracle.py, a Python model of the drawing document with a copied-state undo journal, floor division and closed-form transforms); clauses c1 to c5 asserted; narrowed to the model command material_hide, remainder in open row D8-BLENDER-SPLITB-1867"
+ },
+ {
+  "id": "D8-BLENDER-CENSUS-2483",
+  "test": "extra::FamCensusOneHundredSevenBlenderMaterialReveal",
+  "program": "blender",
+  "op": "the model command material_reveal: shows every hidden material slot of the active object, refused when none is hidden; it answers how many",
+  "statement": "Dino 8 keeps the Material Reveal operator of its line-layer drawing document as the command material_reveal: it shows every hidden material slot of the active object, refused when none is hidden; it answers how many; it takes only the declared arguments and refuses every other call that has a well-formed command name (no padding, no empty word) with a message that starts with the command name, leaving the document and the undo list as they were; the saved text of the document loads back to the same text.",
+  "split_id": "D8-BLENDER-SPLITB-1868",
+  "rest": "the reference application's reveal of strokes and its selection after it",
+  "corpus": "fam_censusonehundredseven_tests.cpp: 120 scripted calls of the model command material_reveal and its setup in 8 scripts (accepted, refused, guarded, near-miss arguments, undone, redone, saved and loaded) and a byte loop, replayed against the independent model's texts",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "document texts, refusal messages and depths compared exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "every scripted call of the command and its setup that the declared grammar accepts succeeds, leaves the document exactly as the independent model's text says (objects, modifiers, layers, frames, strokes with points, flags, material, colour and weight, cursor, current frame) and answers the model's message with its closed-form number"
+   },
+   {
+    "id": "c2",
+    "text": "every scripted call that is refused (guards, argument near misses, padding, bad bytes, unknown names, limits) is refused with exactly the model's message and the document text and both depths stay as they were"
+   },
+   {
+    "id": "c3",
+    "text": "after every call the undo and redo depths equal the model's; for a call that is an undo step one undo restores the text from before it and one redo the text from after it, with an edit made while redo steps are pending clearing them; a call that is not an undo step leaves both depths as they were"
+   },
+   {
+    "id": "c4",
+    "text": "loading the saved text of the document gives the same text and empty undo and redo lists, also from a state with redo steps pending, and a text with a bad line (field, count, stray line, range, missing newline, order) is refused with the model's line message leaving document and lists as they were"
+   },
+   {
+    "id": "c5",
+    "text": "with each of the 256 byte values put after or before the command name the model's refusal is given (bad character, empty word or empty command, unknown command)"
+   }
+  ],
+  "notes": "P2 census107 2027-01-01: test extra::FamCensusOneHundredSevenBlenderMaterialReveal in dino8-kernel/tests/extra/fam_censusonehundredseven_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredseven.py (oracle: censusonehundredseven_oracle.py, a Python model of the drawing document with a copied-state undo journal, floor division and closed-form transforms); clauses c1 to c5 asserted; narrowed to the model command material_reveal, remainder in open row D8-BLENDER-SPLITB-1868"
+ },
+ {
+  "id": "D8-BLENDER-CENSUS-2480",
+  "test": "extra::FamCensusOneHundredSevenBlenderMaterialIsolate",
+  "program": "blender",
+  "op": "the model command material_isolate: hides every material slot except m and shows it (deselecting the strokes of hidden slots); a second call while exactly that slot is visible shows all slots again",
+  "statement": "Dino 8 keeps the Material Isolate operator of its line-layer drawing document as the command material_isolate: it hides every material slot except m and shows it (deselecting the strokes of hidden slots); a second call while exactly that slot is visible shows all slots again; it takes only the declared arguments and refuses every other call that has a well-formed command name (no padding, no empty word) with a message that starts with the command name, leaving the document and the undo list as they were; the saved text of the document loads back to the same text.",
+  "split_id": "D8-BLENDER-SPLITB-1869",
+  "rest": "the reference application's isolate in its viewport and list",
+  "corpus": "fam_censusonehundredseven_tests.cpp: 193 scripted calls of the model command material_isolate and its setup in 11 scripts (accepted, refused, guarded, near-miss arguments, undone, redone, saved and loaded) and a byte loop, replayed against the independent model's texts",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "document texts, refusal messages and depths compared exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "every scripted call of the command and its setup that the declared grammar accepts succeeds, leaves the document exactly as the independent model's text says (objects, modifiers, layers, frames, strokes with points, flags, material, colour and weight, cursor, current frame) and answers the model's message with its closed-form number"
+   },
+   {
+    "id": "c2",
+    "text": "every scripted call that is refused (guards, argument near misses, padding, bad bytes, unknown names, limits) is refused with exactly the model's message and the document text and both depths stay as they were"
+   },
+   {
+    "id": "c3",
+    "text": "after every call the undo and redo depths equal the model's; for a call that is an undo step one undo restores the text from before it and one redo the text from after it, with an edit made while redo steps are pending clearing them; a call that is not an undo step leaves both depths as they were"
+   },
+   {
+    "id": "c4",
+    "text": "loading the saved text of the document gives the same text and empty undo and redo lists, also from a state with redo steps pending, and a text with a bad line (field, count, stray line, range, missing newline, order) is refused with the model's line message leaving document and lists as they were"
+   },
+   {
+    "id": "c5",
+    "text": "with each of the 256 byte values put after or before the command name the model's refusal is given (bad character, empty word or empty command, unknown command)"
+   }
+  ],
+  "notes": "P2 census107 2027-01-01: test extra::FamCensusOneHundredSevenBlenderMaterialIsolate in dino8-kernel/tests/extra/fam_censusonehundredseven_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredseven.py (oracle: censusonehundredseven_oracle.py, a Python model of the drawing document with a copied-state undo journal, floor division and closed-form transforms); clauses c1 to c5 asserted; narrowed to the model command material_isolate, remainder in open row D8-BLENDER-SPLITB-1869"
+ },
+ {
+  "id": "D8-BLENDER-CENSUS-2484",
+  "test": "extra::FamCensusOneHundredSevenBlenderMaterialSelect",
+  "program": "blender",
+  "op": "the model command material_select: adds to the selection every stroke of the current frame of the active layer that uses material slot m (0 to 7), refused when the slot is hidden or no stroke uses it; it answers how many it found",
+  "statement": "Dino 8 keeps the Material Select operator of its line-layer drawing document as the command material_select: it adds to the selection every stroke of the current frame of the active layer that uses material slot m (0 to 7), refused when the slot is hidden or no stroke uses it; it answers how many it found; it takes only the declared arguments and refuses every other call that has a well-formed command name (no padding, no empty word) with a message that starts with the command name, leaving the document and the undo list as they were; the saved text of the document loads back to the same text.",
+  "split_id": "D8-BLENDER-SPLITB-1870",
+  "rest": "the reference application's selection by material across frames and layers",
+  "corpus": "fam_censusonehundredseven_tests.cpp: 130 scripted calls of the model command material_select and its setup in 10 scripts (accepted, refused, guarded, near-miss arguments, undone, redone, saved and loaded) and a byte loop, replayed against the independent model's texts",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "document texts, refusal messages and depths compared exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "every scripted call of the command and its setup that the declared grammar accepts succeeds, leaves the document exactly as the independent model's text says (objects, modifiers, layers, frames, strokes with points, flags, material, colour and weight, cursor, current frame) and answers the model's message with its closed-form number"
+   },
+   {
+    "id": "c2",
+    "text": "every scripted call that is refused (guards, argument near misses, padding, bad bytes, unknown names, limits) is refused with exactly the model's message and the document text and both depths stay as they were"
+   },
+   {
+    "id": "c3",
+    "text": "after every call the undo and redo depths equal the model's; for a call that is an undo step one undo restores the text from before it and one redo the text from after it, with an edit made while redo steps are pending clearing them; a call that is not an undo step leaves both depths as they were"
+   },
+   {
+    "id": "c4",
+    "text": "loading the saved text of the document gives the same text and empty undo and redo lists, also from a state with redo steps pending, and a text with a bad line (field, count, stray line, range, missing newline, order) is refused with the model's line message leaving document and lists as they were"
+   },
+   {
+    "id": "c5",
+    "text": "with each of the 256 byte values put after or before the command name the model's refusal is given (bad character, empty word or empty command, unknown command)"
+   }
+  ],
+  "notes": "P2 census107 2027-01-01: test extra::FamCensusOneHundredSevenBlenderMaterialSelect in dino8-kernel/tests/extra/fam_censusonehundredseven_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredseven.py (oracle: censusonehundredseven_oracle.py, a Python model of the drawing document with a copied-state undo journal, floor division and closed-form transforms); clauses c1 to c5 asserted; narrowed to the model command material_select, remainder in open row D8-BLENDER-SPLITB-1870"
+ },
+ {
+  "id": "D8-BLENDER-CENSUS-2553",
+  "test": "extra::FamCensusOneHundredSevenBlenderVertexColorSet",
+  "program": "blender",
+  "op": "the model command vertex_color_set: sets the RGB colour (three whole numbers 0 to 255) of the selected strokes",
+  "statement": "Dino 8 keeps the Vertex Color Set operator of its line-layer drawing document as the command vertex_color_set: it sets the RGB colour (three whole numbers 0 to 255) of the selected strokes; it takes only the declared arguments and refuses every other call that has a well-formed command name (no padding, no empty word) with a message that starts with the command name, leaving the document and the undo list as they were; the saved text of the document loads back to the same text.",
+  "split_id": "D8-BLENDER-SPLITB-1871",
+  "rest": "the reference application's colour space, alpha and per point colour",
+  "corpus": "fam_censusonehundredseven_tests.cpp: 198 scripted calls of the model command vertex_color_set and its setup in 13 scripts (accepted, refused, guarded, near-miss arguments, undone, redone, saved and loaded) and a byte loop, replayed against the independent model's texts",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "document texts, refusal messages and depths compared exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "every scripted call of the command and its setup that the declared grammar accepts succeeds, leaves the document exactly as the independent model's text says (objects, modifiers, layers, frames, strokes with points, flags, material, colour and weight, cursor, current frame) and answers the model's message with its closed-form number"
+   },
+   {
+    "id": "c2",
+    "text": "every scripted call that is refused (guards, argument near misses, padding, bad bytes, unknown names, limits) is refused with exactly the model's message and the document text and both depths stay as they were"
+   },
+   {
+    "id": "c3",
+    "text": "after every call the undo and redo depths equal the model's; for a call that is an undo step one undo restores the text from before it and one redo the text from after it, with an edit made while redo steps are pending clearing them; a call that is not an undo step leaves both depths as they were"
+   },
+   {
+    "id": "c4",
+    "text": "loading the saved text of the document gives the same text and empty undo and redo lists, also from a state with redo steps pending, and a text with a bad line (field, count, stray line, range, missing newline, order) is refused with the model's line message leaving document and lists as they were"
+   },
+   {
+    "id": "c5",
+    "text": "with each of the 256 byte values put after or before the command name the model's refusal is given (bad character, empty word or empty command, unknown command)"
+   }
+  ],
+  "notes": "P2 census107 2027-01-01: test extra::FamCensusOneHundredSevenBlenderVertexColorSet in dino8-kernel/tests/extra/fam_censusonehundredseven_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredseven.py (oracle: censusonehundredseven_oracle.py, a Python model of the drawing document with a copied-state undo journal, floor division and closed-form transforms); clauses c1 to c5 asserted; narrowed to the model command vertex_color_set, remainder in open row D8-BLENDER-SPLITB-1871"
+ },
+ {
+  "id": "D8-BLENDER-CENSUS-2551",
+  "test": "extra::FamCensusOneHundredSevenBlenderVertexColorInvert",
+  "program": "blender",
+  "op": "the model command vertex_color_invert: replaces each colour channel c of the selected strokes by 255 minus c",
+  "statement": "Dino 8 keeps the Vertex Color Invert operator of its line-layer drawing document as the command vertex_color_invert: it replaces each colour channel c of the selected strokes by 255 minus c; it takes only the declared arguments and refuses every other call that has a well-formed command name (no padding, no empty word) with a message that starts with the command name, leaving the document and the undo list as they were; the saved text of the document loads back to the same text.",
+  "split_id": "D8-BLENDER-SPLITB-1872",
+  "rest": "the reference application's colour space, alpha and per point colour",
+  "corpus": "fam_censusonehundredseven_tests.cpp: 143 scripted calls of the model command vertex_color_invert and its setup in 13 scripts (accepted, refused, guarded, near-miss arguments, undone, redone, saved and loaded) and a byte loop, replayed against the independent model's texts",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "document texts, refusal messages and depths compared exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "every scripted call of the command and its setup that the declared grammar accepts succeeds, leaves the document exactly as the independent model's text says (objects, modifiers, layers, frames, strokes with points, flags, material, colour and weight, cursor, current frame) and answers the model's message with its closed-form number"
+   },
+   {
+    "id": "c2",
+    "text": "every scripted call that is refused (guards, argument near misses, padding, bad bytes, unknown names, limits) is refused with exactly the model's message and the document text and both depths stay as they were"
+   },
+   {
+    "id": "c3",
+    "text": "after every call the undo and redo depths equal the model's; for a call that is an undo step one undo restores the text from before it and one redo the text from after it, with an edit made while redo steps are pending clearing them; a call that is not an undo step leaves both depths as they were"
+   },
+   {
+    "id": "c4",
+    "text": "loading the saved text of the document gives the same text and empty undo and redo lists, also from a state with redo steps pending, and a text with a bad line (field, count, stray line, range, missing newline, order) is refused with the model's line message leaving document and lists as they were"
+   },
+   {
+    "id": "c5",
+    "text": "with each of the 256 byte values put after or before the command name the model's refusal is given (bad character, empty word or empty command, unknown command)"
+   }
+  ],
+  "notes": "P2 census107 2027-01-01: test extra::FamCensusOneHundredSevenBlenderVertexColorInvert in dino8-kernel/tests/extra/fam_censusonehundredseven_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredseven.py (oracle: censusonehundredseven_oracle.py, a Python model of the drawing document with a copied-state undo journal, floor division and closed-form transforms); clauses c1 to c5 asserted; narrowed to the model command vertex_color_invert, remainder in open row D8-BLENDER-SPLITB-1872"
+ },
+ {
+  "id": "D8-BLENDER-CENSUS-2554",
+  "test": "extra::FamCensusOneHundredSevenBlenderVertexGroupAssign",
+  "program": "blender",
+  "op": "the model command vertex_group_assign: sets the weight (0 to 1000) of the selected strokes",
+  "statement": "Dino 8 keeps the Vertex Group Assign operator of its line-layer drawing document as the command vertex_group_assign: it sets the weight (0 to 1000) of the selected strokes; it takes only the declared arguments and refuses every other call that has a well-formed command name (no padding, no empty word) with a message that starts with the command name, leaving the document and the undo list as they were; the saved text of the document loads back to the same text.",
+  "split_id": "D8-BLENDER-SPLITB-1873",
+  "rest": "the reference application's named groups and per point weights",
+  "corpus": "fam_censusonehundredseven_tests.cpp: 158 scripted calls of the model command vertex_group_assign and its setup in 13 scripts (accepted, refused, guarded, near-miss arguments, undone, redone, saved and loaded) and a byte loop, replayed against the independent model's texts",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "document texts, refusal messages and depths compared exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "every scripted call of the command and its setup that the declared grammar accepts succeeds, leaves the document exactly as the independent model's text says (objects, modifiers, layers, frames, strokes with points, flags, material, colour and weight, cursor, current frame) and answers the model's message with its closed-form number"
+   },
+   {
+    "id": "c2",
+    "text": "every scripted call that is refused (guards, argument near misses, padding, bad bytes, unknown names, limits) is refused with exactly the model's message and the document text and both depths stay as they were"
+   },
+   {
+    "id": "c3",
+    "text": "after every call the undo and redo depths equal the model's; for a call that is an undo step one undo restores the text from before it and one redo the text from after it, with an edit made while redo steps are pending clearing them; a call that is not an undo step leaves both depths as they were"
+   },
+   {
+    "id": "c4",
+    "text": "loading the saved text of the document gives the same text and empty undo and redo lists, also from a state with redo steps pending, and a text with a bad line (field, count, stray line, range, missing newline, order) is refused with the model's line message leaving document and lists as they were"
+   },
+   {
+    "id": "c5",
+    "text": "with each of the 256 byte values put after or before the command name the model's refusal is given (bad character, empty word or empty command, unknown command)"
+   }
+  ],
+  "notes": "P2 census107 2027-01-01: test extra::FamCensusOneHundredSevenBlenderVertexGroupAssign in dino8-kernel/tests/extra/fam_censusonehundredseven_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredseven.py (oracle: censusonehundredseven_oracle.py, a Python model of the drawing document with a copied-state undo journal, floor division and closed-form transforms); clauses c1 to c5 asserted; narrowed to the model command vertex_group_assign, remainder in open row D8-BLENDER-SPLITB-1873"
+ },
+ {
+  "id": "D8-BLENDER-CENSUS-2556",
+  "test": "extra::FamCensusOneHundredSevenBlenderVertexGroupInvert",
+  "program": "blender",
+  "op": "the model command vertex_group_invert: replaces the weight w of the selected strokes by 1000 minus w",
+  "statement": "Dino 8 keeps the Vertex Group Invert operator of its line-layer drawing document as the command vertex_group_invert: it replaces the weight w of the selected strokes by 1000 minus w; it takes only the declared arguments and refuses every other call that has a well-formed command name (no padding, no empty word) with a message that starts with the command name, leaving the document and the undo list as they were; the saved text of the document loads back to the same text.",
+  "split_id": "D8-BLENDER-SPLITB-1874",
+  "rest": "the reference application's named groups, per point weights and subset options",
+  "corpus": "fam_censusonehundredseven_tests.cpp: 145 scripted calls of the model command vertex_group_invert and its setup in 13 scripts (accepted, refused, guarded, near-miss arguments, undone, redone, saved and loaded) and a byte loop, replayed against the independent model's texts",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "document texts, refusal messages and depths compared exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "every scripted call of the command and its setup that the declared grammar accepts succeeds, leaves the document exactly as the independent model's text says (objects, modifiers, layers, frames, strokes with points, flags, material, colour and weight, cursor, current frame) and answers the model's message with its closed-form number"
+   },
+   {
+    "id": "c2",
+    "text": "every scripted call that is refused (guards, argument near misses, padding, bad bytes, unknown names, limits) is refused with exactly the model's message and the document text and both depths stay as they were"
+   },
+   {
+    "id": "c3",
+    "text": "after every call the undo and redo depths equal the model's; for a call that is an undo step one undo restores the text from before it and one redo the text from after it, with an edit made while redo steps are pending clearing them; a call that is not an undo step leaves both depths as they were"
+   },
+   {
+    "id": "c4",
+    "text": "loading the saved text of the document gives the same text and empty undo and redo lists, also from a state with redo steps pending, and a text with a bad line (field, count, stray line, range, missing newline, order) is refused with the model's line message leaving document and lists as they were"
+   },
+   {
+    "id": "c5",
+    "text": "with each of the 256 byte values put after or before the command name the model's refusal is given (bad character, empty word or empty command, unknown command)"
+   }
+  ],
+  "notes": "P2 census107 2027-01-01: test extra::FamCensusOneHundredSevenBlenderVertexGroupInvert in dino8-kernel/tests/extra/fam_censusonehundredseven_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredseven.py (oracle: censusonehundredseven_oracle.py, a Python model of the drawing document with a copied-state undo journal, floor division and closed-form transforms); clauses c1 to c5 asserted; narrowed to the model command vertex_group_invert, remainder in open row D8-BLENDER-SPLITB-1874"
+ }
+]

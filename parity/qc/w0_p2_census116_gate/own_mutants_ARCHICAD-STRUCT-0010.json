@@ -1,0 +1,58 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/analysis_report_settings_censusonehundredsixteen.h",
+"line": 76,
+"original": "ms::MkChoice(\"component_quantity.volume_kind\", {\"net\", \"gross\", \"conditional\"}, \"net\"),",
+"mutated": "ms::MkChoice(\"component_quantity.volume_kind\", {\"net\", \"gross\", \"conditional\"}, \"gross\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/analysis_report_settings_censusonehundredsixteen.h",
+"line": 76,
+"original": "ms::MkChoice(\"component_quantity.volume_kind\", {\"net\", \"gross\", \"conditional\"}, \"net\"),",
+"mutated": "ms::MkChoice(\"component_quantity.volume_kindx\", {\"net\", \"gross\", \"conditional\"}, \"net\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/analysis_report_settings_censusonehundredsixteen.h",
+"line": 76,
+"original": "ms::MkChoice(\"component_quantity.volume_kind\", {\"net\", \"gross\", \"conditional\"}, \"net\"),",
+"mutated": "ms::MkChoice(\"component_quantity.volume_kind\", {\"netz\", \"gross\", \"conditional\"}, \"net\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/analysis_report_settings_censusonehundredsixteen.h",
+"line": 76,
+"original": "ms::MkChoice(\"component_quantity.volume_kind\", {\"net\", \"gross\", \"conditional\"}, \"net\"),",
+"mutated": "ms::MkChoice(\"component_quantity.volume_kind\", {\"net\", \"gross\"}, \"net\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/analysis_report_settings_censusonehundredsixteen.h",
+"line": 76,
+"original": "ms::MkChoice(\"component_quantity.volume_kind\", {\"net\", \"gross\", \"conditional\"}, \"net\"),",
+"mutated": "ms::MkChoice(\"component_quantity.volume_kind\", {\"net\", \"gross\", \"conditional\", \"zz\"}, \"net\"),",
+"status": "killed",
+"round": "word added"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/analysis_report_settings_censusonehundredsixteen.h",
+"line": 164,
+"original": "values_[sp->key] = canon;",
+"mutated": "if (values_[sp->key] == sp->def) values_[sp->key] = canon;",
+"status": "killed",
+"round": "load first valid line wins"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/analysis_report_settings_censusonehundredsixteen.h",
+"line": 164,
+"original": "values_[sp->key] = canon;",
+"mutated": "if (canon != sp->def) values_[sp->key] = canon;",
+"status": "killed",
+"round": "load skips a line equal to the default"
+}
+]

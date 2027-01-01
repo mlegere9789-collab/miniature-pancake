@@ -1,0 +1,10 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/stroke_layer_doc_census107.h",
+"line": 1069,
+"original": "if (tf == nullptr && t.frames.size() >= kMaxFrames) Refuse(\"at most 8 frames\");",
+"mutated": "if (t.frames.size() >= kMaxFrames) Refuse(\"at most 8 frames\");",
+"status": "killed",
+"round": "operand dropped: move_to_layer onto a layer with 8 frames that has the frame"
+}
+]

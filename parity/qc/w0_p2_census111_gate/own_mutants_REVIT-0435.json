@@ -1,0 +1,66 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/schedule_tag_settings_censusonehundredeleven.h",
+"line": 57,
+"original": "ms::MkText(\"tag_family.value_separator\", \"|\", 8, true),",
+"mutated": "ms::MkText(\"tag_family.value_separator\", \"|X\", 8, true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/schedule_tag_settings_censusonehundredeleven.h",
+"line": 57,
+"original": "ms::MkText(\"tag_family.value_separator\", \"|\", 8, true),",
+"mutated": "ms::MkText(\"tag_family.value_separatorx\", \"|\", 8, true),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/schedule_tag_settings_censusonehundredeleven.h",
+"line": 57,
+"original": "ms::MkText(\"tag_family.value_separator\", \"|\", 8, true),",
+"mutated": "ms::MkText(\"tag_family.value_separator\", \"|\", 9, true),",
+"status": "killed",
+"round": "text length limit raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/schedule_tag_settings_censusonehundredeleven.h",
+"line": 57,
+"original": "ms::MkText(\"tag_family.value_separator\", \"|\", 8, true),",
+"mutated": "ms::MkText(\"tag_family.value_separator\", \"|\", 7, true),",
+"status": "killed",
+"round": "text length limit lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/schedule_tag_settings_censusonehundredeleven.h",
+"line": 57,
+"original": "ms::MkText(\"tag_family.value_separator\", \"|\", 8, true),",
+"mutated": "ms::MkText(\"tag_family.value_separator\", \"|\", 8, false),",
+"status": "killed",
+"round": "empty text flag flipped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/schedule_tag_settings_censusonehundredeleven.h",
+"line": 164,
+"original": "values_[sp->key] = canon;",
+"mutated": "if (values_[sp->key] == sp->def) values_[sp->key] = canon;",
+"status": "killed",
+"round": "load first valid line wins"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/schedule_tag_settings_censusonehundredeleven.h",
+"line": 164,
+"original": "values_[sp->key] = canon;",
+"mutated": "if (canon != sp->def) values_[sp->key] = canon;",
+"status": "killed",
+"round": "load skips a line equal to the default"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/schedule_tag_settings_censusonehundredeleven.h",
+"line": 159,
+"original": "const size_t eq = t.find('=');",
+"mutated": "const size_t eq = t.rfind('=');",
+"status": "killed",
+"round": "load splits at the last equals sign"
+}
+]

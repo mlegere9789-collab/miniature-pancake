@@ -1,0 +1,563 @@
+{
+ "batch_id": "p2-census110",
+ "branch": "w0-p2-census110",
+ "scope_note": "These credits cover 16 Grasshopper census rows (tolerance comparison, date and time to seconds, number smoothing, complex numbers, cross reference, pattern combine, stepped series, character series, key lookup, text trim, tree clean, tree match, neighbour items, colour from fractions, colour split, colour blend), each rewritten into a measurable clause set and pinned by tables from independent Python oracles; none claims equality with the reference application output.",
+ "claim_map": {
+  "file": "dino8-kernel/src/gh_censusonehundredten.cpp",
+  "note": "Claimed code: every function of gh_censusonehundredten.cpp and its helpers (lines 10-248, the anonymous-namespace helpers LeapYear, DaysInMonth, DaysFromCivil, Byte, Mix, ValidRgba and the trim set included), gated with every mutant the tool generates for those lines (--max-per-line 100, --max 3000, both above the candidate count, so nothing is sampled out), at the branch tip, seed 404; earlier runs used seeds 101, 202 and 303. Survivors are labelled in censusonehundredten_survivor_labels.json. The header declares the functions and holds no logic.",
+  "tests_run": "all 16 tests of the family",
+  "groups": [
+   {
+    "gate": "parity/qc/w0_p2_census110_gate/family.json",
+    "file": "dino8-kernel/src/gh_censusonehundredten.cpp",
+    "lines": "10-248",
+    "what": "SmallerThan, CombineDateTime, SmoothNumbers, ComplexToPolar, ComplexFromPolar, CrossReference, CombineData, SteppedSeries, CharSequence, KeyValueSearch, TextTrim, CleanTree, MatchTree, RelativeItems, ColourFromFractions, SplitAhsv, BlendColours and their helpers",
+    "excluded": "nothing inside the listed lines",
+    "rows": [
+     "D8-GH-MATHS-0121",
+     "D8-GH-MATHS-0149",
+     "D8-GH-MATHS-0155",
+     "D8-GH-MATHS-0160",
+     "D8-GH-SETS-0094",
+     "D8-GH-SETS-0095",
+     "D8-GH-SETS-0096",
+     "D8-GH-SETS-0097",
+     "D8-GH-SETS-0105",
+     "D8-GH-SETS-0107",
+     "D8-GH-SETS-0112",
+     "D8-GH-SETS-0113",
+     "D8-GH-SETS-0114",
+     "D8-GH-DISPLAY-0026",
+     "D8-GH-DISPLAY-0029",
+     "D8-GH-VECTOR-0086"
+    ]
+   }
+  ]
+ },
+ "rows": [
+  {
+   "id": "D8-GH-MATHS-0121",
+   "tests": [
+    "extra::FamCensusOneHundredTenSmallerThan"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "strict and inclusive edges of the tolerance, both directions"
+    },
+    {
+     "id": "c2",
+     "text": "tolerance 0 is the plain comparison"
+    },
+    {
+     "id": "c3",
+     "text": "refusals leave the outputs alone"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census110_gate/family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-GH-SPLITB-1070"
+   ]
+  },
+  {
+   "id": "D8-GH-MATHS-0149",
+   "tests": [
+    "extra::FamCensusOneHundredTenDateTime"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "seconds and text of anchor dates"
+    },
+    {
+     "id": "c2",
+     "text": "month edges and random dates"
+    },
+    {
+     "id": "c3",
+     "text": "leap-year rule"
+    },
+    {
+     "id": "c4",
+     "text": "months, days and years that do not exist are refused"
+    },
+    {
+     "id": "c5",
+     "text": "time-of-day range"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census110_gate/family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-GH-SPLITB-1071"
+   ]
+  },
+  {
+   "id": "D8-GH-MATHS-0155",
+   "tests": [
+    "extra::FamCensusOneHundredTenSmoothNumbers"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "interior numbers move toward the neighbour mean, ends stay"
+    },
+    {
+     "id": "c2",
+     "text": "zero strength, zero passes and short lists change nothing"
+    },
+    {
+     "id": "c3",
+     "text": "repeated passes use the previous pass"
+    },
+    {
+     "id": "c4",
+     "text": "refusals and the strength limits 0 and 1"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census110_gate/family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-GH-SPLITB-1072"
+   ]
+  },
+  {
+   "id": "D8-GH-MATHS-0160",
+   "tests": [
+    "extra::FamCensusOneHundredTenComplex"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "modulus and argument"
+    },
+    {
+     "id": "c2",
+     "text": "real and imaginary parts from modulus and argument"
+    },
+    {
+     "id": "c3",
+     "text": "round trip"
+    },
+    {
+     "id": "c4",
+     "text": "refusals"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census110_gate/family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-GH-SPLITB-1073"
+   ]
+  },
+  {
+   "id": "D8-GH-SETS-0094",
+   "tests": [
+    "extra::FamCensusOneHundredTenCrossReference"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every pair in order"
+    },
+    {
+     "id": "c2",
+     "text": "an empty list gives empty outputs"
+    },
+    {
+     "id": "c3",
+     "text": "repeated and empty texts"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census110_gate/family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-GH-SPLITB-1074"
+   ]
+  },
+  {
+   "id": "D8-GH-SETS-0095",
+   "tests": [
+    "extra::FamCensusOneHundredTenCombineData"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "mask picks the list"
+    },
+    {
+     "id": "c2",
+     "text": "lists of different length"
+    },
+    {
+     "id": "c3",
+     "text": "mask repeats"
+    },
+    {
+     "id": "c4",
+     "text": "empty input refused"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census110_gate/family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-GH-SPLITB-1075"
+   ]
+  },
+  {
+   "id": "D8-GH-SETS-0096",
+   "tests": [
+    "extra::FamCensusOneHundredTenSteppedSeries"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "single step"
+    },
+    {
+     "id": "c2",
+     "text": "steps repeat in order"
+    },
+    {
+     "id": "c3",
+     "text": "counts 0, 1 and many"
+    },
+    {
+     "id": "c4",
+     "text": "refusals"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census110_gate/family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-GH-SPLITB-1076"
+   ]
+  },
+  {
+   "id": "D8-GH-SETS-0097",
+   "tests": [
+    "extra::FamCensusOneHundredTenCharSequence"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "either direction, inclusive"
+    },
+    {
+     "id": "c2",
+     "text": "steps"
+    },
+    {
+     "id": "c3",
+     "text": "printable range limits"
+    },
+    {
+     "id": "c4",
+     "text": "refusals"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census110_gate/family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-GH-SPLITB-1077"
+   ]
+  },
+  {
+   "id": "D8-GH-SETS-0105",
+   "tests": [
+    "extra::FamCensusOneHundredTenKeyValueSearch"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the value at the key"
+    },
+    {
+     "id": "c2",
+     "text": "first duplicate, exact text match"
+    },
+    {
+     "id": "c3",
+     "text": "not found leaves the result"
+    },
+    {
+     "id": "c4",
+     "text": "different lengths refused"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census110_gate/family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-GH-SPLITB-1078"
+   ]
+  },
+  {
+   "id": "D8-GH-SETS-0107",
+   "tests": [
+    "extra::FamCensusOneHundredTenTextTrim"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "both ends"
+    },
+    {
+     "id": "c2",
+     "text": "start only"
+    },
+    {
+     "id": "c3",
+     "text": "end only"
+    },
+    {
+     "id": "c4",
+     "text": "other modes refused"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census110_gate/family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-GH-SPLITB-1079"
+   ]
+  },
+  {
+   "id": "D8-GH-SETS-0112",
+   "tests": [
+    "extra::FamCensusOneHundredTenCleanTree"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "remove nulls only"
+    },
+    {
+     "id": "c2",
+     "text": "remove empty branches only"
+    },
+    {
+     "id": "c3",
+     "text": "both"
+    },
+    {
+     "id": "c4",
+     "text": "neither and the empty tree"
+    },
+    {
+     "id": "c5",
+     "text": "paths and order kept, empty text is not null"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census110_gate/family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-GH-SPLITB-1080"
+   ]
+  },
+  {
+   "id": "D8-GH-SETS-0113",
+   "tests": [
+    "extra::FamCensusOneHundredTenMatchTree"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "one source branch copied to every path"
+    },
+    {
+     "id": "c2",
+     "text": "equal counts take the guide paths"
+    },
+    {
+     "id": "c3",
+     "text": "empty trees"
+    },
+    {
+     "id": "c4",
+     "text": "other counts refused"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census110_gate/family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-GH-SPLITB-1081"
+   ]
+  },
+  {
+   "id": "D8-GH-SETS-0114",
+   "tests": [
+    "extra::FamCensusOneHundredTenRelativeItems"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "small offsets wrapped"
+    },
+    {
+     "id": "c2",
+     "text": "small offsets not wrapped"
+    },
+    {
+     "id": "c3",
+     "text": "whole turns and beyond"
+    },
+    {
+     "id": "c4",
+     "text": "extreme offsets"
+    },
+    {
+     "id": "c5",
+     "text": "short lists"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census110_gate/family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-GH-SPLITB-1082"
+   ]
+  },
+  {
+   "id": "D8-GH-DISPLAY-0026",
+   "tests": [
+    "extra::FamCensusOneHundredTenColourFractions"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "channel order and edges"
+    },
+    {
+     "id": "c2",
+     "text": "rounding, halves up"
+    },
+    {
+     "id": "c3",
+     "text": "k/255 gives k"
+    },
+    {
+     "id": "c4",
+     "text": "refusals"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census110_gate/family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-GH-SPLITB-1083"
+   ]
+  },
+  {
+   "id": "D8-GH-DISPLAY-0029",
+   "tests": [
+    "extra::FamCensusOneHundredTenSplitColour"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "hue of the six corners and between"
+    },
+    {
+     "id": "c2",
+     "text": "greys and dim or pale colours"
+    },
+    {
+     "id": "c3",
+     "text": "alpha"
+    },
+    {
+     "id": "c4",
+     "text": "random and tie-order colours"
+    },
+    {
+     "id": "c5",
+     "text": "refusals"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census110_gate/family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-GH-SPLITB-1084"
+   ]
+  },
+  {
+   "id": "D8-GH-VECTOR-0086",
+   "tests": [
+    "extra::FamCensusOneHundredTenBlendColours"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "blend at dyadic t"
+    },
+    {
+     "id": "c2",
+     "text": "rounding and equal colours"
+    },
+    {
+     "id": "c3",
+     "text": "t over sixteen"
+    },
+    {
+     "id": "c4",
+     "text": "refusals"
+    },
+    {
+     "id": "c5",
+     "text": "general t (not a multiple of 2^-20) away from half bytes"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census110_gate/family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-GH-SPLITB-1085"
+   ]
+  }
+ ]
+}

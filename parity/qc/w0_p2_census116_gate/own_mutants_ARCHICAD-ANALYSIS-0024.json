@@ -1,0 +1,58 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/analysis_report_settings_censusonehundredsixteen.h",
+"line": 43,
+"original": "ms::MkChoice(\"system_configuration.kind\", {\"heating\", \"cooling\", \"ventilation\"}, \"heating\"),",
+"mutated": "ms::MkChoice(\"system_configuration.kind\", {\"heating\", \"cooling\", \"ventilation\"}, \"cooling\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/analysis_report_settings_censusonehundredsixteen.h",
+"line": 43,
+"original": "ms::MkChoice(\"system_configuration.kind\", {\"heating\", \"cooling\", \"ventilation\"}, \"heating\"),",
+"mutated": "ms::MkChoice(\"system_configuration.kindx\", {\"heating\", \"cooling\", \"ventilation\"}, \"heating\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/analysis_report_settings_censusonehundredsixteen.h",
+"line": 43,
+"original": "ms::MkChoice(\"system_configuration.kind\", {\"heating\", \"cooling\", \"ventilation\"}, \"heating\"),",
+"mutated": "ms::MkChoice(\"system_configuration.kind\", {\"heatingz\", \"cooling\", \"ventilation\"}, \"heating\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/analysis_report_settings_censusonehundredsixteen.h",
+"line": 43,
+"original": "ms::MkChoice(\"system_configuration.kind\", {\"heating\", \"cooling\", \"ventilation\"}, \"heating\"),",
+"mutated": "ms::MkChoice(\"system_configuration.kind\", {\"heating\", \"cooling\"}, \"heating\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/analysis_report_settings_censusonehundredsixteen.h",
+"line": 43,
+"original": "ms::MkChoice(\"system_configuration.kind\", {\"heating\", \"cooling\", \"ventilation\"}, \"heating\"),",
+"mutated": "ms::MkChoice(\"system_configuration.kind\", {\"heating\", \"cooling\", \"ventilation\", \"zz\"}, \"heating\"),",
+"status": "killed",
+"round": "word added"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/analysis_report_settings_censusonehundredsixteen.h",
+"line": 164,
+"original": "values_[sp->key] = canon;",
+"mutated": "if (values_[sp->key] == sp->def) values_[sp->key] = canon;",
+"status": "killed",
+"round": "load first valid line wins"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/analysis_report_settings_censusonehundredsixteen.h",
+"line": 164,
+"original": "values_[sp->key] = canon;",
+"mutated": "if (canon != sp->def) values_[sp->key] = canon;",
+"status": "killed",
+"round": "load skips a line equal to the default"
+}
+]

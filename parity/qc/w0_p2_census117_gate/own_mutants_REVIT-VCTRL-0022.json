@@ -1,0 +1,58 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/view_style_settings_censusonehundredseventeen.h",
+"line": 41,
+"original": "ms::MkText(\"plan_underlay.level_name\", \"Level 1\", 64, false),",
+"mutated": "ms::MkText(\"plan_underlay.level_name\", \"Level 1X\", 64, false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/view_style_settings_censusonehundredseventeen.h",
+"line": 41,
+"original": "ms::MkText(\"plan_underlay.level_name\", \"Level 1\", 64, false),",
+"mutated": "ms::MkText(\"plan_underlay.level_namex\", \"Level 1\", 64, false),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/view_style_settings_censusonehundredseventeen.h",
+"line": 41,
+"original": "ms::MkText(\"plan_underlay.level_name\", \"Level 1\", 64, false),",
+"mutated": "ms::MkText(\"plan_underlay.level_name\", \"Level 1\", 65, false),",
+"status": "killed",
+"round": "text length limit raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/view_style_settings_censusonehundredseventeen.h",
+"line": 41,
+"original": "ms::MkText(\"plan_underlay.level_name\", \"Level 1\", 64, false),",
+"mutated": "ms::MkText(\"plan_underlay.level_name\", \"Level 1\", 63, false),",
+"status": "killed",
+"round": "text length limit lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/view_style_settings_censusonehundredseventeen.h",
+"line": 41,
+"original": "ms::MkText(\"plan_underlay.level_name\", \"Level 1\", 64, false),",
+"mutated": "ms::MkText(\"plan_underlay.level_name\", \"Level 1\", 64, true),",
+"status": "killed",
+"round": "empty text flag flipped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/view_style_settings_censusonehundredseventeen.h",
+"line": 149,
+"original": "values_[sp->key] = canon;",
+"mutated": "if (values_[sp->key] == sp->def) values_[sp->key] = canon;",
+"status": "killed",
+"round": "load first valid line wins"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/view_style_settings_censusonehundredseventeen.h",
+"line": 149,
+"original": "values_[sp->key] = canon;",
+"mutated": "if (canon != sp->def) values_[sp->key] = canon;",
+"status": "killed",
+"round": "load skips a line equal to the default"
+}
+]
