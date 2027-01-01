@@ -1,0 +1,23 @@
+{
+ "note": "Survivors of the mutgate2 runs at the branch tip (seed 15205). Every survivor is either provably equivalent (proof given), outside what the rows claim (reason given), or an out-of-range loop bound that is undefined behaviour and was killed in a sanitizer run (AddressSanitizer, abort = kill). Nothing is excluded from the gated ranges; counts per label are taken from the gate files.",
+ "gate_groups": {
+  "dsc": {
+   "tried": 1163,
+   "killed": 1006,
+   "survived": 1,
+   "compile_failed": 156,
+   "kill_rate": 0.999,
+   "seed": "15205"
+  }
+ },
+ "sanitizer_runs": [],
+ "equivalent": [
+  {
+   "file": "draft_session_commands.h",
+   "line": 571,
+   "mutants": 1,
+   "reason": "the comparison only chooses between the two candidate zoom fractions 1000/width and 600/height; when 600*width equals 1000*height (the only case where < and <= differ) the two fractions are the same number, so the reduced fraction that is printed is the same either way"
+  }
+ ],
+ "outside_claim": []
+}
