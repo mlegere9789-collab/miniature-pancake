@@ -70,6 +70,31 @@ inline void CheckDoc(const char* row, int clause) {
   }
 }
 
+// clause 4, part two: every edited saved text of the corpus. The base text is loaded, one recorded command makes the lists non-empty, then the edited text is
+// loaded: an accepted one gives the model's document text and empty lists, a refused one the model's line message and leaves text and lists.
+inline void CheckLoadCorpus() {
+  const char* row = "load corpus";
+  for (size_t i = 0; i < k_load_edits.size(); ++i) {
+    const LoadEdit& e = k_load_edits[i];
+    const std::string base = k_texts[static_cast<size_t>(k_load_bases[static_cast<size_t>(e.base)])];
+    const std::string text = base.substr(0, static_cast<size_t>(e.off)) + std::string(e.repl, static_cast<size_t>(e.rlen)) + base.substr(static_cast<size_t>(e.off + e.len));
+    const std::string label = "edit " + std::to_string(i);
+    sl::Document doc;
+    Ck(doc.Load(base).ok, row, label, "loads its base text");
+    Ck(doc.Run("cursor_set 1 2 3").ok, row, label, "makes one undo step");
+    const std::string before = doc.Dump();
+    const sl::Reply rep = doc.Load(text);
+    Ck(rep.ok == e.ok, row, label, "is accepted or refused as the model says");
+    Ck(rep.message == e.msg, row, label, "answers the model's message");
+    if (e.ok) {
+      Ck(doc.Dump() == k_texts[static_cast<size_t>(e.dump)], row, label, "gives the document text the model gives");
+      Ck(doc.UndoDepth() == 0 && doc.RedoDepth() == 0, row, label, "empties both lists");
+    } else {
+      Ck(doc.Dump() == before && doc.UndoDepth() == 1 && doc.RedoDepth() == 0, row, label, "leaves text and lists as they were");
+    }
+  }
+}
+
 // clause 5: the 256 byte values after and before the command name, on an empty document; every line is refused and nothing changes.
 inline void CheckBytes(const char* row) {
   const ByteRow* br = nullptr;

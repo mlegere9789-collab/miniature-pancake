@@ -321,7 +321,7 @@ def battery(ex, cmdname):
             pass
         if num is not None and str(num) == a:
             kindspec = spec[k] if spec is not None and k < len(spec) else None
-            cand = [a + "x", "0" + a.lstrip("-") if num >= 0 else "-0" + a[1:], "-0", "+" + a.lstrip("-"), a + ".0", "0x" + a.lstrip("-"), "1e1", "1234567890", "-1234567890", "9" * 9 + "9"]
+            cand = [a + "x", "0" + a.lstrip("-") if num >= 0 else "-0" + a[1:], "-0", "+" + a.lstrip("-"), a + ".0", "0x" + a.lstrip("-"), "1e1", "1234567890", "-1234567890", "9" * 9 + "9", "-", "123456789", "-123456789", "+", "--1", "1-", "٣".encode("latin-1", "replace").decode("latin-1")]
             if kindspec is not None and kindspec[0] == "i":
                 cand += [str(kindspec[1] - 1), str(kindspec[2] + 1)]
             elif cmdname == "mod_add":
@@ -457,6 +457,100 @@ def build_row(r):
     return cases, names, bad
 
 
+# ------------------------------------------------------------------------------------------------------------------------------ load corpus
+import re
+
+RICH = ["obj_add A", "obj_add B", "obj_select 1", "mod_add offset 1 -2 3", "mod_add scale 150", "layer_add L1", "layer_add L2", "layer_add L3", "layer_mask_add 3 1",
+        "layer_mask_add 3 2", "frame_goto 3", "blank_frame_add", S1, S2, S3, S4, "material_select 0", "stroke_cyclical_set close", "vertex_color_set 10 200 255",
+        "vertex_group_assign 333", "material_lock_unused", "material_hide 5", "layer_active 1", "frame_goto 0", "blank_frame_add", "frame_goto 9999", "blank_frame_add",
+        "stroke_new 0 -99999 99999 0", "frame_goto 5", "hide", "layer_lock_all lock", "obj_select 2", "layer_add M", "obj_select 1", "cursor_set -99999 5 99999", "frame_goto 7"]
+PT16 = " ".join("%d %d %d" % (7 * i - 50, 99999 - 13 * i, -i) for i in range(16))
+FULL = (["obj_add A"] + ["mod_add %s" % ("offset %d %d %d" % (i, -i, 2 * i) if i % 2 else "scale %d" % (100 + i)) for i in range(6)] + ["layer_add N%d" % i for i in range(1, 9)] +
+        ["layer_mask_add 8 %d" % i for i in range(1, 8)] + ["layer_active 1"] + sum([["frame_goto %d" % f, "blank_frame_add"] for f in range(1, 9)], []) +
+        ["frame_goto 1"] + ["stroke_new %d %s" % (i, PT16) for i in range(8)] + ["obj_add B", "obj_add C", "obj_add D", "obj_select 1"])
+
+
+def text_of(script):
+    rr, m = run_script(case([], script))
+    bad = [x for x in rr if not x["ok"]]
+    assert not bad, bad[:2]
+    return m.dump()
+
+
+def line_offsets(t):
+    out, o = [], 0
+    for ln in t.split("\n")[:-1]:
+        out.append((o, len(ln) + 1))
+        o += len(ln) + 1
+    return out
+
+
+def load_edits(t, numeric, words):
+    """list of (off, len, repl) edits of the text t"""
+    ed = []
+    lo = line_offsets(t)
+    for i, (o, L) in enumerate(lo):
+        line = t[o:o + L - 1]
+        ed.append((o, L, ""))
+        ed.append((o, 0, line + "\n"))
+        ed.append((o, 0, "\n"))
+        if i + 1 < len(lo):
+            o2, L2 = lo[i + 1]
+            ed.append((o, L + L2, t[o2:o2 + L2] + t[o:o + L]))
+        ed.append((o + (L - 1) // 2, L - 1 - (L - 1) // 2, ""))
+        ed.append((o, len(t) - o, ""))
+        ed.append((o + L - 1, 0, " x"))
+        ed.append((o, 0, " "))
+        ed.append((o + L - 1, 0, " "))
+        ed.append((o + L - 1, 0, "\r"))
+        sp = line.find(" ")
+        if sp >= 0:
+            ed.append((o + sp, 1, "\t"))
+            ed.append((o + sp, 1, "  "))
+            ed.append((o + sp, 1, "\xa0"))
+        ed.append((o + L - 1, 0, "\0"))
+    ed.append((len(t) - 1, 1, ""))
+    ed.append((len(t), 0, "\n"))
+    ed.append((0, len(t), ""))
+    ed.append((0, len(t), "\n"))
+    if numeric:
+        for mt in re.finditer(r"-?[0-9]+", t):
+            v = mt.group(0)
+            n = int(v)
+            for rep in ("-0", "00", "0" + v.lstrip("-"), "+" + v.lstrip("-"), v + ".0", "", "-", "1234567890", "123456789", "-123456789", str(n + 1), str(n - 1), "x", "99999", "100000", "-99999", "-100000", "255", "256", "1000", "1001", "9999", "10000", "8", "9", "2", "-1"):
+                if rep != v:
+                    ed.append((mt.start(), len(v), rep))
+    if words:
+        for mt in re.finditer(r"[A-Za-z_][A-Za-z_.]*", t):
+            w = mt.group(0)
+            fl = chr(ord(w[0]) + 1) if w[0] not in "zZ_" else "a"
+            for rep in (w[:-1], w.upper(), w + "x", "", fl + w[1:], w + ".", w.replace(".", "_")):
+                if rep != w:
+                    ed.append((mt.start(), len(w), rep))
+    seen, res = set(), []
+    for e in ed:
+        if e not in seen:
+            seen.add(e)
+            res.append(e)
+    return res
+
+
+def build_load_corpus():
+    bases = [text_of(RICH), text_of(FULL)]
+    edits = []
+    for bi, t in enumerate(bases):
+        for off, ln, rep in load_edits(t, bi == 0, bi == 0):
+            new = t[:off] + rep + t[off + ln:]
+            ok, msg, st, fr = O.load_text(new)
+            d = -1
+            if ok:
+                m = O.Model()
+                m.load(new)
+                d = tix(m.dump())
+            edits.append((bi, off, ln, rep, ok, msg, d))
+    return bases, edits
+
+
 def camel(c):
     return "".join(p.capitalize() for p in c.split("_"))
 
@@ -536,6 +630,7 @@ def main():
                 {"id": "c5", "text": "with each of the 256 byte values put after or before the command name the model's refusal is given (bad character, empty word or empty command, unknown command)"},
             ],
             "notes": "P2 census107 2027-01-01: test extra::%s in dino8-kernel/tests/extra/fam_censusonehundredseven_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredseven.py (oracle: censusonehundredseven_oracle.py, a Python model of the drawing document with a copied-state undo journal, floor division and closed-form transforms); clauses c1 to c5 asserted; narrowed to the model command %s, remainder in open row %s" % (tname, r["cmd"], split_id)})
+    lbases, ledits = build_load_corpus()
     # ---- data header
     hd = ["// GENERATED by tools/xo/family_harness/gen_censusonehundredseven.py - do not edit; regenerate with the script.",
           "// Case tables of the census107 family. Every expected text, message and depth comes from tools/xo/family_harness/censusonehundredseven_oracle.py.",
@@ -554,6 +649,9 @@ def main():
                                                                                            s["undo"], s["redo"], s["pu"], s["pr"], "true" if s["rec"] else "false"))
             hd.append("        },")
         hd.append("    }},")
+    hd += ["};", "", "inline const std::vector<int> k_load_bases = {%s};" % ",".join(str(tix(b)) for b in lbases), "", "inline const std::vector<LoadEdit> k_load_edits = {"]
+    for bi, off, ln, rep, ok, msg, d in ledits:
+        hd.append("    {%d, %d, %d, %s, %d, %s, %s, %d}," % (bi, off, ln, cstr(rep.encode("latin-1")), len(rep), "true" if ok else "false", cstr(msg.encode()), d))
     hd += ["};", "", "inline const std::vector<ByteRow> k_byte_rows = {"]
     for rid, c, suf, pre in bytes_tab:
         hd.append('    {"%s", "%s", {%s}, {%s}},' % (rid, c, ",".join(map(str, suf)), ",".join(map(str, pre))))
@@ -573,6 +671,13 @@ def main():
         tc.append('  fam_censusonehundredseven::CheckBytes("%s");' % r["id"])
         tc.append("}")
         tc.append("")
+    open(os.path.join(ROOT, "dino8-kernel", "tests", "extra", "fam_censusonehundredseven_tests.cpp"), "w", newline="\n").write("\n".join(tc))
+    tc.append("D8_EXTRA_TEST(FamCensusOneHundredSevenLoadCorpus) {")
+    for r in ROWS:
+        tc.append("  // clause: %s c4" % r["id"])
+    tc.append("  fam_censusonehundredseven::CheckLoadCorpus();")
+    tc.append("}")
+    tc.append("")
     open(os.path.join(ROOT, "dino8-kernel", "tests", "extra", "fam_censusonehundredseven_tests.cpp"), "w", newline="\n").write("\n".join(tc))
     json.dump(out_rows, open(os.path.join(HERE, "censusonehundredseven_rows.json"), "w"), indent=1)
     tot = sum(v[1] for v in counts.values())

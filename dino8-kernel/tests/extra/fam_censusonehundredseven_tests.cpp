@@ -718,3 +718,62 @@ D8_EXTRA_TEST(FamCensusOneHundredSevenBlenderVertexGroupInvert) {
   // clause: D8-BLENDER-CENSUS-2556 c5
   fam_censusonehundredseven::CheckBytes("D8-BLENDER-CENSUS-2556");
 }
+
+D8_EXTRA_TEST(FamCensusOneHundredSevenLoadCorpus) {
+  // clause: D8-BLENDER-CENSUS-2564 c4
+  // clause: D8-BLENDER-CENSUS-2565 c4
+  // clause: D8-BLENDER-CENSUS-2570 c4
+  // clause: D8-BLENDER-CENSUS-2567 c4
+  // clause: D8-BLENDER-CENSUS-2569 c4
+  // clause: D8-BLENDER-CENSUS-2568 c4
+  // clause: D8-BLENDER-CENSUS-2566 c4
+  // clause: D8-BLENDER-CENSUS-2467 c4
+  // clause: D8-BLENDER-CENSUS-2476 c4
+  // clause: D8-BLENDER-CENSUS-2468 c4
+  // clause: D8-BLENDER-CENSUS-2475 c4
+  // clause: D8-BLENDER-CENSUS-2466 c4
+  // clause: D8-BLENDER-CENSUS-2470 c4
+  // clause: D8-BLENDER-CENSUS-2471 c4
+  // clause: D8-BLENDER-CENSUS-2461 c4
+  // clause: D8-BLENDER-CENSUS-2499 c4
+  // clause: D8-BLENDER-CENSUS-2474 c4
+  // clause: D8-BLENDER-CENSUS-2472 c4
+  // clause: D8-BLENDER-CENSUS-2473 c4
+  // clause: D8-BLENDER-CENSUS-2469 c4
+  // clause: D8-BLENDER-CENSUS-2441 c4
+  // clause: D8-BLENDER-CENSUS-2438 c4
+  // clause: D8-BLENDER-CENSUS-2459 c4
+  // clause: D8-BLENDER-CENSUS-2456 c4
+  // clause: D8-BLENDER-CENSUS-2458 c4
+  // clause: D8-BLENDER-CENSUS-2503 c4
+  // clause: D8-BLENDER-CENSUS-2446 c4
+  // clause: D8-BLENDER-CENSUS-2449 c4
+  // clause: D8-BLENDER-CENSUS-2450 c4
+  // clause: D8-BLENDER-CENSUS-2487 c4
+  // clause: D8-BLENDER-CENSUS-2530 c4
+  // clause: D8-BLENDER-CENSUS-2527 c4
+  // clause: D8-BLENDER-CENSUS-2531 c4
+  // clause: D8-BLENDER-CENSUS-2539 c4
+  // clause: D8-BLENDER-CENSUS-2488 c4
+  // clause: D8-BLENDER-CENSUS-2521 c4
+  // clause: D8-BLENDER-CENSUS-2520 c4
+  // clause: D8-BLENDER-CENSUS-2519 c4
+  // clause: D8-BLENDER-CENSUS-2523 c4
+  // clause: D8-BLENDER-CENSUS-2533 c4
+  // clause: D8-BLENDER-CENSUS-2541 c4
+  // clause: D8-BLENDER-CENSUS-2544 c4
+  // clause: D8-BLENDER-CENSUS-2542 c4
+  // clause: D8-BLENDER-CENSUS-2485 c4
+  // clause: D8-BLENDER-CENSUS-2481 c4
+  // clause: D8-BLENDER-CENSUS-2486 c4
+  // clause: D8-BLENDER-CENSUS-2482 c4
+  // clause: D8-BLENDER-CENSUS-2479 c4
+  // clause: D8-BLENDER-CENSUS-2483 c4
+  // clause: D8-BLENDER-CENSUS-2480 c4
+  // clause: D8-BLENDER-CENSUS-2484 c4
+  // clause: D8-BLENDER-CENSUS-2553 c4
+  // clause: D8-BLENDER-CENSUS-2551 c4
+  // clause: D8-BLENDER-CENSUS-2554 c4
+  // clause: D8-BLENDER-CENSUS-2556 c4
+  fam_censusonehundredseven::CheckLoadCorpus();
+}

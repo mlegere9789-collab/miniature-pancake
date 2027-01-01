@@ -74,7 +74,7 @@ inline bool InRange(long long v) { return v >= -kLimit && v <= kLimit; }
 inline bool ParseWhole(const std::string& t, long long& out) {
   size_t i = (!t.empty() && t[0] == '-') ? 1 : 0;
   const size_t n = t.size() - i;
-  if (i > t.size() || n < 1 || n > 9) return false;
+  if (n < 1 || n > 9) return false;
   for (size_t k = i; k < t.size(); ++k)
     if (t[k] < '0' || t[k] > '9') return false;
   if (t[i] == '0' && (n > 1 || i == 1)) return false;

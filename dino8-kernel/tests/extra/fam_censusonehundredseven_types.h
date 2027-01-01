@@ -28,6 +28,18 @@ struct DocRow {
   const char* row;
   std::vector<DocCase> cases;
 };
+// One edit of a saved text: replace len bytes at off of base text number base by repl (rlen bytes); whether the edited text loads, the message wanted, and the
+// index of the document text expected after an accepted load (-1 for a refused one).
+struct LoadEdit {
+  int base;
+  int off;
+  int len;
+  const char* repl;
+  int rlen;
+  bool ok;
+  const char* msg;
+  int dump;
+};
 // The answer wanted for each of the 256 byte values put after (suf) and before (pre) the command name: 0 bad character, 1 empty command, 2 empty word,
 // 3 unknown command.
 struct ByteRow {
