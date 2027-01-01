@@ -1,0 +1,79 @@
+{
+ "file": "dino8-kernel/src/gh_censusonehundredtwentyseven.cpp",
+ "note": "Claimed code: every function of gh_censusonehundredtwentyseven.cpp and its helpers (lines 8-423: the anonymous-namespace helpers Fin, In, Pos, the unit table kUnits and FindUnit, the Magnus constants and Saturation, Deg, Rad, Wrap360, the WGS84 constants and LocalRadii, and later Cross, Overlap and SegmentsTouch), gated with every mutant the tool generates (max-per-line 60, max 3000), in three line ranges that together cover the whole implementation, each at the branch tip.",
+ "tests_run": "all 15 tests of the family",
+ "groups": [
+  {
+   "gate": "parity/qc/w0_p2_census127_gate/g1.json",
+   "file": "dino8-kernel/src/gh_censusonehundredtwentyseven.cpp",
+   "lines": "8-143",
+   "what": "UnitNames, ConvertUnit, HumidityFromRh, DewPointFromRh, RhFromDewPoint, WindChillC, HeatIndexC, SunDayFacts and the helpers and tables they use",
+   "excluded": "nothing inside the listed lines",
+   "rows": [
+    "D8-GH-TTTOOLBX-6811",
+    "D8-GH-LADYBUG-5011",
+    "D8-GH-LADYBUG-5049",
+    "D8-GH-LADYBUG-5012",
+    "D8-GH-LADYBUG-5045",
+    "D8-GH-HERON-7610",
+    "D8-GH-HONEYBEE-5353",
+    "D8-GH-HONEYBEE-5354",
+    "D8-GH-HONEYBEE-5396",
+    "D8-GH-HONEYBEE-5305",
+    "D8-GH-VISARQ-8209",
+    "D8-GH-EDDY3D-5544",
+    "D8-GH-HONEYBEE-5330",
+    "D8-GH-WALLACEI-6302",
+    "D8-GH-LADYBUG-5008"
+   ]
+  },
+  {
+   "gate": "parity/qc/w0_p2_census127_gate/g2.json",
+   "file": "dino8-kernel/src/gh_censusonehundredtwentyseven.cpp",
+   "lines": "144-303",
+   "what": "MagneticToTrue, TrueToMagnetic, LocalToLonLat, LonLatToLocal, OccupantLoadOf, OutdoorAirModes, OutdoorAirFlow, MassLayer, LayerStack, WindowCentred, WindowBand and the segment helpers",
+   "excluded": "nothing inside the listed lines",
+   "rows": [
+    "D8-GH-TTTOOLBX-6811",
+    "D8-GH-LADYBUG-5011",
+    "D8-GH-LADYBUG-5049",
+    "D8-GH-LADYBUG-5012",
+    "D8-GH-LADYBUG-5045",
+    "D8-GH-HERON-7610",
+    "D8-GH-HONEYBEE-5353",
+    "D8-GH-HONEYBEE-5354",
+    "D8-GH-HONEYBEE-5396",
+    "D8-GH-HONEYBEE-5305",
+    "D8-GH-VISARQ-8209",
+    "D8-GH-EDDY3D-5544",
+    "D8-GH-HONEYBEE-5330",
+    "D8-GH-WALLACEI-6302",
+    "D8-GH-LADYBUG-5008"
+   ]
+  },
+  {
+   "gate": "parity/qc/w0_p2_census127_gate/g3.json",
+   "file": "dino8-kernel/src/gh_censusonehundredtwentyseven.cpp",
+   "lines": "304-423",
+   "what": "SpaceOf, DaylightFactors, SpatialDaylightAutonomy, ObjectiveWords, ObjectiveToMinimise, AggregateWords, AggregateGroups",
+   "excluded": "nothing inside the listed lines",
+   "rows": [
+    "D8-GH-TTTOOLBX-6811",
+    "D8-GH-LADYBUG-5011",
+    "D8-GH-LADYBUG-5049",
+    "D8-GH-LADYBUG-5012",
+    "D8-GH-LADYBUG-5045",
+    "D8-GH-HERON-7610",
+    "D8-GH-HONEYBEE-5353",
+    "D8-GH-HONEYBEE-5354",
+    "D8-GH-HONEYBEE-5396",
+    "D8-GH-HONEYBEE-5305",
+    "D8-GH-VISARQ-8209",
+    "D8-GH-EDDY3D-5544",
+    "D8-GH-HONEYBEE-5330",
+    "D8-GH-WALLACEI-6302",
+    "D8-GH-LADYBUG-5008"
+   ]
+  }
+ ]
+}

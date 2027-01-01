@@ -1,0 +1,18 @@
+[
+ {
+  "file": "dino8-kernel/src/gh_censusonehundredtwentyseven.cpp",
+  "line": 33,
+  "original": "{3, \"kgf/cm2\", 98066.5},",
+  "mutated": "{3, \"kgf/cm2\", 98066.5}, {3, \"bar\", 1e5},",
+  "status": "killed",
+  "round": "extra stress unit bar declared"
+ },
+ {
+  "file": "dino8-kernel/src/gh_censusonehundredtwentyseven.cpp",
+  "line": 29,
+  "original": "{0, \"mi\", 1609.344},",
+  "mutated": "{0, \"mi\", 1609.344}, {0, \"nmi\", 1852.0},",
+  "status": "killed",
+  "round": "extra length unit nmi declared"
+ }
+]

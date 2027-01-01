@@ -1,0 +1,119 @@
+[
+ {
+  "gate": "g1",
+  "file": "dino8-kernel/src/gh_censusonehundredtwentyseven.cpp",
+  "line": 39,
+  "operator": "return-default",
+  "mutation": "return <expr> -> return {}",
+  "label": "equivalent",
+  "reason": "returning {} for a pointer result is nullptr, the value the original returns"
+ },
+ {
+  "gate": "g1",
+  "file": "dino8-kernel/src/gh_censusonehundredtwentyseven.cpp",
+  "line": 53,
+  "operator": "unary-minus",
+  "mutation": "insert unary minus before 360.0",
+  "label": "equivalent",
+  "reason": "fmod(v, -360) equals fmod(v, 360): the remainder takes the sign of the dividend and ignores the sign of the divisor"
+ },
+ {
+  "gate": "g1",
+  "file": "dino8-kernel/src/gh_censusonehundredtwentyseven.cpp",
+  "line": 54,
+  "operator": "relational",
+  "mutation": "< -> <=",
+  "label": "outside the claim",
+  "reason": "for r == 0 the mutant adds 360 and the next line maps 360 back to 0, so the value is unchanged; the only observable difference is the sign of zero (a remainder of -0.0 from an input of -0.0 becomes +0.0), and no clause of the claim speaks about the sign of a zero bearing (the two zeros compare equal)"
+ },
+ {
+  "gate": "g1",
+  "file": "dino8-kernel/src/gh_censusonehundredtwentyseven.cpp",
+  "line": 138,
+  "operator": "literal-int",
+  "mutation": "1 -> 0",
+  "label": "equivalent",
+  "reason": "the state field is assigned on every path (states 0, 1 and 2) before the struct is copied out, so the value of the sentinel is never observable (the NaN sentinels next to it are observable and their deletion mutants are killed)"
+ },
+ {
+  "gate": "g1",
+  "file": "dino8-kernel/src/gh_censusonehundredtwentyseven.cpp",
+  "line": 138,
+  "operator": "unary-minus",
+  "mutation": "remove unary minus",
+  "label": "equivalent",
+  "reason": "the state field is assigned on every path (states 0, 1 and 2) before the struct is copied out, so the value of the sentinel is never observable (the NaN sentinels next to it are observable and their deletion mutants are killed)"
+ },
+ {
+  "gate": "g1",
+  "file": "dino8-kernel/src/gh_censusonehundredtwentyseven.cpp",
+  "line": 138,
+  "operator": "literal-int",
+  "mutation": "1 -> 2",
+  "label": "equivalent",
+  "reason": "the state field is assigned on every path (states 0, 1 and 2) before the struct is copied out, so the value of the sentinel is never observable (the NaN sentinels next to it are observable and their deletion mutants are killed)"
+ },
+ {
+  "gate": "g1",
+  "file": "dino8-kernel/src/gh_censusonehundredtwentyseven.cpp",
+  "line": 143,
+  "operator": "literal-float",
+  "mutation": "1.0 -> 2.0",
+  "label": "equivalent",
+  "reason": "the clamped value is only compared with >= 1 and <= -1 and used for the arc cosine strictly between them, so widening the clamp bound from 1 to 2 leaves all three outcomes unchanged"
+ },
+ {
+  "gate": "g1",
+  "file": "dino8-kernel/src/gh_censusonehundredtwentyseven.cpp",
+  "line": 143,
+  "operator": "literal-float",
+  "mutation": "1.0 -> 2.0",
+  "label": "equivalent",
+  "reason": "the clamped value is only compared with >= 1 and <= -1 and used for the arc cosine strictly between them, so widening the clamp bound from 1 to 2 leaves all three outcomes unchanged"
+ },
+ {
+  "gate": "g2",
+  "file": "dino8-kernel/src/gh_censusonehundredtwentyseven.cpp",
+  "line": 297,
+  "operator": "literal-int",
+  "mutation": "3 -> 2",
+  "label": "equivalent",
+  "reason": "for exactly two corners the shoelace sum is (A - B) + (B - A), which is exactly 0 in IEEE arithmetic, so the area check refuses the same input (fewer than two corners are still refused)"
+ },
+ {
+  "gate": "g2",
+  "file": "dino8-kernel/src/gh_censusonehundredtwentyseven.cpp",
+  "line": 301,
+  "operator": "loop-bound",
+  "mutation": "loop bound: last iteration dropped (i + 1 < n)",
+  "label": "equivalent",
+  "reason": "at i = n the inner loop starts at n + 2 and does not run and nothing else in the body reads p[i] (no out-of-range access); the iteration i = n - 1 starts the inner loop at n + 1 and does not run either"
+ },
+ {
+  "gate": "g2",
+  "file": "dino8-kernel/src/gh_censusonehundredtwentyseven.cpp",
+  "line": 301,
+  "operator": "relational",
+  "mutation": "< -> <=",
+  "label": "equivalent",
+  "reason": "at i = n the inner loop starts at n + 2 and does not run and nothing else in the body reads p[i] (no out-of-range access); the iteration i = n - 1 starts the inner loop at n + 1 and does not run either"
+ },
+ {
+  "gate": "g2",
+  "file": "dino8-kernel/src/gh_censusonehundredtwentyseven.cpp",
+  "line": 303,
+  "operator": "break-continue",
+  "mutation": "continue -> break",
+  "label": "equivalent",
+  "reason": "j == n - 1 is the last value of j, so break and continue end the inner loop the same way"
+ },
+ {
+  "gate": "g3",
+  "file": "dino8-kernel/src/gh_censusonehundredtwentyseven.cpp",
+  "line": 313,
+  "operator": "arith",
+  "mutation": "+= -> -=",
+  "label": "equivalent",
+  "reason": "twice is used only through its absolute value; negating every term negates the sum and fabs gives the same number"
+ }
+]
