@@ -63,7 +63,9 @@ if stale:
 out = {"note": "Survivors of the mutgate2 runs at the branch tip%s. Every survivor is either provably equivalent (proof given), outside what the rows claim (reason given), or an out-of-range loop bound that is undefined behaviour and was killed in a sanitizer run (AddressSanitizer, abort = kill). Nothing is excluded from the gated ranges; counts per label are taken from the gate files." % ((" (seed %s)" % a.seed) if a.seed else ""),
        "gate_groups": groups,
        "sanitizer_runs": [],
-       "equivalent": [], "outside_claim": []}
+       "equivalent": [], "outside_claim": [],
+       "not_pinned": [{"file": "dino8-kernel/include/dino8/kernel/model_settings_table.h", "line": 241,
+                       "text": "the 'expected a finite number' message of the real branch is not pinned and no row claims it: the isfinite check is a dead branch, because a text that reads as an infinite value (for example 1e999) is refused by the upper bound of every real setting anyway, with the 'outside the allowed range' message; the tests pin that such texts are refused and name the setting, not which of the two messages says so"}]}
 for key in sorted(by_key, key=lambda k: (k[0], k[1])):
     lab = by_key[key]
     entry = {"file": lab["file"], "line": lab["line"], "mutants": counts[key], "reason": lab["reason"]}
