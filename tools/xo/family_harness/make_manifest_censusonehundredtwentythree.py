@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Writes the presubmit manifest and the QC mutants record of the censusonehundredtwentythree family (measurement parameter rows) from censusonehundredtwentythree_rows.json and the mutation-gate JSONs.
+"""Writes the presubmit manifest and the QC mutants record of the censusonehundredtwentythree family (SketchUp workflow settings rows) from censusonehundredtwentythree_rows.json and the mutation-gate JSONs.
 
     python3 tools/xo/family_harness/make_manifest_censusonehundredtwentythree.py --gate normals=S/g/normals.json --gate rings=S/g/rings.json ...
         [--claims claims.json] [--justify TEXT ...] [--scope TEXT]
@@ -62,7 +62,7 @@ def row_gates(rid):
 
 
 manifest = {"batch_id": a.batch_id, "branch": a.branch,
-            "scope_note": "These credits cover 54 census rows of two programs (Archicad rows of the analysis, schedule, visualisation, zone, unit and property groups) whose text names an analysis, report or schedule output parameter (a report period or format word, an area or volume measure, a sampling count, a threshold, a unit or a render choice); each row is rewritten into a measurable clause set on a typed settings table of its own (declared kind, range and default, accepted and refused texts, save and reload, load counting, undo and redo) and pinned by tables from an independent Python model; none claims equality with the reference application and the part of each row that is left is an open remainder row.",
+            "scope_note": "These credits cover 59 SketchUp rows of the performance, pain-point, requirement and interface groups whose text names one typed parameter, limit, default or switch (a count, a frame rate, a tolerance, a length, a word list or a switch); each row is rewritten into a measurable clause set on a typed settings table of its own (declared kind, range and default, accepted and refused texts, save and reload, load counting, undo and redo) and pinned by tables from an independent Python model; none claims equality with the reference application and the part of each row that is left is an open remainder row.",
             "claim_map": claims, "rows": []}
 lines = []
 for r in rows:

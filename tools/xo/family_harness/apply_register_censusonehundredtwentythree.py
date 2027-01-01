@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Apply censusonehundredtwentythree_rows.json (made by gen_censusonehundredtwentythree.py) to the Register: narrowed statement, acceptance (real registered test id, corpus, tolerance object) and one
-'P2 census123' notes line on each parent row, plus one open remainder row D8-<PROGRAM>-SPLITB-04nn per narrowed row in parity/register/<program>/SPLIT.jsonl.
+'P2 census123' notes line on each parent row, plus one open remainder row D8-<PROGRAM>-SPLITB-46nn per narrowed row in parity/register/<program>/SPLIT.jsonl.
 Every other line stays byte for byte. Run from the repository root, then parity/tools/normalize_register.py and validate_register.py --strict."""
 import glob
 import json
