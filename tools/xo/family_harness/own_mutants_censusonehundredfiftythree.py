@@ -36,7 +36,7 @@ GUARDS = [("ArgbOf", "v < 0 || v > kMaxColor", "v < 0", "upper colour bound remo
           ("Whole", "!std::isfinite(v) || ", "", "finite test removed from a whole number"),
           ("RoundInt", "std::fabs(in[0]) > 9007199254740991.0", "false", "size guard of the rounding removed"),
           ("RoundInt", "9007199254740991.0", "9007199254740992.0", "size limit moved by one"),
-          ("Show", "back == v", "true", "shortest-digits round trip test removed"),
+          ("Show", "std::strtod(b, nullptr) == v", "true", "shortest-digits round trip test removed"),
           ("Show", "%.15g", "%.10g", "fifteen digits cut to ten"),
           ("Mesh", "10000", "10001", "vertex count limit moved by one"),
           ("Mesh", "20000", "20001", "triangle count limit moved by one"),
@@ -53,7 +53,7 @@ GUARDS = [("ArgbOf", "v < 0 || v > kMaxColor", "v < 0", "upper colour bound remo
 
 
 def run(cmd, **kw):
-    return subprocess.run(cmd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, universal_newlines=True, **kw)
+    return subprocess.run(cmd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, universal_newlines=True, errors="replace", **kw)
 
 
 def main():

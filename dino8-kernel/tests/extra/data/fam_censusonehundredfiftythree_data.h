@@ -726,6 +726,9 @@ inline const std::vector<Case> k_almostequal = {
     {"tolerance -1", "c3", {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, -1.0}, "the tolerance must be a finite number of 0 or more, got -1", {}, 0.0},
     {"tolerance inf", "c3", {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, std::numeric_limits<double>::infinity()}, "the tolerance must be a finite number of 0 or more, got inf", {}, 0.0},
     {"tolerance nan", "c3", {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, std::numeric_limits<double>::quiet_NaN()}, "the tolerance must be a finite number of 0 or more, got nan", {}, 0.0},
+    {"tolerance -1.23456789012", "c3", {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, -1.23456789012}, "the tolerance must be a finite number of 0 or more, got -1.23456789012", {}, 0.0},
+    {"tolerance -0.7654321098765", "c3", {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, -0.7654321098765}, "the tolerance must be a finite number of 0 or more, got -0.7654321098765", {}, 0.0},
+    {"tolerance -0.30000000000000004", "c3", {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, -0.30000000000000004}, "the tolerance must be a finite number of 0 or more, got -0.30000000000000004", {}, 0.0},
 };
 
 inline const std::vector<Case> k_roundint = {

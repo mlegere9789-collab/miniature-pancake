@@ -4,6 +4,7 @@
 #include <cstddef>
 #include <cstdint>
 #include <cstdio>
+#include <cstdlib>
 #include <map>
 #include <utility>
 
@@ -15,8 +16,7 @@ const double kMaxColor = 4294967295.0;
 std::string Show(double v) {
   char b[64];
   std::snprintf(b, sizeof b, "%.15g", v);
-  double back = 0;
-  if (std::sscanf(b, "%lf", &back) == 1 && back == v) return b;
+  if (std::strtod(b, nullptr) == v) return b;
   std::snprintf(b, sizeof b, "%.17g", v);
   return b;
 }

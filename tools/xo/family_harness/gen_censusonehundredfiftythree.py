@@ -684,7 +684,7 @@ for n in (0, 6, 8):
     r.add("c3", "%d numbers" % n, [1.0] * n, err=cnt_msg("two points and a tolerance", 7, n))
 r.add("c3", "infinite in the first point", [INF, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0], err=fin_msg("a point", INF))
 r.add("c3", "not a number in the second point", [0.0, 0.0, 0.0, 0.0, NAN, 0.0, 1.0], err=fin_msg("a point", NAN))
-for v in (-1e-12, -1.0, INF, NAN):
+for v in (-1e-12, -1.0, INF, NAN, -1.23456789012, -0.7654321098765, -0.1 - 0.2):
     r.add("c3", "tolerance %s" % show(v), [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, v], err="the tolerance must be a finite number of 0 or more, got %s" % show(v))
 ROWS.append(r)
 

@@ -15,7 +15,7 @@ SRC = "dino8-kernel/src/calc_censusonehundredfiftythree.cpp"
 
 
 def run(cmd, **kw):
-    return subprocess.run(cmd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, universal_newlines=True, **kw)
+    return subprocess.run(cmd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, universal_newlines=True, errors="replace", **kw)
 
 
 def main():
