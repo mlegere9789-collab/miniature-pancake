@@ -1,57 +1,7 @@
 {
  "tool": "mutgate2 2.0",
  "tests": [
-  "extra::FamCensusOneHundredSixAreavolumeComputeEnabled",
-  "extra::FamCensusOneHundredSixWallJoinStyleMiter",
-  "extra::FamCensusOneHundredSixWallJoinStyleButt",
-  "extra::FamCensusOneHundredSixWallJoinStyleSquareOff",
-  "extra::FamCensusOneHundredSixWallInsertWrapping",
-  "extra::FamCensusOneHundredSixRoofRafterCut",
-  "extra::FamCensusOneHundredSixFloorSpanAngleDeg",
-  "extra::FamCensusOneHundredSixRailingRailJoin",
-  "extra::FamCensusOneHundredSixCurtainwallCrossSection",
-  "extra::FamCensusOneHundredSixRebarCoverMm",
-  "extra::FamCensusOneHundredSixRebarSetDisplay",
-  "extra::FamCensusOneHundredSixSteelShortenMm",
-  "extra::FamCensusOneHundredSixFramingSymbolicDisplay",
-  "extra::FamCensusOneHundredSixSpaceDefaultBuildingType",
-  "extra::FamCensusOneHundredSixDimensionAutoWallReferenceCentre",
-  "extra::FamCensusOneHundredSixDimensionAutoWallReferenceCoreFaces",
-  "extra::FamCensusOneHundredSixLineweightPenWidthMm",
-  "extra::FamCensusOneHundredSixTextWidthFactor",
-  "extra::FamCensusOneHundredSixEnergyModelDisplay",
-  "extra::FamCensusOneHundredSixDividedsurfaceNodesVisible",
-  "extra::FamCensusOneHundredSixTopoContourIntervalM",
-  "extra::FamCensusOneHundredSixDisplayModelTransparency",
-  "extra::FamCensusOneHundredSixShadowsCastEnabled",
-  "extra::FamCensusOneHundredSixGuidegridSpacingMm",
-  "extra::FamCensusOneHundredSixUiStatusBarVisible",
-  "extra::FamCensusOneHundredSixSaveMaxBackups",
-  "extra::FamCensusOneHundredSixGeneralUserName",
-  "extra::FamCensusOneHundredSixUiTheme",
-  "extra::FamCensusOneHundredSixGraphicsSmoothLines",
-  "extra::FamCensusOneHundredSixSpellingDictionary",
-  "extra::FamCensusOneHundredSixWheelOpacityPercent",
-  "extra::FamCensusOneHundredSixViewcubePosition",
-  "extra::FamCensusOneHundredSixMacrosSecurity",
-  "extra::FamCensusOneHundredSixDblclickFamilyAction",
-  "extra::FamCensusOneHundredSixSpellingCheckTextNotes",
-  "extra::FamCensusOneHundredSixTextnoteAlignment",
-  "extra::FamCensusOneHundredSixExportDgnUnits",
-  "extra::FamCensusOneHundredSixExportImagePixelSize",
-  "extra::FamCensusOneHundredSixExportNwcElementProperties",
-  "extra::FamCensusOneHundredSixExportFbxIncludeTextures",
-  "extra::FamCensusOneHundredSixExportSatToleranceMm",
-  "extra::FamCensusOneHundredSixSyncComment",
-  "extra::FamCensusOneHundredSixRelinquishStandardWorksets",
-  "extra::FamCensusOneHundredSixOpenDetachMode",
-  "extra::FamCensusOneHundredSixOpenWorksetChoice",
-  "extra::FamCensusOneHundredSixTempdimOpeningReference",
-  "extra::FamCensusOneHundredSixStartviewName",
-  "extra::FamCensusOneHundredSixAnalysisDisplayStyle",
-  "extra::FamCensusOneHundredSixOverrideTransparencyPercent",
-  "extra::FamCensusOneHundredSixAssemblyNameFormat",
-  "extra::FamCensusOneHundredSixCoordinationMonitorOffsetMm"
+  "FamCensusOneHundredSix"
  ],
  "control": null,
  "lines": [
@@ -60,520 +10,70 @@
  "files": [
   "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h"
  ],
- "commit": "e95bdbdc05d26723a61043c012f49ab57921dd51",
- "seed": "20641",
+ "commit": "e0e4f323f0f08ba4f7f3077d47a1ec20bc10774e",
+ "seed": "20771",
  "executed_line_count": 70,
  "candidate_mutants": 81,
  "baseline": {
-  "extra::FamCensusOneHundredSixAreavolumeComputeEnabled": {
-   "seconds": 0.09,
-   "checks_ok": 1905,
+  "FamCensusOneHundredSix": {
+   "seconds": 0.53,
+   "checks_ok": 122803,
    "status": "survived",
    "first_fail": null,
    "matched_tests": [
-    "extra::FamCensusOneHundredSixAreavolumeComputeEnabled"
-   ],
-   "ok_hash": "4cf793d35ceed425"
-  },
-  "extra::FamCensusOneHundredSixWallJoinStyleMiter": {
-   "seconds": 0.14,
-   "checks_ok": 2482,
-   "status": "survived",
-   "first_fail": null,
-   "matched_tests": [
-    "extra::FamCensusOneHundredSixWallJoinStyleMiter"
-   ],
-   "ok_hash": "1069af8211bf96e4"
-  },
-  "extra::FamCensusOneHundredSixWallJoinStyleButt": {
-   "seconds": 0.09,
-   "checks_ok": 2482,
-   "status": "survived",
-   "first_fail": null,
-   "matched_tests": [
-    "extra::FamCensusOneHundredSixWallJoinStyleButt"
-   ],
-   "ok_hash": "347af60e0c038ec9"
-  },
-  "extra::FamCensusOneHundredSixWallJoinStyleSquareOff": {
-   "seconds": 0.09,
-   "checks_ok": 2482,
-   "status": "survived",
-   "first_fail": null,
-   "matched_tests": [
-    "extra::FamCensusOneHundredSixWallJoinStyleSquareOff"
-   ],
-   "ok_hash": "ab4128fb7155fd8c"
-  },
-  "extra::FamCensusOneHundredSixWallInsertWrapping": {
-   "seconds": 0.09,
-   "checks_ok": 2536,
-   "status": "survived",
-   "first_fail": null,
-   "matched_tests": [
-    "extra::FamCensusOneHundredSixWallInsertWrapping"
-   ],
-   "ok_hash": "14fad5b92d1266c0"
-  },
-  "extra::FamCensusOneHundredSixRoofRafterCut": {
-   "seconds": 0.07,
-   "checks_ok": 2478,
-   "status": "survived",
-   "first_fail": null,
-   "matched_tests": [
-    "extra::FamCensusOneHundredSixRoofRafterCut"
-   ],
-   "ok_hash": "ce43e3203801b273"
-  },
-  "extra::FamCensusOneHundredSixFloorSpanAngleDeg": {
-   "seconds": 0.12,
-   "checks_ok": 3077,
-   "status": "survived",
-   "first_fail": null,
-   "matched_tests": [
-    "extra::FamCensusOneHundredSixFloorSpanAngleDeg"
-   ],
-   "ok_hash": "18db4fc7ccc8557e"
-  },
-  "extra::FamCensusOneHundredSixRailingRailJoin": {
-   "seconds": 0.12,
-   "checks_ok": 2420,
-   "status": "survived",
-   "first_fail": null,
-   "matched_tests": [
-    "extra::FamCensusOneHundredSixRailingRailJoin"
-   ],
-   "ok_hash": "80e0c9f93b07b939"
-  },
-  "extra::FamCensusOneHundredSixCurtainwallCrossSection": {
-   "seconds": 0.1,
-   "checks_ok": 2420,
-   "status": "survived",
-   "first_fail": null,
-   "matched_tests": [
-    "extra::FamCensusOneHundredSixCurtainwallCrossSection"
-   ],
-   "ok_hash": "e726bfe49112f2de"
-  },
-  "extra::FamCensusOneHundredSixRebarCoverMm": {
-   "seconds": 0.09,
-   "checks_ok": 2441,
-   "status": "survived",
-   "first_fail": null,
-   "matched_tests": [
-    "extra::FamCensusOneHundredSixRebarCoverMm"
-   ],
-   "ok_hash": "5a35c8b80095e08c"
-  },
-  "extra::FamCensusOneHundredSixRebarSetDisplay": {
-   "seconds": 0.1,
-   "checks_ok": 2594,
-   "status": "survived",
-   "first_fail": null,
-   "matched_tests": [
-    "extra::FamCensusOneHundredSixRebarSetDisplay"
-   ],
-   "ok_hash": "183d21031713d200"
-  },
-  "extra::FamCensusOneHundredSixSteelShortenMm": {
-   "seconds": 0.11,
-   "checks_ok": 3147,
-   "status": "survived",
-   "first_fail": null,
-   "matched_tests": [
-    "extra::FamCensusOneHundredSixSteelShortenMm"
-   ],
-   "ok_hash": "c573f37b80f6c16a"
-  },
-  "extra::FamCensusOneHundredSixFramingSymbolicDisplay": {
-   "seconds": 0.12,
-   "checks_ok": 2420,
-   "status": "survived",
-   "first_fail": null,
-   "matched_tests": [
-    "extra::FamCensusOneHundredSixFramingSymbolicDisplay"
-   ],
-   "ok_hash": "160d1b5f0fb5c7b1"
-  },
-  "extra::FamCensusOneHundredSixSpaceDefaultBuildingType": {
-   "seconds": 0.09,
-   "checks_ok": 1929,
-   "status": "survived",
-   "first_fail": null,
-   "matched_tests": [
-    "extra::FamCensusOneHundredSixSpaceDefaultBuildingType"
-   ],
-   "ok_hash": "d296bcee4d218c90"
-  },
-  "extra::FamCensusOneHundredSixDimensionAutoWallReferenceCentre": {
-   "seconds": 0.09,
-   "checks_ok": 2540,
-   "status": "survived",
-   "first_fail": null,
-   "matched_tests": [
-    "extra::FamCensusOneHundredSixDimensionAutoWallReferenceCentre"
-   ],
-   "ok_hash": "685f502ed0432422"
-  },
-  "extra::FamCensusOneHundredSixDimensionAutoWallReferenceCoreFaces": {
-   "seconds": 0.13,
-   "checks_ok": 2540,
-   "status": "survived",
-   "first_fail": null,
-   "matched_tests": [
-    "extra::FamCensusOneHundredSixDimensionAutoWallReferenceCoreFaces"
-   ],
-   "ok_hash": "fa3424176ef24bdd"
-  },
-  "extra::FamCensusOneHundredSixLineweightPenWidthMm": {
-   "seconds": 0.09,
-   "checks_ok": 3175,
-   "status": "survived",
-   "first_fail": null,
-   "matched_tests": [
-    "extra::FamCensusOneHundredSixLineweightPenWidthMm"
-   ],
-   "ok_hash": "023aa46b4bd1a756"
-  },
-  "extra::FamCensusOneHundredSixTextWidthFactor": {
-   "seconds": 0.11,
-   "checks_ok": 3178,
-   "status": "survived",
-   "first_fail": null,
-   "matched_tests": [
-    "extra::FamCensusOneHundredSixTextWidthFactor"
-   ],
-   "ok_hash": "6a350d4226f317dc"
-  },
-  "extra::FamCensusOneHundredSixEnergyModelDisplay": {
-   "seconds": 0.09,
-   "checks_ok": 2467,
-   "status": "survived",
-   "first_fail": null,
-   "matched_tests": [
-    "extra::FamCensusOneHundredSixEnergyModelDisplay"
-   ],
-   "ok_hash": "dda4b0c1b32679be"
-  },
-  "extra::FamCensusOneHundredSixDividedsurfaceNodesVisible": {
-   "seconds": 0.09,
-   "checks_ok": 1905,
-   "status": "survived",
-   "first_fail": null,
-   "matched_tests": [
-    "extra::FamCensusOneHundredSixDividedsurfaceNodesVisible"
-   ],
-   "ok_hash": "3a3723d5dff265b3"
-  },
-  "extra::FamCensusOneHundredSixTopoContourIntervalM": {
-   "seconds": 0.1,
-   "checks_ok": 3133,
-   "status": "survived",
-   "first_fail": null,
-   "matched_tests": [
-    "extra::FamCensusOneHundredSixTopoContourIntervalM"
-   ],
-   "ok_hash": "6b5c3af495596889"
-  },
-  "extra::FamCensusOneHundredSixDisplayModelTransparency": {
-   "seconds": 0.13,
-   "checks_ok": 2441,
-   "status": "survived",
-   "first_fail": null,
-   "matched_tests": [
-    "extra::FamCensusOneHundredSixDisplayModelTransparency"
-   ],
-   "ok_hash": "ec570ee2f188276f"
-  },
-  "extra::FamCensusOneHundredSixShadowsCastEnabled": {
-   "seconds": 0.1,
-   "checks_ok": 1905,
-   "status": "survived",
-   "first_fail": null,
-   "matched_tests": [
-    "extra::FamCensusOneHundredSixShadowsCastEnabled"
-   ],
-   "ok_hash": "2eeb1a28d673dfb0"
-  },
-  "extra::FamCensusOneHundredSixGuidegridSpacingMm": {
-   "seconds": 0.1,
-   "checks_ok": 2443,
-   "status": "survived",
-   "first_fail": null,
-   "matched_tests": [
-    "extra::FamCensusOneHundredSixGuidegridSpacingMm"
-   ],
-   "ok_hash": "a9f8fa029d086968"
-  },
-  "extra::FamCensusOneHundredSixUiStatusBarVisible": {
-   "seconds": 0.1,
-   "checks_ok": 1905,
-   "status": "survived",
-   "first_fail": null,
-   "matched_tests": [
-    "extra::FamCensusOneHundredSixUiStatusBarVisible"
-   ],
-   "ok_hash": "9fe3ef16a882de85"
-  },
-  "extra::FamCensusOneHundredSixSaveMaxBackups": {
-   "seconds": 0.07,
-   "checks_ok": 2441,
-   "status": "survived",
-   "first_fail": null,
-   "matched_tests": [
-    "extra::FamCensusOneHundredSixSaveMaxBackups"
-   ],
-   "ok_hash": "73ff903508fda735"
-  },
-  "extra::FamCensusOneHundredSixGeneralUserName": {
-   "seconds": 0.06,
-   "checks_ok": 1929,
-   "status": "survived",
-   "first_fail": null,
-   "matched_tests": [
-    "extra::FamCensusOneHundredSixGeneralUserName"
-   ],
-   "ok_hash": "fc54fe50d2b07b21"
-  },
-  "extra::FamCensusOneHundredSixUiTheme": {
-   "seconds": 0.09,
-   "checks_ok": 2478,
-   "status": "survived",
-   "first_fail": null,
-   "matched_tests": [
-    "extra::FamCensusOneHundredSixUiTheme"
-   ],
-   "ok_hash": "779cf4f914674437"
-  },
-  "extra::FamCensusOneHundredSixGraphicsSmoothLines": {
-   "seconds": 0.12,
-   "checks_ok": 1905,
-   "status": "survived",
-   "first_fail": null,
-   "matched_tests": [
-    "extra::FamCensusOneHundredSixGraphicsSmoothLines"
-   ],
-   "ok_hash": "e8eb40c7480b05fc"
-  },
-  "extra::FamCensusOneHundredSixSpellingDictionary": {
-   "seconds": 0.09,
-   "checks_ok": 1929,
-   "status": "survived",
-   "first_fail": null,
-   "matched_tests": [
-    "extra::FamCensusOneHundredSixSpellingDictionary"
-   ],
-   "ok_hash": "d9e6ef59101920a6"
-  },
-  "extra::FamCensusOneHundredSixWheelOpacityPercent": {
-   "seconds": 0.1,
-   "checks_ok": 2441,
-   "status": "survived",
-   "first_fail": null,
-   "matched_tests": [
+    "extra::FamCensusOneHundredSixAnalysisDisplayStyle",
+    "extra::FamCensusOneHundredSixAreavolumeComputeEnabled",
+    "extra::FamCensusOneHundredSixAssemblyNameFormat",
+    "extra::FamCensusOneHundredSixCoordinationMonitorOffsetMm",
+    "extra::FamCensusOneHundredSixCurtainwallCrossSection",
+    "extra::FamCensusOneHundredSixDblclickFamilyAction",
+    "extra::FamCensusOneHundredSixDimensionAutoWallReferenceCentre",
+    "extra::FamCensusOneHundredSixDimensionAutoWallReferenceCoreFaces",
+    "extra::FamCensusOneHundredSixDisplayModelTransparency",
+    "extra::FamCensusOneHundredSixDividedsurfaceNodesVisible",
+    "extra::FamCensusOneHundredSixEnergyModelDisplay",
+    "extra::FamCensusOneHundredSixExportDgnUnits",
+    "extra::FamCensusOneHundredSixExportFbxIncludeTextures",
+    "extra::FamCensusOneHundredSixExportImagePixelSize",
+    "extra::FamCensusOneHundredSixExportNwcElementProperties",
+    "extra::FamCensusOneHundredSixExportSatToleranceMm",
+    "extra::FamCensusOneHundredSixFloorSpanAngleDeg",
+    "extra::FamCensusOneHundredSixFramingSymbolicDisplay",
+    "extra::FamCensusOneHundredSixGeneralUserName",
+    "extra::FamCensusOneHundredSixGraphicsSmoothLines",
+    "extra::FamCensusOneHundredSixGuidegridSpacingMm",
+    "extra::FamCensusOneHundredSixLineweightPenWidthMm",
+    "extra::FamCensusOneHundredSixMacrosSecurity",
+    "extra::FamCensusOneHundredSixOpenDetachMode",
+    "extra::FamCensusOneHundredSixOpenWorksetChoice",
+    "extra::FamCensusOneHundredSixOverrideTransparencyPercent",
+    "extra::FamCensusOneHundredSixRailingRailJoin",
+    "extra::FamCensusOneHundredSixRebarCoverMm",
+    "extra::FamCensusOneHundredSixRebarSetDisplay",
+    "extra::FamCensusOneHundredSixRelinquishStandardWorksets",
+    "extra::FamCensusOneHundredSixRoofRafterCut",
+    "extra::FamCensusOneHundredSixSaveMaxBackups",
+    "extra::FamCensusOneHundredSixShadowsCastEnabled",
+    "extra::FamCensusOneHundredSixSpaceDefaultBuildingType",
+    "extra::FamCensusOneHundredSixSpellingCheckTextNotes",
+    "extra::FamCensusOneHundredSixSpellingDictionary",
+    "extra::FamCensusOneHundredSixStartviewName",
+    "extra::FamCensusOneHundredSixSteelShortenMm",
+    "extra::FamCensusOneHundredSixSyncComment",
+    "extra::FamCensusOneHundredSixTempdimOpeningReference",
+    "extra::FamCensusOneHundredSixTextWidthFactor",
+    "extra::FamCensusOneHundredSixTextnoteAlignment",
+    "extra::FamCensusOneHundredSixTopoContourIntervalM",
+    "extra::FamCensusOneHundredSixUiStatusBarVisible",
+    "extra::FamCensusOneHundredSixUiTheme",
+    "extra::FamCensusOneHundredSixViewcubePosition",
+    "extra::FamCensusOneHundredSixWallInsertWrapping",
+    "extra::FamCensusOneHundredSixWallJoinStyleButt",
+    "extra::FamCensusOneHundredSixWallJoinStyleMiter",
+    "extra::FamCensusOneHundredSixWallJoinStyleSquareOff",
     "extra::FamCensusOneHundredSixWheelOpacityPercent"
    ],
-   "ok_hash": "d44de401f1d778bb"
-  },
-  "extra::FamCensusOneHundredSixViewcubePosition": {
-   "seconds": 0.1,
-   "checks_ok": 2536,
-   "status": "survived",
-   "first_fail": null,
-   "matched_tests": [
-    "extra::FamCensusOneHundredSixViewcubePosition"
-   ],
-   "ok_hash": "3ef17f977935e939"
-  },
-  "extra::FamCensusOneHundredSixMacrosSecurity": {
-   "seconds": 0.1,
-   "checks_ok": 2478,
-   "status": "survived",
-   "first_fail": null,
-   "matched_tests": [
-    "extra::FamCensusOneHundredSixMacrosSecurity"
-   ],
-   "ok_hash": "a820e965340cc500"
-  },
-  "extra::FamCensusOneHundredSixDblclickFamilyAction": {
-   "seconds": 0.1,
-   "checks_ok": 2478,
-   "status": "survived",
-   "first_fail": null,
-   "matched_tests": [
-    "extra::FamCensusOneHundredSixDblclickFamilyAction"
-   ],
-   "ok_hash": "8884d462e6e3cfcc"
-  },
-  "extra::FamCensusOneHundredSixSpellingCheckTextNotes": {
-   "seconds": 0.09,
-   "checks_ok": 1905,
-   "status": "survived",
-   "first_fail": null,
-   "matched_tests": [
-    "extra::FamCensusOneHundredSixSpellingCheckTextNotes"
-   ],
-   "ok_hash": "aeafea0116fbee1e"
-  },
-  "extra::FamCensusOneHundredSixTextnoteAlignment": {
-   "seconds": 0.06,
-   "checks_ok": 2478,
-   "status": "survived",
-   "first_fail": null,
-   "matched_tests": [
-    "extra::FamCensusOneHundredSixTextnoteAlignment"
-   ],
-   "ok_hash": "515b6caf4e743695"
-  },
-  "extra::FamCensusOneHundredSixExportDgnUnits": {
-   "seconds": 0.08,
-   "checks_ok": 2525,
-   "status": "survived",
-   "first_fail": null,
-   "matched_tests": [
-    "extra::FamCensusOneHundredSixExportDgnUnits"
-   ],
-   "ok_hash": "dd3cf7bbf22d88fb"
-  },
-  "extra::FamCensusOneHundredSixExportImagePixelSize": {
-   "seconds": 0.07,
-   "checks_ok": 2443,
-   "status": "survived",
-   "first_fail": null,
-   "matched_tests": [
-    "extra::FamCensusOneHundredSixExportImagePixelSize"
-   ],
-   "ok_hash": "ceccccf5847f49d7"
-  },
-  "extra::FamCensusOneHundredSixExportNwcElementProperties": {
-   "seconds": 0.07,
-   "checks_ok": 1905,
-   "status": "survived",
-   "first_fail": null,
-   "matched_tests": [
-    "extra::FamCensusOneHundredSixExportNwcElementProperties"
-   ],
-   "ok_hash": "c197126d1ba992e1"
-  },
-  "extra::FamCensusOneHundredSixExportFbxIncludeTextures": {
-   "seconds": 0.07,
-   "checks_ok": 1905,
-   "status": "survived",
-   "first_fail": null,
-   "matched_tests": [
-    "extra::FamCensusOneHundredSixExportFbxIncludeTextures"
-   ],
-   "ok_hash": "5decd3c326697077"
-  },
-  "extra::FamCensusOneHundredSixExportSatToleranceMm": {
-   "seconds": 0.13,
-   "checks_ok": 3175,
-   "status": "survived",
-   "first_fail": null,
-   "matched_tests": [
-    "extra::FamCensusOneHundredSixExportSatToleranceMm"
-   ],
-   "ok_hash": "86408799f827bf0c"
-  },
-  "extra::FamCensusOneHundredSixSyncComment": {
-   "seconds": 0.1,
-   "checks_ok": 1914,
-   "status": "survived",
-   "first_fail": null,
-   "matched_tests": [
-    "extra::FamCensusOneHundredSixSyncComment"
-   ],
-   "ok_hash": "13012a3a1149c8d7"
-  },
-  "extra::FamCensusOneHundredSixRelinquishStandardWorksets": {
-   "seconds": 0.1,
-   "checks_ok": 1905,
-   "status": "survived",
-   "first_fail": null,
-   "matched_tests": [
-    "extra::FamCensusOneHundredSixRelinquishStandardWorksets"
-   ],
-   "ok_hash": "a42b5824245411a2"
-  },
-  "extra::FamCensusOneHundredSixOpenDetachMode": {
-   "seconds": 0.11,
-   "checks_ok": 2478,
-   "status": "survived",
-   "first_fail": null,
-   "matched_tests": [
-    "extra::FamCensusOneHundredSixOpenDetachMode"
-   ],
-   "ok_hash": "07103f8128883454"
-  },
-  "extra::FamCensusOneHundredSixOpenWorksetChoice": {
-   "seconds": 0.1,
-   "checks_ok": 2478,
-   "status": "survived",
-   "first_fail": null,
-   "matched_tests": [
-    "extra::FamCensusOneHundredSixOpenWorksetChoice"
-   ],
-   "ok_hash": "4c11ccaf0196160c"
-  },
-  "extra::FamCensusOneHundredSixTempdimOpeningReference": {
-   "seconds": 0.1,
-   "checks_ok": 2420,
-   "status": "survived",
-   "first_fail": null,
-   "matched_tests": [
-    "extra::FamCensusOneHundredSixTempdimOpeningReference"
-   ],
-   "ok_hash": "263e5521c86033e1"
-  },
-  "extra::FamCensusOneHundredSixStartviewName": {
-   "seconds": 0.07,
-   "checks_ok": 1929,
-   "status": "survived",
-   "first_fail": null,
-   "matched_tests": [
-    "extra::FamCensusOneHundredSixStartviewName"
-   ],
-   "ok_hash": "eab1de3e97f33017"
-  },
-  "extra::FamCensusOneHundredSixAnalysisDisplayStyle": {
-   "seconds": 0.1,
-   "checks_ok": 2478,
-   "status": "survived",
-   "first_fail": null,
-   "matched_tests": [
-    "extra::FamCensusOneHundredSixAnalysisDisplayStyle"
-   ],
-   "ok_hash": "ba87068b03910cd7"
-  },
-  "extra::FamCensusOneHundredSixOverrideTransparencyPercent": {
-   "seconds": 0.09,
-   "checks_ok": 2441,
-   "status": "survived",
-   "first_fail": null,
-   "matched_tests": [
-    "extra::FamCensusOneHundredSixOverrideTransparencyPercent"
-   ],
-   "ok_hash": "29980c5bc8a2c68b"
-  },
-  "extra::FamCensusOneHundredSixAssemblyNameFormat": {
-   "seconds": 0.09,
-   "checks_ok": 1929,
-   "status": "survived",
-   "first_fail": null,
-   "matched_tests": [
-    "extra::FamCensusOneHundredSixAssemblyNameFormat"
-   ],
-   "ok_hash": "4084a6ee91664a3b"
-  },
-  "extra::FamCensusOneHundredSixCoordinationMonitorOffsetMm": {
-   "seconds": 0.1,
-   "checks_ok": 3147,
-   "status": "survived",
-   "first_fail": null,
-   "matched_tests": [
-    "extra::FamCensusOneHundredSixCoordinationMonitorOffsetMm"
-   ],
-   "ok_hash": "461280ced5d125fb"
+   "ok_hash": "5a86f25351001f07"
   }
  },
  "mutants_tried": 81,
@@ -614,31 +114,7 @@
    "desc": "return <expr> -> return {}",
    "tag": "crash",
    "first_failing_check": "terminated by signal 11",
-   "killed_by": "extra::FamCensusOneHundredSixAreavolumeComputeEnabled"
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
-   "line": 87,
-   "function": "dino8::kernel::commandoptionsonehundredsix::FindSpec(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
-   "original": "    if (s.key == key) return &s;",
-   "mutated": "    if (s.key == key) return {};",
-   "operator": "return-default",
-   "desc": "return <expr> -> return {}",
-   "tag": "check",
-   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0027 [areavolume.compute_enabled] the setting is declared",
-   "killed_by": "extra::FamCensusOneHundredSixAreavolumeComputeEnabled"
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
-   "line": 87,
-   "function": "dino8::kernel::commandoptionsonehundredsix::FindSpec(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
-   "original": "    if (s.key == key) return &s;",
-   "mutated": "    if (s.key != key) return &s;",
-   "operator": "relational",
-   "desc": "== -> !=",
-   "tag": "check",
-   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0027 [areavolume.compute_enabled] kind letter b",
-   "killed_by": "extra::FamCensusOneHundredSixAreavolumeComputeEnabled"
+   "killed_by": "FamCensusOneHundredSix"
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
@@ -649,8 +125,32 @@
    "operator": "negation",
    "desc": "if (cond) -> if (!(cond))",
    "tag": "check",
-   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0027 [areavolume.compute_enabled] kind letter b",
-   "killed_by": "extra::FamCensusOneHundredSixAreavolumeComputeEnabled"
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0487 [analysis.display_style] kind letter c",
+   "killed_by": "FamCensusOneHundredSix"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
+   "line": 87,
+   "function": "dino8::kernel::commandoptionsonehundredsix::FindSpec(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "    if (s.key == key) return &s;",
+   "mutated": "    if (s.key != key) return &s;",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0487 [analysis.display_style] kind letter c",
+   "killed_by": "FamCensusOneHundredSix"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
+   "line": 87,
+   "function": "dino8::kernel::commandoptionsonehundredsix::FindSpec(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "    if (s.key == key) return &s;",
+   "mutated": "    if (s.key == key) return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0487 [analysis.display_style] the setting is declared",
+   "killed_by": "FamCensusOneHundredSix"
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
@@ -661,8 +161,8 @@
    "operator": "relational",
    "desc": "!= -> ==",
    "tag": "check",
-   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0027 [areavolume.compute_enabled] a new model has the setting and no unknown one",
-   "killed_by": "extra::FamCensusOneHundredSixAreavolumeComputeEnabled"
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0487 [analysis.display_style] a new model has the setting and no unknown one",
+   "killed_by": "FamCensusOneHundredSix"
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
@@ -673,20 +173,8 @@
    "operator": "literal-int",
    "desc": "0 -> 1",
    "tag": "check",
-   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0027 [areavolume.compute_enabled] a new model has the setting and no unknown one",
-   "killed_by": "extra::FamCensusOneHundredSixAreavolumeComputeEnabled"
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
-   "line": 98,
-   "function": "dino8::kernel::commandoptionsonehundredsix::Store::Get(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) const",
-   "original": "    return it == values_.end() ? std::string() : it->second;",
-   "mutated": "    return {};",
-   "operator": "return-default",
-   "desc": "return <expr> -> return {}",
-   "tag": "check",
-   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0027 [areavolume.compute_enabled] a new model holds the default true, got",
-   "killed_by": "extra::FamCensusOneHundredSixAreavolumeComputeEnabled"
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0487 [analysis.display_style] a new model has the setting and no unknown one",
+   "killed_by": "FamCensusOneHundredSix"
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
@@ -697,20 +185,20 @@
    "operator": "relational",
    "desc": "== -> !=",
    "tag": "check",
-   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0027 [areavolume.compute_enabled] a new model holds the default true, got",
-   "killed_by": "extra::FamCensusOneHundredSixAreavolumeComputeEnabled"
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0487 [analysis.display_style] a new model holds the default surface, got",
+   "killed_by": "FamCensusOneHundredSix"
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
-   "line": 105,
-   "function": "dino8::kernel::commandoptionsonehundredsix::Store::Set(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)",
-   "original": "    if (!sp) { msg = key + \": no such setting\"; return false; }",
-   "mutated": "    if (!sp) { msg = key + \": no such setting\"; return true; }",
-   "operator": "bool-literal",
-   "desc": "false -> true",
+   "line": 98,
+   "function": "dino8::kernel::commandoptionsonehundredsix::Store::Get(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) const",
+   "original": "    return it == values_.end() ? std::string() : it->second;",
+   "mutated": "    return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
    "tag": "check",
-   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0027 [unknown] a key that is not declared is refused with a message naming it",
-   "killed_by": "extra::FamCensusOneHundredSixAreavolumeComputeEnabled"
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0487 [analysis.display_style] a new model holds the default surface, got",
+   "killed_by": "FamCensusOneHundredSix"
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
@@ -721,20 +209,20 @@
    "operator": "negation",
    "desc": "remove !",
    "tag": "crash",
-   "first_failing_check": "terminated by signal 11: FAILED: D8-REVIT-CENSUS-0027 [true] the text is accepted: areavolume.compute_enabled: no such setting",
-   "killed_by": "extra::FamCensusOneHundredSixAreavolumeComputeEnabled"
+   "first_failing_check": "terminated by signal 11: FAILED: D8-REVIT-CENSUS-0487 [surface] the text is accepted: analysis.display_style: no such setting",
+   "killed_by": "FamCensusOneHundredSix"
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
-   "line": 107,
+   "line": 105,
    "function": "dino8::kernel::commandoptionsonehundredsix::Store::Set(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)",
-   "original": "    if (!ms::Canonical(*sp, text, canon, msg)) return false;",
-   "mutated": "    if (ms::Canonical(*sp, text, canon, msg)) return false;",
-   "operator": "negation",
-   "desc": "remove !",
+   "original": "    if (!sp) { msg = key + \": no such setting\"; return false; }",
+   "mutated": "    if (!sp) { msg = key + \": no such setting\"; return true; }",
+   "operator": "bool-literal",
+   "desc": "false -> true",
    "tag": "check",
-   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0027 [true] the text is accepted:",
-   "killed_by": "extra::FamCensusOneHundredSixAreavolumeComputeEnabled"
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0487 [unknown] a key that is not declared is refused with a message naming it",
+   "killed_by": "FamCensusOneHundredSix"
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
@@ -745,8 +233,20 @@
    "operator": "bool-literal",
    "desc": "false -> true",
    "tag": "check",
-   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0027 [refused text #] the text is refused",
-   "killed_by": "extra::FamCensusOneHundredSixAreavolumeComputeEnabled"
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0487 [refused text #surfacex] the text is refused",
+   "killed_by": "FamCensusOneHundredSix"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
+   "line": 107,
+   "function": "dino8::kernel::commandoptionsonehundredsix::Store::Set(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)",
+   "original": "    if (!ms::Canonical(*sp, text, canon, msg)) return false;",
+   "mutated": "    if (ms::Canonical(*sp, text, canon, msg)) return false;",
+   "operator": "negation",
+   "desc": "remove !",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0487 [surface] the text is accepted:",
+   "killed_by": "FamCensusOneHundredSix"
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
@@ -757,8 +257,8 @@
    "operator": "negation",
    "desc": "if (cond) -> if (!(cond))",
    "tag": "check",
-   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0027 [true] the undo list holds 0 entries",
-   "killed_by": "extra::FamCensusOneHundredSixAreavolumeComputeEnabled"
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0487 [surface] the undo list holds 0 entries",
+   "killed_by": "FamCensusOneHundredSix"
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
@@ -769,8 +269,8 @@
    "operator": "bool-literal",
    "desc": "true -> false",
    "tag": "check",
-   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0027 [true] the text is accepted:",
-   "killed_by": "extra::FamCensusOneHundredSixAreavolumeComputeEnabled"
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0487 [surface] the text is accepted:",
+   "killed_by": "FamCensusOneHundredSix"
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
@@ -781,8 +281,8 @@
    "operator": "relational",
    "desc": "== -> !=",
    "tag": "check",
-   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0027 [true] the undo list holds 0 entries",
-   "killed_by": "extra::FamCensusOneHundredSixAreavolumeComputeEnabled"
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0487 [surface] the undo list holds 0 entries",
+   "killed_by": "FamCensusOneHundredSix"
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
@@ -793,8 +293,8 @@
    "operator": "delete-statement",
    "desc": "delete statement",
    "tag": "check",
-   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0027 [step 8] undo depth 2, got 4",
-   "killed_by": "extra::FamCensusOneHundredSixAreavolumeComputeEnabled"
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0487 [step 8] undo depth 2, got 4",
+   "killed_by": "FamCensusOneHundredSix"
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
@@ -805,8 +305,8 @@
    "operator": "delete-statement",
    "desc": "delete statement",
    "tag": "check",
-   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0027 [false] the undo list holds 1 entries",
-   "killed_by": "extra::FamCensusOneHundredSixAreavolumeComputeEnabled"
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0487 [vectors] the undo list holds 1 entries",
+   "killed_by": "FamCensusOneHundredSix"
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
@@ -817,8 +317,8 @@
    "operator": "delete-statement",
    "desc": "delete statement",
    "tag": "check",
-   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0027 [false] the undo list holds 1 entries",
-   "killed_by": "extra::FamCensusOneHundredSixAreavolumeComputeEnabled"
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0487 [vectors] the undo list holds 1 entries",
+   "killed_by": "FamCensusOneHundredSix"
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
@@ -829,8 +329,8 @@
    "operator": "delete-statement",
    "desc": "delete statement",
    "tag": "check",
-   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0027 [false] stored as false, got true",
-   "killed_by": "extra::FamCensusOneHundredSixAreavolumeComputeEnabled"
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0487 [vectors] stored as vectors, got surface",
+   "killed_by": "FamCensusOneHundredSix"
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
@@ -841,8 +341,8 @@
    "operator": "bool-literal",
    "desc": "true -> false",
    "tag": "check",
-   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0027 [false] the text is accepted:",
-   "killed_by": "extra::FamCensusOneHundredSixAreavolumeComputeEnabled"
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0487 [vectors] the text is accepted:",
+   "killed_by": "FamCensusOneHundredSix"
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
@@ -854,7 +354,7 @@
    "desc": "== -> !=",
    "tag": "crash",
    "first_failing_check": "terminated by signal 11",
-   "killed_by": "extra::FamCensusOneHundredSixAreavolumeComputeEnabled"
+   "killed_by": "FamCensusOneHundredSix"
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
@@ -866,7 +366,19 @@
    "desc": "if (cond) -> if (!(cond))",
    "tag": "crash",
    "first_failing_check": "terminated by signal 11",
-   "killed_by": "extra::FamCensusOneHundredSixAreavolumeComputeEnabled"
+   "killed_by": "FamCensusOneHundredSix"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
+   "line": 118,
+   "function": "dino8::kernel::commandoptionsonehundredsix::Store::Undo()",
+   "original": "    if (cursor_ == 0) return false;",
+   "mutated": "    if (cursor_ == 0) return true;",
+   "operator": "bool-literal",
+   "desc": "false -> true",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0487 [step 0] result false",
+   "killed_by": "FamCensusOneHundredSix"
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
@@ -878,19 +390,7 @@
    "desc": "0 -> 1",
    "tag": "crash",
    "first_failing_check": "terminated by signal 11",
-   "killed_by": "extra::FamCensusOneHundredSixAreavolumeComputeEnabled"
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
-   "line": 118,
-   "function": "dino8::kernel::commandoptionsonehundredsix::Store::Undo()",
-   "original": "    if (cursor_ == 0) return false;",
-   "mutated": "    if (cursor_ == 0) return true;",
-   "operator": "bool-literal",
-   "desc": "false -> true",
-   "tag": "check",
-   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0027 [step 0] result false",
-   "killed_by": "extra::FamCensusOneHundredSixAreavolumeComputeEnabled"
+   "killed_by": "FamCensusOneHundredSix"
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
@@ -902,7 +402,7 @@
    "desc": "delete statement",
    "tag": "crash",
    "first_failing_check": "terminated by signal 11",
-   "killed_by": "extra::FamCensusOneHundredSixAreavolumeComputeEnabled"
+   "killed_by": "FamCensusOneHundredSix"
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
@@ -913,32 +413,8 @@
    "operator": "bool-literal",
    "desc": "true -> false",
    "tag": "check",
-   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0027 [step 6] result true",
-   "killed_by": "extra::FamCensusOneHundredSixAreavolumeComputeEnabled"
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
-   "line": 124,
-   "function": "dino8::kernel::commandoptionsonehundredsix::Store::Redo()",
-   "original": "    if (cursor_ >= journal_.size()) return false;",
-   "mutated": "    if (cursor_ >= journal_.size()) return true;",
-   "operator": "bool-literal",
-   "desc": "false -> true",
-   "tag": "check",
-   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0027 [step 1] result false",
-   "killed_by": "extra::FamCensusOneHundredSixAreavolumeComputeEnabled"
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
-   "line": 124,
-   "function": "dino8::kernel::commandoptionsonehundredsix::Store::Redo()",
-   "original": "    if (cursor_ >= journal_.size()) return false;",
-   "mutated": "    if (cursor_ <= journal_.size()) return false;",
-   "operator": "relational",
-   "desc": ">= -> <=",
-   "tag": "check",
-   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0027 [step 13] result true",
-   "killed_by": "extra::FamCensusOneHundredSixAreavolumeComputeEnabled"
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0487 [step 6] result true",
+   "killed_by": "FamCensusOneHundredSix"
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
@@ -950,7 +426,7 @@
    "desc": "if (cond) -> if (!(cond))",
    "tag": "crash",
    "first_failing_check": "terminated by signal 11",
-   "killed_by": "extra::FamCensusOneHundredSixAreavolumeComputeEnabled"
+   "killed_by": "FamCensusOneHundredSix"
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
@@ -962,7 +438,31 @@
    "desc": ">= -> >",
    "tag": "crash",
    "first_failing_check": "terminated by signal 11",
-   "killed_by": "extra::FamCensusOneHundredSixAreavolumeComputeEnabled"
+   "killed_by": "FamCensusOneHundredSix"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
+   "line": 124,
+   "function": "dino8::kernel::commandoptionsonehundredsix::Store::Redo()",
+   "original": "    if (cursor_ >= journal_.size()) return false;",
+   "mutated": "    if (cursor_ >= journal_.size()) return true;",
+   "operator": "bool-literal",
+   "desc": "false -> true",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0487 [step 1] result false",
+   "killed_by": "FamCensusOneHundredSix"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
+   "line": 124,
+   "function": "dino8::kernel::commandoptionsonehundredsix::Store::Redo()",
+   "original": "    if (cursor_ >= journal_.size()) return false;",
+   "mutated": "    if (cursor_ <= journal_.size()) return false;",
+   "operator": "relational",
+   "desc": ">= -> <=",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0487 [step 13] result true",
+   "killed_by": "FamCensusOneHundredSix"
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
@@ -973,8 +473,8 @@
    "operator": "delete-statement",
    "desc": "delete statement",
    "tag": "check",
-   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0027 [step 13] undo depth 1, got 0",
-   "killed_by": "extra::FamCensusOneHundredSixAreavolumeComputeEnabled"
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0487 [step 13] undo depth 1, got 0",
+   "killed_by": "FamCensusOneHundredSix"
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
@@ -985,8 +485,8 @@
    "operator": "bool-literal",
    "desc": "true -> false",
    "tag": "check",
-   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0027 [step 13] result true",
-   "killed_by": "extra::FamCensusOneHundredSixAreavolumeComputeEnabled"
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0487 [step 13] result true",
+   "killed_by": "FamCensusOneHundredSix"
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
@@ -997,8 +497,8 @@
    "operator": "arith",
    "desc": "- -> +",
    "tag": "check",
-   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0027 [refused text #] the lists are unchanged",
-   "killed_by": "extra::FamCensusOneHundredSixAreavolumeComputeEnabled"
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0487 [refused text #surfacex] the lists are unchanged",
+   "killed_by": "FamCensusOneHundredSix"
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
@@ -1009,8 +509,8 @@
    "operator": "return-default",
    "desc": "return <expr> -> return {}",
    "tag": "check",
-   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0027 [lines] one saved line per declared setting",
-   "killed_by": "extra::FamCensusOneHundredSixAreavolumeComputeEnabled"
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0487 [lines] one saved line per declared setting",
+   "killed_by": "FamCensusOneHundredSix"
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
@@ -1021,8 +521,8 @@
    "operator": "delete-statement",
    "desc": "delete statement",
    "tag": "check",
-   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0027 [text ] value true, got false",
-   "killed_by": "extra::FamCensusOneHundredSixAreavolumeComputeEnabled"
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0487 [text ] value surface, got vectors",
+   "killed_by": "FamCensusOneHundredSix"
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
@@ -1033,8 +533,8 @@
    "operator": "literal-int",
    "desc": "0 -> 1",
    "tag": "check",
-   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0027 [load] the saved text loads without a bad line",
-   "killed_by": "extra::FamCensusOneHundredSixAreavolumeComputeEnabled"
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0487 [load] the saved text loads without a bad line",
+   "killed_by": "FamCensusOneHundredSix"
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
@@ -1045,20 +545,8 @@
    "operator": "literal-int",
    "desc": "0 -> 1",
    "tag": "check",
-   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0027 [load] the saved text loads without a bad line",
-   "killed_by": "extra::FamCensusOneHundredSixAreavolumeComputeEnabled"
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
-   "line": 144,
-   "function": "dino8::kernel::commandoptionsonehundredsix::Store::Load(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
-   "original": "    while (pos < text.size()) {",
-   "mutated": "    while (pos + 1 < text.size()) {",
-   "operator": "loop-bound",
-   "desc": "loop bound: last iteration dropped (i + 1 < n)",
-   "tag": "check",
-   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0027 [text areavolume.compute_enabl...] bad lines 1, got 0",
-   "killed_by": "extra::FamCensusOneHundredSixAreavolumeComputeEnabled"
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0487 [load] the saved text loads without a bad line",
+   "killed_by": "FamCensusOneHundredSix"
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
@@ -1069,8 +557,20 @@
    "operator": "relational",
    "desc": "< -> >",
    "tag": "check",
-   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0027 [load] the value comes back as false, got true",
-   "killed_by": "extra::FamCensusOneHundredSixAreavolumeComputeEnabled"
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0487 [load] the value comes back as vectors, got surface",
+   "killed_by": "FamCensusOneHundredSix"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
+   "line": 144,
+   "function": "dino8::kernel::commandoptionsonehundredsix::Store::Load(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "    while (pos < text.size()) {",
+   "mutated": "    while (pos + 1 < text.size()) {",
+   "operator": "loop-bound",
+   "desc": "loop bound: last iteration dropped (i + 1 < n)",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0487 [text analysis.display_style=v...] bad lines 1, got 0",
+   "killed_by": "FamCensusOneHundredSix"
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
@@ -1082,7 +582,7 @@
    "desc": "if (cond) -> if (!(cond))",
    "tag": "timeout",
    "first_failing_check": "timeout after 20s",
-   "killed_by": "extra::FamCensusOneHundredSixAreavolumeComputeEnabled"
+   "killed_by": "FamCensusOneHundredSix"
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
@@ -1094,7 +594,7 @@
    "desc": "== -> !=",
    "tag": "timeout",
    "first_failing_check": "timeout after 20s",
-   "killed_by": "extra::FamCensusOneHundredSixAreavolumeComputeEnabled"
+   "killed_by": "FamCensusOneHundredSix"
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
@@ -1105,20 +605,20 @@
    "operator": "arith",
    "desc": "- -> +",
    "tag": "check",
-   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0027 [load] the saved text loads without a bad line",
-   "killed_by": "extra::FamCensusOneHundredSixAreavolumeComputeEnabled"
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0487 [load] the saved text loads without a bad line",
+   "killed_by": "FamCensusOneHundredSix"
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
    "line": 148,
    "function": "dino8::kernel::commandoptionsonehundredsix::Store::Load(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
    "original": "      pos = nl + 1;",
-   "mutated": "      pos = nl - 1;",
-   "operator": "arith",
-   "desc": "+ -> -",
-   "tag": "timeout",
-   "first_failing_check": "timeout after 20s",
-   "killed_by": "extra::FamCensusOneHundredSixAreavolumeComputeEnabled"
+   "mutated": "      pos = nl + 2;",
+   "operator": "literal-int",
+   "desc": "1 -> 2",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0487 [load] the saved text loads without a bad line",
+   "killed_by": "FamCensusOneHundredSix"
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
@@ -1130,7 +630,7 @@
    "desc": "insert unary minus before 1",
    "tag": "timeout",
    "first_failing_check": "timeout after 20s",
-   "killed_by": "extra::FamCensusOneHundredSixAreavolumeComputeEnabled"
+   "killed_by": "FamCensusOneHundredSix"
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
@@ -1142,19 +642,19 @@
    "desc": "delete statement",
    "tag": "timeout",
    "first_failing_check": "timeout after 20s",
-   "killed_by": "extra::FamCensusOneHundredSixAreavolumeComputeEnabled"
+   "killed_by": "FamCensusOneHundredSix"
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
    "line": 148,
    "function": "dino8::kernel::commandoptionsonehundredsix::Store::Load(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
    "original": "      pos = nl + 1;",
-   "mutated": "      pos = nl + 2;",
-   "operator": "literal-int",
-   "desc": "1 -> 2",
-   "tag": "check",
-   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0027 [load] the saved text loads without a bad line",
-   "killed_by": "extra::FamCensusOneHundredSixAreavolumeComputeEnabled"
+   "mutated": "      pos = nl - 1;",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "tag": "timeout",
+   "first_failing_check": "timeout after 20s",
+   "killed_by": "FamCensusOneHundredSix"
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
@@ -1166,43 +666,7 @@
    "desc": "1 -> 0",
    "tag": "timeout",
    "first_failing_check": "timeout after 20s",
-   "killed_by": "extra::FamCensusOneHundredSixAreavolumeComputeEnabled"
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
-   "line": 149,
-   "function": "dino8::kernel::commandoptionsonehundredsix::Store::Load(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
-   "original": "      if (!line.empty() && line.back() == '\\r') line.pop_back();",
-   "mutated": "      if (!(!line.empty() && line.back() == '\\r')) line.pop_back();",
-   "operator": "negation",
-   "desc": "if (cond) -> if (!(cond))",
-   "tag": "crash",
-   "first_failing_check": "terminated by signal 11: FAILED: D8-REVIT-CENSUS-0027 [load] the saved text loads without a bad line",
-   "killed_by": "extra::FamCensusOneHundredSixAreavolumeComputeEnabled"
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
-   "line": 149,
-   "function": "dino8::kernel::commandoptionsonehundredsix::Store::Load(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
-   "original": "      if (!line.empty() && line.back() == '\\r') line.pop_back();",
-   "mutated": "      if (!line.empty() && line.back() != '\\r') line.pop_back();",
-   "operator": "relational",
-   "desc": "== -> !=",
-   "tag": "check",
-   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0027 [load] the saved text loads without a bad line",
-   "killed_by": "extra::FamCensusOneHundredSixAreavolumeComputeEnabled"
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
-   "line": 149,
-   "function": "dino8::kernel::commandoptionsonehundredsix::Store::Load(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
-   "original": "      if (!line.empty() && line.back() == '\\r') line.pop_back();",
-   "mutated": "      if (!line.empty() || line.back() == '\\r') line.pop_back();",
-   "operator": "logical",
-   "desc": "&& -> ||",
-   "tag": "check",
-   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0027 [load] the saved text loads without a bad line",
-   "killed_by": "extra::FamCensusOneHundredSixAreavolumeComputeEnabled"
+   "killed_by": "FamCensusOneHundredSix"
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
@@ -1213,20 +677,44 @@
    "operator": "negation",
    "desc": "remove !",
    "tag": "check",
-   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0027 [text   areavolume.compute_ena...] bad lines 0, got 1",
-   "killed_by": "extra::FamCensusOneHundredSixAreavolumeComputeEnabled"
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0487 [text   analysis.display_style...] bad lines 0, got 1",
+   "killed_by": "FamCensusOneHundredSix"
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
-   "line": 151,
+   "line": 149,
    "function": "dino8::kernel::commandoptionsonehundredsix::Store::Load(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
-   "original": "      if (t.empty() || t[0] == '#') continue;",
-   "mutated": "      if (t.empty() || t[0] == '#') break;",
-   "operator": "break-continue",
-   "desc": "continue -> break",
+   "original": "      if (!line.empty() && line.back() == '\\r') line.pop_back();",
+   "mutated": "      if (!line.empty() && line.back() != '\\r') line.pop_back();",
+   "operator": "relational",
+   "desc": "== -> !=",
    "tag": "check",
-   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0027 [text ?areavolume.compute_enab...] value false, got true",
-   "killed_by": "extra::FamCensusOneHundredSixAreavolumeComputeEnabled"
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0487 [load] the saved text loads without a bad line",
+   "killed_by": "FamCensusOneHundredSix"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
+   "line": 149,
+   "function": "dino8::kernel::commandoptionsonehundredsix::Store::Load(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "      if (!line.empty() && line.back() == '\\r') line.pop_back();",
+   "mutated": "      if (!line.empty() || line.back() == '\\r') line.pop_back();",
+   "operator": "logical",
+   "desc": "&& -> ||",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0487 [load] the saved text loads without a bad line",
+   "killed_by": "FamCensusOneHundredSix"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
+   "line": 149,
+   "function": "dino8::kernel::commandoptionsonehundredsix::Store::Load(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "      if (!line.empty() && line.back() == '\\r') line.pop_back();",
+   "mutated": "      if (!(!line.empty() && line.back() == '\\r')) line.pop_back();",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: D8-REVIT-CENSUS-0487 [load] the saved text loads without a bad line",
+   "killed_by": "FamCensusOneHundredSix"
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
@@ -1237,20 +725,20 @@
    "operator": "logical",
    "desc": "|| -> &&",
    "tag": "check",
-   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0027 [text   areavolume.compute_ena...] bad lines 0, got 3",
-   "killed_by": "extra::FamCensusOneHundredSixAreavolumeComputeEnabled"
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0487 [text   analysis.display_style...] bad lines 0, got 3",
+   "killed_by": "FamCensusOneHundredSix"
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
    "line": 151,
    "function": "dino8::kernel::commandoptionsonehundredsix::Store::Load(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
    "original": "      if (t.empty() || t[0] == '#') continue;",
-   "mutated": "      if (t.empty() || t[0] != '#') continue;",
-   "operator": "relational",
-   "desc": "== -> !=",
+   "mutated": "      if (t.empty() || t[0] == '#') break;",
+   "operator": "break-continue",
+   "desc": "continue -> break",
    "tag": "check",
-   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0027 [load] the value comes back as false, got true",
-   "killed_by": "extra::FamCensusOneHundredSixAreavolumeComputeEnabled"
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0487 [text ?analysis.display_style=...] value vectors, got surface",
+   "killed_by": "FamCensusOneHundredSix"
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
@@ -1261,8 +749,8 @@
    "operator": "literal-int",
    "desc": "0 -> 1",
    "tag": "check",
-   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0027 [text   areavolume.compute_ena...] bad lines 0, got 1",
-   "killed_by": "extra::FamCensusOneHundredSixAreavolumeComputeEnabled"
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0487 [text   analysis.display_style...] bad lines 0, got 1",
+   "killed_by": "FamCensusOneHundredSix"
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
@@ -1273,8 +761,20 @@
    "operator": "negation",
    "desc": "if (cond) -> if (!(cond))",
    "tag": "check",
-   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0027 [load] the value comes back as false, got true",
-   "killed_by": "extra::FamCensusOneHundredSixAreavolumeComputeEnabled"
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0487 [load] the value comes back as vectors, got surface",
+   "killed_by": "FamCensusOneHundredSix"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
+   "line": 151,
+   "function": "dino8::kernel::commandoptionsonehundredsix::Store::Load(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "      if (t.empty() || t[0] == '#') continue;",
+   "mutated": "      if (t.empty() || t[0] != '#') continue;",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0487 [load] the value comes back as vectors, got surface",
+   "killed_by": "FamCensusOneHundredSix"
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
@@ -1285,8 +785,8 @@
    "operator": "break-continue",
    "desc": "continue -> break",
    "tag": "check",
-   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0027 [text junk?areavolume.compute_...] value false, got true",
-   "killed_by": "extra::FamCensusOneHundredSixAreavolumeComputeEnabled"
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0487 [text junk?analysis.display_st...] value vectors, got surface",
+   "killed_by": "FamCensusOneHundredSix"
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
@@ -1297,8 +797,8 @@
    "operator": "relational",
    "desc": "== -> !=",
    "tag": "check",
-   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0027 [load] the saved text loads without a bad line",
-   "killed_by": "extra::FamCensusOneHundredSixAreavolumeComputeEnabled"
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0487 [load] the saved text loads without a bad line",
+   "killed_by": "FamCensusOneHundredSix"
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
@@ -1309,8 +809,8 @@
    "operator": "negation",
    "desc": "if (cond) -> if (!(cond))",
    "tag": "check",
-   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0027 [load] the saved text loads without a bad line",
-   "killed_by": "extra::FamCensusOneHundredSixAreavolumeComputeEnabled"
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0487 [load] the saved text loads without a bad line",
+   "killed_by": "FamCensusOneHundredSix"
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
@@ -1321,44 +821,8 @@
    "operator": "literal-int",
    "desc": "0 -> 1",
    "tag": "check",
-   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0027 [load] the saved text loads without a bad line",
-   "killed_by": "extra::FamCensusOneHundredSixAreavolumeComputeEnabled"
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
-   "line": 156,
-   "function": "dino8::kernel::commandoptionsonehundredsix::Store::Load(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
-   "original": "      if (!sp || !ms::Canonical(*sp, t.substr(eq + 1), canon, msg)) { ++bad; continue; }",
-   "mutated": "      if (sp || !ms::Canonical(*sp, t.substr(eq + 1), canon, msg)) { ++bad; continue; }",
-   "operator": "negation",
-   "desc": "remove !",
-   "tag": "crash",
-   "first_failing_check": "terminated by signal 11: FAILED: D8-REVIT-CENSUS-0027 [load] the saved text loads without a bad line",
-   "killed_by": "extra::FamCensusOneHundredSixAreavolumeComputeEnabled"
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
-   "line": 156,
-   "function": "dino8::kernel::commandoptionsonehundredsix::Store::Load(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
-   "original": "      if (!sp || !ms::Canonical(*sp, t.substr(eq + 1), canon, msg)) { ++bad; continue; }",
-   "mutated": "      if (!sp && !ms::Canonical(*sp, t.substr(eq + 1), canon, msg)) { ++bad; continue; }",
-   "operator": "logical",
-   "desc": "|| -> &&",
-   "tag": "crash",
-   "first_failing_check": "terminated by signal 11: FAILED: D8-REVIT-CENSUS-0027 [load] the value comes back as false, got",
-   "killed_by": "extra::FamCensusOneHundredSixAreavolumeComputeEnabled"
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
-   "line": 156,
-   "function": "dino8::kernel::commandoptionsonehundredsix::Store::Load(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
-   "original": "      if (!sp || !ms::Canonical(*sp, t.substr(eq + 1), canon, msg)) { ++bad; continue; }",
-   "mutated": "      if (!sp || !ms::Canonical(*sp, t.substr(eq - 1), canon, msg)) { ++bad; continue; }",
-   "operator": "arith",
-   "desc": "+ -> -",
-   "tag": "check",
-   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0027 [load] the saved text loads without a bad line",
-   "killed_by": "extra::FamCensusOneHundredSixAreavolumeComputeEnabled"
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0487 [load] the saved text loads without a bad line",
+   "killed_by": "FamCensusOneHundredSix"
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
@@ -1369,20 +833,8 @@
    "operator": "break-continue",
    "desc": "continue -> break",
    "tag": "check",
-   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0027 [text nosuch.key=1?areavolume....] value false, got true",
-   "killed_by": "extra::FamCensusOneHundredSixAreavolumeComputeEnabled"
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
-   "line": 156,
-   "function": "dino8::kernel::commandoptionsonehundredsix::Store::Load(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
-   "original": "      if (!sp || !ms::Canonical(*sp, t.substr(eq + 1), canon, msg)) { ++bad; continue; }",
-   "mutated": "      if (!sp || !ms::Canonical(*sp, t.substr(eq + 2), canon, msg)) { ++bad; continue; }",
-   "operator": "literal-int",
-   "desc": "1 -> 2",
-   "tag": "check",
-   "first_failing_check": "FAILED: extra::FamCensusOneHundredSixAreavolumeComputeEnabled threw an uncaught exception instead of completing (basic_string::substr: __pos (which is 14) > this->size() (which is 13))",
-   "killed_by": "extra::FamCensusOneHundredSixAreavolumeComputeEnabled"
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0487 [text nosuch.key=1?analysis.di...] value vectors, got surface",
+   "killed_by": "FamCensusOneHundredSix"
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
@@ -1393,32 +845,56 @@
    "operator": "unary-minus",
    "desc": "insert unary minus before 1",
    "tag": "check",
-   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0027 [load] the saved text loads without a bad line",
-   "killed_by": "extra::FamCensusOneHundredSixAreavolumeComputeEnabled"
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0487 [load] the saved text loads without a bad line",
+   "killed_by": "FamCensusOneHundredSix"
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
    "line": 156,
    "function": "dino8::kernel::commandoptionsonehundredsix::Store::Load(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
    "original": "      if (!sp || !ms::Canonical(*sp, t.substr(eq + 1), canon, msg)) { ++bad; continue; }",
-   "mutated": "      if (!(!sp || !ms::Canonical(*sp, t.substr(eq + 1), canon, msg))) { ++bad; continue; }",
-   "operator": "negation",
-   "desc": "if (cond) -> if (!(cond))",
-   "tag": "crash",
-   "first_failing_check": "terminated by signal 11: FAILED: D8-REVIT-CENSUS-0027 [load] the saved text loads without a bad line",
-   "killed_by": "extra::FamCensusOneHundredSixAreavolumeComputeEnabled"
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
-   "line": 156,
-   "function": "dino8::kernel::commandoptionsonehundredsix::Store::Load(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
-   "original": "      if (!sp || !ms::Canonical(*sp, t.substr(eq + 1), canon, msg)) { ++bad; continue; }",
-   "mutated": "      if (!sp || !ms::Canonical(*sp, t.substr(eq + 0), canon, msg)) { ++bad; continue; }",
+   "mutated": "      if (!sp || !ms::Canonical(*sp, t.substr(eq + 2), canon, msg)) { ++bad; continue; }",
    "operator": "literal-int",
-   "desc": "1 -> 0",
+   "desc": "1 -> 2",
    "tag": "check",
-   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0027 [load] the saved text loads without a bad line",
-   "killed_by": "extra::FamCensusOneHundredSixAreavolumeComputeEnabled"
+   "first_failing_check": "FAILED: extra::FamCensusOneHundredSixAnalysisDisplayStyle threw an uncaught exception instead of completing (basic_string::substr: __pos (which is 14) > this->size() (which is 13))",
+   "killed_by": "FamCensusOneHundredSix"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
+   "line": 156,
+   "function": "dino8::kernel::commandoptionsonehundredsix::Store::Load(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "      if (!sp || !ms::Canonical(*sp, t.substr(eq + 1), canon, msg)) { ++bad; continue; }",
+   "mutated": "      if (sp || !ms::Canonical(*sp, t.substr(eq + 1), canon, msg)) { ++bad; continue; }",
+   "operator": "negation",
+   "desc": "remove !",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: D8-REVIT-CENSUS-0487 [load] the saved text loads without a bad line",
+   "killed_by": "FamCensusOneHundredSix"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
+   "line": 156,
+   "function": "dino8::kernel::commandoptionsonehundredsix::Store::Load(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "      if (!sp || !ms::Canonical(*sp, t.substr(eq + 1), canon, msg)) { ++bad; continue; }",
+   "mutated": "      if (!sp && !ms::Canonical(*sp, t.substr(eq + 1), canon, msg)) { ++bad; continue; }",
+   "operator": "logical",
+   "desc": "|| -> &&",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: D8-REVIT-CENSUS-0487 [load] the value comes back as vectors, got",
+   "killed_by": "FamCensusOneHundredSix"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
+   "line": 156,
+   "function": "dino8::kernel::commandoptionsonehundredsix::Store::Load(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "      if (!sp || !ms::Canonical(*sp, t.substr(eq + 1), canon, msg)) { ++bad; continue; }",
+   "mutated": "      if (!sp || !ms::Canonical(*sp, t.substr(eq - 1), canon, msg)) { ++bad; continue; }",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0487 [load] the saved text loads without a bad line",
+   "killed_by": "FamCensusOneHundredSix"
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
@@ -1429,8 +905,32 @@
    "operator": "negation",
    "desc": "remove !",
    "tag": "check",
-   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0027 [load] the saved text loads without a bad line",
-   "killed_by": "extra::FamCensusOneHundredSixAreavolumeComputeEnabled"
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0487 [load] the saved text loads without a bad line",
+   "killed_by": "FamCensusOneHundredSix"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
+   "line": 156,
+   "function": "dino8::kernel::commandoptionsonehundredsix::Store::Load(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "      if (!sp || !ms::Canonical(*sp, t.substr(eq + 1), canon, msg)) { ++bad; continue; }",
+   "mutated": "      if (!(!sp || !ms::Canonical(*sp, t.substr(eq + 1), canon, msg))) { ++bad; continue; }",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: D8-REVIT-CENSUS-0487 [load] the saved text loads without a bad line",
+   "killed_by": "FamCensusOneHundredSix"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
+   "line": 156,
+   "function": "dino8::kernel::commandoptionsonehundredsix::Store::Load(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "      if (!sp || !ms::Canonical(*sp, t.substr(eq + 1), canon, msg)) { ++bad; continue; }",
+   "mutated": "      if (!sp || !ms::Canonical(*sp, t.substr(eq + 0), canon, msg)) { ++bad; continue; }",
+   "operator": "literal-int",
+   "desc": "1 -> 0",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0487 [load] the saved text loads without a bad line",
+   "killed_by": "FamCensusOneHundredSix"
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
@@ -1441,8 +941,8 @@
    "operator": "delete-statement",
    "desc": "delete statement",
    "tag": "check",
-   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0027 [load] the value comes back as false, got true",
-   "killed_by": "extra::FamCensusOneHundredSixAreavolumeComputeEnabled"
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0487 [load] the value comes back as vectors, got surface",
+   "killed_by": "FamCensusOneHundredSix"
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
@@ -1453,8 +953,8 @@
    "operator": "return-default",
    "desc": "return <expr> -> return {}",
    "tag": "check",
-   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0027 [text nosuch.key=1?areavolume....] bad lines 1, got 0",
-   "killed_by": "extra::FamCensusOneHundredSixAreavolumeComputeEnabled"
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0487 [text nosuch.key=1?analysis.di...] bad lines 1, got 0",
+   "killed_by": "FamCensusOneHundredSix"
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
@@ -1465,8 +965,8 @@
    "operator": "delete-statement",
    "desc": "delete statement",
    "tag": "check",
-   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0027 [text ] the lists are empty after a load",
-   "killed_by": "extra::FamCensusOneHundredSixAreavolumeComputeEnabled"
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0487 [text ] the lists are empty after a load",
+   "killed_by": "FamCensusOneHundredSix"
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
@@ -1477,8 +977,8 @@
    "operator": "delete-statement",
    "desc": "delete statement",
    "tag": "check",
-   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0027 [text ] the lists are empty after a load",
-   "killed_by": "extra::FamCensusOneHundredSixAreavolumeComputeEnabled"
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0487 [text ] the lists are empty after a load",
+   "killed_by": "FamCensusOneHundredSix"
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
@@ -1489,8 +989,8 @@
    "operator": "literal-int",
    "desc": "0 -> 1",
    "tag": "crash",
-   "first_failing_check": "terminated by signal 11: FAILED: D8-REVIT-CENSUS-0027 [areavolume.compute_enabled] a new model has empty lists",
-   "killed_by": "extra::FamCensusOneHundredSixAreavolumeComputeEnabled"
+   "first_failing_check": "terminated by signal 11: FAILED: D8-REVIT-CENSUS-0487 [analysis.display_style] a new model has empty lists",
+   "killed_by": "FamCensusOneHundredSix"
   }
  ],
  "compile_failures": [
@@ -1507,8 +1007,8 @@
    "line": 135,
    "operator": "arith",
    "desc": "+ -> -",
-   "mutated": "    for (const auto& kv : values_) out += kv.first - \"=\" + kv.second + \"\\n\";",
-   "message": "../src/dino8-kernel/include/dino8/kernel/revit_command_options_census106.h:135:52: error: no match for \u2018operator-\u2019 (operand types are \u2018const std::__cxx11::basic_string<char>\u2019 and \u2018const char [2]\u2019)"
+   "mutated": "    for (const auto& kv : values_) out += kv.first + \"=\" - kv.second + \"\\n\";",
+   "message": "../src/dino8-kernel/include/dino8/kernel/revit_command_options_census106.h:135:58: error: no match for \u2018operator-\u2019 (operand types are \u2018std::__cxx11::basic_string<char>\u2019 and \u2018const std::__cxx11::basic_string<char>\u2019)"
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
@@ -1531,8 +1031,8 @@
    "line": 135,
    "operator": "arith",
    "desc": "+ -> -",
-   "mutated": "    for (const auto& kv : values_) out += kv.first + \"=\" - kv.second + \"\\n\";",
-   "message": "../src/dino8-kernel/include/dino8/kernel/revit_command_options_census106.h:135:58: error: no match for \u2018operator-\u2019 (operand types are \u2018std::__cxx11::basic_string<char>\u2019 and \u2018const std::__cxx11::basic_string<char>\u2019)"
+   "mutated": "    for (const auto& kv : values_) out += kv.first - \"=\" + kv.second + \"\\n\";",
+   "message": "../src/dino8-kernel/include/dino8/kernel/revit_command_options_census106.h:135:52: error: no match for \u2018operator-\u2019 (operand types are \u2018const std::__cxx11::basic_string<char>\u2019 and \u2018const char [2]\u2019)"
   }
  ],
  "by_operator": {
@@ -1541,14 +1041,14 @@
    "survived": 1,
    "compile_failed": 0
   },
-  "relational": {
-   "killed": 12,
-   "survived": 1,
-   "compile_failed": 0
-  },
   "negation": {
    "killed": 14,
    "survived": 0,
+   "compile_failed": 0
+  },
+  "relational": {
+   "killed": 12,
+   "survived": 1,
    "compile_failed": 0
   },
   "literal-int": {
@@ -1556,15 +1056,15 @@
    "survived": 0,
    "compile_failed": 0
   },
-  "arith": {
-   "killed": 4,
-   "survived": 0,
-   "compile_failed": 5
-  },
   "bool-literal": {
    "killed": 8,
    "survived": 0,
    "compile_failed": 0
+  },
+  "arith": {
+   "killed": 4,
+   "survived": 0,
+   "compile_failed": 5
   },
   "delete-statement": {
    "killed": 11,
@@ -1650,15 +1150,15 @@
   }
  },
  "seconds": {
-  "wall_total": 119.6,
-  "per_mutant_wall": 1.48,
-  "per_mutant_worker_mean": 1.89,
-  "build_mean": 2.8,
-  "test_mean": 1.83,
-  "baseline_tests": 4.9,
+  "wall_total": 145.0,
+  "per_mutant_wall": 1.79,
+  "per_mutant_worker_mean": 2.17,
+  "build_mean": 2.6,
+  "test_mean": 2.07,
+  "baseline_tests": 0.5,
   "jobs": 2,
-  "schemata_build_total": 24.4,
-  "end_to_end": 153.8
+  "schemata_build_total": 12.9,
+  "end_to_end": 176.8
  },
  "jobs": 2,
  "max": 3000,
@@ -1688,31 +1188,31 @@
    "desc": "return <expr> -> return {}",
    "original": "  return r;",
    "mutated": "  return {};",
-   "mutant_id": 3,
+   "mutant_id": 6,
    "path": "schemata",
-   "killed_by": "extra::FamCensusOneHundredSixAreavolumeComputeEnabled",
+   "killed_by": "FamCensusOneHundredSix",
    "status": "killed",
    "tag": "crash",
    "first_failing_check": "terminated by signal 11",
-   "test_seconds": 0.11,
-   "seconds": 0.12
+   "test_seconds": 0.07,
+   "seconds": 0.07
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
    "line": 87,
    "function": "dino8::kernel::commandoptionsonehundredsix::FindSpec(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
-   "operator": "return-default",
-   "desc": "return <expr> -> return {}",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
    "original": "    if (s.key == key) return &s;",
-   "mutated": "    if (s.key == key) return {};",
-   "mutant_id": 9,
+   "mutated": "    if (!(s.key == key)) return &s;",
+   "mutant_id": 12,
    "path": "schemata",
-   "killed_by": "extra::FamCensusOneHundredSixAreavolumeComputeEnabled",
+   "killed_by": "FamCensusOneHundredSix",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0027 [areavolume.compute_enabled] the setting is declared",
-   "test_seconds": 0.05,
-   "seconds": 0.06,
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0487 [analysis.display_style] kind letter c",
+   "test_seconds": 0.53,
+   "seconds": 0.56,
    "confirmed_alone": true
   },
   {
@@ -1723,32 +1223,32 @@
    "desc": "== -> !=",
    "original": "    if (s.key == key) return &s;",
    "mutated": "    if (s.key != key) return &s;",
-   "mutant_id": 45,
+   "mutant_id": 39,
    "path": "schemata",
-   "killed_by": "extra::FamCensusOneHundredSixAreavolumeComputeEnabled",
+   "killed_by": "FamCensusOneHundredSix",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0027 [areavolume.compute_enabled] kind letter b",
-   "test_seconds": 0.08,
-   "seconds": 0.08,
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0487 [analysis.display_style] kind letter c",
+   "test_seconds": 0.58,
+   "seconds": 0.62,
    "confirmed_alone": true
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
    "line": 87,
    "function": "dino8::kernel::commandoptionsonehundredsix::FindSpec(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
-   "operator": "negation",
-   "desc": "if (cond) -> if (!(cond))",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
    "original": "    if (s.key == key) return &s;",
-   "mutated": "    if (!(s.key == key)) return &s;",
-   "mutant_id": 59,
+   "mutated": "    if (s.key == key) return {};",
+   "mutant_id": 56,
    "path": "schemata",
-   "killed_by": "extra::FamCensusOneHundredSixAreavolumeComputeEnabled",
+   "killed_by": "FamCensusOneHundredSix",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0027 [areavolume.compute_enabled] kind letter b",
-   "test_seconds": 0.08,
-   "seconds": 0.08,
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0487 [analysis.display_style] the setting is declared",
+   "test_seconds": 0.51,
+   "seconds": 0.57,
    "confirmed_alone": true
   },
   {
@@ -1759,13 +1259,13 @@
    "desc": "return <expr> -> return {}",
    "original": "  return nullptr;",
    "mutated": "  return {};",
-   "mutant_id": 16,
+   "mutant_id": 1,
    "path": "schemata",
    "status": "survived",
    "tag": null,
    "first_failing_check": null,
-   "test_seconds": 5.96,
-   "seconds": 6.0
+   "test_seconds": 0.97,
+   "seconds": 1.09
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
@@ -1775,14 +1275,14 @@
    "desc": "!= -> ==",
    "original": "  bool Has(const std::string& key) const { return values_.count(key) != 0; }",
    "mutated": "  bool Has(const std::string& key) const { return values_.count(key) == 0; }",
-   "mutant_id": 2,
+   "mutant_id": 9,
    "path": "schemata",
-   "killed_by": "extra::FamCensusOneHundredSixAreavolumeComputeEnabled",
+   "killed_by": "FamCensusOneHundredSix",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0027 [areavolume.compute_enabled] a new model has the setting and no unknown one",
-   "test_seconds": 0.08,
-   "seconds": 0.08,
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0487 [analysis.display_style] a new model has the setting and no unknown one",
+   "test_seconds": 0.54,
+   "seconds": 0.6,
    "confirmed_alone": true
   },
   {
@@ -1793,32 +1293,14 @@
    "desc": "0 -> 1",
    "original": "  bool Has(const std::string& key) const { return values_.count(key) != 0; }",
    "mutated": "  bool Has(const std::string& key) const { return values_.count(key) != 1; }",
-   "mutant_id": 40,
+   "mutant_id": 45,
    "path": "schemata",
-   "killed_by": "extra::FamCensusOneHundredSixAreavolumeComputeEnabled",
+   "killed_by": "FamCensusOneHundredSix",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0027 [areavolume.compute_enabled] a new model has the setting and no unknown one",
-   "test_seconds": 0.09,
-   "seconds": 0.09,
-   "confirmed_alone": true
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
-   "line": 98,
-   "function": "dino8::kernel::commandoptionsonehundredsix::Store::Get(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) const",
-   "operator": "return-default",
-   "desc": "return <expr> -> return {}",
-   "original": "    return it == values_.end() ? std::string() : it->second;",
-   "mutated": "    return {};",
-   "mutant_id": 1,
-   "path": "schemata",
-   "killed_by": "extra::FamCensusOneHundredSixAreavolumeComputeEnabled",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0027 [areavolume.compute_enabled] a new model holds the default true, got",
-   "test_seconds": 0.09,
-   "seconds": 0.09,
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0487 [analysis.display_style] a new model has the setting and no unknown one",
+   "test_seconds": 0.57,
+   "seconds": 0.63,
    "confirmed_alone": true
   },
   {
@@ -1829,48 +1311,32 @@
    "desc": "== -> !=",
    "original": "    return it == values_.end() ? std::string() : it->second;",
    "mutated": "    return it != values_.end() ? std::string() : it->second;",
-   "mutant_id": 39,
+   "mutant_id": 8,
    "path": "schemata",
-   "killed_by": "extra::FamCensusOneHundredSixAreavolumeComputeEnabled",
+   "killed_by": "FamCensusOneHundredSix",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0027 [areavolume.compute_enabled] a new model holds the default true, got",
-   "test_seconds": 0.08,
-   "seconds": 0.08,
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0487 [analysis.display_style] a new model holds the default surface, got",
+   "test_seconds": 0.54,
+   "seconds": 0.58,
    "confirmed_alone": true
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
-   "line": 105,
-   "function": "dino8::kernel::commandoptionsonehundredsix::Store::Set(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)",
-   "operator": "arith",
-   "desc": "+ -> -",
-   "original": "    if (!sp) { msg = key + \": no such setting\"; return false; }",
-   "mutated": "    if (!sp) { msg = key - \": no such setting\"; return false; }",
-   "mutant_id": 17,
-   "path": "fallback",
-   "fallback_reason": "guarded form did not compile",
-   "build_seconds": 2.7,
-   "status": "compile_failed",
-   "message": "../src/dino8-kernel/include/dino8/kernel/revit_command_options_census106.h:105:26: error: no match for \u2018operator-\u2019 (operand types are \u2018const std::string\u2019 {aka \u2018const std::__cxx11::basic_string<char>\u2019} and \u2018const char [18]\u2019)",
-   "seconds": 2.73
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
-   "line": 105,
-   "function": "dino8::kernel::commandoptionsonehundredsix::Store::Set(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)",
-   "operator": "bool-literal",
-   "desc": "false -> true",
-   "original": "    if (!sp) { msg = key + \": no such setting\"; return false; }",
-   "mutated": "    if (!sp) { msg = key + \": no such setting\"; return true; }",
-   "mutant_id": 49,
+   "line": 98,
+   "function": "dino8::kernel::commandoptionsonehundredsix::Store::Get(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) const",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "    return it == values_.end() ? std::string() : it->second;",
+   "mutated": "    return {};",
+   "mutant_id": 44,
    "path": "schemata",
-   "killed_by": "extra::FamCensusOneHundredSixAreavolumeComputeEnabled",
+   "killed_by": "FamCensusOneHundredSix",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0027 [unknown] a key that is not declared is refused with a message naming it",
-   "test_seconds": 0.08,
-   "seconds": 0.08,
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0487 [analysis.display_style] a new model holds the default surface, got",
+   "test_seconds": 0.56,
+   "seconds": 0.6,
    "confirmed_alone": true
   },
   {
@@ -1881,32 +1347,48 @@
    "desc": "remove !",
    "original": "    if (!sp) { msg = key + \": no such setting\"; return false; }",
    "mutated": "    if (sp) { msg = key + \": no such setting\"; return false; }",
-   "mutant_id": 63,
+   "mutant_id": 27,
    "path": "schemata",
-   "killed_by": "extra::FamCensusOneHundredSixAreavolumeComputeEnabled",
+   "killed_by": "FamCensusOneHundredSix",
    "status": "killed",
    "tag": "crash",
-   "first_failing_check": "terminated by signal 11: FAILED: D8-REVIT-CENSUS-0027 [true] the text is accepted: areavolume.compute_enabled: no such setting",
-   "test_seconds": 0.09,
-   "seconds": 0.1
+   "first_failing_check": "terminated by signal 11: FAILED: D8-REVIT-CENSUS-0487 [surface] the text is accepted: analysis.display_style: no such setting",
+   "test_seconds": 0.11,
+   "seconds": 0.11
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
-   "line": 107,
+   "line": 105,
    "function": "dino8::kernel::commandoptionsonehundredsix::Store::Set(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)",
-   "operator": "negation",
-   "desc": "remove !",
-   "original": "    if (!ms::Canonical(*sp, text, canon, msg)) return false;",
-   "mutated": "    if (ms::Canonical(*sp, text, canon, msg)) return false;",
-   "mutant_id": 26,
+   "operator": "bool-literal",
+   "desc": "false -> true",
+   "original": "    if (!sp) { msg = key + \": no such setting\"; return false; }",
+   "mutated": "    if (!sp) { msg = key + \": no such setting\"; return true; }",
+   "mutant_id": 48,
    "path": "schemata",
-   "killed_by": "extra::FamCensusOneHundredSixAreavolumeComputeEnabled",
+   "killed_by": "FamCensusOneHundredSix",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0027 [true] the text is accepted:",
-   "test_seconds": 0.1,
-   "seconds": 0.1,
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0487 [unknown] a key that is not declared is refused with a message naming it",
+   "test_seconds": 0.55,
+   "seconds": 0.62,
    "confirmed_alone": true
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
+   "line": 105,
+   "function": "dino8::kernel::commandoptionsonehundredsix::Store::Set(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "original": "    if (!sp) { msg = key + \": no such setting\"; return false; }",
+   "mutated": "    if (!sp) { msg = key - \": no such setting\"; return false; }",
+   "mutant_id": 62,
+   "path": "fallback",
+   "fallback_reason": "guarded form did not compile",
+   "build_seconds": 2.91,
+   "status": "compile_failed",
+   "message": "../src/dino8-kernel/include/dino8/kernel/revit_command_options_census106.h:105:26: error: no match for \u2018operator-\u2019 (operand types are \u2018const std::string\u2019 {aka \u2018const std::__cxx11::basic_string<char>\u2019} and \u2018const char [18]\u2019)",
+   "seconds": 2.97
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
@@ -1916,14 +1398,32 @@
    "desc": "false -> true",
    "original": "    if (!ms::Canonical(*sp, text, canon, msg)) return false;",
    "mutated": "    if (!ms::Canonical(*sp, text, canon, msg)) return true;",
-   "mutant_id": 51,
+   "mutant_id": 31,
    "path": "schemata",
-   "killed_by": "extra::FamCensusOneHundredSixAreavolumeComputeEnabled",
+   "killed_by": "FamCensusOneHundredSix",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0027 [refused text #] the text is refused",
-   "test_seconds": 0.12,
-   "seconds": 0.12,
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0487 [refused text #surfacex] the text is refused",
+   "test_seconds": 0.56,
+   "seconds": 0.63,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
+   "line": 107,
+   "function": "dino8::kernel::commandoptionsonehundredsix::Store::Set(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)",
+   "operator": "negation",
+   "desc": "remove !",
+   "original": "    if (!ms::Canonical(*sp, text, canon, msg)) return false;",
+   "mutated": "    if (ms::Canonical(*sp, text, canon, msg)) return false;",
+   "mutant_id": 50,
+   "path": "schemata",
+   "killed_by": "FamCensusOneHundredSix",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0487 [surface] the text is accepted:",
+   "test_seconds": 0.55,
+   "seconds": 0.6,
    "confirmed_alone": true
   },
   {
@@ -1934,14 +1434,14 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "    if (canon == cur) return true;  // unchanged: accepted, nothing to undo",
    "mutated": "    if (!(canon == cur)) return true;  // unchanged: accepted, nothing to undo",
-   "mutant_id": 10,
+   "mutant_id": 15,
    "path": "schemata",
-   "killed_by": "extra::FamCensusOneHundredSixAreavolumeComputeEnabled",
+   "killed_by": "FamCensusOneHundredSix",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0027 [true] the undo list holds 0 entries",
-   "test_seconds": 0.1,
-   "seconds": 0.1,
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0487 [surface] the undo list holds 0 entries",
+   "test_seconds": 0.55,
+   "seconds": 0.6,
    "confirmed_alone": true
   },
   {
@@ -1952,14 +1452,14 @@
    "desc": "true -> false",
    "original": "    if (canon == cur) return true;  // unchanged: accepted, nothing to undo",
    "mutated": "    if (canon == cur) return false;  // unchanged: accepted, nothing to undo",
-   "mutant_id": 46,
+   "mutant_id": 42,
    "path": "schemata",
-   "killed_by": "extra::FamCensusOneHundredSixAreavolumeComputeEnabled",
+   "killed_by": "FamCensusOneHundredSix",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0027 [true] the text is accepted:",
-   "test_seconds": 0.09,
-   "seconds": 0.09,
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0487 [surface] the text is accepted:",
+   "test_seconds": 0.55,
+   "seconds": 0.64,
    "confirmed_alone": true
   },
   {
@@ -1970,14 +1470,14 @@
    "desc": "== -> !=",
    "original": "    if (canon == cur) return true;  // unchanged: accepted, nothing to undo",
    "mutated": "    if (canon != cur) return true;  // unchanged: accepted, nothing to undo",
-   "mutant_id": 60,
+   "mutant_id": 58,
    "path": "schemata",
-   "killed_by": "extra::FamCensusOneHundredSixAreavolumeComputeEnabled",
+   "killed_by": "FamCensusOneHundredSix",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0027 [true] the undo list holds 0 entries",
-   "test_seconds": 0.09,
-   "seconds": 0.09,
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0487 [surface] the undo list holds 0 entries",
+   "test_seconds": 0.7,
+   "seconds": 0.75,
    "confirmed_alone": true
   },
   {
@@ -1988,14 +1488,14 @@
    "desc": "delete statement",
    "original": "    journal_.resize(cursor_);",
    "mutated": "    ;",
-   "mutant_id": 24,
+   "mutant_id": 20,
    "path": "schemata",
-   "killed_by": "extra::FamCensusOneHundredSixAreavolumeComputeEnabled",
+   "killed_by": "FamCensusOneHundredSix",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0027 [step 8] undo depth 2, got 4",
-   "test_seconds": 0.09,
-   "seconds": 0.09,
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0487 [step 8] undo depth 2, got 4",
+   "test_seconds": 0.56,
+   "seconds": 0.66,
    "confirmed_alone": true
   },
   {
@@ -2006,14 +1506,14 @@
    "desc": "delete statement",
    "original": "    journal_.push_back({key, cur, canon});",
    "mutated": "    ;",
-   "mutant_id": 32,
+   "mutant_id": 29,
    "path": "schemata",
-   "killed_by": "extra::FamCensusOneHundredSixAreavolumeComputeEnabled",
+   "killed_by": "FamCensusOneHundredSix",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0027 [false] the undo list holds 1 entries",
-   "test_seconds": 0.1,
-   "seconds": 0.1,
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0487 [vectors] the undo list holds 1 entries",
+   "test_seconds": 0.59,
+   "seconds": 0.68,
    "confirmed_alone": true
   },
   {
@@ -2024,14 +1524,14 @@
    "desc": "delete statement",
    "original": "    cursor_ = journal_.size();",
    "mutated": "    ;",
-   "mutant_id": 22,
+   "mutant_id": 4,
    "path": "schemata",
-   "killed_by": "extra::FamCensusOneHundredSixAreavolumeComputeEnabled",
+   "killed_by": "FamCensusOneHundredSix",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0027 [false] the undo list holds 1 entries",
-   "test_seconds": 0.1,
-   "seconds": 0.1,
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0487 [vectors] the undo list holds 1 entries",
+   "test_seconds": 0.83,
+   "seconds": 0.89,
    "confirmed_alone": true
   },
   {
@@ -2042,14 +1542,14 @@
    "desc": "delete statement",
    "original": "    cur = canon;",
    "mutated": "    ;",
-   "mutant_id": 28,
+   "mutant_id": 23,
    "path": "schemata",
-   "killed_by": "extra::FamCensusOneHundredSixAreavolumeComputeEnabled",
+   "killed_by": "FamCensusOneHundredSix",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0027 [false] stored as false, got true",
-   "test_seconds": 0.11,
-   "seconds": 0.11,
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0487 [vectors] stored as vectors, got surface",
+   "test_seconds": 0.54,
+   "seconds": 0.59,
    "confirmed_alone": true
   },
   {
@@ -2060,14 +1560,14 @@
    "desc": "true -> false",
    "original": "    return true;",
    "mutated": "    return false;",
-   "mutant_id": 30,
+   "mutant_id": 25,
    "path": "schemata",
-   "killed_by": "extra::FamCensusOneHundredSixAreavolumeComputeEnabled",
+   "killed_by": "FamCensusOneHundredSix",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0027 [false] the text is accepted:",
-   "test_seconds": 0.09,
-   "seconds": 0.1,
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0487 [vectors] the text is accepted:",
+   "test_seconds": 0.54,
+   "seconds": 0.61,
    "confirmed_alone": true
   },
   {
@@ -2078,14 +1578,14 @@
    "desc": "== -> !=",
    "original": "    if (cursor_ == 0) return false;",
    "mutated": "    if (cursor_ != 0) return false;",
-   "mutant_id": 13,
+   "mutant_id": 2,
    "path": "schemata",
-   "killed_by": "extra::FamCensusOneHundredSixAreavolumeComputeEnabled",
+   "killed_by": "FamCensusOneHundredSix",
    "status": "killed",
    "tag": "crash",
    "first_failing_check": "terminated by signal 11",
-   "test_seconds": 0.1,
-   "seconds": 0.1
+   "test_seconds": 0.07,
+   "seconds": 0.08
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
@@ -2095,31 +1595,14 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "    if (cursor_ == 0) return false;",
    "mutated": "    if (!(cursor_ == 0)) return false;",
-   "mutant_id": 42,
+   "mutant_id": 40,
    "path": "schemata",
-   "killed_by": "extra::FamCensusOneHundredSixAreavolumeComputeEnabled",
+   "killed_by": "FamCensusOneHundredSix",
    "status": "killed",
    "tag": "crash",
    "first_failing_check": "terminated by signal 11",
-   "test_seconds": 0.11,
-   "seconds": 0.11
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
-   "line": 118,
-   "function": "dino8::kernel::commandoptionsonehundredsix::Store::Undo()",
-   "operator": "literal-int",
-   "desc": "0 -> 1",
-   "original": "    if (cursor_ == 0) return false;",
-   "mutated": "    if (cursor_ == 1) return false;",
-   "mutant_id": 57,
-   "path": "schemata",
-   "killed_by": "extra::FamCensusOneHundredSixAreavolumeComputeEnabled",
-   "status": "killed",
-   "tag": "crash",
-   "first_failing_check": "terminated by signal 11",
-   "test_seconds": 0.09,
-   "seconds": 0.09
+   "test_seconds": 0.07,
+   "seconds": 0.07
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
@@ -2129,15 +1612,32 @@
    "desc": "false -> true",
    "original": "    if (cursor_ == 0) return false;",
    "mutated": "    if (cursor_ == 0) return true;",
-   "mutant_id": 69,
+   "mutant_id": 57,
    "path": "schemata",
-   "killed_by": "extra::FamCensusOneHundredSixAreavolumeComputeEnabled",
+   "killed_by": "FamCensusOneHundredSix",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0027 [step 0] result false",
-   "test_seconds": 0.1,
-   "seconds": 0.1,
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0487 [step 0] result false",
+   "test_seconds": 0.55,
+   "seconds": 0.62,
    "confirmed_alone": true
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
+   "line": 118,
+   "function": "dino8::kernel::commandoptionsonehundredsix::Store::Undo()",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "    if (cursor_ == 0) return false;",
+   "mutated": "    if (cursor_ == 1) return false;",
+   "mutant_id": 68,
+   "path": "schemata",
+   "killed_by": "FamCensusOneHundredSix",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "test_seconds": 0.08,
+   "seconds": 0.08
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
@@ -2147,14 +1647,14 @@
    "desc": "delete statement",
    "original": "    --cursor_;",
    "mutated": "    ;",
-   "mutant_id": 6,
+   "mutant_id": 19,
    "path": "schemata",
-   "killed_by": "extra::FamCensusOneHundredSixAreavolumeComputeEnabled",
+   "killed_by": "FamCensusOneHundredSix",
    "status": "killed",
    "tag": "crash",
    "first_failing_check": "terminated by signal 11",
-   "test_seconds": 0.09,
-   "seconds": 0.09
+   "test_seconds": 0.07,
+   "seconds": 0.07
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
@@ -2164,50 +1664,14 @@
    "desc": "true -> false",
    "original": "    return true;",
    "mutated": "    return false;",
-   "mutant_id": 20,
+   "mutant_id": 13,
    "path": "schemata",
-   "killed_by": "extra::FamCensusOneHundredSixAreavolumeComputeEnabled",
+   "killed_by": "FamCensusOneHundredSix",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0027 [step 6] result true",
-   "test_seconds": 0.07,
-   "seconds": 0.07,
-   "confirmed_alone": true
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
-   "line": 124,
-   "function": "dino8::kernel::commandoptionsonehundredsix::Store::Redo()",
-   "operator": "bool-literal",
-   "desc": "false -> true",
-   "original": "    if (cursor_ >= journal_.size()) return false;",
-   "mutated": "    if (cursor_ >= journal_.size()) return true;",
-   "mutant_id": 21,
-   "path": "schemata",
-   "killed_by": "extra::FamCensusOneHundredSixAreavolumeComputeEnabled",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0027 [step 1] result false",
-   "test_seconds": 0.07,
-   "seconds": 0.07,
-   "confirmed_alone": true
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
-   "line": 124,
-   "function": "dino8::kernel::commandoptionsonehundredsix::Store::Redo()",
-   "operator": "relational",
-   "desc": ">= -> <=",
-   "original": "    if (cursor_ >= journal_.size()) return false;",
-   "mutated": "    if (cursor_ <= journal_.size()) return false;",
-   "mutant_id": 43,
-   "path": "schemata",
-   "killed_by": "extra::FamCensusOneHundredSixAreavolumeComputeEnabled",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0027 [step 13] result true",
-   "test_seconds": 0.08,
-   "seconds": 0.08,
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0487 [step 6] result true",
+   "test_seconds": 0.54,
+   "seconds": 0.64,
    "confirmed_alone": true
   },
   {
@@ -2218,14 +1682,14 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "    if (cursor_ >= journal_.size()) return false;",
    "mutated": "    if (!(cursor_ >= journal_.size())) return false;",
-   "mutant_id": 58,
+   "mutant_id": 21,
    "path": "schemata",
-   "killed_by": "extra::FamCensusOneHundredSixAreavolumeComputeEnabled",
+   "killed_by": "FamCensusOneHundredSix",
    "status": "killed",
    "tag": "crash",
    "first_failing_check": "terminated by signal 11",
-   "test_seconds": 0.12,
-   "seconds": 0.12
+   "test_seconds": 0.07,
+   "seconds": 0.07
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
@@ -2235,14 +1699,50 @@
    "desc": ">= -> >",
    "original": "    if (cursor_ >= journal_.size()) return false;",
    "mutated": "    if (cursor_ > journal_.size()) return false;",
-   "mutant_id": 70,
+   "mutant_id": 43,
    "path": "schemata",
-   "killed_by": "extra::FamCensusOneHundredSixAreavolumeComputeEnabled",
+   "killed_by": "FamCensusOneHundredSix",
    "status": "killed",
    "tag": "crash",
    "first_failing_check": "terminated by signal 11",
-   "test_seconds": 0.1,
-   "seconds": 0.1
+   "test_seconds": 0.07,
+   "seconds": 0.08
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
+   "line": 124,
+   "function": "dino8::kernel::commandoptionsonehundredsix::Store::Redo()",
+   "operator": "bool-literal",
+   "desc": "false -> true",
+   "original": "    if (cursor_ >= journal_.size()) return false;",
+   "mutated": "    if (cursor_ >= journal_.size()) return true;",
+   "mutant_id": 59,
+   "path": "schemata",
+   "killed_by": "FamCensusOneHundredSix",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0487 [step 1] result false",
+   "test_seconds": 0.67,
+   "seconds": 0.76,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
+   "line": 124,
+   "function": "dino8::kernel::commandoptionsonehundredsix::Store::Redo()",
+   "operator": "relational",
+   "desc": ">= -> <=",
+   "original": "    if (cursor_ >= journal_.size()) return false;",
+   "mutated": "    if (cursor_ <= journal_.size()) return false;",
+   "mutant_id": 69,
+   "path": "schemata",
+   "killed_by": "FamCensusOneHundredSix",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0487 [step 13] result true",
+   "test_seconds": 0.64,
+   "seconds": 0.73,
+   "confirmed_alone": true
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
@@ -2252,14 +1752,14 @@
    "desc": "delete statement",
    "original": "    ++cursor_;",
    "mutated": "    ;",
-   "mutant_id": 14,
+   "mutant_id": 7,
    "path": "schemata",
-   "killed_by": "extra::FamCensusOneHundredSixAreavolumeComputeEnabled",
+   "killed_by": "FamCensusOneHundredSix",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0027 [step 13] undo depth 1, got 0",
-   "test_seconds": 0.08,
-   "seconds": 0.08,
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0487 [step 13] undo depth 1, got 0",
+   "test_seconds": 0.61,
+   "seconds": 0.7,
    "confirmed_alone": true
   },
   {
@@ -2270,14 +1770,14 @@
    "desc": "true -> false",
    "original": "    return true;",
    "mutated": "    return false;",
-   "mutant_id": 7,
+   "mutant_id": 16,
    "path": "schemata",
-   "killed_by": "extra::FamCensusOneHundredSixAreavolumeComputeEnabled",
+   "killed_by": "FamCensusOneHundredSix",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0027 [step 13] result true",
-   "test_seconds": 0.08,
-   "seconds": 0.08,
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0487 [step 13] result true",
+   "test_seconds": 0.62,
+   "seconds": 0.72,
    "confirmed_alone": true
   },
   {
@@ -2290,12 +1790,12 @@
    "mutated": "  size_t RedoDepth() const { return journal_.size() + cursor_; }",
    "mutant_id": 5,
    "path": "schemata",
-   "killed_by": "extra::FamCensusOneHundredSixAreavolumeComputeEnabled",
+   "killed_by": "FamCensusOneHundredSix",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0027 [refused text #] the lists are unchanged",
-   "test_seconds": 0.07,
-   "seconds": 0.07,
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0487 [refused text #surfacex] the lists are unchanged",
+   "test_seconds": 0.76,
+   "seconds": 0.85,
    "confirmed_alone": true
   },
   {
@@ -2305,14 +1805,14 @@
    "operator": "arith",
    "desc": "+ -> -",
    "original": "    for (const auto& kv : values_) out += kv.first + \"=\" + kv.second + \"\\n\";",
-   "mutated": "    for (const auto& kv : values_) out += kv.first - \"=\" + kv.second + \"\\n\";",
-   "mutant_id": 18,
+   "mutated": "    for (const auto& kv : values_) out += kv.first + \"=\" - kv.second + \"\\n\";",
+   "mutant_id": 10,
    "path": "fallback",
    "fallback_reason": "guarded form did not compile",
-   "build_seconds": 2.97,
+   "build_seconds": 2.41,
    "status": "compile_failed",
-   "message": "../src/dino8-kernel/include/dino8/kernel/revit_command_options_census106.h:135:52: error: no match for \u2018operator-\u2019 (operand types are \u2018const std::__cxx11::basic_string<char>\u2019 and \u2018const char [2]\u2019)",
-   "seconds": 3.02
+   "message": "../src/dino8-kernel/include/dino8/kernel/revit_command_options_census106.h:135:58: error: no match for \u2018operator-\u2019 (operand types are \u2018std::__cxx11::basic_string<char>\u2019 and \u2018const std::__cxx11::basic_string<char>\u2019)",
+   "seconds": 2.56
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
@@ -2322,13 +1822,13 @@
    "desc": "+ -> -",
    "original": "    for (const auto& kv : values_) out += kv.first + \"=\" + kv.second + \"\\n\";",
    "mutated": "    for (const auto& kv : values_) out += kv.first + \"=\" + kv.second - \"\\n\";",
-   "mutant_id": 47,
+   "mutant_id": 46,
    "path": "fallback",
    "fallback_reason": "guarded form did not compile",
-   "build_seconds": 2.67,
+   "build_seconds": 2.46,
    "status": "compile_failed",
    "message": "../src/dino8-kernel/include/dino8/kernel/revit_command_options_census106.h:135:70: error: no match for \u2018operator-\u2019 (operand types are \u2018std::__cxx11::basic_string<char>\u2019 and \u2018const char [2]\u2019)",
-   "seconds": 2.77
+   "seconds": 2.48
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
@@ -2338,13 +1838,13 @@
    "desc": "+= -> -=",
    "original": "    for (const auto& kv : values_) out += kv.first + \"=\" + kv.second + \"\\n\";",
    "mutated": "    for (const auto& kv : values_) out -= kv.first + \"=\" + kv.second + \"\\n\";",
-   "mutant_id": 61,
+   "mutant_id": 60,
    "path": "fallback",
    "fallback_reason": "guarded form did not compile",
-   "build_seconds": 2.62,
+   "build_seconds": 2.86,
    "status": "compile_failed",
    "message": "../src/dino8-kernel/include/dino8/kernel/revit_command_options_census106.h:135:40: error: no match for \u2018operator-=\u2019 (operand types are \u2018std::string\u2019 {aka \u2018std::__cxx11::basic_string<char>\u2019} and \u2018std::__cxx11::basic_string<char>\u2019)",
-   "seconds": 2.7
+   "seconds": 2.87
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
@@ -2353,14 +1853,14 @@
    "operator": "arith",
    "desc": "+ -> -",
    "original": "    for (const auto& kv : values_) out += kv.first + \"=\" + kv.second + \"\\n\";",
-   "mutated": "    for (const auto& kv : values_) out += kv.first + \"=\" - kv.second + \"\\n\";",
-   "mutant_id": 71,
+   "mutated": "    for (const auto& kv : values_) out += kv.first - \"=\" + kv.second + \"\\n\";",
+   "mutant_id": 70,
    "path": "fallback",
    "fallback_reason": "guarded form did not compile",
-   "build_seconds": 2.98,
+   "build_seconds": 2.56,
    "status": "compile_failed",
-   "message": "../src/dino8-kernel/include/dino8/kernel/revit_command_options_census106.h:135:58: error: no match for \u2018operator-\u2019 (operand types are \u2018std::__cxx11::basic_string<char>\u2019 and \u2018const std::__cxx11::basic_string<char>\u2019)",
-   "seconds": 3.01
+   "message": "../src/dino8-kernel/include/dino8/kernel/revit_command_options_census106.h:135:52: error: no match for \u2018operator-\u2019 (operand types are \u2018const std::__cxx11::basic_string<char>\u2019 and \u2018const char [2]\u2019)",
+   "seconds": 2.58
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
@@ -2370,14 +1870,14 @@
    "desc": "return <expr> -> return {}",
    "original": "    return out;",
    "mutated": "    return {};",
-   "mutant_id": 11,
+   "mutant_id": 17,
    "path": "schemata",
-   "killed_by": "extra::FamCensusOneHundredSixAreavolumeComputeEnabled",
+   "killed_by": "FamCensusOneHundredSix",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0027 [lines] one saved line per declared setting",
-   "test_seconds": 0.07,
-   "seconds": 0.08,
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0487 [lines] one saved line per declared setting",
+   "test_seconds": 0.45,
+   "seconds": 0.51,
    "confirmed_alone": true
   },
   {
@@ -2388,14 +1888,14 @@
    "desc": "delete statement",
    "original": "    Reset();",
    "mutated": "    ;",
-   "mutant_id": 19,
+   "mutant_id": 32,
    "path": "schemata",
-   "killed_by": "extra::FamCensusOneHundredSixAreavolumeComputeEnabled",
+   "killed_by": "FamCensusOneHundredSix",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0027 [text ] value true, got false",
-   "test_seconds": 0.1,
-   "seconds": 0.1,
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0487 [text ] value surface, got vectors",
+   "test_seconds": 0.58,
+   "seconds": 0.69,
    "confirmed_alone": true
   },
   {
@@ -2406,14 +1906,14 @@
    "desc": "0 -> 1",
    "original": "    int bad = 0;",
    "mutated": "    int bad = 1;",
-   "mutant_id": 37,
+   "mutant_id": 24,
    "path": "schemata",
-   "killed_by": "extra::FamCensusOneHundredSixAreavolumeComputeEnabled",
+   "killed_by": "FamCensusOneHundredSix",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0027 [load] the saved text loads without a bad line",
-   "test_seconds": 0.09,
-   "seconds": 0.09,
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0487 [load] the saved text loads without a bad line",
+   "test_seconds": 0.86,
+   "seconds": 0.96,
    "confirmed_alone": true
   },
   {
@@ -2424,32 +1924,14 @@
    "desc": "0 -> 1",
    "original": "    size_t pos = 0;",
    "mutated": "    size_t pos = 1;",
-   "mutant_id": 33,
+   "mutant_id": 36,
    "path": "schemata",
-   "killed_by": "extra::FamCensusOneHundredSixAreavolumeComputeEnabled",
+   "killed_by": "FamCensusOneHundredSix",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0027 [load] the saved text loads without a bad line",
-   "test_seconds": 0.09,
-   "seconds": 0.09,
-   "confirmed_alone": true
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
-   "line": 144,
-   "function": "dino8::kernel::commandoptionsonehundredsix::Store::Load(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
-   "operator": "loop-bound",
-   "desc": "loop bound: last iteration dropped (i + 1 < n)",
-   "original": "    while (pos < text.size()) {",
-   "mutated": "    while (pos + 1 < text.size()) {",
-   "mutant_id": 27,
-   "path": "schemata",
-   "killed_by": "extra::FamCensusOneHundredSixAreavolumeComputeEnabled",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0027 [text areavolume.compute_enabl...] bad lines 1, got 0",
-   "test_seconds": 0.09,
-   "seconds": 0.09,
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0487 [load] the saved text loads without a bad line",
+   "test_seconds": 0.57,
+   "seconds": 0.66,
    "confirmed_alone": true
   },
   {
@@ -2460,14 +1942,32 @@
    "desc": "< -> >",
    "original": "    while (pos < text.size()) {",
    "mutated": "    while (pos > text.size()) {",
-   "mutant_id": 50,
+   "mutant_id": 34,
    "path": "schemata",
-   "killed_by": "extra::FamCensusOneHundredSixAreavolumeComputeEnabled",
+   "killed_by": "FamCensusOneHundredSix",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0027 [load] the value comes back as false, got true",
-   "test_seconds": 0.09,
-   "seconds": 0.09,
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0487 [load] the value comes back as vectors, got surface",
+   "test_seconds": 0.62,
+   "seconds": 0.7,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
+   "line": 144,
+   "function": "dino8::kernel::commandoptionsonehundredsix::Store::Load(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "loop-bound",
+   "desc": "loop bound: last iteration dropped (i + 1 < n)",
+   "original": "    while (pos < text.size()) {",
+   "mutated": "    while (pos + 1 < text.size()) {",
+   "mutant_id": 54,
+   "path": "schemata",
+   "killed_by": "FamCensusOneHundredSix",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0487 [text analysis.display_style=v...] bad lines 1, got 0",
+   "test_seconds": 0.69,
+   "seconds": 0.78,
    "confirmed_alone": true
   },
   {
@@ -2478,13 +1978,13 @@
    "desc": "< -> <=",
    "original": "    while (pos < text.size()) {",
    "mutated": "    while (pos <= text.size()) {",
-   "mutant_id": 64,
+   "mutant_id": 66,
    "path": "schemata",
    "status": "survived",
    "tag": null,
    "first_failing_check": null,
-   "test_seconds": 6.05,
-   "seconds": 6.09
+   "test_seconds": 0.7,
+   "seconds": 0.79
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
@@ -2494,9 +1994,9 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "      if (nl == std::string::npos) nl = text.size();",
    "mutated": "      if (!(nl == std::string::npos)) nl = text.size();",
-   "mutant_id": 35,
+   "mutant_id": 11,
    "path": "schemata",
-   "killed_by": "extra::FamCensusOneHundredSixAreavolumeComputeEnabled",
+   "killed_by": "FamCensusOneHundredSix",
    "status": "killed",
    "tag": "timeout",
    "first_failing_check": "timeout after 20s",
@@ -2511,14 +2011,14 @@
    "desc": "== -> !=",
    "original": "      if (nl == std::string::npos) nl = text.size();",
    "mutated": "      if (nl != std::string::npos) nl = text.size();",
-   "mutant_id": 54,
+   "mutant_id": 47,
    "path": "schemata",
-   "killed_by": "extra::FamCensusOneHundredSixAreavolumeComputeEnabled",
+   "killed_by": "FamCensusOneHundredSix",
    "status": "killed",
    "tag": "timeout",
    "first_failing_check": "timeout after 20s",
-   "test_seconds": 20.11,
-   "seconds": 20.11
+   "test_seconds": 20.13,
+   "seconds": 20.13
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
@@ -2528,32 +2028,33 @@
    "desc": "- -> +",
    "original": "      std::string line = text.substr(pos, nl - pos);",
    "mutated": "      std::string line = text.substr(pos, nl + pos);",
-   "mutant_id": 4,
+   "mutant_id": 38,
    "path": "schemata",
-   "killed_by": "extra::FamCensusOneHundredSixAreavolumeComputeEnabled",
+   "killed_by": "FamCensusOneHundredSix",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0027 [load] the saved text loads without a bad line",
-   "test_seconds": 0.09,
-   "seconds": 0.09,
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0487 [load] the saved text loads without a bad line",
+   "test_seconds": 0.84,
+   "seconds": 0.92,
    "confirmed_alone": true
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
    "line": 148,
    "function": "dino8::kernel::commandoptionsonehundredsix::Store::Load(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
-   "operator": "arith",
-   "desc": "+ -> -",
+   "operator": "literal-int",
+   "desc": "1 -> 2",
    "original": "      pos = nl + 1;",
-   "mutated": "      pos = nl - 1;",
-   "mutant_id": 31,
+   "mutated": "      pos = nl + 2;",
+   "mutant_id": 30,
    "path": "schemata",
-   "killed_by": "extra::FamCensusOneHundredSixAreavolumeComputeEnabled",
+   "killed_by": "FamCensusOneHundredSix",
    "status": "killed",
-   "tag": "timeout",
-   "first_failing_check": "timeout after 20s",
-   "test_seconds": 20.1,
-   "seconds": 20.1
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0487 [load] the saved text loads without a bad line",
+   "test_seconds": 0.64,
+   "seconds": 0.73,
+   "confirmed_alone": true
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
@@ -2563,14 +2064,14 @@
    "desc": "insert unary minus before 1",
    "original": "      pos = nl + 1;",
    "mutated": "      pos = nl + -1;",
-   "mutant_id": 52,
+   "mutant_id": 53,
    "path": "schemata",
-   "killed_by": "extra::FamCensusOneHundredSixAreavolumeComputeEnabled",
+   "killed_by": "FamCensusOneHundredSix",
    "status": "killed",
    "tag": "timeout",
    "first_failing_check": "timeout after 20s",
-   "test_seconds": 20.11,
-   "seconds": 20.11
+   "test_seconds": 20.1,
+   "seconds": 20.1
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
@@ -2582,30 +2083,29 @@
    "mutated": "      ;",
    "mutant_id": 65,
    "path": "schemata",
-   "killed_by": "extra::FamCensusOneHundredSixAreavolumeComputeEnabled",
+   "killed_by": "FamCensusOneHundredSix",
    "status": "killed",
    "tag": "timeout",
    "first_failing_check": "timeout after 20s",
-   "test_seconds": 20.12,
-   "seconds": 20.12
+   "test_seconds": 20.11,
+   "seconds": 20.11
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
    "line": 148,
    "function": "dino8::kernel::commandoptionsonehundredsix::Store::Load(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
-   "operator": "literal-int",
-   "desc": "1 -> 2",
+   "operator": "arith",
+   "desc": "+ -> -",
    "original": "      pos = nl + 1;",
-   "mutated": "      pos = nl + 2;",
+   "mutated": "      pos = nl - 1;",
    "mutant_id": 73,
    "path": "schemata",
-   "killed_by": "extra::FamCensusOneHundredSixAreavolumeComputeEnabled",
+   "killed_by": "FamCensusOneHundredSix",
    "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0027 [load] the saved text loads without a bad line",
-   "test_seconds": 0.08,
-   "seconds": 0.08,
-   "confirmed_alone": true
+   "tag": "timeout",
+   "first_failing_check": "timeout after 20s",
+   "test_seconds": 20.1,
+   "seconds": 20.1
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
@@ -2615,9 +2115,9 @@
    "desc": "1 -> 0",
    "original": "      pos = nl + 1;",
    "mutated": "      pos = nl + 0;",
-   "mutant_id": 76,
+   "mutant_id": 77,
    "path": "schemata",
-   "killed_by": "extra::FamCensusOneHundredSixAreavolumeComputeEnabled",
+   "killed_by": "FamCensusOneHundredSix",
    "status": "killed",
    "tag": "timeout",
    "first_failing_check": "timeout after 20s",
@@ -2629,17 +2129,18 @@
    "line": 149,
    "function": "dino8::kernel::commandoptionsonehundredsix::Store::Load(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
    "operator": "negation",
-   "desc": "if (cond) -> if (!(cond))",
+   "desc": "remove !",
    "original": "      if (!line.empty() && line.back() == '\\r') line.pop_back();",
-   "mutated": "      if (!(!line.empty() && line.back() == '\\r')) line.pop_back();",
-   "mutant_id": 12,
+   "mutated": "      if (line.empty() && line.back() == '\\r') line.pop_back();",
+   "mutant_id": 35,
    "path": "schemata",
-   "killed_by": "extra::FamCensusOneHundredSixAreavolumeComputeEnabled",
+   "killed_by": "FamCensusOneHundredSix",
    "status": "killed",
-   "tag": "crash",
-   "first_failing_check": "terminated by signal 11: FAILED: D8-REVIT-CENSUS-0027 [load] the saved text loads without a bad line",
-   "test_seconds": 0.08,
-   "seconds": 0.08
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0487 [text   analysis.display_style...] bad lines 0, got 1",
+   "test_seconds": 0.67,
+   "seconds": 0.76,
+   "confirmed_alone": true
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
@@ -2649,14 +2150,14 @@
    "desc": "== -> !=",
    "original": "      if (!line.empty() && line.back() == '\\r') line.pop_back();",
    "mutated": "      if (!line.empty() && line.back() != '\\r') line.pop_back();",
-   "mutant_id": 41,
+   "mutant_id": 55,
    "path": "schemata",
-   "killed_by": "extra::FamCensusOneHundredSixAreavolumeComputeEnabled",
+   "killed_by": "FamCensusOneHundredSix",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0027 [load] the saved text loads without a bad line",
-   "test_seconds": 0.08,
-   "seconds": 0.08,
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0487 [load] the saved text loads without a bad line",
+   "test_seconds": 0.66,
+   "seconds": 0.74,
    "confirmed_alone": true
   },
   {
@@ -2667,14 +2168,14 @@
    "desc": "&& -> ||",
    "original": "      if (!line.empty() && line.back() == '\\r') line.pop_back();",
    "mutated": "      if (!line.empty() || line.back() == '\\r') line.pop_back();",
-   "mutant_id": 56,
+   "mutant_id": 67,
    "path": "schemata",
-   "killed_by": "extra::FamCensusOneHundredSixAreavolumeComputeEnabled",
+   "killed_by": "FamCensusOneHundredSix",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0027 [load] the saved text loads without a bad line",
-   "test_seconds": 0.09,
-   "seconds": 0.09,
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0487 [load] the saved text loads without a bad line",
+   "test_seconds": 0.67,
+   "seconds": 0.75,
    "confirmed_alone": true
   },
   {
@@ -2682,17 +2183,34 @@
    "line": 149,
    "function": "dino8::kernel::commandoptionsonehundredsix::Store::Load(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
    "operator": "negation",
-   "desc": "remove !",
+   "desc": "if (cond) -> if (!(cond))",
    "original": "      if (!line.empty() && line.back() == '\\r') line.pop_back();",
-   "mutated": "      if (line.empty() && line.back() == '\\r') line.pop_back();",
-   "mutant_id": 68,
+   "mutated": "      if (!(!line.empty() && line.back() == '\\r')) line.pop_back();",
+   "mutant_id": 74,
    "path": "schemata",
-   "killed_by": "extra::FamCensusOneHundredSixAreavolumeComputeEnabled",
+   "killed_by": "FamCensusOneHundredSix",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: D8-REVIT-CENSUS-0487 [load] the saved text loads without a bad line",
+   "test_seconds": 0.08,
+   "seconds": 0.08
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
+   "line": 151,
+   "function": "dino8::kernel::commandoptionsonehundredsix::Store::Load(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "logical",
+   "desc": "|| -> &&",
+   "original": "      if (t.empty() || t[0] == '#') continue;",
+   "mutated": "      if (t.empty() && t[0] == '#') continue;",
+   "mutant_id": 28,
+   "path": "schemata",
+   "killed_by": "FamCensusOneHundredSix",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0027 [text   areavolume.compute_ena...] bad lines 0, got 1",
-   "test_seconds": 0.09,
-   "seconds": 0.09,
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0487 [text   analysis.display_style...] bad lines 0, got 3",
+   "test_seconds": 0.69,
+   "seconds": 0.78,
    "confirmed_alone": true
   },
   {
@@ -2703,50 +2221,14 @@
    "desc": "continue -> break",
    "original": "      if (t.empty() || t[0] == '#') continue;",
    "mutated": "      if (t.empty() || t[0] == '#') break;",
-   "mutant_id": 34,
+   "mutant_id": 52,
    "path": "schemata",
-   "killed_by": "extra::FamCensusOneHundredSixAreavolumeComputeEnabled",
+   "killed_by": "FamCensusOneHundredSix",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0027 [text ?areavolume.compute_enab...] value false, got true",
-   "test_seconds": 0.09,
-   "seconds": 0.09,
-   "confirmed_alone": true
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
-   "line": 151,
-   "function": "dino8::kernel::commandoptionsonehundredsix::Store::Load(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
-   "operator": "logical",
-   "desc": "|| -> &&",
-   "original": "      if (t.empty() || t[0] == '#') continue;",
-   "mutated": "      if (t.empty() && t[0] == '#') continue;",
-   "mutant_id": 53,
-   "path": "schemata",
-   "killed_by": "extra::FamCensusOneHundredSixAreavolumeComputeEnabled",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0027 [text   areavolume.compute_ena...] bad lines 0, got 3",
-   "test_seconds": 0.09,
-   "seconds": 0.09,
-   "confirmed_alone": true
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
-   "line": 151,
-   "function": "dino8::kernel::commandoptionsonehundredsix::Store::Load(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
-   "operator": "relational",
-   "desc": "== -> !=",
-   "original": "      if (t.empty() || t[0] == '#') continue;",
-   "mutated": "      if (t.empty() || t[0] != '#') continue;",
-   "mutant_id": 66,
-   "path": "schemata",
-   "killed_by": "extra::FamCensusOneHundredSixAreavolumeComputeEnabled",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0027 [load] the value comes back as false, got true",
-   "test_seconds": 0.06,
-   "seconds": 0.06,
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0487 [text ?analysis.display_style=...] value vectors, got surface",
+   "test_seconds": 0.72,
+   "seconds": 0.83,
    "confirmed_alone": true
   },
   {
@@ -2757,14 +2239,14 @@
    "desc": "0 -> 1",
    "original": "      if (t.empty() || t[0] == '#') continue;",
    "mutated": "      if (t.empty() || t[1] == '#') continue;",
-   "mutant_id": 74,
+   "mutant_id": 64,
    "path": "schemata",
-   "killed_by": "extra::FamCensusOneHundredSixAreavolumeComputeEnabled",
+   "killed_by": "FamCensusOneHundredSix",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0027 [text   areavolume.compute_ena...] bad lines 0, got 1",
-   "test_seconds": 0.08,
-   "seconds": 0.08,
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0487 [text   analysis.display_style...] bad lines 0, got 1",
+   "test_seconds": 0.7,
+   "seconds": 0.79,
    "confirmed_alone": true
   },
   {
@@ -2775,14 +2257,32 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "      if (t.empty() || t[0] == '#') continue;",
    "mutated": "      if (!(t.empty() || t[0] == '#')) continue;",
-   "mutant_id": 77,
+   "mutant_id": 72,
    "path": "schemata",
-   "killed_by": "extra::FamCensusOneHundredSixAreavolumeComputeEnabled",
+   "killed_by": "FamCensusOneHundredSix",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0027 [load] the value comes back as false, got true",
-   "test_seconds": 0.08,
-   "seconds": 0.08,
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0487 [load] the value comes back as vectors, got surface",
+   "test_seconds": 0.65,
+   "seconds": 0.74,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
+   "line": 151,
+   "function": "dino8::kernel::commandoptionsonehundredsix::Store::Load(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "original": "      if (t.empty() || t[0] == '#') continue;",
+   "mutated": "      if (t.empty() || t[0] != '#') continue;",
+   "mutant_id": 76,
+   "path": "schemata",
+   "killed_by": "FamCensusOneHundredSix",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0487 [load] the value comes back as vectors, got surface",
+   "test_seconds": 0.58,
+   "seconds": 0.67,
    "confirmed_alone": true
   },
   {
@@ -2793,14 +2293,14 @@
    "desc": "continue -> break",
    "original": "      if (eq == std::string::npos) { ++bad; continue; }",
    "mutated": "      if (eq == std::string::npos) { ++bad; break; }",
-   "mutant_id": 38,
+   "mutant_id": 22,
    "path": "schemata",
-   "killed_by": "extra::FamCensusOneHundredSixAreavolumeComputeEnabled",
+   "killed_by": "FamCensusOneHundredSix",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0027 [text junk?areavolume.compute_...] value false, got true",
-   "test_seconds": 0.08,
-   "seconds": 0.08,
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0487 [text junk?analysis.display_st...] value vectors, got surface",
+   "test_seconds": 0.66,
+   "seconds": 0.75,
    "confirmed_alone": true
   },
   {
@@ -2811,14 +2311,14 @@
    "desc": "== -> !=",
    "original": "      if (eq == std::string::npos) { ++bad; continue; }",
    "mutated": "      if (eq != std::string::npos) { ++bad; continue; }",
-   "mutant_id": 55,
+   "mutant_id": 51,
    "path": "schemata",
-   "killed_by": "extra::FamCensusOneHundredSixAreavolumeComputeEnabled",
+   "killed_by": "FamCensusOneHundredSix",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0027 [load] the saved text loads without a bad line",
-   "test_seconds": 0.13,
-   "seconds": 0.13,
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0487 [load] the saved text loads without a bad line",
+   "test_seconds": 0.59,
+   "seconds": 0.63,
    "confirmed_alone": true
   },
   {
@@ -2829,14 +2329,14 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "      if (eq == std::string::npos) { ++bad; continue; }",
    "mutated": "      if (!(eq == std::string::npos)) { ++bad; continue; }",
-   "mutant_id": 67,
+   "mutant_id": 63,
    "path": "schemata",
-   "killed_by": "extra::FamCensusOneHundredSixAreavolumeComputeEnabled",
+   "killed_by": "FamCensusOneHundredSix",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0027 [load] the saved text loads without a bad line",
-   "test_seconds": 0.11,
-   "seconds": 0.11,
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0487 [load] the saved text loads without a bad line",
+   "test_seconds": 0.51,
+   "seconds": 0.61,
    "confirmed_alone": true
   },
   {
@@ -2847,14 +2347,68 @@
    "desc": "0 -> 1",
    "original": "      const ms::Spec* sp = FindSpec(ms::TrimBlanks(t.substr(0, eq)));",
    "mutated": "      const ms::Spec* sp = FindSpec(ms::TrimBlanks(t.substr(1, eq)));",
-   "mutant_id": 29,
+   "mutant_id": 37,
    "path": "schemata",
-   "killed_by": "extra::FamCensusOneHundredSixAreavolumeComputeEnabled",
+   "killed_by": "FamCensusOneHundredSix",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0027 [load] the saved text loads without a bad line",
-   "test_seconds": 0.09,
-   "seconds": 0.1,
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0487 [load] the saved text loads without a bad line",
+   "test_seconds": 0.67,
+   "seconds": 0.76,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
+   "line": 156,
+   "function": "dino8::kernel::commandoptionsonehundredsix::Store::Load(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "break-continue",
+   "desc": "continue -> break",
+   "original": "      if (!sp || !ms::Canonical(*sp, t.substr(eq + 1), canon, msg)) { ++bad; continue; }",
+   "mutated": "      if (!sp || !ms::Canonical(*sp, t.substr(eq + 1), canon, msg)) { ++bad; break; }",
+   "mutant_id": 18,
+   "path": "schemata",
+   "killed_by": "FamCensusOneHundredSix",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0487 [text nosuch.key=1?analysis.di...] value vectors, got surface",
+   "test_seconds": 0.67,
+   "seconds": 0.71,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
+   "line": 156,
+   "function": "dino8::kernel::commandoptionsonehundredsix::Store::Load(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1",
+   "original": "      if (!sp || !ms::Canonical(*sp, t.substr(eq + 1), canon, msg)) { ++bad; continue; }",
+   "mutated": "      if (!sp || !ms::Canonical(*sp, t.substr(eq + -1), canon, msg)) { ++bad; continue; }",
+   "mutant_id": 49,
+   "path": "schemata",
+   "killed_by": "FamCensusOneHundredSix",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0487 [load] the saved text loads without a bad line",
+   "test_seconds": 0.58,
+   "seconds": 0.7,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
+   "line": 156,
+   "function": "dino8::kernel::commandoptionsonehundredsix::Store::Load(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "literal-int",
+   "desc": "1 -> 2",
+   "original": "      if (!sp || !ms::Canonical(*sp, t.substr(eq + 1), canon, msg)) { ++bad; continue; }",
+   "mutated": "      if (!sp || !ms::Canonical(*sp, t.substr(eq + 2), canon, msg)) { ++bad; continue; }",
+   "mutant_id": 61,
+   "path": "schemata",
+   "killed_by": "FamCensusOneHundredSix",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: extra::FamCensusOneHundredSixAnalysisDisplayStyle threw an uncaught exception instead of completing (basic_string::substr: __pos (which is 14) > this->size() (which is 13))",
+   "test_seconds": 0.41,
+   "seconds": 0.45,
    "confirmed_alone": true
   },
   {
@@ -2865,12 +2419,12 @@
    "desc": "remove !",
    "original": "      if (!sp || !ms::Canonical(*sp, t.substr(eq + 1), canon, msg)) { ++bad; continue; }",
    "mutated": "      if (sp || !ms::Canonical(*sp, t.substr(eq + 1), canon, msg)) { ++bad; continue; }",
-   "mutant_id": 25,
+   "mutant_id": 71,
    "path": "schemata",
-   "killed_by": "extra::FamCensusOneHundredSixAreavolumeComputeEnabled",
+   "killed_by": "FamCensusOneHundredSix",
    "status": "killed",
    "tag": "crash",
-   "first_failing_check": "terminated by signal 11: FAILED: D8-REVIT-CENSUS-0027 [load] the saved text loads without a bad line",
+   "first_failing_check": "terminated by signal 11: FAILED: D8-REVIT-CENSUS-0487 [load] the saved text loads without a bad line",
    "test_seconds": 0.08,
    "seconds": 0.08
   },
@@ -2882,14 +2436,14 @@
    "desc": "|| -> &&",
    "original": "      if (!sp || !ms::Canonical(*sp, t.substr(eq + 1), canon, msg)) { ++bad; continue; }",
    "mutated": "      if (!sp && !ms::Canonical(*sp, t.substr(eq + 1), canon, msg)) { ++bad; continue; }",
-   "mutant_id": 48,
+   "mutant_id": 75,
    "path": "schemata",
-   "killed_by": "extra::FamCensusOneHundredSixAreavolumeComputeEnabled",
+   "killed_by": "FamCensusOneHundredSix",
    "status": "killed",
    "tag": "crash",
-   "first_failing_check": "terminated by signal 11: FAILED: D8-REVIT-CENSUS-0027 [load] the value comes back as false, got",
-   "test_seconds": 0.09,
-   "seconds": 0.09
+   "first_failing_check": "terminated by signal 11: FAILED: D8-REVIT-CENSUS-0487 [load] the value comes back as vectors, got",
+   "test_seconds": 0.07,
+   "seconds": 0.07
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
@@ -2899,103 +2453,14 @@
    "desc": "+ -> -",
    "original": "      if (!sp || !ms::Canonical(*sp, t.substr(eq + 1), canon, msg)) { ++bad; continue; }",
    "mutated": "      if (!sp || !ms::Canonical(*sp, t.substr(eq - 1), canon, msg)) { ++bad; continue; }",
-   "mutant_id": 62,
-   "path": "schemata",
-   "killed_by": "extra::FamCensusOneHundredSixAreavolumeComputeEnabled",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0027 [load] the saved text loads without a bad line",
-   "test_seconds": 0.07,
-   "seconds": 0.07,
-   "confirmed_alone": true
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
-   "line": 156,
-   "function": "dino8::kernel::commandoptionsonehundredsix::Store::Load(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
-   "operator": "break-continue",
-   "desc": "continue -> break",
-   "original": "      if (!sp || !ms::Canonical(*sp, t.substr(eq + 1), canon, msg)) { ++bad; continue; }",
-   "mutated": "      if (!sp || !ms::Canonical(*sp, t.substr(eq + 1), canon, msg)) { ++bad; break; }",
-   "mutant_id": 72,
-   "path": "schemata",
-   "killed_by": "extra::FamCensusOneHundredSixAreavolumeComputeEnabled",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0027 [text nosuch.key=1?areavolume....] value false, got true",
-   "test_seconds": 0.09,
-   "seconds": 0.09,
-   "confirmed_alone": true
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
-   "line": 156,
-   "function": "dino8::kernel::commandoptionsonehundredsix::Store::Load(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
-   "operator": "literal-int",
-   "desc": "1 -> 2",
-   "original": "      if (!sp || !ms::Canonical(*sp, t.substr(eq + 1), canon, msg)) { ++bad; continue; }",
-   "mutated": "      if (!sp || !ms::Canonical(*sp, t.substr(eq + 2), canon, msg)) { ++bad; continue; }",
-   "mutant_id": 75,
-   "path": "schemata",
-   "killed_by": "extra::FamCensusOneHundredSixAreavolumeComputeEnabled",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: extra::FamCensusOneHundredSixAreavolumeComputeEnabled threw an uncaught exception instead of completing (basic_string::substr: __pos (which is 14) > this->size() (which is 13))",
-   "test_seconds": 0.09,
-   "seconds": 0.09,
-   "confirmed_alone": true
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
-   "line": 156,
-   "function": "dino8::kernel::commandoptionsonehundredsix::Store::Load(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
-   "operator": "unary-minus",
-   "desc": "insert unary minus before 1",
-   "original": "      if (!sp || !ms::Canonical(*sp, t.substr(eq + 1), canon, msg)) { ++bad; continue; }",
-   "mutated": "      if (!sp || !ms::Canonical(*sp, t.substr(eq + -1), canon, msg)) { ++bad; continue; }",
    "mutant_id": 78,
    "path": "schemata",
-   "killed_by": "extra::FamCensusOneHundredSixAreavolumeComputeEnabled",
+   "killed_by": "FamCensusOneHundredSix",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0027 [load] the saved text loads without a bad line",
-   "test_seconds": 0.09,
-   "seconds": 0.09,
-   "confirmed_alone": true
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
-   "line": 156,
-   "function": "dino8::kernel::commandoptionsonehundredsix::Store::Load(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
-   "operator": "negation",
-   "desc": "if (cond) -> if (!(cond))",
-   "original": "      if (!sp || !ms::Canonical(*sp, t.substr(eq + 1), canon, msg)) { ++bad; continue; }",
-   "mutated": "      if (!(!sp || !ms::Canonical(*sp, t.substr(eq + 1), canon, msg))) { ++bad; continue; }",
-   "mutant_id": 79,
-   "path": "schemata",
-   "killed_by": "extra::FamCensusOneHundredSixAreavolumeComputeEnabled",
-   "status": "killed",
-   "tag": "crash",
-   "first_failing_check": "terminated by signal 11: FAILED: D8-REVIT-CENSUS-0027 [load] the saved text loads without a bad line",
-   "test_seconds": 0.09,
-   "seconds": 0.09
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
-   "line": 156,
-   "function": "dino8::kernel::commandoptionsonehundredsix::Store::Load(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
-   "operator": "literal-int",
-   "desc": "1 -> 0",
-   "original": "      if (!sp || !ms::Canonical(*sp, t.substr(eq + 1), canon, msg)) { ++bad; continue; }",
-   "mutated": "      if (!sp || !ms::Canonical(*sp, t.substr(eq + 0), canon, msg)) { ++bad; continue; }",
-   "mutant_id": 80,
-   "path": "schemata",
-   "killed_by": "extra::FamCensusOneHundredSixAreavolumeComputeEnabled",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0027 [load] the saved text loads without a bad line",
-   "test_seconds": 0.09,
-   "seconds": 0.09,
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0487 [load] the saved text loads without a bad line",
+   "test_seconds": 0.63,
+   "seconds": 0.72,
    "confirmed_alone": true
   },
   {
@@ -3006,14 +2471,49 @@
    "desc": "remove !",
    "original": "      if (!sp || !ms::Canonical(*sp, t.substr(eq + 1), canon, msg)) { ++bad; continue; }",
    "mutated": "      if (!sp || ms::Canonical(*sp, t.substr(eq + 1), canon, msg)) { ++bad; continue; }",
-   "mutant_id": 81,
+   "mutant_id": 79,
    "path": "schemata",
-   "killed_by": "extra::FamCensusOneHundredSixAreavolumeComputeEnabled",
+   "killed_by": "FamCensusOneHundredSix",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0027 [load] the saved text loads without a bad line",
-   "test_seconds": 0.09,
-   "seconds": 0.09,
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0487 [load] the saved text loads without a bad line",
+   "test_seconds": 0.65,
+   "seconds": 0.74,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
+   "line": 156,
+   "function": "dino8::kernel::commandoptionsonehundredsix::Store::Load(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "      if (!sp || !ms::Canonical(*sp, t.substr(eq + 1), canon, msg)) { ++bad; continue; }",
+   "mutated": "      if (!(!sp || !ms::Canonical(*sp, t.substr(eq + 1), canon, msg))) { ++bad; continue; }",
+   "mutant_id": 80,
+   "path": "schemata",
+   "killed_by": "FamCensusOneHundredSix",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: D8-REVIT-CENSUS-0487 [load] the saved text loads without a bad line",
+   "test_seconds": 0.08,
+   "seconds": 0.08
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
+   "line": 156,
+   "function": "dino8::kernel::commandoptionsonehundredsix::Store::Load(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "literal-int",
+   "desc": "1 -> 0",
+   "original": "      if (!sp || !ms::Canonical(*sp, t.substr(eq + 1), canon, msg)) { ++bad; continue; }",
+   "mutated": "      if (!sp || !ms::Canonical(*sp, t.substr(eq + 0), canon, msg)) { ++bad; continue; }",
+   "mutant_id": 81,
+   "path": "schemata",
+   "killed_by": "FamCensusOneHundredSix",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0487 [load] the saved text loads without a bad line",
+   "test_seconds": 0.65,
+   "seconds": 0.73,
    "confirmed_alone": true
   },
   {
@@ -3024,14 +2524,14 @@
    "desc": "delete statement",
    "original": "      values_[sp->key] = canon;",
    "mutated": "      ;",
-   "mutant_id": 36,
+   "mutant_id": 33,
    "path": "schemata",
-   "killed_by": "extra::FamCensusOneHundredSixAreavolumeComputeEnabled",
+   "killed_by": "FamCensusOneHundredSix",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0027 [load] the value comes back as false, got true",
-   "test_seconds": 0.1,
-   "seconds": 0.1,
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0487 [load] the value comes back as vectors, got surface",
+   "test_seconds": 0.63,
+   "seconds": 0.71,
    "confirmed_alone": true
   },
   {
@@ -3042,14 +2542,14 @@
    "desc": "return <expr> -> return {}",
    "original": "    return bad;",
    "mutated": "    return {};",
-   "mutant_id": 23,
+   "mutant_id": 26,
    "path": "schemata",
-   "killed_by": "extra::FamCensusOneHundredSixAreavolumeComputeEnabled",
+   "killed_by": "FamCensusOneHundredSix",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0027 [text nosuch.key=1?areavolume....] bad lines 1, got 0",
-   "test_seconds": 0.09,
-   "seconds": 0.09,
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0487 [text nosuch.key=1?analysis.di...] bad lines 1, got 0",
+   "test_seconds": 0.64,
+   "seconds": 0.69,
    "confirmed_alone": true
   },
   {
@@ -3060,14 +2560,14 @@
    "desc": "delete statement",
    "original": "    journal_.clear();",
    "mutated": "    ;",
-   "mutant_id": 15,
+   "mutant_id": 3,
    "path": "schemata",
-   "killed_by": "extra::FamCensusOneHundredSixAreavolumeComputeEnabled",
+   "killed_by": "FamCensusOneHundredSix",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0027 [text ] the lists are empty after a load",
-   "test_seconds": 0.1,
-   "seconds": 0.1,
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0487 [text ] the lists are empty after a load",
+   "test_seconds": 0.71,
+   "seconds": 0.8,
    "confirmed_alone": true
   },
   {
@@ -3078,14 +2578,14 @@
    "desc": "delete statement",
    "original": "    cursor_ = 0;",
    "mutated": "    ;",
-   "mutant_id": 8,
+   "mutant_id": 14,
    "path": "schemata",
-   "killed_by": "extra::FamCensusOneHundredSixAreavolumeComputeEnabled",
+   "killed_by": "FamCensusOneHundredSix",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0027 [text ] the lists are empty after a load",
-   "test_seconds": 0.1,
-   "seconds": 0.1,
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-0487 [text ] the lists are empty after a load",
+   "test_seconds": 0.81,
+   "seconds": 0.92,
    "confirmed_alone": true
   },
   {
@@ -3096,14 +2596,14 @@
    "desc": "0 -> 1",
    "original": "    cursor_ = 0;",
    "mutated": "    cursor_ = 1;",
-   "mutant_id": 44,
+   "mutant_id": 41,
    "path": "schemata",
-   "killed_by": "extra::FamCensusOneHundredSixAreavolumeComputeEnabled",
+   "killed_by": "FamCensusOneHundredSix",
    "status": "killed",
    "tag": "crash",
-   "first_failing_check": "terminated by signal 11: FAILED: D8-REVIT-CENSUS-0027 [areavolume.compute_enabled] a new model has empty lists",
-   "test_seconds": 0.07,
-   "seconds": 0.07
+   "first_failing_check": "terminated by signal 11: FAILED: D8-REVIT-CENSUS-0487 [analysis.display_style] a new model has empty lists",
+   "test_seconds": 0.1,
+   "seconds": 0.11
   }
  ]
 }
