@@ -1,0 +1,50 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_limit_settings_censusonehundredthirtyone.h",
+"line": 77,
+"original": "ms::MkWhole(\"learn.sus_score\", 85, 1, 100),",
+"mutated": "ms::MkWhole(\"learn.sus_score\", 86, 1, 100),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_limit_settings_censusonehundredthirtyone.h",
+"line": 77,
+"original": "ms::MkWhole(\"learn.sus_score\", 85, 1, 100),",
+"mutated": "ms::MkWhole(\"learn.sus_scorex\", 85, 1, 100),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_limit_settings_censusonehundredthirtyone.h",
+"line": 77,
+"original": "ms::MkWhole(\"learn.sus_score\", 85, 1, 100),",
+"mutated": "ms::MkWhole(\"learn.sus_score\", 85, 2, 100),",
+"status": "killed",
+"round": "lower bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_limit_settings_censusonehundredthirtyone.h",
+"line": 77,
+"original": "ms::MkWhole(\"learn.sus_score\", 85, 1, 100),",
+"mutated": "ms::MkWhole(\"learn.sus_score\", 85, 0, 100),",
+"status": "killed",
+"round": "lower bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_limit_settings_censusonehundredthirtyone.h",
+"line": 77,
+"original": "ms::MkWhole(\"learn.sus_score\", 85, 1, 100),",
+"mutated": "ms::MkWhole(\"learn.sus_score\", 85, 1, 101),",
+"status": "killed",
+"round": "upper bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_limit_settings_censusonehundredthirtyone.h",
+"line": 77,
+"original": "ms::MkWhole(\"learn.sus_score\", 85, 1, 100),",
+"mutated": "ms::MkWhole(\"learn.sus_score\", 85, 1, 99),",
+"status": "killed",
+"round": "upper bound lowered"
+}
+]
