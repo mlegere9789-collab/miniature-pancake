@@ -1,0 +1,66 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/sketchup_workflow_settings_censusonehundredtwentythree.h",
+"line": 44,
+"original": "ms::MkWhole(\"interface.scale_percent\", 100, 50, 400),",
+"mutated": "ms::MkWhole(\"interface.scale_percent\", 101, 50, 400),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/sketchup_workflow_settings_censusonehundredtwentythree.h",
+"line": 44,
+"original": "ms::MkWhole(\"interface.scale_percent\", 100, 50, 400),",
+"mutated": "ms::MkWhole(\"interface.scale_percentx\", 100, 50, 400),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/sketchup_workflow_settings_censusonehundredtwentythree.h",
+"line": 44,
+"original": "ms::MkWhole(\"interface.scale_percent\", 100, 50, 400),",
+"mutated": "ms::MkWhole(\"interface.scale_percent\", 100, 51, 400),",
+"status": "killed",
+"round": "lower bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/sketchup_workflow_settings_censusonehundredtwentythree.h",
+"line": 44,
+"original": "ms::MkWhole(\"interface.scale_percent\", 100, 50, 400),",
+"mutated": "ms::MkWhole(\"interface.scale_percent\", 100, 49, 400),",
+"status": "killed",
+"round": "lower bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/sketchup_workflow_settings_censusonehundredtwentythree.h",
+"line": 44,
+"original": "ms::MkWhole(\"interface.scale_percent\", 100, 50, 400),",
+"mutated": "ms::MkWhole(\"interface.scale_percent\", 100, 50, 401),",
+"status": "killed",
+"round": "upper bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/sketchup_workflow_settings_censusonehundredtwentythree.h",
+"line": 44,
+"original": "ms::MkWhole(\"interface.scale_percent\", 100, 50, 400),",
+"mutated": "ms::MkWhole(\"interface.scale_percent\", 100, 50, 399),",
+"status": "killed",
+"round": "upper bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/sketchup_workflow_settings_censusonehundredtwentythree.h",
+"line": 169,
+"original": "values_[sp->key] = canon;",
+"mutated": "if (values_[sp->key] == sp->def) values_[sp->key] = canon;",
+"status": "killed",
+"round": "load first valid line wins"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/sketchup_workflow_settings_censusonehundredtwentythree.h",
+"line": 169,
+"original": "values_[sp->key] = canon;",
+"mutated": "if (canon != sp->def) values_[sp->key] = canon;",
+"status": "killed",
+"round": "load skips a line equal to the default"
+}
+]

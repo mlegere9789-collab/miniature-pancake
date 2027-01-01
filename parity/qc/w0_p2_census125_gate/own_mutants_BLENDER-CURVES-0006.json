@@ -1,0 +1,58 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_data_settings_censusonehundredtwentyfive.h",
+"line": 43,
+"original": "ms::MkChoice(\"hair_curves.curve_type\", {\"catmull\", \"poly\", \"bezier\", \"nurbs\"}, \"catmull\"),",
+"mutated": "ms::MkChoice(\"hair_curves.curve_type\", {\"catmull\", \"poly\", \"bezier\", \"nurbs\"}, \"poly\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_data_settings_censusonehundredtwentyfive.h",
+"line": 43,
+"original": "ms::MkChoice(\"hair_curves.curve_type\", {\"catmull\", \"poly\", \"bezier\", \"nurbs\"}, \"catmull\"),",
+"mutated": "ms::MkChoice(\"hair_curves.curve_typex\", {\"catmull\", \"poly\", \"bezier\", \"nurbs\"}, \"catmull\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_data_settings_censusonehundredtwentyfive.h",
+"line": 43,
+"original": "ms::MkChoice(\"hair_curves.curve_type\", {\"catmull\", \"poly\", \"bezier\", \"nurbs\"}, \"catmull\"),",
+"mutated": "ms::MkChoice(\"hair_curves.curve_type\", {\"catmullz\", \"poly\", \"bezier\", \"nurbs\"}, \"catmull\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_data_settings_censusonehundredtwentyfive.h",
+"line": 43,
+"original": "ms::MkChoice(\"hair_curves.curve_type\", {\"catmull\", \"poly\", \"bezier\", \"nurbs\"}, \"catmull\"),",
+"mutated": "ms::MkChoice(\"hair_curves.curve_type\", {\"catmull\", \"poly\", \"bezier\"}, \"catmull\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_data_settings_censusonehundredtwentyfive.h",
+"line": 43,
+"original": "ms::MkChoice(\"hair_curves.curve_type\", {\"catmull\", \"poly\", \"bezier\", \"nurbs\"}, \"catmull\"),",
+"mutated": "ms::MkChoice(\"hair_curves.curve_type\", {\"catmull\", \"poly\", \"bezier\", \"nurbs\", \"zz\"}, \"catmull\"),",
+"status": "killed",
+"round": "word added"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_data_settings_censusonehundredtwentyfive.h",
+"line": 149,
+"original": "values_[sp->key] = canon;",
+"mutated": "if (values_[sp->key] == sp->def) values_[sp->key] = canon;",
+"status": "killed",
+"round": "load first valid line wins"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_data_settings_censusonehundredtwentyfive.h",
+"line": 149,
+"original": "values_[sp->key] = canon;",
+"mutated": "if (canon != sp->def) values_[sp->key] = canon;",
+"status": "killed",
+"round": "load skips a line equal to the default"
+}
+]

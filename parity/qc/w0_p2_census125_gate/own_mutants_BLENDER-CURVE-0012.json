@@ -1,0 +1,58 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_data_settings_censusonehundredtwentyfive.h",
+"line": 32,
+"original": "ms::MkChoice(\"curve.handle_type\", {\"automatic\", \"vector\", \"aligned\", \"free\"}, \"automatic\"),",
+"mutated": "ms::MkChoice(\"curve.handle_type\", {\"automatic\", \"vector\", \"aligned\", \"free\"}, \"vector\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_data_settings_censusonehundredtwentyfive.h",
+"line": 32,
+"original": "ms::MkChoice(\"curve.handle_type\", {\"automatic\", \"vector\", \"aligned\", \"free\"}, \"automatic\"),",
+"mutated": "ms::MkChoice(\"curve.handle_typex\", {\"automatic\", \"vector\", \"aligned\", \"free\"}, \"automatic\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_data_settings_censusonehundredtwentyfive.h",
+"line": 32,
+"original": "ms::MkChoice(\"curve.handle_type\", {\"automatic\", \"vector\", \"aligned\", \"free\"}, \"automatic\"),",
+"mutated": "ms::MkChoice(\"curve.handle_type\", {\"automaticz\", \"vector\", \"aligned\", \"free\"}, \"automatic\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_data_settings_censusonehundredtwentyfive.h",
+"line": 32,
+"original": "ms::MkChoice(\"curve.handle_type\", {\"automatic\", \"vector\", \"aligned\", \"free\"}, \"automatic\"),",
+"mutated": "ms::MkChoice(\"curve.handle_type\", {\"automatic\", \"vector\", \"aligned\"}, \"automatic\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_data_settings_censusonehundredtwentyfive.h",
+"line": 32,
+"original": "ms::MkChoice(\"curve.handle_type\", {\"automatic\", \"vector\", \"aligned\", \"free\"}, \"automatic\"),",
+"mutated": "ms::MkChoice(\"curve.handle_type\", {\"automatic\", \"vector\", \"aligned\", \"free\", \"zz\"}, \"automatic\"),",
+"status": "killed",
+"round": "word added"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_data_settings_censusonehundredtwentyfive.h",
+"line": 149,
+"original": "values_[sp->key] = canon;",
+"mutated": "if (values_[sp->key] == sp->def) values_[sp->key] = canon;",
+"status": "killed",
+"round": "load first valid line wins"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_data_settings_censusonehundredtwentyfive.h",
+"line": 149,
+"original": "values_[sp->key] = canon;",
+"mutated": "if (canon != sp->def) values_[sp->key] = canon;",
+"status": "killed",
+"round": "load skips a line equal to the default"
+}
+]
