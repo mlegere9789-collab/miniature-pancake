@@ -15,15 +15,15 @@ bool Finite(double x) { return std::isfinite(x); }
 bool LeapYear(int y) { return (y % 4 == 0 && y % 100 != 0) || y % 400 == 0; }
 
 int DaysInMonth(int y, int m) {
-  static const int kDays[12] = {31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31};
-  return m == 2 && LeapYear(y) ? 29 : kDays[m - 1];
+  if (m == 2) return LeapYear(y) ? 29 : 28;
+  return m == 4 || m == 6 || m == 9 || m == 11 ? 30 : 31;
 }
 
-// days from 1970-01-01 to the given civil date (months counted from March so the leap day ends the year)
+// days from 1970-01-01 to the given civil date of year 1 or later (months counted from March so the leap day ends the year)
 long long DaysFromCivil(long long y, int m, int d) {
-  y -= m <= 2 ? 1 : 0;
-  const long long era = (y >= 0 ? y : y - 399) / 400;
-  const long long yoe = y - era * 400;
+  const long long yr = m <= 2 ? y - 1 : y;
+  const long long era = yr / 400;
+  const long long yoe = yr - era * 400;
   const long long doy = (153 * (m + (m > 2 ? -3 : 9)) + 2) / 5 + d - 1;
   const long long doe = yoe * 365 + yoe / 4 - yoe / 100 + doy;
   return era * 146097 + doe - 719468;
@@ -31,13 +31,15 @@ long long DaysFromCivil(long long y, int m, int d) {
 
 int Byte(double x) { return static_cast<int>(std::floor(x + 0.5)); }
 
+int Mix(int a, int b, double t) { return Byte(a + (b - a) * t); }
+
 bool ValidRgba(const Rgba& c) {
   for (int v : c)
     if (v < 0 || v > 255) return false;
   return true;
 }
 
-bool IsTrimChar(char c) { return c == ' ' || c == '\t' || c == '\n' || c == '\v' || c == '\f' || c == '\r'; }
+const char* const kTrimSet = " \t\n\v\f\r";
 }  // namespace
 
 bool SmallerThan(double a, double b, double tol, bool& smaller, bool& smaller_or_equal) {
@@ -147,11 +149,16 @@ int KeyValueSearch(const Items& keys, const Items& values, const std::string& ke
 bool TextTrim(const std::string& text, int mode, std::string& out) {
   if (mode < 0 || mode > 2) return false;
   size_t b = 0;
+  if (mode != 2) b = text.find_first_not_of(kTrimSet);
+  if (b == std::string::npos) {
+    out.clear();
+    return true;
+  }
   size_t e = text.size();
-  if (mode != 2)
-    while (b < e && IsTrimChar(text[b])) ++b;
-  if (mode != 1)
-    while (e > b && IsTrimChar(text[e - 1])) --e;
+  if (mode != 1) {
+    const size_t last = text.find_last_not_of(kTrimSet);
+    e = last == std::string::npos ? 0 : last + 1;
+  }
   out = text.substr(b, e - b);
   return true;
 }
@@ -186,14 +193,14 @@ std::vector<Item> RelativeItems(const Items& list, long long offset, bool wrap) 
   std::vector<Item> out;
   const long long n = static_cast<long long>(list.size());
   if (n == 0) return out;
-  const long long shift = wrap ? ((offset % n) + n) % n : offset;
+  const long long shift = ((offset % n) + n) % n;
   for (long long i = 0; i < n; ++i) {
     if (wrap) {
       out.push_back(list[static_cast<size_t>((i + shift) % n)]);
-    } else if (offset >= n || offset <= -n || i + shift < 0 || i + shift >= n) {
+    } else if (offset < -i || offset >= n - i) {
       out.push_back(std::nullopt);
     } else {
-      out.push_back(list[static_cast<size_t>(i + shift)]);
+      out.push_back(list[static_cast<size_t>(i + offset)]);
     }
   }
   return out;
@@ -235,7 +242,7 @@ bool SplitAhsv(const Rgba& argb, double& alpha, double& hue, double& saturation,
 
 bool BlendColours(const Rgba& c1, const Rgba& c2, double t, Rgba& out) {
   if (!ValidRgba(c1) || !ValidRgba(c2) || !Finite(t) || t < 0 || t > 1) return false;
-  for (size_t i = 0; i < 4; ++i) out[i] = Byte(c1[i] + (c2[i] - c1[i]) * t);
+  out = {Mix(c1[0], c2[0], t), Mix(c1[1], c2[1], t), Mix(c1[2], c2[2], t), Mix(c1[3], c2[3], t)};
   return true;
 }
 
