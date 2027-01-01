@@ -1,0 +1,50 @@
+[
+ {
+  "file": "model_settings_table.h",
+  "line": 38,
+  "kind": "equivalent",
+  "reason": "TrimBlanks leading-blank loop: with 'a <= b' the extra step is at a == b, where s[a] is the terminating NUL of the string (always valid for a std::string, not a blank), so the loop stops as before; with 'a + 1 < b' the loop stops one blank early only when the single remaining position is a blank that is also the last character, and the trailing-blank loop that follows removes it, so the returned text is the same"
+ },
+ {
+  "file": "model_settings_table.h",
+  "line": 51,
+  "kind": "equivalent",
+  "reason": "MkSwitch sets kind = Switch, which is also the default member initialiser of Spec::kind, so deleting the assignment changes nothing"
+ },
+ {
+  "file": "revit_option_settings_censusonehundredtwentytwo.h",
+  "line": 102,
+  "kind": "equivalent",
+  "reason": "FindSpec returns a pointer; 'return {}' of a pointer type is the null pointer, the same value as 'return nullptr'"
+ },
+ {
+  "file": "revit_option_settings_censusonehundredtwentytwo.h",
+  "line": 158,
+  "kind": "equivalent",
+  "reason": "Load line loop: with 'pos <= size' the extra pass happens only when pos == size; there find returns npos, nl becomes size, the line is the empty text, which the loop skips as a blank line, and pos then exceeds size and the loop ends; the returned count and the stored values are the same"
+ },
+ {
+  "file": "model_settings_table.h",
+  "line": 226,
+  "kind": "equivalent",
+  "reason": "Real-number branch of Canonical: with 'i <= t.size()' the extra evaluation is at i == size, where t[i] is the terminating NUL of the std::string (a valid read for a std::string), which equals none of the characters tested ('+', '-', digits, '.', 'e', 'E'), so the condition is false exactly as before"
+ },
+ {
+  "file": "model_settings_table.h",
+  "line": 228,
+  "kind": "equivalent",
+  "reason": "Real-number branch of Canonical: with 'i <= t.size()' the extra evaluation is at i == size, where t[i] is the terminating NUL of the std::string (a valid read for a std::string), which equals none of the characters tested ('+', '-', digits, '.', 'e', 'E'), so the condition is false exactly as before"
+ },
+ {
+  "file": "model_settings_table.h",
+  "line": 233,
+  "kind": "equivalent",
+  "reason": "Real-number branch of Canonical: with 'i <= t.size()' the extra evaluation is at i == size, where t[i] is the terminating NUL of the std::string (a valid read for a std::string), which equals none of the characters tested ('+', '-', digits, '.', 'e', 'E'), so the condition is false exactly as before"
+ },
+ {
+  "file": "model_settings_table.h",
+  "line": 235,
+  "kind": "equivalent",
+  "reason": "Real-number branch of Canonical: with 'i <= t.size()' the extra evaluation is at i == size, where t[i] is the terminating NUL of the std::string (a valid read for a std::string), which equals none of the characters tested ('+', '-', digits, '.', 'e', 'E'), so the condition is false exactly as before"
+ }
+]
