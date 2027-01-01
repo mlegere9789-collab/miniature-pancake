@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/design_limit_settings_censusonehundredthirtynine.h",
+"line": 87,
+"original": "ms::MkSwitch(\"selection.through_solids\", false),",
+"mutated": "ms::MkSwitch(\"selection.through_solids\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/design_limit_settings_censusonehundredthirtynine.h",
+"line": 87,
+"original": "ms::MkSwitch(\"selection.through_solids\", false),",
+"mutated": "ms::MkSwitch(\"selection.through_solidsx\", false),",
+"status": "killed",
+"round": "key renamed"
+}
+]

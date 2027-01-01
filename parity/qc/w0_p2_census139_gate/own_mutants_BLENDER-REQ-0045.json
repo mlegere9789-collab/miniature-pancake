@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/design_limit_settings_censusonehundredthirtynine.h",
+"line": 88,
+"original": "ms::MkChoice(\"navigation.preset\", {\"native\", \"cad\", \"dcc\"}, \"native\"),",
+"mutated": "ms::MkChoice(\"navigation.preset\", {\"native\", \"cad\", \"dcc\"}, \"cad\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/design_limit_settings_censusonehundredthirtynine.h",
+"line": 88,
+"original": "ms::MkChoice(\"navigation.preset\", {\"native\", \"cad\", \"dcc\"}, \"native\"),",
+"mutated": "ms::MkChoice(\"navigation.presetx\", {\"native\", \"cad\", \"dcc\"}, \"native\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/design_limit_settings_censusonehundredthirtynine.h",
+"line": 88,
+"original": "ms::MkChoice(\"navigation.preset\", {\"native\", \"cad\", \"dcc\"}, \"native\"),",
+"mutated": "ms::MkChoice(\"navigation.preset\", {\"nativez\", \"cad\", \"dcc\"}, \"native\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/design_limit_settings_censusonehundredthirtynine.h",
+"line": 88,
+"original": "ms::MkChoice(\"navigation.preset\", {\"native\", \"cad\", \"dcc\"}, \"native\"),",
+"mutated": "ms::MkChoice(\"navigation.preset\", {\"native\", \"cad\"}, \"native\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/design_limit_settings_censusonehundredthirtynine.h",
+"line": 88,
+"original": "ms::MkChoice(\"navigation.preset\", {\"native\", \"cad\", \"dcc\"}, \"native\"),",
+"mutated": "ms::MkChoice(\"navigation.preset\", {\"native\", \"cad\", \"dcc\", \"zz\"}, \"native\"),",
+"status": "killed",
+"round": "word added"
+}
+]

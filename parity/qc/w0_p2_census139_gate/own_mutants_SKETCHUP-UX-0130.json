@@ -1,0 +1,50 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/design_limit_settings_censusonehundredthirtynine.h",
+"line": 63,
+"original": "ms::MkWhole(\"sheet.text_edit_ms\", 50, 1, 10000),",
+"mutated": "ms::MkWhole(\"sheet.text_edit_ms\", 51, 1, 10000),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/design_limit_settings_censusonehundredthirtynine.h",
+"line": 63,
+"original": "ms::MkWhole(\"sheet.text_edit_ms\", 50, 1, 10000),",
+"mutated": "ms::MkWhole(\"sheet.text_edit_msx\", 50, 1, 10000),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/design_limit_settings_censusonehundredthirtynine.h",
+"line": 63,
+"original": "ms::MkWhole(\"sheet.text_edit_ms\", 50, 1, 10000),",
+"mutated": "ms::MkWhole(\"sheet.text_edit_ms\", 50, 2, 10000),",
+"status": "killed",
+"round": "lower bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/design_limit_settings_censusonehundredthirtynine.h",
+"line": 63,
+"original": "ms::MkWhole(\"sheet.text_edit_ms\", 50, 1, 10000),",
+"mutated": "ms::MkWhole(\"sheet.text_edit_ms\", 50, 0, 10000),",
+"status": "killed",
+"round": "lower bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/design_limit_settings_censusonehundredthirtynine.h",
+"line": 63,
+"original": "ms::MkWhole(\"sheet.text_edit_ms\", 50, 1, 10000),",
+"mutated": "ms::MkWhole(\"sheet.text_edit_ms\", 50, 1, 10001),",
+"status": "killed",
+"round": "upper bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/design_limit_settings_censusonehundredthirtynine.h",
+"line": 63,
+"original": "ms::MkWhole(\"sheet.text_edit_ms\", 50, 1, 10000),",
+"mutated": "ms::MkWhole(\"sheet.text_edit_ms\", 50, 1, 9999),",
+"status": "killed",
+"round": "upper bound lowered"
+}
+]

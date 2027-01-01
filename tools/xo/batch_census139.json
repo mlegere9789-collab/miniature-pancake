@@ -1,79 +1,78 @@
 {
  "batch_id": "p2-census139",
  "branch": "w0-p2-census139",
- "scope_note": "These credits cover 60 Revit PAIN, REQ and UX rows whose text or acceptance threshold names one measurable limit, default, count, time budget, tolerance, frame rate, score or mode (times in seconds and milliseconds, frame rates, tolerances in millimetres and percent, counts with a limit of zero, scores, a close mode, a hide scope and a switch); each row is rewritten into a measurable clause set on a typed settings table of its own (declared kind, range and default, accepted and refused texts, save and reload, load counting, undo and redo) and pinned by tables from an independent Python model; none claims that the behaviour meets the threshold in the application or equality with any vendor program, and the part of each row that is left is an open remainder row",
+ "scope_note": "These credits cover 59 SketchUp, AutoCAD and Blender PAIN, REQ and UX rows whose text or acceptance threshold names one measurable limit, default, count, time budget, tolerance, frame rate, share or mode (times in seconds and milliseconds, frame rates, tolerances in millimetres, percent and drawing units, shares, counts, interpolation and palette words, switches); each row is rewritten into a measurable clause set on a typed settings table of its own (declared kind, range and default, accepted and refused texts, save and reload, load counting, undo and redo) and pinned by tables from an independent Python model; none claims that the behaviour meets the threshold in the application or equality with any vendor program, and the part of each row that is left is an open remainder row",
  "claim_map": {
   "file": "dino8-kernel/include/dino8/kernel/design_limit_settings_censusonehundredthirtynine.h; dino8-kernel/include/dino8/kernel/model_settings_table.h",
-  "note": "Claimed code: (1) the whole settings registry header design_limit_settings_censusonehundredthirtynine.h, lines 1-189 (BuildRegistry, Registry, FindSpec, Model Has/Get/Number/Set/Undo/Redo/UndoDepth/RedoDepth/Save/Load/Reset); (2) the helpers of model_settings_table.h that the registry and Model rely on: TrimBlanks, Lower, RealText and the MkSwitch, MkChoice, MkWhole and MkReal builders, lines 36-91; (3) AllDigits and the whole of Canonical for the switch, word list, whole number and real number kinds, lines 184-245 and 265-267. Not claimed and not gated: BuildRegistry, Registry, FindSpec and Model of model_settings_table.h (lines 111-182 and 269-352), which belong to another lane's settings table and which no row here uses. Every mutant the tool generates is run (--max-per-line 100, --max 3000, above the candidate count, nothing sampled out), at the branch tip, the seed named in each gate file. The Mk builder calls in BuildRegistry (defaults, bounds, words, limits, keys) are additionally covered by hand-made mutants (own_mutants_*.json). Not claimed: the colour and text kinds (MkColour, lines 92-98, MkText, lines 100-109, and the Kind::Colour and Kind::Text branches of Canonical, lines 246-264): no setting of these rows is a colour or text setting, the lines are not executed by the family tests and the gate generated no mutants for them.",
-  "tests_run": "all 60 tests of the family",
+  "note": "Claimed code: (1) the whole settings registry header design_limit_settings_censusonehundredthirtynine.h, lines 1-188 (BuildRegistry, Registry, FindSpec, Model Has/Get/Number/Set/Undo/Redo/UndoDepth/RedoDepth/Save/Load/Reset); (2) the helpers of model_settings_table.h that the registry and Model rely on: TrimBlanks, Lower, RealText and the MkSwitch, MkChoice, MkWhole and MkReal builders, lines 36-91; (3) AllDigits and the whole of Canonical for the switch, word list, whole number and real number kinds, lines 184-245 and 265-267. Not claimed and not gated: BuildRegistry, Registry, FindSpec and Model of model_settings_table.h (lines 111-182 and 269-352), which belong to another lane's settings table and which no row here uses. Every mutant the tool generates is run (--max-per-line 100, --max 3000, above the candidate count, nothing sampled out), at the branch tip, the seed named in each gate file. The Mk builder calls in BuildRegistry (defaults, bounds, words, limits, keys) are additionally covered by hand-made mutants (own_mutants_*.json). Not claimed: the colour and text kinds (MkColour, lines 92-98, MkText, lines 100-109, and the Kind::Colour and Kind::Text branches of Canonical, lines 246-264): no setting of these rows is a colour or text setting, the lines are not executed by the family tests and the gate generated no mutants for them.",
+  "tests_run": "all 59 tests of the family",
   "groups": [
    {
     "gate": "parity/qc/w0_p2_census139_gate/registry.json",
     "file": "dino8-kernel/include/dino8/kernel/design_limit_settings_censusonehundredthirtynine.h",
-    "lines": "1-189",
+    "lines": "1-188",
     "what": "the settings registry header with its Model",
     "excluded": "nothing",
     "rows": [
-     "D8-REVIT-PAIN-0001",
-     "D8-REVIT-PAIN-0002",
-     "D8-REVIT-PAIN-0003",
-     "D8-REVIT-PAIN-0004",
-     "D8-REVIT-PAIN-0006",
-     "D8-REVIT-PAIN-0007",
-     "D8-REVIT-PAIN-0008",
-     "D8-REVIT-PAIN-0009",
-     "D8-REVIT-PAIN-0010",
-     "D8-REVIT-PAIN-0011",
-     "D8-REVIT-PAIN-0012",
-     "D8-REVIT-PAIN-0013",
-     "D8-REVIT-PAIN-0014",
-     "D8-REVIT-PAIN-0015",
-     "D8-REVIT-PAIN-0016",
-     "D8-REVIT-PAIN-0017",
-     "D8-REVIT-PAIN-0018",
-     "D8-REVIT-PAIN-0019",
-     "D8-REVIT-PAIN-0020",
-     "D8-REVIT-PAIN-0021",
-     "D8-REVIT-PAIN-0022",
-     "D8-REVIT-PAIN-0023",
-     "D8-REVIT-PAIN-0024",
-     "D8-REVIT-PAIN-0025",
-     "D8-REVIT-PAIN-0026",
-     "D8-REVIT-PAIN-0027",
-     "D8-REVIT-PAIN-0028",
-     "D8-REVIT-PAIN-0029",
-     "D8-REVIT-PAIN-0030",
-     "D8-REVIT-PAIN-0031",
-     "D8-REVIT-PAIN-0032",
-     "D8-REVIT-PAIN-0034",
-     "D8-REVIT-PAIN-0035",
-     "D8-REVIT-PAIN-0036",
-     "D8-REVIT-PAIN-0037",
-     "D8-REVIT-PAIN-0038",
-     "D8-REVIT-PAIN-0039",
-     "D8-REVIT-PAIN-0040",
-     "D8-REVIT-PAIN-0041",
-     "D8-REVIT-PAIN-0042",
-     "D8-REVIT-PAIN-0044",
-     "D8-REVIT-PAIN-0045",
-     "D8-REVIT-PAIN-0046",
-     "D8-REVIT-PAIN-0047",
-     "D8-REVIT-PAIN-0048",
-     "D8-REVIT-PAIN-0049",
-     "D8-REVIT-PAIN-0051",
-     "D8-REVIT-PAIN-0052",
-     "D8-REVIT-PAIN-0053",
-     "D8-REVIT-PAIN-0055",
-     "D8-REVIT-PAIN-0056",
-     "D8-REVIT-PAIN-0057",
-     "D8-REVIT-PAIN-0062",
-     "D8-REVIT-PAIN-0063",
-     "D8-REVIT-REQ-0001",
-     "D8-REVIT-REQ-0003",
-     "D8-REVIT-REQ-0018",
-     "D8-REVIT-UX-0003",
-     "D8-REVIT-UX-0005",
-     "D8-REVIT-UX-0022"
+     "D8-SKETCHUP-PAIN-0003",
+     "D8-SKETCHUP-PAIN-0007",
+     "D8-SKETCHUP-PAIN-0008",
+     "D8-SKETCHUP-PAIN-0010",
+     "D8-SKETCHUP-PAIN-0011",
+     "D8-SKETCHUP-PAIN-0012",
+     "D8-SKETCHUP-PAIN-0015",
+     "D8-SKETCHUP-PAIN-0016",
+     "D8-SKETCHUP-PAIN-0017",
+     "D8-SKETCHUP-PAIN-0018",
+     "D8-SKETCHUP-PAIN-0019",
+     "D8-SKETCHUP-PAIN-0020",
+     "D8-SKETCHUP-PAIN-0022",
+     "D8-SKETCHUP-PAIN-0027",
+     "D8-SKETCHUP-PAIN-0028",
+     "D8-SKETCHUP-PAIN-0029",
+     "D8-SKETCHUP-PAIN-0032",
+     "D8-SKETCHUP-PAIN-0036",
+     "D8-SKETCHUP-PAIN-0037",
+     "D8-SKETCHUP-PAIN-0041",
+     "D8-SKETCHUP-PAIN-0050",
+     "D8-SKETCHUP-PAIN-0059",
+     "D8-SKETCHUP-PAIN-0060",
+     "D8-SKETCHUP-REQ-0008",
+     "D8-SKETCHUP-REQ-0012",
+     "D8-SKETCHUP-REQ-0017",
+     "D8-SKETCHUP-REQ-0018",
+     "D8-SKETCHUP-REQ-0031",
+     "D8-SKETCHUP-REQ-0036",
+     "D8-SKETCHUP-UX-0102",
+     "D8-SKETCHUP-UX-0104",
+     "D8-SKETCHUP-UX-0105",
+     "D8-SKETCHUP-UX-0110",
+     "D8-SKETCHUP-UX-0130",
+     "D8-AUTOCAD-PAIN-0002",
+     "D8-AUTOCAD-PAIN-0008",
+     "D8-AUTOCAD-PAIN-0009",
+     "D8-AUTOCAD-PAIN-0026",
+     "D8-AUTOCAD-PAIN-0027",
+     "D8-AUTOCAD-PAIN-0030",
+     "D8-AUTOCAD-PAIN-0040",
+     "D8-AUTOCAD-PAIN-0041",
+     "D8-AUTOCAD-PAIN-0053",
+     "D8-AUTOCAD-REQ-0001",
+     "D8-AUTOCAD-REQ-0018",
+     "D8-AUTOCAD-UX-0003",
+     "D8-AUTOCAD-UX-0008",
+     "D8-AUTOCAD-UX-0016",
+     "D8-AUTOCAD-REQ-0014",
+     "D8-BLENDER-PAIN-0016",
+     "D8-BLENDER-PAIN-0029",
+     "D8-BLENDER-PAIN-0026",
+     "D8-BLENDER-REQ-0050",
+     "D8-BLENDER-PAIN-0062",
+     "D8-BLENDER-REQ-0035",
+     "D8-BLENDER-REQ-0040",
+     "D8-BLENDER-REQ-0044",
+     "D8-BLENDER-REQ-0001",
+     "D8-BLENDER-REQ-0045"
     ]
    },
    {
@@ -83,66 +82,65 @@
     "what": "TrimBlanks, Lower, RealText and the MkSwitch, MkChoice, MkWhole and MkReal builders of the settings table",
     "excluded": "MkColour, lines 92-98, and MkText, lines 100-109 (no colour or text setting among these rows; not executed, no mutants generated)",
     "rows": [
-     "D8-REVIT-PAIN-0001",
-     "D8-REVIT-PAIN-0002",
-     "D8-REVIT-PAIN-0003",
-     "D8-REVIT-PAIN-0004",
-     "D8-REVIT-PAIN-0006",
-     "D8-REVIT-PAIN-0007",
-     "D8-REVIT-PAIN-0008",
-     "D8-REVIT-PAIN-0009",
-     "D8-REVIT-PAIN-0010",
-     "D8-REVIT-PAIN-0011",
-     "D8-REVIT-PAIN-0012",
-     "D8-REVIT-PAIN-0013",
-     "D8-REVIT-PAIN-0014",
-     "D8-REVIT-PAIN-0015",
-     "D8-REVIT-PAIN-0016",
-     "D8-REVIT-PAIN-0017",
-     "D8-REVIT-PAIN-0018",
-     "D8-REVIT-PAIN-0019",
-     "D8-REVIT-PAIN-0020",
-     "D8-REVIT-PAIN-0021",
-     "D8-REVIT-PAIN-0022",
-     "D8-REVIT-PAIN-0023",
-     "D8-REVIT-PAIN-0024",
-     "D8-REVIT-PAIN-0025",
-     "D8-REVIT-PAIN-0026",
-     "D8-REVIT-PAIN-0027",
-     "D8-REVIT-PAIN-0028",
-     "D8-REVIT-PAIN-0029",
-     "D8-REVIT-PAIN-0030",
-     "D8-REVIT-PAIN-0031",
-     "D8-REVIT-PAIN-0032",
-     "D8-REVIT-PAIN-0034",
-     "D8-REVIT-PAIN-0035",
-     "D8-REVIT-PAIN-0036",
-     "D8-REVIT-PAIN-0037",
-     "D8-REVIT-PAIN-0038",
-     "D8-REVIT-PAIN-0039",
-     "D8-REVIT-PAIN-0040",
-     "D8-REVIT-PAIN-0041",
-     "D8-REVIT-PAIN-0042",
-     "D8-REVIT-PAIN-0044",
-     "D8-REVIT-PAIN-0045",
-     "D8-REVIT-PAIN-0046",
-     "D8-REVIT-PAIN-0047",
-     "D8-REVIT-PAIN-0048",
-     "D8-REVIT-PAIN-0049",
-     "D8-REVIT-PAIN-0051",
-     "D8-REVIT-PAIN-0052",
-     "D8-REVIT-PAIN-0053",
-     "D8-REVIT-PAIN-0055",
-     "D8-REVIT-PAIN-0056",
-     "D8-REVIT-PAIN-0057",
-     "D8-REVIT-PAIN-0062",
-     "D8-REVIT-PAIN-0063",
-     "D8-REVIT-REQ-0001",
-     "D8-REVIT-REQ-0003",
-     "D8-REVIT-REQ-0018",
-     "D8-REVIT-UX-0003",
-     "D8-REVIT-UX-0005",
-     "D8-REVIT-UX-0022"
+     "D8-SKETCHUP-PAIN-0003",
+     "D8-SKETCHUP-PAIN-0007",
+     "D8-SKETCHUP-PAIN-0008",
+     "D8-SKETCHUP-PAIN-0010",
+     "D8-SKETCHUP-PAIN-0011",
+     "D8-SKETCHUP-PAIN-0012",
+     "D8-SKETCHUP-PAIN-0015",
+     "D8-SKETCHUP-PAIN-0016",
+     "D8-SKETCHUP-PAIN-0017",
+     "D8-SKETCHUP-PAIN-0018",
+     "D8-SKETCHUP-PAIN-0019",
+     "D8-SKETCHUP-PAIN-0020",
+     "D8-SKETCHUP-PAIN-0022",
+     "D8-SKETCHUP-PAIN-0027",
+     "D8-SKETCHUP-PAIN-0028",
+     "D8-SKETCHUP-PAIN-0029",
+     "D8-SKETCHUP-PAIN-0032",
+     "D8-SKETCHUP-PAIN-0036",
+     "D8-SKETCHUP-PAIN-0037",
+     "D8-SKETCHUP-PAIN-0041",
+     "D8-SKETCHUP-PAIN-0050",
+     "D8-SKETCHUP-PAIN-0059",
+     "D8-SKETCHUP-PAIN-0060",
+     "D8-SKETCHUP-REQ-0008",
+     "D8-SKETCHUP-REQ-0012",
+     "D8-SKETCHUP-REQ-0017",
+     "D8-SKETCHUP-REQ-0018",
+     "D8-SKETCHUP-REQ-0031",
+     "D8-SKETCHUP-REQ-0036",
+     "D8-SKETCHUP-UX-0102",
+     "D8-SKETCHUP-UX-0104",
+     "D8-SKETCHUP-UX-0105",
+     "D8-SKETCHUP-UX-0110",
+     "D8-SKETCHUP-UX-0130",
+     "D8-AUTOCAD-PAIN-0002",
+     "D8-AUTOCAD-PAIN-0008",
+     "D8-AUTOCAD-PAIN-0009",
+     "D8-AUTOCAD-PAIN-0026",
+     "D8-AUTOCAD-PAIN-0027",
+     "D8-AUTOCAD-PAIN-0030",
+     "D8-AUTOCAD-PAIN-0040",
+     "D8-AUTOCAD-PAIN-0041",
+     "D8-AUTOCAD-PAIN-0053",
+     "D8-AUTOCAD-REQ-0001",
+     "D8-AUTOCAD-REQ-0018",
+     "D8-AUTOCAD-UX-0003",
+     "D8-AUTOCAD-UX-0008",
+     "D8-AUTOCAD-UX-0016",
+     "D8-AUTOCAD-REQ-0014",
+     "D8-BLENDER-PAIN-0016",
+     "D8-BLENDER-PAIN-0029",
+     "D8-BLENDER-PAIN-0026",
+     "D8-BLENDER-REQ-0050",
+     "D8-BLENDER-PAIN-0062",
+     "D8-BLENDER-REQ-0035",
+     "D8-BLENDER-REQ-0040",
+     "D8-BLENDER-REQ-0044",
+     "D8-BLENDER-REQ-0001",
+     "D8-BLENDER-REQ-0045"
     ]
    },
    {
@@ -152,75 +150,74 @@
     "what": "AllDigits and Canonical for five kinds (switch, word list, whole number, real number, colour)",
     "excluded": "the Kind::Colour branch, lines 246-256, and the Kind::Text branch, lines 257-264 (no colour or text setting among these rows; not executed, no mutants generated)",
     "rows": [
-     "D8-REVIT-PAIN-0001",
-     "D8-REVIT-PAIN-0002",
-     "D8-REVIT-PAIN-0003",
-     "D8-REVIT-PAIN-0004",
-     "D8-REVIT-PAIN-0006",
-     "D8-REVIT-PAIN-0007",
-     "D8-REVIT-PAIN-0008",
-     "D8-REVIT-PAIN-0009",
-     "D8-REVIT-PAIN-0010",
-     "D8-REVIT-PAIN-0011",
-     "D8-REVIT-PAIN-0012",
-     "D8-REVIT-PAIN-0013",
-     "D8-REVIT-PAIN-0014",
-     "D8-REVIT-PAIN-0015",
-     "D8-REVIT-PAIN-0016",
-     "D8-REVIT-PAIN-0017",
-     "D8-REVIT-PAIN-0018",
-     "D8-REVIT-PAIN-0019",
-     "D8-REVIT-PAIN-0020",
-     "D8-REVIT-PAIN-0021",
-     "D8-REVIT-PAIN-0022",
-     "D8-REVIT-PAIN-0023",
-     "D8-REVIT-PAIN-0024",
-     "D8-REVIT-PAIN-0025",
-     "D8-REVIT-PAIN-0026",
-     "D8-REVIT-PAIN-0027",
-     "D8-REVIT-PAIN-0028",
-     "D8-REVIT-PAIN-0029",
-     "D8-REVIT-PAIN-0030",
-     "D8-REVIT-PAIN-0031",
-     "D8-REVIT-PAIN-0032",
-     "D8-REVIT-PAIN-0034",
-     "D8-REVIT-PAIN-0035",
-     "D8-REVIT-PAIN-0036",
-     "D8-REVIT-PAIN-0037",
-     "D8-REVIT-PAIN-0038",
-     "D8-REVIT-PAIN-0039",
-     "D8-REVIT-PAIN-0040",
-     "D8-REVIT-PAIN-0041",
-     "D8-REVIT-PAIN-0042",
-     "D8-REVIT-PAIN-0044",
-     "D8-REVIT-PAIN-0045",
-     "D8-REVIT-PAIN-0046",
-     "D8-REVIT-PAIN-0047",
-     "D8-REVIT-PAIN-0048",
-     "D8-REVIT-PAIN-0049",
-     "D8-REVIT-PAIN-0051",
-     "D8-REVIT-PAIN-0052",
-     "D8-REVIT-PAIN-0053",
-     "D8-REVIT-PAIN-0055",
-     "D8-REVIT-PAIN-0056",
-     "D8-REVIT-PAIN-0057",
-     "D8-REVIT-PAIN-0062",
-     "D8-REVIT-PAIN-0063",
-     "D8-REVIT-REQ-0001",
-     "D8-REVIT-REQ-0003",
-     "D8-REVIT-REQ-0018",
-     "D8-REVIT-UX-0003",
-     "D8-REVIT-UX-0005",
-     "D8-REVIT-UX-0022"
+     "D8-SKETCHUP-PAIN-0003",
+     "D8-SKETCHUP-PAIN-0007",
+     "D8-SKETCHUP-PAIN-0008",
+     "D8-SKETCHUP-PAIN-0010",
+     "D8-SKETCHUP-PAIN-0011",
+     "D8-SKETCHUP-PAIN-0012",
+     "D8-SKETCHUP-PAIN-0015",
+     "D8-SKETCHUP-PAIN-0016",
+     "D8-SKETCHUP-PAIN-0017",
+     "D8-SKETCHUP-PAIN-0018",
+     "D8-SKETCHUP-PAIN-0019",
+     "D8-SKETCHUP-PAIN-0020",
+     "D8-SKETCHUP-PAIN-0022",
+     "D8-SKETCHUP-PAIN-0027",
+     "D8-SKETCHUP-PAIN-0028",
+     "D8-SKETCHUP-PAIN-0029",
+     "D8-SKETCHUP-PAIN-0032",
+     "D8-SKETCHUP-PAIN-0036",
+     "D8-SKETCHUP-PAIN-0037",
+     "D8-SKETCHUP-PAIN-0041",
+     "D8-SKETCHUP-PAIN-0050",
+     "D8-SKETCHUP-PAIN-0059",
+     "D8-SKETCHUP-PAIN-0060",
+     "D8-SKETCHUP-REQ-0008",
+     "D8-SKETCHUP-REQ-0012",
+     "D8-SKETCHUP-REQ-0017",
+     "D8-SKETCHUP-REQ-0018",
+     "D8-SKETCHUP-REQ-0031",
+     "D8-SKETCHUP-REQ-0036",
+     "D8-SKETCHUP-UX-0102",
+     "D8-SKETCHUP-UX-0104",
+     "D8-SKETCHUP-UX-0105",
+     "D8-SKETCHUP-UX-0110",
+     "D8-SKETCHUP-UX-0130",
+     "D8-AUTOCAD-PAIN-0002",
+     "D8-AUTOCAD-PAIN-0008",
+     "D8-AUTOCAD-PAIN-0009",
+     "D8-AUTOCAD-PAIN-0026",
+     "D8-AUTOCAD-PAIN-0027",
+     "D8-AUTOCAD-PAIN-0030",
+     "D8-AUTOCAD-PAIN-0040",
+     "D8-AUTOCAD-PAIN-0041",
+     "D8-AUTOCAD-PAIN-0053",
+     "D8-AUTOCAD-REQ-0001",
+     "D8-AUTOCAD-REQ-0018",
+     "D8-AUTOCAD-UX-0003",
+     "D8-AUTOCAD-UX-0008",
+     "D8-AUTOCAD-UX-0016",
+     "D8-AUTOCAD-REQ-0014",
+     "D8-BLENDER-PAIN-0016",
+     "D8-BLENDER-PAIN-0029",
+     "D8-BLENDER-PAIN-0026",
+     "D8-BLENDER-REQ-0050",
+     "D8-BLENDER-PAIN-0062",
+     "D8-BLENDER-REQ-0035",
+     "D8-BLENDER-REQ-0040",
+     "D8-BLENDER-REQ-0044",
+     "D8-BLENDER-REQ-0001",
+     "D8-BLENDER-REQ-0045"
     ]
    }
   ]
  },
  "rows": [
   {
-   "id": "D8-REVIT-PAIN-0001",
+   "id": "D8-SKETCHUP-PAIN-0003",
    "tests": [
-    "extra::FamCensusOneHundredThirtyNineNavigationViewSwitchSeconds"
+    "extra::FamCensusOneHundredThirtyNineCostviewSeededRankMax"
    ],
    "clauses": [
     {
@@ -256,13 +253,13 @@
    "own_mutants": 6,
    "own_killed": 6,
    "split_rows": [
-    "D8-REVIT-SPLITB-9500"
+    "D8-SKETCHUP-SPLITB-7340"
    ]
   },
   {
-   "id": "D8-REVIT-PAIN-0002",
+   "id": "D8-SKETCHUP-PAIN-0007",
    "tests": [
-    "extra::FamCensusOneHundredThirtyNineModelOpenSeconds"
+    "extra::FamCensusOneHundredThirtyNineDrawingRefreshReturnMs"
    ],
    "clauses": [
     {
@@ -298,13 +295,139 @@
    "own_mutants": 6,
    "own_killed": 6,
    "split_rows": [
-    "D8-REVIT-SPLITB-9501"
+    "D8-SKETCHUP-SPLITB-7341"
    ]
   },
   {
-   "id": "D8-REVIT-PAIN-0003",
+   "id": "D8-SKETCHUP-PAIN-0008",
    "tests": [
-    "extra::FamCensusOneHundredThirtyNineParallelMinSpeedup"
+    "extra::FamCensusOneHundredThirtyNineOrbitDenseMeshFps"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value, the undo list and the redo list (also while redo entries are pending, which a later redo still applies) stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census139_gate/registry.json",
+    "parity/qc/w0_p2_census139_gate/helpers.json",
+    "parity/qc/w0_p2_census139_gate/canon.json"
+   ],
+   "own_mutants": 6,
+   "own_killed": 6,
+   "split_rows": [
+    "D8-SKETCHUP-SPLITB-7342"
+   ]
+  },
+  {
+   "id": "D8-SKETCHUP-PAIN-0010",
+   "tests": [
+    "extra::FamCensusOneHundredThirtyNineRecoveryLostSecondsMax"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value, the undo list and the redo list (also while redo entries are pending, which a later redo still applies) stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census139_gate/registry.json",
+    "parity/qc/w0_p2_census139_gate/helpers.json",
+    "parity/qc/w0_p2_census139_gate/canon.json"
+   ],
+   "own_mutants": 6,
+   "own_killed": 6,
+   "split_rows": [
+    "D8-SKETCHUP-SPLITB-7343"
+   ]
+  },
+  {
+   "id": "D8-SKETCHUP-PAIN-0011",
+   "tests": [
+    "extra::FamCensusOneHundredThirtyNineSheetsetGenerateSeconds"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value, the undo list and the redo list (also while redo entries are pending, which a later redo still applies) stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census139_gate/registry.json",
+    "parity/qc/w0_p2_census139_gate/helpers.json",
+    "parity/qc/w0_p2_census139_gate/canon.json"
+   ],
+   "own_mutants": 6,
+   "own_killed": 6,
+   "split_rows": [
+    "D8-SKETCHUP-SPLITB-7344"
+   ]
+  },
+  {
+   "id": "D8-SKETCHUP-PAIN-0012",
+   "tests": [
+    "extra::FamCensusOneHundredThirtyNineSheetlinkUpdateSeconds"
    ],
    "clauses": [
     {
@@ -340,13 +463,13 @@
    "own_mutants": 10,
    "own_killed": 10,
    "split_rows": [
-    "D8-REVIT-SPLITB-9502"
+    "D8-SKETCHUP-SPLITB-7345"
    ]
   },
   {
-   "id": "D8-REVIT-PAIN-0004",
+   "id": "D8-SKETCHUP-PAIN-0015",
    "tests": [
-    "extra::FamCensusOneHundredThirtyNineSyncP95Seconds"
+    "extra::FamCensusOneHundredThirtyNineRenewalInTermIncreaseMax"
    ],
    "clauses": [
     {
@@ -382,13 +505,13 @@
    "own_mutants": 6,
    "own_killed": 6,
    "split_rows": [
-    "D8-REVIT-SPLITB-9503"
+    "D8-SKETCHUP-SPLITB-7346"
    ]
   },
   {
-   "id": "D8-REVIT-PAIN-0006",
+   "id": "D8-SKETCHUP-PAIN-0016",
    "tests": [
-    "extra::FamCensusOneHundredThirtyNineOptionForcedRelinquishMax"
+    "extra::FamCensusOneHundredThirtyNineLicenceModulesMin"
    ],
    "clauses": [
     {
@@ -424,13 +547,13 @@
    "own_mutants": 6,
    "own_killed": 6,
    "split_rows": [
-    "D8-REVIT-SPLITB-9504"
+    "D8-SKETCHUP-SPLITB-7347"
    ]
   },
   {
-   "id": "D8-REVIT-PAIN-0007",
+   "id": "D8-SKETCHUP-PAIN-0017",
    "tests": [
-    "extra::FamCensusOneHundredThirtyNinePublishManualBatchesMax"
+    "extra::FamCensusOneHundredThirtyNineEditionInstallMinutes"
    ],
    "clauses": [
     {
@@ -466,13 +589,13 @@
    "own_mutants": 6,
    "own_killed": 6,
    "split_rows": [
-    "D8-REVIT-SPLITB-9505"
+    "D8-SKETCHUP-SPLITB-7348"
    ]
   },
   {
-   "id": "D8-REVIT-PAIN-0008",
+   "id": "D8-SKETCHUP-PAIN-0018",
    "tests": [
-    "extra::FamCensusOneHundredThirtyNineSaveUnrecoverableFilesMax"
+    "extra::FamCensusOneHundredThirtyNineExtensionIdleFlagMonths"
    ],
    "clauses": [
     {
@@ -508,55 +631,13 @@
    "own_mutants": 6,
    "own_killed": 6,
    "split_rows": [
-    "D8-REVIT-SPLITB-9506"
+    "D8-SKETCHUP-SPLITB-7349"
    ]
   },
   {
-   "id": "D8-REVIT-PAIN-0009",
+   "id": "D8-SKETCHUP-PAIN-0019",
    "tests": [
-    "extra::FamCensusOneHundredThirtyNineSessionCrashesMax"
-   ],
-   "clauses": [
-    {
-     "id": "c1",
-     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
-    },
-    {
-     "id": "c2",
-     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
-    },
-    {
-     "id": "c3",
-     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value, the undo list and the redo list (also while redo entries are pending, which a later redo still applies) stay as they were"
-    },
-    {
-     "id": "c4",
-     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
-    },
-    {
-     "id": "c5",
-     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
-    },
-    {
-     "id": "c6",
-     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
-    }
-   ],
-   "gate_files": [
-    "parity/qc/w0_p2_census139_gate/registry.json",
-    "parity/qc/w0_p2_census139_gate/helpers.json",
-    "parity/qc/w0_p2_census139_gate/canon.json"
-   ],
-   "own_mutants": 6,
-   "own_killed": 6,
-   "split_rows": [
-    "D8-REVIT-SPLITB-9507"
-   ]
-  },
-  {
-   "id": "D8-REVIT-PAIN-0010",
-   "tests": [
-    "extra::FamCensusOneHundredThirtyNineWarningsListOpenSeconds"
+    "extra::FamCensusOneHundredThirtyNineExtensionIsolateSeconds"
    ],
    "clauses": [
     {
@@ -592,13 +673,13 @@
    "own_mutants": 10,
    "own_killed": 10,
    "split_rows": [
-    "D8-REVIT-SPLITB-9508"
+    "D8-SKETCHUP-SPLITB-7350"
    ]
   },
   {
-   "id": "D8-REVIT-PAIN-0011",
+   "id": "D8-SKETCHUP-PAIN-0020",
    "tests": [
-    "extra::FamCensusOneHundredThirtyNineSaveasPreviousVersions"
+    "extra::FamCensusOneHundredThirtyNineUpdateRollbackSeconds"
    ],
    "clauses": [
     {
@@ -634,13 +715,13 @@
    "own_mutants": 6,
    "own_killed": 6,
    "split_rows": [
-    "D8-REVIT-SPLITB-9509"
+    "D8-SKETCHUP-SPLITB-7351"
    ]
   },
   {
-   "id": "D8-REVIT-PAIN-0012",
+   "id": "D8-SKETCHUP-PAIN-0022",
    "tests": [
-    "extra::FamCensusOneHundredThirtyNineUpgradeHangsMax"
+    "extra::FamCensusOneHundredThirtyNineRepairValidPercentMin"
    ],
    "clauses": [
     {
@@ -676,13 +757,13 @@
    "own_mutants": 6,
    "own_killed": 6,
    "split_rows": [
-    "D8-REVIT-SPLITB-9510"
+    "D8-SKETCHUP-SPLITB-7352"
    ]
   },
   {
-   "id": "D8-REVIT-PAIN-0013",
+   "id": "D8-SKETCHUP-PAIN-0027",
    "tests": [
-    "extra::FamCensusOneHundredThirtyNineReleaseRegressionFailuresMax"
+    "extra::FamCensusOneHundredThirtyNineMacFrameGapPercent"
    ],
    "clauses": [
     {
@@ -718,13 +799,13 @@
    "own_mutants": 6,
    "own_killed": 6,
    "split_rows": [
-    "D8-REVIT-SPLITB-9511"
+    "D8-SKETCHUP-SPLITB-7353"
    ]
   },
   {
-   "id": "D8-REVIT-PAIN-0014",
+   "id": "D8-SKETCHUP-PAIN-0028",
    "tests": [
-    "extra::FamCensusOneHundredThirtyNinePluginStableReleases"
+    "extra::FamCensusOneHundredThirtyNineReleaseFrameDropPercent"
    ],
    "clauses": [
     {
@@ -760,265 +841,13 @@
    "own_mutants": 6,
    "own_killed": 6,
    "split_rows": [
-    "D8-REVIT-SPLITB-9512"
+    "D8-SKETCHUP-SPLITB-7354"
    ]
   },
   {
-   "id": "D8-REVIT-PAIN-0015",
+   "id": "D8-SKETCHUP-PAIN-0029",
    "tests": [
-    "extra::FamCensusOneHundredThirtyNineLaptopOrbitMinFps"
-   ],
-   "clauses": [
-    {
-     "id": "c1",
-     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
-    },
-    {
-     "id": "c2",
-     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
-    },
-    {
-     "id": "c3",
-     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value, the undo list and the redo list (also while redo entries are pending, which a later redo still applies) stay as they were"
-    },
-    {
-     "id": "c4",
-     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
-    },
-    {
-     "id": "c5",
-     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
-    },
-    {
-     "id": "c6",
-     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
-    }
-   ],
-   "gate_files": [
-    "parity/qc/w0_p2_census139_gate/registry.json",
-    "parity/qc/w0_p2_census139_gate/helpers.json",
-    "parity/qc/w0_p2_census139_gate/canon.json"
-   ],
-   "own_mutants": 6,
-   "own_killed": 6,
-   "split_rows": [
-    "D8-REVIT-SPLITB-9513"
-   ]
-  },
-  {
-   "id": "D8-REVIT-PAIN-0016",
-   "tests": [
-    "extra::FamCensusOneHundredThirtyNineMacSuiteFailuresMax"
-   ],
-   "clauses": [
-    {
-     "id": "c1",
-     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
-    },
-    {
-     "id": "c2",
-     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
-    },
-    {
-     "id": "c3",
-     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value, the undo list and the redo list (also while redo entries are pending, which a later redo still applies) stay as they were"
-    },
-    {
-     "id": "c4",
-     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
-    },
-    {
-     "id": "c5",
-     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
-    },
-    {
-     "id": "c6",
-     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
-    }
-   ],
-   "gate_files": [
-    "parity/qc/w0_p2_census139_gate/registry.json",
-    "parity/qc/w0_p2_census139_gate/helpers.json",
-    "parity/qc/w0_p2_census139_gate/canon.json"
-   ],
-   "own_mutants": 6,
-   "own_killed": 6,
-   "split_rows": [
-    "D8-REVIT-SPLITB-9514"
-   ]
-  },
-  {
-   "id": "D8-REVIT-PAIN-0017",
-   "tests": [
-    "extra::FamCensusOneHundredThirtyNineDpiClippedElementsMax"
-   ],
-   "clauses": [
-    {
-     "id": "c1",
-     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
-    },
-    {
-     "id": "c2",
-     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
-    },
-    {
-     "id": "c3",
-     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value, the undo list and the redo list (also while redo entries are pending, which a later redo still applies) stay as they were"
-    },
-    {
-     "id": "c4",
-     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
-    },
-    {
-     "id": "c5",
-     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
-    },
-    {
-     "id": "c6",
-     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
-    }
-   ],
-   "gate_files": [
-    "parity/qc/w0_p2_census139_gate/registry.json",
-    "parity/qc/w0_p2_census139_gate/helpers.json",
-    "parity/qc/w0_p2_census139_gate/canon.json"
-   ],
-   "own_mutants": 6,
-   "own_killed": 6,
-   "split_rows": [
-    "D8-REVIT-SPLITB-9515"
-   ]
-  },
-  {
-   "id": "D8-REVIT-PAIN-0018",
-   "tests": [
-    "extra::FamCensusOneHundredThirtyNineLicenceCoreBasePercent"
-   ],
-   "clauses": [
-    {
-     "id": "c1",
-     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
-    },
-    {
-     "id": "c2",
-     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
-    },
-    {
-     "id": "c3",
-     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value, the undo list and the redo list (also while redo entries are pending, which a later redo still applies) stay as they were"
-    },
-    {
-     "id": "c4",
-     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
-    },
-    {
-     "id": "c5",
-     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
-    },
-    {
-     "id": "c6",
-     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
-    }
-   ],
-   "gate_files": [
-    "parity/qc/w0_p2_census139_gate/registry.json",
-    "parity/qc/w0_p2_census139_gate/helpers.json",
-    "parity/qc/w0_p2_census139_gate/canon.json"
-   ],
-   "own_mutants": 6,
-   "own_killed": 6,
-   "split_rows": [
-    "D8-REVIT-SPLITB-9516"
-   ]
-  },
-  {
-   "id": "D8-REVIT-PAIN-0019",
-   "tests": [
-    "extra::FamCensusOneHundredThirtyNineRoadmapTopRequestsShipped"
-   ],
-   "clauses": [
-    {
-     "id": "c1",
-     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
-    },
-    {
-     "id": "c2",
-     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
-    },
-    {
-     "id": "c3",
-     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value, the undo list and the redo list (also while redo entries are pending, which a later redo still applies) stay as they were"
-    },
-    {
-     "id": "c4",
-     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
-    },
-    {
-     "id": "c5",
-     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
-    },
-    {
-     "id": "c6",
-     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
-    }
-   ],
-   "gate_files": [
-    "parity/qc/w0_p2_census139_gate/registry.json",
-    "parity/qc/w0_p2_census139_gate/helpers.json",
-    "parity/qc/w0_p2_census139_gate/canon.json"
-   ],
-   "own_mutants": 6,
-   "own_killed": 6,
-   "split_rows": [
-    "D8-REVIT-SPLITB-9517"
-   ]
-  },
-  {
-   "id": "D8-REVIT-PAIN-0020",
-   "tests": [
-    "extra::FamCensusOneHundredThirtyNineRequestFirstStatusDays"
-   ],
-   "clauses": [
-    {
-     "id": "c1",
-     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
-    },
-    {
-     "id": "c2",
-     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
-    },
-    {
-     "id": "c3",
-     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value, the undo list and the redo list (also while redo entries are pending, which a later redo still applies) stay as they were"
-    },
-    {
-     "id": "c4",
-     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
-    },
-    {
-     "id": "c5",
-     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
-    },
-    {
-     "id": "c6",
-     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
-    }
-   ],
-   "gate_files": [
-    "parity/qc/w0_p2_census139_gate/registry.json",
-    "parity/qc/w0_p2_census139_gate/helpers.json",
-    "parity/qc/w0_p2_census139_gate/canon.json"
-   ],
-   "own_mutants": 6,
-   "own_killed": 6,
-   "split_rows": [
-    "D8-REVIT-SPLITB-9518"
-   ]
-  },
-  {
-   "id": "D8-REVIT-PAIN-0021",
-   "tests": [
-    "extra::FamCensusOneHundredThirtyNineFabricationExportDeviationMm"
+    "extra::FamCensusOneHundredThirtyNineGraphicsImageDiffPercent"
    ],
    "clauses": [
     {
@@ -1054,13 +883,55 @@
    "own_mutants": 10,
    "own_killed": 10,
    "split_rows": [
-    "D8-REVIT-SPLITB-9519"
+    "D8-SKETCHUP-SPLITB-7355"
    ]
   },
   {
-   "id": "D8-REVIT-PAIN-0022",
+   "id": "D8-SKETCHUP-PAIN-0032",
    "tests": [
-    "extra::FamCensusOneHundredThirtyNineImportDeviationMm"
+    "extra::FamCensusOneHundredThirtyNineRequestStatusDays"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value, the undo list and the redo list (also while redo entries are pending, which a later redo still applies) stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census139_gate/registry.json",
+    "parity/qc/w0_p2_census139_gate/helpers.json",
+    "parity/qc/w0_p2_census139_gate/canon.json"
+   ],
+   "own_mutants": 6,
+   "own_killed": 6,
+   "split_rows": [
+    "D8-SKETCHUP-SPLITB-7356"
+   ]
+  },
+  {
+   "id": "D8-SKETCHUP-PAIN-0036",
+   "tests": [
+    "extra::FamCensusOneHundredThirtyNineScanGeorefToleranceCm"
    ],
    "clauses": [
     {
@@ -1096,55 +967,13 @@
    "own_mutants": 10,
    "own_killed": 10,
    "split_rows": [
-    "D8-REVIT-SPLITB-9520"
+    "D8-SKETCHUP-SPLITB-7357"
    ]
   },
   {
-   "id": "D8-REVIT-PAIN-0023",
+   "id": "D8-SKETCHUP-PAIN-0037",
    "tests": [
-    "extra::FamCensusOneHundredThirtyNineFreeformOrbitMinFps"
-   ],
-   "clauses": [
-    {
-     "id": "c1",
-     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
-    },
-    {
-     "id": "c2",
-     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
-    },
-    {
-     "id": "c3",
-     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value, the undo list and the redo list (also while redo entries are pending, which a later redo still applies) stay as they were"
-    },
-    {
-     "id": "c4",
-     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
-    },
-    {
-     "id": "c5",
-     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
-    },
-    {
-     "id": "c6",
-     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
-    }
-   ],
-   "gate_files": [
-    "parity/qc/w0_p2_census139_gate/registry.json",
-    "parity/qc/w0_p2_census139_gate/helpers.json",
-    "parity/qc/w0_p2_census139_gate/canon.json"
-   ],
-   "own_mutants": 6,
-   "own_killed": 6,
-   "split_rows": [
-    "D8-REVIT-SPLITB-9521"
-   ]
-  },
-  {
-   "id": "D8-REVIT-PAIN-0024",
-   "tests": [
-    "extra::FamCensusOneHundredThirtyNineIfcExportVolumePercent"
+    "extra::FamCensusOneHundredThirtyNineDwgSplineDeviationMm"
    ],
    "clauses": [
     {
@@ -1180,55 +1009,13 @@
    "own_mutants": 10,
    "own_killed": 10,
    "split_rows": [
-    "D8-REVIT-SPLITB-9522"
+    "D8-SKETCHUP-SPLITB-7358"
    ]
   },
   {
-   "id": "D8-REVIT-PAIN-0025",
+   "id": "D8-SKETCHUP-PAIN-0041",
    "tests": [
-    "extra::FamCensusOneHundredThirtyNineIfcSilentDropsMax"
-   ],
-   "clauses": [
-    {
-     "id": "c1",
-     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
-    },
-    {
-     "id": "c2",
-     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
-    },
-    {
-     "id": "c3",
-     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value, the undo list and the redo list (also while redo entries are pending, which a later redo still applies) stay as they were"
-    },
-    {
-     "id": "c4",
-     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
-    },
-    {
-     "id": "c5",
-     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
-    },
-    {
-     "id": "c6",
-     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
-    }
-   ],
-   "gate_files": [
-    "parity/qc/w0_p2_census139_gate/registry.json",
-    "parity/qc/w0_p2_census139_gate/helpers.json",
-    "parity/qc/w0_p2_census139_gate/canon.json"
-   ],
-   "own_mutants": 6,
-   "own_killed": 6,
-   "split_rows": [
-    "D8-REVIT-SPLITB-9523"
-   ]
-  },
-  {
-   "id": "D8-REVIT-PAIN-0026",
-   "tests": [
-    "extra::FamCensusOneHundredThirtyNineIfcImportGeometryPercent"
+    "extra::FamCensusOneHundredThirtyNineTextureDensityDeviationPercent"
    ],
    "clauses": [
     {
@@ -1264,55 +1051,13 @@
    "own_mutants": 10,
    "own_killed": 10,
    "split_rows": [
-    "D8-REVIT-SPLITB-9524"
+    "D8-SKETCHUP-SPLITB-7359"
    ]
   },
   {
-   "id": "D8-REVIT-PAIN-0027",
+   "id": "D8-SKETCHUP-PAIN-0050",
    "tests": [
-    "extra::FamCensusOneHundredThirtyNineStairMinutes"
-   ],
-   "clauses": [
-    {
-     "id": "c1",
-     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
-    },
-    {
-     "id": "c2",
-     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
-    },
-    {
-     "id": "c3",
-     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value, the undo list and the redo list (also while redo entries are pending, which a later redo still applies) stay as they were"
-    },
-    {
-     "id": "c4",
-     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
-    },
-    {
-     "id": "c5",
-     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
-    },
-    {
-     "id": "c6",
-     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
-    }
-   ],
-   "gate_files": [
-    "parity/qc/w0_p2_census139_gate/registry.json",
-    "parity/qc/w0_p2_census139_gate/helpers.json",
-    "parity/qc/w0_p2_census139_gate/canon.json"
-   ],
-   "own_mutants": 6,
-   "own_killed": 6,
-   "split_rows": [
-    "D8-REVIT-SPLITB-9525"
-   ]
-  },
-  {
-   "id": "D8-REVIT-PAIN-0028",
-   "tests": [
-    "extra::FamCensusOneHundredThirtyNineRailingPostSpacingMm"
+    "extra::FamCensusOneHundredThirtyNinePrintPixelDiffPercent"
    ],
    "clauses": [
     {
@@ -1348,13 +1093,13 @@
    "own_mutants": 10,
    "own_killed": 10,
    "split_rows": [
-    "D8-REVIT-SPLITB-9526"
+    "D8-SKETCHUP-SPLITB-7360"
    ]
   },
   {
-   "id": "D8-REVIT-PAIN-0029",
+   "id": "D8-SKETCHUP-PAIN-0059",
    "tests": [
-    "extra::FamCensusOneHundredThirtyNineWallWorkaroundFamiliesMax"
+    "extra::FamCensusOneHundredThirtyNineSupportFirstReplyDays"
    ],
    "clauses": [
     {
@@ -1390,13 +1135,13 @@
    "own_mutants": 6,
    "own_killed": 6,
    "split_rows": [
-    "D8-REVIT-SPLITB-9527"
+    "D8-SKETCHUP-SPLITB-7361"
    ]
   },
   {
-   "id": "D8-REVIT-PAIN-0030",
+   "id": "D8-SKETCHUP-PAIN-0060",
    "tests": [
-    "extra::FamCensusOneHundredThirtyNineCurtainSagittaMm"
+    "extra::FamCensusOneHundredThirtyNineTerrainHeightErrorM"
    ],
    "clauses": [
     {
@@ -1432,13 +1177,13 @@
    "own_mutants": 10,
    "own_killed": 10,
    "split_rows": [
-    "D8-REVIT-SPLITB-9528"
+    "D8-SKETCHUP-SPLITB-7362"
    ]
   },
   {
-   "id": "D8-REVIT-PAIN-0031",
+   "id": "D8-SKETCHUP-REQ-0008",
    "tests": [
-    "extra::FamCensusOneHundredThirtyNineJoinUnexplainedFailuresMax"
+    "extra::FamCensusOneHundredThirtyNineCollabPropagationMs"
    ],
    "clauses": [
     {
@@ -1474,13 +1219,13 @@
    "own_mutants": 6,
    "own_killed": 6,
    "split_rows": [
-    "D8-REVIT-SPLITB-9529"
+    "D8-SKETCHUP-SPLITB-7363"
    ]
   },
   {
-   "id": "D8-REVIT-PAIN-0032",
+   "id": "D8-SKETCHUP-REQ-0012",
    "tests": [
-    "extra::FamCensusOneHundredThirtyNineFamilyFlexTestSeconds"
+    "extra::FamCensusOneHundredThirtyNineBundleInstallSeconds"
    ],
    "clauses": [
     {
@@ -1516,391 +1261,13 @@
    "own_mutants": 6,
    "own_killed": 6,
    "split_rows": [
-    "D8-REVIT-SPLITB-9530"
+    "D8-SKETCHUP-SPLITB-7364"
    ]
   },
   {
-   "id": "D8-REVIT-PAIN-0034",
+   "id": "D8-SKETCHUP-REQ-0017",
    "tests": [
-    "extra::FamCensusOneHundredThirtyNineParameterDuplicateCollisionsMax"
-   ],
-   "clauses": [
-    {
-     "id": "c1",
-     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
-    },
-    {
-     "id": "c2",
-     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
-    },
-    {
-     "id": "c3",
-     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value, the undo list and the redo list (also while redo entries are pending, which a later redo still applies) stay as they were"
-    },
-    {
-     "id": "c4",
-     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
-    },
-    {
-     "id": "c5",
-     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
-    },
-    {
-     "id": "c6",
-     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
-    }
-   ],
-   "gate_files": [
-    "parity/qc/w0_p2_census139_gate/registry.json",
-    "parity/qc/w0_p2_census139_gate/helpers.json",
-    "parity/qc/w0_p2_census139_gate/canon.json"
-   ],
-   "own_mutants": 6,
-   "own_killed": 6,
-   "split_rows": [
-    "D8-REVIT-SPLITB-9531"
-   ]
-  },
-  {
-   "id": "D8-REVIT-PAIN-0035",
-   "tests": [
-    "extra::FamCensusOneHundredThirtyNineScheduleExportStepsMax"
-   ],
-   "clauses": [
-    {
-     "id": "c1",
-     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
-    },
-    {
-     "id": "c2",
-     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
-    },
-    {
-     "id": "c3",
-     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value, the undo list and the redo list (also while redo entries are pending, which a later redo still applies) stay as they were"
-    },
-    {
-     "id": "c4",
-     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
-    },
-    {
-     "id": "c5",
-     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
-    },
-    {
-     "id": "c6",
-     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
-    }
-   ],
-   "gate_files": [
-    "parity/qc/w0_p2_census139_gate/registry.json",
-    "parity/qc/w0_p2_census139_gate/helpers.json",
-    "parity/qc/w0_p2_census139_gate/canon.json"
-   ],
-   "own_mutants": 6,
-   "own_killed": 6,
-   "split_rows": [
-    "D8-REVIT-SPLITB-9532"
-   ]
-  },
-  {
-   "id": "D8-REVIT-PAIN-0036",
-   "tests": [
-    "extra::FamCensusOneHundredThirtyNineTagOverlapsMax"
-   ],
-   "clauses": [
-    {
-     "id": "c1",
-     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
-    },
-    {
-     "id": "c2",
-     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
-    },
-    {
-     "id": "c3",
-     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value, the undo list and the redo list (also while redo entries are pending, which a later redo still applies) stay as they were"
-    },
-    {
-     "id": "c4",
-     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
-    },
-    {
-     "id": "c5",
-     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
-    },
-    {
-     "id": "c6",
-     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
-    }
-   ],
-   "gate_files": [
-    "parity/qc/w0_p2_census139_gate/registry.json",
-    "parity/qc/w0_p2_census139_gate/helpers.json",
-    "parity/qc/w0_p2_census139_gate/canon.json"
-   ],
-   "own_mutants": 6,
-   "own_killed": 6,
-   "split_rows": [
-    "D8-REVIT-SPLITB-9533"
-   ]
-  },
-  {
-   "id": "D8-REVIT-PAIN-0037",
-   "tests": [
-    "extra::FamCensusOneHundredThirtyNineFilterPropagationSeconds"
-   ],
-   "clauses": [
-    {
-     "id": "c1",
-     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
-    },
-    {
-     "id": "c2",
-     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
-    },
-    {
-     "id": "c3",
-     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value, the undo list and the redo list (also while redo entries are pending, which a later redo still applies) stay as they were"
-    },
-    {
-     "id": "c4",
-     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
-    },
-    {
-     "id": "c5",
-     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
-    },
-    {
-     "id": "c6",
-     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
-    }
-   ],
-   "gate_files": [
-    "parity/qc/w0_p2_census139_gate/registry.json",
-    "parity/qc/w0_p2_census139_gate/helpers.json",
-    "parity/qc/w0_p2_census139_gate/canon.json"
-   ],
-   "own_mutants": 6,
-   "own_killed": 6,
-   "split_rows": [
-    "D8-REVIT-SPLITB-9534"
-   ]
-  },
-  {
-   "id": "D8-REVIT-PAIN-0038",
-   "tests": [
-    "extra::FamCensusOneHundredThirtyNineLegendUpdateSeconds"
-   ],
-   "clauses": [
-    {
-     "id": "c1",
-     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
-    },
-    {
-     "id": "c2",
-     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
-    },
-    {
-     "id": "c3",
-     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value, the undo list and the redo list (also while redo entries are pending, which a later redo still applies) stay as they were"
-    },
-    {
-     "id": "c4",
-     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
-    },
-    {
-     "id": "c5",
-     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
-    },
-    {
-     "id": "c6",
-     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
-    }
-   ],
-   "gate_files": [
-    "parity/qc/w0_p2_census139_gate/registry.json",
-    "parity/qc/w0_p2_census139_gate/helpers.json",
-    "parity/qc/w0_p2_census139_gate/canon.json"
-   ],
-   "own_mutants": 6,
-   "own_killed": 6,
-   "split_rows": [
-    "D8-REVIT-SPLITB-9535"
-   ]
-  },
-  {
-   "id": "D8-REVIT-PAIN-0039",
-   "tests": [
-    "extra::FamCensusOneHundredThirtyNineDimensionLostOverridesMax"
-   ],
-   "clauses": [
-    {
-     "id": "c1",
-     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
-    },
-    {
-     "id": "c2",
-     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
-    },
-    {
-     "id": "c3",
-     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value, the undo list and the redo list (also while redo entries are pending, which a later redo still applies) stay as they were"
-    },
-    {
-     "id": "c4",
-     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
-    },
-    {
-     "id": "c5",
-     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
-    },
-    {
-     "id": "c6",
-     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
-    }
-   ],
-   "gate_files": [
-    "parity/qc/w0_p2_census139_gate/registry.json",
-    "parity/qc/w0_p2_census139_gate/helpers.json",
-    "parity/qc/w0_p2_census139_gate/canon.json"
-   ],
-   "own_mutants": 6,
-   "own_killed": 6,
-   "split_rows": [
-    "D8-REVIT-SPLITB-9536"
-   ]
-  },
-  {
-   "id": "D8-REVIT-PAIN-0040",
-   "tests": [
-    "extra::FamCensusOneHundredThirtyNineExportTextOverflowCellsMax"
-   ],
-   "clauses": [
-    {
-     "id": "c1",
-     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
-    },
-    {
-     "id": "c2",
-     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
-    },
-    {
-     "id": "c3",
-     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value, the undo list and the redo list (also while redo entries are pending, which a later redo still applies) stay as they were"
-    },
-    {
-     "id": "c4",
-     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
-    },
-    {
-     "id": "c5",
-     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
-    },
-    {
-     "id": "c6",
-     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
-    }
-   ],
-   "gate_files": [
-    "parity/qc/w0_p2_census139_gate/registry.json",
-    "parity/qc/w0_p2_census139_gate/helpers.json",
-    "parity/qc/w0_p2_census139_gate/canon.json"
-   ],
-   "own_mutants": 6,
-   "own_killed": 6,
-   "split_rows": [
-    "D8-REVIT-SPLITB-9537"
-   ]
-  },
-  {
-   "id": "D8-REVIT-PAIN-0041",
-   "tests": [
-    "extra::FamCensusOneHundredThirtyNineDwgUnmappedLayersMax"
-   ],
-   "clauses": [
-    {
-     "id": "c1",
-     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
-    },
-    {
-     "id": "c2",
-     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
-    },
-    {
-     "id": "c3",
-     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value, the undo list and the redo list (also while redo entries are pending, which a later redo still applies) stay as they were"
-    },
-    {
-     "id": "c4",
-     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
-    },
-    {
-     "id": "c5",
-     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
-    },
-    {
-     "id": "c6",
-     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
-    }
-   ],
-   "gate_files": [
-    "parity/qc/w0_p2_census139_gate/registry.json",
-    "parity/qc/w0_p2_census139_gate/helpers.json",
-    "parity/qc/w0_p2_census139_gate/canon.json"
-   ],
-   "own_mutants": 6,
-   "own_killed": 6,
-   "split_rows": [
-    "D8-REVIT-SPLITB-9538"
-   ]
-  },
-  {
-   "id": "D8-REVIT-PAIN-0042",
-   "tests": [
-    "extra::FamCensusOneHundredThirtyNineSelectionActionsMax"
-   ],
-   "clauses": [
-    {
-     "id": "c1",
-     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
-    },
-    {
-     "id": "c2",
-     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
-    },
-    {
-     "id": "c3",
-     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value, the undo list and the redo list (also while redo entries are pending, which a later redo still applies) stay as they were"
-    },
-    {
-     "id": "c4",
-     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
-    },
-    {
-     "id": "c5",
-     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
-    },
-    {
-     "id": "c6",
-     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
-    }
-   ],
-   "gate_files": [
-    "parity/qc/w0_p2_census139_gate/registry.json",
-    "parity/qc/w0_p2_census139_gate/helpers.json",
-    "parity/qc/w0_p2_census139_gate/canon.json"
-   ],
-   "own_mutants": 6,
-   "own_killed": 6,
-   "split_rows": [
-    "D8-REVIT-SPLITB-9539"
-   ]
-  },
-  {
-   "id": "D8-REVIT-PAIN-0044",
-   "tests": [
-    "extra::FamCensusOneHundredThirtyNineWorkspaceSwitchSeconds"
+    "extra::FamCensusOneHundredThirtyNineScheduleRefreshSeconds"
    ],
    "clauses": [
     {
@@ -1936,13 +1303,13 @@
    "own_mutants": 10,
    "own_killed": 10,
    "split_rows": [
-    "D8-REVIT-SPLITB-9540"
+    "D8-SKETCHUP-SPLITB-7365"
    ]
   },
   {
-   "id": "D8-REVIT-PAIN-0045",
+   "id": "D8-SKETCHUP-REQ-0018",
    "tests": [
-    "extra::FamCensusOneHundredThirtyNineThemeMinContrast"
+    "extra::FamCensusOneHundredThirtyNineCurveDeviationMm"
    ],
    "clauses": [
     {
@@ -1978,13 +1345,13 @@
    "own_mutants": 10,
    "own_killed": 10,
    "split_rows": [
-    "D8-REVIT-SPLITB-9541"
+    "D8-SKETCHUP-SPLITB-7366"
    ]
   },
   {
-   "id": "D8-REVIT-PAIN-0046",
+   "id": "D8-SKETCHUP-REQ-0031",
    "tests": [
-    "extra::FamCensusOneHundredThirtyNineOnboardingMinSusScore"
+    "extra::FamCensusOneHundredThirtyNineSymbolUpdateMs"
    ],
    "clauses": [
     {
@@ -2020,13 +1387,55 @@
    "own_mutants": 6,
    "own_killed": 6,
    "split_rows": [
-    "D8-REVIT-SPLITB-9542"
+    "D8-SKETCHUP-SPLITB-7367"
    ]
   },
   {
-   "id": "D8-REVIT-PAIN-0047",
+   "id": "D8-SKETCHUP-REQ-0036",
    "tests": [
-    "extra::FamCensusOneHundredThirtyNineConstraintDeadEndsMax"
+    "extra::FamCensusOneHundredThirtyNineStepSurfaceDeviationMm"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value, the undo list and the redo list (also while redo entries are pending, which a later redo still applies) stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census139_gate/registry.json",
+    "parity/qc/w0_p2_census139_gate/helpers.json",
+    "parity/qc/w0_p2_census139_gate/canon.json"
+   ],
+   "own_mutants": 10,
+   "own_killed": 10,
+   "split_rows": [
+    "D8-SKETCHUP-SPLITB-7368"
+   ]
+  },
+  {
+   "id": "D8-SKETCHUP-UX-0102",
+   "tests": [
+    "extra::FamCensusOneHundredThirtyNineNoviceFirstTaskMinutes"
    ],
    "clauses": [
     {
@@ -2062,13 +1471,13 @@
    "own_mutants": 6,
    "own_killed": 6,
    "split_rows": [
-    "D8-REVIT-SPLITB-9543"
+    "D8-SKETCHUP-SPLITB-7369"
    ]
   },
   {
-   "id": "D8-REVIT-PAIN-0048",
+   "id": "D8-SKETCHUP-UX-0104",
    "tests": [
-    "extra::FamCensusOneHundredThirtyNineMassingMinutes"
+    "extra::FamCensusOneHundredThirtyNineDialogBlockMs"
    ],
    "clauses": [
     {
@@ -2104,13 +1513,55 @@
    "own_mutants": 6,
    "own_killed": 6,
    "split_rows": [
-    "D8-REVIT-SPLITB-9544"
+    "D8-SKETCHUP-SPLITB-7370"
    ]
   },
   {
-   "id": "D8-REVIT-PAIN-0049",
+   "id": "D8-SKETCHUP-UX-0105",
    "tests": [
-    "extra::FamCensusOneHundredThirtyNineBrowserFindSeconds"
+    "extra::FamCensusOneHundredThirtyNineFrameBudgetMs"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value, the undo list and the redo list (also while redo entries are pending, which a later redo still applies) stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census139_gate/registry.json",
+    "parity/qc/w0_p2_census139_gate/helpers.json",
+    "parity/qc/w0_p2_census139_gate/canon.json"
+   ],
+   "own_mutants": 10,
+   "own_killed": 10,
+   "split_rows": [
+    "D8-SKETCHUP-SPLITB-7371"
+   ]
+  },
+  {
+   "id": "D8-SKETCHUP-UX-0110",
+   "tests": [
+    "extra::FamCensusOneHundredThirtyNineWorkspaceSwitchMs"
    ],
    "clauses": [
     {
@@ -2146,13 +1597,13 @@
    "own_mutants": 6,
    "own_killed": 6,
    "split_rows": [
-    "D8-REVIT-SPLITB-9545"
+    "D8-SKETCHUP-SPLITB-7372"
    ]
   },
   {
-   "id": "D8-REVIT-PAIN-0051",
+   "id": "D8-SKETCHUP-UX-0130",
    "tests": [
-    "extra::FamCensusOneHundredThirtyNineRebarListDifferencesMax"
+    "extra::FamCensusOneHundredThirtyNineSheetTextEditMs"
    ],
    "clauses": [
     {
@@ -2188,13 +1639,55 @@
    "own_mutants": 6,
    "own_killed": 6,
    "split_rows": [
-    "D8-REVIT-SPLITB-9546"
+    "D8-SKETCHUP-SPLITB-7373"
    ]
   },
   {
-   "id": "D8-REVIT-PAIN-0052",
+   "id": "D8-AUTOCAD-PAIN-0002",
    "tests": [
-    "extra::FamCensusOneHundredThirtyNineRouteSuccessPercent"
+    "extra::FamCensusOneHundredThirtyNineOriginRelativeError"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value, the undo list and the redo list (also while redo entries are pending, which a later redo still applies) stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census139_gate/registry.json",
+    "parity/qc/w0_p2_census139_gate/helpers.json",
+    "parity/qc/w0_p2_census139_gate/canon.json"
+   ],
+   "own_mutants": 10,
+   "own_killed": 10,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-7374"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-PAIN-0008",
+   "tests": [
+    "extra::FamCensusOneHundredThirtyNineHatchBoundarySeconds"
    ],
    "clauses": [
     {
@@ -2230,13 +1723,13 @@
    "own_mutants": 6,
    "own_killed": 6,
    "split_rows": [
-    "D8-REVIT-SPLITB-9547"
+    "D8-AUTOCAD-SPLITB-7375"
    ]
   },
   {
-   "id": "D8-REVIT-PAIN-0053",
+   "id": "D8-AUTOCAD-PAIN-0009",
    "tests": [
-    "extra::FamCensusOneHundredThirtyNineTerrainEditMinFps"
+    "extra::FamCensusOneHundredThirtyNinePublishSheetsetMinutes"
    ],
    "clauses": [
     {
@@ -2272,13 +1765,55 @@
    "own_mutants": 6,
    "own_killed": 6,
    "split_rows": [
-    "D8-REVIT-SPLITB-9548"
+    "D8-AUTOCAD-SPLITB-7376"
    ]
   },
   {
-   "id": "D8-REVIT-PAIN-0055",
+   "id": "D8-AUTOCAD-PAIN-0026",
    "tests": [
-    "extra::FamCensusOneHundredThirtyNineGraphMissingNodesMax"
+    "extra::FamCensusOneHundredThirtyNineFontPixelDiffPercent"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value, the undo list and the redo list (also while redo entries are pending, which a later redo still applies) stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census139_gate/registry.json",
+    "parity/qc/w0_p2_census139_gate/helpers.json",
+    "parity/qc/w0_p2_census139_gate/canon.json"
+   ],
+   "own_mutants": 10,
+   "own_killed": 10,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-7377"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-PAIN-0027",
+   "tests": [
+    "extra::FamCensusOneHundredThirtyNinePdfEditableTextPercent"
    ],
    "clauses": [
     {
@@ -2314,13 +1849,139 @@
    "own_mutants": 6,
    "own_killed": 6,
    "split_rows": [
-    "D8-REVIT-SPLITB-9549"
+    "D8-AUTOCAD-SPLITB-7378"
    ]
   },
   {
-   "id": "D8-REVIT-PAIN-0056",
+   "id": "D8-AUTOCAD-PAIN-0030",
    "tests": [
-    "extra::FamCensusOneHundredThirtyNineScriptingUiCoveragePercent"
+    "extra::FamCensusOneHundredThirtyNinePdfLineweightMm"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value, the undo list and the redo list (also while redo entries are pending, which a later redo still applies) stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census139_gate/registry.json",
+    "parity/qc/w0_p2_census139_gate/helpers.json",
+    "parity/qc/w0_p2_census139_gate/canon.json"
+   ],
+   "own_mutants": 10,
+   "own_killed": 10,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-7379"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-PAIN-0040",
+   "tests": [
+    "extra::FamCensusOneHundredThirtyNineBooleanSuccessPercent"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value, the undo list and the redo list (also while redo entries are pending, which a later redo still applies) stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census139_gate/registry.json",
+    "parity/qc/w0_p2_census139_gate/helpers.json",
+    "parity/qc/w0_p2_census139_gate/canon.json"
+   ],
+   "own_mutants": 10,
+   "own_killed": 10,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-7380"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-PAIN-0041",
+   "tests": [
+    "extra::FamCensusOneHundredThirtyNineSectionSliceTolerance"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value, the undo list and the redo list (also while redo entries are pending, which a later redo still applies) stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census139_gate/registry.json",
+    "parity/qc/w0_p2_census139_gate/helpers.json",
+    "parity/qc/w0_p2_census139_gate/canon.json"
+   ],
+   "own_mutants": 10,
+   "own_killed": 10,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-7381"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-PAIN-0053",
+   "tests": [
+    "extra::FamCensusOneHundredThirtyNineHelpLoadMs"
    ],
    "clauses": [
     {
@@ -2356,13 +2017,55 @@
    "own_mutants": 6,
    "own_killed": 6,
    "split_rows": [
-    "D8-REVIT-SPLITB-9550"
+    "D8-AUTOCAD-SPLITB-7382"
    ]
   },
   {
-   "id": "D8-REVIT-PAIN-0057",
+   "id": "D8-AUTOCAD-REQ-0001",
    "tests": [
-    "extra::FamCensusOneHundredThirtyNineWalkthroughMinFps"
+    "extra::FamCensusOneHundredThirtyNineParallelSpeedupMin"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value, the undo list and the redo list (also while redo entries are pending, which a later redo still applies) stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census139_gate/registry.json",
+    "parity/qc/w0_p2_census139_gate/helpers.json",
+    "parity/qc/w0_p2_census139_gate/canon.json"
+   ],
+   "own_mutants": 10,
+   "own_killed": 10,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-7383"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-REQ-0018",
+   "tests": [
+    "extra::FamCensusOneHundredThirtyNineGpuFrameMs"
    ],
    "clauses": [
     {
@@ -2398,13 +2101,13 @@
    "own_mutants": 6,
    "own_killed": 6,
    "split_rows": [
-    "D8-REVIT-SPLITB-9551"
+    "D8-AUTOCAD-SPLITB-7384"
    ]
   },
   {
-   "id": "D8-REVIT-PAIN-0062",
+   "id": "D8-AUTOCAD-UX-0003",
    "tests": [
-    "extra::FamCensusOneHundredThirtyNineFamilySimplifiedTriangles"
+    "extra::FamCensusOneHundredThirtyNineAliasApplySeconds"
    ],
    "clauses": [
     {
@@ -2440,13 +2143,13 @@
    "own_mutants": 6,
    "own_killed": 6,
    "split_rows": [
-    "D8-REVIT-SPLITB-9552"
+    "D8-AUTOCAD-SPLITB-7385"
    ]
   },
   {
-   "id": "D8-REVIT-PAIN-0063",
+   "id": "D8-AUTOCAD-UX-0008",
    "tests": [
-    "extra::FamCensusOneHundredThirtyNineTierExcludedCoreFeaturesMax"
+    "extra::FamCensusOneHundredThirtyNineDpiRelayoutMs"
    ],
    "clauses": [
     {
@@ -2482,13 +2185,13 @@
    "own_mutants": 6,
    "own_killed": 6,
    "split_rows": [
-    "D8-REVIT-SPLITB-9553"
+    "D8-AUTOCAD-SPLITB-7386"
    ]
   },
   {
-   "id": "D8-REVIT-REQ-0001",
+   "id": "D8-AUTOCAD-UX-0016",
    "tests": [
-    "extra::FamCensusOneHundredThirtyNineMacColdStartSeconds"
+    "extra::FamCensusOneHundredThirtyNineStartColdSeconds"
    ],
    "clauses": [
     {
@@ -2524,13 +2227,13 @@
    "own_mutants": 6,
    "own_killed": 6,
    "split_rows": [
-    "D8-REVIT-SPLITB-9554"
+    "D8-AUTOCAD-SPLITB-7387"
    ]
   },
   {
-   "id": "D8-REVIT-REQ-0003",
+   "id": "D8-AUTOCAD-REQ-0014",
    "tests": [
-    "extra::FamCensusOneHundredThirtyNineSpellingFlagLatencyMs"
+    "extra::FamCensusOneHundredThirtyNineLicenceOfflineYears"
    ],
    "clauses": [
     {
@@ -2566,13 +2269,181 @@
    "own_mutants": 6,
    "own_killed": 6,
    "split_rows": [
-    "D8-REVIT-SPLITB-9555"
+    "D8-AUTOCAD-SPLITB-7388"
    ]
   },
   {
-   "id": "D8-REVIT-REQ-0018",
+   "id": "D8-BLENDER-PAIN-0016",
    "tests": [
-    "extra::FamCensusOneHundredThirtyNineCheckoutCloseMode"
+    "extra::FamCensusOneHundredThirtyNineNavigationInputLatencyMs"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value, the undo list and the redo list (also while redo entries are pending, which a later redo still applies) stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census139_gate/registry.json",
+    "parity/qc/w0_p2_census139_gate/helpers.json",
+    "parity/qc/w0_p2_census139_gate/canon.json"
+   ],
+   "own_mutants": 6,
+   "own_killed": 6,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-7389"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-PAIN-0029",
+   "tests": [
+    "extra::FamCensusOneHundredThirtyNineProgressMinOperationSeconds"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value, the undo list and the redo list (also while redo entries are pending, which a later redo still applies) stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census139_gate/registry.json",
+    "parity/qc/w0_p2_census139_gate/helpers.json",
+    "parity/qc/w0_p2_census139_gate/canon.json"
+   ],
+   "own_mutants": 6,
+   "own_killed": 6,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-7390"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-PAIN-0026",
+   "tests": [
+    "extra::FamCensusOneHundredThirtyNineAutosaveIntactGenerationsMin"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value, the undo list and the redo list (also while redo entries are pending, which a later redo still applies) stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census139_gate/registry.json",
+    "parity/qc/w0_p2_census139_gate/helpers.json",
+    "parity/qc/w0_p2_census139_gate/canon.json"
+   ],
+   "own_mutants": 6,
+   "own_killed": 6,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-7391"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-REQ-0050",
+   "tests": [
+    "extra::FamCensusOneHundredThirtyNineAutosaveKeptGenerations"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value, the undo list and the redo list (also while redo entries are pending, which a later redo still applies) stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census139_gate/registry.json",
+    "parity/qc/w0_p2_census139_gate/helpers.json",
+    "parity/qc/w0_p2_census139_gate/canon.json"
+   ],
+   "own_mutants": 6,
+   "own_killed": 6,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-7392"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-PAIN-0062",
+   "tests": [
+    "extra::FamCensusOneHundredThirtyNineAttributeTransferInterpolation"
    ],
    "clauses": [
     {
@@ -2608,13 +2479,97 @@
    "own_mutants": 5,
    "own_killed": 5,
    "split_rows": [
-    "D8-REVIT-SPLITB-9556"
+    "D8-BLENDER-SPLITB-7393"
    ]
   },
   {
-   "id": "D8-REVIT-UX-0003",
+   "id": "D8-BLENDER-REQ-0035",
    "tests": [
-    "extra::FamCensusOneHundredThirtyNineThemeApplyAllSurfaces"
+    "extra::FamCensusOneHundredThirtyNineResampleInterpolation"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value, the undo list and the redo list (also while redo entries are pending, which a later redo still applies) stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census139_gate/registry.json",
+    "parity/qc/w0_p2_census139_gate/helpers.json",
+    "parity/qc/w0_p2_census139_gate/canon.json"
+   ],
+   "own_mutants": 5,
+   "own_killed": 5,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-7394"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-REQ-0040",
+   "tests": [
+    "extra::FamCensusOneHundredThirtyNinePaletteVisionMode"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value, the undo list and the redo list (also while redo entries are pending, which a later redo still applies) stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census139_gate/registry.json",
+    "parity/qc/w0_p2_census139_gate/helpers.json",
+    "parity/qc/w0_p2_census139_gate/canon.json"
+   ],
+   "own_mutants": 5,
+   "own_killed": 5,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-7395"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-REQ-0044",
+   "tests": [
+    "extra::FamCensusOneHundredThirtyNineIconsCategoryColour"
    ],
    "clauses": [
     {
@@ -2650,13 +2605,13 @@
    "own_mutants": 2,
    "own_killed": 2,
    "split_rows": [
-    "D8-REVIT-SPLITB-9557"
+    "D8-BLENDER-SPLITB-7396"
    ]
   },
   {
-   "id": "D8-REVIT-UX-0005",
+   "id": "D8-BLENDER-REQ-0001",
    "tests": [
-    "extra::FamCensusOneHundredThirtyNineCommandFindSeconds"
+    "extra::FamCensusOneHundredThirtyNineSelectionThroughSolids"
    ],
    "clauses": [
     {
@@ -2689,16 +2644,16 @@
     "parity/qc/w0_p2_census139_gate/helpers.json",
     "parity/qc/w0_p2_census139_gate/canon.json"
    ],
-   "own_mutants": 6,
-   "own_killed": 6,
+   "own_mutants": 2,
+   "own_killed": 2,
    "split_rows": [
-    "D8-REVIT-SPLITB-9558"
+    "D8-BLENDER-SPLITB-7397"
    ]
   },
   {
-   "id": "D8-REVIT-UX-0022",
+   "id": "D8-BLENDER-REQ-0045",
    "tests": [
-    "extra::FamCensusOneHundredThirtyNineVisibilityHideScope"
+    "extra::FamCensusOneHundredThirtyNineNavigationPreset"
    ],
    "clauses": [
     {
@@ -2734,7 +2689,7 @@
    "own_mutants": 5,
    "own_killed": 5,
    "split_rows": [
-    "D8-REVIT-SPLITB-9559"
+    "D8-BLENDER-SPLITB-7398"
    ]
   }
  ]
