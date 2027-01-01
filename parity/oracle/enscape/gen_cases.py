@@ -13,7 +13,7 @@ FRAMES = 3  # frames exported per case per pass
 
 
 def top_down(h, lens=35):
-    return {"lens_mm": lens, "location": [0, 0, h], "target": [0, 0, 0], "up": [0, 1, 0]}
+    return {"lens_mm": lens, "location": [0, -0.05, h], "target": [0, 0, 0], "up": [0, 0, 1]}  # tilted 0.3 degrees off vertical: an exactly vertical view is a degenerate camera for yaw/pitch cameras
 
 
 def front(d, z, lens):

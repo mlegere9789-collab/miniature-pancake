@@ -1,0 +1,9 @@
+{"by_type":{"Button":32,"Custom":3,"Group":3,"Image":55,"List":4,"ListItem":9,"Pane":3,"ScrollBar":1,"Tab":1,"TabItem":2,"Text":105,"Thumb":1},"elements":219,"id":"ENS-UI-MODE-01","sliders":0,"toggles":8}
+{"by_type":{"Button":30,"Custom":4,"Edit":1,"Image":40,"List":3,"ListItem":9,"Pane":3,"Tab":2,"TabItem":2,"Text":14},"elements":108,"id":"ENS-UI-MODE-02","sliders":0,"toggles":6}
+{"by_type":{"Button":23,"Custom":5,"Image":36,"List":2,"ListItem":9,"Pane":3,"Tab":2,"TabItem":2,"Text":12},"elements":94,"id":"ENS-UI-MODE-03","sliders":0,"toggles":5}
+{"by_type":{"Button":26,"Custom":4,"Edit":1,"Group":2,"Image":37,"List":8,"ListItem":9,"Pane":5,"Tab":2,"TabItem":2,"Text":27},"elements":123,"id":"ENS-UI-MODE-04","sliders":0,"toggles":7}
+{"by_type":{"Button":27,"Custom":4,"Edit":1,"Image":39,"List":4,"ListItem":9,"Pane":3,"Tab":2,"TabItem":2,"Text":24},"elements":115,"id":"ENS-UI-MODE-05","sliders":0,"toggles":8}
+{"by_type":{"Button":27,"Custom":7,"Group":1,"Image":43,"List":6,"ListItem":16,"Pane":3,"Tab":3,"TabItem":4,"Text":48},"elements":158,"id":"ENS-UI-MODE-06","sliders":0,"toggles":6}
+{"by_type":{"Button":24,"Custom":4,"Image":36,"List":5,"ListItem":9,"Pane":5,"Tab":2,"TabItem":2,"Text":35},"elements":122,"id":"ENS-UI-MODE-07","sliders":0,"toggles":5}
+{"by_type":{"Button":32,"CheckBox":2,"Custom":5,"Edit":1,"Image":45,"List":2,"ListItem":9,"Pane":4,"Tab":2,"TabItem":2,"Text":48},"elements":152,"id":"ENS-UI-MODE-08","sliders":0,"toggles":8}
+{"by_type":{"Button":38,"Custom":11,"Edit":1,"Group":6,"Image":48,"List":10,"ListItem":13,"Pane":4,"RadioButton":6,"ScrollBar":2,"Tab":3,"TabItem":2,"Text":74,"Thumb":2,"Window":1},"elements":221,"id":"ENS-UI-MODE-09","sliders":0,"toggles":17}

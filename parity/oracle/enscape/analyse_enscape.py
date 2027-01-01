@@ -15,8 +15,11 @@ from PIL import Image
 ALLOWED = {"id", "build", "gpu", "frames", "decode", "ok", "error", "out", "ms", "tolerance"}
 
 
-def to_linear(img8):
-    c = img8.astype(np.float64) / 255.0
+def to_linear(img):
+    """8-bit sRGB arrays are decoded to linear light; floating-point arrays (OpenEXR) are already linear and pass through."""
+    if np.issubdtype(img.dtype, np.floating):
+        return img.astype(np.float64)
+    c = img.astype(np.float64) / 255.0
     return np.where(c <= 0.04045, c / 12.92, ((c + 0.055) / 1.055) ** 2.4)
 
 
@@ -27,6 +30,11 @@ def luma(lin):
 def load_frames(dirp, cid, n):
     out = []
     for k in range(1, n + 1):
+        pe = os.path.join(dirp, "%s_f%d.exr" % (cid, k))
+        if os.path.exists(pe):
+            import OpenEXR
+            out.append(np.asarray(OpenEXR.File(pe).channels()["RGB"].pixels))
+            continue
         p = os.path.join(dirp, "%s_f%d.png" % (cid, k))
         im = Image.open(p).convert("RGB")
         out.append(np.asarray(im))
@@ -183,7 +191,7 @@ def analyse(args):
             c = json.loads(line)
             if args.only and not any(c["id"].startswith(p) for p in args.only.split(",")):
                 continue
-            rec = {"id": c["id"], "build": args.build, "gpu": args.gpu, "frames": c["frames"], "decode": "srgb8"}
+            rec = {"id": c["id"], "build": args.build, "gpu": args.gpu, "frames": c["frames"], "decode": "exr-linear" if os.path.exists(os.path.join(args.frames, c["id"] + "_f1.exr")) else "srgb8"}
             try:
                 frames = load_frames(args.frames, c["id"], c["frames"])
                 rec["out"] = FAMILY[c["family"]](c, frames)
