@@ -1,0 +1,74 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_option_settings_censusonehundredtwentytwo.h",
+"line": 52,
+"original": "ms::MkReal(\"level.elevation_m\", 0.0, -10000.0, 10000.0, false),",
+"mutated": "ms::MkReal(\"level.elevation_m\", 0.5, -10000.0, 10000.0, false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_option_settings_censusonehundredtwentytwo.h",
+"line": 52,
+"original": "ms::MkReal(\"level.elevation_m\", 0.0, -10000.0, 10000.0, false),",
+"mutated": "ms::MkReal(\"level.elevation_mx\", 0.0, -10000.0, 10000.0, false),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_option_settings_censusonehundredtwentytwo.h",
+"line": 52,
+"original": "ms::MkReal(\"level.elevation_m\", 0.0, -10000.0, 10000.0, false),",
+"mutated": "ms::MkReal(\"level.elevation_m\", 0.0, -9999.5, 10000.0, false),",
+"status": "killed",
+"round": "lower bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_option_settings_censusonehundredtwentytwo.h",
+"line": 52,
+"original": "ms::MkReal(\"level.elevation_m\", 0.0, -10000.0, 10000.0, false),",
+"mutated": "ms::MkReal(\"level.elevation_m\", 0.0, -10000.5, 10000.0, false),",
+"status": "killed",
+"round": "lower bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_option_settings_censusonehundredtwentytwo.h",
+"line": 52,
+"original": "ms::MkReal(\"level.elevation_m\", 0.0, -10000.0, 10000.0, false),",
+"mutated": "ms::MkReal(\"level.elevation_m\", 0.0, -10000.0, 10010.0, false),",
+"status": "killed",
+"round": "upper bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_option_settings_censusonehundredtwentytwo.h",
+"line": 52,
+"original": "ms::MkReal(\"level.elevation_m\", 0.0, -10000.0, 10000.0, false),",
+"mutated": "ms::MkReal(\"level.elevation_m\", 0.0, -10000.0, 9990.0, false),",
+"status": "killed",
+"round": "upper bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_option_settings_censusonehundredtwentytwo.h",
+"line": 52,
+"original": "ms::MkReal(\"level.elevation_m\", 0.0, -10000.0, 10000.0, false),",
+"mutated": "ms::MkReal(\"level.elevation_m\", 0.0, -10000.0, 10000.0, true),",
+"status": "killed",
+"round": "exclusive bound flag flipped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_option_settings_censusonehundredtwentytwo.h",
+"line": 171,
+"original": "values_[sp->key] = canon;",
+"mutated": "if (values_[sp->key] == sp->def) values_[sp->key] = canon;",
+"status": "killed",
+"round": "load first valid line wins"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_option_settings_censusonehundredtwentytwo.h",
+"line": 171,
+"original": "values_[sp->key] = canon;",
+"mutated": "if (canon != sp->def) values_[sp->key] = canon;",
+"status": "killed",
+"round": "load skips a line equal to the default"
+}
+]
