@@ -1,0 +1,58 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/cad_parameter_settings_censusonehundredfortyseven.h",
+"line": 33,
+"original": "ms::MkWhole(\"window.cascade_offset\", 24, 1, 200),",
+"mutated": "ms::MkWhole(\"window.cascade_offset\", 25, 1, 200),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/cad_parameter_settings_censusonehundredfortyseven.h",
+"line": 33,
+"original": "ms::MkWhole(\"window.cascade_offset\", 24, 1, 200),",
+"mutated": "ms::MkWhole(\"window.cascade_offsetx\", 24, 1, 200),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/cad_parameter_settings_censusonehundredfortyseven.h",
+"line": 33,
+"original": "ms::MkWhole(\"window.cascade_offset\", 24, 1, 200),",
+"mutated": "ms::MkWhole(\"window.cascade_offset\", 24, 2, 200),",
+"status": "killed",
+"round": "lower bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/cad_parameter_settings_censusonehundredfortyseven.h",
+"line": 33,
+"original": "ms::MkWhole(\"window.cascade_offset\", 24, 1, 200),",
+"mutated": "ms::MkWhole(\"window.cascade_offset\", 24, 0, 200),",
+"status": "killed",
+"round": "lower bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/cad_parameter_settings_censusonehundredfortyseven.h",
+"line": 33,
+"original": "ms::MkWhole(\"window.cascade_offset\", 24, 1, 200),",
+"mutated": "ms::MkWhole(\"window.cascade_offset\", 24, 1, 201),",
+"status": "killed",
+"round": "upper bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/cad_parameter_settings_censusonehundredfortyseven.h",
+"line": 33,
+"original": "ms::MkWhole(\"window.cascade_offset\", 24, 1, 200),",
+"mutated": "ms::MkWhole(\"window.cascade_offset\", 24, 1, 199),",
+"status": "killed",
+"round": "upper bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+"line": 217,
+"original": "if (v > lim) { msg = sp.key + \": outside the allowed range\"; return false; }",
+"mutated": "if (false && v > lim) { msg = sp.key + \": outside the allowed range\"; return false; }",
+"status": "killed",
+"round": "whole overflow guard neutralised"
+}
+]

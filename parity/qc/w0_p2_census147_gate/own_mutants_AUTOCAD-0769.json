@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/cad_parameter_settings_censusonehundredfortyseven.h",
+"line": 41,
+"original": "ms::MkText(\"attribute.value\", \"\", 256, true),",
+"mutated": "ms::MkText(\"attribute.value\", \"X\", 256, true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/cad_parameter_settings_censusonehundredfortyseven.h",
+"line": 41,
+"original": "ms::MkText(\"attribute.value\", \"\", 256, true),",
+"mutated": "ms::MkText(\"attribute.valuex\", \"\", 256, true),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/cad_parameter_settings_censusonehundredfortyseven.h",
+"line": 41,
+"original": "ms::MkText(\"attribute.value\", \"\", 256, true),",
+"mutated": "ms::MkText(\"attribute.value\", \"\", 257, true),",
+"status": "killed",
+"round": "text length limit raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/cad_parameter_settings_censusonehundredfortyseven.h",
+"line": 41,
+"original": "ms::MkText(\"attribute.value\", \"\", 256, true),",
+"mutated": "ms::MkText(\"attribute.value\", \"\", 255, true),",
+"status": "killed",
+"round": "text length limit lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/cad_parameter_settings_censusonehundredfortyseven.h",
+"line": 41,
+"original": "ms::MkText(\"attribute.value\", \"\", 256, true),",
+"mutated": "ms::MkText(\"attribute.value\", \"\", 256, false),",
+"status": "killed",
+"round": "empty text flag flipped"
+}
+]

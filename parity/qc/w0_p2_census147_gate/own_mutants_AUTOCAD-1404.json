@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/cad_parameter_settings_censusonehundredfortyseven.h",
+"line": 49,
+"original": "ms::MkText(\"idrop.default_handler\", \"\", 64, true),",
+"mutated": "ms::MkText(\"idrop.default_handler\", \"X\", 64, true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/cad_parameter_settings_censusonehundredfortyseven.h",
+"line": 49,
+"original": "ms::MkText(\"idrop.default_handler\", \"\", 64, true),",
+"mutated": "ms::MkText(\"idrop.default_handlerx\", \"\", 64, true),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/cad_parameter_settings_censusonehundredfortyseven.h",
+"line": 49,
+"original": "ms::MkText(\"idrop.default_handler\", \"\", 64, true),",
+"mutated": "ms::MkText(\"idrop.default_handler\", \"\", 65, true),",
+"status": "killed",
+"round": "text length limit raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/cad_parameter_settings_censusonehundredfortyseven.h",
+"line": 49,
+"original": "ms::MkText(\"idrop.default_handler\", \"\", 64, true),",
+"mutated": "ms::MkText(\"idrop.default_handler\", \"\", 63, true),",
+"status": "killed",
+"round": "text length limit lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/cad_parameter_settings_censusonehundredfortyseven.h",
+"line": 49,
+"original": "ms::MkText(\"idrop.default_handler\", \"\", 64, true),",
+"mutated": "ms::MkText(\"idrop.default_handler\", \"\", 64, false),",
+"status": "killed",
+"round": "empty text flag flipped"
+}
+]

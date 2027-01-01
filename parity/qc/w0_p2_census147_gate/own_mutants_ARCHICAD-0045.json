@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/cad_parameter_settings_censusonehundredfortyseven.h",
+"line": 32,
+"original": "ms::MkChoice(\"window.tile_direction\", {\"horizontal\", \"vertical\"}, \"horizontal\"),",
+"mutated": "ms::MkChoice(\"window.tile_direction\", {\"horizontal\", \"vertical\"}, \"vertical\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/cad_parameter_settings_censusonehundredfortyseven.h",
+"line": 32,
+"original": "ms::MkChoice(\"window.tile_direction\", {\"horizontal\", \"vertical\"}, \"horizontal\"),",
+"mutated": "ms::MkChoice(\"window.tile_directionx\", {\"horizontal\", \"vertical\"}, \"horizontal\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/cad_parameter_settings_censusonehundredfortyseven.h",
+"line": 32,
+"original": "ms::MkChoice(\"window.tile_direction\", {\"horizontal\", \"vertical\"}, \"horizontal\"),",
+"mutated": "ms::MkChoice(\"window.tile_direction\", {\"horizontalz\", \"vertical\"}, \"horizontal\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/cad_parameter_settings_censusonehundredfortyseven.h",
+"line": 32,
+"original": "ms::MkChoice(\"window.tile_direction\", {\"horizontal\", \"vertical\"}, \"horizontal\"),",
+"mutated": "ms::MkChoice(\"window.tile_direction\", {\"horizontal\"}, \"horizontal\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/cad_parameter_settings_censusonehundredfortyseven.h",
+"line": 32,
+"original": "ms::MkChoice(\"window.tile_direction\", {\"horizontal\", \"vertical\"}, \"horizontal\"),",
+"mutated": "ms::MkChoice(\"window.tile_direction\", {\"horizontal\", \"vertical\", \"zz\"}, \"horizontal\"),",
+"status": "killed",
+"round": "word added"
+}
+]
