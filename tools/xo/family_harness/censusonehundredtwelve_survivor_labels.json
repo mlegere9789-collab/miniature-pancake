@@ -165,7 +165,7 @@
   "file": "cad2d_draft_extra.h",
   "line": 54,
   "kind": "equivalent",
-  "reason": "ExpandTextCodes: the bound of the percent code; at the extra case i + 2 == size the third character in[i + 2] is the terminating NUL of the const std::string, which is not d, p or c, so nothing changes (also for the bound one lower, where in[i + 2] is the last character but the same test is made)"
+  "reason": "ExpandTextCodes: the bound of the percent code; the extra case (bound 'i + 2 <= size', or 'i + 1 < size' which differs only when i + 2 == size) is a percent pair that ends the text, where in[i + 2] is the terminating NUL of the const std::string (a defined read) and is not d, p or c, so the pair is kept as written exactly as before"
  },
  {
   "file": "cad2d_draft_extra.h",

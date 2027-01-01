@@ -1,0 +1,1583 @@
+{
+ "batch_id": "p2-census112",
+ "branch": "w0-p2-census112",
+ "scope_note": "These credits cover 38 AutoCAD census rows (multiline text codes, percent and unicode escape codes of single-line text, named linetypes with their half and double scale variants) whose feature the kernel has as a parser, an expander and a dash layout; each row is rewritten into a measurable clause set (declared codes and values, refusals, group scope, write and read back, exact dash layout) and pinned by tables from an independent Python model; none claims equality with the reference application.",
+ "claim_map": {
+  "note": "Claimed code: the multiline text code reader and writer of cad2d_sq11_text.h (ReadNumber, ParseMText, Num, EscapeText, WriteMText, lines 207-223, 234-361, 364-380, 387-411); AppendUtf8, HexDigit and ExpandTextCodes of cad2d_draft_extra.h (lines 22-72); the whole new header cad2d_censusonehundredtwelve.h (percent toggles and the named linetype library); and LayoutLinetype of cad2d_sq12_lin.h (lines 40-77) on which the variants rely. Not claimed: the library files and hatch code of cad2d_sq12_lin.h, SymbolCodePoint of cad2d_draft_extra.h. Every mutant the tool generates (--max-per-line 100, --max 3000, nothing sampled out), at the branch code tip, clean worktree. Survivors are labelled in censusonehundredtwelve_survivor_labels.json.",
+  "groups": [
+   {
+    "gate": "parity/qc/w0_p2_census112_gate/expandcodes.json",
+    "file": "dino8-kernel/include/dino8/kernel/cad2d_draft_extra.h",
+    "lines": "22-72",
+    "what": "AppendUtf8, HexDigit and ExpandTextCodes (percent symbols, unicode escape)",
+    "excluded": "nothing",
+    "rows": [
+     "D8-AUTOCAD-CENSUS-1036",
+     "D8-AUTOCAD-CENSUS-1037",
+     "D8-AUTOCAD-CENSUS-1038",
+     "D8-AUTOCAD-CENSUS-1039",
+     "D8-AUTOCAD-CENSUS-1040",
+     "D8-AUTOCAD-CENSUS-1041"
+    ]
+   },
+   {
+    "gate": "parity/qc/w0_p2_census112_gate/layout.json",
+    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq12_lin.h",
+    "lines": "40-77",
+    "what": "LayoutLinetype, the dash layout along a line",
+    "excluded": "nothing",
+    "rows": [
+     "D8-AUTOCAD-CENSUS-1127",
+     "D8-AUTOCAD-CENSUS-1128",
+     "D8-AUTOCAD-CENSUS-1129",
+     "D8-AUTOCAD-CENSUS-1130",
+     "D8-AUTOCAD-CENSUS-1131",
+     "D8-AUTOCAD-CENSUS-1132",
+     "D8-AUTOCAD-CENSUS-1133",
+     "D8-AUTOCAD-CENSUS-1134",
+     "D8-AUTOCAD-CENSUS-1135",
+     "D8-AUTOCAD-CENSUS-1136",
+     "D8-AUTOCAD-CENSUS-1137",
+     "D8-AUTOCAD-CENSUS-1138",
+     "D8-AUTOCAD-CENSUS-1139",
+     "D8-AUTOCAD-CENSUS-1140",
+     "D8-AUTOCAD-CENSUS-1141",
+     "D8-AUTOCAD-CENSUS-1142",
+     "D8-AUTOCAD-CENSUS-1143",
+     "D8-AUTOCAD-CENSUS-1144",
+     "D8-AUTOCAD-CENSUS-1145",
+     "D8-AUTOCAD-CENSUS-1146",
+     "D8-AUTOCAD-CENSUS-1147",
+     "D8-AUTOCAD-CENSUS-1148"
+    ]
+   },
+   {
+    "gate": "parity/qc/w0_p2_census112_gate/newheader.json",
+    "file": "dino8-kernel/include/dino8/kernel/cad2d_censusonehundredtwelve.h",
+    "lines": "whole file",
+    "what": "ExpandPercentRuns and the named linetype library with its variants (Resolved, ResolveLinetype, ScaledPattern, LayoutNamedLinetype)",
+    "excluded": "nothing",
+    "rows": [
+     "D8-AUTOCAD-CENSUS-1040",
+     "D8-AUTOCAD-CENSUS-1041",
+     "D8-AUTOCAD-CENSUS-1127",
+     "D8-AUTOCAD-CENSUS-1128",
+     "D8-AUTOCAD-CENSUS-1129",
+     "D8-AUTOCAD-CENSUS-1130",
+     "D8-AUTOCAD-CENSUS-1131",
+     "D8-AUTOCAD-CENSUS-1132",
+     "D8-AUTOCAD-CENSUS-1133",
+     "D8-AUTOCAD-CENSUS-1134",
+     "D8-AUTOCAD-CENSUS-1135",
+     "D8-AUTOCAD-CENSUS-1136",
+     "D8-AUTOCAD-CENSUS-1137",
+     "D8-AUTOCAD-CENSUS-1138",
+     "D8-AUTOCAD-CENSUS-1139",
+     "D8-AUTOCAD-CENSUS-1140",
+     "D8-AUTOCAD-CENSUS-1141",
+     "D8-AUTOCAD-CENSUS-1142",
+     "D8-AUTOCAD-CENSUS-1143",
+     "D8-AUTOCAD-CENSUS-1144",
+     "D8-AUTOCAD-CENSUS-1145",
+     "D8-AUTOCAD-CENSUS-1146",
+     "D8-AUTOCAD-CENSUS-1147",
+     "D8-AUTOCAD-CENSUS-1148"
+    ]
+   },
+   {
+    "gate": "parity/qc/w0_p2_census112_gate/textcodes.json",
+    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h",
+    "lines": "207-223,234-361,364-380,387-411",
+    "what": "multiline text code reader and writer (ReadNumber, ParseMText, Num, EscapeText, WriteMText)",
+    "excluded": "nothing",
+    "rows": [
+     "D8-AUTOCAD-CENSUS-1025",
+     "D8-AUTOCAD-CENSUS-1026",
+     "D8-AUTOCAD-CENSUS-1027",
+     "D8-AUTOCAD-CENSUS-1028",
+     "D8-AUTOCAD-CENSUS-1029",
+     "D8-AUTOCAD-CENSUS-1030",
+     "D8-AUTOCAD-CENSUS-1031",
+     "D8-AUTOCAD-CENSUS-1033",
+     "D8-AUTOCAD-CENSUS-1034",
+     "D8-AUTOCAD-CENSUS-1035"
+    ]
+   }
+  ],
+  "tests_run": "all 38 tests of the family"
+ },
+ "split_rows": [
+  "D8-AUTOCAD-SPLITB-9150",
+  "D8-AUTOCAD-SPLITB-9151",
+  "D8-AUTOCAD-SPLITB-9152",
+  "D8-AUTOCAD-SPLITB-9153",
+  "D8-AUTOCAD-SPLITB-9154",
+  "D8-AUTOCAD-SPLITB-9155",
+  "D8-AUTOCAD-SPLITB-9156",
+  "D8-AUTOCAD-SPLITB-9157",
+  "D8-AUTOCAD-SPLITB-9158",
+  "D8-AUTOCAD-SPLITB-9159",
+  "D8-AUTOCAD-SPLITB-9160",
+  "D8-AUTOCAD-SPLITB-9161",
+  "D8-AUTOCAD-SPLITB-9162",
+  "D8-AUTOCAD-SPLITB-9163",
+  "D8-AUTOCAD-SPLITB-9164",
+  "D8-AUTOCAD-SPLITB-9165",
+  "D8-AUTOCAD-SPLITB-9166",
+  "D8-AUTOCAD-SPLITB-9167",
+  "D8-AUTOCAD-SPLITB-9168",
+  "D8-AUTOCAD-SPLITB-9169",
+  "D8-AUTOCAD-SPLITB-9170",
+  "D8-AUTOCAD-SPLITB-9171",
+  "D8-AUTOCAD-SPLITB-9172",
+  "D8-AUTOCAD-SPLITB-9173",
+  "D8-AUTOCAD-SPLITB-9174",
+  "D8-AUTOCAD-SPLITB-9175",
+  "D8-AUTOCAD-SPLITB-9176",
+  "D8-AUTOCAD-SPLITB-9177",
+  "D8-AUTOCAD-SPLITB-9178",
+  "D8-AUTOCAD-SPLITB-9179",
+  "D8-AUTOCAD-SPLITB-9180",
+  "D8-AUTOCAD-SPLITB-9181",
+  "D8-AUTOCAD-SPLITB-9182",
+  "D8-AUTOCAD-SPLITB-9183",
+  "D8-AUTOCAD-SPLITB-9184",
+  "D8-AUTOCAD-SPLITB-9185",
+  "D8-AUTOCAD-SPLITB-9186",
+  "D8-AUTOCAD-SPLITB-9187"
+ ],
+ "rows": [
+  {
+   "id": "D8-AUTOCAD-CENSUS-1025",
+   "tests": [
+    "extra::FamCensusOneHundredTwelveMtextParagraphCode"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "each unescaped \\P gives one newline in the text of the current run (start, end and several in a row included) and the run is neither split nor re-formatted"
+    },
+    {
+     "id": "c2",
+     "text": "an escaped backslash before the letter stays as text, a lower-case p and a lone final backslash refuse the whole text, a semicolon after the code is text; the escapes for braces and the non-breaking space and the stacked fractions that share the parser read as specified"
+    },
+    {
+     "id": "c3",
+     "text": "the effect ends at the closing brace of the curly-brace group it was set in and a group still open at the end of the text is closed there; a closing brace with no opening one makes the whole text refused"
+    },
+    {
+     "id": "c4",
+     "text": "the effect sits alongside the effects of the other codes in the same text (each keeps its own value), and a backslash that is itself escaped does not start the code"
+    },
+    {
+     "id": "c5",
+     "text": "writing the runs back out gives the declared spelling of the code and reading that text gives the same runs"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census112_gate/textcodes.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-9150"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-1026",
+   "tests": [
+    "extra::FamCensusOneHundredTwelveMtextUnderlineCode"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "text after the on code carries the underline and text before it does not; a repeat of the code, the off code when already off, and an on code followed at once by the off code leave neighbouring text in one run; an on code at the very end adds no run"
+    },
+    {
+     "id": "c2",
+     "text": "the code takes no value (a semicolon after it is plain text), an escaped backslash before the letter is text, an unknown code letter refuses the whole text and so does a lone backslash at the end"
+    },
+    {
+     "id": "c3",
+     "text": "the effect ends at the closing brace of the curly-brace group it was set in and a group still open at the end of the text is closed there; a closing brace with no opening one makes the whole text refused"
+    },
+    {
+     "id": "c4",
+     "text": "the effect sits alongside the effects of the other codes in the same text (each keeps its own value), and a backslash that is itself escaped does not start the code"
+    },
+    {
+     "id": "c5",
+     "text": "writing the runs back out gives the declared spelling of the code and reading that text gives the same runs"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census112_gate/textcodes.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-9151"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-1027",
+   "tests": [
+    "extra::FamCensusOneHundredTwelveMtextOverlineCode"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "text after the on code carries the overline and text before it does not; a repeat of the code, the off code when already off, and an on code followed at once by the off code leave neighbouring text in one run; an on code at the very end adds no run"
+    },
+    {
+     "id": "c2",
+     "text": "the code takes no value (a semicolon after it is plain text), an escaped backslash before the letter is text, an unknown code letter refuses the whole text and so does a lone backslash at the end"
+    },
+    {
+     "id": "c3",
+     "text": "the effect ends at the closing brace of the curly-brace group it was set in and a group still open at the end of the text is closed there; a closing brace with no opening one makes the whole text refused"
+    },
+    {
+     "id": "c4",
+     "text": "the effect sits alongside the effects of the other codes in the same text (each keeps its own value), and a backslash that is itself escaped does not start the code"
+    },
+    {
+     "id": "c5",
+     "text": "writing the runs back out gives the declared spelling of the code and reading that text gives the same runs"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census112_gate/textcodes.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-9152"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-1028",
+   "tests": [
+    "extra::FamCensusOneHundredTwelveMtextStrikeCode"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "text after the on code carries the strike-through and text before it does not; a repeat of the code, the off code when already off, and an on code followed at once by the off code leave neighbouring text in one run; an on code at the very end adds no run"
+    },
+    {
+     "id": "c2",
+     "text": "the code takes no value (a semicolon after it is plain text), an escaped backslash before the letter is text, an unknown code letter refuses the whole text and so does a lone backslash at the end"
+    },
+    {
+     "id": "c3",
+     "text": "the effect ends at the closing brace of the curly-brace group it was set in and a group still open at the end of the text is closed there; a closing brace with no opening one makes the whole text refused"
+    },
+    {
+     "id": "c4",
+     "text": "the effect sits alongside the effects of the other codes in the same text (each keeps its own value), and a backslash that is itself escaped does not start the code"
+    },
+    {
+     "id": "c5",
+     "text": "writing the runs back out gives the declared spelling of the code and reading that text gives the same runs"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census112_gate/textcodes.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-9153"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-1029",
+   "tests": [
+    "extra::FamCensusOneHundredTwelveMtextFontCode"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "text after the code carries the named font (and the bold, italic, character set and pitch options when given, the others staying 0) and text before it does not; a second font code replaces the first"
+    },
+    {
+     "id": "c2",
+     "text": "an empty name, a missing semicolon, any option on the file form, an unknown option letter, a bold or italic value other than 0 or 1, an option without a number or with a non-digit refuse the whole text"
+    },
+    {
+     "id": "c3",
+     "text": "the effect ends at the closing brace of the curly-brace group it was set in and a group still open at the end of the text is closed there; a closing brace with no opening one makes the whole text refused"
+    },
+    {
+     "id": "c4",
+     "text": "the effect sits alongside the effects of the other codes in the same text (each keeps its own value), and a backslash that is itself escaped does not start the code"
+    },
+    {
+     "id": "c5",
+     "text": "writing the runs back out gives the declared spelling of the code and reading that text gives the same runs"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census112_gate/textcodes.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-9154"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-1030",
+   "tests": [
+    "extra::FamCensusOneHundredTwelveMtextHeightCode"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "text after the code carries the text height value and text before it does not; a second code replaces the first; an equal value keeps the text in one run; a code at the very end adds no run"
+    },
+    {
+     "id": "c2",
+     "text": "values above zero (whole, decimal, leading or trailing point) are accepted, and zero, negatives, empty, non-numeric, repeated signs or points, a space inside and a missing semicolon refuse the whole text"
+    },
+    {
+     "id": "c3",
+     "text": "the effect ends at the closing brace of the curly-brace group it was set in and a group still open at the end of the text is closed there; a closing brace with no opening one makes the whole text refused"
+    },
+    {
+     "id": "c4",
+     "text": "the effect sits alongside the effects of the other codes in the same text (each keeps its own value), and a backslash that is itself escaped does not start the code"
+    },
+    {
+     "id": "c5",
+     "text": "writing the runs back out gives the declared spelling of the code and reading that text gives the same runs"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census112_gate/textcodes.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-9155"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-1031",
+   "tests": [
+    "extra::FamCensusOneHundredTwelveMtextWidthCode"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "text after the code carries the width factor value and text before it does not; a second code replaces the first; an equal value keeps the text in one run; a code at the very end adds no run"
+    },
+    {
+     "id": "c2",
+     "text": "values above zero (whole, decimal, leading or trailing point) are accepted, and zero, negatives, empty, non-numeric, repeated signs or points, a space inside and a missing semicolon refuse the whole text (the sibling oblique angle code Q, which accepts any real value, is checked in the same way)"
+    },
+    {
+     "id": "c3",
+     "text": "the effect ends at the closing brace of the curly-brace group it was set in and a group still open at the end of the text is closed there; a closing brace with no opening one makes the whole text refused"
+    },
+    {
+     "id": "c4",
+     "text": "the effect sits alongside the effects of the other codes in the same text (each keeps its own value), and a backslash that is itself escaped does not start the code"
+    },
+    {
+     "id": "c5",
+     "text": "writing the runs back out gives the declared spelling of the code and reading that text gives the same runs"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census112_gate/textcodes.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-9156"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-1033",
+   "tests": [
+    "extra::FamCensusOneHundredTwelveMtextTrackingCode"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "text after the code carries the tracking factor value and text before it does not; a second code replaces the first; an equal value keeps the text in one run; a code at the very end adds no run"
+    },
+    {
+     "id": "c2",
+     "text": "values above zero (whole, decimal, leading or trailing point) are accepted, and zero, negatives, empty, non-numeric, repeated signs or points, a space inside and a missing semicolon refuse the whole text"
+    },
+    {
+     "id": "c3",
+     "text": "the effect ends at the closing brace of the curly-brace group it was set in and a group still open at the end of the text is closed there; a closing brace with no opening one makes the whole text refused"
+    },
+    {
+     "id": "c4",
+     "text": "the effect sits alongside the effects of the other codes in the same text (each keeps its own value), and a backslash that is itself escaped does not start the code"
+    },
+    {
+     "id": "c5",
+     "text": "writing the runs back out gives the declared spelling of the code and reading that text gives the same runs"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census112_gate/textcodes.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-9157"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-1034",
+   "tests": [
+    "extra::FamCensusOneHundredTwelveMtextAlignCode"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "text after the code carries the alignment and text before it does not; a second code replaces the first; the value 0 is the plain alignment; a code at the very end adds no run"
+    },
+    {
+     "id": "c2",
+     "text": "the values 0, 1 and 2 are accepted and every other text (3, 10, 12, negatives, fractions, empty, letters, a space, a missing semicolon) refuses the whole text"
+    },
+    {
+     "id": "c3",
+     "text": "the effect ends at the closing brace of the curly-brace group it was set in and a group still open at the end of the text is closed there; a closing brace with no opening one makes the whole text refused"
+    },
+    {
+     "id": "c4",
+     "text": "the effect sits alongside the effects of the other codes in the same text (each keeps its own value), and a backslash that is itself escaped does not start the code"
+    },
+    {
+     "id": "c5",
+     "text": "writing the runs back out gives the declared spelling of the code and reading that text gives the same runs"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census112_gate/textcodes.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-9158"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-1035",
+   "tests": [
+    "extra::FamCensusOneHundredTwelveMtextColourCode"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "text after the code carries the colour (index or true colour) and text before it does not; a second colour code replaces the first, also when it is of the other kind"
+    },
+    {
+     "id": "c2",
+     "text": "index values 0 to 256 and true colour values 0 to 16777215 are accepted (both ends included) and the values one above, negatives, fractions, empty, letters, a digit followed by a letter and a missing semicolon refuse the whole text"
+    },
+    {
+     "id": "c3",
+     "text": "the effect ends at the closing brace of the curly-brace group it was set in and a group still open at the end of the text is closed there; a closing brace with no opening one makes the whole text refused"
+    },
+    {
+     "id": "c4",
+     "text": "the effect sits alongside the effects of the other codes in the same text (each keeps its own value), and a backslash that is itself escaped does not start the code"
+    },
+    {
+     "id": "c5",
+     "text": "writing the runs back out gives the declared spelling of the code and reading that text gives the same runs"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census112_gate/textcodes.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-9159"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-1036",
+   "tests": [
+    "extra::FamCensusOneHundredTwelveUnicodeEscape"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "each escape with four hexadecimal digits (either letter case) becomes the character, several in a row and inside other text"
+    },
+    {
+     "id": "c2",
+     "text": "texts that are not a full escape (fewer than four digits, a non-hex digit, wrong letter case of U, no plus sign, a doubled backslash) stay byte for byte as written"
+    },
+    {
+     "id": "c3",
+     "text": "the UTF-8 encoder gives the shortest encoding at the edges 7F/80, 7FF/800, FFFF/10000 and 10FFFF, for code points that are not surrogates"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census112_gate/expandcodes.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-9160"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-1037",
+   "tests": [
+    "extra::FamCensusOneHundredTwelvePercentDegree"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the code in either letter case becomes the sign, alone, at the start and end of a text, next to digits and several in a row"
+    },
+    {
+     "id": "c2",
+     "text": "incomplete or different codes (one percent, a percent pair at the end, another letter, a space inside, a run of percent signs read left to right) stay as written"
+    },
+    {
+     "id": "c3",
+     "text": "the code works together with the other percent codes and the unicode escape in one text"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census112_gate/expandcodes.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-9161"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-1038",
+   "tests": [
+    "extra::FamCensusOneHundredTwelvePercentPlusMinus"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the code in either letter case becomes the sign, alone, at the start and end of a text, next to digits and several in a row"
+    },
+    {
+     "id": "c2",
+     "text": "incomplete or different codes (one percent, a percent pair at the end, another letter, a space inside, a run of percent signs read left to right) stay as written"
+    },
+    {
+     "id": "c3",
+     "text": "the code works together with the other percent codes and the unicode escape in one text"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census112_gate/expandcodes.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-9162"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-1039",
+   "tests": [
+    "extra::FamCensusOneHundredTwelvePercentDiameter"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the code in either letter case becomes the sign, alone, at the start and end of a text, next to digits and several in a row"
+    },
+    {
+     "id": "c2",
+     "text": "incomplete or different codes (one percent, a percent pair at the end, another letter, a space inside, a run of percent signs read left to right) stay as written"
+    },
+    {
+     "id": "c3",
+     "text": "the code works together with the other percent codes and the unicode escape in one text"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census112_gate/expandcodes.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-9163"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-1040",
+   "tests": [
+    "extra::FamCensusOneHundredTwelvePercentOverline"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the code switches the overline on and off (either letter case), in the middle, at the start and at the end of a text, several times, with equal-format neighbours merged and empty runs dropped"
+    },
+    {
+     "id": "c2",
+     "text": "incomplete or different codes (one percent, a pair at the end, another letter, a space inside, a run of percent signs read left to right) stay as written"
+    },
+    {
+     "id": "c3",
+     "text": "the switch works independently of the other line switch, of the symbol codes and of the unicode escape in the same text"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census112_gate/newheader.json",
+    "parity/qc/w0_p2_census112_gate/expandcodes.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-9164"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-1041",
+   "tests": [
+    "extra::FamCensusOneHundredTwelvePercentUnderline"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the code switches the underline on and off (either letter case), in the middle, at the start and at the end of a text, several times, with equal-format neighbours merged and empty runs dropped"
+    },
+    {
+     "id": "c2",
+     "text": "incomplete or different codes (one percent, a pair at the end, another letter, a space inside, a run of percent signs read left to right) stay as written"
+    },
+    {
+     "id": "c3",
+     "text": "the switch works independently of the other line switch, of the symbol codes and of the unicode escape in the same text"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census112_gate/newheader.json",
+    "parity/qc/w0_p2_census112_gate/expandcodes.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-9165"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-1127",
+   "tests": [
+    "extra::FamCensusOneHundredTwelveLinetypeBorder"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the name is found in any mix of upper and lower case letters and is reported with its variant factor (1, 0.5 or 2)"
+    },
+    {
+     "id": "c2",
+     "text": "the pattern returned for the name is the base pattern with every length times the factor (the declared numbers, in order)"
+    },
+    {
+     "id": "c3",
+     "text": "names with another suffix, extra characters, blank, tab, CR, FF, NUL or U+00A0 padding, an empty base or an unknown base are not found"
+    },
+    {
+     "id": "c4",
+     "text": "the layout along a line of several lengths and global scales has the dashes, gaps and dots of the scaled pattern, as worked out exactly with fractions, within 1e-9 (the layout routine itself is also checked on patterns outside the table, with two dashes in a row, dots inside a pattern, several repeats and the call without the scale argument; dashes less than 1e-12 apart join, 1e-10 apart do not)"
+    },
+    {
+     "id": "c5",
+     "text": "at the exact length of one, two and three whole repeats plus the opening dash, one millionth below and one millionth above, and at both sides of the two tolerance edges (1e-12 below one repeat plus the opening dash, including the exact double of that edge, and 1e-9 of a repeat in the repeat count), the number of repeats is right"
+    },
+    {
+     "id": "c6",
+     "text": "a line length or global scale of zero, negative, not a number or infinite, an unknown name, and patterns that are empty, start with a space or a dot, or have no space refuse the layout"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census112_gate/newheader.json",
+    "parity/qc/w0_p2_census112_gate/layout.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-9166"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-1128",
+   "tests": [
+    "extra::FamCensusOneHundredTwelveLinetypeBorder2"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the name is found in any mix of upper and lower case letters and is reported with its variant factor (1, 0.5 or 2)"
+    },
+    {
+     "id": "c2",
+     "text": "the pattern returned for the name is the base pattern with every length times the factor (the declared numbers, in order)"
+    },
+    {
+     "id": "c3",
+     "text": "names with another suffix, extra characters, blank, tab, CR, FF, NUL or U+00A0 padding, an empty base or an unknown base are not found"
+    },
+    {
+     "id": "c4",
+     "text": "the layout along a line of several lengths and global scales has the dashes, gaps and dots of the scaled pattern, as worked out exactly with fractions, within 1e-9 (the layout routine itself is also checked on patterns outside the table, with two dashes in a row, dots inside a pattern, several repeats and the call without the scale argument; dashes less than 1e-12 apart join, 1e-10 apart do not)"
+    },
+    {
+     "id": "c5",
+     "text": "at the exact length of one, two and three whole repeats plus the opening dash, one millionth below and one millionth above, and at both sides of the two tolerance edges (1e-12 below one repeat plus the opening dash, including the exact double of that edge, and 1e-9 of a repeat in the repeat count), the number of repeats is right"
+    },
+    {
+     "id": "c6",
+     "text": "a line length or global scale of zero, negative, not a number or infinite, an unknown name, and patterns that are empty, start with a space or a dot, or have no space refuse the layout"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census112_gate/newheader.json",
+    "parity/qc/w0_p2_census112_gate/layout.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-9167"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-1129",
+   "tests": [
+    "extra::FamCensusOneHundredTwelveLinetypeBorderx2"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the name is found in any mix of upper and lower case letters and is reported with its variant factor (1, 0.5 or 2)"
+    },
+    {
+     "id": "c2",
+     "text": "the pattern returned for the name is the base pattern with every length times the factor (the declared numbers, in order)"
+    },
+    {
+     "id": "c3",
+     "text": "names with another suffix, extra characters, blank, tab, CR, FF, NUL or U+00A0 padding, an empty base or an unknown base are not found"
+    },
+    {
+     "id": "c4",
+     "text": "the layout along a line of several lengths and global scales has the dashes, gaps and dots of the scaled pattern, as worked out exactly with fractions, within 1e-9 (the layout routine itself is also checked on patterns outside the table, with two dashes in a row, dots inside a pattern, several repeats and the call without the scale argument; dashes less than 1e-12 apart join, 1e-10 apart do not)"
+    },
+    {
+     "id": "c5",
+     "text": "at the exact length of one, two and three whole repeats plus the opening dash, one millionth below and one millionth above, and at both sides of the two tolerance edges (1e-12 below one repeat plus the opening dash, including the exact double of that edge, and 1e-9 of a repeat in the repeat count), the number of repeats is right"
+    },
+    {
+     "id": "c6",
+     "text": "a line length or global scale of zero, negative, not a number or infinite, an unknown name, and patterns that are empty, start with a space or a dot, or have no space refuse the layout"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census112_gate/newheader.json",
+    "parity/qc/w0_p2_census112_gate/layout.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-9168"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-1130",
+   "tests": [
+    "extra::FamCensusOneHundredTwelveLinetypeCenter2"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the name is found in any mix of upper and lower case letters and is reported with its variant factor (1, 0.5 or 2)"
+    },
+    {
+     "id": "c2",
+     "text": "the pattern returned for the name is the base pattern with every length times the factor (the declared numbers, in order)"
+    },
+    {
+     "id": "c3",
+     "text": "names with another suffix, extra characters, blank, tab, CR, FF, NUL or U+00A0 padding, an empty base or an unknown base are not found"
+    },
+    {
+     "id": "c4",
+     "text": "the layout along a line of several lengths and global scales has the dashes, gaps and dots of the scaled pattern, as worked out exactly with fractions, within 1e-9 (the layout routine itself is also checked on patterns outside the table, with two dashes in a row, dots inside a pattern, several repeats and the call without the scale argument; dashes less than 1e-12 apart join, 1e-10 apart do not)"
+    },
+    {
+     "id": "c5",
+     "text": "at the exact length of one, two and three whole repeats plus the opening dash, one millionth below and one millionth above, and at both sides of the two tolerance edges (1e-12 below one repeat plus the opening dash, including the exact double of that edge, and 1e-9 of a repeat in the repeat count), the number of repeats is right"
+    },
+    {
+     "id": "c6",
+     "text": "a line length or global scale of zero, negative, not a number or infinite, an unknown name, and patterns that are empty, start with a space or a dot, or have no space refuse the layout"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census112_gate/newheader.json",
+    "parity/qc/w0_p2_census112_gate/layout.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-9169"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-1131",
+   "tests": [
+    "extra::FamCensusOneHundredTwelveLinetypeCenterx2"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the name is found in any mix of upper and lower case letters and is reported with its variant factor (1, 0.5 or 2)"
+    },
+    {
+     "id": "c2",
+     "text": "the pattern returned for the name is the base pattern with every length times the factor (the declared numbers, in order)"
+    },
+    {
+     "id": "c3",
+     "text": "names with another suffix, extra characters, blank, tab, CR, FF, NUL or U+00A0 padding, an empty base or an unknown base are not found"
+    },
+    {
+     "id": "c4",
+     "text": "the layout along a line of several lengths and global scales has the dashes, gaps and dots of the scaled pattern, as worked out exactly with fractions, within 1e-9 (the layout routine itself is also checked on patterns outside the table, with two dashes in a row, dots inside a pattern, several repeats and the call without the scale argument; dashes less than 1e-12 apart join, 1e-10 apart do not)"
+    },
+    {
+     "id": "c5",
+     "text": "at the exact length of one, two and three whole repeats plus the opening dash, one millionth below and one millionth above, and at both sides of the two tolerance edges (1e-12 below one repeat plus the opening dash, including the exact double of that edge, and 1e-9 of a repeat in the repeat count), the number of repeats is right"
+    },
+    {
+     "id": "c6",
+     "text": "a line length or global scale of zero, negative, not a number or infinite, an unknown name, and patterns that are empty, start with a space or a dot, or have no space refuse the layout"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census112_gate/newheader.json",
+    "parity/qc/w0_p2_census112_gate/layout.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-9170"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-1132",
+   "tests": [
+    "extra::FamCensusOneHundredTwelveLinetypeDashdot"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the name is found in any mix of upper and lower case letters and is reported with its variant factor (1, 0.5 or 2)"
+    },
+    {
+     "id": "c2",
+     "text": "the pattern returned for the name is the base pattern with every length times the factor (the declared numbers, in order)"
+    },
+    {
+     "id": "c3",
+     "text": "names with another suffix, extra characters, blank, tab, CR, FF, NUL or U+00A0 padding, an empty base or an unknown base are not found"
+    },
+    {
+     "id": "c4",
+     "text": "the layout along a line of several lengths and global scales has the dashes, gaps and dots of the scaled pattern, as worked out exactly with fractions, within 1e-9 (the layout routine itself is also checked on patterns outside the table, with two dashes in a row, dots inside a pattern, several repeats and the call without the scale argument; dashes less than 1e-12 apart join, 1e-10 apart do not)"
+    },
+    {
+     "id": "c5",
+     "text": "at the exact length of one, two and three whole repeats plus the opening dash, one millionth below and one millionth above, and at both sides of the two tolerance edges (1e-12 below one repeat plus the opening dash, including the exact double of that edge, and 1e-9 of a repeat in the repeat count), the number of repeats is right"
+    },
+    {
+     "id": "c6",
+     "text": "a line length or global scale of zero, negative, not a number or infinite, an unknown name, and patterns that are empty, start with a space or a dot, or have no space refuse the layout"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census112_gate/newheader.json",
+    "parity/qc/w0_p2_census112_gate/layout.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-9171"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-1133",
+   "tests": [
+    "extra::FamCensusOneHundredTwelveLinetypeDashdot2"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the name is found in any mix of upper and lower case letters and is reported with its variant factor (1, 0.5 or 2)"
+    },
+    {
+     "id": "c2",
+     "text": "the pattern returned for the name is the base pattern with every length times the factor (the declared numbers, in order)"
+    },
+    {
+     "id": "c3",
+     "text": "names with another suffix, extra characters, blank, tab, CR, FF, NUL or U+00A0 padding, an empty base or an unknown base are not found"
+    },
+    {
+     "id": "c4",
+     "text": "the layout along a line of several lengths and global scales has the dashes, gaps and dots of the scaled pattern, as worked out exactly with fractions, within 1e-9 (the layout routine itself is also checked on patterns outside the table, with two dashes in a row, dots inside a pattern, several repeats and the call without the scale argument; dashes less than 1e-12 apart join, 1e-10 apart do not)"
+    },
+    {
+     "id": "c5",
+     "text": "at the exact length of one, two and three whole repeats plus the opening dash, one millionth below and one millionth above, and at both sides of the two tolerance edges (1e-12 below one repeat plus the opening dash, including the exact double of that edge, and 1e-9 of a repeat in the repeat count), the number of repeats is right"
+    },
+    {
+     "id": "c6",
+     "text": "a line length or global scale of zero, negative, not a number or infinite, an unknown name, and patterns that are empty, start with a space or a dot, or have no space refuse the layout"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census112_gate/newheader.json",
+    "parity/qc/w0_p2_census112_gate/layout.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-9172"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-1134",
+   "tests": [
+    "extra::FamCensusOneHundredTwelveLinetypeDashdotx2"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the name is found in any mix of upper and lower case letters and is reported with its variant factor (1, 0.5 or 2)"
+    },
+    {
+     "id": "c2",
+     "text": "the pattern returned for the name is the base pattern with every length times the factor (the declared numbers, in order)"
+    },
+    {
+     "id": "c3",
+     "text": "names with another suffix, extra characters, blank, tab, CR, FF, NUL or U+00A0 padding, an empty base or an unknown base are not found"
+    },
+    {
+     "id": "c4",
+     "text": "the layout along a line of several lengths and global scales has the dashes, gaps and dots of the scaled pattern, as worked out exactly with fractions, within 1e-9 (the layout routine itself is also checked on patterns outside the table, with two dashes in a row, dots inside a pattern, several repeats and the call without the scale argument; dashes less than 1e-12 apart join, 1e-10 apart do not)"
+    },
+    {
+     "id": "c5",
+     "text": "at the exact length of one, two and three whole repeats plus the opening dash, one millionth below and one millionth above, and at both sides of the two tolerance edges (1e-12 below one repeat plus the opening dash, including the exact double of that edge, and 1e-9 of a repeat in the repeat count), the number of repeats is right"
+    },
+    {
+     "id": "c6",
+     "text": "a line length or global scale of zero, negative, not a number or infinite, an unknown name, and patterns that are empty, start with a space or a dot, or have no space refuse the layout"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census112_gate/newheader.json",
+    "parity/qc/w0_p2_census112_gate/layout.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-9173"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-1135",
+   "tests": [
+    "extra::FamCensusOneHundredTwelveLinetypeDashed"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the name is found in any mix of upper and lower case letters and is reported with its variant factor (1, 0.5 or 2)"
+    },
+    {
+     "id": "c2",
+     "text": "the pattern returned for the name is the base pattern with every length times the factor (the declared numbers, in order)"
+    },
+    {
+     "id": "c3",
+     "text": "names with another suffix, extra characters, blank, tab, CR, FF, NUL or U+00A0 padding, an empty base or an unknown base are not found"
+    },
+    {
+     "id": "c4",
+     "text": "the layout along a line of several lengths and global scales has the dashes, gaps and dots of the scaled pattern, as worked out exactly with fractions, within 1e-9 (the layout routine itself is also checked on patterns outside the table, with two dashes in a row, dots inside a pattern, several repeats and the call without the scale argument; dashes less than 1e-12 apart join, 1e-10 apart do not)"
+    },
+    {
+     "id": "c5",
+     "text": "at the exact length of one, two and three whole repeats plus the opening dash, one millionth below and one millionth above, and at both sides of the two tolerance edges (1e-12 below one repeat plus the opening dash, including the exact double of that edge, and 1e-9 of a repeat in the repeat count), the number of repeats is right"
+    },
+    {
+     "id": "c6",
+     "text": "a line length or global scale of zero, negative, not a number or infinite, an unknown name, and patterns that are empty, start with a space or a dot, or have no space refuse the layout"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census112_gate/newheader.json",
+    "parity/qc/w0_p2_census112_gate/layout.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-9174"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-1136",
+   "tests": [
+    "extra::FamCensusOneHundredTwelveLinetypeDashed2"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the name is found in any mix of upper and lower case letters and is reported with its variant factor (1, 0.5 or 2)"
+    },
+    {
+     "id": "c2",
+     "text": "the pattern returned for the name is the base pattern with every length times the factor (the declared numbers, in order)"
+    },
+    {
+     "id": "c3",
+     "text": "names with another suffix, extra characters, blank, tab, CR, FF, NUL or U+00A0 padding, an empty base or an unknown base are not found"
+    },
+    {
+     "id": "c4",
+     "text": "the layout along a line of several lengths and global scales has the dashes, gaps and dots of the scaled pattern, as worked out exactly with fractions, within 1e-9 (the layout routine itself is also checked on patterns outside the table, with two dashes in a row, dots inside a pattern, several repeats and the call without the scale argument; dashes less than 1e-12 apart join, 1e-10 apart do not)"
+    },
+    {
+     "id": "c5",
+     "text": "at the exact length of one, two and three whole repeats plus the opening dash, one millionth below and one millionth above, and at both sides of the two tolerance edges (1e-12 below one repeat plus the opening dash, including the exact double of that edge, and 1e-9 of a repeat in the repeat count), the number of repeats is right"
+    },
+    {
+     "id": "c6",
+     "text": "a line length or global scale of zero, negative, not a number or infinite, an unknown name, and patterns that are empty, start with a space or a dot, or have no space refuse the layout"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census112_gate/newheader.json",
+    "parity/qc/w0_p2_census112_gate/layout.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-9175"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-1137",
+   "tests": [
+    "extra::FamCensusOneHundredTwelveLinetypeDashedx2"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the name is found in any mix of upper and lower case letters and is reported with its variant factor (1, 0.5 or 2)"
+    },
+    {
+     "id": "c2",
+     "text": "the pattern returned for the name is the base pattern with every length times the factor (the declared numbers, in order)"
+    },
+    {
+     "id": "c3",
+     "text": "names with another suffix, extra characters, blank, tab, CR, FF, NUL or U+00A0 padding, an empty base or an unknown base are not found"
+    },
+    {
+     "id": "c4",
+     "text": "the layout along a line of several lengths and global scales has the dashes, gaps and dots of the scaled pattern, as worked out exactly with fractions, within 1e-9 (the layout routine itself is also checked on patterns outside the table, with two dashes in a row, dots inside a pattern, several repeats and the call without the scale argument; dashes less than 1e-12 apart join, 1e-10 apart do not)"
+    },
+    {
+     "id": "c5",
+     "text": "at the exact length of one, two and three whole repeats plus the opening dash, one millionth below and one millionth above, and at both sides of the two tolerance edges (1e-12 below one repeat plus the opening dash, including the exact double of that edge, and 1e-9 of a repeat in the repeat count), the number of repeats is right"
+    },
+    {
+     "id": "c6",
+     "text": "a line length or global scale of zero, negative, not a number or infinite, an unknown name, and patterns that are empty, start with a space or a dot, or have no space refuse the layout"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census112_gate/newheader.json",
+    "parity/qc/w0_p2_census112_gate/layout.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-9176"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-1138",
+   "tests": [
+    "extra::FamCensusOneHundredTwelveLinetypeDivide2"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the name is found in any mix of upper and lower case letters and is reported with its variant factor (1, 0.5 or 2)"
+    },
+    {
+     "id": "c2",
+     "text": "the pattern returned for the name is the base pattern with every length times the factor (the declared numbers, in order)"
+    },
+    {
+     "id": "c3",
+     "text": "names with another suffix, extra characters, blank, tab, CR, FF, NUL or U+00A0 padding, an empty base or an unknown base are not found"
+    },
+    {
+     "id": "c4",
+     "text": "the layout along a line of several lengths and global scales has the dashes, gaps and dots of the scaled pattern, as worked out exactly with fractions, within 1e-9 (the layout routine itself is also checked on patterns outside the table, with two dashes in a row, dots inside a pattern, several repeats and the call without the scale argument; dashes less than 1e-12 apart join, 1e-10 apart do not)"
+    },
+    {
+     "id": "c5",
+     "text": "at the exact length of one, two and three whole repeats plus the opening dash, one millionth below and one millionth above, and at both sides of the two tolerance edges (1e-12 below one repeat plus the opening dash, including the exact double of that edge, and 1e-9 of a repeat in the repeat count), the number of repeats is right"
+    },
+    {
+     "id": "c6",
+     "text": "a line length or global scale of zero, negative, not a number or infinite, an unknown name, and patterns that are empty, start with a space or a dot, or have no space refuse the layout"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census112_gate/newheader.json",
+    "parity/qc/w0_p2_census112_gate/layout.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-9177"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-1139",
+   "tests": [
+    "extra::FamCensusOneHundredTwelveLinetypeDividex2"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the name is found in any mix of upper and lower case letters and is reported with its variant factor (1, 0.5 or 2)"
+    },
+    {
+     "id": "c2",
+     "text": "the pattern returned for the name is the base pattern with every length times the factor (the declared numbers, in order)"
+    },
+    {
+     "id": "c3",
+     "text": "names with another suffix, extra characters, blank, tab, CR, FF, NUL or U+00A0 padding, an empty base or an unknown base are not found"
+    },
+    {
+     "id": "c4",
+     "text": "the layout along a line of several lengths and global scales has the dashes, gaps and dots of the scaled pattern, as worked out exactly with fractions, within 1e-9 (the layout routine itself is also checked on patterns outside the table, with two dashes in a row, dots inside a pattern, several repeats and the call without the scale argument; dashes less than 1e-12 apart join, 1e-10 apart do not)"
+    },
+    {
+     "id": "c5",
+     "text": "at the exact length of one, two and three whole repeats plus the opening dash, one millionth below and one millionth above, and at both sides of the two tolerance edges (1e-12 below one repeat plus the opening dash, including the exact double of that edge, and 1e-9 of a repeat in the repeat count), the number of repeats is right"
+    },
+    {
+     "id": "c6",
+     "text": "a line length or global scale of zero, negative, not a number or infinite, an unknown name, and patterns that are empty, start with a space or a dot, or have no space refuse the layout"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census112_gate/newheader.json",
+    "parity/qc/w0_p2_census112_gate/layout.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-9178"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-1140",
+   "tests": [
+    "extra::FamCensusOneHundredTwelveLinetypeDot"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the name is found in any mix of upper and lower case letters and is reported with its variant factor (1, 0.5 or 2)"
+    },
+    {
+     "id": "c2",
+     "text": "the pattern returned for the name is the base pattern with every length times the factor (the declared numbers, in order)"
+    },
+    {
+     "id": "c3",
+     "text": "names with another suffix, extra characters, blank, tab, CR, FF, NUL or U+00A0 padding, an empty base or an unknown base are not found"
+    },
+    {
+     "id": "c4",
+     "text": "the layout along a line of several lengths and global scales has the dashes, gaps and dots of the scaled pattern, as worked out exactly with fractions, within 1e-9 (the layout routine itself is also checked on patterns outside the table, with two dashes in a row, dots inside a pattern, several repeats and the call without the scale argument; dashes less than 1e-12 apart join, 1e-10 apart do not)"
+    },
+    {
+     "id": "c5",
+     "text": "at the exact length of one, two and three whole repeats plus the opening dash, one millionth below and one millionth above, and at both sides of the two tolerance edges (1e-12 below one repeat plus the opening dash, including the exact double of that edge, and 1e-9 of a repeat in the repeat count), the number of repeats is right"
+    },
+    {
+     "id": "c6",
+     "text": "a line length or global scale of zero, negative, not a number or infinite, an unknown name, and patterns that are empty, start with a space or a dot, or have no space refuse the layout"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census112_gate/newheader.json",
+    "parity/qc/w0_p2_census112_gate/layout.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-9179"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-1141",
+   "tests": [
+    "extra::FamCensusOneHundredTwelveLinetypeDot2"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the name is found in any mix of upper and lower case letters and is reported with its variant factor (1, 0.5 or 2)"
+    },
+    {
+     "id": "c2",
+     "text": "the pattern returned for the name is the base pattern with every length times the factor (the declared numbers, in order)"
+    },
+    {
+     "id": "c3",
+     "text": "names with another suffix, extra characters, blank, tab, CR, FF, NUL or U+00A0 padding, an empty base or an unknown base are not found"
+    },
+    {
+     "id": "c4",
+     "text": "the layout along a line of several lengths and global scales has the dashes, gaps and dots of the scaled pattern, as worked out exactly with fractions, within 1e-9 (the layout routine itself is also checked on patterns outside the table, with two dashes in a row, dots inside a pattern, several repeats and the call without the scale argument; dashes less than 1e-12 apart join, 1e-10 apart do not)"
+    },
+    {
+     "id": "c5",
+     "text": "at the exact length of one, two and three whole repeats plus the opening dash, one millionth below and one millionth above, and at both sides of the two tolerance edges (1e-12 below one repeat plus the opening dash, including the exact double of that edge, and 1e-9 of a repeat in the repeat count), the number of repeats is right"
+    },
+    {
+     "id": "c6",
+     "text": "a line length or global scale of zero, negative, not a number or infinite, an unknown name, and patterns that are empty, start with a space or a dot, or have no space refuse the layout"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census112_gate/newheader.json",
+    "parity/qc/w0_p2_census112_gate/layout.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-9180"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-1142",
+   "tests": [
+    "extra::FamCensusOneHundredTwelveLinetypeDotx2"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the name is found in any mix of upper and lower case letters and is reported with its variant factor (1, 0.5 or 2)"
+    },
+    {
+     "id": "c2",
+     "text": "the pattern returned for the name is the base pattern with every length times the factor (the declared numbers, in order)"
+    },
+    {
+     "id": "c3",
+     "text": "names with another suffix, extra characters, blank, tab, CR, FF, NUL or U+00A0 padding, an empty base or an unknown base are not found"
+    },
+    {
+     "id": "c4",
+     "text": "the layout along a line of several lengths and global scales has the dashes, gaps and dots of the scaled pattern, as worked out exactly with fractions, within 1e-9 (the layout routine itself is also checked on patterns outside the table, with two dashes in a row, dots inside a pattern, several repeats and the call without the scale argument; dashes less than 1e-12 apart join, 1e-10 apart do not)"
+    },
+    {
+     "id": "c5",
+     "text": "at the exact length of one, two and three whole repeats plus the opening dash, one millionth below and one millionth above, and at both sides of the two tolerance edges (1e-12 below one repeat plus the opening dash, including the exact double of that edge, and 1e-9 of a repeat in the repeat count), the number of repeats is right"
+    },
+    {
+     "id": "c6",
+     "text": "a line length or global scale of zero, negative, not a number or infinite, an unknown name, and patterns that are empty, start with a space or a dot, or have no space refuse the layout"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census112_gate/newheader.json",
+    "parity/qc/w0_p2_census112_gate/layout.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-9181"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-1143",
+   "tests": [
+    "extra::FamCensusOneHundredTwelveLinetypeHidden"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the name is found in any mix of upper and lower case letters and is reported with its variant factor (1, 0.5 or 2)"
+    },
+    {
+     "id": "c2",
+     "text": "the pattern returned for the name is the base pattern with every length times the factor (the declared numbers, in order)"
+    },
+    {
+     "id": "c3",
+     "text": "names with another suffix, extra characters, blank, tab, CR, FF, NUL or U+00A0 padding, an empty base or an unknown base are not found"
+    },
+    {
+     "id": "c4",
+     "text": "the layout along a line of several lengths and global scales has the dashes, gaps and dots of the scaled pattern, as worked out exactly with fractions, within 1e-9 (the layout routine itself is also checked on patterns outside the table, with two dashes in a row, dots inside a pattern, several repeats and the call without the scale argument; dashes less than 1e-12 apart join, 1e-10 apart do not)"
+    },
+    {
+     "id": "c5",
+     "text": "at the exact length of one, two and three whole repeats plus the opening dash, one millionth below and one millionth above, and at both sides of the two tolerance edges (1e-12 below one repeat plus the opening dash, including the exact double of that edge, and 1e-9 of a repeat in the repeat count), the number of repeats is right"
+    },
+    {
+     "id": "c6",
+     "text": "a line length or global scale of zero, negative, not a number or infinite, an unknown name, and patterns that are empty, start with a space or a dot, or have no space refuse the layout"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census112_gate/newheader.json",
+    "parity/qc/w0_p2_census112_gate/layout.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-9182"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-1144",
+   "tests": [
+    "extra::FamCensusOneHundredTwelveLinetypeHidden2"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the name is found in any mix of upper and lower case letters and is reported with its variant factor (1, 0.5 or 2)"
+    },
+    {
+     "id": "c2",
+     "text": "the pattern returned for the name is the base pattern with every length times the factor (the declared numbers, in order)"
+    },
+    {
+     "id": "c3",
+     "text": "names with another suffix, extra characters, blank, tab, CR, FF, NUL or U+00A0 padding, an empty base or an unknown base are not found"
+    },
+    {
+     "id": "c4",
+     "text": "the layout along a line of several lengths and global scales has the dashes, gaps and dots of the scaled pattern, as worked out exactly with fractions, within 1e-9 (the layout routine itself is also checked on patterns outside the table, with two dashes in a row, dots inside a pattern, several repeats and the call without the scale argument; dashes less than 1e-12 apart join, 1e-10 apart do not)"
+    },
+    {
+     "id": "c5",
+     "text": "at the exact length of one, two and three whole repeats plus the opening dash, one millionth below and one millionth above, and at both sides of the two tolerance edges (1e-12 below one repeat plus the opening dash, including the exact double of that edge, and 1e-9 of a repeat in the repeat count), the number of repeats is right"
+    },
+    {
+     "id": "c6",
+     "text": "a line length or global scale of zero, negative, not a number or infinite, an unknown name, and patterns that are empty, start with a space or a dot, or have no space refuse the layout"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census112_gate/newheader.json",
+    "parity/qc/w0_p2_census112_gate/layout.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-9183"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-1145",
+   "tests": [
+    "extra::FamCensusOneHundredTwelveLinetypeHiddenx2"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the name is found in any mix of upper and lower case letters and is reported with its variant factor (1, 0.5 or 2)"
+    },
+    {
+     "id": "c2",
+     "text": "the pattern returned for the name is the base pattern with every length times the factor (the declared numbers, in order)"
+    },
+    {
+     "id": "c3",
+     "text": "names with another suffix, extra characters, blank, tab, CR, FF, NUL or U+00A0 padding, an empty base or an unknown base are not found"
+    },
+    {
+     "id": "c4",
+     "text": "the layout along a line of several lengths and global scales has the dashes, gaps and dots of the scaled pattern, as worked out exactly with fractions, within 1e-9 (the layout routine itself is also checked on patterns outside the table, with two dashes in a row, dots inside a pattern, several repeats and the call without the scale argument; dashes less than 1e-12 apart join, 1e-10 apart do not)"
+    },
+    {
+     "id": "c5",
+     "text": "at the exact length of one, two and three whole repeats plus the opening dash, one millionth below and one millionth above, and at both sides of the two tolerance edges (1e-12 below one repeat plus the opening dash, including the exact double of that edge, and 1e-9 of a repeat in the repeat count), the number of repeats is right"
+    },
+    {
+     "id": "c6",
+     "text": "a line length or global scale of zero, negative, not a number or infinite, an unknown name, and patterns that are empty, start with a space or a dot, or have no space refuse the layout"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census112_gate/newheader.json",
+    "parity/qc/w0_p2_census112_gate/layout.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-9184"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-1146",
+   "tests": [
+    "extra::FamCensusOneHundredTwelveLinetypePhantom"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the name is found in any mix of upper and lower case letters and is reported with its variant factor (1, 0.5 or 2)"
+    },
+    {
+     "id": "c2",
+     "text": "the pattern returned for the name is the base pattern with every length times the factor (the declared numbers, in order)"
+    },
+    {
+     "id": "c3",
+     "text": "names with another suffix, extra characters, blank, tab, CR, FF, NUL or U+00A0 padding, an empty base or an unknown base are not found"
+    },
+    {
+     "id": "c4",
+     "text": "the layout along a line of several lengths and global scales has the dashes, gaps and dots of the scaled pattern, as worked out exactly with fractions, within 1e-9 (the layout routine itself is also checked on patterns outside the table, with two dashes in a row, dots inside a pattern, several repeats and the call without the scale argument; dashes less than 1e-12 apart join, 1e-10 apart do not)"
+    },
+    {
+     "id": "c5",
+     "text": "at the exact length of one, two and three whole repeats plus the opening dash, one millionth below and one millionth above, and at both sides of the two tolerance edges (1e-12 below one repeat plus the opening dash, including the exact double of that edge, and 1e-9 of a repeat in the repeat count), the number of repeats is right"
+    },
+    {
+     "id": "c6",
+     "text": "a line length or global scale of zero, negative, not a number or infinite, an unknown name, and patterns that are empty, start with a space or a dot, or have no space refuse the layout"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census112_gate/newheader.json",
+    "parity/qc/w0_p2_census112_gate/layout.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-9185"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-1147",
+   "tests": [
+    "extra::FamCensusOneHundredTwelveLinetypePhantom2"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the name is found in any mix of upper and lower case letters and is reported with its variant factor (1, 0.5 or 2)"
+    },
+    {
+     "id": "c2",
+     "text": "the pattern returned for the name is the base pattern with every length times the factor (the declared numbers, in order)"
+    },
+    {
+     "id": "c3",
+     "text": "names with another suffix, extra characters, blank, tab, CR, FF, NUL or U+00A0 padding, an empty base or an unknown base are not found"
+    },
+    {
+     "id": "c4",
+     "text": "the layout along a line of several lengths and global scales has the dashes, gaps and dots of the scaled pattern, as worked out exactly with fractions, within 1e-9 (the layout routine itself is also checked on patterns outside the table, with two dashes in a row, dots inside a pattern, several repeats and the call without the scale argument; dashes less than 1e-12 apart join, 1e-10 apart do not)"
+    },
+    {
+     "id": "c5",
+     "text": "at the exact length of one, two and three whole repeats plus the opening dash, one millionth below and one millionth above, and at both sides of the two tolerance edges (1e-12 below one repeat plus the opening dash, including the exact double of that edge, and 1e-9 of a repeat in the repeat count), the number of repeats is right"
+    },
+    {
+     "id": "c6",
+     "text": "a line length or global scale of zero, negative, not a number or infinite, an unknown name, and patterns that are empty, start with a space or a dot, or have no space refuse the layout"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census112_gate/newheader.json",
+    "parity/qc/w0_p2_census112_gate/layout.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-9186"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-1148",
+   "tests": [
+    "extra::FamCensusOneHundredTwelveLinetypePhantomx2"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the name is found in any mix of upper and lower case letters and is reported with its variant factor (1, 0.5 or 2)"
+    },
+    {
+     "id": "c2",
+     "text": "the pattern returned for the name is the base pattern with every length times the factor (the declared numbers, in order)"
+    },
+    {
+     "id": "c3",
+     "text": "names with another suffix, extra characters, blank, tab, CR, FF, NUL or U+00A0 padding, an empty base or an unknown base are not found"
+    },
+    {
+     "id": "c4",
+     "text": "the layout along a line of several lengths and global scales has the dashes, gaps and dots of the scaled pattern, as worked out exactly with fractions, within 1e-9 (the layout routine itself is also checked on patterns outside the table, with two dashes in a row, dots inside a pattern, several repeats and the call without the scale argument; dashes less than 1e-12 apart join, 1e-10 apart do not)"
+    },
+    {
+     "id": "c5",
+     "text": "at the exact length of one, two and three whole repeats plus the opening dash, one millionth below and one millionth above, and at both sides of the two tolerance edges (1e-12 below one repeat plus the opening dash, including the exact double of that edge, and 1e-9 of a repeat in the repeat count), the number of repeats is right"
+    },
+    {
+     "id": "c6",
+     "text": "a line length or global scale of zero, negative, not a number or infinite, an unknown name, and patterns that are empty, start with a space or a dot, or have no space refuse the layout"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census112_gate/newheader.json",
+    "parity/qc/w0_p2_census112_gate/layout.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-9187"
+   ]
+  }
+ ]
+}
