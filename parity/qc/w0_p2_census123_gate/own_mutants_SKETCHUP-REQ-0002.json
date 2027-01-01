@@ -1,0 +1,58 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/sketchup_workflow_settings_censusonehundredtwentythree.h",
+"line": 48,
+"original": "ms::MkText(\"font.missing_replacement\", \"\", 64, true),",
+"mutated": "ms::MkText(\"font.missing_replacement\", \"X\", 64, true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/sketchup_workflow_settings_censusonehundredtwentythree.h",
+"line": 48,
+"original": "ms::MkText(\"font.missing_replacement\", \"\", 64, true),",
+"mutated": "ms::MkText(\"font.missing_replacementx\", \"\", 64, true),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/sketchup_workflow_settings_censusonehundredtwentythree.h",
+"line": 48,
+"original": "ms::MkText(\"font.missing_replacement\", \"\", 64, true),",
+"mutated": "ms::MkText(\"font.missing_replacement\", \"\", 65, true),",
+"status": "killed",
+"round": "text length limit raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/sketchup_workflow_settings_censusonehundredtwentythree.h",
+"line": 48,
+"original": "ms::MkText(\"font.missing_replacement\", \"\", 64, true),",
+"mutated": "ms::MkText(\"font.missing_replacement\", \"\", 63, true),",
+"status": "killed",
+"round": "text length limit lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/sketchup_workflow_settings_censusonehundredtwentythree.h",
+"line": 48,
+"original": "ms::MkText(\"font.missing_replacement\", \"\", 64, true),",
+"mutated": "ms::MkText(\"font.missing_replacement\", \"\", 64, false),",
+"status": "killed",
+"round": "empty text flag flipped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/sketchup_workflow_settings_censusonehundredtwentythree.h",
+"line": 169,
+"original": "values_[sp->key] = canon;",
+"mutated": "if (values_[sp->key] == sp->def) values_[sp->key] = canon;",
+"status": "killed",
+"round": "load first valid line wins"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/sketchup_workflow_settings_censusonehundredtwentythree.h",
+"line": 169,
+"original": "values_[sp->key] = canon;",
+"mutated": "if (canon != sp->def) values_[sp->key] = canon;",
+"status": "killed",
+"round": "load skips a line equal to the default"
+}
+]

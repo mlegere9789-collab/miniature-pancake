@@ -1,0 +1,74 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/sketchup_workflow_settings_censusonehundredtwentythree.h",
+"line": 59,
+"original": "ms::MkReal(\"hatch.angle_degrees\", 45.0, 0.0, 360.0, false),",
+"mutated": "ms::MkReal(\"hatch.angle_degrees\", 45.5, 0.0, 360.0, false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/sketchup_workflow_settings_censusonehundredtwentythree.h",
+"line": 59,
+"original": "ms::MkReal(\"hatch.angle_degrees\", 45.0, 0.0, 360.0, false),",
+"mutated": "ms::MkReal(\"hatch.angle_degreesx\", 45.0, 0.0, 360.0, false),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/sketchup_workflow_settings_censusonehundredtwentythree.h",
+"line": 59,
+"original": "ms::MkReal(\"hatch.angle_degrees\", 45.0, 0.0, 360.0, false),",
+"mutated": "ms::MkReal(\"hatch.angle_degrees\", 45.0, 0.001, 360.0, false),",
+"status": "killed",
+"round": "lower bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/sketchup_workflow_settings_censusonehundredtwentythree.h",
+"line": 59,
+"original": "ms::MkReal(\"hatch.angle_degrees\", 45.0, 0.0, 360.0, false),",
+"mutated": "ms::MkReal(\"hatch.angle_degrees\", 45.0, -0.001, 360.0, false),",
+"status": "killed",
+"round": "lower bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/sketchup_workflow_settings_censusonehundredtwentythree.h",
+"line": 59,
+"original": "ms::MkReal(\"hatch.angle_degrees\", 45.0, 0.0, 360.0, false),",
+"mutated": "ms::MkReal(\"hatch.angle_degrees\", 45.0, 0.0, 360.36, false),",
+"status": "killed",
+"round": "upper bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/sketchup_workflow_settings_censusonehundredtwentythree.h",
+"line": 59,
+"original": "ms::MkReal(\"hatch.angle_degrees\", 45.0, 0.0, 360.0, false),",
+"mutated": "ms::MkReal(\"hatch.angle_degrees\", 45.0, 0.0, 359.64, false),",
+"status": "killed",
+"round": "upper bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/sketchup_workflow_settings_censusonehundredtwentythree.h",
+"line": 59,
+"original": "ms::MkReal(\"hatch.angle_degrees\", 45.0, 0.0, 360.0, false),",
+"mutated": "ms::MkReal(\"hatch.angle_degrees\", 45.0, 0.0, 360.0, true),",
+"status": "killed",
+"round": "exclusive bound flag flipped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/sketchup_workflow_settings_censusonehundredtwentythree.h",
+"line": 169,
+"original": "values_[sp->key] = canon;",
+"mutated": "if (values_[sp->key] == sp->def) values_[sp->key] = canon;",
+"status": "killed",
+"round": "load first valid line wins"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/sketchup_workflow_settings_censusonehundredtwentythree.h",
+"line": 169,
+"original": "values_[sp->key] = canon;",
+"mutated": "if (canon != sp->def) values_[sp->key] = canon;",
+"status": "killed",
+"round": "load skips a line equal to the default"
+}
+]

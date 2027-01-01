@@ -1,0 +1,58 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/autocad_product_settings_censusonehundredtwentyfour.h",
+"line": 35,
+"original": "ms::MkChoice(\"graphics.path\", {\"auto\", \"gpu\", \"software\"}, \"auto\"),",
+"mutated": "ms::MkChoice(\"graphics.path\", {\"auto\", \"gpu\", \"software\"}, \"gpu\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/autocad_product_settings_censusonehundredtwentyfour.h",
+"line": 35,
+"original": "ms::MkChoice(\"graphics.path\", {\"auto\", \"gpu\", \"software\"}, \"auto\"),",
+"mutated": "ms::MkChoice(\"graphics.pathx\", {\"auto\", \"gpu\", \"software\"}, \"auto\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/autocad_product_settings_censusonehundredtwentyfour.h",
+"line": 35,
+"original": "ms::MkChoice(\"graphics.path\", {\"auto\", \"gpu\", \"software\"}, \"auto\"),",
+"mutated": "ms::MkChoice(\"graphics.path\", {\"autoz\", \"gpu\", \"software\"}, \"auto\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/autocad_product_settings_censusonehundredtwentyfour.h",
+"line": 35,
+"original": "ms::MkChoice(\"graphics.path\", {\"auto\", \"gpu\", \"software\"}, \"auto\"),",
+"mutated": "ms::MkChoice(\"graphics.path\", {\"auto\", \"gpu\"}, \"auto\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/autocad_product_settings_censusonehundredtwentyfour.h",
+"line": 35,
+"original": "ms::MkChoice(\"graphics.path\", {\"auto\", \"gpu\", \"software\"}, \"auto\"),",
+"mutated": "ms::MkChoice(\"graphics.path\", {\"auto\", \"gpu\", \"software\", \"zz\"}, \"auto\"),",
+"status": "killed",
+"round": "word added"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/autocad_product_settings_censusonehundredtwentyfour.h",
+"line": 128,
+"original": "values_[sp->key] = canon;",
+"mutated": "if (values_[sp->key] == sp->def) values_[sp->key] = canon;",
+"status": "killed",
+"round": "load first valid line wins"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/autocad_product_settings_censusonehundredtwentyfour.h",
+"line": 128,
+"original": "values_[sp->key] = canon;",
+"mutated": "if (canon != sp->def) values_[sp->key] = canon;",
+"status": "killed",
+"round": "load skips a line equal to the default"
+}
+]

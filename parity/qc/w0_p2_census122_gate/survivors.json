@@ -1,0 +1,101 @@
+{
+ "note": "Survivors of the mutgate2 runs at the branch tip (seed 9417). Every survivor is either provably equivalent (proof given), outside what the rows claim (reason given), or an out-of-range loop bound that is undefined behaviour and was killed in a sanitizer run (AddressSanitizer, abort = kill). Nothing is excluded from the gated ranges; counts per label are taken from the gate files.",
+ "gate_groups": {
+  "registry": {
+   "tried": 81,
+   "killed": 74,
+   "survived": 2,
+   "compile_failed": 5,
+   "kill_rate": 0.9737,
+   "seed": "9417"
+  },
+  "helpers": {
+   "tried": 57,
+   "killed": 53,
+   "survived": 4,
+   "compile_failed": 0,
+   "kill_rate": 0.9298,
+   "seed": "9417"
+  },
+  "canon": {
+   "tried": 200,
+   "killed": 180,
+   "survived": 4,
+   "compile_failed": 16,
+   "kill_rate": 0.9783,
+   "seed": "9417"
+  }
+ },
+ "sanitizer_runs": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+   "line": 39,
+   "original": "  while (b > a && (s[b - 1] == ' ' || s[b - 1] == '\\t')) --b;",
+   "mutated": "  while (b >= a && (s[b - 1] == ' ' || s[b - 1] == '\\t')) --b;",
+   "operator": "relational",
+   "status": "killed (sanitizer or library assertion abort)",
+   "abort": "ok: D8-REVIT-STRUCT-0030 [refused text #1/usr/include/c++/13/bits/basic_string.h:1238: std::__cxx11::basic_string<_CharT, _Traits, _Alloc>::const_reference std::__cxx11::basic_string<_CharT, _Traits, _Alloc>::operator[](size_type) const [with _CharT = char; _Traits = std::char_traits<char>; _Alloc =",
+   "group": "helpers",
+   "method": "the mutated file compiled with -fsanitize=address and linked with the family tests; the out-of-range read is inside an uninstrumented library call, so the run adds -D_GLIBCXX_ASSERTIONS and the vector index check aborts"
+  }
+ ],
+ "equivalent": [
+  {
+   "file": "model_settings_table.h",
+   "line": 38,
+   "mutants": 2,
+   "reason": "TrimBlanks leading-blank loop: with 'a <= b' the extra step is at a == b, where s[a] is the terminating NUL of the string (always valid for a std::string, not a blank), so the loop stops as before; with 'a + 1 < b' the loop stops one blank early only when the single remaining position is a blank that is also the last character, and the trailing-blank loop that follows removes it, so the returned text is the same"
+  },
+  {
+   "file": "model_settings_table.h",
+   "line": 51,
+   "mutants": 1,
+   "reason": "MkSwitch sets kind = Switch, which is also the default member initialiser of Spec::kind, so deleting the assignment changes nothing"
+  },
+  {
+   "file": "model_settings_table.h",
+   "line": 226,
+   "mutants": 1,
+   "reason": "Real-number branch of Canonical: with 'i <= t.size()' the extra evaluation is at i == size, where t[i] is the terminating NUL of the std::string (a valid read for a std::string), which equals none of the characters tested ('+', '-', digits, '.', 'e', 'E'), so the condition is false exactly as before"
+  },
+  {
+   "file": "model_settings_table.h",
+   "line": 228,
+   "mutants": 1,
+   "reason": "Real-number branch of Canonical: with 'i <= t.size()' the extra evaluation is at i == size, where t[i] is the terminating NUL of the std::string (a valid read for a std::string), which equals none of the characters tested ('+', '-', digits, '.', 'e', 'E'), so the condition is false exactly as before"
+  },
+  {
+   "file": "model_settings_table.h",
+   "line": 233,
+   "mutants": 1,
+   "reason": "Real-number branch of Canonical: with 'i <= t.size()' the extra evaluation is at i == size, where t[i] is the terminating NUL of the std::string (a valid read for a std::string), which equals none of the characters tested ('+', '-', digits, '.', 'e', 'E'), so the condition is false exactly as before"
+  },
+  {
+   "file": "model_settings_table.h",
+   "line": 235,
+   "mutants": 1,
+   "reason": "Real-number branch of Canonical: with 'i <= t.size()' the extra evaluation is at i == size, where t[i] is the terminating NUL of the std::string (a valid read for a std::string), which equals none of the characters tested ('+', '-', digits, '.', 'e', 'E'), so the condition is false exactly as before"
+  },
+  {
+   "file": "revit_option_settings_censusonehundredtwentytwo.h",
+   "line": 102,
+   "mutants": 1,
+   "reason": "FindSpec returns a pointer; 'return {}' of a pointer type is the null pointer, the same value as 'return nullptr'"
+  },
+  {
+   "file": "revit_option_settings_censusonehundredtwentytwo.h",
+   "line": 158,
+   "mutants": 1,
+   "reason": "Load line loop: with 'pos <= size' the extra pass happens only when pos == size; there find returns npos, nl becomes size, the line is the empty text, which the loop skips as a blank line, and pos then exceeds size and the loop ends; the returned count and the stored values are the same"
+  }
+ ],
+ "outside_claim": [],
+ "not_pinned": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+   "line": 241,
+   "text": "the 'expected a finite number' message of the real branch is not pinned and no row claims it. The isfinite check runs before the range check, so a text such as 1e999 is refused with that message, not with 'outside the allowed range'; the tests pin that such texts are refused and name the setting, not which of the two messages says so"
+  }
+ ],
+ "gate_coverage_note": "mutgate2 does not generate a delete-if-guard mutant. The 0.968 gate rate therefore did not cover the overflow guard (the 'if (v > lim)' early refusal in the digit loop of the whole-number branch of Canonical, model_settings_table.h). The own mutant 'overflow guard deleted' (own_mutants_<row>.json, round of own_mutants_censusonehundredtwentytwo.py) stands in for it for the six whole-number rows; it is killed by the wrap-around texts 2^64+lo, 2^64+mid, 2^64+hi, 2^63+1, 2^65+1 and their sign and leading-zero variants. A second variant that only raises the guard limit is behaviourally equivalent (the final range check refuses the value) and is not counted."
+}
