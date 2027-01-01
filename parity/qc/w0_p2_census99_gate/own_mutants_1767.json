@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/view_workflow_settings_census99.h",
+"line": 56,
+"original": "MkSwitch(\"view.gizmo.navigate\", true),",
+"mutated": "MkSwitch(\"view.gizmo.navigate\", false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/view_workflow_settings_census99.h",
+"line": 56,
+"original": "MkSwitch(\"view.gizmo.navigate\", true),",
+"mutated": "MkSwitch(\"view.gizmo.navigatex\", true),",
+"status": "killed",
+"round": "key renamed"
+}
+]

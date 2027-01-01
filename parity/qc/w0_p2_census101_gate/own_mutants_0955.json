@@ -1,0 +1,58 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/drafting_option_settings_census101.h",
+"line": 83,
+"original": "MkChoice(\"ui.viewcube_ucs_icon\", {\"both\", \"viewcube\", \"ucs_icon\", \"neither\"}, \"both\"),",
+"mutated": "MkChoice(\"ui.viewcube_ucs_icon\", {\"both\", \"viewcube\", \"ucs_icon\", \"neither\"}, \"viewcube\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/drafting_option_settings_census101.h",
+"line": 83,
+"original": "MkChoice(\"ui.viewcube_ucs_icon\", {\"both\", \"viewcube\", \"ucs_icon\", \"neither\"}, \"both\"),",
+"mutated": "MkChoice(\"ui.viewcube_ucs_iconx\", {\"both\", \"viewcube\", \"ucs_icon\", \"neither\"}, \"both\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/drafting_option_settings_census101.h",
+"line": 83,
+"original": "MkChoice(\"ui.viewcube_ucs_icon\", {\"both\", \"viewcube\", \"ucs_icon\", \"neither\"}, \"both\"),",
+"mutated": "MkChoice(\"ui.viewcube_ucs_icon\", {\"bothz\", \"viewcube\", \"ucs_icon\", \"neither\"}, \"both\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/drafting_option_settings_census101.h",
+"line": 83,
+"original": "MkChoice(\"ui.viewcube_ucs_icon\", {\"both\", \"viewcube\", \"ucs_icon\", \"neither\"}, \"both\"),",
+"mutated": "MkChoice(\"ui.viewcube_ucs_icon\", {\"both\", \"viewcube\", \"ucs_icon\"}, \"both\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/drafting_option_settings_census101.h",
+"line": 83,
+"original": "MkChoice(\"ui.viewcube_ucs_icon\", {\"both\", \"viewcube\", \"ucs_icon\", \"neither\"}, \"both\"),",
+"mutated": "MkChoice(\"ui.viewcube_ucs_icon\", {\"both\", \"viewcube\", \"ucs_icon\", \"neither\", \"auto\"}, \"both\"),",
+"status": "killed",
+"round": "extra word appended"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/drafting_option_settings_census101.h",
+"line": 83,
+"original": "MkChoice(\"ui.viewcube_ucs_icon\", {\"both\", \"viewcube\", \"ucs_icon\", \"neither\"}, \"both\"),",
+"mutated": "MkChoice(\"ui.viewcube_ucs_icon\", {\"none\", \"both\", \"viewcube\", \"ucs_icon\", \"neither\"}, \"both\"),",
+"status": "killed",
+"round": "extra word prepended"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/drafting_option_settings_census101.h",
+"line": 83,
+"original": "MkChoice(\"ui.viewcube_ucs_icon\", {\"both\", \"viewcube\", \"ucs_icon\", \"neither\"}, \"both\"),",
+"mutated": "MkChoice(\"ui.viewcube_ucs_icon\", {\"neither\", \"viewcube\", \"ucs_icon\", \"both\"}, \"both\"),",
+"status": "killed",
+"round": "first and last word swapped"
+}
+]

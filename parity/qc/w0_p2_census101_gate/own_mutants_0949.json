@@ -1,0 +1,58 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/drafting_option_settings_census101.h",
+"line": 69,
+"original": "MkChoice(\"track.acquire_mode\", {\"automatic\", \"shift_key\"}, \"automatic\"),",
+"mutated": "MkChoice(\"track.acquire_mode\", {\"automatic\", \"shift_key\"}, \"shift_key\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/drafting_option_settings_census101.h",
+"line": 69,
+"original": "MkChoice(\"track.acquire_mode\", {\"automatic\", \"shift_key\"}, \"automatic\"),",
+"mutated": "MkChoice(\"track.acquire_modex\", {\"automatic\", \"shift_key\"}, \"automatic\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/drafting_option_settings_census101.h",
+"line": 69,
+"original": "MkChoice(\"track.acquire_mode\", {\"automatic\", \"shift_key\"}, \"automatic\"),",
+"mutated": "MkChoice(\"track.acquire_mode\", {\"automaticz\", \"shift_key\"}, \"automatic\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/drafting_option_settings_census101.h",
+"line": 69,
+"original": "MkChoice(\"track.acquire_mode\", {\"automatic\", \"shift_key\"}, \"automatic\"),",
+"mutated": "MkChoice(\"track.acquire_mode\", {\"automatic\"}, \"automatic\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/drafting_option_settings_census101.h",
+"line": 69,
+"original": "MkChoice(\"track.acquire_mode\", {\"automatic\", \"shift_key\"}, \"automatic\"),",
+"mutated": "MkChoice(\"track.acquire_mode\", {\"automatic\", \"shift_key\", \"auto\"}, \"automatic\"),",
+"status": "killed",
+"round": "extra word appended"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/drafting_option_settings_census101.h",
+"line": 69,
+"original": "MkChoice(\"track.acquire_mode\", {\"automatic\", \"shift_key\"}, \"automatic\"),",
+"mutated": "MkChoice(\"track.acquire_mode\", {\"none\", \"automatic\", \"shift_key\"}, \"automatic\"),",
+"status": "killed",
+"round": "extra word prepended"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/drafting_option_settings_census101.h",
+"line": 69,
+"original": "MkChoice(\"track.acquire_mode\", {\"automatic\", \"shift_key\"}, \"automatic\"),",
+"mutated": "MkChoice(\"track.acquire_mode\", {\"shift_key\", \"automatic\"}, \"automatic\"),",
+"status": "killed",
+"round": "first and last word swapped"
+}
+]

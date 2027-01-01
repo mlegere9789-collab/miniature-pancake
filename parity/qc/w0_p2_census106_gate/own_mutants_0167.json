@@ -1,0 +1,50 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
+"line": 36,
+"original": "MkWhole(\"rebar.cover_mm\", 25, 0, 200),",
+"mutated": "MkWhole(\"rebar.cover_mm\", 26, 0, 200),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
+"line": 36,
+"original": "MkWhole(\"rebar.cover_mm\", 25, 0, 200),",
+"mutated": "MkWhole(\"rebar.cover_mmx\", 25, 0, 200),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
+"line": 36,
+"original": "MkWhole(\"rebar.cover_mm\", 25, 0, 200),",
+"mutated": "MkWhole(\"rebar.cover_mm\", 25, 1, 200),",
+"status": "killed",
+"round": "lower bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
+"line": 36,
+"original": "MkWhole(\"rebar.cover_mm\", 25, 0, 200),",
+"mutated": "MkWhole(\"rebar.cover_mm\", 25, -1, 200),",
+"status": "killed",
+"round": "lower bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
+"line": 36,
+"original": "MkWhole(\"rebar.cover_mm\", 25, 0, 200),",
+"mutated": "MkWhole(\"rebar.cover_mm\", 25, 0, 201),",
+"status": "killed",
+"round": "upper bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
+"line": 36,
+"original": "MkWhole(\"rebar.cover_mm\", 25, 0, 200),",
+"mutated": "MkWhole(\"rebar.cover_mm\", 25, 0, 199),",
+"status": "killed",
+"round": "upper bound lowered"
+}
+]

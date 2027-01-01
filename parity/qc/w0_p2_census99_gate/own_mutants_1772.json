@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/view_workflow_settings_census99.h",
+"line": 61,
+"original": "MkSwitch(\"view.gizmo.object_scale\", false),",
+"mutated": "MkSwitch(\"view.gizmo.object_scale\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/view_workflow_settings_census99.h",
+"line": 61,
+"original": "MkSwitch(\"view.gizmo.object_scale\", false),",
+"mutated": "MkSwitch(\"view.gizmo.object_scalex\", false),",
+"status": "killed",
+"round": "key renamed"
+}
+]

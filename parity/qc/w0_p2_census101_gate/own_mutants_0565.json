@@ -1,0 +1,50 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/drafting_option_settings_census101.h",
+"line": 39,
+"original": "MkWhole(\"sysvar.time_zone_minutes\", 0, -720, 840),",
+"mutated": "MkWhole(\"sysvar.time_zone_minutes\", 1, -720, 840),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/drafting_option_settings_census101.h",
+"line": 39,
+"original": "MkWhole(\"sysvar.time_zone_minutes\", 0, -720, 840),",
+"mutated": "MkWhole(\"sysvar.time_zone_minutesx\", 0, -720, 840),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/drafting_option_settings_census101.h",
+"line": 39,
+"original": "MkWhole(\"sysvar.time_zone_minutes\", 0, -720, 840),",
+"mutated": "MkWhole(\"sysvar.time_zone_minutes\", 0, -719, 840),",
+"status": "killed",
+"round": "lower bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/drafting_option_settings_census101.h",
+"line": 39,
+"original": "MkWhole(\"sysvar.time_zone_minutes\", 0, -720, 840),",
+"mutated": "MkWhole(\"sysvar.time_zone_minutes\", 0, -721, 840),",
+"status": "killed",
+"round": "lower bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/drafting_option_settings_census101.h",
+"line": 39,
+"original": "MkWhole(\"sysvar.time_zone_minutes\", 0, -720, 840),",
+"mutated": "MkWhole(\"sysvar.time_zone_minutes\", 0, -720, 841),",
+"status": "killed",
+"round": "upper bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/drafting_option_settings_census101.h",
+"line": 39,
+"original": "MkWhole(\"sysvar.time_zone_minutes\", 0, -720, 840),",
+"mutated": "MkWhole(\"sysvar.time_zone_minutes\", 0, -720, 839),",
+"status": "killed",
+"round": "upper bound lowered"
+}
+]

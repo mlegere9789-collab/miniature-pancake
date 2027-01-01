@@ -1,0 +1,58 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
+"line": 37,
+"original": "MkChoice(\"rebar.set_display\", {\"all\", \"first_last\", \"first\", \"last\", \"middle\"}, \"all\"),",
+"mutated": "MkChoice(\"rebar.set_display\", {\"all\", \"first_last\", \"first\", \"last\", \"middle\"}, \"first_last\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
+"line": 37,
+"original": "MkChoice(\"rebar.set_display\", {\"all\", \"first_last\", \"first\", \"last\", \"middle\"}, \"all\"),",
+"mutated": "MkChoice(\"rebar.set_displayx\", {\"all\", \"first_last\", \"first\", \"last\", \"middle\"}, \"all\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
+"line": 37,
+"original": "MkChoice(\"rebar.set_display\", {\"all\", \"first_last\", \"first\", \"last\", \"middle\"}, \"all\"),",
+"mutated": "MkChoice(\"rebar.set_display\", {\"allz\", \"first_last\", \"first\", \"last\", \"middle\"}, \"all\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
+"line": 37,
+"original": "MkChoice(\"rebar.set_display\", {\"all\", \"first_last\", \"first\", \"last\", \"middle\"}, \"all\"),",
+"mutated": "MkChoice(\"rebar.set_display\", {\"all\", \"first_last\", \"first\", \"last\"}, \"all\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
+"line": 37,
+"original": "MkChoice(\"rebar.set_display\", {\"all\", \"first_last\", \"first\", \"last\", \"middle\"}, \"all\"),",
+"mutated": "MkChoice(\"rebar.set_display\", {\"all\", \"first_last\", \"first\", \"last\", \"middle\", \"auto\"}, \"all\"),",
+"status": "killed",
+"round": "extra word appended"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
+"line": 37,
+"original": "MkChoice(\"rebar.set_display\", {\"all\", \"first_last\", \"first\", \"last\", \"middle\"}, \"all\"),",
+"mutated": "MkChoice(\"rebar.set_display\", {\"none\", \"all\", \"first_last\", \"first\", \"last\", \"middle\"}, \"all\"),",
+"status": "killed",
+"round": "extra word prepended"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_command_options_census106.h",
+"line": 37,
+"original": "MkChoice(\"rebar.set_display\", {\"all\", \"first_last\", \"first\", \"last\", \"middle\"}, \"all\"),",
+"mutated": "MkChoice(\"rebar.set_display\", {\"middle\", \"first_last\", \"first\", \"last\", \"all\"}, \"all\"),",
+"status": "killed",
+"round": "first and last word swapped"
+}
+]

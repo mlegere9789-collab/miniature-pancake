@@ -1,0 +1,80 @@
+[
+ {
+  "file": "layout_edit_ops_census102.h",
+  "line": 52,
+  "kind": "equivalent",
+  "reason": "RectsValid loop step bound: the list length is a multiple of 4 (checked on the line before), so i + 4 <= size and i + 3 <= size are the same condition for every i that is a multiple of 4"
+ },
+ {
+  "file": "layout_edit_ops_census102.h",
+  "line": 63,
+  "kind": "equivalent",
+  "reason": "Extent starts its minimum and maximum from rectangle 0 and loops from rectangle 1; starting at 0 folds rectangle 0 into itself (min(a,a) = a, max(a,a) = a), the result is identical"
+ },
+ {
+  "file": "layout_edit_ops_census102.h",
+  "line": 106,
+  "kind": "outside_claim",
+  "reason": "Distribute middle loop: running it one step longer rewrites the last rectangle's own start with at, which equals that start algebraically (at = first end + sum of the middle sizes + (n-1) gaps = last start by the definition of the gap); for exactly representable inputs the result is bit-identical (the tests compare those bit for bit), for others it differs by rounding of about 1e-16 relative, below the 1e-12 tolerance the rows state; the rows claim nothing finer"
+ },
+ {
+  "file": "layout_edit_ops_census102.h",
+  "line": 121,
+  "kind": "equivalent",
+  "reason": "Initial value of a variable that is assigned by Reader::Count before every read: each read sits behind the && of the successful read (or after the loop that only runs while ok), so the initial value is never observed and changing it changes nothing"
+ },
+ {
+  "file": "layout_edit_ops_census102.h",
+  "line": 241,
+  "kind": "equivalent",
+  "reason": "fmod(x, y) has the sign of x and a magnitude that does not depend on the sign of y (C standard), so fmod(h6, -2) == fmod(h6, 2)"
+ },
+ {
+  "file": "layout_edit_ops_census102.h",
+  "line": 305,
+  "kind": "equivalent",
+  "reason": "Initial value of a variable that is assigned by Reader::Count before every read: each read sits behind the && of the successful read (or after the loop that only runs while ok), so the initial value is never observed and changing it changes nothing"
+ },
+ {
+  "file": "layout_edit_ops_census102.h",
+  "line": 309,
+  "kind": "equivalent",
+  "reason": "Initial value of a variable that is assigned by Reader::Count before every read: each read sits behind the && of the successful read (or after the loop that only runs while ok), so the initial value is never observed and changing it changes nothing"
+ },
+ {
+  "file": "layout_edit_ops_census102.h",
+  "line": 313,
+  "kind": "equivalent",
+  "reason": "Initial value of a variable that is assigned by Reader::Take before every read: each read sits behind the && of the successful read (or after the loop that only runs while ok), so the initial value is never observed and changing it changes nothing"
+ },
+ {
+  "file": "layout_edit_ops_census102.h",
+  "line": 321,
+  "kind": "equivalent",
+  "reason": "Shoelace sum: flipping the sign of every term flips the sum and the absolute value taken on the next line is unchanged"
+ },
+ {
+  "file": "layout_edit_ops_census102.h",
+  "line": 333,
+  "kind": "equivalent",
+  "reason": "Initial value of a variable that is assigned by Reader::Take before every read: each read sits behind the && of the successful read (or after the loop that only runs while ok), so the initial value is never observed and changing it changes nothing"
+ },
+ {
+  "file": "layout_edit_ops_census102.h",
+  "line": 334,
+  "kind": "equivalent",
+  "reason": "Initial value of a variable that is assigned by Reader::Count before every read: each read sits behind the && of the successful read (or after the loop that only runs while ok), so the initial value is never observed and changing it changes nothing"
+ },
+ {
+  "file": "layout_edit_ops_census102.h",
+  "line": 337,
+  "kind": "equivalent",
+  "reason": "Initial value of a variable that is assigned by Reader::Id/Take before every read: each read sits behind the && of the successful read (or after the loop that only runs while ok), so the initial value is never observed and changing it changes nothing"
+ },
+ {
+  "file": "layout_edit_ops_census102.h",
+  "line": 365,
+  "kind": "equivalent",
+  "reason": "clicked is assigned by ClickSelect before the first read, and when ClickSelect refuses nothing reads it (the result is discarded)"
+ }
+]
