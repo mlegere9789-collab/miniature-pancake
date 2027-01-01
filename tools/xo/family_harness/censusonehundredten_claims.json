@@ -1,0 +1,18 @@
+{
+ "file": "dino8-kernel/src/gh_censusonehundredten.cpp",
+ "note": "Claimed code: every function of gh_censusonehundredten.cpp and its helpers (lines 10-248, the anonymous-namespace helpers LeapYear, DaysInMonth, DaysFromCivil, Byte, Mix, ValidRgba and the trim set included), gated with every mutant the tool generates for those lines (--max-per-line 100, --max 3000, both above the candidate count, so nothing is sampled out), at the branch tip, seed 404; earlier runs used seeds 101, 202 and 303. Survivors are labelled in censusonehundredten_survivor_labels.json. The header declares the functions and holds no logic.",
+ "tests_run": "all 16 tests of the family",
+ "groups": [
+  {
+   "gate": "parity/qc/w0_p2_census110_gate/family.json",
+   "file": "dino8-kernel/src/gh_censusonehundredten.cpp",
+   "lines": "10-248",
+   "what": "SmallerThan, CombineDateTime, SmoothNumbers, ComplexToPolar, ComplexFromPolar, CrossReference, CombineData, SteppedSeries, CharSequence, KeyValueSearch, TextTrim, CleanTree, MatchTree, RelativeItems, ColourFromFractions, SplitAhsv, BlendColours and their helpers",
+   "excluded": "nothing inside the listed lines",
+   "rows": [
+    "D8-GH-MATHS-0121", "D8-GH-MATHS-0149", "D8-GH-MATHS-0155", "D8-GH-MATHS-0160", "D8-GH-SETS-0094", "D8-GH-SETS-0095", "D8-GH-SETS-0096", "D8-GH-SETS-0097",
+    "D8-GH-SETS-0105", "D8-GH-SETS-0107", "D8-GH-SETS-0112", "D8-GH-SETS-0113", "D8-GH-SETS-0114", "D8-GH-DISPLAY-0026", "D8-GH-DISPLAY-0029", "D8-GH-VECTOR-0086"
+   ]
+  }
+ ]
+}

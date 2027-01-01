@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/modifier_constraint_params_census113.h",
+"line": 32,
+"original": "MkChoice(\"gpmod.armature.deform_source\", {\"vertex_groups\", \"envelopes\", \"both\"}, \"vertex_groups\"),",
+"mutated": "MkChoice(\"gpmod.armature.deform_source\", {\"vertex_groups\", \"envelopes\", \"both\"}, \"envelopes\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/modifier_constraint_params_census113.h",
+"line": 32,
+"original": "MkChoice(\"gpmod.armature.deform_source\", {\"vertex_groups\", \"envelopes\", \"both\"}, \"vertex_groups\"),",
+"mutated": "MkChoice(\"gpmod.armature.deform_sourcex\", {\"vertex_groups\", \"envelopes\", \"both\"}, \"vertex_groups\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/modifier_constraint_params_census113.h",
+"line": 32,
+"original": "MkChoice(\"gpmod.armature.deform_source\", {\"vertex_groups\", \"envelopes\", \"both\"}, \"vertex_groups\"),",
+"mutated": "MkChoice(\"gpmod.armature.deform_source\", {\"vertex_groupsz\", \"envelopes\", \"both\"}, \"vertex_groups\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/modifier_constraint_params_census113.h",
+"line": 32,
+"original": "MkChoice(\"gpmod.armature.deform_source\", {\"vertex_groups\", \"envelopes\", \"both\"}, \"vertex_groups\"),",
+"mutated": "MkChoice(\"gpmod.armature.deform_source\", {\"vertex_groups\", \"envelopes\"}, \"vertex_groups\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/modifier_constraint_params_census113.h",
+"line": 32,
+"original": "MkChoice(\"gpmod.armature.deform_source\", {\"vertex_groups\", \"envelopes\", \"both\"}, \"vertex_groups\"),",
+"mutated": "MkChoice(\"gpmod.armature.deform_source\", {\"vertex_groups\", \"envelopes\", \"both\", \"zz\"}, \"vertex_groups\"),",
+"status": "killed",
+"round": "word added"
+}
+]

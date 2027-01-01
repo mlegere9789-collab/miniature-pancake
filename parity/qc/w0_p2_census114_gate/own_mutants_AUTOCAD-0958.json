@@ -1,0 +1,58 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/autocad_options_settings_censusonehundredfourteen.h",
+"line": 54,
+"original": "ms::MkChoice(\"animation.output_format\", {\"mp4\", \"avi\", \"webm\", \"mov\"}, \"mp4\"),",
+"mutated": "ms::MkChoice(\"animation.output_format\", {\"mp4\", \"avi\", \"webm\", \"mov\"}, \"avi\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/autocad_options_settings_censusonehundredfourteen.h",
+"line": 54,
+"original": "ms::MkChoice(\"animation.output_format\", {\"mp4\", \"avi\", \"webm\", \"mov\"}, \"mp4\"),",
+"mutated": "ms::MkChoice(\"animation.output_formatx\", {\"mp4\", \"avi\", \"webm\", \"mov\"}, \"mp4\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/autocad_options_settings_censusonehundredfourteen.h",
+"line": 54,
+"original": "ms::MkChoice(\"animation.output_format\", {\"mp4\", \"avi\", \"webm\", \"mov\"}, \"mp4\"),",
+"mutated": "ms::MkChoice(\"animation.output_format\", {\"mp4z\", \"avi\", \"webm\", \"mov\"}, \"mp4\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/autocad_options_settings_censusonehundredfourteen.h",
+"line": 54,
+"original": "ms::MkChoice(\"animation.output_format\", {\"mp4\", \"avi\", \"webm\", \"mov\"}, \"mp4\"),",
+"mutated": "ms::MkChoice(\"animation.output_format\", {\"mp4\", \"avi\", \"webm\"}, \"mp4\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/autocad_options_settings_censusonehundredfourteen.h",
+"line": 54,
+"original": "ms::MkChoice(\"animation.output_format\", {\"mp4\", \"avi\", \"webm\", \"mov\"}, \"mp4\"),",
+"mutated": "ms::MkChoice(\"animation.output_format\", {\"mp4\", \"avi\", \"webm\", \"mov\", \"zz\"}, \"mp4\"),",
+"status": "killed",
+"round": "word added"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/autocad_options_settings_censusonehundredfourteen.h",
+"line": 138,
+"original": "values_[sp->key] = canon;",
+"mutated": "if (values_[sp->key] == sp->def) values_[sp->key] = canon;",
+"status": "killed",
+"round": "load first valid line wins"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/autocad_options_settings_censusonehundredfourteen.h",
+"line": 138,
+"original": "values_[sp->key] = canon;",
+"mutated": "if (canon != sp->def) values_[sp->key] = canon;",
+"status": "killed",
+"round": "load skips a line equal to the default"
+}
+]

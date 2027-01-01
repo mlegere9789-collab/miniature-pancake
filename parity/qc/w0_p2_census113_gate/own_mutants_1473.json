@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/modifier_constraint_params_census113.h",
+"line": 55,
+"original": "MkChoice(\"fmodifier.cycles.mode_after\", {\"none\", \"repeat\", \"repeat_offset\", \"mirror\"}, \"repeat\"),",
+"mutated": "MkChoice(\"fmodifier.cycles.mode_after\", {\"none\", \"repeat\", \"repeat_offset\", \"mirror\"}, \"none\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/modifier_constraint_params_census113.h",
+"line": 55,
+"original": "MkChoice(\"fmodifier.cycles.mode_after\", {\"none\", \"repeat\", \"repeat_offset\", \"mirror\"}, \"repeat\"),",
+"mutated": "MkChoice(\"fmodifier.cycles.mode_afterx\", {\"none\", \"repeat\", \"repeat_offset\", \"mirror\"}, \"repeat\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/modifier_constraint_params_census113.h",
+"line": 55,
+"original": "MkChoice(\"fmodifier.cycles.mode_after\", {\"none\", \"repeat\", \"repeat_offset\", \"mirror\"}, \"repeat\"),",
+"mutated": "MkChoice(\"fmodifier.cycles.mode_after\", {\"nonez\", \"repeat\", \"repeat_offset\", \"mirror\"}, \"repeat\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/modifier_constraint_params_census113.h",
+"line": 55,
+"original": "MkChoice(\"fmodifier.cycles.mode_after\", {\"none\", \"repeat\", \"repeat_offset\", \"mirror\"}, \"repeat\"),",
+"mutated": "MkChoice(\"fmodifier.cycles.mode_after\", {\"none\", \"repeat\", \"repeat_offset\"}, \"repeat\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/modifier_constraint_params_census113.h",
+"line": 55,
+"original": "MkChoice(\"fmodifier.cycles.mode_after\", {\"none\", \"repeat\", \"repeat_offset\", \"mirror\"}, \"repeat\"),",
+"mutated": "MkChoice(\"fmodifier.cycles.mode_after\", {\"none\", \"repeat\", \"repeat_offset\", \"mirror\", \"zz\"}, \"repeat\"),",
+"status": "killed",
+"round": "word added"
+}
+]
