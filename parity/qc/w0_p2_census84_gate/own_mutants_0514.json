@@ -1,0 +1,50 @@
+[
+ {
+  "file": "dino8-kernel/include/dino8/kernel/solar_site_settings_table.h",
+  "line": 36,
+  "original": "ms::MkReal(\"site.contour_interval\", 1, 0, 1000, true),",
+  "mutated": "ms::MkReal(\"site.contour_intervalx\", 1, 0, 1000, true),",
+  "status": "killed",
+  "round": "key renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/solar_site_settings_table.h",
+  "line": 36,
+  "original": "ms::MkReal(\"site.contour_interval\", 1, 0, 1000, true),",
+  "mutated": "ms::MkReal(\"ite.contour_interval\", 1, 0, 1000, true),",
+  "status": "killed",
+  "round": "key shortened"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/solar_site_settings_table.h",
+  "line": 36,
+  "original": "ms::MkReal(\"site.contour_interval\", 1, 0, 1000, true),",
+  "mutated": "ms::MkReal(\"site.contour_interval\", 2, 0, 1000, true),",
+  "status": "killed",
+  "round": "argument 1 changed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/solar_site_settings_table.h",
+  "line": 36,
+  "original": "ms::MkReal(\"site.contour_interval\", 1, 0, 1000, true),",
+  "mutated": "ms::MkReal(\"site.contour_interval\", 1, 1, 1000, true),",
+  "status": "killed",
+  "round": "argument 2 changed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/solar_site_settings_table.h",
+  "line": 36,
+  "original": "ms::MkReal(\"site.contour_interval\", 1, 0, 1000, true),",
+  "mutated": "ms::MkReal(\"site.contour_interval\", 1, 0, 1001, true),",
+  "status": "killed",
+  "round": "argument 3 changed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/solar_site_settings_table.h",
+  "line": 36,
+  "original": "ms::MkReal(\"site.contour_interval\", 1, 0, 1000, true),",
+  "mutated": "ms::MkReal(\"site.contour_interval\", 1, 0, 1000, false),",
+  "status": "killed",
+  "round": "argument 4 changed"
+ }
+]

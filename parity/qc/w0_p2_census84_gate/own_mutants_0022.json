@@ -1,0 +1,74 @@
+[
+ {
+  "file": "dino8-kernel/include/dino8/kernel/solar_site_settings_table.h",
+  "line": 27,
+  "original": "ms::MkChoice(\"light.show\", {\"both\", \"daylight\", \"artificial\"}, \"both\"),",
+  "mutated": "ms::MkChoice(\"light.showx\", {\"both\", \"daylight\", \"artificial\"}, \"both\"),",
+  "status": "killed",
+  "round": "key renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/solar_site_settings_table.h",
+  "line": 27,
+  "original": "ms::MkChoice(\"light.show\", {\"both\", \"daylight\", \"artificial\"}, \"both\"),",
+  "mutated": "ms::MkChoice(\"ight.show\", {\"both\", \"daylight\", \"artificial\"}, \"both\"),",
+  "status": "killed",
+  "round": "key shortened"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/solar_site_settings_table.h",
+  "line": 27,
+  "original": "ms::MkChoice(\"light.show\", {\"both\", \"daylight\", \"artificial\"}, \"both\"),",
+  "mutated": "ms::MkChoice(\"light.show\", {\"both\", \"daylight\"}, \"both\"),",
+  "status": "killed",
+  "round": "word dropped"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/solar_site_settings_table.h",
+  "line": 27,
+  "original": "ms::MkChoice(\"light.show\", {\"both\", \"daylight\", \"artificial\"}, \"both\"),",
+  "mutated": "ms::MkChoice(\"light.show\", {\"both\", \"daylight\", \"artificial\", \"zz\"}, \"both\"),",
+  "status": "killed",
+  "round": "word added"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/solar_site_settings_table.h",
+  "line": 27,
+  "original": "ms::MkChoice(\"light.show\", {\"both\", \"daylight\", \"artificial\"}, \"both\"),",
+  "mutated": "ms::MkChoice(\"light.show\", {\"both\", \"daylight\", \"artificial\", \"all\"}, \"both\"),",
+  "status": "killed",
+  "round": "neighbour word added: all"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/solar_site_settings_table.h",
+  "line": 27,
+  "original": "ms::MkChoice(\"light.show\", {\"both\", \"daylight\", \"artificial\"}, \"both\"),",
+  "mutated": "ms::MkChoice(\"light.show\", {\"both\", \"daylight\", \"artificial\", \"day\"}, \"both\"),",
+  "status": "killed",
+  "round": "neighbour word added: day"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/solar_site_settings_table.h",
+  "line": 27,
+  "original": "ms::MkChoice(\"light.show\", {\"both\", \"daylight\", \"artificial\"}, \"both\"),",
+  "mutated": "ms::MkChoice(\"light.show\", {\"both\", \"daylight\", \"artificial\", \"sun\"}, \"both\"),",
+  "status": "killed",
+  "round": "neighbour word added: sun"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/solar_site_settings_table.h",
+  "line": 27,
+  "original": "ms::MkChoice(\"light.show\", {\"both\", \"daylight\", \"artificial\"}, \"both\"),",
+  "mutated": "ms::MkChoice(\"light.show\", {\"bothx\", \"daylight\", \"artificial\"}, \"both\"),",
+  "status": "killed",
+  "round": "first word renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/solar_site_settings_table.h",
+  "line": 27,
+  "original": "ms::MkChoice(\"light.show\", {\"both\", \"daylight\", \"artificial\"}, \"both\"),",
+  "mutated": "ms::MkChoice(\"light.show\", {\"both\", \"daylight\", \"artificial\"}, \"daylight\"),",
+  "status": "killed",
+  "round": "default changed"
+ }
+]

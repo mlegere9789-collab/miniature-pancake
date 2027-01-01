@@ -1,0 +1,42 @@
+[
+ {
+  "file": "dino8-kernel/include/dino8/kernel/solar_site_settings_table.h",
+  "line": 43,
+  "original": "ms::MkWhole(\"sky.star_sun_altitude\", -12, -90, 0),",
+  "mutated": "ms::MkWhole(\"sky.star_sun_altitudex\", -12, -90, 0),",
+  "status": "killed",
+  "round": "key renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/solar_site_settings_table.h",
+  "line": 43,
+  "original": "ms::MkWhole(\"sky.star_sun_altitude\", -12, -90, 0),",
+  "mutated": "ms::MkWhole(\"ky.star_sun_altitude\", -12, -90, 0),",
+  "status": "killed",
+  "round": "key shortened"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/solar_site_settings_table.h",
+  "line": 43,
+  "original": "ms::MkWhole(\"sky.star_sun_altitude\", -12, -90, 0),",
+  "mutated": "ms::MkWhole(\"sky.star_sun_altitude\", -11, -90, 0),",
+  "status": "killed",
+  "round": "argument 1 changed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/solar_site_settings_table.h",
+  "line": 43,
+  "original": "ms::MkWhole(\"sky.star_sun_altitude\", -12, -90, 0),",
+  "mutated": "ms::MkWhole(\"sky.star_sun_altitude\", -12, -89, 0),",
+  "status": "killed",
+  "round": "argument 2 changed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/solar_site_settings_table.h",
+  "line": 43,
+  "original": "ms::MkWhole(\"sky.star_sun_altitude\", -12, -90, 0),",
+  "mutated": "ms::MkWhole(\"sky.star_sun_altitude\", -12, -90, 1),",
+  "status": "killed",
+  "round": "argument 3 changed"
+ }
+]
