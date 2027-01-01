@@ -183,6 +183,15 @@ def main():
         new = list(lines)
         new[n] = lines[n].replace("values_[sp->key] = canon;", mut)
         rounds.append((name, new, {rid: (n + 1, lines[n].strip(), new[n].strip()) for rid in all_rows}, H))
+    # Load splits a line at the first equals sign: a text value may hold equals signs (only the text rows offer such values)
+    ln_find = [n for n, l in enumerate(lines) if "t.find('=')" in l]
+    assert len(ln_find) == 1, ln_find
+    n = ln_find[0]
+    text_rows = [r["id"] for r in rows if "text of at most" in r["statement"]]
+    assert len(text_rows) == 3, text_rows
+    new = list(lines)
+    new[n] = lines[n].replace("t.find('=')", "t.rfind('=')")
+    rounds.append(("load splits at the last equals sign", new, {rid: (n + 1, lines[n].strip(), new[n].strip()) for rid in text_rows}, H))
     per_row = {r["id"]: [] for r in rows}
     ovl = os.path.join(scratch, "ovl")
     for name, new, meta, hdr in rounds:
