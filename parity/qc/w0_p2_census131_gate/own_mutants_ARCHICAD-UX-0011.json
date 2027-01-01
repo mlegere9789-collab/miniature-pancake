@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_limit_settings_censusonehundredthirtyone.h",
+"line": 84,
+"original": "ms::MkSwitch(\"tree.remember_state\", true),",
+"mutated": "ms::MkSwitch(\"tree.remember_state\", false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_limit_settings_censusonehundredthirtyone.h",
+"line": 84,
+"original": "ms::MkSwitch(\"tree.remember_state\", true),",
+"mutated": "ms::MkSwitch(\"tree.remember_statex\", true),",
+"status": "killed",
+"round": "key renamed"
+}
+]

@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_limit_settings_censusonehundredthirtyone.h",
+"line": 81,
+"original": "ms::MkSwitch(\"dialog.remember_geometry\", true),",
+"mutated": "ms::MkSwitch(\"dialog.remember_geometry\", false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_limit_settings_censusonehundredthirtyone.h",
+"line": 81,
+"original": "ms::MkSwitch(\"dialog.remember_geometry\", true),",
+"mutated": "ms::MkSwitch(\"dialog.remember_geometryx\", true),",
+"status": "killed",
+"round": "key renamed"
+}
+]

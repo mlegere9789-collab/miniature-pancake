@@ -1,0 +1,50 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_limit_settings_censusonehundredthirtyone.h",
+"line": 75,
+"original": "ms::MkWhole(\"content.native_percent\", 90, 1, 100),",
+"mutated": "ms::MkWhole(\"content.native_percent\", 91, 1, 100),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_limit_settings_censusonehundredthirtyone.h",
+"line": 75,
+"original": "ms::MkWhole(\"content.native_percent\", 90, 1, 100),",
+"mutated": "ms::MkWhole(\"content.native_percentx\", 90, 1, 100),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_limit_settings_censusonehundredthirtyone.h",
+"line": 75,
+"original": "ms::MkWhole(\"content.native_percent\", 90, 1, 100),",
+"mutated": "ms::MkWhole(\"content.native_percent\", 90, 2, 100),",
+"status": "killed",
+"round": "lower bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_limit_settings_censusonehundredthirtyone.h",
+"line": 75,
+"original": "ms::MkWhole(\"content.native_percent\", 90, 1, 100),",
+"mutated": "ms::MkWhole(\"content.native_percent\", 90, 0, 100),",
+"status": "killed",
+"round": "lower bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_limit_settings_censusonehundredthirtyone.h",
+"line": 75,
+"original": "ms::MkWhole(\"content.native_percent\", 90, 1, 100),",
+"mutated": "ms::MkWhole(\"content.native_percent\", 90, 1, 101),",
+"status": "killed",
+"round": "upper bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_limit_settings_censusonehundredthirtyone.h",
+"line": 75,
+"original": "ms::MkWhole(\"content.native_percent\", 90, 1, 100),",
+"mutated": "ms::MkWhole(\"content.native_percent\", 90, 1, 99),",
+"status": "killed",
+"round": "upper bound lowered"
+}
+]
