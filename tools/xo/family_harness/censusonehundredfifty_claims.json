@@ -1,0 +1,37 @@
+{
+ "file": "dino8-kernel/include/dino8/kernel/modeling_edit_commands.h",
+ "note": "Claimed code: the new header in full, every mutant the tool generates (--max-per-line 100, --max 6000, above the candidate count, nothing sampled out): lines 1-577 (whole-number parsing, name check, area, turn and scale helpers, the text dump, the command splitter and dispatcher, every command, undo and redo, the history answer). The commands that no row names (face_new, select, push_pull, layer_new, cursor_set) are relied on by every row's setup and are gated and tested in the same corpus. Gate runs at the branch tip with a seed different from the tuning runs.",
+ "tests_run": "all 21 tests of the family",
+ "groups": [
+  {
+   "gate": "parity/qc/w0_p2_census150_gate/model.json",
+   "file": "dino8-kernel/include/dino8/kernel/modeling_edit_commands.h",
+   "lines": "1-577",
+   "what": "the whole modelling edit command model",
+   "excluded": "nothing",
+   "rows": [
+    "D8-BLENDER-CENSUS-0513",
+    "D8-BLENDER-CENSUS-0514",
+    "D8-BLENDER-CENSUS-0515",
+    "D8-BLENDER-CENSUS-0516",
+    "D8-BLENDER-CENSUS-0528",
+    "D8-BLENDER-CENSUS-0529",
+    "D8-BLENDER-CENSUS-1852",
+    "D8-BLENDER-CENSUS-1857",
+    "D8-BLENDER-CENSUS-1859",
+    "D8-BLENDER-CENSUS-2339",
+    "D8-BLENDER-CENSUS-2371",
+    "D8-SKETCHUP-CENSUS-0654",
+    "D8-SKETCHUP-CENSUS-0659",
+    "D8-SKETCHUP-CENSUS-0106",
+    "D8-SKETCHUP-CENSUS-0116",
+    "D8-SKETCHUP-CENSUS-0120",
+    "D8-SKETCHUP-CENSUS-0056",
+    "D8-SKETCHUP-CENSUS-0055",
+    "D8-SKETCHUP-CENSUS-0599",
+    "D8-SKETCHUP-CENSUS-0531",
+    "D8-SKETCHUP-CENSUS-0316"
+   ]
+  }
+ ]
+}

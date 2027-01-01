@@ -1,0 +1,56 @@
+[
+ {
+  "file": "modeling_edit_commands.h",
+  "line": 75,
+  "kind": "equivalent",
+  "reason": "Abs is only called with the doubled area of a polygon (never 0: a face with no area is refused on creation and scaling, turning, moving and mirroring keep a nonzero area) and with a push-pull distance that is not 0; for a non-zero whole number a < 0, a <= 0 and a < 1 are the same test, and for 0 both branches give 0"
+ },
+ {
+  "file": "modeling_edit_commands.h",
+  "line": 208,
+  "kind": "equivalent",
+  "reason": "the word count must be odd (1 height + 2 per node): the mutated bounds 6 (below 7) and 18 (above 17) are even numbers, which the next test of the same condition refuses anyway, so no call changes its outcome"
+ },
+ {
+  "file": "modeling_edit_commands.h",
+  "line": 215,
+  "kind": "equivalent",
+  "reason": "the node list has an odd length 1 + 2k, and i runs over the odd numbers; i + 1 < n, i + 1 <= n and i + 0 < n are the same test for odd i and odd n (i never equals n - 1, which is even, and i = n would need i + 1 > n to be rejected by the loop head while i + 0 < n already rejects it), so the loop runs the same k times"
+ },
+ {
+  "file": "modeling_edit_commands.h",
+  "line": 217,
+  "kind": "equivalent",
+  "reason": "the lowest corner starts from one node of the outline and is then widened by a loop that visits every node including the first; the minimum over the whole list does not depend on which node the running values start from"
+ },
+ {
+  "file": "modeling_edit_commands.h",
+  "line": 253,
+  "kind": "equivalent",
+  "reason": "the axis index is assigned from the axis word before any use in the mirror command and is never read by any other command, so its initial value is dead"
+ },
+ {
+  "file": "modeling_edit_commands.h",
+  "line": 254,
+  "kind": "equivalent",
+  "reason": "the mirror centre is assigned from the parsed word before any use in the mirror command (a failed parse returns first) and is never read by any other command, so its initial value is dead"
+ },
+ {
+  "file": "modeling_edit_commands.h",
+  "line": 344,
+  "kind": "equivalent",
+  "reason": "the distance is overwritten in both branches (the remembered one or the parsed one) before any use, so its initial value is dead"
+ },
+ {
+  "file": "modeling_edit_commands.h",
+  "line": 374,
+  "kind": "equivalent",
+  "reason": "at this line the doubled area of the outline is never 0 (faces with no area are refused on creation and every edit keeps a nonzero area) and the distance is never 0 (refused earlier), so area > 0 and area >= 0, d > 0 and d >= 0 are the same test"
+ },
+ {
+  "file": "modeling_edit_commands.h",
+  "line": 376,
+  "kind": "equivalent",
+  "reason": "at this line the doubled area of the outline is never 0 and is a whole number, so area < 0, area <= 0 and area < 1 are the same test"
+ }
+]
