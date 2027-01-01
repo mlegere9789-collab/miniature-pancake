@@ -845,7 +845,7 @@ class Model:
         return "%d strokes smoothed" % changed
 
     def c_material_set(self, m):
-        o, l, f, sel = self.stroke_ctx()
+        o, l, f, sel = self.stroke_ctx(lockmat=False)
         if o["lock"][m]:
             R("material is locked")
         for s in sel:

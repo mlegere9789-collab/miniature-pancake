@@ -61,7 +61,8 @@ def row(rid, cmd, title, op, rest, gs, ex, flags, *extra):
 row("D8-BLENDER-CENSUS-2564", "obj_add", "Gpencil Add", "adds an object with no layers, named by the one argument (1 to 16 of A-Z a-z 0-9 _ -, not used by another object), at most 4 objects, and makes it the active object; it answers its number",
     "the reference application's placement, rotation and default layers of a new drawing object", [], "obj_add A", "",
     ([], "obj_add A;obj_add B;obj_add A;obj_add C;obj_add D;obj_add E;obj_select 2;obj_add z-9_"),
-    ([], "obj_add 0123456789abcdef;obj_add 0123456789abcdefg;obj_add a_b-C;obj_add a.b;obj_add ;obj_add a b;obj_add a+b"))
+    ([], "obj_add 0123456789abcdef;obj_add 0123456789abcdefg;obj_add a_b-C;obj_add a.b;obj_add ;obj_add a b;obj_add a+b"),
+    ([], "obj_add AZaz09_-;obj_add 0;obj_add Z;obj_add z;obj_add 9"))
 row("D8-BLENDER-CENSUS-2565", "mod_add", "Gpencil Modifier Add", "adds a modifier at the end of the active object's stack (at most 6): offset with three whole numbers or scale with one percentage 1 to 1000, named by its type with .001 style suffixes to stay unique; it answers its place",
     "the reference application's modifier types, their properties and evaluation", OBJ, "mod_add offset 1 -2 3", "O",
     (OBJ, "mod_add offset 1 -2 3;mod_add scale 150;mod_add offset 0 0 0;mod_add scale 1;mod_add scale 1000;mod_add scale 0;mod_add scale 1001;mod_add offset 99999 -99999 5;mod_add offset 100000 0 0;mod_add offset -100000 0 0;mod_add twist 1;mod_add offset 1 2;mod_add scale;mod_add;mod_add scale 2 3;mod_add offset 1 2 3 4;mod_add Offset 1 2 3;mod_add offset 1 2 x"),
@@ -84,7 +85,8 @@ row("D8-BLENDER-CENSUS-2566", "mod_apply", "Gpencil Modifier Apply", "applies mo
     "the reference application's evaluation of modifiers, its per-layer and per-frame options and its apply flags", ST + ["mod_add offset 10 -10 1000", "mod_add scale 150", "mod_add scale 33"], "mod_apply 1", "O",
     (ST + ["mod_add offset 10 -10 1000", "mod_add scale 150", "mod_add scale 33"], "mod_apply 2;mod_apply 1;mod_apply 1;mod_apply 1;mod_apply 1"),
     (ST + ["stroke_new 0 20000 -20000 0", "mod_add scale 1000", "mod_add offset 79999 0 0", "mod_add offset 1 0 0"], "mod_apply 1;mod_apply 2;mod_apply 3;mod_apply 4;mod_remove 1;mod_apply 1;mod_apply 1"),
-    (ML + ["mod_add scale 200", "hide"], "mod_apply 1"))
+    (ML + ["mod_add scale 200", "hide"], "mod_apply 1"),
+    (ST + ["stroke_new 3 -10 -20 -30 10 20 30", "mod_add scale 50", "mod_add scale 100", "mod_add scale 1"], "mod_apply 1;mod_apply 1;mod_apply 1"))
 row("D8-BLENDER-CENSUS-2467", "layer_add", "Layer Add", "adds a layer with the given name (1 to 16 of A-Z a-z 0-9 _ -, unused in the object, at most 8 layers) directly above the active layer and makes it active; it answers its number",
     "the reference application's layer defaults (opacity, blend, tint) and its viewport behaviour", OBJ, "layer_add L1", "O",
     (OBJ, "layer_add L1;layer_add L2;layer_active 1;layer_add L3;layer_add L1;layer_add L4;layer_add L5;layer_add L6;layer_add L7;layer_add L8;layer_add L9;layer_add L3"),
@@ -206,14 +208,16 @@ row("D8-BLENDER-CENSUS-2488", "move_to_layer", "Move To Layer", "moves the selec
 row("D8-BLENDER-CENSUS-2521", "snap_to_grid", "Snap To Grid", "moves every coordinate of the selected strokes to the nearest multiple of g (1 to 1000), a tie going up, refused when a result leaves 99999",
     "the reference application's grid size, units and its snap of the cursor", ALL, "snap_to_grid 10", "OYHLFSM",
     (ALL, "snap_to_grid 10;snap_to_grid 10;snap_to_grid 7;snap_to_grid 1;snap_to_grid 1000;snap_to_grid 1001;snap_to_grid 0"),
-    (ST + ["stroke_new 3 99995 -99995 4", "material_select 3"], "snap_to_grid 10;snap_to_grid 5;snap_to_grid 2"))
+    (ST + ["stroke_new 3 99995 -99995 4", "material_select 3"], "snap_to_grid 10;snap_to_grid 5;snap_to_grid 2"),
+    (ST + ["stroke_new 3 -15 15 25 -5 5 -25 -35 -45 -1 14 15 16", "material_select 3"], "snap_to_grid 10;snap_to_grid 10;undo;snap_to_grid 30;snap_to_grid 4"))
 row("D8-BLENDER-CENSUS-2520", "snap_to_cursor", "Snap To Cursor", "moves every point of the selected strokes onto the cursor",
     "the reference application's offset option and its handling of the cursor location", M0 + ["cursor_set 7 -8 9"], "snap_to_cursor", "OYHLFSM",
     (ALL + ["cursor_set -1 2 -3"], "snap_to_cursor;select_all invert;select_all select;snap_to_cursor"))
 row("D8-BLENDER-CENSUS-2519", "snap_cursor_to_selected", "Snap Cursor To Selected", "sets the cursor to the mean of all points of the selected strokes, each coordinate rounded down; it is an undo step",
     "the reference application's pivot choice (median, bounding box) and selection of points", M2, "snap_cursor_to_selected", "OYHLFS",
     (M2, "snap_cursor_to_selected;snap_cursor_to_selected"), (ALL, "snap_cursor_to_selected;undo;redo"), (M0, "snap_cursor_to_selected"),
-    (M2 + ["material_lock_all"], "snap_cursor_to_selected"))
+    (M2 + ["material_lock_all"], "snap_cursor_to_selected"),
+    (ST + ["stroke_new 3 -2 -2 -2 -4 -4 -4", "material_select 3"], "snap_cursor_to_selected"))
 row("D8-BLENDER-CENSUS-2523", "stroke_arrange", "Stroke Arrange", "moves the selected strokes of the current frame to the top or bottom of the stack or one step up or down (order of the others kept), refused when the order would not change",
     "the reference application's draw order and its effect on fills", M1, "stroke_arrange top", "OYHLFS",
     (M1, "stroke_arrange top;stroke_arrange top;stroke_arrange bottom;stroke_arrange up;stroke_arrange up;stroke_arrange up;stroke_arrange up;stroke_arrange down;stroke_arrange sideways"),
@@ -232,13 +236,15 @@ row("D8-BLENDER-CENSUS-2544", "stroke_subdivide", "Stroke Subdivide", "inserts n
     (M1, "stroke_subdivide 1;stroke_subdivide 3;stroke_subdivide 4;stroke_subdivide 1"),
     (ALL, "stroke_subdivide 1"),
     (M0, "stroke_cyclical_set close;stroke_subdivide 1;stroke_subdivide 2"),
-    (ST + ["stroke_new 3 0 0 0", "material_select 3"], "stroke_subdivide 1"))
+    (ST + ["stroke_new 3 0 0 0", "material_select 3"], "stroke_subdivide 1"),
+    (ST + ["stroke_new 3 0 0 0 -4 -8 -12", "material_select 3"], "stroke_subdivide 1;stroke_subdivide 1;undo;stroke_subdivide 3"))
 row("D8-BLENDER-CENSUS-2542", "stroke_smooth", "Stroke Smooth", "replaces each interior point (every point of a cyclic stroke) of the selected strokes by the rounded down weighted mean (previous + 2 * point + next) / 4, refused when nothing changes; it answers how many strokes changed",
     "the reference application's smoothing factor, repeats and options for thickness and pressure", ALL, "stroke_smooth", "OYHLFSM",
     (ALL, "stroke_smooth;stroke_smooth;stroke_smooth"),
     (ST + ["stroke_new 3 0 0 0 100 100 100 0 0 0 -100 -100 -100", "material_select 3", "stroke_cyclical_set close"], "stroke_smooth;stroke_smooth"),
     (M1, "stroke_smooth"),
-    (ST + ["stroke_new 3 0 0 0 4 4 4 8 8 8", "material_select 3"], "stroke_smooth"))
+    (ST + ["stroke_new 3 0 0 0 4 4 4 8 8 8", "material_select 3"], "stroke_smooth"),
+    (ST + ["stroke_new 3 -4 -4 -4 -8 -4 -4 -4 -4 -4", "material_select 3"], "stroke_smooth;stroke_smooth"))
 row("D8-BLENDER-CENSUS-2485", "material_set", "Material Set", "sets the material slot of the selected strokes (0 to 7), refused when the target slot or a selected stroke's slot is locked",
     "the reference application's material assignment from its slots and palettes", M0, "material_set 3", "OYHLFSM",
     (M0, "material_set 3;material_set 7;material_set 0;material_set 8;material_set 1"),
@@ -281,6 +287,85 @@ row("D8-BLENDER-CENSUS-2554", "vertex_group_assign", "Vertex Group Assign", "set
 row("D8-BLENDER-CENSUS-2556", "vertex_group_invert", "Vertex Group Invert", "replaces the weight w of the selected strokes by 1000 minus w",
     "the reference application's named groups, per point weights and subset options", M0 + ["vertex_group_assign 250"], "vertex_group_invert", "OYHLFSM",
     (M0 + ["vertex_group_assign 250"], "vertex_group_invert;vertex_group_invert;vertex_group_assign 0;vertex_group_invert;vertex_group_assign 1000;vertex_group_invert"))
+
+
+# ------------------------------------------------------------------------------------------------------------------------------ second round of scripts
+# aimed at limits, exact-division cases, negative rounding, the second of two masks, locks that differ between two layers, and every field of the frame comparison
+FIVE = ST + ["stroke_new 3 5 5 5 6 6 6", "frame_duplicate active", "frame_goto 4", "material_select 3"]
+STRK16 = "stroke_new 0 %s" % pts(16)
+STRK17 = "stroke_new 0 %s" % pts(17)
+LAYS = lambda n: OBJ + ["layer_add Q%d" % i for i in range(n)]
+EXTRA2 = {
+    "obj_add": [([], "obj_add A;obj_add B;obj_select 2;obj_select 1;obj_select 3;obj_select 5;obj_select 0;obj_select 4;obj_select 2;obj_select 1")],
+    "blank_frame_add": [
+        (FRM, "stroke_new 7 1 2 3;stroke_new 8 1 2 3;stroke_new -1 1 2 3;stroke_new 0 99999 -99999 99999;stroke_new 0 100000 0 0;stroke_new 0 0 -100000 0;stroke_new 0 0 0 100000;stroke_new 0;stroke_new 0 1;stroke_new 0 1 2;stroke_new 0 1 2 3 4;stroke_new 0 1 2 3 4 5 6 7"),
+        (FRM, ";".join([STRK16] + ["stroke_new 1 1 1 1"] * 7 + ["stroke_new 1 1 1 1", STRK17])),
+        (FRM + ["material_lock_all"], "stroke_new 0 1 2 3;stroke_new 7 1 2 3"),
+        (LAY + ["hide"], "stroke_new 0 1 2 3"), (LAY + ["layer_lock_all lock"], "stroke_new 0 1 2 3"), (LAY, "stroke_new 0 1 2 3"), (OBJ, "stroke_new 0 1 2 3"), ([], "stroke_new 0 1 2 3")],
+    "layer_remove": [(LAYS3, "layer_active 1;layer_remove 1;layer_remove 1;layer_remove 1"), (LAYS3, "layer_active 2;layer_remove 2;layer_remove 2;layer_remove 1")],
+    "layer_isolate": [(LAYS3, "layer_active 2;hide;layer_isolate 1;layer_isolate 1;layer_isolate 3"),
+                      (LAYS3, "layer_active 1;hide;layer_isolate 2;reveal;layer_active 3;hide;layer_isolate 2;layer_isolate 2"),
+                      (LAYS3, "layer_active 3;hide;layer_active 2;hide;layer_isolate 1;layer_isolate 1;layer_isolate 2")],
+    "layer_merge": [
+        (ML + ["layer_lock_all lock", "layer_add L3"], "layer_merge 3"),
+        (ML + ["layer_lock_all lock", "layer_active 1", "layer_add X"], "layer_merge 2;layer_merge 3"),
+        (ML + ["stroke_new 3 1 1 1", "stroke_new 3 1 1 2", "stroke_new 3 1 1 3"], "layer_merge 2"),
+        (LAY + sum([["frame_goto %d" % f, "blank_frame_add"] for f in (1, 2, 4, 5, 6, 7, 3)], []) + ["layer_add L2", "frame_goto 9", "blank_frame_add"], "layer_merge 2"),
+        (LAY + sum([["frame_goto %d" % f, "blank_frame_add"] for f in (1, 2, 4, 5, 6, 7, 3)], []) + ["layer_add L2", "frame_goto 9", "blank_frame_add", "frame_goto 10", "blank_frame_add"], "layer_merge 2"),
+        (LAY + ["frame_goto 3", "blank_frame_add", "frame_goto 7", "blank_frame_add", "layer_add L2", "frame_goto 1", "blank_frame_add", "frame_goto 5", "blank_frame_add", "frame_goto 9", "blank_frame_add", "frame_goto 3", "blank_frame_add"], "layer_merge 2"),
+        (ML + ["layer_add L3", "blank_frame_add", "layer_add L4", "blank_frame_add"], "layer_merge 3;layer_merge 2;layer_merge 2;layer_merge 1"),
+        (ML + ["layer_add L3", "blank_frame_add", "layer_active 1"], "layer_merge 3;layer_merge 2")],
+    "layer_mask_remove": [(LAYS3 + ["layer_mask_add 1 2", "layer_mask_add 1 3"], "layer_mask_remove 1 3;layer_mask_remove 1 2;layer_mask_remove 1 3")],
+    "frame_duplicate": [(ST + ["frame_goto 9998", "blank_frame_add"], "frame_duplicate active;frame_goto 9999;frame_duplicate active;frame_duplicate all")],
+    "frame_clean_duplicate": [(FIVE + [m, "frame_goto 3"], "frame_clean_duplicate") for m in ("stroke_flip", "stroke_cyclical_set close", "material_set 4", "vertex_color_set 1 2 3", "vertex_group_assign 5", "delete", "mirror x origin", "snap_to_cursor")],
+    "snap_to_grid": [(ST + ["stroke_new 3 99998 -99998 99999", "material_select 3"], "snap_to_grid 3;snap_to_grid 7"), (ST + ["stroke_new 3 99999 0 0", "material_select 3"], "snap_to_grid 7;snap_to_grid 3"),
+                     (ST + ["stroke_new 3 -99998 0 0", "material_select 3"], "snap_to_grid 3;snap_to_grid 7"), (ST + ["stroke_new 3 0 -99999 0", "material_select 3"], "snap_to_grid 7"), (ST + ["stroke_new 3 0 0 99999", "material_select 3"], "snap_to_grid 7"),
+                     (ST + ["stroke_new 3 0 0 0 -7 -8 -9", "material_select 3"], "snap_to_grid 2;snap_to_grid 6")],
+    "mirror": [(ALL + ["cursor_set 3 -4 5"], "mirror x origin;mirror y origin;mirror z origin"),
+               (ST + ["stroke_new 3 1 2 3", "material_select 3", "cursor_set 50000 50000 50000"], "mirror x cursor;mirror y cursor;mirror z cursor"),
+               (ST + ["stroke_new 3 0 0 0", "material_select 3", "cursor_set 50000 -50000 50000"], "mirror x cursor;mirror y cursor;mirror z cursor"),
+               (ST + ["stroke_new 3 -1 -1 -1", "material_select 3", "cursor_set -50000 -50000 -50000"], "mirror x cursor;mirror y cursor;mirror z cursor"),
+               (ST + ["stroke_new 3 0 0 0", "material_select 3", "cursor_set -50000 0 0"], "mirror x cursor")],
+    "duplicate_move": [(ST + ["stroke_new 3 0 99990 0", "material_select 3"], "duplicate_move 0 10 0;duplicate_move 0 9 0"), (ST + ["stroke_new 3 0 0 99990", "material_select 3"], "duplicate_move 0 0 10;duplicate_move 0 0 9"),
+                       (ST + ["stroke_new 3 -99990 0 0", "material_select 3"], "duplicate_move -10 0 0;duplicate_move -9 0 0"), (ST + ["stroke_new 3 0 -99990 0", "material_select 3"], "duplicate_move 0 -10 0;duplicate_move 0 -9 0"),
+                       (ST + ["stroke_new 3 0 0 -99990", "material_select 3"], "duplicate_move 0 0 -10;duplicate_move 0 0 -9")],
+    "stroke_join": [(M0 + ["stroke_cyclical_set close"], "stroke_join")],
+    "move_to_layer": [(ST + ["layer_add L2"] + sum([["frame_goto %d" % f, "blank_frame_add"] for f in range(10, 18)], []) + ["frame_goto 3", "layer_active 1", "select_all select"], "move_to_layer 2"),
+                      (ST + ["layer_add L2"] + sum([["frame_goto %d" % f, "blank_frame_add"] for f in range(10, 17)], []) + ["frame_goto 3", "layer_active 1", "select_all select"], "move_to_layer 2"),
+                      (ML + ["stroke_new 3 0 0 1", "stroke_new 3 0 0 2", "stroke_new 3 0 0 3", "layer_active 1", "select_all select"], "move_to_layer 2")],
+    "stroke_subdivide": [(M2, "stroke_subdivide 4;undo;stroke_subdivide 1"), (M2 + ["stroke_cyclical_set close"], "stroke_subdivide 3;stroke_subdivide 4"),
+                         (ST + ["stroke_new 3 0 0 0 10 0 0 10 10 0", "material_select 3", "stroke_cyclical_set close", "stroke_merge_by_distance 10"], "stroke_subdivide 1;stroke_smooth")],
+    "stroke_smooth": [(ST + ["stroke_new 3 0 0 0 8 0 0 0 8 0", "material_select 3"], "stroke_smooth;stroke_cyclical_set close;stroke_smooth"),
+                      (ST + ["stroke_new 3 0 0 0 10 0 0 10 10 0", "material_select 3", "stroke_cyclical_set close", "stroke_merge_by_distance 10"], "stroke_smooth")],
+    "stroke_merge_by_distance": [(ST + ["stroke_new 3 0 0 0 0 0 5 0 0 9 -10 -10 -10 -13 -14 -10 -13 -14 -10", "material_select 3"], "stroke_merge_by_distance 4;stroke_merge_by_distance 5"),
+                                 (ST + ["stroke_new 3 10 10 10 13 14 10 10 10 10 -3 -4 -5 -6 -8 -5", "material_select 3"], "stroke_merge_by_distance 4;stroke_merge_by_distance 5;stroke_merge_by_distance 0")],
+    "stroke_arrange": [(M1 + ["material_lock_all"], "stroke_arrange top")],
+    "material_lock_unused": [(OBJ, "material_lock_unused;material_lock_all;material_unlock_all")],
+    "material_unlock_all": [(OBJ, "material_lock_unused;material_unlock_all;material_unlock_all")],
+    "material_isolate": [(ALL, "material_hide 1;material_hide 2;material_hide 3;material_hide 4;material_hide 5;material_hide 6;material_isolate 0;material_isolate 0"),
+                         (ALL, "material_hide 1;material_hide 2;material_hide 3;material_hide 4;material_hide 5;material_hide 6;material_isolate 7;material_isolate 7")],
+    "mod_apply": [(ST + ["mod_add scale 100", "mod_add scale 100", "stroke_new 3 20000 -20000 19999"], "mod_apply 1;mod_apply 1")],
+}
+ESSENTIAL_INDEX = ("i", 1)
+
+
+def sweep_cases(r):
+    """one script for every value of every 1-based index argument, from 1 up to its upper limit, in the good state of the row"""
+    spec = O.CMDS[r["cmd"]][0]
+    words = r["ex"].split(" ")
+    out = []
+    if spec is None:
+        return out
+    for k, kind in enumerate(spec):
+        if kind[0] == "i" and kind[1] == 1:
+            for v in range(1, kind[2] + 1):
+                w = list(words)
+                w[k + 1] = str(v)
+                line = " ".join(w)
+                if line != r["ex"]:
+                    out.append((r["gs"], line))
+    return out
+
 
 FLAGMSG = {"O": "no active object", "Y": "no active layer", "H": "layer is hidden", "L": "layer is locked", "F": "no frame here", "S": "nothing selected", "M": "material is locked"}
 GUARD = {"O": ([], None), "Y": (OBJ, None), "H": (LAY + ["hide"], None), "L": (LAY + ["layer_lock_all lock"], None), "F": (LAY, None), "S": (ST, None),
@@ -424,9 +509,12 @@ def build_row(r):
     cases = []
     names = []
     # accepted and semantic-refusal scripts
-    for setup, calls in r["extra"]:
+    for setup, calls in r["extra"] + [(a_, S(b_)) for a_, b_ in EXTRA2.get(cn, [])]:
         cases.append(case(setup, calls))
         names.append("scripted")
+    for setup, line in sweep_cases(r):
+        cases.append(case(setup, [line]))
+        names.append("sweep")
     # the example call in the good state, and its undo and redo
     cases.append(case(r["gs"], [r["ex"], "undo", "redo", "undo", "undo", "redo", "redo", "redo"]))
     names.append("example")
@@ -517,7 +605,7 @@ def load_edits(t, numeric, words):
         for mt in re.finditer(r"-?[0-9]+", t):
             v = mt.group(0)
             n = int(v)
-            for rep in ("-0", "00", "0" + v.lstrip("-"), "+" + v.lstrip("-"), v + ".0", "", "-", "1234567890", "123456789", "-123456789", str(n + 1), str(n - 1), "x", "99999", "100000", "-99999", "-100000", "255", "256", "1000", "1001", "9999", "10000", "8", "9", "2", "-1"):
+            for rep in ("-0", "00", "0" + v.lstrip("-"), "+" + v.lstrip("-"), v + ".0", "", "-", "1234567890", "123456789", "-123456789", str(n + 1), str(n - 1), "x", "99999", "100000", "-99999", "-100000", "255", "256", "1000", "1001", "9999", "10000", "8", "9", "2", "-1", "0", "1", "3", "7"):
                 if rep != v:
                     ed.append((mt.start(), len(v), rep))
     if words:
@@ -535,11 +623,91 @@ def load_edits(t, numeric, words):
     return res
 
 
+def explicit_edits(t):
+    """edits aimed at the limits and name rules of the loader: names of 48 and 49 characters, repeated names, one entry past every limit, a 17th point"""
+    ed = []
+    lo = line_offsets(t)
+    lines = [(o, t[o:o + L - 1]) for o, L in lo]
+    names = {"object": [], "modifier": [], "layer": [], "mask": []}
+    spots = []   # (kind, start, length of the name text)
+    for o, ln in lines:
+        w = ln.split(" ")
+        if w[0] == "object":
+            st = o + ln.index("name=") + 5
+            spots.append(("object", st, len(w[2]) - 5))
+        elif w[0] == "modifier":
+            st = o + len(w[0]) + 1 + len(w[1]) + 1
+            spots.append(("modifier", st, len(w[2])))
+        elif w[0] == "layer":
+            st = o + ln.index("name=") + 5
+            spots.append(("layer", st, len(w[2]) - 5))
+            mk = ln[ln.index("masks=") + 6:]
+            if mk != "-":
+                base = o + ln.index("masks=") + 6
+                pos = 0
+                for part in mk.split(","):
+                    spots.append(("mask", base + pos, len(part)))
+                    pos += len(part) + 1
+    for kind, st, ln in spots:
+        names[kind].append(t[st:st + ln])
+        for rep in ("a" * 48, "a" * 49, "Z" * 48, "AZaz09_-.", "a b"[:1] + "+", "z" * 47):
+            ed.append((st, ln, rep))
+        for other in names[kind][:-1][:3] + names[kind][:1]:
+            ed.append((st, ln, other))
+    for kind in ("object", "modifier", "layer"):
+        allnames = names[kind]
+        for kind2, st, ln in spots:
+            if kind2 == kind:
+                for other in allnames[:4]:
+                    ed.append((st, ln, other))
+    for o, ln in lines:
+        w = ln.split(" ")
+        end = o + len(ln)
+        if w[0] in ("object", "modifier", "layer", "frame", "stroke", "now", "sketch"):
+            ed.append((end - len(w[-1]) - 1, len(w[-1]) + 1, ""))
+            ed.append((end, 0, " x"))
+            if len(w) > 2:
+                ed.append((o + len(w[0]) + 1, len(w[1]) + 1, ""))
+        if w[0] == "stroke":
+            ed.append((o + ln.index(" cyc="), 0, ";1,1,1"))
+            ed.append((o + ln.index(" cyc="), 0, ";1,1"))
+            ed.append((o + ln.index(" cyc="), 0, ";1,1,1,1"))
+            ed.append((o + ln.index("pts=") + 4, 0, "1,1,1;"))
+    def after(prefix_word, index, text):
+        last = None
+        for o, ln in lines:
+            if ln.startswith(prefix_word):
+                last = (o, ln)
+        if last is not None:
+            ed.append((last[0] + len(last[1]) + 1, 0, text))
+    after("object ", 0, "object 99 name=E layer=0 hide=00000000 lock=00000000\n")
+    after("object ", 0, "object 5 name=E layer=0 hide=00000000 lock=00000000\n")
+    after("modifier ", 0, "modifier 7 zz scale 5\n")
+    after("modifier ", 0, "modifier 3 zz scale 5\n")
+    after("layer ", 0, "layer 9 name=ZZ hide=0 lock=0 masks=-\n")
+    after("layer ", 0, "layer 4 name=ZZ hide=0 lock=0 masks=-\n")
+    after("frame ", 0, "frame 9\n")
+    after("frame ", 0, "frame 10000\n")
+    after("stroke ", 0, "stroke 0 pts=1,1,1 cyc=0 col=0,0,0 wgt=0 sel=0\n")
+    for o, ln in lines:
+        if ln.startswith("layer "):
+            mk = ln[ln.index("masks=") + 6:]
+            ed.append((o + ln.index("masks=") + 6, len(mk), ",".join("m%d" % i for i in range(8))))
+            ed.append((o + ln.index("masks=") + 6, len(mk), ",".join("m%d" % i for i in range(7))))
+            ed.append((o + ln.index("masks=") + 6, len(mk), "a,a"))
+            ed.append((o + ln.index("masks=") + 6, len(mk), "a,"))
+            ed.append((o + ln.index("masks=") + 6, len(mk), ",a"))
+            ed.append((o + ln.index("masks=") + 6, len(mk), "-,a"))
+            ed.append((o + ln.index("masks=") + 6, len(mk), "a" * 48))
+            ed.append((o + ln.index("masks=") + 6, len(mk), "a" * 49))
+    return ed
+
+
 def build_load_corpus():
     bases = [text_of(RICH), text_of(FULL)]
     edits = []
     for bi, t in enumerate(bases):
-        for off, ln, rep in load_edits(t, bi == 0, bi == 0):
+        for off, ln, rep in load_edits(t, bi == 0, bi == 0) + explicit_edits(t):
             new = t[:off] + rep + t[off + ln:]
             ok, msg, st, fr = O.load_text(new)
             d = -1
@@ -548,6 +716,14 @@ def build_load_corpus():
                 m.load(new)
                 d = tix(m.dump())
             edits.append((bi, off, ln, rep, ok, msg, d))
+    uniq_e, seen = [], set()
+    for e in edits:
+        k = (e[0], e[1], e[2], e[3])
+        if k not in seen:
+            seen.add(k)
+            uniq_e.append(e)
+    edits = uniq_e
+    open(os.path.join(HERE, "censusonehundredseven_load_edits.txt"), "w").write("%d\n" % len(edits))
     return bases, edits
 
 
@@ -659,6 +835,8 @@ def main():
     open(os.path.join(ROOT, "dino8-kernel", "tests", "extra", "data", "fam_censusonehundredseven_data.h"), "w", newline="\n").write("\n".join(hd))
     # ---- tests file
     tc = ["// GENERATED by tools/xo/family_harness/gen_censusonehundredseven.py - do not edit; regenerate with the script.",
+          "// The standard library index checks are switched on for this file, so an out-of-range index in the code under test aborts the test.",
+          "#ifndef _GLIBCXX_ASSERTIONS", "#define _GLIBCXX_ASSERTIONS 1", "#endif",
           "// One registered test per Register row; each replays only its own row's scripted calls from data/fam_censusonehundredseven_data.h through fam_censusonehundredseven_support.h.",
           '#include "data/fam_censusonehundredseven_data.h"', '#include "fam_censusonehundredseven_support.h"', '#include "test_registry.h"', ""]
     for r in ROWS:

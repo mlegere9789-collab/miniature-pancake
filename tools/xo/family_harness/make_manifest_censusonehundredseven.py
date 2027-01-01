@@ -70,9 +70,9 @@ for r in rows:
     rs = sum(gate_data[x]["survived"] for x in rg)
     rr = rk / float(rk + rs)
     rfiles = sorted({f for x in rg for f in gate_data[x].get("files", [])})
-    manifest["rows"].append({"id": r["id"], "tests": [r["test"]], "clauses": r["clauses"], "gate_files": rg,
+    manifest["rows"].append({"id": r["id"], "tests": [r["test"], "extra::FamCensusOneHundredSevenLoadCorpus"], "clauses": r["clauses"], "gate_files": rg,
                              "own_mutants": own.get(r["id"], (0, 0))[0], "own_killed": own.get(r["id"], (0, 0))[1], "split_rows": [r["split_id"]]})
-    lines.append(json.dumps({"row": r["id"], "tests": [r["test"]], "files": rfiles, "gate_files": rg,
+    lines.append(json.dumps({"row": r["id"], "tests": [r["test"], "extra::FamCensusOneHundredSevenLoadCorpus"], "files": rfiles, "gate_files": rg,
                              "gate_kill_rate": round(rr, 4), "gate_mutants": rv, "gate_group": "census107_family", "gate_scope": a.scope,
                              "survivors_justified": a.justify, "own_mutants": own.get(r["id"], (0, 0))[0], "own_killed": own.get(r["id"], (0, 0))[1]}, sort_keys=False))
 json.dump(manifest, open(os.path.join(ROOT, "tools", "xo", "batch_census107.json"), "w"), indent=1)

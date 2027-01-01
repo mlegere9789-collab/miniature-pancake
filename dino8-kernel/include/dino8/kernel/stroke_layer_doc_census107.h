@@ -369,7 +369,6 @@ class Document {
       if (sp == std::string::npos) break;
       from = sp + 1;
     }
-    if (o.size() == 1 && o[0].empty()) o.clear();
     for (const std::string& x : o)
       if (x.empty()) return {};
     return o;
@@ -431,35 +430,30 @@ class Document {
   static void Range(char k, long long& lo, long long& hi) {
     lo = 0;
     hi = 0;
-    switch (k) {
-      case 'a': lo = 1; hi = 4; break;
-      case 'c': lo = -kLimit; hi = kLimit; break;
-      case 'f': lo = 0; hi = kMaxFrameNumber; break;
-      case 'l': lo = 1; hi = 8; break;
-      case 'p': lo = 1; hi = 16; break;
-      case 'g': lo = 1; hi = 1000; break;
-      case 'd': lo = 0; hi = 1000; break;
-      case 's': lo = 1; hi = 8; break;
-      case 'u': lo = 1; hi = 4; break;
-      case 'm': lo = 0; hi = 7; break;
-      case 'r': lo = 0; hi = 255; break;
-      case 'w': lo = 0; hi = 1000; break;
-      case 'q': lo = 1; hi = 6; break;
-      default: break;
-    }
+    if (k == 'a') { lo = 1; hi = 4; }
+    if (k == 'c') { lo = -kLimit; hi = kLimit; }
+    if (k == 'f') { lo = 0; hi = kMaxFrameNumber; }
+    if (k == 'l') { lo = 1; hi = 8; }
+    if (k == 'p') { lo = 1; hi = 16; }
+    if (k == 'g') { lo = 1; hi = 1000; }
+    if (k == 'd') { lo = 0; hi = 1000; }
+    if (k == 's') { lo = 1; hi = 8; }
+    if (k == 'u') { lo = 1; hi = 4; }
+    if (k == 'm') { lo = 0; hi = 7; }
+    if (k == 'r') { lo = 0; hi = 255; }
+    if (k == 'w') { lo = 0; hi = 1000; }
+    if (k == 'q') { lo = 1; hi = 6; }
   }
   static const char* Words4(char k) {   // the word list of a word kind letter, '|' separated
-    switch (k) {
-      case 'D': return "up|down";
-      case 'K': return "lock|unlock";
-      case 'M': return "active|all";
-      case 'S': return "select|deselect|invert|toggle";
-      case 'X': return "x|y|z";
-      case 'P': return "origin|cursor";
-      case 'C': return "open|close|toggle";
-      case 'A': return "top|bottom|up|down";
-      default: return "";
-    }
+    if (k == 'D') return "up|down";
+    if (k == 'K') return "lock|unlock";
+    if (k == 'M') return "active|all";
+    if (k == 'S') return "select|deselect|invert|toggle";
+    if (k == 'X') return "x|y|z";
+    if (k == 'P') return "origin|cursor";
+    if (k == 'C') return "open|close|toggle";
+    if (k == 'A') return "top|bottom|up|down";
+    return "";
   }
   static bool InList(const std::string& w, const char* list) {
     const std::string l(list);
@@ -545,9 +539,11 @@ class Document {
     return l;
   }
   Frame& FrameHere(Layer& l) {
+    Frame* hit = nullptr;
     for (Frame& f : l.frames)
-      if (f.f == frame_) return f;
-    Refuse("no frame here");
+      if (f.f == frame_) hit = &f;
+    if (hit == nullptr) Refuse("no frame here");
+    return *hit;
   }
   static void NeedLayer(const Object& o, long long i) {
     if (i > static_cast<long long>(o.layers.size())) Refuse("no such layer");
@@ -727,14 +723,16 @@ class Document {
   std::string LayerIsolate(long long i) {
     Object& o = Obj();
     NeedLayer(o, i);
+    long long k = 0;
     bool others = true;
-    for (size_t k = 0; k < o.layers.size(); ++k)
-      if (k + 1 != static_cast<size_t>(i) && !o.layers[k].hide) others = false;
+    for (const Layer& l : o.layers)
+      if (++k != i && !l.hide) others = false;
     if (others && !o.layers[static_cast<size_t>(i - 1)].hide) {
       for (Layer& l : o.layers) l.hide = 0;
       return "layers shown";
     }
-    for (size_t k = 0; k < o.layers.size(); ++k) o.layers[k].hide = (k + 1 == static_cast<size_t>(i)) ? 0 : 1;
+    k = 0;
+    for (Layer& l : o.layers) l.hide = (++k == i) ? 0 : 1;
     return "layer " + Num(i) + " isolated";
   }
   std::string LayerLockAll(const std::string& what) {
@@ -773,7 +771,6 @@ class Document {
       if (hit != nullptr) {
         if (hit->strokes.size() + f.strokes.size() > kMaxStrokes) Refuse("at most 8 strokes");
       } else {
-        if (f.strokes.size() > kMaxStrokes) Refuse("at most 8 strokes");
         if (++frames > kMaxFrames) Refuse("at most 8 frames");
       }
     }
@@ -849,12 +846,8 @@ class Document {
   std::string FrameDelete() {
     Object& o = Obj();
     Layer& l = EditLayer(o);
-    FrameHere(l);
-    for (size_t k = 0; k < l.frames.size(); ++k)
-      if (l.frames[k].f == frame_) {
-        l.frames.erase(l.frames.begin() + static_cast<long>(k));
-        break;
-      }
+    Frame& f = FrameHere(l);
+    l.frames.erase(l.frames.begin() + (&f - l.frames.data()));
     return "frame " + Num(frame_) + " deleted";
   }
   bool HasFrame(const Layer& l, long long f) const {
@@ -904,12 +897,14 @@ class Document {
     Layer& l = EditLayer(o);
     std::vector<Frame> keep;
     long long gone = 0;
-    for (size_t k = 0; k < l.frames.size(); ++k) {
-      if (k > 0 && SameFrame(l.frames[k], l.frames[k - 1])) {
+    const Frame* prev = nullptr;
+    for (const Frame& f : l.frames) {
+      if (prev != nullptr && SameFrame(f, *prev)) {
         ++gone;
       } else {
-        keep.push_back(l.frames[k]);
+        keep.push_back(f);
       }
+      prev = &f;
     }
     if (gone == 0) Refuse("no duplicates");
     l.frames = keep;
@@ -1103,23 +1098,33 @@ class Document {
   }
   std::string SnapCursorToSelected() {
     Ctx c = Strokes(false);
-    long long sum[3] = {0, 0, 0}, cnt = 0;
+    Pt sum{{0, 0, 0}};
+    long long cnt = 0;
     for (const Stroke* s : c.sel)
       for (const Pt& p : s->pts) {
-        for (size_t k = 0; k < 3; ++k) sum[k] += p[k];
+        for (size_t k = 0; k < sum.size(); ++k) sum[k] += p[k];
         ++cnt;
       }
-    for (size_t k = 0; k < 3; ++k) st_.cur[k] = FloorDiv(sum[k], cnt);
+    for (size_t k = 0; k < sum.size(); ++k) st_.cur[k] = FloorDiv(sum[k], cnt);
     return "cursor " + Triple(st_.cur, ",");
   }
   std::string Arrange(const std::string& dir) {
     Ctx c = Strokes(false);
     std::vector<Stroke>& v = c.f->strokes;
-    const std::vector<Stroke> old = v;
     const long long n = static_cast<long long>(c.sel.size());
+    // the order changes exactly when some selected stroke can move past a stroke that is not selected in the wanted direction
+    bool moves = false;
+    for (size_t i = 0; i < v.size(); ++i)
+      for (size_t j = i + 1; j < v.size(); ++j) {
+        if (dir == "top" && v[i].sel && !v[j].sel) moves = true;
+        if (dir == "bottom" && !v[i].sel && v[j].sel) moves = true;
+        if (dir == "up" && j == i + 1 && v[i].sel && !v[j].sel) moves = true;
+        if (dir == "down" && j == i + 1 && !v[i].sel && v[j].sel) moves = true;
+      }
+    if (!moves) Refuse("already there");
     if (dir == "top" || dir == "bottom") {
       std::vector<Stroke> a, b;
-      for (const Stroke& s : old) (s.sel ? a : b).push_back(s);
+      for (const Stroke& s : v) (s.sel ? a : b).push_back(s);
       v.clear();
       const std::vector<Stroke>& first = dir == "top" ? b : a;
       const std::vector<Stroke>& second = dir == "top" ? a : b;
@@ -1131,13 +1136,6 @@ class Document {
     } else {
       for (size_t k = 1; k < v.size(); ++k)
         if (v[k].sel && !v[k - 1].sel) std::swap(v[k], v[k - 1]);
-    }
-    bool same = true;
-    for (size_t k = 0; k < v.size(); ++k)
-      if (!(v[k].pts == old[k].pts && v[k].mat == old[k].mat && v[k].sel == old[k].sel && v[k].col == old[k].col && v[k].wgt == old[k].wgt && v[k].cyc == old[k].cyc)) same = false;
-    if (same) {
-      v = old;
-      Refuse("already there");
     }
     return Num(n) + " strokes moved " + dir;
   }
@@ -1223,7 +1221,7 @@ class Document {
     return Num(changed) + " strokes smoothed";
   }
   std::string MaterialSet(long long m) {
-    Ctx c = Strokes(true);
+    Ctx c = Strokes(false);
     if (c.o->lock[static_cast<size_t>(m)]) Refuse("material is locked");
     for (Stroke* s : c.sel) s->mat = static_cast<int>(m);
     return Num(static_cast<long long>(c.sel.size())) + " strokes set to material " + Num(m);

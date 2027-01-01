@@ -9,6 +9,7 @@ import os
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", ".."))
 rows = {r["id"]: r for r in json.load(open(os.path.join(ROOT, "tools", "xo", "family_harness", "censusonehundredseven_rows.json"), encoding="utf-8"))}
 done = set()
+LOAD_EDITS = int(open(os.path.join(ROOT, "tools", "xo", "family_harness", "censusonehundredseven_load_edits.txt")).read().strip())
 parents = {}
 for prog in sorted({r["program"] for r in rows.values()}):
     for path in sorted(glob.glob(os.path.join(ROOT, "parity", "register", prog, "*.jsonl"))):
@@ -24,7 +25,8 @@ for prog in sorted({r["program"] for r in rows.values()}):
                 if p:
                     parents[r["id"]] = dict(r)
                     r["statement"] = p["statement"]
-                    r["acceptance"] = [{"test_id": p["test"], "corpus": p["corpus"], "tolerance": p["tolerance"]}]
+                    r["acceptance"] = [{"test_id": p["test"], "corpus": p["corpus"], "tolerance": p["tolerance"]},
+                                       {"test_id": "extra::FamCensusOneHundredSevenLoadCorpus", "corpus": "fam_censusonehundredseven_tests.cpp: %d edited saved texts (line, field, number, word and whitespace edits of two base documents) loaded after one recorded command, accepted or refused with the independent model's message, text and depths" % LOAD_EDITS, "tolerance": p["tolerance"]}]
                     old = (r.get("notes") or "").strip()
                     if "P2 census107" in old:
                         old = old[:old.index("P2 census107")].strip()
