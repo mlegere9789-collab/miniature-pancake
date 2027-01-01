@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/program_settings_censusonehundredfortythree.h",
+"line": 73,
+"original": "ms::MkSwitch(\"section.fade_distant\", false),",
+"mutated": "ms::MkSwitch(\"section.fade_distant\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/program_settings_censusonehundredfortythree.h",
+"line": 73,
+"original": "ms::MkSwitch(\"section.fade_distant\", false),",
+"mutated": "ms::MkSwitch(\"section.fade_distantx\", false),",
+"status": "killed",
+"round": "key renamed"
+}
+]

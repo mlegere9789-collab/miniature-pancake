@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/program_settings_censusonehundredfortythree.h",
+"line": 78,
+"original": "ms::MkChoice(\"reno.cut_fill\", {\"original\", \"solid\"}, \"original\"),",
+"mutated": "ms::MkChoice(\"reno.cut_fill\", {\"original\", \"solid\"}, \"solid\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/program_settings_censusonehundredfortythree.h",
+"line": 78,
+"original": "ms::MkChoice(\"reno.cut_fill\", {\"original\", \"solid\"}, \"original\"),",
+"mutated": "ms::MkChoice(\"reno.cut_fillx\", {\"original\", \"solid\"}, \"original\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/program_settings_censusonehundredfortythree.h",
+"line": 78,
+"original": "ms::MkChoice(\"reno.cut_fill\", {\"original\", \"solid\"}, \"original\"),",
+"mutated": "ms::MkChoice(\"reno.cut_fill\", {\"originalz\", \"solid\"}, \"original\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/program_settings_censusonehundredfortythree.h",
+"line": 78,
+"original": "ms::MkChoice(\"reno.cut_fill\", {\"original\", \"solid\"}, \"original\"),",
+"mutated": "ms::MkChoice(\"reno.cut_fill\", {\"original\"}, \"original\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/program_settings_censusonehundredfortythree.h",
+"line": 78,
+"original": "ms::MkChoice(\"reno.cut_fill\", {\"original\", \"solid\"}, \"original\"),",
+"mutated": "ms::MkChoice(\"reno.cut_fill\", {\"original\", \"solid\", \"zz\"}, \"original\"),",
+"status": "killed",
+"round": "word added"
+}
+]

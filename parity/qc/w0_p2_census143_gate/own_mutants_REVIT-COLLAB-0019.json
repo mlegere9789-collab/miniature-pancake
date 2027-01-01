@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/program_settings_censusonehundredfortythree.h",
+"line": 37,
+"original": "ms::MkChoice(\"cloud.open_mode\", {\"plain\", \"worksets\", \"audit\"}, \"plain\"),",
+"mutated": "ms::MkChoice(\"cloud.open_mode\", {\"plain\", \"worksets\", \"audit\"}, \"worksets\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/program_settings_censusonehundredfortythree.h",
+"line": 37,
+"original": "ms::MkChoice(\"cloud.open_mode\", {\"plain\", \"worksets\", \"audit\"}, \"plain\"),",
+"mutated": "ms::MkChoice(\"cloud.open_modex\", {\"plain\", \"worksets\", \"audit\"}, \"plain\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/program_settings_censusonehundredfortythree.h",
+"line": 37,
+"original": "ms::MkChoice(\"cloud.open_mode\", {\"plain\", \"worksets\", \"audit\"}, \"plain\"),",
+"mutated": "ms::MkChoice(\"cloud.open_mode\", {\"plainz\", \"worksets\", \"audit\"}, \"plain\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/program_settings_censusonehundredfortythree.h",
+"line": 37,
+"original": "ms::MkChoice(\"cloud.open_mode\", {\"plain\", \"worksets\", \"audit\"}, \"plain\"),",
+"mutated": "ms::MkChoice(\"cloud.open_mode\", {\"plain\", \"worksets\"}, \"plain\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/program_settings_censusonehundredfortythree.h",
+"line": 37,
+"original": "ms::MkChoice(\"cloud.open_mode\", {\"plain\", \"worksets\", \"audit\"}, \"plain\"),",
+"mutated": "ms::MkChoice(\"cloud.open_mode\", {\"plain\", \"worksets\", \"audit\", \"zz\"}, \"plain\"),",
+"status": "killed",
+"round": "word added"
+}
+]

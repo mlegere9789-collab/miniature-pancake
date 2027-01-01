@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/program_settings_censusonehundredfortythree.h",
+"line": 53,
+"original": "ms::MkChoice(\"master.draw_order\", {\"above\", \"below\"}, \"below\"),",
+"mutated": "ms::MkChoice(\"master.draw_order\", {\"above\", \"below\"}, \"above\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/program_settings_censusonehundredfortythree.h",
+"line": 53,
+"original": "ms::MkChoice(\"master.draw_order\", {\"above\", \"below\"}, \"below\"),",
+"mutated": "ms::MkChoice(\"master.draw_orderx\", {\"above\", \"below\"}, \"below\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/program_settings_censusonehundredfortythree.h",
+"line": 53,
+"original": "ms::MkChoice(\"master.draw_order\", {\"above\", \"below\"}, \"below\"),",
+"mutated": "ms::MkChoice(\"master.draw_order\", {\"abovez\", \"below\"}, \"below\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/program_settings_censusonehundredfortythree.h",
+"line": 53,
+"original": "ms::MkChoice(\"master.draw_order\", {\"above\", \"below\"}, \"below\"),",
+"mutated": "ms::MkChoice(\"master.draw_order\", {\"below\"}, \"below\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/program_settings_censusonehundredfortythree.h",
+"line": 53,
+"original": "ms::MkChoice(\"master.draw_order\", {\"above\", \"below\"}, \"below\"),",
+"mutated": "ms::MkChoice(\"master.draw_order\", {\"above\", \"below\", \"zz\"}, \"below\"),",
+"status": "killed",
+"round": "word added"
+}
+]

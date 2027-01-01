@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/program_settings_censusonehundredfortythree.h",
+"line": 84,
+"original": "ms::MkChoice(\"sketch.line_style\", {\"felt_tip\", \"pencil\", \"graphite\", \"marker\"}, \"pencil\"),",
+"mutated": "ms::MkChoice(\"sketch.line_style\", {\"felt_tip\", \"pencil\", \"graphite\", \"marker\"}, \"felt_tip\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/program_settings_censusonehundredfortythree.h",
+"line": 84,
+"original": "ms::MkChoice(\"sketch.line_style\", {\"felt_tip\", \"pencil\", \"graphite\", \"marker\"}, \"pencil\"),",
+"mutated": "ms::MkChoice(\"sketch.line_stylex\", {\"felt_tip\", \"pencil\", \"graphite\", \"marker\"}, \"pencil\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/program_settings_censusonehundredfortythree.h",
+"line": 84,
+"original": "ms::MkChoice(\"sketch.line_style\", {\"felt_tip\", \"pencil\", \"graphite\", \"marker\"}, \"pencil\"),",
+"mutated": "ms::MkChoice(\"sketch.line_style\", {\"felt_tipz\", \"pencil\", \"graphite\", \"marker\"}, \"pencil\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/program_settings_censusonehundredfortythree.h",
+"line": 84,
+"original": "ms::MkChoice(\"sketch.line_style\", {\"felt_tip\", \"pencil\", \"graphite\", \"marker\"}, \"pencil\"),",
+"mutated": "ms::MkChoice(\"sketch.line_style\", {\"felt_tip\", \"pencil\", \"graphite\"}, \"pencil\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/program_settings_censusonehundredfortythree.h",
+"line": 84,
+"original": "ms::MkChoice(\"sketch.line_style\", {\"felt_tip\", \"pencil\", \"graphite\", \"marker\"}, \"pencil\"),",
+"mutated": "ms::MkChoice(\"sketch.line_style\", {\"felt_tip\", \"pencil\", \"graphite\", \"marker\", \"zz\"}, \"pencil\"),",
+"status": "killed",
+"round": "word added"
+}
+]

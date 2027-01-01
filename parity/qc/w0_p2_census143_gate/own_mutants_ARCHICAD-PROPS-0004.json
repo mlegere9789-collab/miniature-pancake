@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/program_settings_censusonehundredfortythree.h",
+"line": 47,
+"original": "ms::MkChoice(\"property.default_kind\", {\"undefined\", \"fixed\", \"expression\"}, \"undefined\"),",
+"mutated": "ms::MkChoice(\"property.default_kind\", {\"undefined\", \"fixed\", \"expression\"}, \"fixed\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/program_settings_censusonehundredfortythree.h",
+"line": 47,
+"original": "ms::MkChoice(\"property.default_kind\", {\"undefined\", \"fixed\", \"expression\"}, \"undefined\"),",
+"mutated": "ms::MkChoice(\"property.default_kindx\", {\"undefined\", \"fixed\", \"expression\"}, \"undefined\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/program_settings_censusonehundredfortythree.h",
+"line": 47,
+"original": "ms::MkChoice(\"property.default_kind\", {\"undefined\", \"fixed\", \"expression\"}, \"undefined\"),",
+"mutated": "ms::MkChoice(\"property.default_kind\", {\"undefinedz\", \"fixed\", \"expression\"}, \"undefined\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/program_settings_censusonehundredfortythree.h",
+"line": 47,
+"original": "ms::MkChoice(\"property.default_kind\", {\"undefined\", \"fixed\", \"expression\"}, \"undefined\"),",
+"mutated": "ms::MkChoice(\"property.default_kind\", {\"undefined\", \"fixed\"}, \"undefined\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/program_settings_censusonehundredfortythree.h",
+"line": 47,
+"original": "ms::MkChoice(\"property.default_kind\", {\"undefined\", \"fixed\", \"expression\"}, \"undefined\"),",
+"mutated": "ms::MkChoice(\"property.default_kind\", {\"undefined\", \"fixed\", \"expression\", \"zz\"}, \"undefined\"),",
+"status": "killed",
+"round": "word added"
+}
+]

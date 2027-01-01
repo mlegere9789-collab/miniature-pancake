@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/program_settings_censusonehundredfortythree.h",
+"line": 46,
+"original": "ms::MkChoice(\"issues.import_scope\", {\"selected\", \"marked\", \"all\"}, \"all\"),",
+"mutated": "ms::MkChoice(\"issues.import_scope\", {\"selected\", \"marked\", \"all\"}, \"selected\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/program_settings_censusonehundredfortythree.h",
+"line": 46,
+"original": "ms::MkChoice(\"issues.import_scope\", {\"selected\", \"marked\", \"all\"}, \"all\"),",
+"mutated": "ms::MkChoice(\"issues.import_scopex\", {\"selected\", \"marked\", \"all\"}, \"all\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/program_settings_censusonehundredfortythree.h",
+"line": 46,
+"original": "ms::MkChoice(\"issues.import_scope\", {\"selected\", \"marked\", \"all\"}, \"all\"),",
+"mutated": "ms::MkChoice(\"issues.import_scope\", {\"selectedz\", \"marked\", \"all\"}, \"all\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/program_settings_censusonehundredfortythree.h",
+"line": 46,
+"original": "ms::MkChoice(\"issues.import_scope\", {\"selected\", \"marked\", \"all\"}, \"all\"),",
+"mutated": "ms::MkChoice(\"issues.import_scope\", {\"marked\", \"all\"}, \"all\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/program_settings_censusonehundredfortythree.h",
+"line": 46,
+"original": "ms::MkChoice(\"issues.import_scope\", {\"selected\", \"marked\", \"all\"}, \"all\"),",
+"mutated": "ms::MkChoice(\"issues.import_scope\", {\"selected\", \"marked\", \"all\", \"zz\"}, \"all\"),",
+"status": "killed",
+"round": "word added"
+}
+]

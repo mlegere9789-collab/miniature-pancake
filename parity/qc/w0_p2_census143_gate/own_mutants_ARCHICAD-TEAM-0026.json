@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/program_settings_censusonehundredfortythree.h",
+"line": 76,
+"original": "ms::MkChoice(\"team.colour_mode\", {\"by_user\", \"own_free_others\"}, \"own_free_others\"),",
+"mutated": "ms::MkChoice(\"team.colour_mode\", {\"by_user\", \"own_free_others\"}, \"by_user\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/program_settings_censusonehundredfortythree.h",
+"line": 76,
+"original": "ms::MkChoice(\"team.colour_mode\", {\"by_user\", \"own_free_others\"}, \"own_free_others\"),",
+"mutated": "ms::MkChoice(\"team.colour_modex\", {\"by_user\", \"own_free_others\"}, \"own_free_others\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/program_settings_censusonehundredfortythree.h",
+"line": 76,
+"original": "ms::MkChoice(\"team.colour_mode\", {\"by_user\", \"own_free_others\"}, \"own_free_others\"),",
+"mutated": "ms::MkChoice(\"team.colour_mode\", {\"by_userz\", \"own_free_others\"}, \"own_free_others\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/program_settings_censusonehundredfortythree.h",
+"line": 76,
+"original": "ms::MkChoice(\"team.colour_mode\", {\"by_user\", \"own_free_others\"}, \"own_free_others\"),",
+"mutated": "ms::MkChoice(\"team.colour_mode\", {\"own_free_others\"}, \"own_free_others\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/program_settings_censusonehundredfortythree.h",
+"line": 76,
+"original": "ms::MkChoice(\"team.colour_mode\", {\"by_user\", \"own_free_others\"}, \"own_free_others\"),",
+"mutated": "ms::MkChoice(\"team.colour_mode\", {\"by_user\", \"own_free_others\", \"zz\"}, \"own_free_others\"),",
+"status": "killed",
+"round": "word added"
+}
+]

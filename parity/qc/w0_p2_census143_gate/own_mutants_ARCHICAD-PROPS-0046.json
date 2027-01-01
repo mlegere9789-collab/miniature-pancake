@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/program_settings_censusonehundredfortythree.h",
+"line": 50,
+"original": "ms::MkChoice(\"id.renumber_scope\", {\"all_of_type\", \"selection_only\"}, \"all_of_type\"),",
+"mutated": "ms::MkChoice(\"id.renumber_scope\", {\"all_of_type\", \"selection_only\"}, \"selection_only\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/program_settings_censusonehundredfortythree.h",
+"line": 50,
+"original": "ms::MkChoice(\"id.renumber_scope\", {\"all_of_type\", \"selection_only\"}, \"all_of_type\"),",
+"mutated": "ms::MkChoice(\"id.renumber_scopex\", {\"all_of_type\", \"selection_only\"}, \"all_of_type\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/program_settings_censusonehundredfortythree.h",
+"line": 50,
+"original": "ms::MkChoice(\"id.renumber_scope\", {\"all_of_type\", \"selection_only\"}, \"all_of_type\"),",
+"mutated": "ms::MkChoice(\"id.renumber_scope\", {\"all_of_typez\", \"selection_only\"}, \"all_of_type\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/program_settings_censusonehundredfortythree.h",
+"line": 50,
+"original": "ms::MkChoice(\"id.renumber_scope\", {\"all_of_type\", \"selection_only\"}, \"all_of_type\"),",
+"mutated": "ms::MkChoice(\"id.renumber_scope\", {\"all_of_type\"}, \"all_of_type\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/program_settings_censusonehundredfortythree.h",
+"line": 50,
+"original": "ms::MkChoice(\"id.renumber_scope\", {\"all_of_type\", \"selection_only\"}, \"all_of_type\"),",
+"mutated": "ms::MkChoice(\"id.renumber_scope\", {\"all_of_type\", \"selection_only\", \"zz\"}, \"all_of_type\"),",
+"status": "killed",
+"round": "word added"
+}
+]

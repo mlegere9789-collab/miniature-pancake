@@ -1,0 +1,58 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/program_settings_censusonehundredfortythree.h",
+"line": 81,
+"original": "ms::MkWhole(\"cutting_planes.max\", 0, 0, 9),",
+"mutated": "ms::MkWhole(\"cutting_planes.max\", 1, 0, 9),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/program_settings_censusonehundredfortythree.h",
+"line": 81,
+"original": "ms::MkWhole(\"cutting_planes.max\", 0, 0, 9),",
+"mutated": "ms::MkWhole(\"cutting_planes.maxx\", 0, 0, 9),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/program_settings_censusonehundredfortythree.h",
+"line": 81,
+"original": "ms::MkWhole(\"cutting_planes.max\", 0, 0, 9),",
+"mutated": "ms::MkWhole(\"cutting_planes.max\", 0, 1, 9),",
+"status": "killed",
+"round": "lower bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/program_settings_censusonehundredfortythree.h",
+"line": 81,
+"original": "ms::MkWhole(\"cutting_planes.max\", 0, 0, 9),",
+"mutated": "ms::MkWhole(\"cutting_planes.max\", 0, -1, 9),",
+"status": "killed",
+"round": "lower bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/program_settings_censusonehundredfortythree.h",
+"line": 81,
+"original": "ms::MkWhole(\"cutting_planes.max\", 0, 0, 9),",
+"mutated": "ms::MkWhole(\"cutting_planes.max\", 0, 0, 10),",
+"status": "killed",
+"round": "upper bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/program_settings_censusonehundredfortythree.h",
+"line": 81,
+"original": "ms::MkWhole(\"cutting_planes.max\", 0, 0, 9),",
+"mutated": "ms::MkWhole(\"cutting_planes.max\", 0, 0, 8),",
+"status": "killed",
+"round": "upper bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+"line": 217,
+"original": "if (v > lim) { msg = sp.key + \": outside the allowed range\"; return false; }",
+"mutated": "if (false && v > lim) { msg = sp.key + \": outside the allowed range\"; return false; }",
+"status": "killed",
+"round": "whole number overflow guard neutralised"
+}
+]

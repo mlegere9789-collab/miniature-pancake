@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/program_settings_censusonehundredfortythree.h",
+"line": 83,
+"original": "ms::MkChoice(\"style.view_mode\", {\"wireframe\", \"hidden_line\", \"shading\"}, \"shading\"),",
+"mutated": "ms::MkChoice(\"style.view_mode\", {\"wireframe\", \"hidden_line\", \"shading\"}, \"wireframe\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/program_settings_censusonehundredfortythree.h",
+"line": 83,
+"original": "ms::MkChoice(\"style.view_mode\", {\"wireframe\", \"hidden_line\", \"shading\"}, \"shading\"),",
+"mutated": "ms::MkChoice(\"style.view_modex\", {\"wireframe\", \"hidden_line\", \"shading\"}, \"shading\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/program_settings_censusonehundredfortythree.h",
+"line": 83,
+"original": "ms::MkChoice(\"style.view_mode\", {\"wireframe\", \"hidden_line\", \"shading\"}, \"shading\"),",
+"mutated": "ms::MkChoice(\"style.view_mode\", {\"wireframez\", \"hidden_line\", \"shading\"}, \"shading\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/program_settings_censusonehundredfortythree.h",
+"line": 83,
+"original": "ms::MkChoice(\"style.view_mode\", {\"wireframe\", \"hidden_line\", \"shading\"}, \"shading\"),",
+"mutated": "ms::MkChoice(\"style.view_mode\", {\"hidden_line\", \"shading\"}, \"shading\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/program_settings_censusonehundredfortythree.h",
+"line": 83,
+"original": "ms::MkChoice(\"style.view_mode\", {\"wireframe\", \"hidden_line\", \"shading\"}, \"shading\"),",
+"mutated": "ms::MkChoice(\"style.view_mode\", {\"wireframe\", \"hidden_line\", \"shading\", \"zz\"}, \"shading\"),",
+"status": "killed",
+"round": "word added"
+}
+]
