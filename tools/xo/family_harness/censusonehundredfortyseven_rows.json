@@ -1,0 +1,822 @@
+[
+ {
+  "id": "D8-ARCHICAD-CENSUS-0001",
+  "split_id": "D8-ARCHICAD-SPLITB-9960",
+  "test": "extra::FamCensusOneHundredFortySevenNewUseTemplate",
+  "program": "archicad",
+  "op": "the model setting new.use_template as a switch (true, false, 1, 0, on or off in any letter case), default true",
+  "statement": "Dino 8 keeps the New Project setting (whether a new project starts from a template rather than from bare defaults) as the model setting new.use_template, a switch (true, false, 1, 0, on or off in any letter case), default true: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "corpus": "fam_censusonehundredfortyseven_tests.cpp: new.use_template offered the oracle's accepted and refused texts, saved and reloaded, loaded from 22 settings texts, refused while redo entries are pending, and walked through an undo and redo script",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value, the undo list and the redo list (also while redo entries are pending, which a later redo still applies) stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   }
+  ],
+  "rest": "what the setting does in the application (whether a new project starts from a template rather than from bare defaults), the reference application's own panel, values, ranges and defaults, and its own file format",
+  "notes": "P2 census147 2027-01-01: test extra::FamCensusOneHundredFortySevenNewUseTemplate in dino8-kernel/tests/extra/fam_censusonehundredfortyseven_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfortyseven.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting new.use_template as a switch (true, false, 1, 0, on or off in any letter case), default true, remainder in open row D8-ARCHICAD-SPLITB-9960"
+ },
+ {
+  "id": "D8-ARCHICAD-CENSUS-0002",
+  "split_id": "D8-ARCHICAD-SPLITB-9961",
+  "test": "extra::FamCensusOneHundredFortySevenNewResetSettings",
+  "program": "archicad",
+  "op": "the model setting new.reset_settings as a switch (true, false, 1, 0, on or off in any letter case), default false",
+  "statement": "Dino 8 keeps the New and Reset setting (whether a new project also resets the program settings to their defaults) as the model setting new.reset_settings, a switch (true, false, 1, 0, on or off in any letter case), default false: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "corpus": "fam_censusonehundredfortyseven_tests.cpp: new.reset_settings offered the oracle's accepted and refused texts, saved and reloaded, loaded from 22 settings texts, refused while redo entries are pending, and walked through an undo and redo script",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value, the undo list and the redo list (also while redo entries are pending, which a later redo still applies) stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   }
+  ],
+  "rest": "what the setting does in the application (whether a new project also resets the program settings to their defaults), the reference application's own panel, values, ranges and defaults, and its own file format",
+  "notes": "P2 census147 2027-01-01: test extra::FamCensusOneHundredFortySevenNewResetSettings in dino8-kernel/tests/extra/fam_censusonehundredfortyseven_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfortyseven.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting new.reset_settings as a switch (true, false, 1, 0, on or off in any letter case), default false, remainder in open row D8-ARCHICAD-SPLITB-9961"
+ },
+ {
+  "id": "D8-ARCHICAD-CENSUS-0045",
+  "split_id": "D8-ARCHICAD-SPLITB-9962",
+  "test": "extra::FamCensusOneHundredFortySevenWindowTileDirection",
+  "program": "archicad",
+  "op": "the model setting window.tile_direction as one of the words horizontal, vertical (any letter case), default horizontal",
+  "statement": "Dino 8 keeps the Tile Windows setting (the direction in which open windows are placed side by side) as the model setting window.tile_direction, one of the words horizontal, vertical (any letter case), default horizontal: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "corpus": "fam_censusonehundredfortyseven_tests.cpp: window.tile_direction offered the oracle's accepted and refused texts, saved and reloaded, loaded from 22 settings texts, refused while redo entries are pending, and walked through an undo and redo script",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value, the undo list and the redo list (also while redo entries are pending, which a later redo still applies) stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   }
+  ],
+  "rest": "what the setting does in the application (the direction in which open windows are placed side by side), the reference application's own panel, values, ranges and defaults, and its own file format",
+  "notes": "P2 census147 2027-01-01: test extra::FamCensusOneHundredFortySevenWindowTileDirection in dino8-kernel/tests/extra/fam_censusonehundredfortyseven_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfortyseven.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting window.tile_direction as one of the words horizontal, vertical (any letter case), default horizontal, remainder in open row D8-ARCHICAD-SPLITB-9962"
+ },
+ {
+  "id": "D8-ARCHICAD-CENSUS-0046",
+  "split_id": "D8-ARCHICAD-SPLITB-9963",
+  "test": "extra::FamCensusOneHundredFortySevenWindowCascadeOffset",
+  "program": "archicad",
+  "op": "the model setting window.cascade_offset as a whole number from 1 to 200, default 24",
+  "statement": "Dino 8 keeps the Cascade Windows setting (the step in pixels between overlapped windows) as the model setting window.cascade_offset, a whole number from 1 to 200, default 24: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "corpus": "fam_censusonehundredfortyseven_tests.cpp: window.cascade_offset offered the oracle's accepted and refused texts, saved and reloaded, loaded from 22 settings texts, refused while redo entries are pending, and walked through an undo and redo script",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value, the undo list and the redo list (also while redo entries are pending, which a later redo still applies) stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   }
+  ],
+  "rest": "what the setting does in the application (the step in pixels between overlapped windows), the reference application's own panel, values, ranges and defaults, and its own file format",
+  "notes": "P2 census147 2027-01-01: test extra::FamCensusOneHundredFortySevenWindowCascadeOffset in dino8-kernel/tests/extra/fam_censusonehundredfortyseven_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfortyseven.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting window.cascade_offset as a whole number from 1 to 200, default 24, remainder in open row D8-ARCHICAD-SPLITB-9963"
+ },
+ {
+  "id": "D8-ARCHICAD-CENSUS-0432",
+  "split_id": "D8-ARCHICAD-SPLITB-9964",
+  "test": "extra::FamCensusOneHundredFortySevenFillSpacing",
+  "program": "archicad",
+  "op": "the model setting fill.spacing as a decimal number above 0 up to 10000 (bounds compared to double precision), default 10",
+  "statement": "Dino 8 keeps the Define Fill Angle setting (the spacing between the lines of a defined fill) as the model setting fill.spacing, a decimal number above 0 up to 10000 (bounds compared to double precision), default 10: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "corpus": "fam_censusonehundredfortyseven_tests.cpp: fill.spacing offered the oracle's accepted and refused texts, saved and reloaded, loaded from 22 settings texts, refused while redo entries are pending, and walked through an undo and redo script",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value, the undo list and the redo list (also while redo entries are pending, which a later redo still applies) stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   }
+  ],
+  "rest": "what the setting does in the application (the spacing between the lines of a defined fill), the reference application's own panel, values, ranges and defaults, and its own file format",
+  "notes": "P2 census147 2027-01-01: test extra::FamCensusOneHundredFortySevenFillSpacing in dino8-kernel/tests/extra/fam_censusonehundredfortyseven_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfortyseven.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting fill.spacing as a decimal number above 0 up to 10000 (bounds compared to double precision), default 10, remainder in open row D8-ARCHICAD-SPLITB-9964"
+ },
+ {
+  "id": "D8-ARCHICAD-CENSUS-0677",
+  "split_id": "D8-ARCHICAD-SPLITB-9965",
+  "test": "extra::FamCensusOneHundredFortySevenFindPropertyValue",
+  "program": "archicad",
+  "op": "the model setting find.property_value as text of at most 128 bytes with blanks around it removed, no control characters, an empty text is accepted, default \"\"",
+  "statement": "Dino 8 keeps the Find and Select Property setting (the property value a search criterion filters by) as the model setting find.property_value, text of at most 128 bytes with blanks around it removed, no control characters, an empty text is accepted, default \"\": it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "corpus": "fam_censusonehundredfortyseven_tests.cpp: find.property_value offered the oracle's accepted and refused texts, saved and reloaded, loaded from 28 settings texts, refused while redo entries are pending, and walked through an undo and redo script",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value, the undo list and the redo list (also while redo entries are pending, which a later redo still applies) stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   }
+  ],
+  "rest": "what the setting does in the application (the property value a search criterion filters by), the reference application's own panel, values, ranges and defaults, and its own file format",
+  "notes": "P2 census147 2027-01-01: test extra::FamCensusOneHundredFortySevenFindPropertyValue in dino8-kernel/tests/extra/fam_censusonehundredfortyseven_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfortyseven.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting find.property_value as text of at most 128 bytes with blanks around it removed, no control characters, an empty text is accepted, default \"\", remainder in open row D8-ARCHICAD-SPLITB-9965"
+ },
+ {
+  "id": "D8-ARCHICAD-CENSUS-0689",
+  "split_id": "D8-ARCHICAD-SPLITB-9966",
+  "test": "extra::FamCensusOneHundredFortySevenDoorMarkerVisible",
+  "program": "archicad",
+  "op": "the model setting door.marker_visible as a switch (true, false, 1, 0, on or off in any letter case), default true",
+  "statement": "Dino 8 keeps the Door Marker setting (whether the plan marker of a door is shown) as the model setting door.marker_visible, a switch (true, false, 1, 0, on or off in any letter case), default true: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "corpus": "fam_censusonehundredfortyseven_tests.cpp: door.marker_visible offered the oracle's accepted and refused texts, saved and reloaded, loaded from 22 settings texts, refused while redo entries are pending, and walked through an undo and redo script",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value, the undo list and the redo list (also while redo entries are pending, which a later redo still applies) stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   }
+  ],
+  "rest": "what the setting does in the application (whether the plan marker of a door is shown), the reference application's own panel, values, ranges and defaults, and its own file format",
+  "notes": "P2 census147 2027-01-01: test extra::FamCensusOneHundredFortySevenDoorMarkerVisible in dino8-kernel/tests/extra/fam_censusonehundredfortyseven_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfortyseven.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting door.marker_visible as a switch (true, false, 1, 0, on or off in any letter case), default true, remainder in open row D8-ARCHICAD-SPLITB-9966"
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0001",
+  "split_id": "D8-AUTOCAD-SPLITB-9967",
+  "test": "extra::FamCensusOneHundredFortySevenPointDisplaySize",
+  "program": "autocad",
+  "op": "the model setting point.display_size as a decimal number above 0 up to 1000 (bounds compared to double precision), default 5",
+  "statement": "Dino 8 keeps the Point Style Dialog setting (the display size of a point as a percentage of the screen) as the model setting point.display_size, a decimal number above 0 up to 1000 (bounds compared to double precision), default 5: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "corpus": "fam_censusonehundredfortyseven_tests.cpp: point.display_size offered the oracle's accepted and refused texts, saved and reloaded, loaded from 22 settings texts, refused while redo entries are pending, and walked through an undo and redo script",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value, the undo list and the redo list (also while redo entries are pending, which a later redo still applies) stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   }
+  ],
+  "rest": "what the setting does in the application (the display size of a point as a percentage of the screen), the reference application's own panel, values, ranges and defaults, and its own file format",
+  "notes": "P2 census147 2027-01-01: test extra::FamCensusOneHundredFortySevenPointDisplaySize in dino8-kernel/tests/extra/fam_censusonehundredfortyseven_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfortyseven.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting point.display_size as a decimal number above 0 up to 1000 (bounds compared to double precision), default 5, remainder in open row D8-AUTOCAD-SPLITB-9967"
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0678",
+  "split_id": "D8-AUTOCAD-SPLITB-9968",
+  "test": "extra::FamCensusOneHundredFortySevenTileCheckState",
+  "program": "autocad",
+  "op": "the model setting tile.check_state as a switch (true, false, 1, 0, on or off in any letter case), default false",
+  "statement": "Dino 8 keeps the Toggle Tile setting (whether a check box tile is ticked) as the model setting tile.check_state, a switch (true, false, 1, 0, on or off in any letter case), default false: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "corpus": "fam_censusonehundredfortyseven_tests.cpp: tile.check_state offered the oracle's accepted and refused texts, saved and reloaded, loaded from 22 settings texts, refused while redo entries are pending, and walked through an undo and redo script",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value, the undo list and the redo list (also while redo entries are pending, which a later redo still applies) stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   }
+  ],
+  "rest": "what the setting does in the application (whether a check box tile is ticked), the reference application's own panel, values, ranges and defaults, and its own file format",
+  "notes": "P2 census147 2027-01-01: test extra::FamCensusOneHundredFortySevenTileCheckState in dino8-kernel/tests/extra/fam_censusonehundredfortyseven_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfortyseven.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting tile.check_state as a switch (true, false, 1, 0, on or off in any letter case), default false, remainder in open row D8-AUTOCAD-SPLITB-9968"
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0688",
+  "split_id": "D8-AUTOCAD-SPLITB-9969",
+  "test": "extra::FamCensusOneHundredFortySevenDieselRtosPrecision",
+  "program": "autocad",
+  "op": "the model setting diesel.rtos_precision as a whole number from 0 to 8, default 4",
+  "statement": "Dino 8 keeps the Rtos String Function setting (the count of decimals a number is written with when converted to a string) as the model setting diesel.rtos_precision, a whole number from 0 to 8, default 4: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "corpus": "fam_censusonehundredfortyseven_tests.cpp: diesel.rtos_precision offered the oracle's accepted and refused texts, saved and reloaded, loaded from 22 settings texts, refused while redo entries are pending, and walked through an undo and redo script",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value, the undo list and the redo list (also while redo entries are pending, which a later redo still applies) stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   }
+  ],
+  "rest": "what the setting does in the application (the count of decimals a number is written with when converted to a string), the reference application's own panel, values, ranges and defaults, and its own file format",
+  "notes": "P2 census147 2027-01-01: test extra::FamCensusOneHundredFortySevenDieselRtosPrecision in dino8-kernel/tests/extra/fam_censusonehundredfortyseven_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfortyseven.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting diesel.rtos_precision as a whole number from 0 to 8, default 4, remainder in open row D8-AUTOCAD-SPLITB-9969"
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0749",
+  "split_id": "D8-AUTOCAD-SPLITB-9970",
+  "test": "extra::FamCensusOneHundredFortySevenColourTrueColour",
+  "program": "autocad",
+  "op": "the model setting colour.true_colour as a colour of six hexadecimal digits with or without a leading #, kept as #RRGGBB in capitals, default #FFFFFF",
+  "statement": "Dino 8 keeps the True Colour Object setting (a true colour value) as the model setting colour.true_colour, a colour of six hexadecimal digits with or without a leading #, kept as #RRGGBB in capitals, default #FFFFFF: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "corpus": "fam_censusonehundredfortyseven_tests.cpp: colour.true_colour offered the oracle's accepted and refused texts, saved and reloaded, loaded from 22 settings texts, refused while redo entries are pending, and walked through an undo and redo script",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value, the undo list and the redo list (also while redo entries are pending, which a later redo still applies) stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   }
+  ],
+  "rest": "what the setting does in the application (a true colour value), the reference application's own panel, values, ranges and defaults, and its own file format",
+  "notes": "P2 census147 2027-01-01: test extra::FamCensusOneHundredFortySevenColourTrueColour in dino8-kernel/tests/extra/fam_censusonehundredfortyseven_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfortyseven.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting colour.true_colour as a colour of six hexadecimal digits with or without a leading #, kept as #RRGGBB in capitals, default #FFFFFF, remainder in open row D8-AUTOCAD-SPLITB-9970"
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0769",
+  "split_id": "D8-AUTOCAD-SPLITB-9971",
+  "test": "extra::FamCensusOneHundredFortySevenAttributeValue",
+  "program": "autocad",
+  "op": "the model setting attribute.value as text of at most 256 bytes with blanks around it removed, no control characters, an empty text is accepted, default \"\"",
+  "statement": "Dino 8 keeps the Attribute Reference setting (the text value of an attribute in a block reference) as the model setting attribute.value, text of at most 256 bytes with blanks around it removed, no control characters, an empty text is accepted, default \"\": it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "corpus": "fam_censusonehundredfortyseven_tests.cpp: attribute.value offered the oracle's accepted and refused texts, saved and reloaded, loaded from 28 settings texts, refused while redo entries are pending, and walked through an undo and redo script",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value, the undo list and the redo list (also while redo entries are pending, which a later redo still applies) stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   }
+  ],
+  "rest": "what the setting does in the application (the text value of an attribute in a block reference), the reference application's own panel, values, ranges and defaults, and its own file format",
+  "notes": "P2 census147 2027-01-01: test extra::FamCensusOneHundredFortySevenAttributeValue in dino8-kernel/tests/extra/fam_censusonehundredfortyseven_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfortyseven.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting attribute.value as text of at most 256 bytes with blanks around it removed, no control characters, an empty text is accepted, default \"\", remainder in open row D8-AUTOCAD-SPLITB-9971"
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0849",
+  "split_id": "D8-AUTOCAD-SPLITB-9972",
+  "test": "extra::FamCensusOneHundredFortySevenScaleEntityFactor",
+  "program": "autocad",
+  "op": "the model setting scale_entity.factor as a decimal number above 0 up to 1000000 (bounds compared to double precision), default 1",
+  "statement": "Dino 8 keeps the Scale Entity setting (the factor by which an object is scaled) as the model setting scale_entity.factor, a decimal number above 0 up to 1000000 (bounds compared to double precision), default 1: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "corpus": "fam_censusonehundredfortyseven_tests.cpp: scale_entity.factor offered the oracle's accepted and refused texts, saved and reloaded, loaded from 22 settings texts, refused while redo entries are pending, and walked through an undo and redo script",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value, the undo list and the redo list (also while redo entries are pending, which a later redo still applies) stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   }
+  ],
+  "rest": "what the setting does in the application (the factor by which an object is scaled), the reference application's own panel, values, ranges and defaults, and its own file format",
+  "notes": "P2 census147 2027-01-01: test extra::FamCensusOneHundredFortySevenScaleEntityFactor in dino8-kernel/tests/extra/fam_censusonehundredfortyseven_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfortyseven.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting scale_entity.factor as a decimal number above 0 up to 1000000 (bounds compared to double precision), default 1, remainder in open row D8-AUTOCAD-SPLITB-9972"
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0978",
+  "split_id": "D8-AUTOCAD-SPLITB-9973",
+  "test": "extra::FamCensusOneHundredFortySevenProfileRenameText",
+  "program": "autocad",
+  "op": "the model setting profile.rename_text as text of at most 64 bytes with blanks around it removed, no control characters, an empty text is refused, default \"Profile\"",
+  "statement": "Dino 8 keeps the Rename Profile setting (the new name given to a profile) as the model setting profile.rename_text, text of at most 64 bytes with blanks around it removed, no control characters, an empty text is refused, default \"Profile\": it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "corpus": "fam_censusonehundredfortyseven_tests.cpp: profile.rename_text offered the oracle's accepted and refused texts, saved and reloaded, loaded from 28 settings texts, refused while redo entries are pending, and walked through an undo and redo script",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value, the undo list and the redo list (also while redo entries are pending, which a later redo still applies) stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   }
+  ],
+  "rest": "what the setting does in the application (the new name given to a profile), the reference application's own panel, values, ranges and defaults, and its own file format",
+  "notes": "P2 census147 2027-01-01: test extra::FamCensusOneHundredFortySevenProfileRenameText in dino8-kernel/tests/extra/fam_censusonehundredfortyseven_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfortyseven.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting profile.rename_text as text of at most 64 bytes with blanks around it removed, no control characters, an empty text is refused, default \"Profile\", remainder in open row D8-AUTOCAD-SPLITB-9973"
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0980",
+  "split_id": "D8-AUTOCAD-SPLITB-9974",
+  "test": "extra::FamCensusOneHundredFortySevenProfileCurrentName",
+  "program": "autocad",
+  "op": "the model setting profile.current_name as text of at most 64 bytes with blanks around it removed, no control characters, an empty text is refused, default \"Default Profile\"",
+  "statement": "Dino 8 keeps the Set Current Profile setting (the name of the profile that is active) as the model setting profile.current_name, text of at most 64 bytes with blanks around it removed, no control characters, an empty text is refused, default \"Default Profile\": it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "corpus": "fam_censusonehundredfortyseven_tests.cpp: profile.current_name offered the oracle's accepted and refused texts, saved and reloaded, loaded from 28 settings texts, refused while redo entries are pending, and walked through an undo and redo script",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value, the undo list and the redo list (also while redo entries are pending, which a later redo still applies) stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   }
+  ],
+  "rest": "what the setting does in the application (the name of the profile that is active), the reference application's own panel, values, ranges and defaults, and its own file format",
+  "notes": "P2 census147 2027-01-01: test extra::FamCensusOneHundredFortySevenProfileCurrentName in dino8-kernel/tests/extra/fam_censusonehundredfortyseven_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfortyseven.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting profile.current_name as text of at most 64 bytes with blanks around it removed, no control characters, an empty text is refused, default \"Default Profile\", remainder in open row D8-AUTOCAD-SPLITB-9974"
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-1286",
+  "split_id": "D8-AUTOCAD-SPLITB-9975",
+  "test": "extra::FamCensusOneHundredFortySevenLayoutSpace",
+  "program": "autocad",
+  "op": "the model setting layout.space as one of the words model, paper (any letter case), default model",
+  "statement": "Dino 8 keeps the Model or Paper Space setting (which of the two spaces of a layout is active) as the model setting layout.space, one of the words model, paper (any letter case), default model: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "corpus": "fam_censusonehundredfortyseven_tests.cpp: layout.space offered the oracle's accepted and refused texts, saved and reloaded, loaded from 22 settings texts, refused while redo entries are pending, and walked through an undo and redo script",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value, the undo list and the redo list (also while redo entries are pending, which a later redo still applies) stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   }
+  ],
+  "rest": "what the setting does in the application (which of the two spaces of a layout is active), the reference application's own panel, values, ranges and defaults, and its own file format",
+  "notes": "P2 census147 2027-01-01: test extra::FamCensusOneHundredFortySevenLayoutSpace in dino8-kernel/tests/extra/fam_censusonehundredfortyseven_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfortyseven.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting layout.space as one of the words model, paper (any letter case), default model, remainder in open row D8-AUTOCAD-SPLITB-9975"
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-1289",
+  "split_id": "D8-AUTOCAD-SPLITB-9976",
+  "test": "extra::FamCensusOneHundredFortySevenUiLockInterface",
+  "program": "autocad",
+  "op": "the model setting ui.lock_interface as a switch (true, false, 1, 0, on or off in any letter case), default false",
+  "statement": "Dino 8 keeps the Lock UI setting (whether the interface is locked against changes) as the model setting ui.lock_interface, a switch (true, false, 1, 0, on or off in any letter case), default false: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "corpus": "fam_censusonehundredfortyseven_tests.cpp: ui.lock_interface offered the oracle's accepted and refused texts, saved and reloaded, loaded from 22 settings texts, refused while redo entries are pending, and walked through an undo and redo script",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value, the undo list and the redo list (also while redo entries are pending, which a later redo still applies) stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   }
+  ],
+  "rest": "what the setting does in the application (whether the interface is locked against changes), the reference application's own panel, values, ranges and defaults, and its own file format",
+  "notes": "P2 census147 2027-01-01: test extra::FamCensusOneHundredFortySevenUiLockInterface in dino8-kernel/tests/extra/fam_censusonehundredfortyseven_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfortyseven.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting ui.lock_interface as a switch (true, false, 1, 0, on or off in any letter case), default false, remainder in open row D8-AUTOCAD-SPLITB-9976"
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-1320",
+  "split_id": "D8-AUTOCAD-SPLITB-9977",
+  "test": "extra::FamCensusOneHundredFortySevenObjectAnnotationScale",
+  "program": "autocad",
+  "op": "the model setting object.annotation_scale as a decimal number above 0 up to 1000000 (bounds compared to double precision), default 1",
+  "statement": "Dino 8 keeps the Properties Misc Annotation Scale setting (the annotation scale of an object) as the model setting object.annotation_scale, a decimal number above 0 up to 1000000 (bounds compared to double precision), default 1: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "corpus": "fam_censusonehundredfortyseven_tests.cpp: object.annotation_scale offered the oracle's accepted and refused texts, saved and reloaded, loaded from 22 settings texts, refused while redo entries are pending, and walked through an undo and redo script",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value, the undo list and the redo list (also while redo entries are pending, which a later redo still applies) stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   }
+  ],
+  "rest": "what the setting does in the application (the annotation scale of an object), the reference application's own panel, values, ranges and defaults, and its own file format",
+  "notes": "P2 census147 2027-01-01: test extra::FamCensusOneHundredFortySevenObjectAnnotationScale in dino8-kernel/tests/extra/fam_censusonehundredfortyseven_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfortyseven.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting object.annotation_scale as a decimal number above 0 up to 1000000 (bounds compared to double precision), default 1, remainder in open row D8-AUTOCAD-SPLITB-9977"
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-1370",
+  "split_id": "D8-AUTOCAD-SPLITB-9978",
+  "test": "extra::FamCensusOneHundredFortySevenGripArrayLevels",
+  "program": "autocad",
+  "op": "the model setting grip.array_levels as a whole number from 1 to 16, default 1",
+  "statement": "Dino 8 keeps the Grip Array Levels setting (the number of array levels a grip edits) as the model setting grip.array_levels, a whole number from 1 to 16, default 1: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "corpus": "fam_censusonehundredfortyseven_tests.cpp: grip.array_levels offered the oracle's accepted and refused texts, saved and reloaded, loaded from 22 settings texts, refused while redo entries are pending, and walked through an undo and redo script",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value, the undo list and the redo list (also while redo entries are pending, which a later redo still applies) stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   }
+  ],
+  "rest": "what the setting does in the application (the number of array levels a grip edits), the reference application's own panel, values, ranges and defaults, and its own file format",
+  "notes": "P2 census147 2027-01-01: test extra::FamCensusOneHundredFortySevenGripArrayLevels in dino8-kernel/tests/extra/fam_censusonehundredfortyseven_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfortyseven.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting grip.array_levels as a whole number from 1 to 16, default 1, remainder in open row D8-AUTOCAD-SPLITB-9978"
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-1404",
+  "split_id": "D8-AUTOCAD-SPLITB-9979",
+  "test": "extra::FamCensusOneHundredFortySevenIdropDefaultHandler",
+  "program": "autocad",
+  "op": "the model setting idrop.default_handler as text of at most 64 bytes with blanks around it removed, no control characters, an empty text is accepted, default \"\"",
+  "statement": "Dino 8 keeps the Set Default Content Handler setting (the name of the default content handler) as the model setting idrop.default_handler, text of at most 64 bytes with blanks around it removed, no control characters, an empty text is accepted, default \"\": it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "corpus": "fam_censusonehundredfortyseven_tests.cpp: idrop.default_handler offered the oracle's accepted and refused texts, saved and reloaded, loaded from 28 settings texts, refused while redo entries are pending, and walked through an undo and redo script",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value, the undo list and the redo list (also while redo entries are pending, which a later redo still applies) stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   }
+  ],
+  "rest": "what the setting does in the application (the name of the default content handler), the reference application's own panel, values, ranges and defaults, and its own file format",
+  "notes": "P2 census147 2027-01-01: test extra::FamCensusOneHundredFortySevenIdropDefaultHandler in dino8-kernel/tests/extra/fam_censusonehundredfortyseven_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfortyseven.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting idrop.default_handler as text of at most 64 bytes with blanks around it removed, no control characters, an empty text is accepted, default \"\", remainder in open row D8-AUTOCAD-SPLITB-9979"
+ }
+]
