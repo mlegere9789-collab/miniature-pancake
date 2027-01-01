@@ -1,0 +1,50 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_remainder_settings_censusonehundredthirtyeight.h",
+"line": 71,
+"original": "ms::MkWhole(\"browser.saved_organisations_max\", 20, 1, 200),",
+"mutated": "ms::MkWhole(\"browser.saved_organisations_max\", 21, 1, 200),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_remainder_settings_censusonehundredthirtyeight.h",
+"line": 71,
+"original": "ms::MkWhole(\"browser.saved_organisations_max\", 20, 1, 200),",
+"mutated": "ms::MkWhole(\"browser.saved_organisations_maxx\", 20, 1, 200),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_remainder_settings_censusonehundredthirtyeight.h",
+"line": 71,
+"original": "ms::MkWhole(\"browser.saved_organisations_max\", 20, 1, 200),",
+"mutated": "ms::MkWhole(\"browser.saved_organisations_max\", 20, 2, 200),",
+"status": "killed",
+"round": "lower bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_remainder_settings_censusonehundredthirtyeight.h",
+"line": 71,
+"original": "ms::MkWhole(\"browser.saved_organisations_max\", 20, 1, 200),",
+"mutated": "ms::MkWhole(\"browser.saved_organisations_max\", 20, 0, 200),",
+"status": "killed",
+"round": "lower bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_remainder_settings_censusonehundredthirtyeight.h",
+"line": 71,
+"original": "ms::MkWhole(\"browser.saved_organisations_max\", 20, 1, 200),",
+"mutated": "ms::MkWhole(\"browser.saved_organisations_max\", 20, 1, 201),",
+"status": "killed",
+"round": "upper bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_remainder_settings_censusonehundredthirtyeight.h",
+"line": 71,
+"original": "ms::MkWhole(\"browser.saved_organisations_max\", 20, 1, 200),",
+"mutated": "ms::MkWhole(\"browser.saved_organisations_max\", 20, 1, 199),",
+"status": "killed",
+"round": "upper bound lowered"
+}
+]

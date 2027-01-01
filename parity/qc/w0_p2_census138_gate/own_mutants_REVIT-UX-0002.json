@@ -1,0 +1,50 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_remainder_settings_censusonehundredthirtyeight.h",
+"line": 70,
+"original": "ms::MkWhole(\"theme.tone_step\", 3, 0, 10),",
+"mutated": "ms::MkWhole(\"theme.tone_step\", 4, 0, 10),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_remainder_settings_censusonehundredthirtyeight.h",
+"line": 70,
+"original": "ms::MkWhole(\"theme.tone_step\", 3, 0, 10),",
+"mutated": "ms::MkWhole(\"theme.tone_stepx\", 3, 0, 10),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_remainder_settings_censusonehundredthirtyeight.h",
+"line": 70,
+"original": "ms::MkWhole(\"theme.tone_step\", 3, 0, 10),",
+"mutated": "ms::MkWhole(\"theme.tone_step\", 3, 1, 10),",
+"status": "killed",
+"round": "lower bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_remainder_settings_censusonehundredthirtyeight.h",
+"line": 70,
+"original": "ms::MkWhole(\"theme.tone_step\", 3, 0, 10),",
+"mutated": "ms::MkWhole(\"theme.tone_step\", 3, -1, 10),",
+"status": "killed",
+"round": "lower bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_remainder_settings_censusonehundredthirtyeight.h",
+"line": 70,
+"original": "ms::MkWhole(\"theme.tone_step\", 3, 0, 10),",
+"mutated": "ms::MkWhole(\"theme.tone_step\", 3, 0, 11),",
+"status": "killed",
+"round": "upper bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_remainder_settings_censusonehundredthirtyeight.h",
+"line": 70,
+"original": "ms::MkWhole(\"theme.tone_step\", 3, 0, 10),",
+"mutated": "ms::MkWhole(\"theme.tone_step\", 3, 0, 9),",
+"status": "killed",
+"round": "upper bound lowered"
+}
+]

@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_remainder_settings_censusonehundredthirtyeight.h",
+"line": 54,
+"original": "ms::MkChoice(\"rebar.shape_library\", {\"metric\", \"imperial\", \"custom\"}, \"metric\"),",
+"mutated": "ms::MkChoice(\"rebar.shape_library\", {\"metric\", \"imperial\", \"custom\"}, \"imperial\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_remainder_settings_censusonehundredthirtyeight.h",
+"line": 54,
+"original": "ms::MkChoice(\"rebar.shape_library\", {\"metric\", \"imperial\", \"custom\"}, \"metric\"),",
+"mutated": "ms::MkChoice(\"rebar.shape_libraryx\", {\"metric\", \"imperial\", \"custom\"}, \"metric\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_remainder_settings_censusonehundredthirtyeight.h",
+"line": 54,
+"original": "ms::MkChoice(\"rebar.shape_library\", {\"metric\", \"imperial\", \"custom\"}, \"metric\"),",
+"mutated": "ms::MkChoice(\"rebar.shape_library\", {\"metricz\", \"imperial\", \"custom\"}, \"metric\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_remainder_settings_censusonehundredthirtyeight.h",
+"line": 54,
+"original": "ms::MkChoice(\"rebar.shape_library\", {\"metric\", \"imperial\", \"custom\"}, \"metric\"),",
+"mutated": "ms::MkChoice(\"rebar.shape_library\", {\"metric\", \"imperial\"}, \"metric\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_remainder_settings_censusonehundredthirtyeight.h",
+"line": 54,
+"original": "ms::MkChoice(\"rebar.shape_library\", {\"metric\", \"imperial\", \"custom\"}, \"metric\"),",
+"mutated": "ms::MkChoice(\"rebar.shape_library\", {\"metric\", \"imperial\", \"custom\", \"zz\"}, \"metric\"),",
+"status": "killed",
+"round": "word added"
+}
+]

@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/design_limit_settings_censusonehundredthirtynine.h",
+"line": 84,
+"original": "ms::MkChoice(\"resample.interpolation\", {\"nearest\", \"linear\", \"cubic\", \"smooth\"}, \"linear\"),",
+"mutated": "ms::MkChoice(\"resample.interpolation\", {\"nearest\", \"linear\", \"cubic\", \"smooth\"}, \"nearest\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/design_limit_settings_censusonehundredthirtynine.h",
+"line": 84,
+"original": "ms::MkChoice(\"resample.interpolation\", {\"nearest\", \"linear\", \"cubic\", \"smooth\"}, \"linear\"),",
+"mutated": "ms::MkChoice(\"resample.interpolationx\", {\"nearest\", \"linear\", \"cubic\", \"smooth\"}, \"linear\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/design_limit_settings_censusonehundredthirtynine.h",
+"line": 84,
+"original": "ms::MkChoice(\"resample.interpolation\", {\"nearest\", \"linear\", \"cubic\", \"smooth\"}, \"linear\"),",
+"mutated": "ms::MkChoice(\"resample.interpolation\", {\"nearestz\", \"linear\", \"cubic\", \"smooth\"}, \"linear\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/design_limit_settings_censusonehundredthirtynine.h",
+"line": 84,
+"original": "ms::MkChoice(\"resample.interpolation\", {\"nearest\", \"linear\", \"cubic\", \"smooth\"}, \"linear\"),",
+"mutated": "ms::MkChoice(\"resample.interpolation\", {\"nearest\", \"linear\", \"cubic\"}, \"linear\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/design_limit_settings_censusonehundredthirtynine.h",
+"line": 84,
+"original": "ms::MkChoice(\"resample.interpolation\", {\"nearest\", \"linear\", \"cubic\", \"smooth\"}, \"linear\"),",
+"mutated": "ms::MkChoice(\"resample.interpolation\", {\"nearest\", \"linear\", \"cubic\", \"smooth\", \"zz\"}, \"linear\"),",
+"status": "killed",
+"round": "word added"
+}
+]
