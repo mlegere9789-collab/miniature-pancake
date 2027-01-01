@@ -1,0 +1,50 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/modifier_constraint_params_census113.h",
+"line": 35,
+"original": "MkWhole(\"gpmod.outline.thickness\", 1, 1, 1000),",
+"mutated": "MkWhole(\"gpmod.outline.thickness\", 2, 1, 1000),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/modifier_constraint_params_census113.h",
+"line": 35,
+"original": "MkWhole(\"gpmod.outline.thickness\", 1, 1, 1000),",
+"mutated": "MkWhole(\"gpmod.outline.thicknessx\", 1, 1, 1000),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/modifier_constraint_params_census113.h",
+"line": 35,
+"original": "MkWhole(\"gpmod.outline.thickness\", 1, 1, 1000),",
+"mutated": "MkWhole(\"gpmod.outline.thickness\", 1, 2, 1000),",
+"status": "killed",
+"round": "lower bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/modifier_constraint_params_census113.h",
+"line": 35,
+"original": "MkWhole(\"gpmod.outline.thickness\", 1, 1, 1000),",
+"mutated": "MkWhole(\"gpmod.outline.thickness\", 1, 0, 1000),",
+"status": "killed",
+"round": "lower bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/modifier_constraint_params_census113.h",
+"line": 35,
+"original": "MkWhole(\"gpmod.outline.thickness\", 1, 1, 1000),",
+"mutated": "MkWhole(\"gpmod.outline.thickness\", 1, 1, 1001),",
+"status": "killed",
+"round": "upper bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/modifier_constraint_params_census113.h",
+"line": 35,
+"original": "MkWhole(\"gpmod.outline.thickness\", 1, 1, 1000),",
+"mutated": "MkWhole(\"gpmod.outline.thickness\", 1, 1, 999),",
+"status": "killed",
+"round": "upper bound lowered"
+}
+]

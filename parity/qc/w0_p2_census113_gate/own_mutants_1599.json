@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/modifier_constraint_params_census113.h",
+"line": 39,
+"original": "MkSwitch(\"gpmod.lineart_legacy.use_contour\", true),",
+"mutated": "MkSwitch(\"gpmod.lineart_legacy.use_contour\", false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/modifier_constraint_params_census113.h",
+"line": 39,
+"original": "MkSwitch(\"gpmod.lineart_legacy.use_contour\", true),",
+"mutated": "MkSwitch(\"gpmod.lineart_legacy.use_contourx\", true),",
+"status": "killed",
+"round": "key renamed"
+}
+]

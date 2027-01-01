@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/modifier_constraint_params_census113.h",
+"line": 36,
+"original": "MkChoice(\"gpmod.shrinkwrap.mode\", {\"nearest_surface\", \"project\", \"nearest_vertex\", \"target_project\"}, \"nearest_surface\"),",
+"mutated": "MkChoice(\"gpmod.shrinkwrap.mode\", {\"nearest_surface\", \"project\", \"nearest_vertex\", \"target_project\"}, \"project\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/modifier_constraint_params_census113.h",
+"line": 36,
+"original": "MkChoice(\"gpmod.shrinkwrap.mode\", {\"nearest_surface\", \"project\", \"nearest_vertex\", \"target_project\"}, \"nearest_surface\"),",
+"mutated": "MkChoice(\"gpmod.shrinkwrap.modex\", {\"nearest_surface\", \"project\", \"nearest_vertex\", \"target_project\"}, \"nearest_surface\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/modifier_constraint_params_census113.h",
+"line": 36,
+"original": "MkChoice(\"gpmod.shrinkwrap.mode\", {\"nearest_surface\", \"project\", \"nearest_vertex\", \"target_project\"}, \"nearest_surface\"),",
+"mutated": "MkChoice(\"gpmod.shrinkwrap.mode\", {\"nearest_surfacez\", \"project\", \"nearest_vertex\", \"target_project\"}, \"nearest_surface\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/modifier_constraint_params_census113.h",
+"line": 36,
+"original": "MkChoice(\"gpmod.shrinkwrap.mode\", {\"nearest_surface\", \"project\", \"nearest_vertex\", \"target_project\"}, \"nearest_surface\"),",
+"mutated": "MkChoice(\"gpmod.shrinkwrap.mode\", {\"nearest_surface\", \"project\", \"nearest_vertex\"}, \"nearest_surface\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/modifier_constraint_params_census113.h",
+"line": 36,
+"original": "MkChoice(\"gpmod.shrinkwrap.mode\", {\"nearest_surface\", \"project\", \"nearest_vertex\", \"target_project\"}, \"nearest_surface\"),",
+"mutated": "MkChoice(\"gpmod.shrinkwrap.mode\", {\"nearest_surface\", \"project\", \"nearest_vertex\", \"target_project\", \"zz\"}, \"nearest_surface\"),",
+"status": "killed",
+"round": "word added"
+}
+]
