@@ -1,7 +1,7 @@
 [
 {
 "file": "dino8-kernel/include/dino8/kernel/modifier_constraint_params_census113.h",
-"line": 37,
+"line": 38,
 "original": "MkChoice(\"gpmod.texture.mapping\", {\"stroke\", \"fill\", \"stroke_and_fill\"}, \"stroke\"),",
 "mutated": "MkChoice(\"gpmod.texture.mapping\", {\"stroke\", \"fill\", \"stroke_and_fill\"}, \"fill\"),",
 "status": "killed",
@@ -9,7 +9,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/modifier_constraint_params_census113.h",
-"line": 37,
+"line": 38,
 "original": "MkChoice(\"gpmod.texture.mapping\", {\"stroke\", \"fill\", \"stroke_and_fill\"}, \"stroke\"),",
 "mutated": "MkChoice(\"gpmod.texture.mappingx\", {\"stroke\", \"fill\", \"stroke_and_fill\"}, \"stroke\"),",
 "status": "killed",
@@ -17,7 +17,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/modifier_constraint_params_census113.h",
-"line": 37,
+"line": 38,
 "original": "MkChoice(\"gpmod.texture.mapping\", {\"stroke\", \"fill\", \"stroke_and_fill\"}, \"stroke\"),",
 "mutated": "MkChoice(\"gpmod.texture.mapping\", {\"strokez\", \"fill\", \"stroke_and_fill\"}, \"stroke\"),",
 "status": "killed",
@@ -25,7 +25,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/modifier_constraint_params_census113.h",
-"line": 37,
+"line": 38,
 "original": "MkChoice(\"gpmod.texture.mapping\", {\"stroke\", \"fill\", \"stroke_and_fill\"}, \"stroke\"),",
 "mutated": "MkChoice(\"gpmod.texture.mapping\", {\"stroke\", \"fill\"}, \"stroke\"),",
 "status": "killed",
@@ -33,7 +33,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/modifier_constraint_params_census113.h",
-"line": 37,
+"line": 38,
 "original": "MkChoice(\"gpmod.texture.mapping\", {\"stroke\", \"fill\", \"stroke_and_fill\"}, \"stroke\"),",
 "mutated": "MkChoice(\"gpmod.texture.mapping\", {\"stroke\", \"fill\", \"stroke_and_fill\", \"zz\"}, \"stroke\"),",
 "status": "killed",

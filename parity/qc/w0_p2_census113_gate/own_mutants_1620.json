@@ -1,7 +1,7 @@
 [
 {
 "file": "dino8-kernel/include/dino8/kernel/modifier_constraint_params_census113.h",
-"line": 61,
+"line": 62,
 "original": "MkChoice(\"linestyle.color_modifier.blend\", {\"mix\", \"add\", \"multiply\", \"subtract\"}, \"mix\"),",
 "mutated": "MkChoice(\"linestyle.color_modifier.blend\", {\"mix\", \"add\", \"multiply\", \"subtract\"}, \"add\"),",
 "status": "killed",
@@ -9,7 +9,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/modifier_constraint_params_census113.h",
-"line": 61,
+"line": 62,
 "original": "MkChoice(\"linestyle.color_modifier.blend\", {\"mix\", \"add\", \"multiply\", \"subtract\"}, \"mix\"),",
 "mutated": "MkChoice(\"linestyle.color_modifier.blendx\", {\"mix\", \"add\", \"multiply\", \"subtract\"}, \"mix\"),",
 "status": "killed",
@@ -17,7 +17,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/modifier_constraint_params_census113.h",
-"line": 61,
+"line": 62,
 "original": "MkChoice(\"linestyle.color_modifier.blend\", {\"mix\", \"add\", \"multiply\", \"subtract\"}, \"mix\"),",
 "mutated": "MkChoice(\"linestyle.color_modifier.blend\", {\"mixz\", \"add\", \"multiply\", \"subtract\"}, \"mix\"),",
 "status": "killed",
@@ -25,7 +25,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/modifier_constraint_params_census113.h",
-"line": 61,
+"line": 62,
 "original": "MkChoice(\"linestyle.color_modifier.blend\", {\"mix\", \"add\", \"multiply\", \"subtract\"}, \"mix\"),",
 "mutated": "MkChoice(\"linestyle.color_modifier.blend\", {\"mix\", \"add\", \"multiply\"}, \"mix\"),",
 "status": "killed",
@@ -33,7 +33,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/modifier_constraint_params_census113.h",
-"line": 61,
+"line": 62,
 "original": "MkChoice(\"linestyle.color_modifier.blend\", {\"mix\", \"add\", \"multiply\", \"subtract\"}, \"mix\"),",
 "mutated": "MkChoice(\"linestyle.color_modifier.blend\", {\"mix\", \"add\", \"multiply\", \"subtract\", \"zz\"}, \"mix\"),",
 "status": "killed",

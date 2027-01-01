@@ -1,7 +1,7 @@
 [
 {
 "file": "dino8-kernel/include/dino8/kernel/modifier_constraint_params_census113.h",
-"line": 60,
+"line": 61,
 "original": "MkReal(\"fmodifier.stepped.frame_step\", 2, 0, 1000, true),",
 "mutated": "MkReal(\"fmodifier.stepped.frame_step\", 2.5, 0, 1000, true),",
 "status": "killed",
@@ -9,7 +9,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/modifier_constraint_params_census113.h",
-"line": 60,
+"line": 61,
 "original": "MkReal(\"fmodifier.stepped.frame_step\", 2, 0, 1000, true),",
 "mutated": "MkReal(\"fmodifier.stepped.frame_stepx\", 2, 0, 1000, true),",
 "status": "killed",
@@ -17,7 +17,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/modifier_constraint_params_census113.h",
-"line": 60,
+"line": 61,
 "original": "MkReal(\"fmodifier.stepped.frame_step\", 2, 0, 1000, true),",
 "mutated": "MkReal(\"fmodifier.stepped.frame_step\", 2, 0.001, 1000, true),",
 "status": "killed",
@@ -25,7 +25,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/modifier_constraint_params_census113.h",
-"line": 60,
+"line": 61,
 "original": "MkReal(\"fmodifier.stepped.frame_step\", 2, 0, 1000, true),",
 "mutated": "MkReal(\"fmodifier.stepped.frame_step\", 2, -0.001, 1000, true),",
 "status": "killed",
@@ -33,7 +33,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/modifier_constraint_params_census113.h",
-"line": 60,
+"line": 61,
 "original": "MkReal(\"fmodifier.stepped.frame_step\", 2, 0, 1000, true),",
 "mutated": "MkReal(\"fmodifier.stepped.frame_step\", 2, 0, 1001.0, true),",
 "status": "killed",
@@ -41,7 +41,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/modifier_constraint_params_census113.h",
-"line": 60,
+"line": 61,
 "original": "MkReal(\"fmodifier.stepped.frame_step\", 2, 0, 1000, true),",
 "mutated": "MkReal(\"fmodifier.stepped.frame_step\", 2, 0, 999.0, true),",
 "status": "killed",
@@ -49,7 +49,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/modifier_constraint_params_census113.h",
-"line": 60,
+"line": 61,
 "original": "MkReal(\"fmodifier.stepped.frame_step\", 2, 0, 1000, true),",
 "mutated": "MkReal(\"fmodifier.stepped.frame_step\", 2, 0, 1000, false),",
 "status": "killed",

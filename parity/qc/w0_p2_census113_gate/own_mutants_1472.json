@@ -1,7 +1,7 @@
 [
 {
 "file": "dino8-kernel/include/dino8/kernel/modifier_constraint_params_census113.h",
-"line": 53,
+"line": 54,
 "original": "MkReal(\"fmodifier.influence\", 1, 0, 1, false),",
 "mutated": "MkReal(\"fmodifier.influence\", 1.5, 0, 1, false),",
 "status": "killed",
@@ -9,7 +9,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/modifier_constraint_params_census113.h",
-"line": 53,
+"line": 54,
 "original": "MkReal(\"fmodifier.influence\", 1, 0, 1, false),",
 "mutated": "MkReal(\"fmodifier.influencex\", 1, 0, 1, false),",
 "status": "killed",
@@ -17,7 +17,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/modifier_constraint_params_census113.h",
-"line": 53,
+"line": 54,
 "original": "MkReal(\"fmodifier.influence\", 1, 0, 1, false),",
 "mutated": "MkReal(\"fmodifier.influence\", 1, 0.001, 1, false),",
 "status": "killed",
@@ -25,7 +25,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/modifier_constraint_params_census113.h",
-"line": 53,
+"line": 54,
 "original": "MkReal(\"fmodifier.influence\", 1, 0, 1, false),",
 "mutated": "MkReal(\"fmodifier.influence\", 1, -0.001, 1, false),",
 "status": "killed",
@@ -33,7 +33,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/modifier_constraint_params_census113.h",
-"line": 53,
+"line": 54,
 "original": "MkReal(\"fmodifier.influence\", 1, 0, 1, false),",
 "mutated": "MkReal(\"fmodifier.influence\", 1, 0, 1.001, false),",
 "status": "killed",
@@ -41,7 +41,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/modifier_constraint_params_census113.h",
-"line": 53,
+"line": 54,
 "original": "MkReal(\"fmodifier.influence\", 1, 0, 1, false),",
 "mutated": "MkReal(\"fmodifier.influence\", 1, 0, 0.999, false),",
 "status": "killed",
@@ -49,7 +49,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/modifier_constraint_params_census113.h",
-"line": 53,
+"line": 54,
 "original": "MkReal(\"fmodifier.influence\", 1, 0, 1, false),",
 "mutated": "MkReal(\"fmodifier.influence\", 1, 0, 1, true),",
 "status": "killed",

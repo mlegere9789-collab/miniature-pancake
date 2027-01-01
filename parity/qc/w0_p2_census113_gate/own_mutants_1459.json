@@ -1,7 +1,7 @@
 [
 {
 "file": "dino8-kernel/include/dino8/kernel/modifier_constraint_params_census113.h",
-"line": 48,
+"line": 49,
 "original": "MkChoice(\"seqmod.color_balance.method\", {\"lift_gamma_gain\", \"offset_power_slope\"}, \"lift_gamma_gain\"),",
 "mutated": "MkChoice(\"seqmod.color_balance.method\", {\"lift_gamma_gain\", \"offset_power_slope\"}, \"offset_power_slope\"),",
 "status": "killed",
@@ -9,7 +9,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/modifier_constraint_params_census113.h",
-"line": 48,
+"line": 49,
 "original": "MkChoice(\"seqmod.color_balance.method\", {\"lift_gamma_gain\", \"offset_power_slope\"}, \"lift_gamma_gain\"),",
 "mutated": "MkChoice(\"seqmod.color_balance.methodx\", {\"lift_gamma_gain\", \"offset_power_slope\"}, \"lift_gamma_gain\"),",
 "status": "killed",
@@ -17,7 +17,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/modifier_constraint_params_census113.h",
-"line": 48,
+"line": 49,
 "original": "MkChoice(\"seqmod.color_balance.method\", {\"lift_gamma_gain\", \"offset_power_slope\"}, \"lift_gamma_gain\"),",
 "mutated": "MkChoice(\"seqmod.color_balance.method\", {\"lift_gamma_gainz\", \"offset_power_slope\"}, \"lift_gamma_gain\"),",
 "status": "killed",
@@ -25,7 +25,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/modifier_constraint_params_census113.h",
-"line": 48,
+"line": 49,
 "original": "MkChoice(\"seqmod.color_balance.method\", {\"lift_gamma_gain\", \"offset_power_slope\"}, \"lift_gamma_gain\"),",
 "mutated": "MkChoice(\"seqmod.color_balance.method\", {\"lift_gamma_gain\"}, \"lift_gamma_gain\"),",
 "status": "killed",
@@ -33,7 +33,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/modifier_constraint_params_census113.h",
-"line": 48,
+"line": 49,
 "original": "MkChoice(\"seqmod.color_balance.method\", {\"lift_gamma_gain\", \"offset_power_slope\"}, \"lift_gamma_gain\"),",
 "mutated": "MkChoice(\"seqmod.color_balance.method\", {\"lift_gamma_gain\", \"offset_power_slope\", \"zz\"}, \"lift_gamma_gain\"),",
 "status": "killed",

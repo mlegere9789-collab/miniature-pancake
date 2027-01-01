@@ -1,7 +1,7 @@
 [
 {
 "file": "dino8-kernel/include/dino8/kernel/modifier_constraint_params_census113.h",
-"line": 52,
+"line": 53,
 "original": "MkColour(\"seqmod.white_balance.target\", \"#FFFFFF\"),",
 "mutated": "MkColour(\"seqmod.white_balance.target\", \"#0FFFFF\"),",
 "status": "killed",
@@ -9,7 +9,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/modifier_constraint_params_census113.h",
-"line": 52,
+"line": 53,
 "original": "MkColour(\"seqmod.white_balance.target\", \"#FFFFFF\"),",
 "mutated": "MkColour(\"seqmod.white_balance.targetx\", \"#FFFFFF\"),",
 "status": "killed",

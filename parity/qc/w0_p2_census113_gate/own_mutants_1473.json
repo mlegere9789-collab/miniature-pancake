@@ -1,7 +1,7 @@
 [
 {
 "file": "dino8-kernel/include/dino8/kernel/modifier_constraint_params_census113.h",
-"line": 54,
+"line": 55,
 "original": "MkChoice(\"fmodifier.cycles.mode_after\", {\"none\", \"repeat\", \"repeat_offset\", \"mirror\"}, \"repeat\"),",
 "mutated": "MkChoice(\"fmodifier.cycles.mode_after\", {\"none\", \"repeat\", \"repeat_offset\", \"mirror\"}, \"none\"),",
 "status": "killed",
@@ -9,7 +9,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/modifier_constraint_params_census113.h",
-"line": 54,
+"line": 55,
 "original": "MkChoice(\"fmodifier.cycles.mode_after\", {\"none\", \"repeat\", \"repeat_offset\", \"mirror\"}, \"repeat\"),",
 "mutated": "MkChoice(\"fmodifier.cycles.mode_afterx\", {\"none\", \"repeat\", \"repeat_offset\", \"mirror\"}, \"repeat\"),",
 "status": "killed",
@@ -17,7 +17,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/modifier_constraint_params_census113.h",
-"line": 54,
+"line": 55,
 "original": "MkChoice(\"fmodifier.cycles.mode_after\", {\"none\", \"repeat\", \"repeat_offset\", \"mirror\"}, \"repeat\"),",
 "mutated": "MkChoice(\"fmodifier.cycles.mode_after\", {\"nonez\", \"repeat\", \"repeat_offset\", \"mirror\"}, \"repeat\"),",
 "status": "killed",
@@ -25,7 +25,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/modifier_constraint_params_census113.h",
-"line": 54,
+"line": 55,
 "original": "MkChoice(\"fmodifier.cycles.mode_after\", {\"none\", \"repeat\", \"repeat_offset\", \"mirror\"}, \"repeat\"),",
 "mutated": "MkChoice(\"fmodifier.cycles.mode_after\", {\"none\", \"repeat\", \"repeat_offset\"}, \"repeat\"),",
 "status": "killed",
@@ -33,7 +33,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/modifier_constraint_params_census113.h",
-"line": 54,
+"line": 55,
 "original": "MkChoice(\"fmodifier.cycles.mode_after\", {\"none\", \"repeat\", \"repeat_offset\", \"mirror\"}, \"repeat\"),",
 "mutated": "MkChoice(\"fmodifier.cycles.mode_after\", {\"none\", \"repeat\", \"repeat_offset\", \"mirror\", \"zz\"}, \"repeat\"),",
 "status": "killed",

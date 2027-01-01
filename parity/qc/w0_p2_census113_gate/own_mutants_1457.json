@@ -1,7 +1,7 @@
 [
 {
 "file": "dino8-kernel/include/dino8/kernel/modifier_constraint_params_census113.h",
-"line": 46,
+"line": 47,
 "original": "MkChoice(\"seqmod.mask_input_type\", {\"strip\", \"mask\"}, \"strip\"),",
 "mutated": "MkChoice(\"seqmod.mask_input_type\", {\"strip\", \"mask\"}, \"mask\"),",
 "status": "killed",
@@ -9,7 +9,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/modifier_constraint_params_census113.h",
-"line": 46,
+"line": 47,
 "original": "MkChoice(\"seqmod.mask_input_type\", {\"strip\", \"mask\"}, \"strip\"),",
 "mutated": "MkChoice(\"seqmod.mask_input_typex\", {\"strip\", \"mask\"}, \"strip\"),",
 "status": "killed",
@@ -17,7 +17,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/modifier_constraint_params_census113.h",
-"line": 46,
+"line": 47,
 "original": "MkChoice(\"seqmod.mask_input_type\", {\"strip\", \"mask\"}, \"strip\"),",
 "mutated": "MkChoice(\"seqmod.mask_input_type\", {\"stripz\", \"mask\"}, \"strip\"),",
 "status": "killed",
@@ -25,7 +25,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/modifier_constraint_params_census113.h",
-"line": 46,
+"line": 47,
 "original": "MkChoice(\"seqmod.mask_input_type\", {\"strip\", \"mask\"}, \"strip\"),",
 "mutated": "MkChoice(\"seqmod.mask_input_type\", {\"strip\"}, \"strip\"),",
 "status": "killed",
@@ -33,7 +33,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/modifier_constraint_params_census113.h",
-"line": 46,
+"line": 47,
 "original": "MkChoice(\"seqmod.mask_input_type\", {\"strip\", \"mask\"}, \"strip\"),",
 "mutated": "MkChoice(\"seqmod.mask_input_type\", {\"strip\", \"mask\", \"zz\"}, \"strip\"),",
 "status": "killed",

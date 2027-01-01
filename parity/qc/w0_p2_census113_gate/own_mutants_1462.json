@@ -1,7 +1,7 @@
 [
 {
 "file": "dino8-kernel/include/dino8/kernel/modifier_constraint_params_census113.h",
-"line": 51,
+"line": 52,
 "original": "MkChoice(\"seqmod.tonemap.type\", {\"simple\", \"adaptive\"}, \"simple\"),",
 "mutated": "MkChoice(\"seqmod.tonemap.type\", {\"simple\", \"adaptive\"}, \"adaptive\"),",
 "status": "killed",
@@ -9,7 +9,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/modifier_constraint_params_census113.h",
-"line": 51,
+"line": 52,
 "original": "MkChoice(\"seqmod.tonemap.type\", {\"simple\", \"adaptive\"}, \"simple\"),",
 "mutated": "MkChoice(\"seqmod.tonemap.typex\", {\"simple\", \"adaptive\"}, \"simple\"),",
 "status": "killed",
@@ -17,7 +17,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/modifier_constraint_params_census113.h",
-"line": 51,
+"line": 52,
 "original": "MkChoice(\"seqmod.tonemap.type\", {\"simple\", \"adaptive\"}, \"simple\"),",
 "mutated": "MkChoice(\"seqmod.tonemap.type\", {\"simplez\", \"adaptive\"}, \"simple\"),",
 "status": "killed",
@@ -25,7 +25,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/modifier_constraint_params_census113.h",
-"line": 51,
+"line": 52,
 "original": "MkChoice(\"seqmod.tonemap.type\", {\"simple\", \"adaptive\"}, \"simple\"),",
 "mutated": "MkChoice(\"seqmod.tonemap.type\", {\"simple\"}, \"simple\"),",
 "status": "killed",
@@ -33,7 +33,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/modifier_constraint_params_census113.h",
-"line": 51,
+"line": 52,
 "original": "MkChoice(\"seqmod.tonemap.type\", {\"simple\", \"adaptive\"}, \"simple\"),",
 "mutated": "MkChoice(\"seqmod.tonemap.type\", {\"simple\", \"adaptive\", \"zz\"}, \"simple\"),",
 "status": "killed",

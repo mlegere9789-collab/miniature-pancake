@@ -1,12 +1,12 @@
 {
  "file": "dino8-kernel/include/dino8/kernel/modifier_constraint_params_census113.h",
- "note": "Claimed code, two groups, every mutant the tool generates (--max-per-line 100, --max 3000, above the candidate counts, nothing sampled out) at the branch code tip 1440880b7 (later commits hold records only). Group 'settings': the whole modifier and constraint parameter header (BuildRegistry, Registry, FindSpec, Store Has/Get/Number/Set/Undo/Redo/UndoDepth/RedoDepth/Save/Load/Reset, BlendByInfluence, SteppedFrame, CoefficientCount), lines 1-187, seed 11303. Group 'table': the code of the shared typed settings table (model_settings_table.h) that this header relies on for the five kinds it uses: TrimBlanks, Lower, MkSwitch, MkChoice, MkWhole, RealText, MkReal, MkColour (lines 36-98) and AllDigits and Canonical for the switch, choice, whole, real and colour kinds (lines 184-256), seed 11304. Not claimed: the text kind, BuildRegistry and Model of that table (no row here uses them). The Mk calls of the registry (defaults, bounds, words, keys) are additionally covered by 235 hand-made mutants (own_mutants_*.json: thirteen kinds of change applied to every setting line, plus three precisions of the real text format string, all killed).",
+ "note": "Claimed code, two groups, every mutant the tool generates (--max-per-line 100, --max 3000, above the candidate counts, nothing sampled out) at the branch code tip f2351bc11 (later commits hold records only). Group 'settings': the whole modifier and constraint parameter header (BuildRegistry, Registry, FindSpec, Store Has/Get/Number/Set/Undo/Redo/UndoDepth/RedoDepth/Save/Load/Reset, BlendByInfluence, SteppedFrame, CoefficientCount), lines 1-188, seed 11313. Group 'table': the code of the shared typed settings table (model_settings_table.h) that this header relies on for the five kinds it uses: TrimBlanks, Lower, MkSwitch, MkChoice, MkWhole, RealText, MkReal, MkColour (lines 36-98) and AllDigits and Canonical for the switch, choice, whole, real and colour kinds (lines 184-256), seed 11314. Not claimed: the text kind, BuildRegistry and Model of that table (no row here uses them). The Mk calls of the registry (defaults, bounds, words, keys) are additionally covered by 235 hand-made mutants (own_mutants_*.json: thirteen kinds of change applied to every setting line, plus three precisions of the real text format string, all killed).",
  "tests_run": "all 38 tests of the family",
  "groups": [
   {
    "gate": "parity/qc/w0_p2_census113_gate/settings.json",
    "file": "dino8-kernel/include/dino8/kernel/modifier_constraint_params_census113.h",
-   "lines": "1-187",
+   "lines": "1-188",
    "what": "the whole modifier and constraint parameter header",
    "excluded": "nothing",
    "rows": [

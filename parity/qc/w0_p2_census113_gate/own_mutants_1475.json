@@ -1,7 +1,7 @@
 [
 {
 "file": "dino8-kernel/include/dino8/kernel/modifier_constraint_params_census113.h",
-"line": 56,
+"line": 57,
 "original": "MkChoice(\"fmodifier.function.type\", {\"sine\", \"cosine\", \"tangent\", \"square_root\", \"natural_log\", \"normalized_sine\"}, \"sine\"),",
 "mutated": "MkChoice(\"fmodifier.function.type\", {\"sine\", \"cosine\", \"tangent\", \"square_root\", \"natural_log\", \"normalized_sine\"}, \"cosine\"),",
 "status": "killed",
@@ -9,7 +9,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/modifier_constraint_params_census113.h",
-"line": 56,
+"line": 57,
 "original": "MkChoice(\"fmodifier.function.type\", {\"sine\", \"cosine\", \"tangent\", \"square_root\", \"natural_log\", \"normalized_sine\"}, \"sine\"),",
 "mutated": "MkChoice(\"fmodifier.function.typex\", {\"sine\", \"cosine\", \"tangent\", \"square_root\", \"natural_log\", \"normalized_sine\"}, \"sine\"),",
 "status": "killed",
@@ -17,7 +17,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/modifier_constraint_params_census113.h",
-"line": 56,
+"line": 57,
 "original": "MkChoice(\"fmodifier.function.type\", {\"sine\", \"cosine\", \"tangent\", \"square_root\", \"natural_log\", \"normalized_sine\"}, \"sine\"),",
 "mutated": "MkChoice(\"fmodifier.function.type\", {\"sinez\", \"cosine\", \"tangent\", \"square_root\", \"natural_log\", \"normalized_sine\"}, \"sine\"),",
 "status": "killed",
@@ -25,7 +25,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/modifier_constraint_params_census113.h",
-"line": 56,
+"line": 57,
 "original": "MkChoice(\"fmodifier.function.type\", {\"sine\", \"cosine\", \"tangent\", \"square_root\", \"natural_log\", \"normalized_sine\"}, \"sine\"),",
 "mutated": "MkChoice(\"fmodifier.function.type\", {\"sine\", \"cosine\", \"tangent\", \"square_root\", \"natural_log\"}, \"sine\"),",
 "status": "killed",
@@ -33,7 +33,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/modifier_constraint_params_census113.h",
-"line": 56,
+"line": 57,
 "original": "MkChoice(\"fmodifier.function.type\", {\"sine\", \"cosine\", \"tangent\", \"square_root\", \"natural_log\", \"normalized_sine\"}, \"sine\"),",
 "mutated": "MkChoice(\"fmodifier.function.type\", {\"sine\", \"cosine\", \"tangent\", \"square_root\", \"natural_log\", \"normalized_sine\", \"zz\"}, \"sine\"),",
 "status": "killed",

@@ -1,7 +1,7 @@
 [
 {
 "file": "dino8-kernel/include/dino8/kernel/modifier_constraint_params_census113.h",
-"line": 32,
+"line": 33,
 "original": "MkChoice(\"gpmod.build.mode\", {\"sequential\", \"concurrent\", \"additive\"}, \"sequential\"),",
 "mutated": "MkChoice(\"gpmod.build.mode\", {\"sequential\", \"concurrent\", \"additive\"}, \"concurrent\"),",
 "status": "killed",
@@ -9,7 +9,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/modifier_constraint_params_census113.h",
-"line": 32,
+"line": 33,
 "original": "MkChoice(\"gpmod.build.mode\", {\"sequential\", \"concurrent\", \"additive\"}, \"sequential\"),",
 "mutated": "MkChoice(\"gpmod.build.modex\", {\"sequential\", \"concurrent\", \"additive\"}, \"sequential\"),",
 "status": "killed",
@@ -17,7 +17,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/modifier_constraint_params_census113.h",
-"line": 32,
+"line": 33,
 "original": "MkChoice(\"gpmod.build.mode\", {\"sequential\", \"concurrent\", \"additive\"}, \"sequential\"),",
 "mutated": "MkChoice(\"gpmod.build.mode\", {\"sequentialz\", \"concurrent\", \"additive\"}, \"sequential\"),",
 "status": "killed",
@@ -25,7 +25,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/modifier_constraint_params_census113.h",
-"line": 32,
+"line": 33,
 "original": "MkChoice(\"gpmod.build.mode\", {\"sequential\", \"concurrent\", \"additive\"}, \"sequential\"),",
 "mutated": "MkChoice(\"gpmod.build.mode\", {\"sequential\", \"concurrent\"}, \"sequential\"),",
 "status": "killed",
@@ -33,7 +33,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/modifier_constraint_params_census113.h",
-"line": 32,
+"line": 33,
 "original": "MkChoice(\"gpmod.build.mode\", {\"sequential\", \"concurrent\", \"additive\"}, \"sequential\"),",
 "mutated": "MkChoice(\"gpmod.build.mode\", {\"sequential\", \"concurrent\", \"additive\", \"zz\"}, \"sequential\"),",
 "status": "killed",

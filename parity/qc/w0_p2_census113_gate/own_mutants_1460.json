@@ -1,7 +1,7 @@
 [
 {
 "file": "dino8-kernel/include/dino8/kernel/modifier_constraint_params_census113.h",
-"line": 49,
+"line": 50,
 "original": "MkChoice(\"seqmod.curves.mode\", {\"combined\", \"rgb_channels\"}, \"combined\"),",
 "mutated": "MkChoice(\"seqmod.curves.mode\", {\"combined\", \"rgb_channels\"}, \"rgb_channels\"),",
 "status": "killed",
@@ -9,7 +9,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/modifier_constraint_params_census113.h",
-"line": 49,
+"line": 50,
 "original": "MkChoice(\"seqmod.curves.mode\", {\"combined\", \"rgb_channels\"}, \"combined\"),",
 "mutated": "MkChoice(\"seqmod.curves.modex\", {\"combined\", \"rgb_channels\"}, \"combined\"),",
 "status": "killed",
@@ -17,7 +17,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/modifier_constraint_params_census113.h",
-"line": 49,
+"line": 50,
 "original": "MkChoice(\"seqmod.curves.mode\", {\"combined\", \"rgb_channels\"}, \"combined\"),",
 "mutated": "MkChoice(\"seqmod.curves.mode\", {\"combinedz\", \"rgb_channels\"}, \"combined\"),",
 "status": "killed",
@@ -25,7 +25,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/modifier_constraint_params_census113.h",
-"line": 49,
+"line": 50,
 "original": "MkChoice(\"seqmod.curves.mode\", {\"combined\", \"rgb_channels\"}, \"combined\"),",
 "mutated": "MkChoice(\"seqmod.curves.mode\", {\"combined\"}, \"combined\"),",
 "status": "killed",
@@ -33,7 +33,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/modifier_constraint_params_census113.h",
-"line": 49,
+"line": 50,
 "original": "MkChoice(\"seqmod.curves.mode\", {\"combined\", \"rgb_channels\"}, \"combined\"),",
 "mutated": "MkChoice(\"seqmod.curves.mode\", {\"combined\", \"rgb_channels\", \"zz\"}, \"combined\"),",
 "status": "killed",

@@ -1,7 +1,7 @@
 [
 {
 "file": "dino8-kernel/include/dino8/kernel/modifier_constraint_params_census113.h",
-"line": 33,
+"line": 34,
 "original": "MkReal(\"gpmod.lineart.crease_angle\", 90, 0, 180, false),",
 "mutated": "MkReal(\"gpmod.lineart.crease_angle\", 90.5, 0, 180, false),",
 "status": "killed",
@@ -9,7 +9,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/modifier_constraint_params_census113.h",
-"line": 33,
+"line": 34,
 "original": "MkReal(\"gpmod.lineart.crease_angle\", 90, 0, 180, false),",
 "mutated": "MkReal(\"gpmod.lineart.crease_anglex\", 90, 0, 180, false),",
 "status": "killed",
@@ -17,7 +17,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/modifier_constraint_params_census113.h",
-"line": 33,
+"line": 34,
 "original": "MkReal(\"gpmod.lineart.crease_angle\", 90, 0, 180, false),",
 "mutated": "MkReal(\"gpmod.lineart.crease_angle\", 90, 0.001, 180, false),",
 "status": "killed",
@@ -25,7 +25,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/modifier_constraint_params_census113.h",
-"line": 33,
+"line": 34,
 "original": "MkReal(\"gpmod.lineart.crease_angle\", 90, 0, 180, false),",
 "mutated": "MkReal(\"gpmod.lineart.crease_angle\", 90, -0.001, 180, false),",
 "status": "killed",
@@ -33,7 +33,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/modifier_constraint_params_census113.h",
-"line": 33,
+"line": 34,
 "original": "MkReal(\"gpmod.lineart.crease_angle\", 90, 0, 180, false),",
 "mutated": "MkReal(\"gpmod.lineart.crease_angle\", 90, 0, 180.18, false),",
 "status": "killed",
@@ -41,7 +41,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/modifier_constraint_params_census113.h",
-"line": 33,
+"line": 34,
 "original": "MkReal(\"gpmod.lineart.crease_angle\", 90, 0, 180, false),",
 "mutated": "MkReal(\"gpmod.lineart.crease_angle\", 90, 0, 179.82, false),",
 "status": "killed",
@@ -49,7 +49,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/modifier_constraint_params_census113.h",
-"line": 33,
+"line": 34,
 "original": "MkReal(\"gpmod.lineart.crease_angle\", 90, 0, 180, false),",
 "mutated": "MkReal(\"gpmod.lineart.crease_angle\", 90, 0, 180, true),",
 "status": "killed",
