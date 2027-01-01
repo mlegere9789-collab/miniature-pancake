@@ -37,6 +37,7 @@ inline std::vector<Spec> BuildRegistry() {
       ms::MkText("session.program_name", "Dino 8", 64, false),
       ms::MkText("drawing.saved_path", "", 260, true),
       ms::MkReal("drawing.last_update_julian", 2451544.5, 0.0, 10000000.0, true),
+      ms::MkReal("ucs.x_direction_component", 1.0, -1.0, 1.0, false),
       ms::MkText("files.help_location", "", 260, true),
       ms::MkText("files.text_editor", "", 260, true),
       ms::MkSwitch("layout.show_paper_background", true),

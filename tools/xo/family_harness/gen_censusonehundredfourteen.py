@@ -36,6 +36,7 @@ SPEC = [
     ('D8-AUTOCAD-CENSUS-0490', 'session.program_name', 't', 'Dino 8', (64, False), 'PROGRAM system variable', 'the program name'),
     ('D8-AUTOCAD-CENSUS-0515', 'drawing.saved_path', 't', '', (260, True), 'SAVENAME system variable', 'the name and path of the saved drawing'),
     ('D8-AUTOCAD-CENSUS-0559', 'drawing.last_update_julian', 'r', 2451544.5, (0, 10000000, True), 'TDUPDATE system variable', 'the local time of the last update as a Julian date number'),
+    ('D8-AUTOCAD-CENSUS-0588', 'ucs.x_direction_component', 'r', 1.0, (-1.0, 1.0, False), 'UCSXDIR system variable', 'one component of the unit direction of the X axis of the current coordinate system'),
     ('D8-AUTOCAD-CENSUS-0855', 'files.help_location', 't', '', (260, True), 'Help and Miscellaneous File Names options', 'the help location'),
     ('D8-AUTOCAD-CENSUS-0856', 'files.text_editor', 't', '', (260, True), 'Text Editor, Dictionary and Font File Names options', 'the text editor program'),
     ('D8-AUTOCAD-CENSUS-0884', 'layout.show_paper_background', 'b', True, None, 'Layout elements options', 'whether a layout shows its paper background'),

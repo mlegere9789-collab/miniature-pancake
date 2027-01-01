@@ -410,8 +410,49 @@
   "notes": "P2 census114 2027-01-01: test extra::FamCensusOneHundredFourteenDrawingLastUpdateJulian in dino8-kernel/tests/extra/fam_censusonehundredfourteen_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfourteen.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting drawing.last_update_julian as a decimal number above 0 up to 10000000 (bounds compared to double precision), default 2451544.5, remainder in open row D8-AUTOCAD-SPLITB-3339"
  },
  {
-  "id": "D8-AUTOCAD-CENSUS-0855",
+  "id": "D8-AUTOCAD-CENSUS-0588",
   "split_id": "D8-AUTOCAD-SPLITB-3340",
+  "test": "extra::FamCensusOneHundredFourteenUcsXDirectionComponent",
+  "program": "autocad",
+  "op": "the model setting ucs.x_direction_component as a decimal number from -1 up to 1 (bounds compared to double precision), default 1",
+  "statement": "Dino 8 keeps the UCSXDIR system variable (one component of the unit direction of the X axis of the current coordinate system) as the model setting ucs.x_direction_component, a decimal number from -1 up to 1 (bounds compared to double precision), default 1: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "corpus": "fam_censusonehundredfourteen_tests.cpp: ucs.x_direction_component offered the oracle's accepted and refused texts, saved and reloaded, loaded from 22 settings texts, and walked through an undo and redo script",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   }
+  ],
+  "rest": "what the setting does in the application (one component of the unit direction of the X axis of the current coordinate system), the reference application's own panel, values, ranges and defaults, and its own file format",
+  "notes": "P2 census114 2027-01-01: test extra::FamCensusOneHundredFourteenUcsXDirectionComponent in dino8-kernel/tests/extra/fam_censusonehundredfourteen_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfourteen.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting ucs.x_direction_component as a decimal number from -1 up to 1 (bounds compared to double precision), default 1, remainder in open row D8-AUTOCAD-SPLITB-3340"
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0855",
+  "split_id": "D8-AUTOCAD-SPLITB-3341",
   "test": "extra::FamCensusOneHundredFourteenFilesHelpLocation",
   "program": "autocad",
   "op": "the model setting files.help_location as text of at most 260 bytes with blanks around it removed, no control characters, an empty text is accepted, default \"\"",
@@ -448,11 +489,11 @@
    }
   ],
   "rest": "what the setting does in the application (the help location), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census114 2027-01-01: test extra::FamCensusOneHundredFourteenFilesHelpLocation in dino8-kernel/tests/extra/fam_censusonehundredfourteen_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfourteen.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting files.help_location as text of at most 260 bytes with blanks around it removed, no control characters, an empty text is accepted, default \"\", remainder in open row D8-AUTOCAD-SPLITB-3340"
+  "notes": "P2 census114 2027-01-01: test extra::FamCensusOneHundredFourteenFilesHelpLocation in dino8-kernel/tests/extra/fam_censusonehundredfourteen_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfourteen.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting files.help_location as text of at most 260 bytes with blanks around it removed, no control characters, an empty text is accepted, default \"\", remainder in open row D8-AUTOCAD-SPLITB-3341"
  },
  {
   "id": "D8-AUTOCAD-CENSUS-0856",
-  "split_id": "D8-AUTOCAD-SPLITB-3341",
+  "split_id": "D8-AUTOCAD-SPLITB-3342",
   "test": "extra::FamCensusOneHundredFourteenFilesTextEditor",
   "program": "autocad",
   "op": "the model setting files.text_editor as text of at most 260 bytes with blanks around it removed, no control characters, an empty text is accepted, default \"\"",
@@ -489,11 +530,11 @@
    }
   ],
   "rest": "what the setting does in the application (the text editor program), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census114 2027-01-01: test extra::FamCensusOneHundredFourteenFilesTextEditor in dino8-kernel/tests/extra/fam_censusonehundredfourteen_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfourteen.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting files.text_editor as text of at most 260 bytes with blanks around it removed, no control characters, an empty text is accepted, default \"\", remainder in open row D8-AUTOCAD-SPLITB-3341"
+  "notes": "P2 census114 2027-01-01: test extra::FamCensusOneHundredFourteenFilesTextEditor in dino8-kernel/tests/extra/fam_censusonehundredfourteen_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfourteen.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting files.text_editor as text of at most 260 bytes with blanks around it removed, no control characters, an empty text is accepted, default \"\", remainder in open row D8-AUTOCAD-SPLITB-3342"
  },
  {
   "id": "D8-AUTOCAD-CENSUS-0884",
-  "split_id": "D8-AUTOCAD-SPLITB-3342",
+  "split_id": "D8-AUTOCAD-SPLITB-3343",
   "test": "extra::FamCensusOneHundredFourteenLayoutShowPaperBackground",
   "program": "autocad",
   "op": "the model setting layout.show_paper_background as a switch (true, false, 1, 0, on or off in any letter case), default true",
@@ -530,11 +571,11 @@
    }
   ],
   "rest": "what the setting does in the application (whether a layout shows its paper background), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census114 2027-01-01: test extra::FamCensusOneHundredFourteenLayoutShowPaperBackground in dino8-kernel/tests/extra/fam_censusonehundredfourteen_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfourteen.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting layout.show_paper_background as a switch (true, false, 1, 0, on or off in any letter case), default true, remainder in open row D8-AUTOCAD-SPLITB-3342"
+  "notes": "P2 census114 2027-01-01: test extra::FamCensusOneHundredFourteenLayoutShowPaperBackground in dino8-kernel/tests/extra/fam_censusonehundredfourteen_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfourteen.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting layout.show_paper_background as a switch (true, false, 1, 0, on or off in any letter case), default true, remainder in open row D8-AUTOCAD-SPLITB-3343"
  },
  {
   "id": "D8-AUTOCAD-CENSUS-0887",
-  "split_id": "D8-AUTOCAD-SPLITB-3343",
+  "split_id": "D8-AUTOCAD-SPLITB-3344",
   "test": "extra::FamCensusOneHundredFourteenSaveThumbnailPreview",
   "program": "autocad",
   "op": "the model setting save.thumbnail_preview as one of the words none, small, large (any letter case), default small",
@@ -571,11 +612,11 @@
    }
   ],
   "rest": "what the setting does in the application (the size of the preview image saved with a drawing), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census114 2027-01-01: test extra::FamCensusOneHundredFourteenSaveThumbnailPreview in dino8-kernel/tests/extra/fam_censusonehundredfourteen_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfourteen.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting save.thumbnail_preview as one of the words none, small, large (any letter case), default small, remainder in open row D8-AUTOCAD-SPLITB-3343"
+  "notes": "P2 census114 2027-01-01: test extra::FamCensusOneHundredFourteenSaveThumbnailPreview in dino8-kernel/tests/extra/fam_censusonehundredfourteen_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfourteen.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting save.thumbnail_preview as one of the words none, small, large (any letter case), default small, remainder in open row D8-AUTOCAD-SPLITB-3344"
  },
  {
   "id": "D8-AUTOCAD-CENSUS-0899",
-  "split_id": "D8-AUTOCAD-SPLITB-3344",
+  "split_id": "D8-AUTOCAD-SPLITB-3345",
   "test": "extra::FamCensusOneHundredFourteenPlotDefaultDevice",
   "program": "autocad",
   "op": "the model setting plot.default_device as text of at most 64 bytes with blanks around it removed, no control characters, an empty text is refused, default \"None\"",
@@ -612,11 +653,11 @@
    }
   ],
   "rest": "what the setting does in the application (the default output device of a new drawing), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census114 2027-01-01: test extra::FamCensusOneHundredFourteenPlotDefaultDevice in dino8-kernel/tests/extra/fam_censusonehundredfourteen_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfourteen.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting plot.default_device as text of at most 64 bytes with blanks around it removed, no control characters, an empty text is refused, default \"None\", remainder in open row D8-AUTOCAD-SPLITB-3344"
+  "notes": "P2 census114 2027-01-01: test extra::FamCensusOneHundredFourteenPlotDefaultDevice in dino8-kernel/tests/extra/fam_censusonehundredfourteen_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfourteen.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting plot.default_device as text of at most 64 bytes with blanks around it removed, no control characters, an empty text is refused, default \"None\", remainder in open row D8-AUTOCAD-SPLITB-3345"
  },
  {
   "id": "D8-AUTOCAD-CENSUS-0926",
-  "split_id": "D8-AUTOCAD-SPLITB-3345",
+  "split_id": "D8-AUTOCAD-SPLITB-3346",
   "test": "extra::FamCensusOneHundredFourteenInfocenterBalloonSeconds",
   "program": "autocad",
   "op": "the model setting infocenter.balloon_seconds as a whole number from 1 to 60, default 5",
@@ -653,11 +694,11 @@
    }
   ],
   "rest": "what the setting does in the application (how many seconds a notification balloon stays), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census114 2027-01-01: test extra::FamCensusOneHundredFourteenInfocenterBalloonSeconds in dino8-kernel/tests/extra/fam_censusonehundredfourteen_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfourteen.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting infocenter.balloon_seconds as a whole number from 1 to 60, default 5, remainder in open row D8-AUTOCAD-SPLITB-3345"
+  "notes": "P2 census114 2027-01-01: test extra::FamCensusOneHundredFourteenInfocenterBalloonSeconds in dino8-kernel/tests/extra/fam_censusonehundredfourteen_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfourteen.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting infocenter.balloon_seconds as a whole number from 1 to 60, default 5, remainder in open row D8-AUTOCAD-SPLITB-3346"
  },
  {
   "id": "D8-AUTOCAD-CENSUS-0929",
-  "split_id": "D8-AUTOCAD-SPLITB-3346",
+  "split_id": "D8-AUTOCAD-SPLITB-3347",
   "test": "extra::FamCensusOneHundredFourteenEnablerCheckOnline",
   "program": "autocad",
   "op": "the model setting enabler.check_online as a switch (true, false, 1, 0, on or off in any letter case), default true",
@@ -694,11 +735,11 @@
    }
   ],
   "rest": "what the setting does in the application (whether an online check for object enablers is made), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census114 2027-01-01: test extra::FamCensusOneHundredFourteenEnablerCheckOnline in dino8-kernel/tests/extra/fam_censusonehundredfourteen_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfourteen.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting enabler.check_online as a switch (true, false, 1, 0, on or off in any letter case), default true, remainder in open row D8-AUTOCAD-SPLITB-3346"
+  "notes": "P2 census114 2027-01-01: test extra::FamCensusOneHundredFourteenEnablerCheckOnline in dino8-kernel/tests/extra/fam_censusonehundredfourteen_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfourteen.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting enabler.check_online as a switch (true, false, 1, 0, on or off in any letter case), default true, remainder in open row D8-AUTOCAD-SPLITB-3347"
  },
  {
   "id": "D8-AUTOCAD-CENSUS-0930",
-  "split_id": "D8-AUTOCAD-SPLITB-3347",
+  "split_id": "D8-AUTOCAD-SPLITB-3348",
   "test": "extra::FamCensusOneHundredFourteenSecurityLoadPolicy",
   "program": "autocad",
   "op": "the model setting security.load_policy as one of the words off, trusted_only, ask (any letter case), default ask",
@@ -735,11 +776,11 @@
    }
   ],
   "rest": "what the setting does in the application (how files outside trusted locations are loaded), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census114 2027-01-01: test extra::FamCensusOneHundredFourteenSecurityLoadPolicy in dino8-kernel/tests/extra/fam_censusonehundredfourteen_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfourteen.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting security.load_policy as one of the words off, trusted_only, ask (any letter case), default ask, remainder in open row D8-AUTOCAD-SPLITB-3347"
+  "notes": "P2 census114 2027-01-01: test extra::FamCensusOneHundredFourteenSecurityLoadPolicy in dino8-kernel/tests/extra/fam_censusonehundredfourteen_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfourteen.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting security.load_policy as one of the words off, trusted_only, ask (any letter case), default ask, remainder in open row D8-AUTOCAD-SPLITB-3348"
  },
  {
   "id": "D8-AUTOCAD-CENSUS-0931",
-  "split_id": "D8-AUTOCAD-SPLITB-3348",
+  "split_id": "D8-AUTOCAD-SPLITB-3349",
   "test": "extra::FamCensusOneHundredFourteenBehaviorDoubleClickEdits",
   "program": "autocad",
   "op": "the model setting behavior.double_click_edits as a switch (true, false, 1, 0, on or off in any letter case), default true",
@@ -776,11 +817,11 @@
    }
   ],
   "rest": "what the setting does in the application (whether a double click edits the object), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census114 2027-01-01: test extra::FamCensusOneHundredFourteenBehaviorDoubleClickEdits in dino8-kernel/tests/extra/fam_censusonehundredfourteen_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfourteen.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting behavior.double_click_edits as a switch (true, false, 1, 0, on or off in any letter case), default true, remainder in open row D8-AUTOCAD-SPLITB-3348"
+  "notes": "P2 census114 2027-01-01: test extra::FamCensusOneHundredFourteenBehaviorDoubleClickEdits in dino8-kernel/tests/extra/fam_censusonehundredfourteen_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfourteen.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting behavior.double_click_edits as a switch (true, false, 1, 0, on or off in any letter case), default true, remainder in open row D8-AUTOCAD-SPLITB-3349"
  },
  {
   "id": "D8-AUTOCAD-CENSUS-0935",
-  "split_id": "D8-AUTOCAD-SPLITB-3349",
+  "split_id": "D8-AUTOCAD-SPLITB-3350",
   "test": "extra::FamCensusOneHundredFourteenFieldsUpdateEvent",
   "program": "autocad",
   "op": "the model setting fields.update_event as one of the words open, save, plot, all (any letter case), default save",
@@ -817,11 +858,11 @@
    }
   ],
   "rest": "what the setting does in the application (the event that updates fields), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census114 2027-01-01: test extra::FamCensusOneHundredFourteenFieldsUpdateEvent in dino8-kernel/tests/extra/fam_censusonehundredfourteen_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfourteen.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting fields.update_event as one of the words open, save, plot, all (any letter case), default save, remainder in open row D8-AUTOCAD-SPLITB-3349"
+  "notes": "P2 census114 2027-01-01: test extra::FamCensusOneHundredFourteenFieldsUpdateEvent in dino8-kernel/tests/extra/fam_censusonehundredfourteen_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfourteen.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting fields.update_event as one of the words open, save, plot, all (any letter case), default save, remainder in open row D8-AUTOCAD-SPLITB-3350"
  },
  {
   "id": "D8-AUTOCAD-CENSUS-0944",
-  "split_id": "D8-AUTOCAD-SPLITB-3350",
+  "split_id": "D8-AUTOCAD-SPLITB-3351",
   "test": "extra::FamCensusOneHundredFourteenAutotrackShowPolarVector",
   "program": "autocad",
   "op": "the model setting autotrack.show_polar_vector as a switch (true, false, 1, 0, on or off in any letter case), default true",
@@ -858,11 +899,11 @@
    }
   ],
   "rest": "what the setting does in the application (whether the polar tracking vector is displayed), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census114 2027-01-01: test extra::FamCensusOneHundredFourteenAutotrackShowPolarVector in dino8-kernel/tests/extra/fam_censusonehundredfourteen_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfourteen.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting autotrack.show_polar_vector as a switch (true, false, 1, 0, on or off in any letter case), default true, remainder in open row D8-AUTOCAD-SPLITB-3350"
+  "notes": "P2 census114 2027-01-01: test extra::FamCensusOneHundredFourteenAutotrackShowPolarVector in dino8-kernel/tests/extra/fam_censusonehundredfourteen_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfourteen.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting autotrack.show_polar_vector as a switch (true, false, 1, 0, on or off in any letter case), default true, remainder in open row D8-AUTOCAD-SPLITB-3351"
  },
  {
   "id": "D8-AUTOCAD-CENSUS-0948",
-  "split_id": "D8-AUTOCAD-SPLITB-3351",
+  "split_id": "D8-AUTOCAD-SPLITB-3352",
   "test": "extra::FamCensusOneHundredFourteenAlignmentAcquireMode",
   "program": "autocad",
   "op": "the model setting alignment.acquire_mode as one of the words automatic, shift (any letter case), default automatic",
@@ -899,11 +940,11 @@
    }
   ],
   "rest": "what the setting does in the application (how alignment points are acquired), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census114 2027-01-01: test extra::FamCensusOneHundredFourteenAlignmentAcquireMode in dino8-kernel/tests/extra/fam_censusonehundredfourteen_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfourteen.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting alignment.acquire_mode as one of the words automatic, shift (any letter case), default automatic, remainder in open row D8-AUTOCAD-SPLITB-3351"
+  "notes": "P2 census114 2027-01-01: test extra::FamCensusOneHundredFourteenAlignmentAcquireMode in dino8-kernel/tests/extra/fam_censusonehundredfourteen_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfourteen.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting alignment.acquire_mode as one of the words automatic, shift (any letter case), default automatic, remainder in open row D8-AUTOCAD-SPLITB-3352"
  },
  {
   "id": "D8-AUTOCAD-CENSUS-0950",
-  "split_id": "D8-AUTOCAD-SPLITB-3352",
+  "split_id": "D8-AUTOCAD-SPLITB-3353",
   "test": "extra::FamCensusOneHundredFourteenCameraGlyphColour",
   "program": "autocad",
   "op": "the model setting camera_glyph.colour as a colour of six hexadecimal digits with or without a leading #, kept as #RRGGBB in capitals, default #3C8CFF",
@@ -940,11 +981,11 @@
    }
   ],
   "rest": "what the setting does in the application (the colour of a camera glyph), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census114 2027-01-01: test extra::FamCensusOneHundredFourteenCameraGlyphColour in dino8-kernel/tests/extra/fam_censusonehundredfourteen_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfourteen.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting camera_glyph.colour as a colour of six hexadecimal digits with or without a leading #, kept as #RRGGBB in capitals, default #3C8CFF, remainder in open row D8-AUTOCAD-SPLITB-3352"
+  "notes": "P2 census114 2027-01-01: test extra::FamCensusOneHundredFourteenCameraGlyphColour in dino8-kernel/tests/extra/fam_censusonehundredfourteen_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfourteen.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting camera_glyph.colour as a colour of six hexadecimal digits with or without a leading #, kept as #RRGGBB in capitals, default #3C8CFF, remainder in open row D8-AUTOCAD-SPLITB-3353"
  },
  {
   "id": "D8-AUTOCAD-CENSUS-0958",
-  "split_id": "D8-AUTOCAD-SPLITB-3353",
+  "split_id": "D8-AUTOCAD-SPLITB-3354",
   "test": "extra::FamCensusOneHundredFourteenAnimationOutputFormat",
   "program": "autocad",
   "op": "the model setting animation.output_format as one of the words mp4, avi, webm, mov (any letter case), default mp4",
@@ -981,11 +1022,11 @@
    }
   ],
   "rest": "what the setting does in the application (the file format of an animation output), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census114 2027-01-01: test extra::FamCensusOneHundredFourteenAnimationOutputFormat in dino8-kernel/tests/extra/fam_censusonehundredfourteen_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfourteen.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting animation.output_format as one of the words mp4, avi, webm, mov (any letter case), default mp4, remainder in open row D8-AUTOCAD-SPLITB-3353"
+  "notes": "P2 census114 2027-01-01: test extra::FamCensusOneHundredFourteenAnimationOutputFormat in dino8-kernel/tests/extra/fam_censusonehundredfourteen_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfourteen.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting animation.output_format as one of the words mp4, avi, webm, mov (any letter case), default mp4, remainder in open row D8-AUTOCAD-SPLITB-3354"
  },
  {
   "id": "D8-AUTOCAD-CENSUS-0959",
-  "split_id": "D8-AUTOCAD-SPLITB-3354",
+  "split_id": "D8-AUTOCAD-SPLITB-3355",
   "test": "extra::FamCensusOneHundredFourteenSelectionNounVerb",
   "program": "autocad",
   "op": "the model setting selection.noun_verb as a switch (true, false, 1, 0, on or off in any letter case), default true",
@@ -1022,11 +1063,11 @@
    }
   ],
   "rest": "what the setting does in the application (whether objects may be selected before a command is started), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census114 2027-01-01: test extra::FamCensusOneHundredFourteenSelectionNounVerb in dino8-kernel/tests/extra/fam_censusonehundredfourteen_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfourteen.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting selection.noun_verb as a switch (true, false, 1, 0, on or off in any letter case), default true, remainder in open row D8-AUTOCAD-SPLITB-3354"
+  "notes": "P2 census114 2027-01-01: test extra::FamCensusOneHundredFourteenSelectionNounVerb in dino8-kernel/tests/extra/fam_censusonehundredfourteen_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfourteen.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting selection.noun_verb as a switch (true, false, 1, 0, on or off in any letter case), default true, remainder in open row D8-AUTOCAD-SPLITB-3355"
  },
  {
   "id": "D8-AUTOCAD-CENSUS-0963",
-  "split_id": "D8-AUTOCAD-SPLITB-3355",
+  "split_id": "D8-AUTOCAD-SPLITB-3356",
   "test": "extra::FamCensusOneHundredFourteenSelectionEffectWindowColour",
   "program": "autocad",
   "op": "the model setting selection_effect.window_colour as a colour of six hexadecimal digits with or without a leading #, kept as #RRGGBB in capitals, default #5078C8",
@@ -1063,11 +1104,11 @@
    }
   ],
   "rest": "what the setting does in the application (the colour of the selection window), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census114 2027-01-01: test extra::FamCensusOneHundredFourteenSelectionEffectWindowColour in dino8-kernel/tests/extra/fam_censusonehundredfourteen_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfourteen.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting selection_effect.window_colour as a colour of six hexadecimal digits with or without a leading #, kept as #RRGGBB in capitals, default #5078C8, remainder in open row D8-AUTOCAD-SPLITB-3355"
+  "notes": "P2 census114 2027-01-01: test extra::FamCensusOneHundredFourteenSelectionEffectWindowColour in dino8-kernel/tests/extra/fam_censusonehundredfourteen_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfourteen.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting selection_effect.window_colour as a colour of six hexadecimal digits with or without a leading #, kept as #RRGGBB in capitals, default #5078C8, remainder in open row D8-AUTOCAD-SPLITB-3356"
  },
  {
   "id": "D8-AUTOCAD-CENSUS-0976",
-  "split_id": "D8-AUTOCAD-SPLITB-3356",
+  "split_id": "D8-AUTOCAD-SPLITB-3357",
   "test": "extra::FamCensusOneHundredFourteenProfilesCurrentName",
   "program": "autocad",
   "op": "the model setting profiles.current_name as text of at most 64 bytes with blanks around it removed, no control characters, an empty text is refused, default \"Default\"",
@@ -1104,6 +1145,6 @@
    }
   ],
   "rest": "what the setting does in the application (the name of the current profile), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census114 2027-01-01: test extra::FamCensusOneHundredFourteenProfilesCurrentName in dino8-kernel/tests/extra/fam_censusonehundredfourteen_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfourteen.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting profiles.current_name as text of at most 64 bytes with blanks around it removed, no control characters, an empty text is refused, default \"Default\", remainder in open row D8-AUTOCAD-SPLITB-3356"
+  "notes": "P2 census114 2027-01-01: test extra::FamCensusOneHundredFourteenProfilesCurrentName in dino8-kernel/tests/extra/fam_censusonehundredfourteen_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfourteen.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting profiles.current_name as text of at most 64 bytes with blanks around it removed, no control characters, an empty text is refused, default \"Default\", remainder in open row D8-AUTOCAD-SPLITB-3357"
  }
 ]
