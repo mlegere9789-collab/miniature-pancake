@@ -1,0 +1,10 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/stroke_layer_doc_census107.h",
+"line": 867,
+"original": "if (!l.lock && !l.hide && HasFrame(l, frame_)) targets.push_back(&l);",
+"mutated": "if (!l.hide && HasFrame(l, frame_)) targets.push_back(&l);",
+"status": "killed",
+"round": "operand dropped: locked layers skipped by frame_duplicate all"
+}
+]

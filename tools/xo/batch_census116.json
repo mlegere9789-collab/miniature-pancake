@@ -1,0 +1,2471 @@
+{
+ "batch_id": "p2-census116",
+ "branch": "w0-p2-census116",
+ "scope_note": "These credits cover 54 census rows of two programs (Archicad rows of the analysis, schedule, visualisation, zone, unit and property groups) whose text names an analysis, report or schedule output parameter (a report period or format word, an area or volume measure, a sampling count, a threshold, a unit or a render choice); each row is rewritten into a measurable clause set on a typed settings table of its own (declared kind, range and default, accepted and refused texts, save and reload, load counting, undo and redo) and pinned by tables from an independent Python model; none claims equality with the reference application and the part of each row that is left is an open remainder row.",
+ "claim_map": {
+  "file": "dino8-kernel/include/dino8/kernel/analysis_report_settings_censusonehundredsixteen.h; dino8-kernel/include/dino8/kernel/model_settings_table.h",
+  "note": "Claimed code: (1) the whole settings registry header analysis_report_settings_censusonehundredsixteen.h, lines 1-183 (BuildRegistry, Registry, FindSpec, Model Has/Get/Number/Set/Undo/Redo/UndoDepth/RedoDepth/Save/Load/Reset); (2) the helpers of model_settings_table.h that the registry and Model rely on: TrimBlanks, Lower, RealText and the MkSwitch, MkChoice, MkWhole, MkReal, MkColour and MkText builders, lines 36-109; (3) AllDigits and the whole of Canonical (switch, word list, whole number, real number, colour and text branches), lines 184-267. Not claimed and not gated: BuildRegistry, Registry, FindSpec and Model of model_settings_table.h (lines 111-182 and 269-352), which belong to another lane's settings table and which no row here uses. Every mutant the tool generates is run (--max-per-line 100, --max 3000, above the candidate count, nothing sampled out), at the branch tip, the seed named in each gate file. The Mk builder calls in BuildRegistry (defaults, bounds, words, limits, keys) are additionally covered by hand-made mutants (own_mutants_*.json).",
+  "tests_run": "all 54 tests of the family",
+  "groups": [
+   {
+    "gate": "parity/qc/w0_p2_census116_gate/registry.json",
+    "file": "dino8-kernel/include/dino8/kernel/analysis_report_settings_censusonehundredsixteen.h",
+    "lines": "1-183",
+    "what": "the settings registry header with its Model",
+    "excluded": "nothing",
+    "rows": [
+     "D8-ARCHICAD-ANALYSIS-0005",
+     "D8-ARCHICAD-ANALYSIS-0010",
+     "D8-ARCHICAD-ANALYSIS-0011",
+     "D8-ARCHICAD-ANALYSIS-0018",
+     "D8-ARCHICAD-ANALYSIS-0027",
+     "D8-ARCHICAD-ANALYSIS-0028",
+     "D8-ARCHICAD-ANALYSIS-0030",
+     "D8-ARCHICAD-ANALYSIS-0012",
+     "D8-ARCHICAD-ANALYSIS-0006",
+     "D8-ARCHICAD-ANALYSIS-0008",
+     "D8-ARCHICAD-ANALYSIS-0031",
+     "D8-ARCHICAD-ANALYSIS-0032",
+     "D8-ARCHICAD-ANALYSIS-0026",
+     "D8-ARCHICAD-ANALYSIS-0024",
+     "D8-ARCHICAD-ANALYSIS-0019",
+     "D8-ARCHICAD-ANALYSIS-0014",
+     "D8-ARCHICAD-ANALYSIS-0016",
+     "D8-ARCHICAD-ANALYSIS-0001",
+     "D8-ARCHICAD-SCHED-0003",
+     "D8-ARCHICAD-SCHED-0017",
+     "D8-ARCHICAD-SCHED-0019",
+     "D8-ARCHICAD-SCHED-0002",
+     "D8-ARCHICAD-SCHED-0020",
+     "D8-ARCHICAD-SCHED-0026",
+     "D8-ARCHICAD-SCHED-0022",
+     "D8-ARCHICAD-SCHED-0032",
+     "D8-ARCHICAD-VIZ-0001",
+     "D8-ARCHICAD-VIZ-0003",
+     "D8-ARCHICAD-VIZ-0004",
+     "D8-ARCHICAD-VIZ-0006",
+     "D8-ARCHICAD-VIZ-0007",
+     "D8-ARCHICAD-VIZ-0008",
+     "D8-ARCHICAD-VIZ-0010",
+     "D8-ARCHICAD-VIZ-0023",
+     "D8-ARCHICAD-VIZ-0002",
+     "D8-ARCHICAD-CENSUS-0362",
+     "D8-ARCHICAD-CENSUS-0363",
+     "D8-ARCHICAD-CENSUS-0342",
+     "D8-ARCHICAD-CENSUS-0327",
+     "D8-ARCHICAD-CENSUS-0163",
+     "D8-ARCHICAD-TOOLBOX-0163",
+     "D8-ARCHICAD-TOOLBOX-0164",
+     "D8-ARCHICAD-TOOLBOX-0162",
+     "D8-ARCHICAD-UI-0016",
+     "D8-ARCHICAD-ATTRIB-0033",
+     "D8-ARCHICAD-ATTRIB-0034",
+     "D8-ARCHICAD-STRUCT-0010",
+     "D8-ARCHICAD-CAD2D-0011",
+     "D8-ARCHICAD-GRAPHIC-0011",
+     "D8-ARCHICAD-NAV-0009",
+     "D8-ARCHICAD-MEP-0010",
+     "D8-ARCHICAD-IFC-0050",
+     "D8-ARCHICAD-PROPS-0003",
+     "D8-ARCHICAD-PROPS-0010"
+    ]
+   },
+   {
+    "gate": "parity/qc/w0_p2_census116_gate/helpers.json",
+    "file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+    "lines": "36-109",
+    "what": "TrimBlanks, Lower, RealText and the Mk builders of the settings table",
+    "excluded": "nothing",
+    "rows": [
+     "D8-ARCHICAD-ANALYSIS-0005",
+     "D8-ARCHICAD-ANALYSIS-0010",
+     "D8-ARCHICAD-ANALYSIS-0011",
+     "D8-ARCHICAD-ANALYSIS-0018",
+     "D8-ARCHICAD-ANALYSIS-0027",
+     "D8-ARCHICAD-ANALYSIS-0028",
+     "D8-ARCHICAD-ANALYSIS-0030",
+     "D8-ARCHICAD-ANALYSIS-0012",
+     "D8-ARCHICAD-ANALYSIS-0006",
+     "D8-ARCHICAD-ANALYSIS-0008",
+     "D8-ARCHICAD-ANALYSIS-0031",
+     "D8-ARCHICAD-ANALYSIS-0032",
+     "D8-ARCHICAD-ANALYSIS-0026",
+     "D8-ARCHICAD-ANALYSIS-0024",
+     "D8-ARCHICAD-ANALYSIS-0019",
+     "D8-ARCHICAD-ANALYSIS-0014",
+     "D8-ARCHICAD-ANALYSIS-0016",
+     "D8-ARCHICAD-ANALYSIS-0001",
+     "D8-ARCHICAD-SCHED-0003",
+     "D8-ARCHICAD-SCHED-0017",
+     "D8-ARCHICAD-SCHED-0019",
+     "D8-ARCHICAD-SCHED-0002",
+     "D8-ARCHICAD-SCHED-0020",
+     "D8-ARCHICAD-SCHED-0026",
+     "D8-ARCHICAD-SCHED-0022",
+     "D8-ARCHICAD-SCHED-0032",
+     "D8-ARCHICAD-VIZ-0001",
+     "D8-ARCHICAD-VIZ-0003",
+     "D8-ARCHICAD-VIZ-0004",
+     "D8-ARCHICAD-VIZ-0006",
+     "D8-ARCHICAD-VIZ-0007",
+     "D8-ARCHICAD-VIZ-0008",
+     "D8-ARCHICAD-VIZ-0010",
+     "D8-ARCHICAD-VIZ-0023",
+     "D8-ARCHICAD-VIZ-0002",
+     "D8-ARCHICAD-CENSUS-0362",
+     "D8-ARCHICAD-CENSUS-0363",
+     "D8-ARCHICAD-CENSUS-0342",
+     "D8-ARCHICAD-CENSUS-0327",
+     "D8-ARCHICAD-CENSUS-0163",
+     "D8-ARCHICAD-TOOLBOX-0163",
+     "D8-ARCHICAD-TOOLBOX-0164",
+     "D8-ARCHICAD-TOOLBOX-0162",
+     "D8-ARCHICAD-UI-0016",
+     "D8-ARCHICAD-ATTRIB-0033",
+     "D8-ARCHICAD-ATTRIB-0034",
+     "D8-ARCHICAD-STRUCT-0010",
+     "D8-ARCHICAD-CAD2D-0011",
+     "D8-ARCHICAD-GRAPHIC-0011",
+     "D8-ARCHICAD-NAV-0009",
+     "D8-ARCHICAD-MEP-0010",
+     "D8-ARCHICAD-IFC-0050",
+     "D8-ARCHICAD-PROPS-0003",
+     "D8-ARCHICAD-PROPS-0010"
+    ]
+   },
+   {
+    "gate": "parity/qc/w0_p2_census116_gate/canon.json",
+    "file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+    "lines": "184-267",
+    "what": "AllDigits and Canonical for all six kinds (switch, word list, whole number, real number, colour, text)",
+    "excluded": "nothing",
+    "rows": [
+     "D8-ARCHICAD-ANALYSIS-0005",
+     "D8-ARCHICAD-ANALYSIS-0010",
+     "D8-ARCHICAD-ANALYSIS-0011",
+     "D8-ARCHICAD-ANALYSIS-0018",
+     "D8-ARCHICAD-ANALYSIS-0027",
+     "D8-ARCHICAD-ANALYSIS-0028",
+     "D8-ARCHICAD-ANALYSIS-0030",
+     "D8-ARCHICAD-ANALYSIS-0012",
+     "D8-ARCHICAD-ANALYSIS-0006",
+     "D8-ARCHICAD-ANALYSIS-0008",
+     "D8-ARCHICAD-ANALYSIS-0031",
+     "D8-ARCHICAD-ANALYSIS-0032",
+     "D8-ARCHICAD-ANALYSIS-0026",
+     "D8-ARCHICAD-ANALYSIS-0024",
+     "D8-ARCHICAD-ANALYSIS-0019",
+     "D8-ARCHICAD-ANALYSIS-0014",
+     "D8-ARCHICAD-ANALYSIS-0016",
+     "D8-ARCHICAD-ANALYSIS-0001",
+     "D8-ARCHICAD-SCHED-0003",
+     "D8-ARCHICAD-SCHED-0017",
+     "D8-ARCHICAD-SCHED-0019",
+     "D8-ARCHICAD-SCHED-0002",
+     "D8-ARCHICAD-SCHED-0020",
+     "D8-ARCHICAD-SCHED-0026",
+     "D8-ARCHICAD-SCHED-0022",
+     "D8-ARCHICAD-SCHED-0032",
+     "D8-ARCHICAD-VIZ-0001",
+     "D8-ARCHICAD-VIZ-0003",
+     "D8-ARCHICAD-VIZ-0004",
+     "D8-ARCHICAD-VIZ-0006",
+     "D8-ARCHICAD-VIZ-0007",
+     "D8-ARCHICAD-VIZ-0008",
+     "D8-ARCHICAD-VIZ-0010",
+     "D8-ARCHICAD-VIZ-0023",
+     "D8-ARCHICAD-VIZ-0002",
+     "D8-ARCHICAD-CENSUS-0362",
+     "D8-ARCHICAD-CENSUS-0363",
+     "D8-ARCHICAD-CENSUS-0342",
+     "D8-ARCHICAD-CENSUS-0327",
+     "D8-ARCHICAD-CENSUS-0163",
+     "D8-ARCHICAD-TOOLBOX-0163",
+     "D8-ARCHICAD-TOOLBOX-0164",
+     "D8-ARCHICAD-TOOLBOX-0162",
+     "D8-ARCHICAD-UI-0016",
+     "D8-ARCHICAD-ATTRIB-0033",
+     "D8-ARCHICAD-ATTRIB-0034",
+     "D8-ARCHICAD-STRUCT-0010",
+     "D8-ARCHICAD-CAD2D-0011",
+     "D8-ARCHICAD-GRAPHIC-0011",
+     "D8-ARCHICAD-NAV-0009",
+     "D8-ARCHICAD-MEP-0010",
+     "D8-ARCHICAD-IFC-0050",
+     "D8-ARCHICAD-PROPS-0003",
+     "D8-ARCHICAD-PROPS-0010"
+    ]
+   }
+  ]
+ },
+ "rows": [
+  {
+   "id": "D8-ARCHICAD-ANALYSIS-0005",
+   "tests": [
+    "extra::FamCensusOneHundredSixteenEnergyReportBalancePeriod"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census116_gate/registry.json",
+    "parity/qc/w0_p2_census116_gate/helpers.json",
+    "parity/qc/w0_p2_census116_gate/canon.json"
+   ],
+   "own_mutants": 7,
+   "own_killed": 7,
+   "split_rows": [
+    "D8-ARCHICAD-SPLITB-0410"
+   ]
+  },
+  {
+   "id": "D8-ARCHICAD-ANALYSIS-0010",
+   "tests": [
+    "extra::FamCensusOneHundredSixteenDaylightFactorGridSpacingM"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census116_gate/registry.json",
+    "parity/qc/w0_p2_census116_gate/helpers.json",
+    "parity/qc/w0_p2_census116_gate/canon.json"
+   ],
+   "own_mutants": 9,
+   "own_killed": 9,
+   "split_rows": [
+    "D8-ARCHICAD-SPLITB-0411"
+   ]
+  },
+  {
+   "id": "D8-ARCHICAD-ANALYSIS-0011",
+   "tests": [
+    "extra::FamCensusOneHundredSixteenZoneAreaMeasure"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census116_gate/registry.json",
+    "parity/qc/w0_p2_census116_gate/helpers.json",
+    "parity/qc/w0_p2_census116_gate/canon.json"
+   ],
+   "own_mutants": 7,
+   "own_killed": 7,
+   "split_rows": [
+    "D8-ARCHICAD-SPLITB-0412"
+   ]
+  },
+  {
+   "id": "D8-ARCHICAD-ANALYSIS-0018",
+   "tests": [
+    "extra::FamCensusOneHundredSixteenTerrainImportPlacement"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census116_gate/registry.json",
+    "parity/qc/w0_p2_census116_gate/helpers.json",
+    "parity/qc/w0_p2_census116_gate/canon.json"
+   ],
+   "own_mutants": 7,
+   "own_killed": 7,
+   "split_rows": [
+    "D8-ARCHICAD-SPLITB-0413"
+   ]
+  },
+  {
+   "id": "D8-ARCHICAD-ANALYSIS-0027",
+   "tests": [
+    "extra::FamCensusOneHundredSixteenGroundContactMode"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census116_gate/registry.json",
+    "parity/qc/w0_p2_census116_gate/helpers.json",
+    "parity/qc/w0_p2_census116_gate/canon.json"
+   ],
+   "own_mutants": 7,
+   "own_killed": 7,
+   "split_rows": [
+    "D8-ARCHICAD-SPLITB-0414"
+   ]
+  },
+  {
+   "id": "D8-ARCHICAD-ANALYSIS-0028",
+   "tests": [
+    "extra::FamCensusOneHundredSixteenLifeCycleIndicatorDecimals"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census116_gate/registry.json",
+    "parity/qc/w0_p2_census116_gate/helpers.json",
+    "parity/qc/w0_p2_census116_gate/canon.json"
+   ],
+   "own_mutants": 8,
+   "own_killed": 8,
+   "split_rows": [
+    "D8-ARCHICAD-SPLITB-0415"
+   ]
+  },
+  {
+   "id": "D8-ARCHICAD-ANALYSIS-0030",
+   "tests": [
+    "extra::FamCensusOneHundredSixteenMeshCreationShape"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census116_gate/registry.json",
+    "parity/qc/w0_p2_census116_gate/helpers.json",
+    "parity/qc/w0_p2_census116_gate/canon.json"
+   ],
+   "own_mutants": 7,
+   "own_killed": 7,
+   "split_rows": [
+    "D8-ARCHICAD-SPLITB-0416"
+   ]
+  },
+  {
+   "id": "D8-ARCHICAD-ANALYSIS-0012",
+   "tests": [
+    "extra::FamCensusOneHundredSixteenCollisionCheckVolumeTolerance"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census116_gate/registry.json",
+    "parity/qc/w0_p2_census116_gate/helpers.json",
+    "parity/qc/w0_p2_census116_gate/canon.json"
+   ],
+   "own_mutants": 9,
+   "own_killed": 9,
+   "split_rows": [
+    "D8-ARCHICAD-SPLITB-0417"
+   ]
+  },
+  {
+   "id": "D8-ARCHICAD-ANALYSIS-0006",
+   "tests": [
+    "extra::FamCensusOneHundredSixteenOpeningFramePsiValue"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census116_gate/registry.json",
+    "parity/qc/w0_p2_census116_gate/helpers.json",
+    "parity/qc/w0_p2_census116_gate/canon.json"
+   ],
+   "own_mutants": 9,
+   "own_killed": 9,
+   "split_rows": [
+    "D8-ARCHICAD-SPLITB-0418"
+   ]
+  },
+  {
+   "id": "D8-ARCHICAD-ANALYSIS-0008",
+   "tests": [
+    "extra::FamCensusOneHundredSixteenEmbodiedCarbonDecimals"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census116_gate/registry.json",
+    "parity/qc/w0_p2_census116_gate/helpers.json",
+    "parity/qc/w0_p2_census116_gate/canon.json"
+   ],
+   "own_mutants": 8,
+   "own_killed": 8,
+   "split_rows": [
+    "D8-ARCHICAD-SPLITB-0419"
+   ]
+  },
+  {
+   "id": "D8-ARCHICAD-ANALYSIS-0031",
+   "tests": [
+    "extra::FamCensusOneHundredSixteenCollisionMaterialParticipates"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census116_gate/registry.json",
+    "parity/qc/w0_p2_census116_gate/helpers.json",
+    "parity/qc/w0_p2_census116_gate/canon.json"
+   ],
+   "own_mutants": 4,
+   "own_killed": 4,
+   "split_rows": [
+    "D8-ARCHICAD-SPLITB-0420"
+   ]
+  },
+  {
+   "id": "D8-ARCHICAD-ANALYSIS-0032",
+   "tests": [
+    "extra::FamCensusOneHundredSixteenStairHeadroomClearanceM"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census116_gate/registry.json",
+    "parity/qc/w0_p2_census116_gate/helpers.json",
+    "parity/qc/w0_p2_census116_gate/canon.json"
+   ],
+   "own_mutants": 9,
+   "own_killed": 9,
+   "split_rows": [
+    "D8-ARCHICAD-SPLITB-0421"
+   ]
+  },
+  {
+   "id": "D8-ARCHICAD-ANALYSIS-0026",
+   "tests": [
+    "extra::FamCensusOneHundredSixteenPhppExportTemplateName"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census116_gate/registry.json",
+    "parity/qc/w0_p2_census116_gate/helpers.json",
+    "parity/qc/w0_p2_census116_gate/canon.json"
+   ],
+   "own_mutants": 7,
+   "own_killed": 7,
+   "split_rows": [
+    "D8-ARCHICAD-SPLITB-0422"
+   ]
+  },
+  {
+   "id": "D8-ARCHICAD-ANALYSIS-0024",
+   "tests": [
+    "extra::FamCensusOneHundredSixteenSystemConfigurationKind"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census116_gate/registry.json",
+    "parity/qc/w0_p2_census116_gate/helpers.json",
+    "parity/qc/w0_p2_census116_gate/canon.json"
+   ],
+   "own_mutants": 7,
+   "own_killed": 7,
+   "split_rows": [
+    "D8-ARCHICAD-SPLITB-0423"
+   ]
+  },
+  {
+   "id": "D8-ARCHICAD-ANALYSIS-0019",
+   "tests": [
+    "extra::FamCensusOneHundredSixteenMeshExcavationFitMode"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census116_gate/registry.json",
+    "parity/qc/w0_p2_census116_gate/helpers.json",
+    "parity/qc/w0_p2_census116_gate/canon.json"
+   ],
+   "own_mutants": 7,
+   "own_killed": 7,
+   "split_rows": [
+    "D8-ARCHICAD-SPLITB-0424"
+   ]
+  },
+  {
+   "id": "D8-ARCHICAD-ANALYSIS-0014",
+   "tests": [
+    "extra::FamCensusOneHundredSixteenSupportCoordinateSystem"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census116_gate/registry.json",
+    "parity/qc/w0_p2_census116_gate/helpers.json",
+    "parity/qc/w0_p2_census116_gate/canon.json"
+   ],
+   "own_mutants": 7,
+   "own_killed": 7,
+   "split_rows": [
+    "D8-ARCHICAD-SPLITB-0425"
+   ]
+  },
+  {
+   "id": "D8-ARCHICAD-ANALYSIS-0016",
+   "tests": [
+    "extra::FamCensusOneHundredSixteenSafExportScope"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census116_gate/registry.json",
+    "parity/qc/w0_p2_census116_gate/helpers.json",
+    "parity/qc/w0_p2_census116_gate/canon.json"
+   ],
+   "own_mutants": 7,
+   "own_killed": 7,
+   "split_rows": [
+    "D8-ARCHICAD-SPLITB-0426"
+   ]
+  },
+  {
+   "id": "D8-ARCHICAD-ANALYSIS-0001",
+   "tests": [
+    "extra::FamCensusOneHundredSixteenThermalBlockName"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census116_gate/registry.json",
+    "parity/qc/w0_p2_census116_gate/helpers.json",
+    "parity/qc/w0_p2_census116_gate/canon.json"
+   ],
+   "own_mutants": 7,
+   "own_killed": 7,
+   "split_rows": [
+    "D8-ARCHICAD-SPLITB-0427"
+   ]
+  },
+  {
+   "id": "D8-ARCHICAD-SCHED-0003",
+   "tests": [
+    "extra::FamCensusOneHundredSixteenFinishTakeoffScheme"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census116_gate/registry.json",
+    "parity/qc/w0_p2_census116_gate/helpers.json",
+    "parity/qc/w0_p2_census116_gate/canon.json"
+   ],
+   "own_mutants": 7,
+   "own_killed": 7,
+   "split_rows": [
+    "D8-ARCHICAD-SPLITB-0428"
+   ]
+  },
+  {
+   "id": "D8-ARCHICAD-SCHED-0017",
+   "tests": [
+    "extra::FamCensusOneHundredSixteenScheduleSaveFormat"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census116_gate/registry.json",
+    "parity/qc/w0_p2_census116_gate/helpers.json",
+    "parity/qc/w0_p2_census116_gate/canon.json"
+   ],
+   "own_mutants": 7,
+   "own_killed": 7,
+   "split_rows": [
+    "D8-ARCHICAD-SPLITB-0429"
+   ]
+  },
+  {
+   "id": "D8-ARCHICAD-SCHED-0019",
+   "tests": [
+    "extra::FamCensusOneHundredSixteenScheduleFormatStripeColour"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census116_gate/registry.json",
+    "parity/qc/w0_p2_census116_gate/helpers.json",
+    "parity/qc/w0_p2_census116_gate/canon.json"
+   ],
+   "own_mutants": 4,
+   "own_killed": 4,
+   "split_rows": [
+    "D8-ARCHICAD-SPLITB-0430"
+   ]
+  },
+  {
+   "id": "D8-ARCHICAD-SCHED-0002",
+   "tests": [
+    "extra::FamCensusOneHundredSixteenComponentScheduleKeepComponentsTogether"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census116_gate/registry.json",
+    "parity/qc/w0_p2_census116_gate/helpers.json",
+    "parity/qc/w0_p2_census116_gate/canon.json"
+   ],
+   "own_mutants": 4,
+   "own_killed": 4,
+   "split_rows": [
+    "D8-ARCHICAD-SPLITB-0431"
+   ]
+  },
+  {
+   "id": "D8-ARCHICAD-SCHED-0020",
+   "tests": [
+    "extra::FamCensusOneHundredSixteenObjectScheduleMergeIdentical"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census116_gate/registry.json",
+    "parity/qc/w0_p2_census116_gate/helpers.json",
+    "parity/qc/w0_p2_census116_gate/canon.json"
+   ],
+   "own_mutants": 4,
+   "own_killed": 4,
+   "split_rows": [
+    "D8-ARCHICAD-SPLITB-0432"
+   ]
+  },
+  {
+   "id": "D8-ARCHICAD-SCHED-0026",
+   "tests": [
+    "extra::FamCensusOneHundredSixteenScheduleFilterProperty"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census116_gate/registry.json",
+    "parity/qc/w0_p2_census116_gate/helpers.json",
+    "parity/qc/w0_p2_census116_gate/canon.json"
+   ],
+   "own_mutants": 7,
+   "own_killed": 7,
+   "split_rows": [
+    "D8-ARCHICAD-SPLITB-0433"
+   ]
+  },
+  {
+   "id": "D8-ARCHICAD-SCHED-0022",
+   "tests": [
+    "extra::FamCensusOneHundredSixteenDoorWindowScheduleSizeBasis"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census116_gate/registry.json",
+    "parity/qc/w0_p2_census116_gate/helpers.json",
+    "parity/qc/w0_p2_census116_gate/canon.json"
+   ],
+   "own_mutants": 7,
+   "own_killed": 7,
+   "split_rows": [
+    "D8-ARCHICAD-SPLITB-0434"
+   ]
+  },
+  {
+   "id": "D8-ARCHICAD-SCHED-0032",
+   "tests": [
+    "extra::FamCensusOneHundredSixteenSchedulePreviewKind"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census116_gate/registry.json",
+    "parity/qc/w0_p2_census116_gate/helpers.json",
+    "parity/qc/w0_p2_census116_gate/canon.json"
+   ],
+   "own_mutants": 7,
+   "own_killed": 7,
+   "split_rows": [
+    "D8-ARCHICAD-SPLITB-0435"
+   ]
+  },
+  {
+   "id": "D8-ARCHICAD-VIZ-0001",
+   "tests": [
+    "extra::FamCensusOneHundredSixteenRenderQuality"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census116_gate/registry.json",
+    "parity/qc/w0_p2_census116_gate/helpers.json",
+    "parity/qc/w0_p2_census116_gate/canon.json"
+   ],
+   "own_mutants": 7,
+   "own_killed": 7,
+   "split_rows": [
+    "D8-ARCHICAD-SPLITB-0436"
+   ]
+  },
+  {
+   "id": "D8-ARCHICAD-VIZ-0003",
+   "tests": [
+    "extra::FamCensusOneHundredSixteenGiSampleCount"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census116_gate/registry.json",
+    "parity/qc/w0_p2_census116_gate/helpers.json",
+    "parity/qc/w0_p2_census116_gate/canon.json"
+   ],
+   "own_mutants": 8,
+   "own_killed": 8,
+   "split_rows": [
+    "D8-ARCHICAD-SPLITB-0437"
+   ]
+  },
+  {
+   "id": "D8-ARCHICAD-VIZ-0004",
+   "tests": [
+    "extra::FamCensusOneHundredSixteenRenderEnvironmentKind"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census116_gate/registry.json",
+    "parity/qc/w0_p2_census116_gate/helpers.json",
+    "parity/qc/w0_p2_census116_gate/canon.json"
+   ],
+   "own_mutants": 7,
+   "own_killed": 7,
+   "split_rows": [
+    "D8-ARCHICAD-SPLITB-0438"
+   ]
+  },
+  {
+   "id": "D8-ARCHICAD-VIZ-0006",
+   "tests": [
+    "extra::FamCensusOneHundredSixteenLightIntensityUnit"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census116_gate/registry.json",
+    "parity/qc/w0_p2_census116_gate/helpers.json",
+    "parity/qc/w0_p2_census116_gate/canon.json"
+   ],
+   "own_mutants": 7,
+   "own_killed": 7,
+   "split_rows": [
+    "D8-ARCHICAD-SPLITB-0439"
+   ]
+  },
+  {
+   "id": "D8-ARCHICAD-VIZ-0007",
+   "tests": [
+    "extra::FamCensusOneHundredSixteenRenderMarqueeMode"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census116_gate/registry.json",
+    "parity/qc/w0_p2_census116_gate/helpers.json",
+    "parity/qc/w0_p2_census116_gate/canon.json"
+   ],
+   "own_mutants": 7,
+   "own_killed": 7,
+   "split_rows": [
+    "D8-ARCHICAD-SPLITB-0440"
+   ]
+  },
+  {
+   "id": "D8-ARCHICAD-VIZ-0008",
+   "tests": [
+    "extra::FamCensusOneHundredSixteenRenderAlphaChannel"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census116_gate/registry.json",
+    "parity/qc/w0_p2_census116_gate/helpers.json",
+    "parity/qc/w0_p2_census116_gate/canon.json"
+   ],
+   "own_mutants": 4,
+   "own_killed": 4,
+   "split_rows": [
+    "D8-ARCHICAD-SPLITB-0441"
+   ]
+  },
+  {
+   "id": "D8-ARCHICAD-VIZ-0010",
+   "tests": [
+    "extra::FamCensusOneHundredSixteenCameraIso"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census116_gate/registry.json",
+    "parity/qc/w0_p2_census116_gate/helpers.json",
+    "parity/qc/w0_p2_census116_gate/canon.json"
+   ],
+   "own_mutants": 8,
+   "own_killed": 8,
+   "split_rows": [
+    "D8-ARCHICAD-SPLITB-0442"
+   ]
+  },
+  {
+   "id": "D8-ARCHICAD-VIZ-0023",
+   "tests": [
+    "extra::FamCensusOneHundredSixteenSunStudyIntervalMinutes"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census116_gate/registry.json",
+    "parity/qc/w0_p2_census116_gate/helpers.json",
+    "parity/qc/w0_p2_census116_gate/canon.json"
+   ],
+   "own_mutants": 8,
+   "own_killed": 8,
+   "split_rows": [
+    "D8-ARCHICAD-SPLITB-0443"
+   ]
+  },
+  {
+   "id": "D8-ARCHICAD-VIZ-0002",
+   "tests": [
+    "extra::FamCensusOneHundredSixteenPhysicalRendererEnabled"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census116_gate/registry.json",
+    "parity/qc/w0_p2_census116_gate/helpers.json",
+    "parity/qc/w0_p2_census116_gate/canon.json"
+   ],
+   "own_mutants": 4,
+   "own_killed": 4,
+   "split_rows": [
+    "D8-ARCHICAD-SPLITB-0444"
+   ]
+  },
+  {
+   "id": "D8-ARCHICAD-CENSUS-0362",
+   "tests": [
+    "extra::FamCensusOneHundredSixteenEnergyReportPdfPageSize"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census116_gate/registry.json",
+    "parity/qc/w0_p2_census116_gate/helpers.json",
+    "parity/qc/w0_p2_census116_gate/canon.json"
+   ],
+   "own_mutants": 7,
+   "own_killed": 7,
+   "split_rows": [
+    "D8-ARCHICAD-SPLITB-0445"
+   ]
+  },
+  {
+   "id": "D8-ARCHICAD-CENSUS-0363",
+   "tests": [
+    "extra::FamCensusOneHundredSixteenClashReportMinSeverity"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census116_gate/registry.json",
+    "parity/qc/w0_p2_census116_gate/helpers.json",
+    "parity/qc/w0_p2_census116_gate/canon.json"
+   ],
+   "own_mutants": 7,
+   "own_killed": 7,
+   "split_rows": [
+    "D8-ARCHICAD-SPLITB-0446"
+   ]
+  },
+  {
+   "id": "D8-ARCHICAD-CENSUS-0342",
+   "tests": [
+    "extra::FamCensusOneHundredSixteenGbxmlExportLengthUnit"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census116_gate/registry.json",
+    "parity/qc/w0_p2_census116_gate/helpers.json",
+    "parity/qc/w0_p2_census116_gate/canon.json"
+   ],
+   "own_mutants": 7,
+   "own_killed": 7,
+   "split_rows": [
+    "D8-ARCHICAD-SPLITB-0447"
+   ]
+  },
+  {
+   "id": "D8-ARCHICAD-CENSUS-0327",
+   "tests": [
+    "extra::FamCensusOneHundredSixteenBimxMeasurementUnitSystem"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census116_gate/registry.json",
+    "parity/qc/w0_p2_census116_gate/helpers.json",
+    "parity/qc/w0_p2_census116_gate/canon.json"
+   ],
+   "own_mutants": 7,
+   "own_killed": 7,
+   "split_rows": [
+    "D8-ARCHICAD-SPLITB-0448"
+   ]
+  },
+  {
+   "id": "D8-ARCHICAD-CENSUS-0163",
+   "tests": [
+    "extra::FamCensusOneHundredSixteenDimensionTextOverrideText"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census116_gate/registry.json",
+    "parity/qc/w0_p2_census116_gate/helpers.json",
+    "parity/qc/w0_p2_census116_gate/canon.json"
+   ],
+   "own_mutants": 7,
+   "own_killed": 7,
+   "split_rows": [
+    "D8-ARCHICAD-SPLITB-0449"
+   ]
+  },
+  {
+   "id": "D8-ARCHICAD-TOOLBOX-0163",
+   "tests": [
+    "extra::FamCensusOneHundredSixteenZoneBoundaryElementEffect"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census116_gate/registry.json",
+    "parity/qc/w0_p2_census116_gate/helpers.json",
+    "parity/qc/w0_p2_census116_gate/canon.json"
+   ],
+   "own_mutants": 7,
+   "own_killed": 7,
+   "split_rows": [
+    "D8-ARCHICAD-SPLITB-0450"
+   ]
+  },
+  {
+   "id": "D8-ARCHICAD-TOOLBOX-0164",
+   "tests": [
+    "extra::FamCensusOneHundredSixteenZoneEdgeOffsetKeepArea"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census116_gate/registry.json",
+    "parity/qc/w0_p2_census116_gate/helpers.json",
+    "parity/qc/w0_p2_census116_gate/canon.json"
+   ],
+   "own_mutants": 4,
+   "own_killed": 4,
+   "split_rows": [
+    "D8-ARCHICAD-SPLITB-0451"
+   ]
+  },
+  {
+   "id": "D8-ARCHICAD-TOOLBOX-0162",
+   "tests": [
+    "extra::FamCensusOneHundredSixteenZoneCropIgnoreRoofHoles"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census116_gate/registry.json",
+    "parity/qc/w0_p2_census116_gate/helpers.json",
+    "parity/qc/w0_p2_census116_gate/canon.json"
+   ],
+   "own_mutants": 4,
+   "own_killed": 4,
+   "split_rows": [
+    "D8-ARCHICAD-SPLITB-0452"
+   ]
+  },
+  {
+   "id": "D8-ARCHICAD-UI-0016",
+   "tests": [
+    "extra::FamCensusOneHundredSixteenProjectUnitsAreaDecimals"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census116_gate/registry.json",
+    "parity/qc/w0_p2_census116_gate/helpers.json",
+    "parity/qc/w0_p2_census116_gate/canon.json"
+   ],
+   "own_mutants": 8,
+   "own_killed": 8,
+   "split_rows": [
+    "D8-ARCHICAD-SPLITB-0453"
+   ]
+  },
+  {
+   "id": "D8-ARCHICAD-ATTRIB-0033",
+   "tests": [
+    "extra::FamCensusOneHundredSixteenCalculationUnitsLengthDecimals"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census116_gate/registry.json",
+    "parity/qc/w0_p2_census116_gate/helpers.json",
+    "parity/qc/w0_p2_census116_gate/canon.json"
+   ],
+   "own_mutants": 8,
+   "own_killed": 8,
+   "split_rows": [
+    "D8-ARCHICAD-SPLITB-0454"
+   ]
+  },
+  {
+   "id": "D8-ARCHICAD-ATTRIB-0034",
+   "tests": [
+    "extra::FamCensusOneHundredSixteenProjectLocationLatitude"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census116_gate/registry.json",
+    "parity/qc/w0_p2_census116_gate/helpers.json",
+    "parity/qc/w0_p2_census116_gate/canon.json"
+   ],
+   "own_mutants": 9,
+   "own_killed": 9,
+   "split_rows": [
+    "D8-ARCHICAD-SPLITB-0455"
+   ]
+  },
+  {
+   "id": "D8-ARCHICAD-STRUCT-0010",
+   "tests": [
+    "extra::FamCensusOneHundredSixteenComponentQuantityVolumeKind"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census116_gate/registry.json",
+    "parity/qc/w0_p2_census116_gate/helpers.json",
+    "parity/qc/w0_p2_census116_gate/canon.json"
+   ],
+   "own_mutants": 7,
+   "own_killed": 7,
+   "split_rows": [
+    "D8-ARCHICAD-SPLITB-0456"
+   ]
+  },
+  {
+   "id": "D8-ARCHICAD-CAD2D-0011",
+   "tests": [
+    "extra::FamCensusOneHundredSixteenPrintColourMode"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census116_gate/registry.json",
+    "parity/qc/w0_p2_census116_gate/helpers.json",
+    "parity/qc/w0_p2_census116_gate/canon.json"
+   ],
+   "own_mutants": 7,
+   "own_killed": 7,
+   "split_rows": [
+    "D8-ARCHICAD-SPLITB-0457"
+   ]
+  },
+  {
+   "id": "D8-ARCHICAD-GRAPHIC-0011",
+   "tests": [
+    "extra::FamCensusOneHundredSixteenHeatmapRuleAreaThreshold"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census116_gate/registry.json",
+    "parity/qc/w0_p2_census116_gate/helpers.json",
+    "parity/qc/w0_p2_census116_gate/canon.json"
+   ],
+   "own_mutants": 9,
+   "own_killed": 9,
+   "split_rows": [
+    "D8-ARCHICAD-SPLITB-0458"
+   ]
+  },
+  {
+   "id": "D8-ARCHICAD-NAV-0009",
+   "tests": [
+    "extra::FamCensusOneHundredSixteenPlanViewCutPlaneHeightM"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census116_gate/registry.json",
+    "parity/qc/w0_p2_census116_gate/helpers.json",
+    "parity/qc/w0_p2_census116_gate/canon.json"
+   ],
+   "own_mutants": 9,
+   "own_killed": 9,
+   "split_rows": [
+    "D8-ARCHICAD-SPLITB-0459"
+   ]
+  },
+  {
+   "id": "D8-ARCHICAD-MEP-0010",
+   "tests": [
+    "extra::FamCensusOneHundredSixteenMepCollisionVolumeTolerance"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census116_gate/registry.json",
+    "parity/qc/w0_p2_census116_gate/helpers.json",
+    "parity/qc/w0_p2_census116_gate/canon.json"
+   ],
+   "own_mutants": 9,
+   "own_killed": 9,
+   "split_rows": [
+    "D8-ARCHICAD-SPLITB-0460"
+   ]
+  },
+  {
+   "id": "D8-ARCHICAD-IFC-0050",
+   "tests": [
+    "extra::FamCensusOneHundredSixteenEnergyExportFormat"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census116_gate/registry.json",
+    "parity/qc/w0_p2_census116_gate/helpers.json",
+    "parity/qc/w0_p2_census116_gate/canon.json"
+   ],
+   "own_mutants": 7,
+   "own_killed": 7,
+   "split_rows": [
+    "D8-ARCHICAD-SPLITB-0461"
+   ]
+  },
+  {
+   "id": "D8-ARCHICAD-PROPS-0003",
+   "tests": [
+    "extra::FamCensusOneHundredSixteenOptionSetPropertyAllowMultiple"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census116_gate/registry.json",
+    "parity/qc/w0_p2_census116_gate/helpers.json",
+    "parity/qc/w0_p2_census116_gate/canon.json"
+   ],
+   "own_mutants": 4,
+   "own_killed": 4,
+   "split_rows": [
+    "D8-ARCHICAD-SPLITB-0462"
+   ]
+  },
+  {
+   "id": "D8-ARCHICAD-PROPS-0010",
+   "tests": [
+    "extra::FamCensusOneHundredSixteenRenovationDefaultStatus"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census116_gate/registry.json",
+    "parity/qc/w0_p2_census116_gate/helpers.json",
+    "parity/qc/w0_p2_census116_gate/canon.json"
+   ],
+   "own_mutants": 7,
+   "own_killed": 7,
+   "split_rows": [
+    "D8-ARCHICAD-SPLITB-0463"
+   ]
+  }
+ ]
+}

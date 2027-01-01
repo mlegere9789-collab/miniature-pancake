@@ -1,0 +1,58 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/schedule_tag_settings_censusonehundredeleven.h",
+"line": 59,
+"original": "ms::MkChoice(\"elevation_tag.head_style\", {\"circle\", \"square\", \"triangle\"}, \"circle\"),",
+"mutated": "ms::MkChoice(\"elevation_tag.head_style\", {\"circle\", \"square\", \"triangle\"}, \"square\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/schedule_tag_settings_censusonehundredeleven.h",
+"line": 59,
+"original": "ms::MkChoice(\"elevation_tag.head_style\", {\"circle\", \"square\", \"triangle\"}, \"circle\"),",
+"mutated": "ms::MkChoice(\"elevation_tag.head_stylex\", {\"circle\", \"square\", \"triangle\"}, \"circle\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/schedule_tag_settings_censusonehundredeleven.h",
+"line": 59,
+"original": "ms::MkChoice(\"elevation_tag.head_style\", {\"circle\", \"square\", \"triangle\"}, \"circle\"),",
+"mutated": "ms::MkChoice(\"elevation_tag.head_style\", {\"circlez\", \"square\", \"triangle\"}, \"circle\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/schedule_tag_settings_censusonehundredeleven.h",
+"line": 59,
+"original": "ms::MkChoice(\"elevation_tag.head_style\", {\"circle\", \"square\", \"triangle\"}, \"circle\"),",
+"mutated": "ms::MkChoice(\"elevation_tag.head_style\", {\"circle\", \"square\"}, \"circle\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/schedule_tag_settings_censusonehundredeleven.h",
+"line": 59,
+"original": "ms::MkChoice(\"elevation_tag.head_style\", {\"circle\", \"square\", \"triangle\"}, \"circle\"),",
+"mutated": "ms::MkChoice(\"elevation_tag.head_style\", {\"circle\", \"square\", \"triangle\", \"zz\"}, \"circle\"),",
+"status": "killed",
+"round": "word added"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/schedule_tag_settings_censusonehundredeleven.h",
+"line": 164,
+"original": "values_[sp->key] = canon;",
+"mutated": "if (values_[sp->key] == sp->def) values_[sp->key] = canon;",
+"status": "killed",
+"round": "load first valid line wins"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/schedule_tag_settings_censusonehundredeleven.h",
+"line": 164,
+"original": "values_[sp->key] = canon;",
+"mutated": "if (canon != sp->def) values_[sp->key] = canon;",
+"status": "killed",
+"round": "load skips a line equal to the default"
+}
+]

@@ -1,0 +1,234 @@
+{
+ "note": "Survivors of the mutgate2 runs at the branch tip (seed 5531). Every survivor is either provably equivalent (proof given), outside what the rows claim (reason given), or an out-of-range loop bound that is undefined behaviour and was killed by a library assertion abort (the standard library's string index check, enabled with -D_GLIBCXX_ASSERTIONS, in a build that also uses -fsanitize=address,undefined; the sanitizers alone do not abort on it). Nothing is excluded from the gated ranges; counts per label are taken from the gate files.",
+ "gate_groups": {
+  "textcodes": {
+   "tried": 448,
+   "killed": 364,
+   "survived": 28,
+   "compile_failed": 56,
+   "kill_rate": 0.9286,
+   "seed": "5531"
+  },
+  "expandcodes": {
+   "tried": 182,
+   "killed": 165,
+   "survived": 6,
+   "compile_failed": 11,
+   "kill_rate": 0.9649,
+   "seed": "5531"
+  },
+  "newheader": {
+   "tried": 69,
+   "killed": 67,
+   "survived": 1,
+   "compile_failed": 1,
+   "kill_rate": 0.9853,
+   "seed": "5531"
+  },
+  "layout": {
+   "tried": 85,
+   "killed": 84,
+   "survived": 1,
+   "compile_failed": 0,
+   "kill_rate": 0.9882,
+   "seed": "5531"
+  }
+ },
+ "sanitizer_runs": [],
+ "equivalent": [
+  {
+   "file": "cad2d_censusonehundredtwelve.h",
+   "line": 113,
+   "mutants": 1,
+   "reason": "return {} and return Resolved() both give a value-initialised Resolved (found false, empty pattern, factor 0)"
+  },
+  {
+   "file": "cad2d_draft_extra.h",
+   "line": 46,
+   "mutants": 1,
+   "reason": "HexDigit: the value -1 only needs to be negative; -1 and -2 are both refused by the caller's 'h < 0' test"
+  },
+  {
+   "file": "cad2d_draft_extra.h",
+   "line": 54,
+   "mutants": 2,
+   "reason": "ExpandTextCodes: the bound of the percent code; the extra case (bound 'i + 2 <= size', or 'i + 1 < size' which differs only when i + 2 == size) is a percent pair that ends the text, where in[i + 2] is the terminating NUL of the const std::string (a defined read) and is not d, p or c, so the pair is kept as written exactly as before"
+  },
+  {
+   "file": "cad2d_draft_extra.h",
+   "line": 60,
+   "mutants": 2,
+   "reason": "ExpandTextCodes: the bound of the unicode escape; at the extra case the fourth hexadecimal digit is the terminating NUL (a defined read), HexDigit refuses it and the text is kept as written, exactly as with the original bound"
+  },
+  {
+   "file": "cad2d_draft_extra.h",
+   "line": 65,
+   "mutants": 1,
+   "reason": "the loop over the four digits: after a bad digit the original leaves the loop, the mutant goes on reading further digits (a defined read of the terminating NUL at worst) but ok stays false, so the escape is kept as written in both"
+  },
+  {
+   "file": "cad2d_sq11_text.h",
+   "line": 264,
+   "mutants": 2,
+   "reason": "the guard for a backslash that is the last character: with '>' or with the literal 0 the guard does not fire at that character, the next statement reads s[i + 1] which is the terminating NUL of the const std::string (a defined read), the switch takes its default branch and returns false exactly as the guard did"
+  },
+  {
+   "file": "cad2d_sq11_text.h",
+   "line": 268,
+   "mutants": 1,
+   "reason": "ParseMText: the break ends a case of a switch that is the last statement of the loop body of the reader, so turning it into a continue jumps to the same place (the next loop test)"
+  },
+  {
+   "file": "cad2d_sq11_text.h",
+   "line": 269,
+   "mutants": 1,
+   "reason": "ParseMText: the break ends a case of a switch that is the last statement of the loop body of the reader, so turning it into a continue jumps to the same place (the next loop test)"
+  },
+  {
+   "file": "cad2d_sq11_text.h",
+   "line": 270,
+   "mutants": 1,
+   "reason": "ParseMText: the break ends a case of a switch that is the last statement of the loop body of the reader, so turning it into a continue jumps to the same place (the next loop test)"
+  },
+  {
+   "file": "cad2d_sq11_text.h",
+   "line": 271,
+   "mutants": 1,
+   "reason": "ParseMText: the break ends a case of a switch that is the last statement of the loop body of the reader, so turning it into a continue jumps to the same place (the next loop test)"
+  },
+  {
+   "file": "cad2d_sq11_text.h",
+   "line": 272,
+   "mutants": 1,
+   "reason": "ParseMText: the break ends a case of a switch that is the last statement of the loop body of the reader, so turning it into a continue jumps to the same place (the next loop test)"
+  },
+  {
+   "file": "cad2d_sq11_text.h",
+   "line": 273,
+   "mutants": 1,
+   "reason": "ParseMText: the break ends a case of a switch that is the last statement of the loop body of the reader, so turning it into a continue jumps to the same place (the next loop test)"
+  },
+  {
+   "file": "cad2d_sq11_text.h",
+   "line": 274,
+   "mutants": 1,
+   "reason": "ParseMText: the break ends a case of a switch that is the last statement of the loop body of the reader, so turning it into a continue jumps to the same place (the next loop test)"
+  },
+  {
+   "file": "cad2d_sq11_text.h",
+   "line": 275,
+   "mutants": 1,
+   "reason": "ParseMText: the break ends a case of a switch that is the last statement of the loop body of the reader, so turning it into a continue jumps to the same place (the next loop test)"
+  },
+  {
+   "file": "cad2d_sq11_text.h",
+   "line": 276,
+   "mutants": 1,
+   "reason": "ParseMText: the break ends a case of a switch that is the last statement of the loop body of the reader, so turning it into a continue jumps to the same place (the next loop test)"
+  },
+  {
+   "file": "cad2d_sq11_text.h",
+   "line": 278,
+   "mutants": 1,
+   "reason": "the initial value of v is overwritten by the ReadNumber call on every path that uses v (a failed call returns from the function before v is read)"
+  },
+  {
+   "file": "cad2d_sq11_text.h",
+   "line": 285,
+   "mutants": 1,
+   "reason": "ParseMText: the break ends a case of a switch that is the last statement of the loop body of the reader, so turning it into a continue jumps to the same place (the next loop test)"
+  },
+  {
+   "file": "cad2d_sq11_text.h",
+   "line": 311,
+   "mutants": 1,
+   "reason": "the option switch of the TrueType font code: the break ends a case of a switch that is the last statement of the loop body of the reader, so turning it into a continue jumps to the same place (the next loop test) (here the loop over the options)"
+  },
+  {
+   "file": "cad2d_sq11_text.h",
+   "line": 312,
+   "mutants": 1,
+   "reason": "the option switch of the TrueType font code: the break ends a case of a switch that is the last statement of the loop body of the reader, so turning it into a continue jumps to the same place (the next loop test) (here the loop over the options)"
+  },
+  {
+   "file": "cad2d_sq11_text.h",
+   "line": 313,
+   "mutants": 1,
+   "reason": "the option switch of the TrueType font code: the break ends a case of a switch that is the last statement of the loop body of the reader, so turning it into a continue jumps to the same place (the next loop test) (here the loop over the options)"
+  },
+  {
+   "file": "cad2d_sq11_text.h",
+   "line": 314,
+   "mutants": 1,
+   "reason": "the option switch of the TrueType font code: the break ends a case of a switch that is the last statement of the loop body of the reader, so turning it into a continue jumps to the same place (the next loop test) (here the loop over the options)"
+  },
+  {
+   "file": "cad2d_sq11_text.h",
+   "line": 320,
+   "mutants": 1,
+   "reason": "ParseMText: the break ends a case of a switch that is the last statement of the loop body of the reader, so turning it into a continue jumps to the same place (the next loop test)"
+  },
+  {
+   "file": "cad2d_sq11_text.h",
+   "line": 323,
+   "mutants": 1,
+   "reason": "the initial value of v is overwritten by the ReadNumber call on every path that uses v (a failed call returns from the function before v is read)"
+  },
+  {
+   "file": "cad2d_sq11_text.h",
+   "line": 324,
+   "mutants": 1,
+   "reason": "the initial value of x is overwritten by the ReadNumber call (it sets the flag before returning success); on a failed call the function returns before x is read"
+  },
+  {
+   "file": "cad2d_sq11_text.h",
+   "line": 329,
+   "mutants": 1,
+   "reason": "ParseMText: the break ends a case of a switch that is the last statement of the loop body of the reader, so turning it into a continue jumps to the same place (the next loop test)"
+  },
+  {
+   "file": "cad2d_sq11_text.h",
+   "line": 332,
+   "mutants": 1,
+   "reason": "the initial value of v is overwritten by the ReadNumber call on every path that uses v (a failed call returns from the function before v is read)"
+  },
+  {
+   "file": "cad2d_sq11_text.h",
+   "line": 337,
+   "mutants": 1,
+   "reason": "ParseMText: the break ends a case of a switch that is the last statement of the loop body of the reader, so turning it into a continue jumps to the same place (the next loop test)"
+  },
+  {
+   "file": "cad2d_sq11_text.h",
+   "line": 340,
+   "mutants": 1,
+   "reason": "the initial value of v is overwritten by the ReadNumber call on every path that uses v (a failed call returns from the function before v is read)"
+  },
+  {
+   "file": "cad2d_sq11_text.h",
+   "line": 344,
+   "mutants": 1,
+   "reason": "ParseMText: the break ends a case of a switch that is the last statement of the loop body of the reader, so turning it into a continue jumps to the same place (the next loop test)"
+  },
+  {
+   "file": "cad2d_sq11_text.h",
+   "line": 361,
+   "mutants": 1,
+   "reason": "ParseMText: the break ends a case of a switch that is the last statement of the loop body of the reader, so turning it into a continue jumps to the same place (the next loop test)"
+  },
+  {
+   "file": "cad2d_sq11_text.h",
+   "line": 384,
+   "mutants": 2,
+   "reason": "EscapeText: the extra case of the bound is i + 1 == size, where t[i + 1] is the terminating NUL of the const std::string (a defined read) which is not the second byte of the non-breaking space, so the condition is false as before"
+  }
+ ],
+ "outside_claim": [
+  {
+   "file": "cad2d_sq12_lin.h",
+   "line": 62,
+   "mutants": 1,
+   "reason": "the comparison of two dash ends with the tolerance 1e-12 at exact equality: the gap would have to equal the double nearest 1e-12 exactly, which decimal pattern numbers cannot build (a gap of 5e-13 is joined and gaps of 2e-12 and 1e-10 are not, both sides are pinned); no row claims behaviour at that single double"
+  }
+ ]
+}

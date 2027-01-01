@@ -1,0 +1,50 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/modifier_constraint_params_census113.h",
+"line": 58,
+"original": "MkWhole(\"fmodifier.generator.order\", 1, 1, 20),",
+"mutated": "MkWhole(\"fmodifier.generator.order\", 2, 1, 20),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/modifier_constraint_params_census113.h",
+"line": 58,
+"original": "MkWhole(\"fmodifier.generator.order\", 1, 1, 20),",
+"mutated": "MkWhole(\"fmodifier.generator.orderx\", 1, 1, 20),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/modifier_constraint_params_census113.h",
+"line": 58,
+"original": "MkWhole(\"fmodifier.generator.order\", 1, 1, 20),",
+"mutated": "MkWhole(\"fmodifier.generator.order\", 1, 2, 20),",
+"status": "killed",
+"round": "lower bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/modifier_constraint_params_census113.h",
+"line": 58,
+"original": "MkWhole(\"fmodifier.generator.order\", 1, 1, 20),",
+"mutated": "MkWhole(\"fmodifier.generator.order\", 1, 0, 20),",
+"status": "killed",
+"round": "lower bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/modifier_constraint_params_census113.h",
+"line": 58,
+"original": "MkWhole(\"fmodifier.generator.order\", 1, 1, 20),",
+"mutated": "MkWhole(\"fmodifier.generator.order\", 1, 1, 21),",
+"status": "killed",
+"round": "upper bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/modifier_constraint_params_census113.h",
+"line": 58,
+"original": "MkWhole(\"fmodifier.generator.order\", 1, 1, 20),",
+"mutated": "MkWhole(\"fmodifier.generator.order\", 1, 1, 19),",
+"status": "killed",
+"round": "upper bound lowered"
+}
+]

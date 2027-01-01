@@ -1,0 +1,58 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/analysis_report_settings_censusonehundredsixteen.h",
+"line": 66,
+"original": "ms::MkChoice(\"clash_report.min_severity\", {\"low\", \"medium\", \"high\"}, \"low\"),",
+"mutated": "ms::MkChoice(\"clash_report.min_severity\", {\"low\", \"medium\", \"high\"}, \"medium\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/analysis_report_settings_censusonehundredsixteen.h",
+"line": 66,
+"original": "ms::MkChoice(\"clash_report.min_severity\", {\"low\", \"medium\", \"high\"}, \"low\"),",
+"mutated": "ms::MkChoice(\"clash_report.min_severityx\", {\"low\", \"medium\", \"high\"}, \"low\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/analysis_report_settings_censusonehundredsixteen.h",
+"line": 66,
+"original": "ms::MkChoice(\"clash_report.min_severity\", {\"low\", \"medium\", \"high\"}, \"low\"),",
+"mutated": "ms::MkChoice(\"clash_report.min_severity\", {\"lowz\", \"medium\", \"high\"}, \"low\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/analysis_report_settings_censusonehundredsixteen.h",
+"line": 66,
+"original": "ms::MkChoice(\"clash_report.min_severity\", {\"low\", \"medium\", \"high\"}, \"low\"),",
+"mutated": "ms::MkChoice(\"clash_report.min_severity\", {\"low\", \"medium\"}, \"low\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/analysis_report_settings_censusonehundredsixteen.h",
+"line": 66,
+"original": "ms::MkChoice(\"clash_report.min_severity\", {\"low\", \"medium\", \"high\"}, \"low\"),",
+"mutated": "ms::MkChoice(\"clash_report.min_severity\", {\"low\", \"medium\", \"high\", \"zz\"}, \"low\"),",
+"status": "killed",
+"round": "word added"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/analysis_report_settings_censusonehundredsixteen.h",
+"line": 164,
+"original": "values_[sp->key] = canon;",
+"mutated": "if (values_[sp->key] == sp->def) values_[sp->key] = canon;",
+"status": "killed",
+"round": "load first valid line wins"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/analysis_report_settings_censusonehundredsixteen.h",
+"line": 164,
+"original": "values_[sp->key] = canon;",
+"mutated": "if (canon != sp->def) values_[sp->key] = canon;",
+"status": "killed",
+"round": "load skips a line equal to the default"
+}
+]
