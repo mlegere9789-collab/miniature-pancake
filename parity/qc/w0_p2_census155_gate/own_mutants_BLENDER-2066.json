@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_feature_settings_censusonehundredfiftyfive.h",
+"line": 35,
+"original": "ms::MkChoice(\"uv.stretch_display\", {\"angle\", \"area\"}, \"angle\"),",
+"mutated": "ms::MkChoice(\"uv.stretch_display\", {\"angle\", \"area\"}, \"area\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_feature_settings_censusonehundredfiftyfive.h",
+"line": 35,
+"original": "ms::MkChoice(\"uv.stretch_display\", {\"angle\", \"area\"}, \"angle\"),",
+"mutated": "ms::MkChoice(\"uv.stretch_displayx\", {\"angle\", \"area\"}, \"angle\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_feature_settings_censusonehundredfiftyfive.h",
+"line": 35,
+"original": "ms::MkChoice(\"uv.stretch_display\", {\"angle\", \"area\"}, \"angle\"),",
+"mutated": "ms::MkChoice(\"uv.stretch_display\", {\"anglez\", \"area\"}, \"angle\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_feature_settings_censusonehundredfiftyfive.h",
+"line": 35,
+"original": "ms::MkChoice(\"uv.stretch_display\", {\"angle\", \"area\"}, \"angle\"),",
+"mutated": "ms::MkChoice(\"uv.stretch_display\", {\"angle\"}, \"angle\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_feature_settings_censusonehundredfiftyfive.h",
+"line": 35,
+"original": "ms::MkChoice(\"uv.stretch_display\", {\"angle\", \"area\"}, \"angle\"),",
+"mutated": "ms::MkChoice(\"uv.stretch_display\", {\"angle\", \"area\", \"zz\"}, \"angle\"),",
+"status": "killed",
+"round": "word added"
+}
+]

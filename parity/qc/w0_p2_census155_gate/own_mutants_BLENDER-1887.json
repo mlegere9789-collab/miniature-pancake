@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_feature_settings_censusonehundredfiftyfive.h",
+"line": 38,
+"original": "ms::MkChoice(\"sculpt.stroke_method\", {\"spaced\", \"dotted\", \"continuous\"}, \"spaced\"),",
+"mutated": "ms::MkChoice(\"sculpt.stroke_method\", {\"spaced\", \"dotted\", \"continuous\"}, \"dotted\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_feature_settings_censusonehundredfiftyfive.h",
+"line": 38,
+"original": "ms::MkChoice(\"sculpt.stroke_method\", {\"spaced\", \"dotted\", \"continuous\"}, \"spaced\"),",
+"mutated": "ms::MkChoice(\"sculpt.stroke_methodx\", {\"spaced\", \"dotted\", \"continuous\"}, \"spaced\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_feature_settings_censusonehundredfiftyfive.h",
+"line": 38,
+"original": "ms::MkChoice(\"sculpt.stroke_method\", {\"spaced\", \"dotted\", \"continuous\"}, \"spaced\"),",
+"mutated": "ms::MkChoice(\"sculpt.stroke_method\", {\"spacedz\", \"dotted\", \"continuous\"}, \"spaced\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_feature_settings_censusonehundredfiftyfive.h",
+"line": 38,
+"original": "ms::MkChoice(\"sculpt.stroke_method\", {\"spaced\", \"dotted\", \"continuous\"}, \"spaced\"),",
+"mutated": "ms::MkChoice(\"sculpt.stroke_method\", {\"spaced\", \"dotted\"}, \"spaced\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_feature_settings_censusonehundredfiftyfive.h",
+"line": 38,
+"original": "ms::MkChoice(\"sculpt.stroke_method\", {\"spaced\", \"dotted\", \"continuous\"}, \"spaced\"),",
+"mutated": "ms::MkChoice(\"sculpt.stroke_method\", {\"spaced\", \"dotted\", \"continuous\", \"zz\"}, \"spaced\"),",
+"status": "killed",
+"round": "word added"
+}
+]

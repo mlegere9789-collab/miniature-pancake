@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_feature_settings_censusonehundredfiftyfive.h",
+"line": 33,
+"original": "ms::MkChoice(\"sculpt.smooth_kind\", {\"laplacian\", \"surface\"}, \"surface\"),",
+"mutated": "ms::MkChoice(\"sculpt.smooth_kind\", {\"laplacian\", \"surface\"}, \"laplacian\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_feature_settings_censusonehundredfiftyfive.h",
+"line": 33,
+"original": "ms::MkChoice(\"sculpt.smooth_kind\", {\"laplacian\", \"surface\"}, \"surface\"),",
+"mutated": "ms::MkChoice(\"sculpt.smooth_kindx\", {\"laplacian\", \"surface\"}, \"surface\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_feature_settings_censusonehundredfiftyfive.h",
+"line": 33,
+"original": "ms::MkChoice(\"sculpt.smooth_kind\", {\"laplacian\", \"surface\"}, \"surface\"),",
+"mutated": "ms::MkChoice(\"sculpt.smooth_kind\", {\"laplacianz\", \"surface\"}, \"surface\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_feature_settings_censusonehundredfiftyfive.h",
+"line": 33,
+"original": "ms::MkChoice(\"sculpt.smooth_kind\", {\"laplacian\", \"surface\"}, \"surface\"),",
+"mutated": "ms::MkChoice(\"sculpt.smooth_kind\", {\"surface\"}, \"surface\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_feature_settings_censusonehundredfiftyfive.h",
+"line": 33,
+"original": "ms::MkChoice(\"sculpt.smooth_kind\", {\"laplacian\", \"surface\"}, \"surface\"),",
+"mutated": "ms::MkChoice(\"sculpt.smooth_kind\", {\"laplacian\", \"surface\", \"zz\"}, \"surface\"),",
+"status": "killed",
+"round": "word added"
+}
+]

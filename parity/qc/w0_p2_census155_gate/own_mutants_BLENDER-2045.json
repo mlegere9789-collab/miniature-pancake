@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_feature_settings_censusonehundredfiftyfive.h",
+"line": 34,
+"original": "ms::MkChoice(\"image.alpha_mode\", {\"straight\", \"premultiplied\", \"channelpacked\"}, \"straight\"),",
+"mutated": "ms::MkChoice(\"image.alpha_mode\", {\"straight\", \"premultiplied\", \"channelpacked\"}, \"premultiplied\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_feature_settings_censusonehundredfiftyfive.h",
+"line": 34,
+"original": "ms::MkChoice(\"image.alpha_mode\", {\"straight\", \"premultiplied\", \"channelpacked\"}, \"straight\"),",
+"mutated": "ms::MkChoice(\"image.alpha_modex\", {\"straight\", \"premultiplied\", \"channelpacked\"}, \"straight\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_feature_settings_censusonehundredfiftyfive.h",
+"line": 34,
+"original": "ms::MkChoice(\"image.alpha_mode\", {\"straight\", \"premultiplied\", \"channelpacked\"}, \"straight\"),",
+"mutated": "ms::MkChoice(\"image.alpha_mode\", {\"straightz\", \"premultiplied\", \"channelpacked\"}, \"straight\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_feature_settings_censusonehundredfiftyfive.h",
+"line": 34,
+"original": "ms::MkChoice(\"image.alpha_mode\", {\"straight\", \"premultiplied\", \"channelpacked\"}, \"straight\"),",
+"mutated": "ms::MkChoice(\"image.alpha_mode\", {\"straight\", \"premultiplied\"}, \"straight\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_feature_settings_censusonehundredfiftyfive.h",
+"line": 34,
+"original": "ms::MkChoice(\"image.alpha_mode\", {\"straight\", \"premultiplied\", \"channelpacked\"}, \"straight\"),",
+"mutated": "ms::MkChoice(\"image.alpha_mode\", {\"straight\", \"premultiplied\", \"channelpacked\", \"zz\"}, \"straight\"),",
+"status": "killed",
+"round": "word added"
+}
+]

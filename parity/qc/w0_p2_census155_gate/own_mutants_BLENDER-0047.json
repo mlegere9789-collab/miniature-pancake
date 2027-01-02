@@ -1,0 +1,58 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_feature_settings_censusonehundredfiftyfive.h",
+"line": 57,
+"original": "ms::MkWhole(\"history.repeat_index\", 1, 1, 256),",
+"mutated": "ms::MkWhole(\"history.repeat_index\", 2, 1, 256),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_feature_settings_censusonehundredfiftyfive.h",
+"line": 57,
+"original": "ms::MkWhole(\"history.repeat_index\", 1, 1, 256),",
+"mutated": "ms::MkWhole(\"history.repeat_indexx\", 1, 1, 256),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_feature_settings_censusonehundredfiftyfive.h",
+"line": 57,
+"original": "ms::MkWhole(\"history.repeat_index\", 1, 1, 256),",
+"mutated": "ms::MkWhole(\"history.repeat_index\", 1, 2, 256),",
+"status": "killed",
+"round": "lower bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_feature_settings_censusonehundredfiftyfive.h",
+"line": 57,
+"original": "ms::MkWhole(\"history.repeat_index\", 1, 1, 256),",
+"mutated": "ms::MkWhole(\"history.repeat_index\", 1, 0, 256),",
+"status": "killed",
+"round": "lower bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_feature_settings_censusonehundredfiftyfive.h",
+"line": 57,
+"original": "ms::MkWhole(\"history.repeat_index\", 1, 1, 256),",
+"mutated": "ms::MkWhole(\"history.repeat_index\", 1, 1, 257),",
+"status": "killed",
+"round": "upper bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_feature_settings_censusonehundredfiftyfive.h",
+"line": 57,
+"original": "ms::MkWhole(\"history.repeat_index\", 1, 1, 256),",
+"mutated": "ms::MkWhole(\"history.repeat_index\", 1, 1, 255),",
+"status": "killed",
+"round": "upper bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+"line": 217,
+"original": "if (v > lim) { msg = sp.key + \": outside the allowed range\"; return false; }",
+"mutated": "if (false) { msg = sp.key + \": outside the allowed range\"; return false; }",
+"status": "killed",
+"round": "overflow guard neutralised"
+}
+]

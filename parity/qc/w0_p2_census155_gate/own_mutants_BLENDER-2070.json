@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_feature_settings_censusonehundredfiftyfive.h",
+"line": 41,
+"original": "ms::MkChoice(\"uv.pivot_kind\", {\"median\", \"bounds\", \"cursor\"}, \"median\"),",
+"mutated": "ms::MkChoice(\"uv.pivot_kind\", {\"median\", \"bounds\", \"cursor\"}, \"bounds\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_feature_settings_censusonehundredfiftyfive.h",
+"line": 41,
+"original": "ms::MkChoice(\"uv.pivot_kind\", {\"median\", \"bounds\", \"cursor\"}, \"median\"),",
+"mutated": "ms::MkChoice(\"uv.pivot_kindx\", {\"median\", \"bounds\", \"cursor\"}, \"median\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_feature_settings_censusonehundredfiftyfive.h",
+"line": 41,
+"original": "ms::MkChoice(\"uv.pivot_kind\", {\"median\", \"bounds\", \"cursor\"}, \"median\"),",
+"mutated": "ms::MkChoice(\"uv.pivot_kind\", {\"medianz\", \"bounds\", \"cursor\"}, \"median\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_feature_settings_censusonehundredfiftyfive.h",
+"line": 41,
+"original": "ms::MkChoice(\"uv.pivot_kind\", {\"median\", \"bounds\", \"cursor\"}, \"median\"),",
+"mutated": "ms::MkChoice(\"uv.pivot_kind\", {\"median\", \"bounds\"}, \"median\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_feature_settings_censusonehundredfiftyfive.h",
+"line": 41,
+"original": "ms::MkChoice(\"uv.pivot_kind\", {\"median\", \"bounds\", \"cursor\"}, \"median\"),",
+"mutated": "ms::MkChoice(\"uv.pivot_kind\", {\"median\", \"bounds\", \"cursor\", \"zz\"}, \"median\"),",
+"status": "killed",
+"round": "word added"
+}
+]
