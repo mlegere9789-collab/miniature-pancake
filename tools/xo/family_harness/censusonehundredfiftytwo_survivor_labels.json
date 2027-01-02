@@ -1,0 +1,3 @@
+[
+ {"file": "draft_session_commands.h", "line": 571, "kind": "equivalent", "reason": "the comparison only chooses between the two candidate zoom fractions 1000/width and 600/height; when 600*width equals 1000*height (the only case where < and <= differ) the two fractions are the same number, so the reduced fraction that is printed is the same either way"}
+]

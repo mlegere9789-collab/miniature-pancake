@@ -1,0 +1,114 @@
+[
+ {
+  "file": "dino8-kernel/src/calc_censusonehundredfiftythree.cpp",
+  "line": 19,
+  "original": "std::snprintf(b, sizeof b, \"%.15g\", v);",
+  "mutated": "std::snprintf(b, sizeof b, \"%.15gx\", v);",
+  "status": "killed",
+  "round": "message or word text lengthened by one character"
+ },
+ {
+  "file": "dino8-kernel/src/calc_censusonehundredfiftythree.cpp",
+  "line": 21,
+  "original": "std::snprintf(b, sizeof b, \"%.17g\", v);",
+  "mutated": "std::snprintf(b, sizeof b, \"%.17gx\", v);",
+  "status": "killed",
+  "round": "message or word text lengthened by one character"
+ },
+ {
+  "file": "dino8-kernel/src/calc_censusonehundredfiftythree.cpp",
+  "line": 26,
+  "original": "return std::string(what) + \" needs \" + std::to_string(want) + \" numbers, got \" + std::to_string(got);",
+  "mutated": "return std::string(what) + \" needs x\" + std::to_string(want) + \" numbers, got \" + std::to_string(got);",
+  "status": "killed",
+  "round": "message or word text lengthened by one character"
+ },
+ {
+  "file": "dino8-kernel/src/calc_censusonehundredfiftythree.cpp",
+  "line": 26,
+  "original": "return std::string(what) + \" needs \" + std::to_string(want) + \" numbers, got \" + std::to_string(got);",
+  "mutated": "return std::string(what) + \" needs \" + std::to_string(want) + \" numbers, got x\" + std::to_string(got);",
+  "status": "killed",
+  "round": "message or word text lengthened by one character"
+ },
+ {
+  "file": "dino8-kernel/src/calc_censusonehundredfiftythree.cpp",
+  "line": 32,
+  "original": "if (!std::isfinite(in[i])) return std::string(what) + \" must be finite numbers, got \" + Show(in[i]);",
+  "mutated": "if (!std::isfinite(in[i])) return std::string(what) + \" must be finite numbers, got x\" + Show(in[i]);",
+  "status": "killed",
+  "round": "message or word text lengthened by one character"
+ },
+ {
+  "file": "dino8-kernel/src/calc_censusonehundredfiftythree.cpp",
+  "line": 153,
+  "original": "if (in.size() % 3 != 0 || n < 2) return \"a polyline needs 3 numbers per point and at least 2 points, got \" + std::to_string(in.size()) + \" numbers\";",
+  "mutated": "if (in.size() % 3 != 0 || n < 2) return \"a polyline needs 3 numbers per point and at least 2 points, got x\" + std::to_string(in.size()) + \" numbers\";",
+  "status": "killed",
+  "round": "message or word text lengthened by one character"
+ },
+ {
+  "file": "dino8-kernel/src/calc_censusonehundredfiftythree.cpp",
+  "line": 153,
+  "original": "if (in.size() % 3 != 0 || n < 2) return \"a polyline needs 3 numbers per point and at least 2 points, got \" + std::to_string(in.size()) + \" numbers\";",
+  "mutated": "if (in.size() % 3 != 0 || n < 2) return \"Z polyline needs 3 numbers per point and at least 2 points, got \" + std::to_string(in.size()) + \" numbers\";",
+  "status": "killed",
+  "round": "first character of the text changed"
+ },
+ {
+  "file": "dino8-kernel/src/calc_censusonehundredfiftythree.cpp",
+  "line": 153,
+  "original": "if (in.size() % 3 != 0 || n < 2) return \"a polyline needs 3 numbers per point and at least 2 points, got \" + std::to_string(in.size()) + \" numbers\";",
+  "mutated": "if (in.size() % 3 != 0 || n < 2) return \"a polyline needs 3 numbers per point and at least 2 points, got \" + std::to_string(in.size()) + \" numbersx\";",
+  "status": "killed",
+  "round": "message or word text lengthened by one character"
+ },
+ {
+  "file": "dino8-kernel/src/calc_censusonehundredfiftythree.cpp",
+  "line": 154,
+  "original": "return Finite(in, 0, in.size(), \"a point\");",
+  "mutated": "return Finite(in, 0, in.size(), \"a pointx\");",
+  "status": "killed",
+  "round": "message or word text lengthened by one character"
+ },
+ {
+  "file": "dino8-kernel/src/calc_censusonehundredfiftythree.cpp",
+  "line": 154,
+  "original": "return Finite(in, 0, in.size(), \"a point\");",
+  "mutated": "return Finite(in, 0, in.size(), \"Z point\");",
+  "status": "killed",
+  "round": "first character of the text changed"
+ },
+ {
+  "file": "dino8-kernel/src/calc_censusonehundredfiftythree.cpp",
+  "line": 20,
+  "original": "if (std::strtod(b, nullptr) == v) return b;",
+  "mutated": "if (true) return b;",
+  "status": "killed",
+  "round": "shortest-digits round trip test removed"
+ },
+ {
+  "file": "dino8-kernel/src/calc_censusonehundredfiftythree.cpp",
+  "line": 19,
+  "original": "std::snprintf(b, sizeof b, \"%.15g\", v);",
+  "mutated": "std::snprintf(b, sizeof b, \"%.10g\", v);",
+  "status": "killed",
+  "round": "fifteen digits cut to ten"
+ },
+ {
+  "file": "dino8-kernel/src/calc_censusonehundredfiftythree.cpp",
+  "line": 285,
+  "original": "out = {n >= 3 && gap <= 1e-9 ? 1.0 : 0.0};",
+  "mutated": "out = {n >= 3 && gap < 1e-9 ? 1.0 : 0.0};",
+  "status": "killed",
+  "round": "closure limit made strict"
+ },
+ {
+  "file": "dino8-kernel/src/calc_censusonehundredfiftythree.cpp",
+  "line": 285,
+  "original": "out = {n >= 3 && gap <= 1e-9 ? 1.0 : 0.0};",
+  "mutated": "out = {n >= 3 && gap <= 1e-8 ? 1.0 : 0.0};",
+  "status": "killed",
+  "round": "closure limit widened ten times"
+ }
+]

@@ -1,0 +1,354 @@
+[
+ {
+  "file": "dino8-kernel/src/calc_censusonehundredfiftythree.cpp",
+  "line": 19,
+  "original": "std::snprintf(b, sizeof b, \"%.15g\", v);",
+  "mutated": "std::snprintf(b, sizeof b, \"%.15gx\", v);",
+  "status": "killed",
+  "round": "message or word text lengthened by one character"
+ },
+ {
+  "file": "dino8-kernel/src/calc_censusonehundredfiftythree.cpp",
+  "line": 21,
+  "original": "std::snprintf(b, sizeof b, \"%.17g\", v);",
+  "mutated": "std::snprintf(b, sizeof b, \"%.17gx\", v);",
+  "status": "killed",
+  "round": "message or word text lengthened by one character"
+ },
+ {
+  "file": "dino8-kernel/src/calc_censusonehundredfiftythree.cpp",
+  "line": 26,
+  "original": "return std::string(what) + \" needs \" + std::to_string(want) + \" numbers, got \" + std::to_string(got);",
+  "mutated": "return std::string(what) + \" needs x\" + std::to_string(want) + \" numbers, got \" + std::to_string(got);",
+  "status": "killed",
+  "round": "message or word text lengthened by one character"
+ },
+ {
+  "file": "dino8-kernel/src/calc_censusonehundredfiftythree.cpp",
+  "line": 26,
+  "original": "return std::string(what) + \" needs \" + std::to_string(want) + \" numbers, got \" + std::to_string(got);",
+  "mutated": "return std::string(what) + \" needs \" + std::to_string(want) + \" numbers, got x\" + std::to_string(got);",
+  "status": "killed",
+  "round": "message or word text lengthened by one character"
+ },
+ {
+  "file": "dino8-kernel/src/calc_censusonehundredfiftythree.cpp",
+  "line": 32,
+  "original": "if (!std::isfinite(in[i])) return std::string(what) + \" must be finite numbers, got \" + Show(in[i]);",
+  "mutated": "if (!std::isfinite(in[i])) return std::string(what) + \" must be finite numbers, got x\" + Show(in[i]);",
+  "status": "killed",
+  "round": "message or word text lengthened by one character"
+ },
+ {
+  "file": "dino8-kernel/src/calc_censusonehundredfiftythree.cpp",
+  "line": 37,
+  "original": "if (!std::isfinite(v) || v != std::floor(v)) return std::string(what) + \" must be a whole number, got \" + Show(v);",
+  "mutated": "if (!std::isfinite(v) || v != std::floor(v)) return std::string(what) + \" must be a whole number, got x\" + Show(v);",
+  "status": "killed",
+  "round": "message or word text lengthened by one character"
+ },
+ {
+  "file": "dino8-kernel/src/calc_censusonehundredfiftythree.cpp",
+  "line": 38,
+  "original": "if (v < lo || v > hi) return std::string(what) + \" must be \" + Show(lo) + \" to \" + Show(hi) + \", got \" + Show(v);",
+  "mutated": "if (v < lo || v > hi) return std::string(what) + \" must be x\" + Show(lo) + \" to \" + Show(hi) + \", got \" + Show(v);",
+  "status": "killed",
+  "round": "message or word text lengthened by one character"
+ },
+ {
+  "file": "dino8-kernel/src/calc_censusonehundredfiftythree.cpp",
+  "line": 38,
+  "original": "if (v < lo || v > hi) return std::string(what) + \" must be \" + Show(lo) + \" to \" + Show(hi) + \", got \" + Show(v);",
+  "mutated": "if (v < lo || v > hi) return std::string(what) + \" must be \" + Show(lo) + \" to x\" + Show(hi) + \", got \" + Show(v);",
+  "status": "killed",
+  "round": "message or word text lengthened by one character"
+ },
+ {
+  "file": "dino8-kernel/src/calc_censusonehundredfiftythree.cpp",
+  "line": 38,
+  "original": "if (v < lo || v > hi) return std::string(what) + \" must be \" + Show(lo) + \" to \" + Show(hi) + \", got \" + Show(v);",
+  "mutated": "if (v < lo || v > hi) return std::string(what) + \" must be \" + Show(lo) + \" to \" + Show(hi) + \", got x\" + Show(v);",
+  "status": "killed",
+  "round": "message or word text lengthened by one character"
+ },
+ {
+  "file": "dino8-kernel/src/calc_censusonehundredfiftythree.cpp",
+  "line": 100,
+  "original": "if (in.size() < 2) return Count(\"a solid\", 2, in.size());",
+  "mutated": "if (in.size() < 2) return Count(\"a solidx\", 2, in.size());",
+  "status": "killed",
+  "round": "message or word text lengthened by one character"
+ },
+ {
+  "file": "dino8-kernel/src/calc_censusonehundredfiftythree.cpp",
+  "line": 100,
+  "original": "if (in.size() < 2) return Count(\"a solid\", 2, in.size());",
+  "mutated": "if (in.size() < 2) return Count(\"Z solid\", 2, in.size());",
+  "status": "killed",
+  "round": "first character of the text changed"
+ },
+ {
+  "file": "dino8-kernel/src/calc_censusonehundredfiftythree.cpp",
+  "line": 101,
+  "original": "std::string m = Whole(in[0], 4, 10000, \"the vertex count\");",
+  "mutated": "std::string m = Whole(in[0], 4, 10000, \"the vertex countx\");",
+  "status": "killed",
+  "round": "message or word text lengthened by one character"
+ },
+ {
+  "file": "dino8-kernel/src/calc_censusonehundredfiftythree.cpp",
+  "line": 101,
+  "original": "std::string m = Whole(in[0], 4, 10000, \"the vertex count\");",
+  "mutated": "std::string m = Whole(in[0], 4, 10000, \"Zhe vertex count\");",
+  "status": "killed",
+  "round": "first character of the text changed"
+ },
+ {
+  "file": "dino8-kernel/src/calc_censusonehundredfiftythree.cpp",
+  "line": 103,
+  "original": "m = Whole(in[1], 4, 20000, \"the triangle count\");",
+  "mutated": "m = Whole(in[1], 4, 20000, \"the triangle countx\");",
+  "status": "killed",
+  "round": "message or word text lengthened by one character"
+ },
+ {
+  "file": "dino8-kernel/src/calc_censusonehundredfiftythree.cpp",
+  "line": 103,
+  "original": "m = Whole(in[1], 4, 20000, \"the triangle count\");",
+  "mutated": "m = Whole(in[1], 4, 20000, \"Zhe triangle count\");",
+  "status": "killed",
+  "round": "first character of the text changed"
+ },
+ {
+  "file": "dino8-kernel/src/calc_censusonehundredfiftythree.cpp",
+  "line": 108,
+  "original": "if (in.size() != want) return \"a solid of \" + std::to_string(nv) + \" vertices and \" + std::to_string(nt) + \" triangles needs \" + std::to_string(want) + \" numbers, got \" + std::to_string(in.size());",
+  "mutated": "if (in.size() != want) return \"a solid of x\" + std::to_string(nv) + \" vertices and \" + std::to_string(nt) + \" triangles needs \" + std::to_string(want) + \" numbers, got \" + std::to_string(in.size());",
+  "status": "killed",
+  "round": "message or word text lengthened by one character"
+ },
+ {
+  "file": "dino8-kernel/src/calc_censusonehundredfiftythree.cpp",
+  "line": 108,
+  "original": "if (in.size() != want) return \"a solid of \" + std::to_string(nv) + \" vertices and \" + std::to_string(nt) + \" triangles needs \" + std::to_string(want) + \" numbers, got \" + std::to_string(in.size());",
+  "mutated": "if (in.size() != want) return \"Z solid of \" + std::to_string(nv) + \" vertices and \" + std::to_string(nt) + \" triangles needs \" + std::to_string(want) + \" numbers, got \" + std::to_string(in.size());",
+  "status": "killed",
+  "round": "first character of the text changed"
+ },
+ {
+  "file": "dino8-kernel/src/calc_censusonehundredfiftythree.cpp",
+  "line": 108,
+  "original": "if (in.size() != want) return \"a solid of \" + std::to_string(nv) + \" vertices and \" + std::to_string(nt) + \" triangles needs \" + std::to_string(want) + \" numbers, got \" + std::to_string(in.size());",
+  "mutated": "if (in.size() != want) return \"a solid of \" + std::to_string(nv) + \" vertices and x\" + std::to_string(nt) + \" triangles needs \" + std::to_string(want) + \" numbers, got \" + std::to_string(in.size());",
+  "status": "killed",
+  "round": "message or word text lengthened by one character"
+ },
+ {
+  "file": "dino8-kernel/src/calc_censusonehundredfiftythree.cpp",
+  "line": 108,
+  "original": "if (in.size() != want) return \"a solid of \" + std::to_string(nv) + \" vertices and \" + std::to_string(nt) + \" triangles needs \" + std::to_string(want) + \" numbers, got \" + std::to_string(in.size());",
+  "mutated": "if (in.size() != want) return \"a solid of \" + std::to_string(nv) + \" vertices and \" + std::to_string(nt) + \" triangles needs x\" + std::to_string(want) + \" numbers, got \" + std::to_string(in.size());",
+  "status": "killed",
+  "round": "message or word text lengthened by one character"
+ },
+ {
+  "file": "dino8-kernel/src/calc_censusonehundredfiftythree.cpp",
+  "line": 108,
+  "original": "if (in.size() != want) return \"a solid of \" + std::to_string(nv) + \" vertices and \" + std::to_string(nt) + \" triangles needs \" + std::to_string(want) + \" numbers, got \" + std::to_string(in.size());",
+  "mutated": "if (in.size() != want) return \"a solid of \" + std::to_string(nv) + \" vertices and \" + std::to_string(nt) + \" triangles needs \" + std::to_string(want) + \" numbers, got x\" + std::to_string(in.size());",
+  "status": "killed",
+  "round": "message or word text lengthened by one character"
+ },
+ {
+  "file": "dino8-kernel/src/calc_censusonehundredfiftythree.cpp",
+  "line": 109,
+  "original": "m = Finite(in, 2, 2 + 3 * nv, \"a vertex\");",
+  "mutated": "m = Finite(in, 2, 2 + 3 * nv, \"a vertexx\");",
+  "status": "killed",
+  "round": "message or word text lengthened by one character"
+ },
+ {
+  "file": "dino8-kernel/src/calc_censusonehundredfiftythree.cpp",
+  "line": 109,
+  "original": "m = Finite(in, 2, 2 + 3 * nv, \"a vertex\");",
+  "mutated": "m = Finite(in, 2, 2 + 3 * nv, \"Z vertex\");",
+  "status": "killed",
+  "round": "first character of the text changed"
+ },
+ {
+  "file": "dino8-kernel/src/calc_censusonehundredfiftythree.cpp",
+  "line": 116,
+  "original": "m = Whole(d, 0, static_cast<double>(nv - 1), \"a vertex index\");",
+  "mutated": "m = Whole(d, 0, static_cast<double>(nv - 1), \"a vertex indexx\");",
+  "status": "killed",
+  "round": "message or word text lengthened by one character"
+ },
+ {
+  "file": "dino8-kernel/src/calc_censusonehundredfiftythree.cpp",
+  "line": 116,
+  "original": "m = Whole(d, 0, static_cast<double>(nv - 1), \"a vertex index\");",
+  "mutated": "m = Whole(d, 0, static_cast<double>(nv - 1), \"Z vertex index\");",
+  "status": "killed",
+  "round": "first character of the text changed"
+ },
+ {
+  "file": "dino8-kernel/src/calc_censusonehundredfiftythree.cpp",
+  "line": 120,
+  "original": "if (v[0] == v[1] || v[1] == v[2] || v[0] == v[2]) return \"triangle \" + std::to_string(t) + \" uses a vertex twice\";",
+  "mutated": "if (v[0] == v[1] || v[1] == v[2] || v[0] == v[2]) return \"triangle x\" + std::to_string(t) + \" uses a vertex twice\";",
+  "status": "killed",
+  "round": "message or word text lengthened by one character"
+ },
+ {
+  "file": "dino8-kernel/src/calc_censusonehundredfiftythree.cpp",
+  "line": 120,
+  "original": "if (v[0] == v[1] || v[1] == v[2] || v[0] == v[2]) return \"triangle \" + std::to_string(t) + \" uses a vertex twice\";",
+  "mutated": "if (v[0] == v[1] || v[1] == v[2] || v[0] == v[2]) return \"Zriangle \" + std::to_string(t) + \" uses a vertex twice\";",
+  "status": "killed",
+  "round": "first character of the text changed"
+ },
+ {
+  "file": "dino8-kernel/src/calc_censusonehundredfiftythree.cpp",
+  "line": 120,
+  "original": "if (v[0] == v[1] || v[1] == v[2] || v[0] == v[2]) return \"triangle \" + std::to_string(t) + \" uses a vertex twice\";",
+  "mutated": "if (v[0] == v[1] || v[1] == v[2] || v[0] == v[2]) return \"triangle \" + std::to_string(t) + \" uses a vertex twicex\";",
+  "status": "killed",
+  "round": "message or word text lengthened by one character"
+ },
+ {
+  "file": "dino8-kernel/src/calc_censusonehundredfiftythree.cpp",
+  "line": 123,
+  "original": "if (++edges[e] > 1) return \"edge \" + std::to_string(e.first) + \" to \" + std::to_string(e.second) + \" is used twice in the same direction\";",
+  "mutated": "if (++edges[e] > 1) return \"edge x\" + std::to_string(e.first) + \" to \" + std::to_string(e.second) + \" is used twice in the same direction\";",
+  "status": "killed",
+  "round": "message or word text lengthened by one character"
+ },
+ {
+  "file": "dino8-kernel/src/calc_censusonehundredfiftythree.cpp",
+  "line": 123,
+  "original": "if (++edges[e] > 1) return \"edge \" + std::to_string(e.first) + \" to \" + std::to_string(e.second) + \" is used twice in the same direction\";",
+  "mutated": "if (++edges[e] > 1) return \"Zdge \" + std::to_string(e.first) + \" to \" + std::to_string(e.second) + \" is used twice in the same direction\";",
+  "status": "killed",
+  "round": "first character of the text changed"
+ },
+ {
+  "file": "dino8-kernel/src/calc_censusonehundredfiftythree.cpp",
+  "line": 123,
+  "original": "if (++edges[e] > 1) return \"edge \" + std::to_string(e.first) + \" to \" + std::to_string(e.second) + \" is used twice in the same direction\";",
+  "mutated": "if (++edges[e] > 1) return \"edge \" + std::to_string(e.first) + \" to x\" + std::to_string(e.second) + \" is used twice in the same direction\";",
+  "status": "killed",
+  "round": "message or word text lengthened by one character"
+ },
+ {
+  "file": "dino8-kernel/src/calc_censusonehundredfiftythree.cpp",
+  "line": 123,
+  "original": "if (++edges[e] > 1) return \"edge \" + std::to_string(e.first) + \" to \" + std::to_string(e.second) + \" is used twice in the same direction\";",
+  "mutated": "if (++edges[e] > 1) return \"edge \" + std::to_string(e.first) + \" to \" + std::to_string(e.second) + \" is used twice in the same directionx\";",
+  "status": "killed",
+  "round": "message or word text lengthened by one character"
+ },
+ {
+  "file": "dino8-kernel/src/calc_censusonehundredfiftythree.cpp",
+  "line": 126,
+  "original": "if (edges.find({e.first.second, e.first.first}) == edges.end()) return \"edge \" + std::to_string(e.first.first) + \" to \" + std::to_string(e.first.second) + \" has no opposite edge, the surface is not closed\";",
+  "mutated": "if (edges.find({e.first.second, e.first.first}) == edges.end()) return \"edge x\" + std::to_string(e.first.first) + \" to \" + std::to_string(e.first.second) + \" has no opposite edge, the surface is not closed\";",
+  "status": "killed",
+  "round": "message or word text lengthened by one character"
+ },
+ {
+  "file": "dino8-kernel/src/calc_censusonehundredfiftythree.cpp",
+  "line": 126,
+  "original": "if (edges.find({e.first.second, e.first.first}) == edges.end()) return \"edge \" + std::to_string(e.first.first) + \" to \" + std::to_string(e.first.second) + \" has no opposite edge, the surface is not closed\";",
+  "mutated": "if (edges.find({e.first.second, e.first.first}) == edges.end()) return \"Zdge \" + std::to_string(e.first.first) + \" to \" + std::to_string(e.first.second) + \" has no opposite edge, the surface is not closed\";",
+  "status": "killed",
+  "round": "first character of the text changed"
+ },
+ {
+  "file": "dino8-kernel/src/calc_censusonehundredfiftythree.cpp",
+  "line": 126,
+  "original": "if (edges.find({e.first.second, e.first.first}) == edges.end()) return \"edge \" + std::to_string(e.first.first) + \" to \" + std::to_string(e.first.second) + \" has no opposite edge, the surface is not closed\";",
+  "mutated": "if (edges.find({e.first.second, e.first.first}) == edges.end()) return \"edge \" + std::to_string(e.first.first) + \" to x\" + std::to_string(e.first.second) + \" has no opposite edge, the surface is not closed\";",
+  "status": "killed",
+  "round": "message or word text lengthened by one character"
+ },
+ {
+  "file": "dino8-kernel/src/calc_censusonehundredfiftythree.cpp",
+  "line": 126,
+  "original": "if (edges.find({e.first.second, e.first.first}) == edges.end()) return \"edge \" + std::to_string(e.first.first) + \" to \" + std::to_string(e.first.second) + \" has no opposite edge, the surface is not closed\";",
+  "mutated": "if (edges.find({e.first.second, e.first.first}) == edges.end()) return \"edge \" + std::to_string(e.first.first) + \" to \" + std::to_string(e.first.second) + \" has no opposite edge, the surface is not closedx\";",
+  "status": "killed",
+  "round": "message or word text lengthened by one character"
+ },
+ {
+  "file": "dino8-kernel/src/calc_censusonehundredfiftythree.cpp",
+  "line": 38,
+  "original": "if (v < lo || v > hi) return std::string(what) + \" must be \" + Show(lo) + \" to \" + Show(hi) + \", got \" + Show(v);",
+  "mutated": "if (v < lo) return std::string(what) + \" must be \" + Show(lo) + \" to \" + Show(hi) + \", got \" + Show(v);",
+  "status": "killed",
+  "round": "upper bound of a whole number removed (overflow guard)"
+ },
+ {
+  "file": "dino8-kernel/src/calc_censusonehundredfiftythree.cpp",
+  "line": 38,
+  "original": "if (v < lo || v > hi) return std::string(what) + \" must be \" + Show(lo) + \" to \" + Show(hi) + \", got \" + Show(v);",
+  "mutated": "if (v > hi) return std::string(what) + \" must be \" + Show(lo) + \" to \" + Show(hi) + \", got \" + Show(v);",
+  "status": "killed",
+  "round": "lower bound of a whole number removed"
+ },
+ {
+  "file": "dino8-kernel/src/calc_censusonehundredfiftythree.cpp",
+  "line": 37,
+  "original": "if (!std::isfinite(v) || v != std::floor(v)) return std::string(what) + \" must be a whole number, got \" + Show(v);",
+  "mutated": "if (!std::isfinite(v) || false) return std::string(what) + \" must be a whole number, got \" + Show(v);",
+  "status": "killed",
+  "round": "whole-number test removed"
+ },
+ {
+  "file": "dino8-kernel/src/calc_censusonehundredfiftythree.cpp",
+  "line": 37,
+  "original": "if (!std::isfinite(v) || v != std::floor(v)) return std::string(what) + \" must be a whole number, got \" + Show(v);",
+  "mutated": "if (v != std::floor(v)) return std::string(what) + \" must be a whole number, got \" + Show(v);",
+  "status": "killed",
+  "round": "finite test removed from a whole number"
+ },
+ {
+  "file": "dino8-kernel/src/calc_censusonehundredfiftythree.cpp",
+  "line": 20,
+  "original": "if (std::strtod(b, nullptr) == v) return b;",
+  "mutated": "if (true) return b;",
+  "status": "killed",
+  "round": "shortest-digits round trip test removed"
+ },
+ {
+  "file": "dino8-kernel/src/calc_censusonehundredfiftythree.cpp",
+  "line": 19,
+  "original": "std::snprintf(b, sizeof b, \"%.15g\", v);",
+  "mutated": "std::snprintf(b, sizeof b, \"%.10g\", v);",
+  "status": "killed",
+  "round": "fifteen digits cut to ten"
+ },
+ {
+  "file": "dino8-kernel/src/calc_censusonehundredfiftythree.cpp",
+  "line": 101,
+  "original": "std::string m = Whole(in[0], 4, 10000, \"the vertex count\");",
+  "mutated": "std::string m = Whole(in[0], 4, 10001, \"the vertex count\");",
+  "status": "killed",
+  "round": "vertex count limit moved by one"
+ },
+ {
+  "file": "dino8-kernel/src/calc_censusonehundredfiftythree.cpp",
+  "line": 103,
+  "original": "m = Whole(in[1], 4, 20000, \"the triangle count\");",
+  "mutated": "m = Whole(in[1], 4, 20001, \"the triangle count\");",
+  "status": "killed",
+  "round": "triangle count limit moved by one"
+ },
+ {
+  "file": "dino8-kernel/src/calc_censusonehundredfiftythree.cpp",
+  "line": 123,
+  "original": "if (++edges[e] > 1) return \"edge \" + std::to_string(e.first) + \" to \" + std::to_string(e.second) + \" is used twice in the same direction\";",
+  "mutated": "if (++edges[e] > 2) return \"edge \" + std::to_string(e.first) + \" to \" + std::to_string(e.second) + \" is used twice in the same direction\";",
+  "status": "killed",
+  "round": "same-direction edge test loosened"
+ }
+]

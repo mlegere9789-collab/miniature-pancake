@@ -1,0 +1,814 @@
+[
+ {
+  "id": "D8-REVIT-CENSUS-0935",
+  "test": "extra::FamCensusOneHundredFiftyTwoRevitLine",
+  "program": "revit",
+  "op": "the model command line: makes a straight line element from two end points of whole-number coordinates (at most 99999 in absolute value) that differ, refused for coinciding end points or a coordinate out of range, and answers the squared length dx*dx + dy*dy, in one undo step",
+  "statement": "Dino 8 keeps the Line (Modify tab) feature as the command line of its draft session model: it makes a straight line element from two end points of whole-number coordinates (at most 99999 in absolute value) that differ, refused for coinciding end points or a coordinate out of range, and answers the squared length dx*dx + dy*dy, in one undo step; it takes only the declared arguments and refuses every other call that has a well-formed command name (no padding, no empty word) with a message that starts with the command name, leaving the document and the undo list as they were.",
+  "split_id": "D8-REVIT-SPLITB-3550",
+  "rest": "the sketch mode, snapping, constraints and the reference application's line styles",
+  "corpus": "fam_censusonehundredfiftytwo_tests.cpp: 223 scripted calls of the model command line and its setup (accepted, refused, undone, redone) replayed against the independent model's texts",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "session texts, answer and refusal messages and undo and redo depths compared exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "every scripted call that the declared grammar accepts succeeds, answers the model's message with its closed-form number, and leaves the session exactly as the independent model's text says (elements with kind, numbers, hidden mark and group, groups, saved selections, types, schedule columns and cells, selection, previous selection, temporary state, visible count, clipboard size and zoom)"
+   },
+   {
+    "id": "c2",
+    "text": "every other scripted call is refused with exactly the model's message (it starts with the command name), and the session text and the two depths stay as they were"
+   },
+   {
+    "id": "c3",
+    "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were"
+   }
+  ],
+  "notes": "P2 census152 2027-01-01: test extra::FamCensusOneHundredFiftyTwoRevitLine in dino8-kernel/tests/extra/fam_censusonehundredfiftytwo_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfiftytwo.py (oracle: censusonehundredfiftytwo_oracle.py, a Python model of the draft session commands with a copied-state undo journal, closed-form areas, lengths and zoom fractions); clauses c1, c2, c3 all asserted; narrowed to the model command line of the draft session model, remainder in open row D8-REVIT-SPLITB-3550"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-0924",
+  "test": "extra::FamCensusOneHundredFiftyTwoRevitRectangle",
+  "program": "revit",
+  "op": "the model command rect: makes a rectangle element from two opposite corners of whole-number coordinates that differ in both coordinates (at most 99999 in absolute value), refused otherwise, and answers the area |dx||dy| and the perimeter 2(|dx|+|dy|), in one undo step",
+  "statement": "Dino 8 keeps the Rectangle (Modify tab) feature as the command rect of its draft session model: it makes a rectangle element from two opposite corners of whole-number coordinates that differ in both coordinates (at most 99999 in absolute value), refused otherwise, and answers the area |dx||dy| and the perimeter 2(|dx|+|dy|), in one undo step; it takes only the declared arguments and refuses every other call that has a well-formed command name (no padding, no empty word) with a message that starts with the command name, leaving the document and the undo list as they were.",
+  "split_id": "D8-REVIT-SPLITB-3551",
+  "rest": "sketch mode, the inscribed and rounded variants, constraints and the reference application's lock handles",
+  "corpus": "fam_censusonehundredfiftytwo_tests.cpp: 221 scripted calls of the model command rect and its setup (accepted, refused, undone, redone) replayed against the independent model's texts",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "session texts, answer and refusal messages and undo and redo depths compared exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "every scripted call that the declared grammar accepts succeeds, answers the model's message with its closed-form number, and leaves the session exactly as the independent model's text says (elements with kind, numbers, hidden mark and group, groups, saved selections, types, schedule columns and cells, selection, previous selection, temporary state, visible count, clipboard size and zoom)"
+   },
+   {
+    "id": "c2",
+    "text": "every other scripted call is refused with exactly the model's message (it starts with the command name), and the session text and the two depths stay as they were"
+   },
+   {
+    "id": "c3",
+    "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were"
+   }
+  ],
+  "notes": "P2 census152 2027-01-01: test extra::FamCensusOneHundredFiftyTwoRevitRectangle in dino8-kernel/tests/extra/fam_censusonehundredfiftytwo_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfiftytwo.py (oracle: censusonehundredfiftytwo_oracle.py, a Python model of the draft session commands with a copied-state undo journal, closed-form areas, lengths and zoom fractions); clauses c1, c2, c3 all asserted; narrowed to the model command rect of the draft session model, remainder in open row D8-REVIT-SPLITB-3551"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-0927",
+  "test": "extra::FamCensusOneHundredFiftyTwoRevitCircle",
+  "program": "revit",
+  "op": "the model command circle: makes a circle element from a centre and a positive radius of whole numbers (at most 99999 in absolute value), refused otherwise, and answers the area in units of pi (the radius squared), in one undo step",
+  "statement": "Dino 8 keeps the Circle (Modify tab) feature as the command circle of its draft session model: it makes a circle element from a centre and a positive radius of whole numbers (at most 99999 in absolute value), refused otherwise, and answers the area in units of pi (the radius squared), in one undo step; it takes only the declared arguments and refuses every other call that has a well-formed command name (no padding, no empty word) with a message that starts with the command name, leaving the document and the undo list as they were.",
+  "split_id": "D8-REVIT-SPLITB-3552",
+  "rest": "sketch mode, snapping, the reference application's tangent and three-point variants and the numeric value of the area",
+  "corpus": "fam_censusonehundredfiftytwo_tests.cpp: 190 scripted calls of the model command circle and its setup (accepted, refused, undone, redone) replayed against the independent model's texts",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "session texts, answer and refusal messages and undo and redo depths compared exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "every scripted call that the declared grammar accepts succeeds, answers the model's message with its closed-form number, and leaves the session exactly as the independent model's text says (elements with kind, numbers, hidden mark and group, groups, saved selections, types, schedule columns and cells, selection, previous selection, temporary state, visible count, clipboard size and zoom)"
+   },
+   {
+    "id": "c2",
+    "text": "every other scripted call is refused with exactly the model's message (it starts with the command name), and the session text and the two depths stay as they were"
+   },
+   {
+    "id": "c3",
+    "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were"
+   }
+  ],
+  "notes": "P2 census152 2027-01-01: test extra::FamCensusOneHundredFiftyTwoRevitCircle in dino8-kernel/tests/extra/fam_censusonehundredfiftytwo_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfiftytwo.py (oracle: censusonehundredfiftytwo_oracle.py, a Python model of the draft session commands with a copied-state undo journal, closed-form areas, lengths and zoom fractions); clauses c1, c2, c3 all asserted; narrowed to the model command circle of the draft session model, remainder in open row D8-REVIT-SPLITB-3552"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-0933",
+  "test": "extra::FamCensusOneHundredFiftyTwoRevitEllipse",
+  "program": "revit",
+  "op": "the model command ellipse: makes an ellipse element from a centre and two positive whole semi-axes (at most 99999 in absolute value), refused otherwise, and answers the area in units of pi (the product of the semi-axes) and the longer semi-axis, in one undo step",
+  "statement": "Dino 8 keeps the Ellipse (Modify tab) feature as the command ellipse of its draft session model: it makes an ellipse element from a centre and two positive whole semi-axes (at most 99999 in absolute value), refused otherwise, and answers the area in units of pi (the product of the semi-axes) and the longer semi-axis, in one undo step; it takes only the declared arguments and refuses every other call that has a well-formed command name (no padding, no empty word) with a message that starts with the command name, leaving the document and the undo list as they were.",
+  "split_id": "D8-REVIT-SPLITB-3553",
+  "rest": "sketch mode, rotation of the axes, snapping and the numeric value of the area",
+  "corpus": "fam_censusonehundredfiftytwo_tests.cpp: 223 scripted calls of the model command ellipse and its setup (accepted, refused, undone, redone) replayed against the independent model's texts",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "session texts, answer and refusal messages and undo and redo depths compared exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "every scripted call that the declared grammar accepts succeeds, answers the model's message with its closed-form number, and leaves the session exactly as the independent model's text says (elements with kind, numbers, hidden mark and group, groups, saved selections, types, schedule columns and cells, selection, previous selection, temporary state, visible count, clipboard size and zoom)"
+   },
+   {
+    "id": "c2",
+    "text": "every other scripted call is refused with exactly the model's message (it starts with the command name), and the session text and the two depths stay as they were"
+   },
+   {
+    "id": "c3",
+    "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were"
+   }
+  ],
+  "notes": "P2 census152 2027-01-01: test extra::FamCensusOneHundredFiftyTwoRevitEllipse in dino8-kernel/tests/extra/fam_censusonehundredfiftytwo_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfiftytwo.py (oracle: censusonehundredfiftytwo_oracle.py, a Python model of the draft session commands with a copied-state undo journal, closed-form areas, lengths and zoom fractions); clauses c1, c2, c3 all asserted; narrowed to the model command ellipse of the draft session model, remainder in open row D8-REVIT-SPLITB-3553"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-0014",
+  "test": "extra::FamCensusOneHundredFiftyTwoRevitModelGroup",
+  "program": "revit",
+  "op": "the model command model_group: makes a model group (the next group number) of two or more listed elements that exist, are listed once and belong to no group, marks each member with the group, and answers the group number and the member count, in one undo step; it refuses a single element, a missing element, a repeated element and an element that already belongs to a group",
+  "statement": "Dino 8 keeps the Model Group feature as the command model_group of its draft session model: it makes a model group (the next group number) of two or more listed elements that exist, are listed once and belong to no group, marks each member with the group, and answers the group number and the member count, in one undo step; it refuses a single element, a missing element, a repeated element and an element that already belongs to a group; it takes only the declared arguments and refuses every other call that has a well-formed command name (no padding, no empty word) with a message that starts with the command name, leaving the document and the undo list as they were.",
+  "split_id": "D8-REVIT-SPLITB-3554",
+  "rest": "the reusable group type, placing copies of a group, group editing and the reference application's attached detail groups",
+  "corpus": "fam_censusonehundredfiftytwo_tests.cpp: 435 scripted calls of the model command model_group and its setup (accepted, refused, undone, redone) replayed against the independent model's texts",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "session texts, answer and refusal messages and undo and redo depths compared exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "every scripted call that the declared grammar accepts succeeds, answers the model's message with its closed-form number, and leaves the session exactly as the independent model's text says (elements with kind, numbers, hidden mark and group, groups, saved selections, types, schedule columns and cells, selection, previous selection, temporary state, visible count, clipboard size and zoom)"
+   },
+   {
+    "id": "c2",
+    "text": "every other scripted call is refused with exactly the model's message (it starts with the command name), and the session text and the two depths stay as they were"
+   },
+   {
+    "id": "c3",
+    "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were"
+   }
+  ],
+  "notes": "P2 census152 2027-01-01: test extra::FamCensusOneHundredFiftyTwoRevitModelGroup in dino8-kernel/tests/extra/fam_censusonehundredfiftytwo_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfiftytwo.py (oracle: censusonehundredfiftytwo_oracle.py, a Python model of the draft session commands with a copied-state undo journal, closed-form areas, lengths and zoom fractions); clauses c1, c2, c3 all asserted; narrowed to the model command model_group of the draft session model, remainder in open row D8-REVIT-SPLITB-3554"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-0395",
+  "test": "extra::FamCensusOneHundredFiftyTwoRevitDetailGroup",
+  "program": "revit",
+  "op": "the model command detail_group: makes a detail group (the next group number) of two or more listed elements that exist, are listed once and belong to no group, marks each member with the group, and answers the group number and the member count, in one undo step; it refuses a single element, a missing element, a repeated element and an element that already belongs to a group",
+  "statement": "Dino 8 keeps the Detail Group feature as the command detail_group of its draft session model: it makes a detail group (the next group number) of two or more listed elements that exist, are listed once and belong to no group, marks each member with the group, and answers the group number and the member count, in one undo step; it refuses a single element, a missing element, a repeated element and an element that already belongs to a group; it takes only the declared arguments and refuses every other call that has a well-formed command name (no padding, no empty word) with a message that starts with the command name, leaving the document and the undo list as they were.",
+  "split_id": "D8-REVIT-SPLITB-3555",
+  "rest": "the reusable group type, view-specific placement of detail groups, attaching them to model groups and the reference application's group editing",
+  "corpus": "fam_censusonehundredfiftytwo_tests.cpp: 435 scripted calls of the model command detail_group and its setup (accepted, refused, undone, redone) replayed against the independent model's texts",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "session texts, answer and refusal messages and undo and redo depths compared exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "every scripted call that the declared grammar accepts succeeds, answers the model's message with its closed-form number, and leaves the session exactly as the independent model's text says (elements with kind, numbers, hidden mark and group, groups, saved selections, types, schedule columns and cells, selection, previous selection, temporary state, visible count, clipboard size and zoom)"
+   },
+   {
+    "id": "c2",
+    "text": "every other scripted call is refused with exactly the model's message (it starts with the command name), and the session text and the two depths stay as they were"
+   },
+   {
+    "id": "c3",
+    "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were"
+   }
+  ],
+  "notes": "P2 census152 2027-01-01: test extra::FamCensusOneHundredFiftyTwoRevitDetailGroup in dino8-kernel/tests/extra/fam_censusonehundredfiftytwo_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfiftytwo.py (oracle: censusonehundredfiftytwo_oracle.py, a Python model of the draft session commands with a copied-state undo journal, closed-form areas, lengths and zoom fractions); clauses c1, c2, c3 all asserted; narrowed to the model command detail_group of the draft session model, remainder in open row D8-REVIT-SPLITB-3555"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-0032",
+  "test": "extra::FamCensusOneHundredFiftyTwoRevitUngroup",
+  "program": "revit",
+  "op": "the model command ungroup: releases the members of group g (each member loses its group mark) and removes the group (the number is not reused), answers the group number and the member count, in one undo step; it refuses a group that does not exist",
+  "statement": "Dino 8 keeps the Ungroup feature as the command ungroup of its draft session model: it releases the members of group g (each member loses its group mark) and removes the group (the number is not reused), answers the group number and the member count, in one undo step; it refuses a group that does not exist; it takes only the declared arguments and refuses every other call that has a well-formed command name (no padding, no empty word) with a message that starts with the command name, leaving the document and the undo list as they were.",
+  "split_id": "D8-REVIT-SPLITB-3556",
+  "rest": "converting a group into separate model elements with their own type copies, nested groups and the reference application's warnings",
+  "corpus": "fam_censusonehundredfiftytwo_tests.cpp: 360 scripted calls of the model command ungroup and its setup (accepted, refused, undone, redone) replayed against the independent model's texts",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "session texts, answer and refusal messages and undo and redo depths compared exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "every scripted call that the declared grammar accepts succeeds, answers the model's message with its closed-form number, and leaves the session exactly as the independent model's text says (elements with kind, numbers, hidden mark and group, groups, saved selections, types, schedule columns and cells, selection, previous selection, temporary state, visible count, clipboard size and zoom)"
+   },
+   {
+    "id": "c2",
+    "text": "every other scripted call is refused with exactly the model's message (it starts with the command name), and the session text and the two depths stay as they were"
+   },
+   {
+    "id": "c3",
+    "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were"
+   }
+  ],
+  "notes": "P2 census152 2027-01-01: test extra::FamCensusOneHundredFiftyTwoRevitUngroup in dino8-kernel/tests/extra/fam_censusonehundredfiftytwo_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfiftytwo.py (oracle: censusonehundredfiftytwo_oracle.py, a Python model of the draft session commands with a copied-state undo journal, closed-form areas, lengths and zoom fractions); clauses c1, c2, c3 all asserted; narrowed to the model command ungroup of the draft session model, remainder in open row D8-REVIT-SPLITB-3556"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-0788",
+  "test": "extra::FamCensusOneHundredFiftyTwoRevitHideElements",
+  "program": "revit",
+  "op": "the model command hide: gives every selected element the hidden mark (refused when nothing is selected or any selected element is hidden already), answers the count, and the visible count drops by it, in one undo step",
+  "statement": "Dino 8 keeps the Hide Elements feature as the command hide of its draft session model: it gives every selected element the hidden mark (refused when nothing is selected or any selected element is hidden already), answers the count, and the visible count drops by it, in one undo step; it takes only the declared arguments and refuses every other call that has a well-formed command name (no padding, no empty word) with a message that starts with the command name, leaving the document and the undo list as they were.",
+  "split_id": "D8-REVIT-SPLITB-3557",
+  "rest": "per-view hiding, categories, the reference application's display of hidden elements and its element selection rules",
+  "corpus": "fam_censusonehundredfiftytwo_tests.cpp: 235 scripted calls of the model command hide and its setup (accepted, refused, undone, redone) replayed against the independent model's texts",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "session texts, answer and refusal messages and undo and redo depths compared exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "every scripted call that the declared grammar accepts succeeds, answers the model's message with its closed-form number, and leaves the session exactly as the independent model's text says (elements with kind, numbers, hidden mark and group, groups, saved selections, types, schedule columns and cells, selection, previous selection, temporary state, visible count, clipboard size and zoom)"
+   },
+   {
+    "id": "c2",
+    "text": "every other scripted call is refused with exactly the model's message (it starts with the command name), and the session text and the two depths stay as they were"
+   },
+   {
+    "id": "c3",
+    "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were"
+   }
+  ],
+  "notes": "P2 census152 2027-01-01: test extra::FamCensusOneHundredFiftyTwoRevitHideElements in dino8-kernel/tests/extra/fam_censusonehundredfiftytwo_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfiftytwo.py (oracle: censusonehundredfiftytwo_oracle.py, a Python model of the draft session commands with a copied-state undo journal, closed-form areas, lengths and zoom fractions); clauses c1, c2, c3 all asserted; narrowed to the model command hide of the draft session model, remainder in open row D8-REVIT-SPLITB-3557"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-0794",
+  "test": "extra::FamCensusOneHundredFiftyTwoRevitTemporaryHideIsolate",
+  "program": "revit",
+  "op": "the model command temp_hide: (temp_hide and temp_isolate) sets a temporary state from the selection (refused when nothing is selected): temp_hide hides the selected elements for now, temp_isolate hides everything else for now, and the later call replaces the earlier state; the visible count follows, the stored elements stay as they are and neither call is an undo step",
+  "statement": "Dino 8 keeps the Temporary Hide/Isolate feature as the command temp_hide of its draft session model: it (temp_hide and temp_isolate) sets a temporary state from the selection (refused when nothing is selected): temp_hide hides the selected elements for now, temp_isolate hides everything else for now, and the later call replaces the earlier state; the visible count follows, the stored elements stay as they are and neither call is an undo step; it takes only the declared arguments and refuses every other call that has a well-formed command name (no padding, no empty word) with a message that starts with the command name, leaving the document and the undo list as they were.",
+  "split_id": "D8-REVIT-SPLITB-3558",
+  "rest": "the application's temporary view modes, its categories and its reset of them on closing a view",
+  "corpus": "fam_censusonehundredfiftytwo_tests.cpp: 231 scripted calls of the model command temp_hide and its setup (accepted, refused, undone, redone) replayed against the independent model's texts",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "session texts, answer and refusal messages and undo and redo depths compared exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "every scripted call that the declared grammar accepts succeeds, answers the model's message with its closed-form number, and leaves the session exactly as the independent model's text says (elements with kind, numbers, hidden mark and group, groups, saved selections, types, schedule columns and cells, selection, previous selection, temporary state, visible count, clipboard size and zoom)"
+   },
+   {
+    "id": "c2",
+    "text": "every other scripted call is refused with exactly the model's message (it starts with the command name), and the session text and the two depths stay as they were"
+   },
+   {
+    "id": "c3",
+    "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were"
+   }
+  ],
+  "notes": "P2 census152 2027-01-01: test extra::FamCensusOneHundredFiftyTwoRevitTemporaryHideIsolate in dino8-kernel/tests/extra/fam_censusonehundredfiftytwo_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfiftytwo.py (oracle: censusonehundredfiftytwo_oracle.py, a Python model of the draft session commands with a copied-state undo journal, closed-form areas, lengths and zoom fractions); clauses c1, c2, c3 all asserted; narrowed to the model command temp_hide of the draft session model, remainder in open row D8-REVIT-SPLITB-3558"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-0795",
+  "test": "extra::FamCensusOneHundredFiftyTwoRevitResetTemporaryHideIsolate",
+  "program": "revit",
+  "op": "the model command temp_reset: clears the temporary hide or isolate state (refused when none is active) so that the visible count is again the count of elements without the hidden mark, and is not an undo step",
+  "statement": "Dino 8 keeps the Reset Temporary Hide/Isolate feature as the command temp_reset of its draft session model: it clears the temporary hide or isolate state (refused when none is active) so that the visible count is again the count of elements without the hidden mark, and is not an undo step; it takes only the declared arguments and refuses every other call that has a well-formed command name (no padding, no empty word) with a message that starts with the command name, leaving the document and the undo list as they were.",
+  "split_id": "D8-REVIT-SPLITB-3559",
+  "rest": "the application's own restoring of view graphics and its view-level overrides",
+  "corpus": "fam_censusonehundredfiftytwo_tests.cpp: 162 scripted calls of the model command temp_reset and its setup (accepted, refused, undone, redone) replayed against the independent model's texts",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "session texts, answer and refusal messages and undo and redo depths compared exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "every scripted call that the declared grammar accepts succeeds, answers the model's message with its closed-form number, and leaves the session exactly as the independent model's text says (elements with kind, numbers, hidden mark and group, groups, saved selections, types, schedule columns and cells, selection, previous selection, temporary state, visible count, clipboard size and zoom)"
+   },
+   {
+    "id": "c2",
+    "text": "every other scripted call is refused with exactly the model's message (it starts with the command name), and the session text and the two depths stay as they were"
+   },
+   {
+    "id": "c3",
+    "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were"
+   }
+  ],
+  "notes": "P2 census152 2027-01-01: test extra::FamCensusOneHundredFiftyTwoRevitResetTemporaryHideIsolate in dino8-kernel/tests/extra/fam_censusonehundredfiftytwo_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfiftytwo.py (oracle: censusonehundredfiftytwo_oracle.py, a Python model of the draft session commands with a copied-state undo journal, closed-form areas, lengths and zoom fractions); clauses c1, c2, c3 all asserted; narrowed to the model command temp_reset of the draft session model, remainder in open row D8-REVIT-SPLITB-3559"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-0796",
+  "test": "extra::FamCensusOneHundredFiftyTwoRevitApplyHideIsolate",
+  "program": "revit",
+  "op": "the model command temp_apply: makes the temporary state permanent (refused when none is active): the elements it hides that are not hidden already get the hidden mark, the temporary state is cleared, the count of newly hidden elements is answered, in one undo step",
+  "statement": "Dino 8 keeps the Apply Hide/Isolate to View feature as the command temp_apply of its draft session model: it makes the temporary state permanent (refused when none is active): the elements it hides that are not hidden already get the hidden mark, the temporary state is cleared, the count of newly hidden elements is answered, in one undo step; it takes only the declared arguments and refuses every other call that has a well-formed command name (no padding, no empty word) with a message that starts with the command name, leaving the document and the undo list as they were.",
+  "split_id": "D8-REVIT-SPLITB-3560",
+  "rest": "applying to categories and to several views, and the application's own dialogs",
+  "corpus": "fam_censusonehundredfiftytwo_tests.cpp: 240 scripted calls of the model command temp_apply and its setup (accepted, refused, undone, redone) replayed against the independent model's texts",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "session texts, answer and refusal messages and undo and redo depths compared exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "every scripted call that the declared grammar accepts succeeds, answers the model's message with its closed-form number, and leaves the session exactly as the independent model's text says (elements with kind, numbers, hidden mark and group, groups, saved selections, types, schedule columns and cells, selection, previous selection, temporary state, visible count, clipboard size and zoom)"
+   },
+   {
+    "id": "c2",
+    "text": "every other scripted call is refused with exactly the model's message (it starts with the command name), and the session text and the two depths stay as they were"
+   },
+   {
+    "id": "c3",
+    "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were"
+   }
+  ],
+  "notes": "P2 census152 2027-01-01: test extra::FamCensusOneHundredFiftyTwoRevitApplyHideIsolate in dino8-kernel/tests/extra/fam_censusonehundredfiftytwo_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfiftytwo.py (oracle: censusonehundredfiftytwo_oracle.py, a Python model of the draft session commands with a copied-state undo journal, closed-form areas, lengths and zoom fractions); clauses c1, c2, c3 all asserted; narrowed to the model command temp_apply of the draft session model, remainder in open row D8-REVIT-SPLITB-3560"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-0652",
+  "test": "extra::FamCensusOneHundredFiftyTwoRevitSaveSelection",
+  "program": "revit",
+  "op": "the model command savesel: stores the live selected elements (refused when none) under a name of 1 to 32 letters, digits, underscore or minus (case matters), replacing a stored selection of the same name, at most 8 names, answers the name and the count, in one undo step",
+  "statement": "Dino 8 keeps the Save Selection feature as the command savesel of its draft session model: it stores the live selected elements (refused when none) under a name of 1 to 32 letters, digits, underscore or minus (case matters), replacing a stored selection of the same name, at most 8 names, answers the name and the count, in one undo step; it takes only the declared arguments and refuses every other call that has a well-formed command name (no padding, no empty word) with a message that starts with the command name, leaving the document and the undo list as they were.",
+  "split_id": "D8-REVIT-SPLITB-3561",
+  "rest": "the application's own selection-set manager, filters and per-project storage",
+  "corpus": "fam_censusonehundredfiftytwo_tests.cpp: 441 scripted calls of the model command savesel and its setup (accepted, refused, undone, redone) replayed against the independent model's texts",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "session texts, answer and refusal messages and undo and redo depths compared exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "every scripted call that the declared grammar accepts succeeds, answers the model's message with its closed-form number, and leaves the session exactly as the independent model's text says (elements with kind, numbers, hidden mark and group, groups, saved selections, types, schedule columns and cells, selection, previous selection, temporary state, visible count, clipboard size and zoom)"
+   },
+   {
+    "id": "c2",
+    "text": "every other scripted call is refused with exactly the model's message (it starts with the command name), and the session text and the two depths stay as they were"
+   },
+   {
+    "id": "c3",
+    "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were"
+   }
+  ],
+  "notes": "P2 census152 2027-01-01: test extra::FamCensusOneHundredFiftyTwoRevitSaveSelection in dino8-kernel/tests/extra/fam_censusonehundredfiftytwo_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfiftytwo.py (oracle: censusonehundredfiftytwo_oracle.py, a Python model of the draft session commands with a copied-state undo journal, closed-form areas, lengths and zoom fractions); clauses c1, c2, c3 all asserted; narrowed to the model command savesel of the draft session model, remainder in open row D8-REVIT-SPLITB-3561"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-0653",
+  "test": "extra::FamCensusOneHundredFiftyTwoRevitLoadSelection",
+  "program": "revit",
+  "op": "the model command loadsel: selects the elements of a stored selection that still exist (refused for an unknown name or when none is left), the previous selection becomes the one held before, answers the count, and is not an undo step",
+  "statement": "Dino 8 keeps the Load Selection feature as the command loadsel of its draft session model: it selects the elements of a stored selection that still exist (refused for an unknown name or when none is left), the previous selection becomes the one held before, answers the count, and is not an undo step; it takes only the declared arguments and refuses every other call that has a well-formed command name (no padding, no empty word) with a message that starts with the command name, leaving the document and the undo list as they were.",
+  "split_id": "D8-REVIT-SPLITB-3562",
+  "rest": "the application's own selection-set manager and its editing of sets",
+  "corpus": "fam_censusonehundredfiftytwo_tests.cpp: 355 scripted calls of the model command loadsel and its setup (accepted, refused, undone, redone) replayed against the independent model's texts",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "session texts, answer and refusal messages and undo and redo depths compared exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "every scripted call that the declared grammar accepts succeeds, answers the model's message with its closed-form number, and leaves the session exactly as the independent model's text says (elements with kind, numbers, hidden mark and group, groups, saved selections, types, schedule columns and cells, selection, previous selection, temporary state, visible count, clipboard size and zoom)"
+   },
+   {
+    "id": "c2",
+    "text": "every other scripted call is refused with exactly the model's message (it starts with the command name), and the session text and the two depths stay as they were"
+   },
+   {
+    "id": "c3",
+    "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were"
+   }
+  ],
+  "notes": "P2 census152 2027-01-01: test extra::FamCensusOneHundredFiftyTwoRevitLoadSelection in dino8-kernel/tests/extra/fam_censusonehundredfiftytwo_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfiftytwo.py (oracle: censusonehundredfiftytwo_oracle.py, a Python model of the draft session commands with a copied-state undo journal, closed-form areas, lengths and zoom fractions); clauses c1, c2, c3 all asserted; narrowed to the model command loadsel of the draft session model, remainder in open row D8-REVIT-SPLITB-3562"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-0839",
+  "test": "extra::FamCensusOneHundredFiftyTwoRevitSelectPrevious",
+  "program": "revit",
+  "op": "the model command select_prev: reselects the selection that was held before the latest change of the selection (refused when none of its elements exists), the selection held until then becomes the previous one, answers the count, and is not an undo step",
+  "statement": "Dino 8 keeps the Select Previous feature as the command select_prev of its draft session model: it reselects the selection that was held before the latest change of the selection (refused when none of its elements exists), the selection held until then becomes the previous one, answers the count, and is not an undo step; it takes only the declared arguments and refuses every other call that has a well-formed command name (no padding, no empty word) with a message that starts with the command name, leaving the document and the undo list as they were.",
+  "split_id": "D8-REVIT-SPLITB-3563",
+  "rest": "the application's own pick history and its handling of deleted elements",
+  "corpus": "fam_censusonehundredfiftytwo_tests.cpp: 550 scripted calls of the model command select_prev and its setup (accepted, refused, undone, redone) replayed against the independent model's texts",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "session texts, answer and refusal messages and undo and redo depths compared exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "every scripted call that the declared grammar accepts succeeds, answers the model's message with its closed-form number, and leaves the session exactly as the independent model's text says (elements with kind, numbers, hidden mark and group, groups, saved selections, types, schedule columns and cells, selection, previous selection, temporary state, visible count, clipboard size and zoom)"
+   },
+   {
+    "id": "c2",
+    "text": "every other scripted call is refused with exactly the model's message (it starts with the command name), and the session text and the two depths stay as they were"
+   },
+   {
+    "id": "c3",
+    "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were"
+   }
+  ],
+  "notes": "P2 census152 2027-01-01: test extra::FamCensusOneHundredFiftyTwoRevitSelectPrevious in dino8-kernel/tests/extra/fam_censusonehundredfiftytwo_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfiftytwo.py (oracle: censusonehundredfiftytwo_oracle.py, a Python model of the draft session commands with a copied-state undo journal, closed-form areas, lengths and zoom fractions); clauses c1, c2, c3 all asserted; narrowed to the model command select_prev of the draft session model, remainder in open row D8-REVIT-SPLITB-3563"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-0856",
+  "test": "extra::FamCensusOneHundredFiftyTwoRevitCutToClipboard",
+  "program": "revit",
+  "op": "the model command cut: removes the selected elements (none of them in a group) from the document and keeps copies in the clipboard (replacing its earlier contents), empties the selection, answers the count, in one undo step (an undo brings the elements back with their numbers; the clipboard is not part of the step)",
+  "statement": "Dino 8 keeps the Cut to Clipboard feature as the command cut of its draft session model: it removes the selected elements (none of them in a group) from the document and keeps copies in the clipboard (replacing its earlier contents), empties the selection, answers the count, in one undo step (an undo brings the elements back with their numbers; the clipboard is not part of the step); it takes only the declared arguments and refuses every other call that has a well-formed command name (no padding, no empty word) with a message that starts with the command name, leaving the document and the undo list as they were.",
+  "split_id": "D8-REVIT-SPLITB-3564",
+  "rest": "the clipboard formats shared with other applications, the application's own paste modes and its handling of hosted elements",
+  "corpus": "fam_censusonehundredfiftytwo_tests.cpp: 261 scripted calls of the model command cut and its setup (accepted, refused, undone, redone) replayed against the independent model's texts",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "session texts, answer and refusal messages and undo and redo depths compared exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "every scripted call that the declared grammar accepts succeeds, answers the model's message with its closed-form number, and leaves the session exactly as the independent model's text says (elements with kind, numbers, hidden mark and group, groups, saved selections, types, schedule columns and cells, selection, previous selection, temporary state, visible count, clipboard size and zoom)"
+   },
+   {
+    "id": "c2",
+    "text": "every other scripted call is refused with exactly the model's message (it starts with the command name), and the session text and the two depths stay as they were"
+   },
+   {
+    "id": "c3",
+    "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were"
+   }
+  ],
+  "notes": "P2 census152 2027-01-01: test extra::FamCensusOneHundredFiftyTwoRevitCutToClipboard in dino8-kernel/tests/extra/fam_censusonehundredfiftytwo_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfiftytwo.py (oracle: censusonehundredfiftytwo_oracle.py, a Python model of the draft session commands with a copied-state undo journal, closed-form areas, lengths and zoom fractions); clauses c1, c2, c3 all asserted; narrowed to the model command cut of the draft session model, remainder in open row D8-REVIT-SPLITB-3564"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-0857",
+  "test": "extra::FamCensusOneHundredFiftyTwoRevitPaste",
+  "program": "revit",
+  "op": "the model command paste: makes copies of the clipboard elements moved by a whole-number offset (dx, dy, each at most 99999 in absolute value; every moved coordinate must stay within 99999), gives them the next numbers, selects them, answers the count and the first number, in one undo step; it refuses an empty clipboard",
+  "statement": "Dino 8 keeps the Paste (Modify tab) feature as the command paste of its draft session model: it makes copies of the clipboard elements moved by a whole-number offset (dx, dy, each at most 99999 in absolute value; every moved coordinate must stay within 99999), gives them the next numbers, selects them, answers the count and the first number, in one undo step; it refuses an empty clipboard; it takes only the declared arguments and refuses every other call that has a well-formed command name (no padding, no empty word) with a message that starts with the command name, leaving the document and the undo list as they were.",
+  "split_id": "D8-REVIT-SPLITB-3565",
+  "rest": "the application's paste modes (aligned, to a level, to selected views), paste of hosted elements and the clipboard shared with other applications",
+  "corpus": "fam_censusonehundredfiftytwo_tests.cpp: 791 scripted calls of the model command paste and its setup (accepted, refused, undone, redone) replayed against the independent model's texts",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "session texts, answer and refusal messages and undo and redo depths compared exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "every scripted call that the declared grammar accepts succeeds, answers the model's message with its closed-form number, and leaves the session exactly as the independent model's text says (elements with kind, numbers, hidden mark and group, groups, saved selections, types, schedule columns and cells, selection, previous selection, temporary state, visible count, clipboard size and zoom)"
+   },
+   {
+    "id": "c2",
+    "text": "every other scripted call is refused with exactly the model's message (it starts with the command name), and the session text and the two depths stay as they were"
+   },
+   {
+    "id": "c3",
+    "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were"
+   }
+  ],
+  "notes": "P2 census152 2027-01-01: test extra::FamCensusOneHundredFiftyTwoRevitPaste in dino8-kernel/tests/extra/fam_censusonehundredfiftytwo_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfiftytwo.py (oracle: censusonehundredfiftytwo_oracle.py, a Python model of the draft session commands with a copied-state undo journal, closed-form areas, lengths and zoom fractions); clauses c1, c2, c3 all asserted; narrowed to the model command paste of the draft session model, remainder in open row D8-REVIT-SPLITB-3565"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-0850",
+  "test": "extra::FamCensusOneHundredFiftyTwoRevitDuplicateType",
+  "program": "revit",
+  "op": "the model command type_dup: adds a new type name to the end of the type list (the list starts with Default) from an existing type (matched exactly), refused for a name of the wrong form (1 to 32 letters, digits, underscore or minus), a name that equals a listed type ignoring letter case, an unknown old type or when 10 types exist, answers the new name and the old, in one undo step",
+  "statement": "Dino 8 keeps the Duplicate Type feature as the command type_dup of its draft session model: it adds a new type name to the end of the type list (the list starts with Default) from an existing type (matched exactly), refused for a name of the wrong form (1 to 32 letters, digits, underscore or minus), a name that equals a listed type ignoring letter case, an unknown old type or when 10 types exist, answers the new name and the old, in one undo step; it takes only the declared arguments and refuses every other call that has a well-formed command name (no padding, no empty word) with a message that starts with the command name, leaving the document and the undo list as they were.",
+  "split_id": "D8-REVIT-SPLITB-3566",
+  "rest": "the parameters and properties copied between types, type catalogues and the application's own naming dialog",
+  "corpus": "fam_censusonehundredfiftytwo_tests.cpp: 150 scripted calls of the model command type_dup and its setup (accepted, refused, undone, redone) replayed against the independent model's texts",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "session texts, answer and refusal messages and undo and redo depths compared exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "every scripted call that the declared grammar accepts succeeds, answers the model's message with its closed-form number, and leaves the session exactly as the independent model's text says (elements with kind, numbers, hidden mark and group, groups, saved selections, types, schedule columns and cells, selection, previous selection, temporary state, visible count, clipboard size and zoom)"
+   },
+   {
+    "id": "c2",
+    "text": "every other scripted call is refused with exactly the model's message (it starts with the command name), and the session text and the two depths stay as they were"
+   },
+   {
+    "id": "c3",
+    "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were"
+   }
+  ],
+  "notes": "P2 census152 2027-01-01: test extra::FamCensusOneHundredFiftyTwoRevitDuplicateType in dino8-kernel/tests/extra/fam_censusonehundredfiftytwo_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfiftytwo.py (oracle: censusonehundredfiftytwo_oracle.py, a Python model of the draft session commands with a copied-state undo journal, closed-form areas, lengths and zoom fractions); clauses c1, c2, c3 all asserted; narrowed to the model command type_dup of the draft session model, remainder in open row D8-REVIT-SPLITB-3566"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-0851",
+  "test": "extra::FamCensusOneHundredFiftyTwoRevitRenameType",
+  "program": "revit",
+  "op": "the model command type_rename: changes the name of a listed type other than Default in place (matched exactly), refused for a name of the wrong form (1 to 32 letters, digits, underscore or minus), the same name, a name that equals another listed type ignoring letter case, an unknown type or the Default type; a change of letter case alone is allowed; answers the old and new name, in one undo step",
+  "statement": "Dino 8 keeps the Rename Type feature as the command type_rename of its draft session model: it changes the name of a listed type other than Default in place (matched exactly), refused for a name of the wrong form (1 to 32 letters, digits, underscore or minus), the same name, a name that equals another listed type ignoring letter case, an unknown type or the Default type; a change of letter case alone is allowed; answers the old and new name, in one undo step; it takes only the declared arguments and refuses every other call that has a well-formed command name (no padding, no empty word) with a message that starts with the command name, leaving the document and the undo list as they were.",
+  "split_id": "D8-REVIT-SPLITB-3567",
+  "rest": "the types of families in the application, updating the elements and schedules that use a type and the application's own confirmations",
+  "corpus": "fam_censusonehundredfiftytwo_tests.cpp: 147 scripted calls of the model command type_rename and its setup (accepted, refused, undone, redone) replayed against the independent model's texts",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "session texts, answer and refusal messages and undo and redo depths compared exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "every scripted call that the declared grammar accepts succeeds, answers the model's message with its closed-form number, and leaves the session exactly as the independent model's text says (elements with kind, numbers, hidden mark and group, groups, saved selections, types, schedule columns and cells, selection, previous selection, temporary state, visible count, clipboard size and zoom)"
+   },
+   {
+    "id": "c2",
+    "text": "every other scripted call is refused with exactly the model's message (it starts with the command name), and the session text and the two depths stay as they were"
+   },
+   {
+    "id": "c3",
+    "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were"
+   }
+  ],
+  "notes": "P2 census152 2027-01-01: test extra::FamCensusOneHundredFiftyTwoRevitRenameType in dino8-kernel/tests/extra/fam_censusonehundredfiftytwo_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfiftytwo.py (oracle: censusonehundredfiftytwo_oracle.py, a Python model of the draft session commands with a copied-state undo journal, closed-form areas, lengths and zoom fractions); clauses c1, c2, c3 all asserted; narrowed to the model command type_rename of the draft session model, remainder in open row D8-REVIT-SPLITB-3567"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-1337",
+  "test": "extra::FamCensusOneHundredFiftyTwoRevitScheduleInsertDataRow",
+  "program": "revit",
+  "op": "the model command sched_row: appends an empty row of empty cells (one per column) to the schedule table (refused when 20 rows exist), answers the new row number, in one undo step",
+  "statement": "Dino 8 keeps the Schedule: Insert Data Row feature as the command sched_row of its draft session model: it appends an empty row of empty cells (one per column) to the schedule table (refused when 20 rows exist), answers the new row number, in one undo step; it takes only the declared arguments and refuses every other call that has a well-formed command name (no padding, no empty word) with a message that starts with the command name, leaving the document and the undo list as they were.",
+  "split_id": "D8-REVIT-SPLITB-3568",
+  "rest": "key schedules, parameters behind the rows and the application's own row numbering",
+  "corpus": "fam_censusonehundredfiftytwo_tests.cpp: 182 scripted calls of the model command sched_row and its setup (accepted, refused, undone, redone) replayed against the independent model's texts",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "session texts, answer and refusal messages and undo and redo depths compared exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "every scripted call that the declared grammar accepts succeeds, answers the model's message with its closed-form number, and leaves the session exactly as the independent model's text says (elements with kind, numbers, hidden mark and group, groups, saved selections, types, schedule columns and cells, selection, previous selection, temporary state, visible count, clipboard size and zoom)"
+   },
+   {
+    "id": "c2",
+    "text": "every other scripted call is refused with exactly the model's message (it starts with the command name), and the session text and the two depths stay as they were"
+   },
+   {
+    "id": "c3",
+    "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were"
+   }
+  ],
+  "notes": "P2 census152 2027-01-01: test extra::FamCensusOneHundredFiftyTwoRevitScheduleInsertDataRow in dino8-kernel/tests/extra/fam_censusonehundredfiftytwo_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfiftytwo.py (oracle: censusonehundredfiftytwo_oracle.py, a Python model of the draft session commands with a copied-state undo journal, closed-form areas, lengths and zoom fractions); clauses c1, c2, c3 all asserted; narrowed to the model command sched_row of the draft session model, remainder in open row D8-REVIT-SPLITB-3568"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-1338",
+  "test": "extra::FamCensusOneHundredFiftyTwoRevitScheduleInsertColumn",
+  "program": "revit",
+  "op": "the model command sched_col: appends a column with the given name (1 to 32 letters, digits, underscore or minus, unique ignoring letter case, at most 8 columns) to the schedule table with an empty cell in every row, answers the column number and name, in one undo step",
+  "statement": "Dino 8 keeps the Schedule: Insert Column feature as the command sched_col of its draft session model: it appends a column with the given name (1 to 32 letters, digits, underscore or minus, unique ignoring letter case, at most 8 columns) to the schedule table with an empty cell in every row, answers the column number and name, in one undo step; it takes only the declared arguments and refuses every other call that has a well-formed command name (no padding, no empty word) with a message that starts with the command name, leaving the document and the undo list as they were.",
+  "split_id": "D8-REVIT-SPLITB-3569",
+  "rest": "field lists, calculated columns, formatting and the application's own field picker",
+  "corpus": "fam_censusonehundredfiftytwo_tests.cpp: 142 scripted calls of the model command sched_col and its setup (accepted, refused, undone, redone) replayed against the independent model's texts",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "session texts, answer and refusal messages and undo and redo depths compared exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "every scripted call that the declared grammar accepts succeeds, answers the model's message with its closed-form number, and leaves the session exactly as the independent model's text says (elements with kind, numbers, hidden mark and group, groups, saved selections, types, schedule columns and cells, selection, previous selection, temporary state, visible count, clipboard size and zoom)"
+   },
+   {
+    "id": "c2",
+    "text": "every other scripted call is refused with exactly the model's message (it starts with the command name), and the session text and the two depths stay as they were"
+   },
+   {
+    "id": "c3",
+    "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were"
+   }
+  ],
+  "notes": "P2 census152 2027-01-01: test extra::FamCensusOneHundredFiftyTwoRevitScheduleInsertColumn in dino8-kernel/tests/extra/fam_censusonehundredfiftytwo_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfiftytwo.py (oracle: censusonehundredfiftytwo_oracle.py, a Python model of the draft session commands with a copied-state undo journal, closed-form areas, lengths and zoom fractions); clauses c1, c2, c3 all asserted; narrowed to the model command sched_col of the draft session model, remainder in open row D8-REVIT-SPLITB-3569"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-1339",
+  "test": "extra::FamCensusOneHundredFiftyTwoRevitScheduleDeleteColumn",
+  "program": "revit",
+  "op": "the model command sched_del_col: removes column i (counted from 1) and its cells from the schedule table (refused for a column that does not exist or when it is the only column), answers the column number and name, in one undo step",
+  "statement": "Dino 8 keeps the Schedule: Delete Column feature as the command sched_del_col of its draft session model: it removes column i (counted from 1) and its cells from the schedule table (refused for a column that does not exist or when it is the only column), answers the column number and name, in one undo step; it takes only the declared arguments and refuses every other call that has a well-formed command name (no padding, no empty word) with a message that starts with the command name, leaving the document and the undo list as they were.",
+  "split_id": "D8-REVIT-SPLITB-3570",
+  "rest": "fields, totals and sorting that depend on a column in the application and its own confirmations",
+  "corpus": "fam_censusonehundredfiftytwo_tests.cpp: 419 scripted calls of the model command sched_del_col and its setup (accepted, refused, undone, redone) replayed against the independent model's texts",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "session texts, answer and refusal messages and undo and redo depths compared exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "every scripted call that the declared grammar accepts succeeds, answers the model's message with its closed-form number, and leaves the session exactly as the independent model's text says (elements with kind, numbers, hidden mark and group, groups, saved selections, types, schedule columns and cells, selection, previous selection, temporary state, visible count, clipboard size and zoom)"
+   },
+   {
+    "id": "c2",
+    "text": "every other scripted call is refused with exactly the model's message (it starts with the command name), and the session text and the two depths stay as they were"
+   },
+   {
+    "id": "c3",
+    "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were"
+   }
+  ],
+  "notes": "P2 census152 2027-01-01: test extra::FamCensusOneHundredFiftyTwoRevitScheduleDeleteColumn in dino8-kernel/tests/extra/fam_censusonehundredfiftytwo_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfiftytwo.py (oracle: censusonehundredfiftytwo_oracle.py, a Python model of the draft session commands with a copied-state undo journal, closed-form areas, lengths and zoom fractions); clauses c1, c2, c3 all asserted; narrowed to the model command sched_del_col of the draft session model, remainder in open row D8-REVIT-SPLITB-3570"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-1343",
+  "test": "extra::FamCensusOneHundredFiftyTwoRevitScheduleClearCell",
+  "program": "revit",
+  "op": "the model command sched_clear: empties the text of the cell at a row and column (counted from 1) of the schedule table (refused for a row or column that does not exist or a cell that is empty already), answers the row and column, in one undo step",
+  "statement": "Dino 8 keeps the Schedule: Clear Cell feature as the command sched_clear of its draft session model: it empties the text of the cell at a row and column (counted from 1) of the schedule table (refused for a row or column that does not exist or a cell that is empty already), answers the row and column, in one undo step; it takes only the declared arguments and refuses every other call that has a well-formed command name (no padding, no empty word) with a message that starts with the command name, leaving the document and the undo list as they were.",
+  "split_id": "D8-REVIT-SPLITB-3571",
+  "rest": "formula-driven cells, read-only cells and the application's own editing of parameter values",
+  "corpus": "fam_censusonehundredfiftytwo_tests.cpp: 1046 scripted calls of the model command sched_clear and its setup (accepted, refused, undone, redone) replayed against the independent model's texts",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "session texts, answer and refusal messages and undo and redo depths compared exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "every scripted call that the declared grammar accepts succeeds, answers the model's message with its closed-form number, and leaves the session exactly as the independent model's text says (elements with kind, numbers, hidden mark and group, groups, saved selections, types, schedule columns and cells, selection, previous selection, temporary state, visible count, clipboard size and zoom)"
+   },
+   {
+    "id": "c2",
+    "text": "every other scripted call is refused with exactly the model's message (it starts with the command name), and the session text and the two depths stay as they were"
+   },
+   {
+    "id": "c3",
+    "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were"
+   }
+  ],
+  "notes": "P2 census152 2027-01-01: test extra::FamCensusOneHundredFiftyTwoRevitScheduleClearCell in dino8-kernel/tests/extra/fam_censusonehundredfiftytwo_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfiftytwo.py (oracle: censusonehundredfiftytwo_oracle.py, a Python model of the draft session commands with a copied-state undo journal, closed-form areas, lengths and zoom fractions); clauses c1, c2, c3 all asserted; narrowed to the model command sched_clear of the draft session model, remainder in open row D8-REVIT-SPLITB-3571"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-1341",
+  "test": "extra::FamCensusOneHundredFiftyTwoRevitScheduleUnhideAllColumns",
+  "program": "revit",
+  "op": "the model command sched_unhide: clears the hidden mark of every column of the schedule table (refused when no column is hidden), answers the number of columns shown, in one undo step; sched_hide i gives a column the mark (refused for a missing column, a column already hidden, or when it would leave no visible column)",
+  "statement": "Dino 8 keeps the Schedule: Unhide All Columns feature as the command sched_unhide of its draft session model: it clears the hidden mark of every column of the schedule table (refused when no column is hidden), answers the number of columns shown, in one undo step; sched_hide i gives a column the mark (refused for a missing column, a column already hidden, or when it would leave no visible column); it takes only the declared arguments and refuses every other call that has a well-formed command name (no padding, no empty word) with a message that starts with the command name, leaving the document and the undo list as they were.",
+  "split_id": "D8-REVIT-SPLITB-3572",
+  "rest": "the formatting of hidden fields and the application's own field dialog",
+  "corpus": "fam_censusonehundredfiftytwo_tests.cpp: 567 scripted calls of the model command sched_unhide and its setup (accepted, refused, undone, redone) replayed against the independent model's texts",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "session texts, answer and refusal messages and undo and redo depths compared exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "every scripted call that the declared grammar accepts succeeds, answers the model's message with its closed-form number, and leaves the session exactly as the independent model's text says (elements with kind, numbers, hidden mark and group, groups, saved selections, types, schedule columns and cells, selection, previous selection, temporary state, visible count, clipboard size and zoom)"
+   },
+   {
+    "id": "c2",
+    "text": "every other scripted call is refused with exactly the model's message (it starts with the command name), and the session text and the two depths stay as they were"
+   },
+   {
+    "id": "c3",
+    "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were"
+   }
+  ],
+  "notes": "P2 census152 2027-01-01: test extra::FamCensusOneHundredFiftyTwoRevitScheduleUnhideAllColumns in dino8-kernel/tests/extra/fam_censusonehundredfiftytwo_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfiftytwo.py (oracle: censusonehundredfiftytwo_oracle.py, a Python model of the draft session commands with a copied-state undo journal, closed-form areas, lengths and zoom fractions); clauses c1, c2, c3 all asserted; narrowed to the model command sched_unhide of the draft session model, remainder in open row D8-REVIT-SPLITB-3572"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-0754",
+  "test": "extra::FamCensusOneHundredFiftyTwoRevitZoomOut2x",
+  "program": "revit",
+  "op": "the model command zoom_out: halves the zoom factor (the view starts at 1; the factor stays a reduced fraction), refused when the result would be below 1/1024, answers the new factor, remembers the old one in the zoom history (and empties the forward part), and is not an undo step",
+  "statement": "Dino 8 keeps the Zoom Out (2x) feature as the command zoom_out of its draft session model: it halves the zoom factor (the view starts at 1; the factor stays a reduced fraction), refused when the result would be below 1/1024, answers the new factor, remembers the old one in the zoom history (and empties the forward part), and is not an undo step; it takes only the declared arguments and refuses every other call that has a well-formed command name (no padding, no empty word) with a message that starts with the command name, leaving the document and the undo list as they were.",
+  "split_id": "D8-REVIT-SPLITB-3573",
+  "rest": "the centre of the view, the animation of the zoom and the reference application's own zoom limits",
+  "corpus": "fam_censusonehundredfiftytwo_tests.cpp: 133 scripted calls of the model command zoom_out and its setup (accepted, refused, undone, redone) replayed against the independent model's texts",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "session texts, answer and refusal messages and undo and redo depths compared exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "every scripted call that the declared grammar accepts succeeds, answers the model's message with its closed-form number, and leaves the session exactly as the independent model's text says (elements with kind, numbers, hidden mark and group, groups, saved selections, types, schedule columns and cells, selection, previous selection, temporary state, visible count, clipboard size and zoom)"
+   },
+   {
+    "id": "c2",
+    "text": "every other scripted call is refused with exactly the model's message (it starts with the command name), and the session text and the two depths stay as they were"
+   },
+   {
+    "id": "c3",
+    "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were"
+   }
+  ],
+  "notes": "P2 census152 2027-01-01: test extra::FamCensusOneHundredFiftyTwoRevitZoomOut2x in dino8-kernel/tests/extra/fam_censusonehundredfiftytwo_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfiftytwo.py (oracle: censusonehundredfiftytwo_oracle.py, a Python model of the draft session commands with a copied-state undo journal, closed-form areas, lengths and zoom fractions); clauses c1, c2, c3 all asserted; narrowed to the model command zoom_out of the draft session model, remainder in open row D8-REVIT-SPLITB-3573"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-0755",
+  "test": "extra::FamCensusOneHundredFiftyTwoRevitZoomToFit",
+  "program": "revit",
+  "op": "the model command zoom_fit: sets the zoom factor to min(1000 / width, 600 / height) of the extent of the visible elements (the extent of a circle or ellipse is its bounding box), as a reduced fraction; refused when nothing is visible or the extent has no width or no height; answers the factor, remembers the old factor in the zoom history (and empties the forward part), and is not an undo step",
+  "statement": "Dino 8 keeps the Zoom to Fit feature as the command zoom_fit of its draft session model: it sets the zoom factor to min(1000 / width, 600 / height) of the extent of the visible elements (the extent of a circle or ellipse is its bounding box), as a reduced fraction; refused when nothing is visible or the extent has no width or no height; answers the factor, remembers the old factor in the zoom history (and empties the forward part), and is not an undo step; it takes only the declared arguments and refuses every other call that has a well-formed command name (no padding, no empty word) with a message that starts with the command name, leaving the document and the undo list as they were.",
+  "split_id": "D8-REVIT-SPLITB-3574",
+  "rest": "the margins, the centre of the view, animated zoom and the application's own fit rules",
+  "corpus": "fam_censusonehundredfiftytwo_tests.cpp: 241 scripted calls of the model command zoom_fit and its setup (accepted, refused, undone, redone) replayed against the independent model's texts",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "session texts, answer and refusal messages and undo and redo depths compared exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "every scripted call that the declared grammar accepts succeeds, answers the model's message with its closed-form number, and leaves the session exactly as the independent model's text says (elements with kind, numbers, hidden mark and group, groups, saved selections, types, schedule columns and cells, selection, previous selection, temporary state, visible count, clipboard size and zoom)"
+   },
+   {
+    "id": "c2",
+    "text": "every other scripted call is refused with exactly the model's message (it starts with the command name), and the session text and the two depths stay as they were"
+   },
+   {
+    "id": "c3",
+    "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were"
+   }
+  ],
+  "notes": "P2 census152 2027-01-01: test extra::FamCensusOneHundredFiftyTwoRevitZoomToFit in dino8-kernel/tests/extra/fam_censusonehundredfiftytwo_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfiftytwo.py (oracle: censusonehundredfiftytwo_oracle.py, a Python model of the draft session commands with a copied-state undo journal, closed-form areas, lengths and zoom fractions); clauses c1, c2, c3 all asserted; narrowed to the model command zoom_fit of the draft session model, remainder in open row D8-REVIT-SPLITB-3574"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-0758",
+  "test": "extra::FamCensusOneHundredFiftyTwoRevitPreviousPanZoom",
+  "program": "revit",
+  "op": "the model command zoom_prev: steps back in the zoom history (refused when it is empty): the current zoom factor moves to the forward part and the last remembered factor is restored, answers it, and is not an undo step",
+  "statement": "Dino 8 keeps the Previous Pan/Zoom feature as the command zoom_prev of its draft session model: it steps back in the zoom history (refused when it is empty): the current zoom factor moves to the forward part and the last remembered factor is restored, answers it, and is not an undo step; it takes only the declared arguments and refuses every other call that has a well-formed command name (no padding, no empty word) with a message that starts with the command name, leaving the document and the undo list as they were.",
+  "split_id": "D8-REVIT-SPLITB-3575",
+  "rest": "the pan part of the history, the history length limit and the application's own view states",
+  "corpus": "fam_censusonehundredfiftytwo_tests.cpp: 103 scripted calls of the model command zoom_prev and its setup (accepted, refused, undone, redone) replayed against the independent model's texts",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "session texts, answer and refusal messages and undo and redo depths compared exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "every scripted call that the declared grammar accepts succeeds, answers the model's message with its closed-form number, and leaves the session exactly as the independent model's text says (elements with kind, numbers, hidden mark and group, groups, saved selections, types, schedule columns and cells, selection, previous selection, temporary state, visible count, clipboard size and zoom)"
+   },
+   {
+    "id": "c2",
+    "text": "every other scripted call is refused with exactly the model's message (it starts with the command name), and the session text and the two depths stay as they were"
+   },
+   {
+    "id": "c3",
+    "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were"
+   }
+  ],
+  "notes": "P2 census152 2027-01-01: test extra::FamCensusOneHundredFiftyTwoRevitPreviousPanZoom in dino8-kernel/tests/extra/fam_censusonehundredfiftytwo_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfiftytwo.py (oracle: censusonehundredfiftytwo_oracle.py, a Python model of the draft session commands with a copied-state undo journal, closed-form areas, lengths and zoom fractions); clauses c1, c2, c3 all asserted; narrowed to the model command zoom_prev of the draft session model, remainder in open row D8-REVIT-SPLITB-3575"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-0759",
+  "test": "extra::FamCensusOneHundredFiftyTwoRevitNextPanZoom",
+  "program": "revit",
+  "op": "the model command zoom_next: steps forward in the zoom history (refused when the forward part is empty): the current zoom factor moves back and the forward factor is restored, answers it; any new zoom (fit or out) empties the forward part; not an undo step",
+  "statement": "Dino 8 keeps the Next Pan/Zoom feature as the command zoom_next of its draft session model: it steps forward in the zoom history (refused when the forward part is empty): the current zoom factor moves back and the forward factor is restored, answers it; any new zoom (fit or out) empties the forward part; not an undo step; it takes only the declared arguments and refuses every other call that has a well-formed command name (no padding, no empty word) with a message that starts with the command name, leaving the document and the undo list as they were.",
+  "split_id": "D8-REVIT-SPLITB-3576",
+  "rest": "the pan part of the history, the history length limit and the application's own view states",
+  "corpus": "fam_censusonehundredfiftytwo_tests.cpp: 109 scripted calls of the model command zoom_next and its setup (accepted, refused, undone, redone) replayed against the independent model's texts",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "session texts, answer and refusal messages and undo and redo depths compared exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "every scripted call that the declared grammar accepts succeeds, answers the model's message with its closed-form number, and leaves the session exactly as the independent model's text says (elements with kind, numbers, hidden mark and group, groups, saved selections, types, schedule columns and cells, selection, previous selection, temporary state, visible count, clipboard size and zoom)"
+   },
+   {
+    "id": "c2",
+    "text": "every other scripted call is refused with exactly the model's message (it starts with the command name), and the session text and the two depths stay as they were"
+   },
+   {
+    "id": "c3",
+    "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were"
+   }
+  ],
+  "notes": "P2 census152 2027-01-01: test extra::FamCensusOneHundredFiftyTwoRevitNextPanZoom in dino8-kernel/tests/extra/fam_censusonehundredfiftytwo_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfiftytwo.py (oracle: censusonehundredfiftytwo_oracle.py, a Python model of the draft session commands with a copied-state undo journal, closed-form areas, lengths and zoom fractions); clauses c1, c2, c3 all asserted; narrowed to the model command zoom_next of the draft session model, remainder in open row D8-REVIT-SPLITB-3576"
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0005",
+  "test": "extra::FamCensusOneHundredFiftyTwoAutocadUndoU",
+  "program": "autocad",
+  "op": "the model command u: undoes the latest undo step (the whole-document copy before it comes back, the step moves to the redo list) and answers the step number, refused when there is nothing to undo; the command redo applies it again and is refused when nothing is undone; selections, temporary state, clipboard and zoom are not part of a step",
+  "statement": "Dino 8 keeps the U feature as the command u of its draft session model: it undoes the latest undo step (the whole-document copy before it comes back, the step moves to the redo list) and answers the step number, refused when there is nothing to undo; the command redo applies it again and is refused when nothing is undone; selections, temporary state, clipboard and zoom are not part of a step; it takes only the declared arguments and refuses every other call that has a well-formed command name (no padding, no empty word) with a message that starts with the command name, leaving the document and the undo list as they were.",
+  "split_id": "D8-AUTOCAD-SPLITB-3577",
+  "rest": "undo marks, the application's own UNDO options (Back, Control, Auto), grouping of commands into one step and the reference application's prompt",
+  "corpus": "fam_censusonehundredfiftytwo_tests.cpp: 174 scripted calls of the model command u and its setup (accepted, refused, undone, redone) replayed against the independent model's texts",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "session texts, answer and refusal messages and undo and redo depths compared exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "every scripted call that the declared grammar accepts succeeds, answers the model's message with its closed-form number, and leaves the session exactly as the independent model's text says (elements with kind, numbers, hidden mark and group, groups, saved selections, types, schedule columns and cells, selection, previous selection, temporary state, visible count, clipboard size and zoom)"
+   },
+   {
+    "id": "c2",
+    "text": "every other scripted call is refused with exactly the model's message (it starts with the command name), and the session text and the two depths stay as they were"
+   },
+   {
+    "id": "c3",
+    "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were"
+   }
+  ],
+  "notes": "P2 census152 2027-01-01: test extra::FamCensusOneHundredFiftyTwoAutocadUndoU in dino8-kernel/tests/extra/fam_censusonehundredfiftytwo_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfiftytwo.py (oracle: censusonehundredfiftytwo_oracle.py, a Python model of the draft session commands with a copied-state undo journal, closed-form areas, lengths and zoom fractions); clauses c1, c2, c3 all asserted; narrowed to the model command u of the draft session model, remainder in open row D8-AUTOCAD-SPLITB-3577"
+ }
+]

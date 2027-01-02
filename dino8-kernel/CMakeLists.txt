@@ -124,6 +124,7 @@ add_library(dino8_kernel STATIC
   src/gh_censustwentyfour.cpp
   src/gh_censusfourteen.cpp
   src/gh_censusonehundredtwentynine.cpp
+  src/calc_censusonehundredfiftythree.cpp
   src/gh_censusonehundredten.cpp
   src/rigsolve_fifteen.cpp
   src/objops_sq29.cpp

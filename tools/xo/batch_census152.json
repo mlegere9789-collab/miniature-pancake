@@ -1,0 +1,835 @@
+{
+ "batch_id": "p2-census152",
+ "branch": "w0-p2-census152",
+ "scope_note": "These credits cover 27 Revit command rows and one AutoCAD command row with a document-state effect on a small own draft session (drawn line, rectangle, circle and ellipse elements, model and detail groups, selections and saved selections, hiding and temporary hide or isolate, cut and paste, element types, a schedule table, a zoom history) with undo and redo; each is rewritten into a measurable clause set (accepted calls and the resulting closed-form session text, refusals with their message, undo and redo depths and round trip) and pinned by tables from an independent Python model; none claims equality with the reference applications; their own behaviour stays in the open remainder rows.",
+ "claim_map": {
+  "file": "dino8-kernel/include/dino8/kernel/draft_session_commands.h",
+  "note": "Claimed code: the new header in full, every mutant the tool generates (--max-per-line 100, --max 6000, above the candidate count, nothing sampled out): lines 1-597 (whole-number parsing, range, gcd, lower-casing, name and cell-text checks, the text dump, the command splitter and dispatcher, every command, undo and redo, selection and visibility helpers, the zoom history). Commands that no row names (select, sched_set, sched_hide) are relied on by the rows' setups and are gated and tested in the same corpus. Mutants that do not compile or cannot be built as schemata fall back to a rebuild of the test; the gate run is at the branch tip with a seed different from the tuning run.",
+  "tests_run": "all 28 tests of the family",
+  "groups": [
+   {
+    "gate": "parity/qc/w0_p2_census152_gate/dsc.json",
+    "file": "dino8-kernel/include/dino8/kernel/draft_session_commands.h",
+    "lines": "1-597",
+    "what": "the whole draft session command model",
+    "excluded": "nothing",
+    "rows": [
+     "D8-REVIT-CENSUS-0935",
+     "D8-REVIT-CENSUS-0924",
+     "D8-REVIT-CENSUS-0927",
+     "D8-REVIT-CENSUS-0933",
+     "D8-REVIT-CENSUS-0014",
+     "D8-REVIT-CENSUS-0395",
+     "D8-REVIT-CENSUS-0032",
+     "D8-REVIT-CENSUS-0788",
+     "D8-REVIT-CENSUS-0794",
+     "D8-REVIT-CENSUS-0795",
+     "D8-REVIT-CENSUS-0796",
+     "D8-REVIT-CENSUS-0652",
+     "D8-REVIT-CENSUS-0653",
+     "D8-REVIT-CENSUS-0839",
+     "D8-REVIT-CENSUS-0856",
+     "D8-REVIT-CENSUS-0857",
+     "D8-REVIT-CENSUS-0850",
+     "D8-REVIT-CENSUS-0851",
+     "D8-REVIT-CENSUS-1337",
+     "D8-REVIT-CENSUS-1338",
+     "D8-REVIT-CENSUS-1339",
+     "D8-REVIT-CENSUS-1343",
+     "D8-REVIT-CENSUS-1341",
+     "D8-REVIT-CENSUS-0754",
+     "D8-REVIT-CENSUS-0755",
+     "D8-REVIT-CENSUS-0758",
+     "D8-REVIT-CENSUS-0759",
+     "D8-AUTOCAD-CENSUS-0005"
+    ]
+   }
+  ]
+ },
+ "rows": [
+  {
+   "id": "D8-REVIT-CENSUS-0935",
+   "tests": [
+    "extra::FamCensusOneHundredFiftyTwoRevitLine"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every scripted call that the declared grammar accepts succeeds, answers the model's message with its closed-form number, and leaves the session exactly as the independent model's text says (elements with kind, numbers, hidden mark and group, groups, saved selections, types, schedule columns and cells, selection, previous selection, temporary state, visible count, clipboard size and zoom)"
+    },
+    {
+     "id": "c2",
+     "text": "every other scripted call is refused with exactly the model's message (it starts with the command name), and the session text and the two depths stay as they were"
+    },
+    {
+     "id": "c3",
+     "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census152_gate/dsc.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-3550"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-0924",
+   "tests": [
+    "extra::FamCensusOneHundredFiftyTwoRevitRectangle"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every scripted call that the declared grammar accepts succeeds, answers the model's message with its closed-form number, and leaves the session exactly as the independent model's text says (elements with kind, numbers, hidden mark and group, groups, saved selections, types, schedule columns and cells, selection, previous selection, temporary state, visible count, clipboard size and zoom)"
+    },
+    {
+     "id": "c2",
+     "text": "every other scripted call is refused with exactly the model's message (it starts with the command name), and the session text and the two depths stay as they were"
+    },
+    {
+     "id": "c3",
+     "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census152_gate/dsc.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-3551"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-0927",
+   "tests": [
+    "extra::FamCensusOneHundredFiftyTwoRevitCircle"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every scripted call that the declared grammar accepts succeeds, answers the model's message with its closed-form number, and leaves the session exactly as the independent model's text says (elements with kind, numbers, hidden mark and group, groups, saved selections, types, schedule columns and cells, selection, previous selection, temporary state, visible count, clipboard size and zoom)"
+    },
+    {
+     "id": "c2",
+     "text": "every other scripted call is refused with exactly the model's message (it starts with the command name), and the session text and the two depths stay as they were"
+    },
+    {
+     "id": "c3",
+     "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census152_gate/dsc.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-3552"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-0933",
+   "tests": [
+    "extra::FamCensusOneHundredFiftyTwoRevitEllipse"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every scripted call that the declared grammar accepts succeeds, answers the model's message with its closed-form number, and leaves the session exactly as the independent model's text says (elements with kind, numbers, hidden mark and group, groups, saved selections, types, schedule columns and cells, selection, previous selection, temporary state, visible count, clipboard size and zoom)"
+    },
+    {
+     "id": "c2",
+     "text": "every other scripted call is refused with exactly the model's message (it starts with the command name), and the session text and the two depths stay as they were"
+    },
+    {
+     "id": "c3",
+     "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census152_gate/dsc.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-3553"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-0014",
+   "tests": [
+    "extra::FamCensusOneHundredFiftyTwoRevitModelGroup"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every scripted call that the declared grammar accepts succeeds, answers the model's message with its closed-form number, and leaves the session exactly as the independent model's text says (elements with kind, numbers, hidden mark and group, groups, saved selections, types, schedule columns and cells, selection, previous selection, temporary state, visible count, clipboard size and zoom)"
+    },
+    {
+     "id": "c2",
+     "text": "every other scripted call is refused with exactly the model's message (it starts with the command name), and the session text and the two depths stay as they were"
+    },
+    {
+     "id": "c3",
+     "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census152_gate/dsc.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-3554"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-0395",
+   "tests": [
+    "extra::FamCensusOneHundredFiftyTwoRevitDetailGroup"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every scripted call that the declared grammar accepts succeeds, answers the model's message with its closed-form number, and leaves the session exactly as the independent model's text says (elements with kind, numbers, hidden mark and group, groups, saved selections, types, schedule columns and cells, selection, previous selection, temporary state, visible count, clipboard size and zoom)"
+    },
+    {
+     "id": "c2",
+     "text": "every other scripted call is refused with exactly the model's message (it starts with the command name), and the session text and the two depths stay as they were"
+    },
+    {
+     "id": "c3",
+     "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census152_gate/dsc.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-3555"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-0032",
+   "tests": [
+    "extra::FamCensusOneHundredFiftyTwoRevitUngroup"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every scripted call that the declared grammar accepts succeeds, answers the model's message with its closed-form number, and leaves the session exactly as the independent model's text says (elements with kind, numbers, hidden mark and group, groups, saved selections, types, schedule columns and cells, selection, previous selection, temporary state, visible count, clipboard size and zoom)"
+    },
+    {
+     "id": "c2",
+     "text": "every other scripted call is refused with exactly the model's message (it starts with the command name), and the session text and the two depths stay as they were"
+    },
+    {
+     "id": "c3",
+     "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census152_gate/dsc.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-3556"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-0788",
+   "tests": [
+    "extra::FamCensusOneHundredFiftyTwoRevitHideElements"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every scripted call that the declared grammar accepts succeeds, answers the model's message with its closed-form number, and leaves the session exactly as the independent model's text says (elements with kind, numbers, hidden mark and group, groups, saved selections, types, schedule columns and cells, selection, previous selection, temporary state, visible count, clipboard size and zoom)"
+    },
+    {
+     "id": "c2",
+     "text": "every other scripted call is refused with exactly the model's message (it starts with the command name), and the session text and the two depths stay as they were"
+    },
+    {
+     "id": "c3",
+     "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census152_gate/dsc.json"
+   ],
+   "own_mutants": 1,
+   "own_killed": 1,
+   "split_rows": [
+    "D8-REVIT-SPLITB-3557"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-0794",
+   "tests": [
+    "extra::FamCensusOneHundredFiftyTwoRevitTemporaryHideIsolate"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every scripted call that the declared grammar accepts succeeds, answers the model's message with its closed-form number, and leaves the session exactly as the independent model's text says (elements with kind, numbers, hidden mark and group, groups, saved selections, types, schedule columns and cells, selection, previous selection, temporary state, visible count, clipboard size and zoom)"
+    },
+    {
+     "id": "c2",
+     "text": "every other scripted call is refused with exactly the model's message (it starts with the command name), and the session text and the two depths stay as they were"
+    },
+    {
+     "id": "c3",
+     "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census152_gate/dsc.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-3558"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-0795",
+   "tests": [
+    "extra::FamCensusOneHundredFiftyTwoRevitResetTemporaryHideIsolate"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every scripted call that the declared grammar accepts succeeds, answers the model's message with its closed-form number, and leaves the session exactly as the independent model's text says (elements with kind, numbers, hidden mark and group, groups, saved selections, types, schedule columns and cells, selection, previous selection, temporary state, visible count, clipboard size and zoom)"
+    },
+    {
+     "id": "c2",
+     "text": "every other scripted call is refused with exactly the model's message (it starts with the command name), and the session text and the two depths stay as they were"
+    },
+    {
+     "id": "c3",
+     "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census152_gate/dsc.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-3559"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-0796",
+   "tests": [
+    "extra::FamCensusOneHundredFiftyTwoRevitApplyHideIsolate"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every scripted call that the declared grammar accepts succeeds, answers the model's message with its closed-form number, and leaves the session exactly as the independent model's text says (elements with kind, numbers, hidden mark and group, groups, saved selections, types, schedule columns and cells, selection, previous selection, temporary state, visible count, clipboard size and zoom)"
+    },
+    {
+     "id": "c2",
+     "text": "every other scripted call is refused with exactly the model's message (it starts with the command name), and the session text and the two depths stay as they were"
+    },
+    {
+     "id": "c3",
+     "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census152_gate/dsc.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-3560"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-0652",
+   "tests": [
+    "extra::FamCensusOneHundredFiftyTwoRevitSaveSelection"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every scripted call that the declared grammar accepts succeeds, answers the model's message with its closed-form number, and leaves the session exactly as the independent model's text says (elements with kind, numbers, hidden mark and group, groups, saved selections, types, schedule columns and cells, selection, previous selection, temporary state, visible count, clipboard size and zoom)"
+    },
+    {
+     "id": "c2",
+     "text": "every other scripted call is refused with exactly the model's message (it starts with the command name), and the session text and the two depths stay as they were"
+    },
+    {
+     "id": "c3",
+     "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census152_gate/dsc.json"
+   ],
+   "own_mutants": 1,
+   "own_killed": 1,
+   "split_rows": [
+    "D8-REVIT-SPLITB-3561"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-0653",
+   "tests": [
+    "extra::FamCensusOneHundredFiftyTwoRevitLoadSelection"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every scripted call that the declared grammar accepts succeeds, answers the model's message with its closed-form number, and leaves the session exactly as the independent model's text says (elements with kind, numbers, hidden mark and group, groups, saved selections, types, schedule columns and cells, selection, previous selection, temporary state, visible count, clipboard size and zoom)"
+    },
+    {
+     "id": "c2",
+     "text": "every other scripted call is refused with exactly the model's message (it starts with the command name), and the session text and the two depths stay as they were"
+    },
+    {
+     "id": "c3",
+     "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census152_gate/dsc.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-3562"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-0839",
+   "tests": [
+    "extra::FamCensusOneHundredFiftyTwoRevitSelectPrevious"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every scripted call that the declared grammar accepts succeeds, answers the model's message with its closed-form number, and leaves the session exactly as the independent model's text says (elements with kind, numbers, hidden mark and group, groups, saved selections, types, schedule columns and cells, selection, previous selection, temporary state, visible count, clipboard size and zoom)"
+    },
+    {
+     "id": "c2",
+     "text": "every other scripted call is refused with exactly the model's message (it starts with the command name), and the session text and the two depths stay as they were"
+    },
+    {
+     "id": "c3",
+     "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census152_gate/dsc.json"
+   ],
+   "own_mutants": 1,
+   "own_killed": 1,
+   "split_rows": [
+    "D8-REVIT-SPLITB-3563"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-0856",
+   "tests": [
+    "extra::FamCensusOneHundredFiftyTwoRevitCutToClipboard"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every scripted call that the declared grammar accepts succeeds, answers the model's message with its closed-form number, and leaves the session exactly as the independent model's text says (elements with kind, numbers, hidden mark and group, groups, saved selections, types, schedule columns and cells, selection, previous selection, temporary state, visible count, clipboard size and zoom)"
+    },
+    {
+     "id": "c2",
+     "text": "every other scripted call is refused with exactly the model's message (it starts with the command name), and the session text and the two depths stay as they were"
+    },
+    {
+     "id": "c3",
+     "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census152_gate/dsc.json"
+   ],
+   "own_mutants": 1,
+   "own_killed": 1,
+   "split_rows": [
+    "D8-REVIT-SPLITB-3564"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-0857",
+   "tests": [
+    "extra::FamCensusOneHundredFiftyTwoRevitPaste"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every scripted call that the declared grammar accepts succeeds, answers the model's message with its closed-form number, and leaves the session exactly as the independent model's text says (elements with kind, numbers, hidden mark and group, groups, saved selections, types, schedule columns and cells, selection, previous selection, temporary state, visible count, clipboard size and zoom)"
+    },
+    {
+     "id": "c2",
+     "text": "every other scripted call is refused with exactly the model's message (it starts with the command name), and the session text and the two depths stay as they were"
+    },
+    {
+     "id": "c3",
+     "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census152_gate/dsc.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-3565"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-0850",
+   "tests": [
+    "extra::FamCensusOneHundredFiftyTwoRevitDuplicateType"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every scripted call that the declared grammar accepts succeeds, answers the model's message with its closed-form number, and leaves the session exactly as the independent model's text says (elements with kind, numbers, hidden mark and group, groups, saved selections, types, schedule columns and cells, selection, previous selection, temporary state, visible count, clipboard size and zoom)"
+    },
+    {
+     "id": "c2",
+     "text": "every other scripted call is refused with exactly the model's message (it starts with the command name), and the session text and the two depths stay as they were"
+    },
+    {
+     "id": "c3",
+     "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census152_gate/dsc.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-3566"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-0851",
+   "tests": [
+    "extra::FamCensusOneHundredFiftyTwoRevitRenameType"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every scripted call that the declared grammar accepts succeeds, answers the model's message with its closed-form number, and leaves the session exactly as the independent model's text says (elements with kind, numbers, hidden mark and group, groups, saved selections, types, schedule columns and cells, selection, previous selection, temporary state, visible count, clipboard size and zoom)"
+    },
+    {
+     "id": "c2",
+     "text": "every other scripted call is refused with exactly the model's message (it starts with the command name), and the session text and the two depths stay as they were"
+    },
+    {
+     "id": "c3",
+     "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census152_gate/dsc.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-3567"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-1337",
+   "tests": [
+    "extra::FamCensusOneHundredFiftyTwoRevitScheduleInsertDataRow"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every scripted call that the declared grammar accepts succeeds, answers the model's message with its closed-form number, and leaves the session exactly as the independent model's text says (elements with kind, numbers, hidden mark and group, groups, saved selections, types, schedule columns and cells, selection, previous selection, temporary state, visible count, clipboard size and zoom)"
+    },
+    {
+     "id": "c2",
+     "text": "every other scripted call is refused with exactly the model's message (it starts with the command name), and the session text and the two depths stay as they were"
+    },
+    {
+     "id": "c3",
+     "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census152_gate/dsc.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-3568"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-1338",
+   "tests": [
+    "extra::FamCensusOneHundredFiftyTwoRevitScheduleInsertColumn"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every scripted call that the declared grammar accepts succeeds, answers the model's message with its closed-form number, and leaves the session exactly as the independent model's text says (elements with kind, numbers, hidden mark and group, groups, saved selections, types, schedule columns and cells, selection, previous selection, temporary state, visible count, clipboard size and zoom)"
+    },
+    {
+     "id": "c2",
+     "text": "every other scripted call is refused with exactly the model's message (it starts with the command name), and the session text and the two depths stay as they were"
+    },
+    {
+     "id": "c3",
+     "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census152_gate/dsc.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-3569"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-1339",
+   "tests": [
+    "extra::FamCensusOneHundredFiftyTwoRevitScheduleDeleteColumn"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every scripted call that the declared grammar accepts succeeds, answers the model's message with its closed-form number, and leaves the session exactly as the independent model's text says (elements with kind, numbers, hidden mark and group, groups, saved selections, types, schedule columns and cells, selection, previous selection, temporary state, visible count, clipboard size and zoom)"
+    },
+    {
+     "id": "c2",
+     "text": "every other scripted call is refused with exactly the model's message (it starts with the command name), and the session text and the two depths stay as they were"
+    },
+    {
+     "id": "c3",
+     "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census152_gate/dsc.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-3570"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-1343",
+   "tests": [
+    "extra::FamCensusOneHundredFiftyTwoRevitScheduleClearCell"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every scripted call that the declared grammar accepts succeeds, answers the model's message with its closed-form number, and leaves the session exactly as the independent model's text says (elements with kind, numbers, hidden mark and group, groups, saved selections, types, schedule columns and cells, selection, previous selection, temporary state, visible count, clipboard size and zoom)"
+    },
+    {
+     "id": "c2",
+     "text": "every other scripted call is refused with exactly the model's message (it starts with the command name), and the session text and the two depths stay as they were"
+    },
+    {
+     "id": "c3",
+     "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census152_gate/dsc.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-3571"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-1341",
+   "tests": [
+    "extra::FamCensusOneHundredFiftyTwoRevitScheduleUnhideAllColumns"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every scripted call that the declared grammar accepts succeeds, answers the model's message with its closed-form number, and leaves the session exactly as the independent model's text says (elements with kind, numbers, hidden mark and group, groups, saved selections, types, schedule columns and cells, selection, previous selection, temporary state, visible count, clipboard size and zoom)"
+    },
+    {
+     "id": "c2",
+     "text": "every other scripted call is refused with exactly the model's message (it starts with the command name), and the session text and the two depths stay as they were"
+    },
+    {
+     "id": "c3",
+     "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census152_gate/dsc.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-3572"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-0754",
+   "tests": [
+    "extra::FamCensusOneHundredFiftyTwoRevitZoomOut2x"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every scripted call that the declared grammar accepts succeeds, answers the model's message with its closed-form number, and leaves the session exactly as the independent model's text says (elements with kind, numbers, hidden mark and group, groups, saved selections, types, schedule columns and cells, selection, previous selection, temporary state, visible count, clipboard size and zoom)"
+    },
+    {
+     "id": "c2",
+     "text": "every other scripted call is refused with exactly the model's message (it starts with the command name), and the session text and the two depths stay as they were"
+    },
+    {
+     "id": "c3",
+     "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census152_gate/dsc.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-3573"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-0755",
+   "tests": [
+    "extra::FamCensusOneHundredFiftyTwoRevitZoomToFit"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every scripted call that the declared grammar accepts succeeds, answers the model's message with its closed-form number, and leaves the session exactly as the independent model's text says (elements with kind, numbers, hidden mark and group, groups, saved selections, types, schedule columns and cells, selection, previous selection, temporary state, visible count, clipboard size and zoom)"
+    },
+    {
+     "id": "c2",
+     "text": "every other scripted call is refused with exactly the model's message (it starts with the command name), and the session text and the two depths stay as they were"
+    },
+    {
+     "id": "c3",
+     "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census152_gate/dsc.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-3574"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-0758",
+   "tests": [
+    "extra::FamCensusOneHundredFiftyTwoRevitPreviousPanZoom"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every scripted call that the declared grammar accepts succeeds, answers the model's message with its closed-form number, and leaves the session exactly as the independent model's text says (elements with kind, numbers, hidden mark and group, groups, saved selections, types, schedule columns and cells, selection, previous selection, temporary state, visible count, clipboard size and zoom)"
+    },
+    {
+     "id": "c2",
+     "text": "every other scripted call is refused with exactly the model's message (it starts with the command name), and the session text and the two depths stay as they were"
+    },
+    {
+     "id": "c3",
+     "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census152_gate/dsc.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-3575"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-0759",
+   "tests": [
+    "extra::FamCensusOneHundredFiftyTwoRevitNextPanZoom"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every scripted call that the declared grammar accepts succeeds, answers the model's message with its closed-form number, and leaves the session exactly as the independent model's text says (elements with kind, numbers, hidden mark and group, groups, saved selections, types, schedule columns and cells, selection, previous selection, temporary state, visible count, clipboard size and zoom)"
+    },
+    {
+     "id": "c2",
+     "text": "every other scripted call is refused with exactly the model's message (it starts with the command name), and the session text and the two depths stay as they were"
+    },
+    {
+     "id": "c3",
+     "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census152_gate/dsc.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-3576"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-0005",
+   "tests": [
+    "extra::FamCensusOneHundredFiftyTwoAutocadUndoU"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every scripted call that the declared grammar accepts succeeds, answers the model's message with its closed-form number, and leaves the session exactly as the independent model's text says (elements with kind, numbers, hidden mark and group, groups, saved selections, types, schedule columns and cells, selection, previous selection, temporary state, visible count, clipboard size and zoom)"
+    },
+    {
+     "id": "c2",
+     "text": "every other scripted call is refused with exactly the model's message (it starts with the command name), and the session text and the two depths stay as they were"
+    },
+    {
+     "id": "c3",
+     "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census152_gate/dsc.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-3577"
+   ]
+  }
+ ]
+}
