@@ -352,6 +352,44 @@ inline void CheckBlkParse(const BlkRow& row) {
   }
 }
 
+// A text value holding a NUL byte cannot be written in the binary encoding (the value ends at a NUL): the write is refused and leaves no file, for the layer and the path,
+// while the same definition without the NUL is written; a name holding a NUL is refused by the builder.
+inline void CheckBlkNul(const BlkRow& row) {
+  const char* const versions[] = {"AC1009", "AC1015", "AC1018", "AC1021", "AC1032"};
+  for (const char* version : versions) {
+    for (int which = 0; which < 3; ++which) {
+      dxf::BlockDef b;
+      b.name = "B";
+      b.layer = "LAY";
+      b.handle = "B1";
+      b.owner = "B0";
+      b.end_handle = "B2";
+      if (which == 1) {
+        b.flags = 4;
+        b.xref_path = "a.dwg";
+      }
+      const std::string label = std::string(version) + (which == 0 ? " layer" : which == 1 ? " path" : " name");
+      dxf::Section clean;
+      std::string err;
+      d8test::Check(dxf::BuildBlocksSection({b}, version, clean, &err), famh::Where(row.id, label.c_str(), "a block without a NUL builds").c_str());
+      std::string bytes;
+      d8test::Check(WriteFile(version, {clean}, true, bytes) == Result::Ok && !bytes.empty(), famh::Where(row.id, label.c_str(), "binary write without a NUL accepted").c_str());
+      if (which == 0) b.layer = std::string("LA\0Y", 4);
+      if (which == 1) b.xref_path = std::string("a\0.dwg", 6);
+      if (which == 2) b.name = std::string("B\0C", 3);
+      dxf::Section s;
+      const bool built = dxf::BuildBlocksSection({b}, version, s, &err);
+      if (which == 2) {
+        d8test::Check(!built, famh::Where(row.id, label.c_str(), "a name holding a NUL is refused by the builder").c_str());
+        continue;
+      }
+      d8test::Check(built, famh::Where(row.id, label.c_str(), "a text holding a NUL builds").c_str());
+      bytes.clear();
+      d8test::Check(WriteFile(version, {s}, true, bytes) != Result::Ok && bytes.empty(), famh::Where(row.id, label.c_str(), "binary write with a NUL refused, no file made").c_str());
+    }
+  }
+}
+
 inline void CheckBlkProbes(const BlkRow& row) {
   for (std::size_t k = 0; k < row.n_cases; ++k) {
     if (row.cases[k].n_probes > 0) ProbeCase(row.id, row.cases[k], row.cases[k].version, "BLOCKS");

@@ -285,7 +285,7 @@
    },
    {
     "id": "c5",
-    "text": "an entity record of type BLOCK, ENDBLK, SECTION, ENDSEC or EOF, a malformed entity, external-reference flags without a path, a path without the flags, flags outside 0 to 127 and missing handles are refused"
+    "text": "an entity record of type BLOCK, ENDBLK, SECTION, ENDSEC or EOF, a malformed entity, external-reference flags without a path, a path without the flags, flags outside 0 to 127, missing handles, an empty or too long name, a forbidden character, a star after the first character and a name used twice (letters compared without case) are refused"
    },
    {
     "id": "c6",
@@ -294,6 +294,10 @@
    {
     "id": "c7",
     "text": "a value outside the type of its group code is refused and a value on the type limit accepted, in both encodings"
+   },
+   {
+    "id": "c8",
+    "text": "a text value holding a NUL byte (layer or path) is refused by the binary writer without a file, and a name holding one by the builder"
    }
   ]
  },

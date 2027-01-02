@@ -108,17 +108,21 @@ ROWS = [
                   "external-reference path in group 1, the entity records in the same record format as the entities section and ENDBLK; the anonymous blocks of a hatch or a dimension "
                   "(names beginning with an asterisk, flag 1) are written like any other, an INSERT may appear inside a definition and a definition may not contain BLOCK, ENDBLK, "
                   "SECTION, ENDSEC or EOF records (no nesting); the external-reference flags 4 and 8 need a path and a path needs one of them; the file written equals the reference layout "
-                  "in ASCII and binary and the section parses back to the same definitions.",
-     "corpus_what": "plain blocks with a line and a nested INSERT, anonymous hatch and dimension blocks, an external reference with a path, flags up to 127, a release 12 file",
-     "notes": "the validity and uniqueness rules of block names and the handle groups of the block-record table are outside the claim.",
+                  "in ASCII and binary and the section parses back to the same definitions; a block name has 1 to 255 bytes and none of the characters < > / \\ \" : ; ? * | , = ` (an asterisk only as its first "
+                  "character) and two names that differ only by the case of ASCII letters are one name, refused the second time; text values (names, layers, paths) are written in UTF-8 from "
+                  "release 2007 and with every character above 127 as a \\U+XXXX escape (two for a character above U+FFFF) before it, a backslash that would read back as the start of such an escape "
+                  "being written as \\U+005C, and the binary encoding refuses a text holding a NUL byte.",
+     "corpus_what": "plain blocks with a line and a nested INSERT, anonymous hatch and dimension blocks, an external reference with a path, flags up to 127, a release 12 file, names of every allowed character and of 255 characters, 40 refused names and pairs of names, text outside ASCII with backslash sequences written in releases 2000, 2004, 2007 and 2018 and in release 12, and NUL bytes in a layer, a path and a name",
+     "notes": "the handle groups of the block-record table, text that is not well-formed UTF-8 and a NUL in text written in the ASCII encoding are outside the claim.",
      "clauses": [("c1", "the builder lays out BLOCK, layer, name, flags, base point, second name, optional path, entities and ENDBLK in order, with the release 2000 handle, owner and marker groups", "CheckBlkBuild"),
                  ("c2", "the written ASCII file equals the reference layout", "CheckBlkAscii"),
                  ("c3", "the written binary file equals the reference layout", "CheckBlkBinary"),
                  ("c4", "the parser returns the same definitions (name, layer, flags, base point, path, handles and entity records)", "CheckBlkParse"),
-                 ("c5", "an entity record of type BLOCK, ENDBLK, SECTION, ENDSEC or EOF, a malformed entity, external-reference flags without a path, a path without the flags, flags outside 0 to 127 and missing handles are refused", "CheckBlkBadBuild"),
+                 ("c5", "an entity record of type BLOCK, ENDBLK, SECTION, ENDSEC or EOF, a malformed entity, external-reference flags without a path, a path without the flags, flags outside 0 to 127, missing handles, an empty or too long name, a forbidden character, a star after the first character and a name used twice (letters compared without case) are refused", "CheckBlkBadBuild"),
                  ("c6", "the parser refuses a BLOCK inside a block, an ENDBLK without BLOCK, a block without ENDBLK, an entity outside a block, a BLOCK with two names or two flag groups, a path without the flags and flags outside 0 to 127", "CheckBlkBadParse"),
-                 ("c7", "a value outside the type of its group code is refused and a value on the type limit accepted, in both encodings", "CheckBlkProbes")],
-     "rem": "the rules for block names (forbidden characters, length, case-insensitive uniqueness) as part of this row, entities of every type inside blocks, the block-record table linkage and the handle rules, and reading definitions written by other programs"},
+                 ("c7", "a value outside the type of its group code is refused and a value on the type limit accepted, in both encodings", "CheckBlkProbes"),
+                 ("c8", "a text value holding a NUL byte (layer or path) is refused by the binary writer without a file, and a name holding one by the builder", "CheckBlkNul")],
+     "rem": "text values that are not well-formed UTF-8, a NUL inside a text written in the ASCII encoding, entities of every type inside blocks, the block-record table linkage and the handle rules, and reading definitions written by other programs"},
     {"id": A + "0122", "test": "extra::BimArch3DxfEndBlock", "kind": "blk", "key": "endblk",
      "statement": "The ENDBLK record that closes each block definition carries, from release 2000, its own handle (5), the owner handle (330) equal to that of the BLOCK record, the layer (8) of the block "
                   "and the subclass marker 100 AcDbBlockEnd after the marker AcDbEntity; before release 2000 it carries the layer only; the written ASCII and binary files equal the reference layout, "
