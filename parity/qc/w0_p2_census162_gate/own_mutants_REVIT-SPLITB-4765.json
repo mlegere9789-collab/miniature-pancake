@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/settings_reset_censusonehundredsixtytwo.h",
+"line": 42,
+"original": "ms::MkChoice(\"link_display.mode\", {\"by_host\", \"by_linked_view\", \"custom\"}, \"by_host\"),",
+"mutated": "ms::MkChoice(\"link_display.mode\", {\"by_host\", \"by_linked_view\", \"custom\"}, \"by_linked_view\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/settings_reset_censusonehundredsixtytwo.h",
+"line": 42,
+"original": "ms::MkChoice(\"link_display.mode\", {\"by_host\", \"by_linked_view\", \"custom\"}, \"by_host\"),",
+"mutated": "ms::MkChoice(\"link_display.modex\", {\"by_host\", \"by_linked_view\", \"custom\"}, \"by_host\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/settings_reset_censusonehundredsixtytwo.h",
+"line": 42,
+"original": "ms::MkChoice(\"link_display.mode\", {\"by_host\", \"by_linked_view\", \"custom\"}, \"by_host\"),",
+"mutated": "ms::MkChoice(\"link_display.mode\", {\"by_hostz\", \"by_linked_view\", \"custom\"}, \"by_host\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/settings_reset_censusonehundredsixtytwo.h",
+"line": 42,
+"original": "ms::MkChoice(\"link_display.mode\", {\"by_host\", \"by_linked_view\", \"custom\"}, \"by_host\"),",
+"mutated": "ms::MkChoice(\"link_display.mode\", {\"by_host\", \"by_linked_view\"}, \"by_host\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/settings_reset_censusonehundredsixtytwo.h",
+"line": 42,
+"original": "ms::MkChoice(\"link_display.mode\", {\"by_host\", \"by_linked_view\", \"custom\"}, \"by_host\"),",
+"mutated": "ms::MkChoice(\"link_display.mode\", {\"by_host\", \"by_linked_view\", \"custom\", \"zz\"}, \"by_host\"),",
+"status": "killed",
+"round": "word added"
+}
+]

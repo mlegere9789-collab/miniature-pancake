@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/settings_reset_censusonehundredsixtytwo.h",
+"line": 51,
+"original": "ms::MkSwitch(\"camera.motion_blur\", false),",
+"mutated": "ms::MkSwitch(\"camera.motion_blur\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/settings_reset_censusonehundredsixtytwo.h",
+"line": 51,
+"original": "ms::MkSwitch(\"camera.motion_blur\", false),",
+"mutated": "ms::MkSwitch(\"camera.motion_blurx\", false),",
+"status": "killed",
+"round": "key renamed"
+}
+]

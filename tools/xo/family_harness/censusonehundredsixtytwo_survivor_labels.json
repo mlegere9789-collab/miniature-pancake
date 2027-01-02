@@ -7,13 +7,13 @@
 },
 {
 "file": "settings_reset_censusonehundredsixtytwo.h",
-"line": 89,
+"line": 102,
 "kind": "equivalent",
 "reason": "FindSpec returns a pointer; 'return {}' of a pointer type is the null pointer, the same value as 'return nullptr'"
 },
 {
 "file": "settings_reset_censusonehundredsixtytwo.h",
-"line": 145,
+"line": 223,
 "kind": "equivalent",
 "reason": "Load line loop: with 'pos <= size' the extra pass happens only when pos == size; there find returns npos, nl becomes size, the line is the empty text, which the loop skips as a blank line, and pos then exceeds size and the loop ends; the returned count and the stored values are the same"
 },
@@ -46,5 +46,23 @@
 "line": 51,
 "kind": "equivalent",
 "reason": "MkSwitch: the deleted assignment 's.kind = Kind::Switch' sets the value that the member initialiser of Spec::kind already holds (Kind::Switch is the first enumerator and the declared default of the member), so the built Spec is identical"
+},
+{
+"file": "settings_reset_censusonehundredsixtytwo.h",
+"line": 148,
+"kind": "equivalent",
+"reason": "ResetAll: 'return {}' of an int is the value 0, the same value as 'return 0'"
+},
+{
+"file": "settings_reset_censusonehundredsixtytwo.h",
+"line": 173,
+"kind": "equivalent",
+"reason": "Describe: 'return {}' of a std::string is the empty string, the same value as 'return std::string()'"
+},
+{
+"file": "settings_reset_censusonehundredsixtytwo.h",
+"line": 191,
+"kind": "equivalent",
+"reason": "ListLine: 'return {}' of a std::string is the empty string, the same value as 'return std::string()'"
 }
 ]

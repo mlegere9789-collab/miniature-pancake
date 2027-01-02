@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/settings_reset_censusonehundredsixtytwo.h",
+"line": 53,
+"original": "ms::MkSwitch(\"dimstyle.place_text_manually\", false),",
+"mutated": "ms::MkSwitch(\"dimstyle.place_text_manually\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/settings_reset_censusonehundredsixtytwo.h",
+"line": 53,
+"original": "ms::MkSwitch(\"dimstyle.place_text_manually\", false),",
+"mutated": "ms::MkSwitch(\"dimstyle.place_text_manuallyx\", false),",
+"status": "killed",
+"round": "key renamed"
+}
+]

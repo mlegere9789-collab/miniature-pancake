@@ -62,7 +62,7 @@ def row_gates(rid):
 
 
 manifest = {"batch_id": a.batch_id, "branch": a.branch,
-            "scope_note": "These credits cover 60 Blender CENSUS rows of the grease pencil, sequencer, viewport, transform and clip groups whose text names a feature that has one typed parameter, a switch, a count, a factor or a mode chosen from a word list (each row is rewritten into a measurable clause set on a typed settings table of its own: declared kind, range and default, accepted and refused texts, save and reload, load counting, undo and redo) and is pinned by tables from an independent Python model; none claims that the behaviour equals the behaviour of any vendor program, and the part of each row that is left is an open remainder row",
+            "scope_note": "These credits cover 60 open remainder rows (SPLITB) of the bim, cad, render and animation programs whose settings are one typed parameter, a switch, a count, a factor or a mode chosen from a word list (each row is narrowed to Dino 8's own description text, listing, reset to default and reset of all with undo and redo, on a typed settings table of its own) and is pinned by tables from an independent Python model; none claims that the behaviour equals the behaviour of any vendor program, and the part of each row that is left is an open remainder row",
             "claim_map": claims, "rows": []}
 lines = []
 for r in rows:

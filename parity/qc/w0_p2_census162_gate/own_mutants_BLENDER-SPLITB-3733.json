@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/settings_reset_censusonehundredsixtytwo.h",
+"line": 58,
+"original": "ms::MkSwitch(\"gizmo_camera.show_focus\", false),",
+"mutated": "ms::MkSwitch(\"gizmo_camera.show_focus\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/settings_reset_censusonehundredsixtytwo.h",
+"line": 58,
+"original": "ms::MkSwitch(\"gizmo_camera.show_focus\", false),",
+"mutated": "ms::MkSwitch(\"gizmo_camera.show_focusx\", false),",
+"status": "killed",
+"round": "key renamed"
+}
+]

@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/settings_reset_censusonehundredsixtytwo.h",
+"line": 50,
+"original": "ms::MkSwitch(\"database_connect.manager_loaded\", false),",
+"mutated": "ms::MkSwitch(\"database_connect.manager_loaded\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/settings_reset_censusonehundredsixtytwo.h",
+"line": 50,
+"original": "ms::MkSwitch(\"database_connect.manager_loaded\", false),",
+"mutated": "ms::MkSwitch(\"database_connect.manager_loadedx\", false),",
+"status": "killed",
+"round": "key renamed"
+}
+]

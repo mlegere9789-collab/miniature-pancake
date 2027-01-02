@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/settings_reset_censusonehundredsixtytwo.h",
+"line": 54,
+"original": "ms::MkSwitch(\"modifier_tape.guide_creation\", false),",
+"mutated": "ms::MkSwitch(\"modifier_tape.guide_creation\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/settings_reset_censusonehundredsixtytwo.h",
+"line": 54,
+"original": "ms::MkSwitch(\"modifier_tape.guide_creation\", false),",
+"mutated": "ms::MkSwitch(\"modifier_tape.guide_creationx\", false),",
+"status": "killed",
+"round": "key renamed"
+}
+]

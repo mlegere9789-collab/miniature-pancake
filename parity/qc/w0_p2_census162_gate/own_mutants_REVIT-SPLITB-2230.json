@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/settings_reset_censusonehundredsixtytwo.h",
+"line": 61,
+"original": "ms::MkSwitch(\"snap.tangents\", false),",
+"mutated": "ms::MkSwitch(\"snap.tangents\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/settings_reset_censusonehundredsixtytwo.h",
+"line": 61,
+"original": "ms::MkSwitch(\"snap.tangents\", false),",
+"mutated": "ms::MkSwitch(\"snap.tangentsx\", false),",
+"status": "killed",
+"round": "key renamed"
+}
+]

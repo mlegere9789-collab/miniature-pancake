@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/settings_reset_censusonehundredsixtytwo.h",
+"line": 48,
+"original": "ms::MkChoice(\"texture_mapping_table.default_kind\", {\"planar\", \"box\", \"sphere\", \"cylinder\"}, \"planar\"),",
+"mutated": "ms::MkChoice(\"texture_mapping_table.default_kind\", {\"planar\", \"box\", \"sphere\", \"cylinder\"}, \"box\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/settings_reset_censusonehundredsixtytwo.h",
+"line": 48,
+"original": "ms::MkChoice(\"texture_mapping_table.default_kind\", {\"planar\", \"box\", \"sphere\", \"cylinder\"}, \"planar\"),",
+"mutated": "ms::MkChoice(\"texture_mapping_table.default_kindx\", {\"planar\", \"box\", \"sphere\", \"cylinder\"}, \"planar\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/settings_reset_censusonehundredsixtytwo.h",
+"line": 48,
+"original": "ms::MkChoice(\"texture_mapping_table.default_kind\", {\"planar\", \"box\", \"sphere\", \"cylinder\"}, \"planar\"),",
+"mutated": "ms::MkChoice(\"texture_mapping_table.default_kind\", {\"planarz\", \"box\", \"sphere\", \"cylinder\"}, \"planar\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/settings_reset_censusonehundredsixtytwo.h",
+"line": 48,
+"original": "ms::MkChoice(\"texture_mapping_table.default_kind\", {\"planar\", \"box\", \"sphere\", \"cylinder\"}, \"planar\"),",
+"mutated": "ms::MkChoice(\"texture_mapping_table.default_kind\", {\"planar\", \"box\", \"sphere\"}, \"planar\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/settings_reset_censusonehundredsixtytwo.h",
+"line": 48,
+"original": "ms::MkChoice(\"texture_mapping_table.default_kind\", {\"planar\", \"box\", \"sphere\", \"cylinder\"}, \"planar\"),",
+"mutated": "ms::MkChoice(\"texture_mapping_table.default_kind\", {\"planar\", \"box\", \"sphere\", \"cylinder\", \"zz\"}, \"planar\"),",
+"status": "killed",
+"round": "word added"
+}
+]

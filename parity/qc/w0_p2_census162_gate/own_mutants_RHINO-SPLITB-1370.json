@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/settings_reset_censusonehundredsixtytwo.h",
+"line": 41,
+"original": "ms::MkChoice(\"file.kml_altitude_mode\", {\"clamp_to_ground\", \"relative_to_ground\", \"absolute\"}, \"clamp_to_ground\"),",
+"mutated": "ms::MkChoice(\"file.kml_altitude_mode\", {\"clamp_to_ground\", \"relative_to_ground\", \"absolute\"}, \"relative_to_ground\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/settings_reset_censusonehundredsixtytwo.h",
+"line": 41,
+"original": "ms::MkChoice(\"file.kml_altitude_mode\", {\"clamp_to_ground\", \"relative_to_ground\", \"absolute\"}, \"clamp_to_ground\"),",
+"mutated": "ms::MkChoice(\"file.kml_altitude_modex\", {\"clamp_to_ground\", \"relative_to_ground\", \"absolute\"}, \"clamp_to_ground\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/settings_reset_censusonehundredsixtytwo.h",
+"line": 41,
+"original": "ms::MkChoice(\"file.kml_altitude_mode\", {\"clamp_to_ground\", \"relative_to_ground\", \"absolute\"}, \"clamp_to_ground\"),",
+"mutated": "ms::MkChoice(\"file.kml_altitude_mode\", {\"clamp_to_groundz\", \"relative_to_ground\", \"absolute\"}, \"clamp_to_ground\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/settings_reset_censusonehundredsixtytwo.h",
+"line": 41,
+"original": "ms::MkChoice(\"file.kml_altitude_mode\", {\"clamp_to_ground\", \"relative_to_ground\", \"absolute\"}, \"clamp_to_ground\"),",
+"mutated": "ms::MkChoice(\"file.kml_altitude_mode\", {\"clamp_to_ground\", \"relative_to_ground\"}, \"clamp_to_ground\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/settings_reset_censusonehundredsixtytwo.h",
+"line": 41,
+"original": "ms::MkChoice(\"file.kml_altitude_mode\", {\"clamp_to_ground\", \"relative_to_ground\", \"absolute\"}, \"clamp_to_ground\"),",
+"mutated": "ms::MkChoice(\"file.kml_altitude_mode\", {\"clamp_to_ground\", \"relative_to_ground\", \"absolute\", \"zz\"}, \"clamp_to_ground\"),",
+"status": "killed",
+"round": "word added"
+}
+]

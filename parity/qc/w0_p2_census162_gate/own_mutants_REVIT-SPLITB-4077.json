@@ -1,0 +1,58 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/settings_reset_censusonehundredsixtytwo.h",
+"line": 68,
+"original": "ms::MkWhole(\"cabletray.fitting_radius_mm\", 150, 10, 2000),",
+"mutated": "ms::MkWhole(\"cabletray.fitting_radius_mm\", 151, 10, 2000),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/settings_reset_censusonehundredsixtytwo.h",
+"line": 68,
+"original": "ms::MkWhole(\"cabletray.fitting_radius_mm\", 150, 10, 2000),",
+"mutated": "ms::MkWhole(\"cabletray.fitting_radius_mmx\", 150, 10, 2000),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/settings_reset_censusonehundredsixtytwo.h",
+"line": 68,
+"original": "ms::MkWhole(\"cabletray.fitting_radius_mm\", 150, 10, 2000),",
+"mutated": "ms::MkWhole(\"cabletray.fitting_radius_mm\", 150, 11, 2000),",
+"status": "killed",
+"round": "lower bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/settings_reset_censusonehundredsixtytwo.h",
+"line": 68,
+"original": "ms::MkWhole(\"cabletray.fitting_radius_mm\", 150, 10, 2000),",
+"mutated": "ms::MkWhole(\"cabletray.fitting_radius_mm\", 150, 9, 2000),",
+"status": "killed",
+"round": "lower bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/settings_reset_censusonehundredsixtytwo.h",
+"line": 68,
+"original": "ms::MkWhole(\"cabletray.fitting_radius_mm\", 150, 10, 2000),",
+"mutated": "ms::MkWhole(\"cabletray.fitting_radius_mm\", 150, 10, 2001),",
+"status": "killed",
+"round": "upper bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/settings_reset_censusonehundredsixtytwo.h",
+"line": 68,
+"original": "ms::MkWhole(\"cabletray.fitting_radius_mm\", 150, 10, 2000),",
+"mutated": "ms::MkWhole(\"cabletray.fitting_radius_mm\", 150, 10, 1999),",
+"status": "killed",
+"round": "upper bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+"line": 217,
+"original": "if (v > lim) { msg = sp.key + \": outside the allowed range\"; return false; }",
+"mutated": "if (false) { msg = sp.key + \": outside the allowed range\"; return false; }",
+"status": "killed",
+"round": "overflow guard neutralised"
+}
+]

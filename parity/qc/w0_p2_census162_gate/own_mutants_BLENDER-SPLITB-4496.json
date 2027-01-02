@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/settings_reset_censusonehundredsixtytwo.h",
+"line": 49,
+"original": "ms::MkSwitch(\"render.light_linking\", false),",
+"mutated": "ms::MkSwitch(\"render.light_linking\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/settings_reset_censusonehundredsixtytwo.h",
+"line": 49,
+"original": "ms::MkSwitch(\"render.light_linking\", false),",
+"mutated": "ms::MkSwitch(\"render.light_linkingx\", false),",
+"status": "killed",
+"round": "key renamed"
+}
+]

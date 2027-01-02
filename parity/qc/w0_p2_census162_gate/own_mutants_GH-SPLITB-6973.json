@@ -1,0 +1,58 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/settings_reset_censusonehundredsixtytwo.h",
+"line": 67,
+"original": "ms::MkWhole(\"quad_subdivision.levels\", 1, 0, 6),",
+"mutated": "ms::MkWhole(\"quad_subdivision.levels\", 2, 0, 6),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/settings_reset_censusonehundredsixtytwo.h",
+"line": 67,
+"original": "ms::MkWhole(\"quad_subdivision.levels\", 1, 0, 6),",
+"mutated": "ms::MkWhole(\"quad_subdivision.levelsx\", 1, 0, 6),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/settings_reset_censusonehundredsixtytwo.h",
+"line": 67,
+"original": "ms::MkWhole(\"quad_subdivision.levels\", 1, 0, 6),",
+"mutated": "ms::MkWhole(\"quad_subdivision.levels\", 1, 1, 6),",
+"status": "killed",
+"round": "lower bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/settings_reset_censusonehundredsixtytwo.h",
+"line": 67,
+"original": "ms::MkWhole(\"quad_subdivision.levels\", 1, 0, 6),",
+"mutated": "ms::MkWhole(\"quad_subdivision.levels\", 1, -1, 6),",
+"status": "killed",
+"round": "lower bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/settings_reset_censusonehundredsixtytwo.h",
+"line": 67,
+"original": "ms::MkWhole(\"quad_subdivision.levels\", 1, 0, 6),",
+"mutated": "ms::MkWhole(\"quad_subdivision.levels\", 1, 0, 7),",
+"status": "killed",
+"round": "upper bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/settings_reset_censusonehundredsixtytwo.h",
+"line": 67,
+"original": "ms::MkWhole(\"quad_subdivision.levels\", 1, 0, 6),",
+"mutated": "ms::MkWhole(\"quad_subdivision.levels\", 1, 0, 5),",
+"status": "killed",
+"round": "upper bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+"line": 217,
+"original": "if (v > lim) { msg = sp.key + \": outside the allowed range\"; return false; }",
+"mutated": "if (false) { msg = sp.key + \": outside the allowed range\"; return false; }",
+"status": "killed",
+"round": "overflow guard neutralised"
+}
+]

@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/settings_reset_censusonehundredsixtytwo.h",
+"line": 56,
+"original": "ms::MkSwitch(\"viewlayer.pass_glossy_indirect\", false),",
+"mutated": "ms::MkSwitch(\"viewlayer.pass_glossy_indirect\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/settings_reset_censusonehundredsixtytwo.h",
+"line": 56,
+"original": "ms::MkSwitch(\"viewlayer.pass_glossy_indirect\", false),",
+"mutated": "ms::MkSwitch(\"viewlayer.pass_glossy_indirectx\", false),",
+"status": "killed",
+"round": "key renamed"
+}
+]

@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/settings_reset_censusonehundredsixtytwo.h",
+"line": 59,
+"original": "ms::MkSwitch(\"select.links\", true),",
+"mutated": "ms::MkSwitch(\"select.links\", false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/settings_reset_censusonehundredsixtytwo.h",
+"line": 59,
+"original": "ms::MkSwitch(\"select.links\", true),",
+"mutated": "ms::MkSwitch(\"select.linksx\", true),",
+"status": "killed",
+"round": "key renamed"
+}
+]
