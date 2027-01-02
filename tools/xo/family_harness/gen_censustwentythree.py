@@ -532,12 +532,12 @@ r14.add("one ramp run: the length is the true hypotenuse, equal bays no longer t
                            rc("run 10.5 by 0.7, spacing 1.5 (bays exactly 7)", 1.5, 0.03, 0.12, [(0, 0), (10.5, 0)]), rc("bay narrower than the clear limit", 5.0, 0.02, 0.5, [(0, 0), (0.45, 0)]),
                            rc("bay exactly at the clear limit", 5.0, 0.02, 0.5, [(0, 0), (0.5, 0)]),
                            rc("spacing 0.8", 0.8, 0.02, 0.1, [(0, 0), (4, 0)]), rc("spacing exactly 1", 1.0, 0.02, 0.1, [(0, 0), (4, 0)]),
-                           rc("ratio 3.0000002 needs 4 bays", 1.0, 0.02, 0.1, [(0, 0), (3.0000002, 0)]), rc("ratio 3 + 5e-10 still 3 bays", 1.0, 0.02, 0.1, [(0, 0), (3.0000000005, 0)]), rc("ratio 3 + 0.9e-9 still 3 bays", 1.0, 0.02, 0.1, [(0, 0), (3.0000000009, 0)]),
-                           rc("ratio 3 + 1.1e-9 needs 4 bays", 1.0, 0.02, 0.1, [(0, 0), (3.0000000011, 0)]), rc("ratio 3 + 2e-9 needs 4 bays", 1.0, 0.02, 0.1, [(0, 0), (3.000000002, 0)]),
+                           rc("ratio 3.0000002 needs 4 bays", 1.0, 0.02, 0.1, [(0, 0), (3.0000002, 0)]), rc("ratio 3 + 5e-10 still 3 bays", 1.0, 0.02, 0.1, [(0, 0), (3.0000000005, 0)]), rc("ratio 3 + 0.95e-9 still 3 bays", 1.0, 0.02, 0.1, [(0, 0), (3.00000000095, 0)]),
+                           rc("ratio 3 + 1.05e-9 needs 4 bays", 1.0, 0.02, 0.1, [(0, 0), (3.00000000105, 0)]), rc("ratio 3 + 2e-9 needs 4 bays", 1.0, 0.02, 0.1, [(0, 0), (3.000000002, 0)]),
                            rc("segment 1e-12 long, spacing 1: two posts, one bay", 1.0, 0.02, 0.1, [(0, 0), (1e-12, 0)]), rc("segment 5e-10 long, spacing 1", 1.0, 0.02, 0.1, [(0, 0), (5e-10, 0)]),
                            rc("segment 1e-12 long, spacing 1e-3", 1e-3, 0.02, 0.1, [(0, 0), (1e-12, 0)]),
                            rc("balusters: ratio 2 + 5e-10 needs 3", 5.0, 0.02, 0.1, [(0, 0), (0.34 + 6e-11, 0)]), rc("balusters: ratio 2 - 5e-13 needs 2", 5.0, 0.02, 0.1, [(0, 0), (0.34 - 6e-14, 0)]),
-                           rc("balusters: ratio 2 + 0.8e-12 needs 2", 5.0, 0.02, 0.1, [(0, 0), (0.34 + 0.96e-13, 0)]), rc("balusters: ratio 2 + 1.5e-12 needs 3", 5.0, 0.02, 0.1, [(0, 0), (0.34 + 1.8e-13, 0)]),
+                           rc("balusters: ratio 2 + 0.95e-12 needs 2", 5.0, 0.02, 0.1, [(0, 0), (0.34 + 1.14e-13, 0)]), rc("balusters: ratio 2 + 1.05e-12 needs 3", 5.0, 0.02, 0.1, [(0, 0), (0.34 + 1.26e-13, 0)]),
                            rc("balusters: ratio 2 + 5e-11 needs 3", 5.0, 0.02, 0.1, [(0, 0), (0.34 + 6e-12, 0)])])
 r14.add("a ramp with a level landing (three runs, a post at each vertex shared by the neighbouring runs)",
         "RunRailingPath", [rc("ramp, landing, ramp", 1.5, 0.02, 0.1, ramp2), rc("two inclined runs of different slope", 1.2, 0.03, 0.1, [(0, 0), (6, 0.5), (11, 1.5)]), rc("ramp then landing, spacing 2.5", 2.5, 0.025, 0.12, [(0, 0), (8, 0.7), (10, 0.7)])])
