@@ -27,7 +27,7 @@ using ms::Spec;
 // The declared settings (Dino 8's own names, words, ranges and defaults).
 inline std::vector<Spec> BuildRegistry() {
   return {
-      ms::MkChoice("hatch.pattern_name", {"ansi32", "ansi33", "ansi34", "ansi35", "ansi36", "ansi37", "ansi38", "ar_b816c", "ar_b88", "ar_brelm", "ar_brstd", "ar_conc"}, "ansi32"),
+      ms::MkChoice("hatch.pattern_name", {"ansi32", "ansi33", "ansi34", "ansi35", "ansi36", "ansi37", "ansi38", "ar_b816c", "ar_b88", "ar_brelm", "ar_brstd"}, "ansi32"),
       ms::MkChoice("family.category", {"generic_model", "specialty_equipment", "casework", "furniture", "furniture_system", "planting", "entourage", "parking", "site", "topography", "curtain_panels", "curtain_wall_mullions", "railings", "roofs"}, "generic_model"),
       ms::MkChoice("curtain.mullion_profile", {"rectangular", "circular", "l_corner", "v_corner", "quad_corner", "trapezoid_corner"}, "rectangular"),
       ms::MkChoice("stair.system_family", {"assembled", "cast_in_place", "precast", "monolithic"}, "assembled"),
@@ -43,7 +43,8 @@ inline std::vector<Spec> BuildRegistry() {
       ms::MkSwitch("macros.document_disabled", false),
       ms::MkSwitch("macros.document_ask_first", true),
       ms::MkWhole("options.sync_reminder.minutes", 30, 5, 1440),
-      ms::MkReal("electrical.demand_factor", 1.0, 0.0, 1.0, true),
+      ms::MkReal("electrical.demand_factor", 1.0, 0.0, 1.0, false),
+      ms::MkReal("roof.plane_pitch_degrees", 30.0, 0.0, 89.0, true),
       ms::MkReal("wall.split_gap_mm", 10.0, 0.25, 1000.0, false),
   };
 }

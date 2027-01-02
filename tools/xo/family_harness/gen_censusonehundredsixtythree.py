@@ -36,11 +36,11 @@ def grp(code, ids, key, words, default, what, names, does):
         TOKEN["D8-%s-CENSUS-%s" % (code, rid)] = w
 
 
-grp("AUTOCAD", ["1060", "1061", "1062", "1063", "1064", "1065", "1066", "1067", "1068", "1069", "1070", "1071"], "hatch.pattern_name",
-    ["ansi32", "ansi33", "ansi34", "ansi35", "ansi36", "ansi37", "ansi38", "ar_b816c", "ar_b88", "ar_brelm", "ar_brstd", "ar_conc"], "ansi32", "",
+grp("AUTOCAD", ["1060", "1061", "1062", "1063", "1064", "1065", "1066", "1067", "1068", "1069", "1070"], "hatch.pattern_name",
+    ["ansi32", "ansi33", "ansi34", "ansi35", "ansi36", "ansi37", "ansi38", "ar_b816c", "ar_b88", "ar_brelm", "ar_brstd"], "ansi32", "",
     [("Hatch Pattern Ansi32", "ansi32"), ("Hatch Pattern Ansi33", "ansi33"), ("Hatch Pattern Ansi34", "ansi34"), ("Hatch Pattern Ansi35", "ansi35"), ("Hatch Pattern Ansi36", "ansi36"),
      ("Hatch Pattern Ansi37", "ansi37"), ("Hatch Pattern Ansi38", "ansi38"), ("Hatch Pattern Ar B816c", "ar_b816c"), ("Hatch Pattern Ar B88", "ar_b88"),
-     ("Hatch Pattern Ar Brelm", "ar_brelm"), ("Hatch Pattern Ar Brstd", "ar_brstd"), ("Hatch Pattern Ar Conc", "ar_conc")],
+     ("Hatch Pattern Ar Brelm", "ar_brelm"), ("Hatch Pattern Ar Brstd", "ar_brstd")],
     "which named hatch pattern fills a hatched area")
 grp("REVIT", ["1286", "1287", "1288", "1289", "1290", "1291", "1292", "1293", "1294", "1295", "1296", "1297", "1298", "1299"], "family.category",
     ["generic_model", "specialty_equipment", "casework", "furniture", "furniture_system", "planting", "entourage", "parking", "site", "topography", "curtain_panels", "curtain_wall_mullions", "railings", "roofs"],
@@ -88,7 +88,8 @@ SPEC += [
     ("D8-REVIT-CENSUS-1161", "macros.document_disabled", "b", False, None, "Disable Document Macros", "whether document macros are blocked"),
     ("D8-REVIT-CENSUS-1162", "macros.document_ask_first", "b", True, None, "Ask Before Enabling Document Macros", "whether a prompt comes before document macros run"),
     ("D8-REVIT-CENSUS-1120", "options.sync_reminder.minutes", "i", 30, (5, 1440), "Synchronize With Central Reminder", "the number of minutes between synchronisation reminders"),
-    ("D8-REVIT-CENSUS-0285", "electrical.demand_factor", "r", 1.0, (0.0, 1.0, True), "Demand Factors", "the factor, above 0 and at most 1, applied to a load of one classification"),
+    ("D8-REVIT-CENSUS-0285", "electrical.demand_factor", "r", 1.0, (0.0, 1.0, False), "Demand Factors", "the factor, from 0 to 1, applied to a load of one classification"),
+    ("D8-ARCHICAD-CENSUS-0095", "roof.plane_pitch_degrees", "r", 30.0, (0.0, 89.0, True), "Roof Plane Pitch", "the pitch in degrees, above 0 and at most 89, of one roof plane"),
     ("D8-REVIT-CENSUS-0882", "wall.split_gap_mm", "r", 10.0, (0.25, 1000.0, False), "Split With Gap", "the width in millimetres, at least 0.25 and at most 1000, of the gap left when a wall is cut"),
 ]
 

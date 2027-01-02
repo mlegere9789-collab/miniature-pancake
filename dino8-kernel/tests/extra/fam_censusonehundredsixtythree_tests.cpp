@@ -191,23 +191,6 @@ D8_EXTRA_TEST(FamCensusOneHundredSixtyThreeHatchPatternNameArBrstd) {
   fam_censusonehundredsixtythree::CheckWord("D8-AUTOCAD-CENSUS-1070");
 }
 
-D8_EXTRA_TEST(FamCensusOneHundredSixtyThreeHatchPatternNameArConc) {
-  // clause: D8-AUTOCAD-CENSUS-1071 c1
-  fam_censusonehundredsixtythree::CheckDeclared("D8-AUTOCAD-CENSUS-1071");
-  // clause: D8-AUTOCAD-CENSUS-1071 c2
-  fam_censusonehundredsixtythree::CheckAccepts("D8-AUTOCAD-CENSUS-1071");
-  // clause: D8-AUTOCAD-CENSUS-1071 c3
-  fam_censusonehundredsixtythree::CheckRefuses("D8-AUTOCAD-CENSUS-1071");
-  // clause: D8-AUTOCAD-CENSUS-1071 c4
-  fam_censusonehundredsixtythree::CheckSaveReload("D8-AUTOCAD-CENSUS-1071");
-  // clause: D8-AUTOCAD-CENSUS-1071 c5
-  fam_censusonehundredsixtythree::CheckLoad("D8-AUTOCAD-CENSUS-1071");
-  // clause: D8-AUTOCAD-CENSUS-1071 c6
-  fam_censusonehundredsixtythree::CheckUndoRedo("D8-AUTOCAD-CENSUS-1071");
-  // clause: D8-AUTOCAD-CENSUS-1071 c7
-  fam_censusonehundredsixtythree::CheckWord("D8-AUTOCAD-CENSUS-1071");
-}
-
 D8_EXTRA_TEST(FamCensusOneHundredSixtyThreeFamilyCategoryGenericModel) {
   // clause: D8-REVIT-CENSUS-1286 c1
   fam_censusonehundredsixtythree::CheckDeclared("D8-REVIT-CENSUS-1286");
@@ -991,6 +974,21 @@ D8_EXTRA_TEST(FamCensusOneHundredSixtyThreeElectricalDemandFactor) {
   fam_censusonehundredsixtythree::CheckLoad("D8-REVIT-CENSUS-0285");
   // clause: D8-REVIT-CENSUS-0285 c6
   fam_censusonehundredsixtythree::CheckUndoRedo("D8-REVIT-CENSUS-0285");
+}
+
+D8_EXTRA_TEST(FamCensusOneHundredSixtyThreeRoofPlanePitchDegrees) {
+  // clause: D8-ARCHICAD-CENSUS-0095 c1
+  fam_censusonehundredsixtythree::CheckDeclared("D8-ARCHICAD-CENSUS-0095");
+  // clause: D8-ARCHICAD-CENSUS-0095 c2
+  fam_censusonehundredsixtythree::CheckAccepts("D8-ARCHICAD-CENSUS-0095");
+  // clause: D8-ARCHICAD-CENSUS-0095 c3
+  fam_censusonehundredsixtythree::CheckRefuses("D8-ARCHICAD-CENSUS-0095");
+  // clause: D8-ARCHICAD-CENSUS-0095 c4
+  fam_censusonehundredsixtythree::CheckSaveReload("D8-ARCHICAD-CENSUS-0095");
+  // clause: D8-ARCHICAD-CENSUS-0095 c5
+  fam_censusonehundredsixtythree::CheckLoad("D8-ARCHICAD-CENSUS-0095");
+  // clause: D8-ARCHICAD-CENSUS-0095 c6
+  fam_censusonehundredsixtythree::CheckUndoRedo("D8-ARCHICAD-CENSUS-0095");
 }
 
 D8_EXTRA_TEST(FamCensusOneHundredSixtyThreeWallSplitGapMm) {
