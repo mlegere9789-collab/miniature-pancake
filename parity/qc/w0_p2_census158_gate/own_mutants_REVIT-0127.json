@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_parameter_settings_censusonehundredfiftyeight.h",
+"line": 34,
+"original": "ms::MkChoice(\"wall.layer_function\", {\"structure\", \"substrate\", \"insulation\", \"finish\", \"membrane\"}, \"structure\"),",
+"mutated": "ms::MkChoice(\"wall.layer_function\", {\"structure\", \"substrate\", \"insulation\", \"finish\", \"membrane\"}, \"substrate\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_parameter_settings_censusonehundredfiftyeight.h",
+"line": 34,
+"original": "ms::MkChoice(\"wall.layer_function\", {\"structure\", \"substrate\", \"insulation\", \"finish\", \"membrane\"}, \"structure\"),",
+"mutated": "ms::MkChoice(\"wall.layer_functionx\", {\"structure\", \"substrate\", \"insulation\", \"finish\", \"membrane\"}, \"structure\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_parameter_settings_censusonehundredfiftyeight.h",
+"line": 34,
+"original": "ms::MkChoice(\"wall.layer_function\", {\"structure\", \"substrate\", \"insulation\", \"finish\", \"membrane\"}, \"structure\"),",
+"mutated": "ms::MkChoice(\"wall.layer_function\", {\"structurez\", \"substrate\", \"insulation\", \"finish\", \"membrane\"}, \"structure\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_parameter_settings_censusonehundredfiftyeight.h",
+"line": 34,
+"original": "ms::MkChoice(\"wall.layer_function\", {\"structure\", \"substrate\", \"insulation\", \"finish\", \"membrane\"}, \"structure\"),",
+"mutated": "ms::MkChoice(\"wall.layer_function\", {\"structure\", \"substrate\", \"insulation\", \"finish\"}, \"structure\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_parameter_settings_censusonehundredfiftyeight.h",
+"line": 34,
+"original": "ms::MkChoice(\"wall.layer_function\", {\"structure\", \"substrate\", \"insulation\", \"finish\", \"membrane\"}, \"structure\"),",
+"mutated": "ms::MkChoice(\"wall.layer_function\", {\"structure\", \"substrate\", \"insulation\", \"finish\", \"membrane\", \"zz\"}, \"structure\"),",
+"status": "killed",
+"round": "word added"
+}
+]
