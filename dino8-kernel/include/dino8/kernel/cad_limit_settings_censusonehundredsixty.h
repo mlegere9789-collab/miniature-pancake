@@ -34,8 +34,8 @@ inline std::vector<Spec> BuildRegistry() {
       ms::MkChoice("family.flip_control", {"single_vertical", "double_vertical", "single_horizontal", "double_horizontal"}, "single_vertical"),
       ms::MkChoice("block.parameter_set", {"linear_move", "linear_move_pair", "linear_stretch_pair", "polar_move", "polar_stretch_pair", "xy_move_pair", "xy_move_box_set", "xy_array_box_set", "rotation_set"}, "linear_move"),
       ms::MkChoice("wall_type.vertical_structure_tool", {"sweeps", "reveals", "split_region", "merge_regions", "assign_layers"}, "sweeps"),
-      ms::MkWhole("options.save_reminder.minutes", 30, 1, 1440),
-      ms::MkWhole("options.sync_reminder.minutes", 60, 1, 1440),
+      ms::MkWhole("options.save_reminder.minutes", 30, 0, 1440),
+      ms::MkWhole("grip.array_spacing", 10, -10000, 10000),
   };
 }
 

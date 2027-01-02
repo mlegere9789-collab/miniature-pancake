@@ -1005,18 +1005,18 @@ D8_EXTRA_TEST(FamCensusOneHundredSixtyOptionsSaveReminderMinutes) {
   fam_censusonehundredsixty::CheckUndoRedo("D8-REVIT-CENSUS-1119");
 }
 
-D8_EXTRA_TEST(FamCensusOneHundredSixtyOptionsSyncReminderMinutes) {
-  // clause: D8-REVIT-CENSUS-1120 c1
-  fam_censusonehundredsixty::CheckDeclared("D8-REVIT-CENSUS-1120");
-  // clause: D8-REVIT-CENSUS-1120 c2
-  fam_censusonehundredsixty::CheckAccepts("D8-REVIT-CENSUS-1120");
-  // clause: D8-REVIT-CENSUS-1120 c3
-  fam_censusonehundredsixty::CheckRefuses("D8-REVIT-CENSUS-1120");
-  // clause: D8-REVIT-CENSUS-1120 c4
-  fam_censusonehundredsixty::CheckSaveReload("D8-REVIT-CENSUS-1120");
-  // clause: D8-REVIT-CENSUS-1120 c5
-  fam_censusonehundredsixty::CheckLoad("D8-REVIT-CENSUS-1120");
-  // clause: D8-REVIT-CENSUS-1120 c6
-  fam_censusonehundredsixty::CheckUndoRedo("D8-REVIT-CENSUS-1120");
+D8_EXTRA_TEST(FamCensusOneHundredSixtyGripArraySpacing) {
+  // clause: D8-AUTOCAD-CENSUS-1369 c1
+  fam_censusonehundredsixty::CheckDeclared("D8-AUTOCAD-CENSUS-1369");
+  // clause: D8-AUTOCAD-CENSUS-1369 c2
+  fam_censusonehundredsixty::CheckAccepts("D8-AUTOCAD-CENSUS-1369");
+  // clause: D8-AUTOCAD-CENSUS-1369 c3
+  fam_censusonehundredsixty::CheckRefuses("D8-AUTOCAD-CENSUS-1369");
+  // clause: D8-AUTOCAD-CENSUS-1369 c4
+  fam_censusonehundredsixty::CheckSaveReload("D8-AUTOCAD-CENSUS-1369");
+  // clause: D8-AUTOCAD-CENSUS-1369 c5
+  fam_censusonehundredsixty::CheckLoad("D8-AUTOCAD-CENSUS-1369");
+  // clause: D8-AUTOCAD-CENSUS-1369 c6
+  fam_censusonehundredsixty::CheckUndoRedo("D8-AUTOCAD-CENSUS-1369");
 }
 
