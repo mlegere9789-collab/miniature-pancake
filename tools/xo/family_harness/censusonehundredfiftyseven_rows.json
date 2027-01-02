@@ -287,8 +287,49 @@
   "notes": "P2 census157 2027-01-02: test extra::FamCensusOneHundredFiftySevenHbeeZoningCoreOffsetUnits in dino8-kernel/tests/extra/fam_censusonehundredfiftyseven_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfiftyseven.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting hbee.zoning.core_offset_units as a decimal number above 0 up to 100 (bounds compared to double precision), default 4, remainder in open row D8-GH-SPLITB-5537"
  },
  {
-  "id": "D8-GH-HONEYBEE-5313",
+  "id": "D8-GH-HONEYBEE-5310",
   "split_id": "D8-GH-SPLITB-5538",
+  "test": "extra::FamCensusOneHundredFiftySevenHbeeJsonIndentSpaces",
+  "program": "grasshopper",
+  "op": "the model setting hbee.json.indent_spaces as a whole number from 0 to 16, default 2",
+  "statement": "Dino 8 keeps the Model File Indent setting (the number of spaces of indent in a serialized model file, zero meaning no indent) as the model setting hbee.json.indent_spaces, a whole number from 0 to 16, default 2: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "corpus": "fam_censusonehundredfiftyseven_tests.cpp: hbee.json.indent_spaces offered the oracle's accepted and refused texts, saved and reloaded, loaded from 22 settings texts, refused while redo entries are pending, and walked through an undo and redo script",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value, the undo list and the redo list (also while redo entries are pending, which a later redo still applies) stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   }
+  ],
+  "rest": "what the setting does in the application (the number of spaces of indent in a serialized model file, zero meaning no indent), the reference application's own panel, values, ranges and defaults, and its own file format",
+  "notes": "P2 census157 2027-01-02: test extra::FamCensusOneHundredFiftySevenHbeeJsonIndentSpaces in dino8-kernel/tests/extra/fam_censusonehundredfiftyseven_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfiftyseven.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting hbee.json.indent_spaces as a whole number from 0 to 16, default 2, remainder in open row D8-GH-SPLITB-5538"
+ },
+ {
+  "id": "D8-GH-HONEYBEE-5313",
+  "split_id": "D8-GH-SPLITB-5539",
   "test": "extra::FamCensusOneHundredFiftySevenHbeeRecipeWorkerCpus",
   "program": "grasshopper",
   "op": "the model setting hbee.recipe.worker_cpus as a whole number from 1 to 512, default 2",
@@ -325,11 +366,11 @@
    }
   ],
   "rest": "what the setting does in the application (the number of worker processors a simulation recipe may use), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census157 2027-01-02: test extra::FamCensusOneHundredFiftySevenHbeeRecipeWorkerCpus in dino8-kernel/tests/extra/fam_censusonehundredfiftyseven_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfiftyseven.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting hbee.recipe.worker_cpus as a whole number from 1 to 512, default 2, remainder in open row D8-GH-SPLITB-5538"
+  "notes": "P2 census157 2027-01-02: test extra::FamCensusOneHundredFiftySevenHbeeRecipeWorkerCpus in dino8-kernel/tests/extra/fam_censusonehundredfiftyseven_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfiftyseven.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting hbee.recipe.worker_cpus as a whole number from 1 to 512, default 2, remainder in open row D8-GH-SPLITB-5539"
  },
  {
   "id": "D8-GH-HONEYBEE-5314",
-  "split_id": "D8-GH-SPLITB-5539",
+  "split_id": "D8-GH-SPLITB-5540",
   "test": "extra::FamCensusOneHundredFiftySevenHbeeGridFloorSizeUnits",
   "program": "grasshopper",
   "op": "the model setting hbee.grid.floor_size_units as a decimal number above 0 up to 100 (bounds compared to double precision), default 1",
@@ -366,11 +407,11 @@
    }
   ],
   "rest": "what the setting does in the application (the side length in model units of one cell of a sensor grid generated from a room floor), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census157 2027-01-02: test extra::FamCensusOneHundredFiftySevenHbeeGridFloorSizeUnits in dino8-kernel/tests/extra/fam_censusonehundredfiftyseven_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfiftyseven.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting hbee.grid.floor_size_units as a decimal number above 0 up to 100 (bounds compared to double precision), default 1, remainder in open row D8-GH-SPLITB-5539"
+  "notes": "P2 census157 2027-01-02: test extra::FamCensusOneHundredFiftySevenHbeeGridFloorSizeUnits in dino8-kernel/tests/extra/fam_censusonehundredfiftyseven_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfiftyseven.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting hbee.grid.floor_size_units as a decimal number above 0 up to 100 (bounds compared to double precision), default 1, remainder in open row D8-GH-SPLITB-5540"
  },
  {
   "id": "D8-GH-HONEYBEE-5315",
-  "split_id": "D8-GH-SPLITB-5540",
+  "split_id": "D8-GH-SPLITB-5541",
   "test": "extra::FamCensusOneHundredFiftySevenHbeeGridExteriorOffsetUnits",
   "program": "grasshopper",
   "op": "the model setting hbee.grid.exterior_offset_units as a decimal number from 0 up to 10 (bounds compared to double precision), default 0.1",
@@ -407,11 +448,11 @@
    }
   ],
   "rest": "what the setting does in the application (the distance in model units by which a sensor grid on an exterior face is lifted off the face), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census157 2027-01-02: test extra::FamCensusOneHundredFiftySevenHbeeGridExteriorOffsetUnits in dino8-kernel/tests/extra/fam_censusonehundredfiftyseven_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfiftyseven.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting hbee.grid.exterior_offset_units as a decimal number from 0 up to 10 (bounds compared to double precision), default 0.1, remainder in open row D8-GH-SPLITB-5540"
+  "notes": "P2 census157 2027-01-02: test extra::FamCensusOneHundredFiftySevenHbeeGridExteriorOffsetUnits in dino8-kernel/tests/extra/fam_censusonehundredfiftyseven_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfiftyseven.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting hbee.grid.exterior_offset_units as a decimal number from 0 up to 10 (bounds compared to double precision), default 0.1, remainder in open row D8-GH-SPLITB-5541"
  },
  {
   "id": "D8-GH-HONEYBEE-5316",
-  "split_id": "D8-GH-SPLITB-5541",
+  "split_id": "D8-GH-SPLITB-5542",
   "test": "extra::FamCensusOneHundredFiftySevenHbeeViewProjection",
   "program": "grasshopper",
   "op": "the model setting hbee.view.projection as one of the words perspective, fisheye, parallel, panorama (any letter case), default perspective",
@@ -448,11 +489,11 @@
    }
   ],
   "rest": "what the setting does in the application (the projection type of a camera view), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census157 2027-01-02: test extra::FamCensusOneHundredFiftySevenHbeeViewProjection in dino8-kernel/tests/extra/fam_censusonehundredfiftyseven_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfiftyseven.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting hbee.view.projection as one of the words perspective, fisheye, parallel, panorama (any letter case), default perspective, remainder in open row D8-GH-SPLITB-5541"
+  "notes": "P2 census157 2027-01-02: test extra::FamCensusOneHundredFiftySevenHbeeViewProjection in dino8-kernel/tests/extra/fam_censusonehundredfiftyseven_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfiftyseven.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting hbee.view.projection as one of the words perspective, fisheye, parallel, panorama (any letter case), default perspective, remainder in open row D8-GH-SPLITB-5542"
  },
  {
   "id": "D8-GH-HONEYBEE-5318",
-  "split_id": "D8-GH-SPLITB-5542",
+  "split_id": "D8-GH-SPLITB-5543",
   "test": "extra::FamCensusOneHundredFiftySevenHbeeOpaqueReflectance",
   "program": "grasshopper",
   "op": "the model setting hbee.opaque.reflectance as a decimal number from 0 up to 1 (bounds compared to double precision), default 0.5",
@@ -489,11 +530,11 @@
    }
   ],
   "rest": "what the setting does in the application (the diffuse reflectance of an opaque surface modifier as a fraction of incoming light), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census157 2027-01-02: test extra::FamCensusOneHundredFiftySevenHbeeOpaqueReflectance in dino8-kernel/tests/extra/fam_censusonehundredfiftyseven_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfiftyseven.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting hbee.opaque.reflectance as a decimal number from 0 up to 1 (bounds compared to double precision), default 0.5, remainder in open row D8-GH-SPLITB-5542"
+  "notes": "P2 census157 2027-01-02: test extra::FamCensusOneHundredFiftySevenHbeeOpaqueReflectance in dino8-kernel/tests/extra/fam_censusonehundredfiftyseven_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfiftyseven.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting hbee.opaque.reflectance as a decimal number from 0 up to 1 (bounds compared to double precision), default 0.5, remainder in open row D8-GH-SPLITB-5543"
  },
  {
   "id": "D8-GH-HONEYBEE-5319",
-  "split_id": "D8-GH-SPLITB-5543",
+  "split_id": "D8-GH-SPLITB-5544",
   "test": "extra::FamCensusOneHundredFiftySevenHbeeGlassTransmittance",
   "program": "grasshopper",
   "op": "the model setting hbee.glass.transmittance as a decimal number from 0 up to 1 (bounds compared to double precision), default 0.6",
@@ -530,11 +571,11 @@
    }
   ],
   "rest": "what the setting does in the application (the single transmittance of a glass modifier as a fraction of incoming light), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census157 2027-01-02: test extra::FamCensusOneHundredFiftySevenHbeeGlassTransmittance in dino8-kernel/tests/extra/fam_censusonehundredfiftyseven_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfiftyseven.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting hbee.glass.transmittance as a decimal number from 0 up to 1 (bounds compared to double precision), default 0.6, remainder in open row D8-GH-SPLITB-5543"
+  "notes": "P2 census157 2027-01-02: test extra::FamCensusOneHundredFiftySevenHbeeGlassTransmittance in dino8-kernel/tests/extra/fam_censusonehundredfiftyseven_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfiftyseven.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting hbee.glass.transmittance as a decimal number from 0 up to 1 (bounds compared to double precision), default 0.6, remainder in open row D8-GH-SPLITB-5544"
  },
  {
   "id": "D8-GH-HONEYBEE-5320",
-  "split_id": "D8-GH-SPLITB-5544",
+  "split_id": "D8-GH-SPLITB-5545",
   "test": "extra::FamCensusOneHundredFiftySevenHbeeBsdfKind",
   "program": "grasshopper",
   "op": "the model setting hbee.bsdf.kind as one of the words bsdf, absdf (any letter case), default bsdf",
@@ -571,11 +612,11 @@
    }
   ],
   "rest": "what the setting does in the application (whether a scattering data modifier holds a plain or an aggregated distribution), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census157 2027-01-02: test extra::FamCensusOneHundredFiftySevenHbeeBsdfKind in dino8-kernel/tests/extra/fam_censusonehundredfiftyseven_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfiftyseven.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting hbee.bsdf.kind as one of the words bsdf, absdf (any letter case), default bsdf, remainder in open row D8-GH-SPLITB-5544"
+  "notes": "P2 census157 2027-01-02: test extra::FamCensusOneHundredFiftySevenHbeeBsdfKind in dino8-kernel/tests/extra/fam_censusonehundredfiftyseven_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfiftyseven.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting hbee.bsdf.kind as one of the words bsdf, absdf (any letter case), default bsdf, remainder in open row D8-GH-SPLITB-5545"
  },
  {
   "id": "D8-GH-HONEYBEE-5324",
-  "split_id": "D8-GH-SPLITB-5545",
+  "split_id": "D8-GH-SPLITB-5546",
   "test": "extra::FamCensusOneHundredFiftySevenHbeeSkyCieType",
   "program": "grasshopper",
   "op": "the model setting hbee.sky.cie_type as one of the words sunny, intermediate, cloudy, uniform (any letter case), default sunny",
@@ -612,11 +653,11 @@
    }
   ],
   "rest": "what the setting does in the application (the type of a point-in-time standard sky), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census157 2027-01-02: test extra::FamCensusOneHundredFiftySevenHbeeSkyCieType in dino8-kernel/tests/extra/fam_censusonehundredfiftyseven_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfiftyseven.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting hbee.sky.cie_type as one of the words sunny, intermediate, cloudy, uniform (any letter case), default sunny, remainder in open row D8-GH-SPLITB-5545"
+  "notes": "P2 census157 2027-01-02: test extra::FamCensusOneHundredFiftySevenHbeeSkyCieType in dino8-kernel/tests/extra/fam_censusonehundredfiftyseven_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfiftyseven.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting hbee.sky.cie_type as one of the words sunny, intermediate, cloudy, uniform (any letter case), default sunny, remainder in open row D8-GH-SPLITB-5546"
  },
  {
   "id": "D8-GH-HONEYBEE-5326",
-  "split_id": "D8-GH-SPLITB-5546",
+  "split_id": "D8-GH-SPLITB-5547",
   "test": "extra::FamCensusOneHundredFiftySevenHbeeWeatherTimestepsPerHour",
   "program": "grasshopper",
   "op": "the model setting hbee.weather.timesteps_per_hour as a whole number from 1 to 60, default 1",
@@ -653,11 +694,11 @@
    }
   ],
   "rest": "what the setting does in the application (the number of timesteps per hour of a weather object built from a file), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census157 2027-01-02: test extra::FamCensusOneHundredFiftySevenHbeeWeatherTimestepsPerHour in dino8-kernel/tests/extra/fam_censusonehundredfiftyseven_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfiftyseven.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting hbee.weather.timesteps_per_hour as a whole number from 1 to 60, default 1, remainder in open row D8-GH-SPLITB-5546"
+  "notes": "P2 census157 2027-01-02: test extra::FamCensusOneHundredFiftySevenHbeeWeatherTimestepsPerHour in dino8-kernel/tests/extra/fam_censusonehundredfiftyseven_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfiftyseven.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting hbee.weather.timesteps_per_hour as a whole number from 1 to 60, default 1, remainder in open row D8-GH-SPLITB-5547"
  },
  {
   "id": "D8-GH-HONEYBEE-5327",
-  "split_id": "D8-GH-SPLITB-5547",
+  "split_id": "D8-GH-SPLITB-5548",
   "test": "extra::FamCensusOneHundredFiftySevenHbeeLuminaireLossFactor",
   "program": "grasshopper",
   "op": "the model setting hbee.luminaire.loss_factor as a decimal number above 0 up to 1 (bounds compared to double precision), default 1",
@@ -694,11 +735,11 @@
    }
   ],
   "rest": "what the setting does in the application (the light loss factor of a luminaire as a fraction above zero and at most one), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census157 2027-01-02: test extra::FamCensusOneHundredFiftySevenHbeeLuminaireLossFactor in dino8-kernel/tests/extra/fam_censusonehundredfiftyseven_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfiftyseven.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting hbee.luminaire.loss_factor as a decimal number above 0 up to 1 (bounds compared to double precision), default 1, remainder in open row D8-GH-SPLITB-5547"
+  "notes": "P2 census157 2027-01-02: test extra::FamCensusOneHundredFiftySevenHbeeLuminaireLossFactor in dino8-kernel/tests/extra/fam_censusonehundredfiftyseven_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfiftyseven.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting hbee.luminaire.loss_factor as a decimal number above 0 up to 1 (bounds compared to double precision), default 1, remainder in open row D8-GH-SPLITB-5548"
  },
  {
   "id": "D8-GH-HONEYBEE-5336",
-  "split_id": "D8-GH-SPLITB-5548",
+  "split_id": "D8-GH-SPLITB-5549",
   "test": "extra::FamCensusOneHundredFiftySevenHbeeStudyQuantity",
   "program": "grasshopper",
   "op": "the model setting hbee.study.quantity as one of the words illuminance, irradiance, luminance, radiance (any letter case), default illuminance",
@@ -735,11 +776,11 @@
    }
   ],
   "rest": "what the setting does in the application (the quantity reported by a point-in-time grid study), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census157 2027-01-02: test extra::FamCensusOneHundredFiftySevenHbeeStudyQuantity in dino8-kernel/tests/extra/fam_censusonehundredfiftyseven_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfiftyseven.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting hbee.study.quantity as one of the words illuminance, irradiance, luminance, radiance (any letter case), default illuminance, remainder in open row D8-GH-SPLITB-5548"
+  "notes": "P2 census157 2027-01-02: test extra::FamCensusOneHundredFiftySevenHbeeStudyQuantity in dino8-kernel/tests/extra/fam_censusonehundredfiftyseven_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfiftyseven.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting hbee.study.quantity as one of the words illuminance, irradiance, luminance, radiance (any letter case), default illuminance, remainder in open row D8-GH-SPLITB-5549"
  },
  {
   "id": "D8-GH-HONEYBEE-5337",
-  "split_id": "D8-GH-SPLITB-5549",
+  "split_id": "D8-GH-SPLITB-5550",
   "test": "extra::FamCensusOneHundredFiftySevenHbeeRenderResolutionPx",
   "program": "grasshopper",
   "op": "the model setting hbee.render.resolution_px as a whole number from 16 to 8192, default 512",
@@ -776,11 +817,11 @@
    }
   ],
   "rest": "what the setting does in the application (the width in pixels of a rendered point-in-time image), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census157 2027-01-02: test extra::FamCensusOneHundredFiftySevenHbeeRenderResolutionPx in dino8-kernel/tests/extra/fam_censusonehundredfiftyseven_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfiftyseven.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting hbee.render.resolution_px as a whole number from 16 to 8192, default 512, remainder in open row D8-GH-SPLITB-5549"
+  "notes": "P2 census157 2027-01-02: test extra::FamCensusOneHundredFiftySevenHbeeRenderResolutionPx in dino8-kernel/tests/extra/fam_censusonehundredfiftyseven_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfiftyseven.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting hbee.render.resolution_px as a whole number from 16 to 8192, default 512, remainder in open row D8-GH-SPLITB-5550"
  },
  {
   "id": "D8-GH-HONEYBEE-5338",
-  "split_id": "D8-GH-SPLITB-5550",
+  "split_id": "D8-GH-SPLITB-5551",
   "test": "extra::FamCensusOneHundredFiftySevenHbeeGlareThreshold",
   "program": "grasshopper",
   "op": "the model setting hbee.glare.threshold as a decimal number above 0 up to 1 (bounds compared to double precision), default 0.4",
@@ -817,11 +858,11 @@
    }
   ],
   "rest": "what the setting does in the application (the daylight glare probability above which an hour counts as glare for the glare autonomy of a sensor), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census157 2027-01-02: test extra::FamCensusOneHundredFiftySevenHbeeGlareThreshold in dino8-kernel/tests/extra/fam_censusonehundredfiftyseven_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfiftyseven.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting hbee.glare.threshold as a decimal number above 0 up to 1 (bounds compared to double precision), default 0.4, remainder in open row D8-GH-SPLITB-5550"
+  "notes": "P2 census157 2027-01-02: test extra::FamCensusOneHundredFiftySevenHbeeGlareThreshold in dino8-kernel/tests/extra/fam_censusonehundredfiftyseven_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfiftyseven.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting hbee.glare.threshold as a decimal number above 0 up to 1 (bounds compared to double precision), default 0.4, remainder in open row D8-GH-SPLITB-5551"
  },
  {
   "id": "D8-GH-HONEYBEE-5341",
-  "split_id": "D8-GH-SPLITB-5551",
+  "split_id": "D8-GH-SPLITB-5552",
   "test": "extra::FamCensusOneHundredFiftySevenHbeeSkyviewOvercast",
   "program": "grasshopper",
   "op": "the model setting hbee.skyview.overcast as one of the words uniform, cloudy (any letter case), default uniform",
@@ -858,11 +899,11 @@
    }
   ],
   "rest": "what the setting does in the application (the overcast sky under which the visible share of the sky dome is computed), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census157 2027-01-02: test extra::FamCensusOneHundredFiftySevenHbeeSkyviewOvercast in dino8-kernel/tests/extra/fam_censusonehundredfiftyseven_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfiftyseven.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting hbee.skyview.overcast as one of the words uniform, cloudy (any letter case), default uniform, remainder in open row D8-GH-SPLITB-5551"
+  "notes": "P2 census157 2027-01-02: test extra::FamCensusOneHundredFiftySevenHbeeSkyviewOvercast in dino8-kernel/tests/extra/fam_censusonehundredfiftyseven_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfiftyseven.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting hbee.skyview.overcast as one of the words uniform, cloudy (any letter case), default uniform, remainder in open row D8-GH-SPLITB-5552"
  },
  {
   "id": "D8-GH-HONEYBEE-5342",
-  "split_id": "D8-GH-SPLITB-5552",
+  "split_id": "D8-GH-SPLITB-5553",
   "test": "extra::FamCensusOneHundredFiftySevenHbeeParamsDetailLevel",
   "program": "grasshopper",
   "op": "the model setting hbee.params.detail_level as one of the words low, medium, high (any letter case), default medium",
@@ -899,11 +940,11 @@
    }
   ],
   "rest": "what the setting does in the application (the detail level of recommended ray tracing parameters), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census157 2027-01-02: test extra::FamCensusOneHundredFiftySevenHbeeParamsDetailLevel in dino8-kernel/tests/extra/fam_censusonehundredfiftyseven_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfiftyseven.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting hbee.params.detail_level as one of the words low, medium, high (any letter case), default medium, remainder in open row D8-GH-SPLITB-5552"
+  "notes": "P2 census157 2027-01-02: test extra::FamCensusOneHundredFiftySevenHbeeParamsDetailLevel in dino8-kernel/tests/extra/fam_censusonehundredfiftyseven_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfiftyseven.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting hbee.params.detail_level as one of the words low, medium, high (any letter case), default medium, remainder in open row D8-GH-SPLITB-5553"
  },
  {
   "id": "D8-GH-HONEYBEE-5346",
-  "split_id": "D8-GH-SPLITB-5553",
+  "split_id": "D8-GH-SPLITB-5554",
   "test": "extra::FamCensusOneHundredFiftySevenHbeeFalsecolorSegments",
   "program": "grasshopper",
   "op": "the model setting hbee.falsecolor.segments as a whole number from 2 to 100, default 10",
@@ -940,11 +981,11 @@
    }
   ],
   "rest": "what the setting does in the application (the number of colour segments of a false-colour legend), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census157 2027-01-02: test extra::FamCensusOneHundredFiftySevenHbeeFalsecolorSegments in dino8-kernel/tests/extra/fam_censusonehundredfiftyseven_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfiftyseven.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting hbee.falsecolor.segments as a whole number from 2 to 100, default 10, remainder in open row D8-GH-SPLITB-5553"
+  "notes": "P2 census157 2027-01-02: test extra::FamCensusOneHundredFiftySevenHbeeFalsecolorSegments in dino8-kernel/tests/extra/fam_censusonehundredfiftyseven_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfiftyseven.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting hbee.falsecolor.segments as a whole number from 2 to 100, default 10, remainder in open row D8-GH-SPLITB-5554"
  },
  {
   "id": "D8-GH-HONEYBEE-5355",
-  "split_id": "D8-GH-SPLITB-5554",
+  "split_id": "D8-GH-SPLITB-5555",
   "test": "extra::FamCensusOneHundredFiftySevenHbeeSetpointCutoutDifference",
   "program": "grasshopper",
   "op": "the model setting hbee.setpoint.cutout_difference as a decimal number from 0 up to 20 (bounds compared to double precision), default 0",
@@ -981,11 +1022,11 @@
    }
   ],
   "rest": "what the setting does in the application (the temperature difference in degrees Celsius between the heating and cooling cutouts of a setpoint), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census157 2027-01-02: test extra::FamCensusOneHundredFiftySevenHbeeSetpointCutoutDifference in dino8-kernel/tests/extra/fam_censusonehundredfiftyseven_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfiftyseven.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting hbee.setpoint.cutout_difference as a decimal number from 0 up to 20 (bounds compared to double precision), default 0, remainder in open row D8-GH-SPLITB-5554"
+  "notes": "P2 census157 2027-01-02: test extra::FamCensusOneHundredFiftySevenHbeeSetpointCutoutDifference in dino8-kernel/tests/extra/fam_censusonehundredfiftyseven_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfiftyseven.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting hbee.setpoint.cutout_difference as a decimal number from 0 up to 20 (bounds compared to double precision), default 0, remainder in open row D8-GH-SPLITB-5555"
  },
  {
   "id": "D8-GH-HONEYBEE-5356",
-  "split_id": "D8-GH-SPLITB-5555",
+  "split_id": "D8-GH-SPLITB-5556",
   "test": "extra::FamCensusOneHundredFiftySevenHbeeIdealairHeatingSupplyTemperature",
   "program": "grasshopper",
   "op": "the model setting hbee.idealair.heating_supply_temperature as a decimal number from 30 up to 100 (bounds compared to double precision), default 50",
@@ -1022,11 +1063,11 @@
    }
   ],
   "rest": "what the setting does in the application (the largest supply air temperature in degrees Celsius of an ideal air system when it heats), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census157 2027-01-02: test extra::FamCensusOneHundredFiftySevenHbeeIdealairHeatingSupplyTemperature in dino8-kernel/tests/extra/fam_censusonehundredfiftyseven_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfiftyseven.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting hbee.idealair.heating_supply_temperature as a decimal number from 30 up to 100 (bounds compared to double precision), default 50, remainder in open row D8-GH-SPLITB-5555"
+  "notes": "P2 census157 2027-01-02: test extra::FamCensusOneHundredFiftySevenHbeeIdealairHeatingSupplyTemperature in dino8-kernel/tests/extra/fam_censusonehundredfiftyseven_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfiftyseven.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting hbee.idealair.heating_supply_temperature as a decimal number from 30 up to 100 (bounds compared to double precision), default 50, remainder in open row D8-GH-SPLITB-5556"
  },
  {
   "id": "D8-GH-HONEYBEE-5357",
-  "split_id": "D8-GH-SPLITB-5556",
+  "split_id": "D8-GH-SPLITB-5557",
   "test": "extra::FamCensusOneHundredFiftySevenHbeeHvacHeatRecoveryEffectiveness",
   "program": "grasshopper",
   "op": "the model setting hbee.hvac.heat_recovery_effectiveness as a decimal number from 0 up to 1 (bounds compared to double precision), default 0.7",
@@ -1063,11 +1104,11 @@
    }
   ],
   "rest": "what the setting does in the application (the effectiveness of the heat recovery of a template air system as a fraction from zero to one), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census157 2027-01-02: test extra::FamCensusOneHundredFiftySevenHbeeHvacHeatRecoveryEffectiveness in dino8-kernel/tests/extra/fam_censusonehundredfiftyseven_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfiftyseven.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting hbee.hvac.heat_recovery_effectiveness as a decimal number from 0 up to 1 (bounds compared to double precision), default 0.7, remainder in open row D8-GH-SPLITB-5556"
+  "notes": "P2 census157 2027-01-02: test extra::FamCensusOneHundredFiftySevenHbeeHvacHeatRecoveryEffectiveness in dino8-kernel/tests/extra/fam_censusonehundredfiftyseven_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfiftyseven.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting hbee.hvac.heat_recovery_effectiveness as a decimal number from 0 up to 1 (bounds compared to double precision), default 0.7, remainder in open row D8-GH-SPLITB-5557"
  },
  {
   "id": "D8-GH-HONEYBEE-5358",
-  "split_id": "D8-GH-SPLITB-5557",
+  "split_id": "D8-GH-SPLITB-5558",
   "test": "extra::FamCensusOneHundredFiftySevenHbeeHotwaterHeaterEfficiency",
   "program": "grasshopper",
   "op": "the model setting hbee.hotwater.heater_efficiency as a decimal number above 0 up to 1 (bounds compared to double precision), default 0.8",
@@ -1104,11 +1145,11 @@
    }
   ],
   "rest": "what the setting does in the application (the efficiency of a service hot water heater as a fraction above zero and at most one), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census157 2027-01-02: test extra::FamCensusOneHundredFiftySevenHbeeHotwaterHeaterEfficiency in dino8-kernel/tests/extra/fam_censusonehundredfiftyseven_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfiftyseven.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting hbee.hotwater.heater_efficiency as a decimal number above 0 up to 1 (bounds compared to double precision), default 0.8, remainder in open row D8-GH-SPLITB-5557"
+  "notes": "P2 census157 2027-01-02: test extra::FamCensusOneHundredFiftySevenHbeeHotwaterHeaterEfficiency in dino8-kernel/tests/extra/fam_censusonehundredfiftyseven_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfiftyseven.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting hbee.hotwater.heater_efficiency as a decimal number above 0 up to 1 (bounds compared to double precision), default 0.8, remainder in open row D8-GH-SPLITB-5558"
  },
  {
   "id": "D8-GH-HONEYBEE-5360",
-  "split_id": "D8-GH-SPLITB-5558",
+  "split_id": "D8-GH-SPLITB-5559",
   "test": "extra::FamCensusOneHundredFiftySevenHbeeSimTimestepsPerHour",
   "program": "grasshopper",
   "op": "the model setting hbee.sim.timesteps_per_hour as a whole number from 1 to 60, default 6",
@@ -1145,11 +1186,11 @@
    }
   ],
   "rest": "what the setting does in the application (the number of timesteps per hour of an energy simulation), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census157 2027-01-02: test extra::FamCensusOneHundredFiftySevenHbeeSimTimestepsPerHour in dino8-kernel/tests/extra/fam_censusonehundredfiftyseven_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfiftyseven.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting hbee.sim.timesteps_per_hour as a whole number from 1 to 60, default 6, remainder in open row D8-GH-SPLITB-5558"
+  "notes": "P2 census157 2027-01-02: test extra::FamCensusOneHundredFiftySevenHbeeSimTimestepsPerHour in dino8-kernel/tests/extra/fam_censusonehundredfiftyseven_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfiftyseven.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting hbee.sim.timesteps_per_hour as a whole number from 1 to 60, default 6, remainder in open row D8-GH-SPLITB-5559"
  },
  {
   "id": "D8-GH-HONEYBEE-5366",
-  "split_id": "D8-GH-SPLITB-5559",
+  "split_id": "D8-GH-SPLITB-5560",
   "test": "extra::FamCensusOneHundredFiftySevenHbeeIntensityUnits",
   "program": "grasshopper",
   "op": "the model setting hbee.intensity.units as one of the words si, ip (any letter case), default si",
@@ -1186,11 +1227,11 @@
    }
   ],
   "rest": "what the setting does in the application (the unit system of energy use intensity results), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census157 2027-01-02: test extra::FamCensusOneHundredFiftySevenHbeeIntensityUnits in dino8-kernel/tests/extra/fam_censusonehundredfiftyseven_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfiftyseven.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting hbee.intensity.units as one of the words si, ip (any letter case), default si, remainder in open row D8-GH-SPLITB-5559"
+  "notes": "P2 census157 2027-01-02: test extra::FamCensusOneHundredFiftySevenHbeeIntensityUnits in dino8-kernel/tests/extra/fam_censusonehundredfiftyseven_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfiftyseven.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting hbee.intensity.units as one of the words si, ip (any letter case), default si, remainder in open row D8-GH-SPLITB-5560"
  },
  {
   "id": "D8-GH-HONEYBEE-5372",
-  "split_id": "D8-GH-SPLITB-5560",
+  "split_id": "D8-GH-SPLITB-5561",
   "test": "extra::FamCensusOneHundredFiftySevenHbeeApertureRatio",
   "program": "grasshopper",
   "op": "the model setting hbee.aperture.ratio as a decimal number above 0 up to 1 (bounds compared to double precision), default 0.4",
@@ -1227,48 +1268,7 @@
    }
   ],
   "rest": "what the setting does in the application (the share of a room face that its apertures cover, above zero and at most one), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census157 2027-01-02: test extra::FamCensusOneHundredFiftySevenHbeeApertureRatio in dino8-kernel/tests/extra/fam_censusonehundredfiftyseven_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfiftyseven.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting hbee.aperture.ratio as a decimal number above 0 up to 1 (bounds compared to double precision), default 0.4, remainder in open row D8-GH-SPLITB-5560"
- },
- {
-  "id": "D8-GH-HONEYBEE-5373",
-  "split_id": "D8-GH-SPLITB-5561",
-  "test": "extra::FamCensusOneHundredFiftySevenHbeeGbxmlTriangulate",
-  "program": "grasshopper",
-  "op": "the model setting hbee.gbxml.triangulate as a switch (true, false, 1, 0, on or off in any letter case), default false",
-  "statement": "Dino 8 keeps the Export Triangulation setting (whether faces are triangulated in an exported exchange file) as the model setting hbee.gbxml.triangulate, a switch (true, false, 1, 0, on or off in any letter case), default false: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusonehundredfiftyseven_tests.cpp: hbee.gbxml.triangulate offered the oracle's accepted and refused texts, saved and reloaded, loaded from 22 settings texts, refused while redo entries are pending, and walked through an undo and redo script",
-  "tolerance": {
-   "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
-  },
-  "clauses": [
-   {
-    "id": "c1",
-    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
-   },
-   {
-    "id": "c2",
-    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
-   },
-   {
-    "id": "c3",
-    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value, the undo list and the redo list (also while redo entries are pending, which a later redo still applies) stay as they were"
-   },
-   {
-    "id": "c4",
-    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
-   },
-   {
-    "id": "c5",
-    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
-   },
-   {
-    "id": "c6",
-    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
-   }
-  ],
-  "rest": "what the setting does in the application (whether faces are triangulated in an exported exchange file), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census157 2027-01-02: test extra::FamCensusOneHundredFiftySevenHbeeGbxmlTriangulate in dino8-kernel/tests/extra/fam_censusonehundredfiftyseven_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfiftyseven.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting hbee.gbxml.triangulate as a switch (true, false, 1, 0, on or off in any letter case), default false, remainder in open row D8-GH-SPLITB-5561"
+  "notes": "P2 census157 2027-01-02: test extra::FamCensusOneHundredFiftySevenHbeeApertureRatio in dino8-kernel/tests/extra/fam_censusonehundredfiftyseven_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfiftyseven.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting hbee.aperture.ratio as a decimal number above 0 up to 1 (bounds compared to double precision), default 0.4, remainder in open row D8-GH-SPLITB-5561"
  },
  {
   "id": "D8-GH-HONEYBEE-5376",

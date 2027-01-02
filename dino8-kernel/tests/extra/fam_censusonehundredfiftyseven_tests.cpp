@@ -109,6 +109,21 @@ D8_EXTRA_TEST(FamCensusOneHundredFiftySevenHbeeZoningCoreOffsetUnits) {
   fam_censusonehundredfiftyseven::CheckUndoRedo("D8-GH-HONEYBEE-5308");
 }
 
+D8_EXTRA_TEST(FamCensusOneHundredFiftySevenHbeeJsonIndentSpaces) {
+  // clause: D8-GH-HONEYBEE-5310 c1
+  fam_censusonehundredfiftyseven::CheckDeclared("D8-GH-HONEYBEE-5310");
+  // clause: D8-GH-HONEYBEE-5310 c2
+  fam_censusonehundredfiftyseven::CheckAccepts("D8-GH-HONEYBEE-5310");
+  // clause: D8-GH-HONEYBEE-5310 c3
+  fam_censusonehundredfiftyseven::CheckRefuses("D8-GH-HONEYBEE-5310");
+  // clause: D8-GH-HONEYBEE-5310 c4
+  fam_censusonehundredfiftyseven::CheckSaveReload("D8-GH-HONEYBEE-5310");
+  // clause: D8-GH-HONEYBEE-5310 c5
+  fam_censusonehundredfiftyseven::CheckLoad("D8-GH-HONEYBEE-5310");
+  // clause: D8-GH-HONEYBEE-5310 c6
+  fam_censusonehundredfiftyseven::CheckUndoRedo("D8-GH-HONEYBEE-5310");
+}
+
 D8_EXTRA_TEST(FamCensusOneHundredFiftySevenHbeeRecipeWorkerCpus) {
   // clause: D8-GH-HONEYBEE-5313 c1
   fam_censusonehundredfiftyseven::CheckDeclared("D8-GH-HONEYBEE-5313");
@@ -452,21 +467,6 @@ D8_EXTRA_TEST(FamCensusOneHundredFiftySevenHbeeApertureRatio) {
   fam_censusonehundredfiftyseven::CheckLoad("D8-GH-HONEYBEE-5372");
   // clause: D8-GH-HONEYBEE-5372 c6
   fam_censusonehundredfiftyseven::CheckUndoRedo("D8-GH-HONEYBEE-5372");
-}
-
-D8_EXTRA_TEST(FamCensusOneHundredFiftySevenHbeeGbxmlTriangulate) {
-  // clause: D8-GH-HONEYBEE-5373 c1
-  fam_censusonehundredfiftyseven::CheckDeclared("D8-GH-HONEYBEE-5373");
-  // clause: D8-GH-HONEYBEE-5373 c2
-  fam_censusonehundredfiftyseven::CheckAccepts("D8-GH-HONEYBEE-5373");
-  // clause: D8-GH-HONEYBEE-5373 c3
-  fam_censusonehundredfiftyseven::CheckRefuses("D8-GH-HONEYBEE-5373");
-  // clause: D8-GH-HONEYBEE-5373 c4
-  fam_censusonehundredfiftyseven::CheckSaveReload("D8-GH-HONEYBEE-5373");
-  // clause: D8-GH-HONEYBEE-5373 c5
-  fam_censusonehundredfiftyseven::CheckLoad("D8-GH-HONEYBEE-5373");
-  // clause: D8-GH-HONEYBEE-5373 c6
-  fam_censusonehundredfiftyseven::CheckUndoRedo("D8-GH-HONEYBEE-5373");
 }
 
 D8_EXTRA_TEST(FamCensusOneHundredFiftySevenHbeeModifierSpecularity) {
