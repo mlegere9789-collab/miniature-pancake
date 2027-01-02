@@ -191,6 +191,8 @@ def offers(spec):
         # digit strings that wrap a 64-bit unsigned value (2^64 + lo, + mid, + hi, 2^63 + 1, 2^65 + 1), plain, with leading zeros and with a plus sign
         for big in (2 ** 64 + lo, 2 ** 64 + mid, 2 ** 64 + hi, 2 ** 63 + 1, 2 ** 65 + 1, 2 ** 64, 2 ** 32 + mid):
             cands += [str(big), "+" + str(big), "0" * 5 + str(big), "+" + "0" * 5 + str(big), "-" + str(big)]
+        # in-range values that carry the digit 9 (a digit test that refuses the top digit is caught); only where the range holds such a value
+        cands += [str(v) for v in (9, 19, 29, 59, 90, 99) if lo <= v <= hi]
         if lo >= 1:
             cands.append("0")
         if lo <= 0:
