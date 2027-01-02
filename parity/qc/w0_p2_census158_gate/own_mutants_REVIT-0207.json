@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_parameter_settings_censusonehundredfiftyeight.h",
+"line": 44,
+"original": "ms::MkChoice(\"beam.end_release\", {\"fixed\", \"pinned\", \"roller\", \"free\"}, \"fixed\"),",
+"mutated": "ms::MkChoice(\"beam.end_release\", {\"fixed\", \"pinned\", \"roller\", \"free\"}, \"pinned\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_parameter_settings_censusonehundredfiftyeight.h",
+"line": 44,
+"original": "ms::MkChoice(\"beam.end_release\", {\"fixed\", \"pinned\", \"roller\", \"free\"}, \"fixed\"),",
+"mutated": "ms::MkChoice(\"beam.end_releasex\", {\"fixed\", \"pinned\", \"roller\", \"free\"}, \"fixed\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_parameter_settings_censusonehundredfiftyeight.h",
+"line": 44,
+"original": "ms::MkChoice(\"beam.end_release\", {\"fixed\", \"pinned\", \"roller\", \"free\"}, \"fixed\"),",
+"mutated": "ms::MkChoice(\"beam.end_release\", {\"fixedz\", \"pinned\", \"roller\", \"free\"}, \"fixed\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_parameter_settings_censusonehundredfiftyeight.h",
+"line": 44,
+"original": "ms::MkChoice(\"beam.end_release\", {\"fixed\", \"pinned\", \"roller\", \"free\"}, \"fixed\"),",
+"mutated": "ms::MkChoice(\"beam.end_release\", {\"fixed\", \"pinned\", \"roller\"}, \"fixed\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_parameter_settings_censusonehundredfiftyeight.h",
+"line": 44,
+"original": "ms::MkChoice(\"beam.end_release\", {\"fixed\", \"pinned\", \"roller\", \"free\"}, \"fixed\"),",
+"mutated": "ms::MkChoice(\"beam.end_release\", {\"fixed\", \"pinned\", \"roller\", \"free\", \"zz\"}, \"fixed\"),",
+"status": "killed",
+"round": "word added"
+}
+]

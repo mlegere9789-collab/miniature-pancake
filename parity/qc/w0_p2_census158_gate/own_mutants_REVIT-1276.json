@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_parameter_settings_censusonehundredfiftyeight.h",
+"line": 53,
+"original": "ms::MkSwitch(\"dimension.equal_spacing_shown\", true),",
+"mutated": "ms::MkSwitch(\"dimension.equal_spacing_shown\", false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_parameter_settings_censusonehundredfiftyeight.h",
+"line": 53,
+"original": "ms::MkSwitch(\"dimension.equal_spacing_shown\", true),",
+"mutated": "ms::MkSwitch(\"dimension.equal_spacing_shownx\", true),",
+"status": "killed",
+"round": "key renamed"
+}
+]

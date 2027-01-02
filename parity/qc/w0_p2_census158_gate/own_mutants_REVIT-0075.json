@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_parameter_settings_censusonehundredfiftyeight.h",
+"line": 49,
+"original": "ms::MkSwitch(\"detail.spacing_controls_visible\", true),",
+"mutated": "ms::MkSwitch(\"detail.spacing_controls_visible\", false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_parameter_settings_censusonehundredfiftyeight.h",
+"line": 49,
+"original": "ms::MkSwitch(\"detail.spacing_controls_visible\", true),",
+"mutated": "ms::MkSwitch(\"detail.spacing_controls_visiblex\", true),",
+"status": "killed",
+"round": "key renamed"
+}
+]

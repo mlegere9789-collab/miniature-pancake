@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_parameter_settings_censusonehundredfiftyeight.h",
+"line": 50,
+"original": "ms::MkChoice(\"view.default_3d_kind\", {\"isometric\", \"perspective\"}, \"isometric\"),",
+"mutated": "ms::MkChoice(\"view.default_3d_kind\", {\"isometric\", \"perspective\"}, \"perspective\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_parameter_settings_censusonehundredfiftyeight.h",
+"line": 50,
+"original": "ms::MkChoice(\"view.default_3d_kind\", {\"isometric\", \"perspective\"}, \"isometric\"),",
+"mutated": "ms::MkChoice(\"view.default_3d_kindx\", {\"isometric\", \"perspective\"}, \"isometric\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_parameter_settings_censusonehundredfiftyeight.h",
+"line": 50,
+"original": "ms::MkChoice(\"view.default_3d_kind\", {\"isometric\", \"perspective\"}, \"isometric\"),",
+"mutated": "ms::MkChoice(\"view.default_3d_kind\", {\"isometricz\", \"perspective\"}, \"isometric\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_parameter_settings_censusonehundredfiftyeight.h",
+"line": 50,
+"original": "ms::MkChoice(\"view.default_3d_kind\", {\"isometric\", \"perspective\"}, \"isometric\"),",
+"mutated": "ms::MkChoice(\"view.default_3d_kind\", {\"isometric\"}, \"isometric\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_parameter_settings_censusonehundredfiftyeight.h",
+"line": 50,
+"original": "ms::MkChoice(\"view.default_3d_kind\", {\"isometric\", \"perspective\"}, \"isometric\"),",
+"mutated": "ms::MkChoice(\"view.default_3d_kind\", {\"isometric\", \"perspective\", \"zz\"}, \"isometric\"),",
+"status": "killed",
+"round": "word added"
+}
+]

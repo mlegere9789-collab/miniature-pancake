@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_parameter_settings_censusonehundredfiftyeight.h",
+"line": 52,
+"original": "ms::MkChoice(\"analytical.default_alignment\", {\"auto_detect\", \"projection\", \"centreline\"}, \"auto_detect\"),",
+"mutated": "ms::MkChoice(\"analytical.default_alignment\", {\"auto_detect\", \"projection\", \"centreline\"}, \"projection\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_parameter_settings_censusonehundredfiftyeight.h",
+"line": 52,
+"original": "ms::MkChoice(\"analytical.default_alignment\", {\"auto_detect\", \"projection\", \"centreline\"}, \"auto_detect\"),",
+"mutated": "ms::MkChoice(\"analytical.default_alignmentx\", {\"auto_detect\", \"projection\", \"centreline\"}, \"auto_detect\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_parameter_settings_censusonehundredfiftyeight.h",
+"line": 52,
+"original": "ms::MkChoice(\"analytical.default_alignment\", {\"auto_detect\", \"projection\", \"centreline\"}, \"auto_detect\"),",
+"mutated": "ms::MkChoice(\"analytical.default_alignment\", {\"auto_detectz\", \"projection\", \"centreline\"}, \"auto_detect\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_parameter_settings_censusonehundredfiftyeight.h",
+"line": 52,
+"original": "ms::MkChoice(\"analytical.default_alignment\", {\"auto_detect\", \"projection\", \"centreline\"}, \"auto_detect\"),",
+"mutated": "ms::MkChoice(\"analytical.default_alignment\", {\"auto_detect\", \"projection\"}, \"auto_detect\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_parameter_settings_censusonehundredfiftyeight.h",
+"line": 52,
+"original": "ms::MkChoice(\"analytical.default_alignment\", {\"auto_detect\", \"projection\", \"centreline\"}, \"auto_detect\"),",
+"mutated": "ms::MkChoice(\"analytical.default_alignment\", {\"auto_detect\", \"projection\", \"centreline\", \"zz\"}, \"auto_detect\"),",
+"status": "killed",
+"round": "word added"
+}
+]
