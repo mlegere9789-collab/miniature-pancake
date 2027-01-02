@@ -1,7 +1,7 @@
 {
  "batch_id": "p2-repair2",
  "branch": "w0-p2-repair2",
- "base": "05f0b685f85e61ffe438955a51f86c10423e922f",
+ "base": "a57ac5b699175f8593b3a576c59b0d0869712c97",
  "scope_note": "Repair batch (second repair): rows that carry a real registered test plus a hold placeholder, re-gated exhaustively at the code tip, one row at a time (mutgate2 with the filter set to the row's own test only and --lines restricted to the functions the row claims, every mutant the tool generates, --jobs 1), with every survivor labelled. Changes after the independent review: more table cases for the point getter (40 and 41 character numbers, exponents without digits, signs without digits), a bitmap with seven texels, composition checks with steps that do not commute and full matrices for the transformation script rows, the decimal distance mode described as printf rounding, direct tests of the cell number of the noise texture, more checks of the shared settings model (defaults of every entry, saved text of every entry, interval ends, malformed numbers, digit neighbours), more values for the setup list modify row, the path helper and argument checks of the directory functions in the claimed ranges, and the corpus counts of the rows whose table grew. No statement is changed; the hold marker is lifted by the XO.",
  "allow_test_edits": [
   "dino8-kernel/tests/extra/sq14_script_files.cpp:fixed directory name instead of a clock-based name so the test output repeats (the directory is removed and made afresh at the start of every test)",
