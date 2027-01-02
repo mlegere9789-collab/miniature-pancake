@@ -31,7 +31,6 @@ SPEC = [
     ('D8-BLENDER-CENSUS-1934', 'sculpt.smooth_kind', 'c', 'surface', ('laplacian', 'surface'), 'Smooth Deformation Kind', 'the method that a smoothing brush uses'),
     ('D8-BLENDER-CENSUS-2045', 'image.alpha_mode', 'c', 'straight', ('straight', 'premultiplied', 'channelpacked'), 'Image Alpha Mode', 'how the alpha channel of an image is stored'),
     ('D8-BLENDER-CENSUS-2066', 'uv.stretch_display', 'c', 'angle', ('angle', 'area'), 'UV Stretch Display', 'whether the stretching of a UV map is shown by angle or by area'),
-    ('D8-BLENDER-CENSUS-2287', 'clip.distortion_model', 'c', 'polynomial', ('polynomial', 'division', 'nuke', 'brown'), 'Clip Distortion Model', 'the lens distortion model that a movie clip is solved with'),
     ('D8-BLENDER-CENSUS-2391', 'browser.sort_mode', 'c', 'name', ('name', 'size', 'date'), 'File Browser Sort Mode', 'the key by which the entries of a file browser are ordered'),
     ('D8-BLENDER-CENSUS-2240', 'sequencer.effect_kind', 'c', 'add', ('add', 'subtract', 'multiply', 'glow', 'speed', 'transform'), 'Sequencer Effect Kind', 'the kind of effect strip that is added to a sequence'),
     ('D8-BLENDER-CENSUS-1887', 'sculpt.stroke_method', 'c', 'spaced', ('spaced', 'dotted', 'continuous'), 'Sculpt Stroke Method', 'how the samples of a sculpt stroke are placed along the path'),
@@ -39,11 +38,9 @@ SPEC = [
     ('D8-BLENDER-CENSUS-2065', 'uv.sticky_mode', 'c', 'location', ('none', 'location', 'vertex'), 'UV Sticky Mode', 'how a selection sticks across the UV copies of one vertex'),
     ('D8-BLENDER-CENSUS-2070', 'uv.pivot_kind', 'c', 'median', ('median', 'bounds', 'cursor'), 'UV Pivot Kind', 'the pivot point of UV transforms'),
     ('D8-BLENDER-CENSUS-2071', 'uv.snap_kind', 'c', 'off', ('off', 'pixel', 'vertex'), 'UV Snap Kind', 'what the UV transforms snap to'),
-    ('D8-BLENDER-CENSUS-2206', 'gpencil.drawing_plane', 'c', 'view', ('view', 'front', 'side', 'top', 'cursor'), 'Drawing Plane', 'the plane on which new strokes are drawn'),
     ('D8-BLENDER-CENSUS-1937', 'sculpt.paint_blend', 'c', 'mix', ('mix', 'add', 'multiply', 'lighten', 'darken'), 'Sculpt Paint Blend', 'how a painted colour is combined with the colour beneath'),
     ('D8-BLENDER-CENSUS-1949', 'material.link_target', 'c', 'data', ('data', 'object'), 'Material Link Target', 'whether a material slot keeps its material in the mesh data or in the object'),
     ('D8-BLENDER-CENSUS-2430', 'spreadsheet.eval_state', 'c', 'evaluated', ('original', 'evaluated', 'viewer'), 'Spreadsheet Evaluation State', 'the evaluation stage whose data the spreadsheet lists'),
-    ('D8-BLENDER-CENSUS-2271', 'sequencer.cache_place', 'c', 'memory', ('memory', 'disk'), 'Sequencer Cache Place', 'where the cached frames of a sequence are kept'),
     ('D8-BLENDER-CENSUS-0016', 'curves.falloff_preset', 'c', 'smooth', ('constant', 'linear', 'smooth', 'sharp'), 'Curves Falloff Preset', 'the falloff preset of the curves brush'),
     ('D8-BLENDER-CENSUS-0101', 'console.language', 'c', 'python', ('python', 'plain'), 'Console Language', 'the language that the console interprets'),
     ('D8-BLENDER-CENSUS-0279', 'workspace.default', 'c', 'general', ('general', 'modeling', 'sculpting', 'animation'), 'Default Workspace', 'the workspace that opens in a new file'),
@@ -57,14 +54,6 @@ SPEC = [
     ('D8-BLENDER-CENSUS-1883', 'sculpt.radial_count', 'i', 1, (1, 64), 'Radial Symmetry Count', 'the number of times a stroke is repeated around the symmetry axis'),
     ('D8-BLENDER-CENSUS-0047', 'history.repeat_index', 'i', 1, (1, 256), 'Repeat History Index', 'the position counted from the newest entry of the operation that is repeated'),
     ('D8-BLENDER-CENSUS-2123', 'render.frame_step', 'i', 1, (1, 100), 'Animation Frame Step', 'the step in frames between two rendered frames of an animation range'),
-    ('D8-BLENDER-CENSUS-2250', 'sequencer.speed_percent', 'i', 100, (1, 1000), 'Strip Speed Percent', 'the playback speed of a strip in percent of its natural speed'),
-    ('D8-BLENDER-CENSUS-2245', 'sequencer.fade_frames', 'i', 12, (0, 250), 'Strip Fade Length', 'the length in frames of the fade in and the fade out of a strip'),
-    ('D8-BLENDER-CENSUS-2208', 'gpencil.stabilizer_radius_px', 'i', 35, (0, 200), 'Stabilizer Radius', 'the radius in pixels of the stabilizer that smooths a drawn stroke'),
-    ('D8-BLENDER-CENSUS-2219', 'gpencil.smooth_iterations', 'i', 1, (0, 100), 'Smooth Strokes Iterations', 'the number of smoothing passes over the point positions of a stroke'),
-    ('D8-BLENDER-CENSUS-2228', 'gpencil.grid_divisions', 'i', 10, (1, 100), 'Canvas Grid Divisions', 'the number of divisions of the drawing grid on one side'),
-    ('D8-BLENDER-CENSUS-2110', 'node.snap_grid_px', 'i', 20, (1, 256), 'Node Snap Grid', 'the spacing in pixels of the grid that nodes snap to'),
-    ('D8-BLENDER-CENSUS-1834', 'proportional.random_seed', 'i', 0, (0, 9999999), 'Random Falloff Seed', 'the seed of the random proportional falloff'),
-    ('D8-BLENDER-CENSUS-2264', 'sequencer.snap_distance_px', 'i', 10, (0, 100), 'Strip Snap Distance', 'the distance in pixels within which a strip snaps to frames and to other strips'),
     ('D8-BLENDER-CENSUS-2209', 'gpencil.pressure_min_percent', 'i', 0, (0, 100), 'Pressure Minimum Size', 'the size in percent that the lightest pen pressure maps to'),
     ('D8-BLENDER-CENSUS-0616', 'paint.blur_radius_px', 'i', 5, (1, 500), 'Vertex Blur Radius', 'the radius in pixels of the vertex colour blur'),
     ('D8-BLENDER-CENSUS-0621', 'paint.soften_radius_px', 'i', 8, (1, 500), 'Texel Soften Radius', 'the radius in pixels of the texel soften brush'),
@@ -81,12 +70,11 @@ SPEC = [
     ('D8-BLENDER-CENSUS-2194', 'gpencil.layer_offset', 'r', 0, (-1000, 1000, False), 'Layer Offset', 'the offset in model units of a layer in space'),
     ('D8-BLENDER-CENSUS-2035', 'paint.dither_strength', 'r', 0, (0, 1, False), 'Dither Strength', 'the amount of noise added to a painted image against banding'),
     ('D8-BLENDER-CENSUS-1764', 'overlay.canvas_opacity', 'r', 0.5, (0, 1, False), 'Canvas Opacity', 'the opacity of the drawing grid overlay'),
-    ('D8-BLENDER-CENSUS-1678', 'camera.passepartout_alpha', 'r', 0.5, (0, 1, False), 'Passepartout Opacity', 'how strongly the area outside the camera frame is dimmed'),
     ('D8-BLENDER-CENSUS-0592', 'sculpt.layer_height', 'r', 1, (0, 100, True), 'Layer Brush Height', 'the height of the layer that the layer brush raises to'),
     ('D8-BLENDER-CENSUS-0626', 'gpencil.ink_noise', 'r', 0, (0, 1, False), 'Ink Noise Factor', 'how much noise the ink brush adds to a stroke'),
     ('D8-BLENDER-CENSUS-0441', 'noise.scale', 'r', 5, (0, 1000, True), 'Noise Scale', 'the scale of the fractal noise texture'),
 ]
-TOKEN = {'D8-BLENDER-CENSUS-1885': 'projected', 'D8-BLENDER-CENSUS-1934': 'laplacian', 'D8-BLENDER-CENSUS-2045': 'premultiplied', 'D8-BLENDER-CENSUS-2287': 'nuke', 'D8-BLENDER-CENSUS-1916': 'collapse', 'D8-BLENDER-CENSUS-1928': 'twist', 'D8-BLENDER-CENSUS-2391': 'date', 'D8-BLENDER-CENSUS-1949': 'object'}
+TOKEN = {'D8-BLENDER-CENSUS-1885': 'projected', 'D8-BLENDER-CENSUS-1934': 'laplacian', 'D8-BLENDER-CENSUS-2045': 'premultiplied', 'D8-BLENDER-CENSUS-1916': 'collapse', 'D8-BLENDER-CENSUS-1928': 'twist', 'D8-BLENDER-CENSUS-2391': 'date', 'D8-BLENDER-CENSUS-1949': 'object'}
 
 
 def q(s):

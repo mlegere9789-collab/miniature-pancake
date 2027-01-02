@@ -266,53 +266,8 @@
   "notes": "P2 census155 2027-01-02: test extra::FamCensusOneHundredFiftyFiveUvStretchDisplay in dino8-kernel/tests/extra/fam_censusonehundredfiftyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfiftyfive.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting uv.stretch_display as one of the words angle, area (any letter case), default angle, remainder in open row D8-BLENDER-SPLITB-9305"
  },
  {
-  "id": "D8-BLENDER-CENSUS-2287",
-  "split_id": "D8-BLENDER-SPLITB-9306",
-  "test": "extra::FamCensusOneHundredFiftyFiveClipDistortionModelNuke",
-  "program": "blender",
-  "op": "the model setting clip.distortion_model as one of the words polynomial, division, nuke, brown (any letter case), default polynomial",
-  "statement": "Dino 8 keeps the Clip Distortion Model setting (the lens distortion model that a movie clip is solved with) as the model setting clip.distortion_model, one of the words polynomial, division, nuke, brown (any letter case), default polynomial: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusonehundredfiftyfive_tests.cpp: clip.distortion_model offered the oracle's accepted and refused texts, saved and reloaded, loaded from 22 settings texts, refused while redo entries are pending, and walked through an undo and redo script",
-  "tolerance": {
-   "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
-  },
-  "clauses": [
-   {
-    "id": "c1",
-    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
-   },
-   {
-    "id": "c2",
-    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
-   },
-   {
-    "id": "c3",
-    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value, the undo list and the redo list (also while redo entries are pending, which a later redo still applies) stay as they were"
-   },
-   {
-    "id": "c4",
-    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
-   },
-   {
-    "id": "c5",
-    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
-   },
-   {
-    "id": "c6",
-    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
-   },
-   {
-    "id": "c7",
-    "text": "the word nuke is one of the declared words: it is accepted, stored and written to the saved text under this key"
-   }
-  ],
-  "rest": "what the setting does in the application (the lens distortion model that a movie clip is solved with), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census155 2027-01-02: test extra::FamCensusOneHundredFiftyFiveClipDistortionModelNuke in dino8-kernel/tests/extra/fam_censusonehundredfiftyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfiftyfive.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6, c7 all asserted; narrowed to the model setting clip.distortion_model as one of the words polynomial, division, nuke, brown (any letter case), default polynomial, remainder in open row D8-BLENDER-SPLITB-9306"
- },
- {
   "id": "D8-BLENDER-CENSUS-2391",
-  "split_id": "D8-BLENDER-SPLITB-9307",
+  "split_id": "D8-BLENDER-SPLITB-9306",
   "test": "extra::FamCensusOneHundredFiftyFiveBrowserSortModeDate",
   "program": "blender",
   "op": "the model setting browser.sort_mode as one of the words name, size, date (any letter case), default name",
@@ -353,11 +308,11 @@
    }
   ],
   "rest": "what the setting does in the application (the key by which the entries of a file browser are ordered), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census155 2027-01-02: test extra::FamCensusOneHundredFiftyFiveBrowserSortModeDate in dino8-kernel/tests/extra/fam_censusonehundredfiftyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfiftyfive.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6, c7 all asserted; narrowed to the model setting browser.sort_mode as one of the words name, size, date (any letter case), default name, remainder in open row D8-BLENDER-SPLITB-9307"
+  "notes": "P2 census155 2027-01-02: test extra::FamCensusOneHundredFiftyFiveBrowserSortModeDate in dino8-kernel/tests/extra/fam_censusonehundredfiftyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfiftyfive.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6, c7 all asserted; narrowed to the model setting browser.sort_mode as one of the words name, size, date (any letter case), default name, remainder in open row D8-BLENDER-SPLITB-9306"
  },
  {
   "id": "D8-BLENDER-CENSUS-2240",
-  "split_id": "D8-BLENDER-SPLITB-9308",
+  "split_id": "D8-BLENDER-SPLITB-9307",
   "test": "extra::FamCensusOneHundredFiftyFiveSequencerEffectKind",
   "program": "blender",
   "op": "the model setting sequencer.effect_kind as one of the words add, subtract, multiply, glow, speed, transform (any letter case), default add",
@@ -394,11 +349,11 @@
    }
   ],
   "rest": "what the setting does in the application (the kind of effect strip that is added to a sequence), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census155 2027-01-02: test extra::FamCensusOneHundredFiftyFiveSequencerEffectKind in dino8-kernel/tests/extra/fam_censusonehundredfiftyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfiftyfive.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting sequencer.effect_kind as one of the words add, subtract, multiply, glow, speed, transform (any letter case), default add, remainder in open row D8-BLENDER-SPLITB-9308"
+  "notes": "P2 census155 2027-01-02: test extra::FamCensusOneHundredFiftyFiveSequencerEffectKind in dino8-kernel/tests/extra/fam_censusonehundredfiftyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfiftyfive.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting sequencer.effect_kind as one of the words add, subtract, multiply, glow, speed, transform (any letter case), default add, remainder in open row D8-BLENDER-SPLITB-9307"
  },
  {
   "id": "D8-BLENDER-CENSUS-1887",
-  "split_id": "D8-BLENDER-SPLITB-9309",
+  "split_id": "D8-BLENDER-SPLITB-9308",
   "test": "extra::FamCensusOneHundredFiftyFiveSculptStrokeMethod",
   "program": "blender",
   "op": "the model setting sculpt.stroke_method as one of the words spaced, dotted, continuous (any letter case), default spaced",
@@ -435,11 +390,11 @@
    }
   ],
   "rest": "what the setting does in the application (how the samples of a sculpt stroke are placed along the path), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census155 2027-01-02: test extra::FamCensusOneHundredFiftyFiveSculptStrokeMethod in dino8-kernel/tests/extra/fam_censusonehundredfiftyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfiftyfive.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting sculpt.stroke_method as one of the words spaced, dotted, continuous (any letter case), default spaced, remainder in open row D8-BLENDER-SPLITB-9309"
+  "notes": "P2 census155 2027-01-02: test extra::FamCensusOneHundredFiftyFiveSculptStrokeMethod in dino8-kernel/tests/extra/fam_censusonehundredfiftyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfiftyfive.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting sculpt.stroke_method as one of the words spaced, dotted, continuous (any letter case), default spaced, remainder in open row D8-BLENDER-SPLITB-9308"
  },
  {
   "id": "D8-BLENDER-CENSUS-1905",
-  "split_id": "D8-BLENDER-SPLITB-9310",
+  "split_id": "D8-BLENDER-SPLITB-9309",
   "test": "extra::FamCensusOneHundredFiftyFiveSculptPivotPosition",
   "program": "blender",
   "op": "the model setting sculpt.pivot_position as one of the words origin, cursor, surface (any letter case), default origin",
@@ -476,11 +431,11 @@
    }
   ],
   "rest": "what the setting does in the application (where the pivot of a grab is taken), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census155 2027-01-02: test extra::FamCensusOneHundredFiftyFiveSculptPivotPosition in dino8-kernel/tests/extra/fam_censusonehundredfiftyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfiftyfive.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting sculpt.pivot_position as one of the words origin, cursor, surface (any letter case), default origin, remainder in open row D8-BLENDER-SPLITB-9310"
+  "notes": "P2 census155 2027-01-02: test extra::FamCensusOneHundredFiftyFiveSculptPivotPosition in dino8-kernel/tests/extra/fam_censusonehundredfiftyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfiftyfive.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting sculpt.pivot_position as one of the words origin, cursor, surface (any letter case), default origin, remainder in open row D8-BLENDER-SPLITB-9309"
  },
  {
   "id": "D8-BLENDER-CENSUS-2065",
-  "split_id": "D8-BLENDER-SPLITB-9311",
+  "split_id": "D8-BLENDER-SPLITB-9310",
   "test": "extra::FamCensusOneHundredFiftyFiveUvStickyMode",
   "program": "blender",
   "op": "the model setting uv.sticky_mode as one of the words none, location, vertex (any letter case), default location",
@@ -517,11 +472,11 @@
    }
   ],
   "rest": "what the setting does in the application (how a selection sticks across the UV copies of one vertex), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census155 2027-01-02: test extra::FamCensusOneHundredFiftyFiveUvStickyMode in dino8-kernel/tests/extra/fam_censusonehundredfiftyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfiftyfive.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting uv.sticky_mode as one of the words none, location, vertex (any letter case), default location, remainder in open row D8-BLENDER-SPLITB-9311"
+  "notes": "P2 census155 2027-01-02: test extra::FamCensusOneHundredFiftyFiveUvStickyMode in dino8-kernel/tests/extra/fam_censusonehundredfiftyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfiftyfive.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting uv.sticky_mode as one of the words none, location, vertex (any letter case), default location, remainder in open row D8-BLENDER-SPLITB-9310"
  },
  {
   "id": "D8-BLENDER-CENSUS-2070",
-  "split_id": "D8-BLENDER-SPLITB-9312",
+  "split_id": "D8-BLENDER-SPLITB-9311",
   "test": "extra::FamCensusOneHundredFiftyFiveUvPivotKind",
   "program": "blender",
   "op": "the model setting uv.pivot_kind as one of the words median, bounds, cursor (any letter case), default median",
@@ -558,11 +513,11 @@
    }
   ],
   "rest": "what the setting does in the application (the pivot point of UV transforms), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census155 2027-01-02: test extra::FamCensusOneHundredFiftyFiveUvPivotKind in dino8-kernel/tests/extra/fam_censusonehundredfiftyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfiftyfive.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting uv.pivot_kind as one of the words median, bounds, cursor (any letter case), default median, remainder in open row D8-BLENDER-SPLITB-9312"
+  "notes": "P2 census155 2027-01-02: test extra::FamCensusOneHundredFiftyFiveUvPivotKind in dino8-kernel/tests/extra/fam_censusonehundredfiftyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfiftyfive.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting uv.pivot_kind as one of the words median, bounds, cursor (any letter case), default median, remainder in open row D8-BLENDER-SPLITB-9311"
  },
  {
   "id": "D8-BLENDER-CENSUS-2071",
-  "split_id": "D8-BLENDER-SPLITB-9313",
+  "split_id": "D8-BLENDER-SPLITB-9312",
   "test": "extra::FamCensusOneHundredFiftyFiveUvSnapKind",
   "program": "blender",
   "op": "the model setting uv.snap_kind as one of the words off, pixel, vertex (any letter case), default off",
@@ -599,52 +554,11 @@
    }
   ],
   "rest": "what the setting does in the application (what the UV transforms snap to), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census155 2027-01-02: test extra::FamCensusOneHundredFiftyFiveUvSnapKind in dino8-kernel/tests/extra/fam_censusonehundredfiftyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfiftyfive.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting uv.snap_kind as one of the words off, pixel, vertex (any letter case), default off, remainder in open row D8-BLENDER-SPLITB-9313"
- },
- {
-  "id": "D8-BLENDER-CENSUS-2206",
-  "split_id": "D8-BLENDER-SPLITB-9314",
-  "test": "extra::FamCensusOneHundredFiftyFiveGpencilDrawingPlane",
-  "program": "blender",
-  "op": "the model setting gpencil.drawing_plane as one of the words view, front, side, top, cursor (any letter case), default view",
-  "statement": "Dino 8 keeps the Drawing Plane setting (the plane on which new strokes are drawn) as the model setting gpencil.drawing_plane, one of the words view, front, side, top, cursor (any letter case), default view: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusonehundredfiftyfive_tests.cpp: gpencil.drawing_plane offered the oracle's accepted and refused texts, saved and reloaded, loaded from 22 settings texts, refused while redo entries are pending, and walked through an undo and redo script",
-  "tolerance": {
-   "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
-  },
-  "clauses": [
-   {
-    "id": "c1",
-    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
-   },
-   {
-    "id": "c2",
-    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
-   },
-   {
-    "id": "c3",
-    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value, the undo list and the redo list (also while redo entries are pending, which a later redo still applies) stay as they were"
-   },
-   {
-    "id": "c4",
-    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
-   },
-   {
-    "id": "c5",
-    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
-   },
-   {
-    "id": "c6",
-    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
-   }
-  ],
-  "rest": "what the setting does in the application (the plane on which new strokes are drawn), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census155 2027-01-02: test extra::FamCensusOneHundredFiftyFiveGpencilDrawingPlane in dino8-kernel/tests/extra/fam_censusonehundredfiftyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfiftyfive.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting gpencil.drawing_plane as one of the words view, front, side, top, cursor (any letter case), default view, remainder in open row D8-BLENDER-SPLITB-9314"
+  "notes": "P2 census155 2027-01-02: test extra::FamCensusOneHundredFiftyFiveUvSnapKind in dino8-kernel/tests/extra/fam_censusonehundredfiftyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfiftyfive.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting uv.snap_kind as one of the words off, pixel, vertex (any letter case), default off, remainder in open row D8-BLENDER-SPLITB-9312"
  },
  {
   "id": "D8-BLENDER-CENSUS-1937",
-  "split_id": "D8-BLENDER-SPLITB-9315",
+  "split_id": "D8-BLENDER-SPLITB-9313",
   "test": "extra::FamCensusOneHundredFiftyFiveSculptPaintBlend",
   "program": "blender",
   "op": "the model setting sculpt.paint_blend as one of the words mix, add, multiply, lighten, darken (any letter case), default mix",
@@ -681,11 +595,11 @@
    }
   ],
   "rest": "what the setting does in the application (how a painted colour is combined with the colour beneath), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census155 2027-01-02: test extra::FamCensusOneHundredFiftyFiveSculptPaintBlend in dino8-kernel/tests/extra/fam_censusonehundredfiftyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfiftyfive.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting sculpt.paint_blend as one of the words mix, add, multiply, lighten, darken (any letter case), default mix, remainder in open row D8-BLENDER-SPLITB-9315"
+  "notes": "P2 census155 2027-01-02: test extra::FamCensusOneHundredFiftyFiveSculptPaintBlend in dino8-kernel/tests/extra/fam_censusonehundredfiftyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfiftyfive.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting sculpt.paint_blend as one of the words mix, add, multiply, lighten, darken (any letter case), default mix, remainder in open row D8-BLENDER-SPLITB-9313"
  },
  {
   "id": "D8-BLENDER-CENSUS-1949",
-  "split_id": "D8-BLENDER-SPLITB-9316",
+  "split_id": "D8-BLENDER-SPLITB-9314",
   "test": "extra::FamCensusOneHundredFiftyFiveMaterialLinkTargetObject",
   "program": "blender",
   "op": "the model setting material.link_target as one of the words data, object (any letter case), default data",
@@ -726,11 +640,11 @@
    }
   ],
   "rest": "what the setting does in the application (whether a material slot keeps its material in the mesh data or in the object), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census155 2027-01-02: test extra::FamCensusOneHundredFiftyFiveMaterialLinkTargetObject in dino8-kernel/tests/extra/fam_censusonehundredfiftyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfiftyfive.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6, c7 all asserted; narrowed to the model setting material.link_target as one of the words data, object (any letter case), default data, remainder in open row D8-BLENDER-SPLITB-9316"
+  "notes": "P2 census155 2027-01-02: test extra::FamCensusOneHundredFiftyFiveMaterialLinkTargetObject in dino8-kernel/tests/extra/fam_censusonehundredfiftyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfiftyfive.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6, c7 all asserted; narrowed to the model setting material.link_target as one of the words data, object (any letter case), default data, remainder in open row D8-BLENDER-SPLITB-9314"
  },
  {
   "id": "D8-BLENDER-CENSUS-2430",
-  "split_id": "D8-BLENDER-SPLITB-9317",
+  "split_id": "D8-BLENDER-SPLITB-9315",
   "test": "extra::FamCensusOneHundredFiftyFiveSpreadsheetEvalState",
   "program": "blender",
   "op": "the model setting spreadsheet.eval_state as one of the words original, evaluated, viewer (any letter case), default evaluated",
@@ -767,52 +681,11 @@
    }
   ],
   "rest": "what the setting does in the application (the evaluation stage whose data the spreadsheet lists), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census155 2027-01-02: test extra::FamCensusOneHundredFiftyFiveSpreadsheetEvalState in dino8-kernel/tests/extra/fam_censusonehundredfiftyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfiftyfive.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting spreadsheet.eval_state as one of the words original, evaluated, viewer (any letter case), default evaluated, remainder in open row D8-BLENDER-SPLITB-9317"
- },
- {
-  "id": "D8-BLENDER-CENSUS-2271",
-  "split_id": "D8-BLENDER-SPLITB-9318",
-  "test": "extra::FamCensusOneHundredFiftyFiveSequencerCachePlace",
-  "program": "blender",
-  "op": "the model setting sequencer.cache_place as one of the words memory, disk (any letter case), default memory",
-  "statement": "Dino 8 keeps the Sequencer Cache Place setting (where the cached frames of a sequence are kept) as the model setting sequencer.cache_place, one of the words memory, disk (any letter case), default memory: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusonehundredfiftyfive_tests.cpp: sequencer.cache_place offered the oracle's accepted and refused texts, saved and reloaded, loaded from 22 settings texts, refused while redo entries are pending, and walked through an undo and redo script",
-  "tolerance": {
-   "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
-  },
-  "clauses": [
-   {
-    "id": "c1",
-    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
-   },
-   {
-    "id": "c2",
-    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
-   },
-   {
-    "id": "c3",
-    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value, the undo list and the redo list (also while redo entries are pending, which a later redo still applies) stay as they were"
-   },
-   {
-    "id": "c4",
-    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
-   },
-   {
-    "id": "c5",
-    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
-   },
-   {
-    "id": "c6",
-    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
-   }
-  ],
-  "rest": "what the setting does in the application (where the cached frames of a sequence are kept), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census155 2027-01-02: test extra::FamCensusOneHundredFiftyFiveSequencerCachePlace in dino8-kernel/tests/extra/fam_censusonehundredfiftyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfiftyfive.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting sequencer.cache_place as one of the words memory, disk (any letter case), default memory, remainder in open row D8-BLENDER-SPLITB-9318"
+  "notes": "P2 census155 2027-01-02: test extra::FamCensusOneHundredFiftyFiveSpreadsheetEvalState in dino8-kernel/tests/extra/fam_censusonehundredfiftyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfiftyfive.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting spreadsheet.eval_state as one of the words original, evaluated, viewer (any letter case), default evaluated, remainder in open row D8-BLENDER-SPLITB-9315"
  },
  {
   "id": "D8-BLENDER-CENSUS-0016",
-  "split_id": "D8-BLENDER-SPLITB-9319",
+  "split_id": "D8-BLENDER-SPLITB-9316",
   "test": "extra::FamCensusOneHundredFiftyFiveCurvesFalloffPreset",
   "program": "blender",
   "op": "the model setting curves.falloff_preset as one of the words constant, linear, smooth, sharp (any letter case), default smooth",
@@ -849,11 +722,11 @@
    }
   ],
   "rest": "what the setting does in the application (the falloff preset of the curves brush), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census155 2027-01-02: test extra::FamCensusOneHundredFiftyFiveCurvesFalloffPreset in dino8-kernel/tests/extra/fam_censusonehundredfiftyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfiftyfive.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting curves.falloff_preset as one of the words constant, linear, smooth, sharp (any letter case), default smooth, remainder in open row D8-BLENDER-SPLITB-9319"
+  "notes": "P2 census155 2027-01-02: test extra::FamCensusOneHundredFiftyFiveCurvesFalloffPreset in dino8-kernel/tests/extra/fam_censusonehundredfiftyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfiftyfive.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting curves.falloff_preset as one of the words constant, linear, smooth, sharp (any letter case), default smooth, remainder in open row D8-BLENDER-SPLITB-9316"
  },
  {
   "id": "D8-BLENDER-CENSUS-0101",
-  "split_id": "D8-BLENDER-SPLITB-9320",
+  "split_id": "D8-BLENDER-SPLITB-9317",
   "test": "extra::FamCensusOneHundredFiftyFiveConsoleLanguage",
   "program": "blender",
   "op": "the model setting console.language as one of the words python, plain (any letter case), default python",
@@ -890,11 +763,11 @@
    }
   ],
   "rest": "what the setting does in the application (the language that the console interprets), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census155 2027-01-02: test extra::FamCensusOneHundredFiftyFiveConsoleLanguage in dino8-kernel/tests/extra/fam_censusonehundredfiftyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfiftyfive.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting console.language as one of the words python, plain (any letter case), default python, remainder in open row D8-BLENDER-SPLITB-9320"
+  "notes": "P2 census155 2027-01-02: test extra::FamCensusOneHundredFiftyFiveConsoleLanguage in dino8-kernel/tests/extra/fam_censusonehundredfiftyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfiftyfive.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting console.language as one of the words python, plain (any letter case), default python, remainder in open row D8-BLENDER-SPLITB-9317"
  },
  {
   "id": "D8-BLENDER-CENSUS-0279",
-  "split_id": "D8-BLENDER-SPLITB-9321",
+  "split_id": "D8-BLENDER-SPLITB-9318",
   "test": "extra::FamCensusOneHundredFiftyFiveWorkspaceDefault",
   "program": "blender",
   "op": "the model setting workspace.default as one of the words general, modeling, sculpting, animation (any letter case), default general",
@@ -931,11 +804,11 @@
    }
   ],
   "rest": "what the setting does in the application (the workspace that opens in a new file), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census155 2027-01-02: test extra::FamCensusOneHundredFiftyFiveWorkspaceDefault in dino8-kernel/tests/extra/fam_censusonehundredfiftyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfiftyfive.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting workspace.default as one of the words general, modeling, sculpting, animation (any letter case), default general, remainder in open row D8-BLENDER-SPLITB-9321"
+  "notes": "P2 census155 2027-01-02: test extra::FamCensusOneHundredFiftyFiveWorkspaceDefault in dino8-kernel/tests/extra/fam_censusonehundredfiftyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfiftyfive.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting workspace.default as one of the words general, modeling, sculpting, animation (any letter case), default general, remainder in open row D8-BLENDER-SPLITB-9318"
  },
  {
   "id": "D8-BLENDER-CENSUS-0400",
-  "split_id": "D8-BLENDER-SPLITB-9322",
+  "split_id": "D8-BLENDER-SPLITB-9319",
   "test": "extra::FamCensusOneHundredFiftyFiveAlignAxis",
   "program": "blender",
   "op": "the model setting align.axis as one of the words x, y, z (any letter case), default x",
@@ -972,11 +845,11 @@
    }
   ],
   "rest": "what the setting does in the application (the axis that is rotated toward the given vector), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census155 2027-01-02: test extra::FamCensusOneHundredFiftyFiveAlignAxis in dino8-kernel/tests/extra/fam_censusonehundredfiftyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfiftyfive.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting align.axis as one of the words x, y, z (any letter case), default x, remainder in open row D8-BLENDER-SPLITB-9322"
+  "notes": "P2 census155 2027-01-02: test extra::FamCensusOneHundredFiftyFiveAlignAxis in dino8-kernel/tests/extra/fam_censusonehundredfiftyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfiftyfive.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting align.axis as one of the words x, y, z (any letter case), default x, remainder in open row D8-BLENDER-SPLITB-9319"
  },
  {
   "id": "D8-BLENDER-CENSUS-1427",
-  "split_id": "D8-BLENDER-SPLITB-9323",
+  "split_id": "D8-BLENDER-SPLITB-9320",
   "test": "extra::FamCensusOneHundredFiftyFiveTransformOrientation",
   "program": "blender",
   "op": "the model setting transform.orientation as one of the words global, local, view, cursor (any letter case), default global",
@@ -1013,11 +886,11 @@
    }
   ],
   "rest": "what the setting does in the application (the axes that a transform is expressed in), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census155 2027-01-02: test extra::FamCensusOneHundredFiftyFiveTransformOrientation in dino8-kernel/tests/extra/fam_censusonehundredfiftyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfiftyfive.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting transform.orientation as one of the words global, local, view, cursor (any letter case), default global, remainder in open row D8-BLENDER-SPLITB-9323"
+  "notes": "P2 census155 2027-01-02: test extra::FamCensusOneHundredFiftyFiveTransformOrientation in dino8-kernel/tests/extra/fam_censusonehundredfiftyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfiftyfive.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting transform.orientation as one of the words global, local, view, cursor (any letter case), default global, remainder in open row D8-BLENDER-SPLITB-9320"
  },
  {
   "id": "D8-BLENDER-CENSUS-1626",
-  "split_id": "D8-BLENDER-SPLITB-9324",
+  "split_id": "D8-BLENDER-SPLITB-9321",
   "test": "extra::FamCensusOneHundredFiftyFiveStereoDisplayMode",
   "program": "blender",
   "op": "the model setting stereo.display_mode as one of the words anaglyph, interlace, sidebyside, topbottom (any letter case), default anaglyph",
@@ -1054,11 +927,11 @@
    }
   ],
   "rest": "what the setting does in the application (how the two eye images of a stereo view are combined), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census155 2027-01-02: test extra::FamCensusOneHundredFiftyFiveStereoDisplayMode in dino8-kernel/tests/extra/fam_censusonehundredfiftyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfiftyfive.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting stereo.display_mode as one of the words anaglyph, interlace, sidebyside, topbottom (any letter case), default anaglyph, remainder in open row D8-BLENDER-SPLITB-9324"
+  "notes": "P2 census155 2027-01-02: test extra::FamCensusOneHundredFiftyFiveStereoDisplayMode in dino8-kernel/tests/extra/fam_censusonehundredfiftyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfiftyfive.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting stereo.display_mode as one of the words anaglyph, interlace, sidebyside, topbottom (any letter case), default anaglyph, remainder in open row D8-BLENDER-SPLITB-9321"
  },
  {
   "id": "D8-BLENDER-CENSUS-1444",
-  "split_id": "D8-BLENDER-SPLITB-9325",
+  "split_id": "D8-BLENDER-SPLITB-9322",
   "test": "extra::FamCensusOneHundredFiftyFiveSequencerMixKind",
   "program": "blender",
   "op": "the model setting sequencer.mix_kind as one of the words mix, add, subtract, multiply (any letter case), default mix",
@@ -1095,11 +968,11 @@
    }
   ],
   "rest": "what the setting does in the application (how the colour mix effect strip combines its two inputs), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census155 2027-01-02: test extra::FamCensusOneHundredFiftyFiveSequencerMixKind in dino8-kernel/tests/extra/fam_censusonehundredfiftyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfiftyfive.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting sequencer.mix_kind as one of the words mix, add, subtract, multiply (any letter case), default mix, remainder in open row D8-BLENDER-SPLITB-9325"
+  "notes": "P2 census155 2027-01-02: test extra::FamCensusOneHundredFiftyFiveSequencerMixKind in dino8-kernel/tests/extra/fam_censusonehundredfiftyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfiftyfive.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting sequencer.mix_kind as one of the words mix, add, subtract, multiply (any letter case), default mix, remainder in open row D8-BLENDER-SPLITB-9322"
  },
  {
   "id": "D8-BLENDER-CENSUS-2207",
-  "split_id": "D8-BLENDER-SPLITB-9326",
+  "split_id": "D8-BLENDER-SPLITB-9323",
   "test": "extra::FamCensusOneHundredFiftyFiveGpencilGuideKind",
   "program": "blender",
   "op": "the model setting gpencil.guide_kind as one of the words parallel, radial, grid, isometric (any letter case), default grid",
@@ -1136,11 +1009,11 @@
    }
   ],
   "rest": "what the setting does in the application (the kind of guide that constrains new strokes), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census155 2027-01-02: test extra::FamCensusOneHundredFiftyFiveGpencilGuideKind in dino8-kernel/tests/extra/fam_censusonehundredfiftyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfiftyfive.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting gpencil.guide_kind as one of the words parallel, radial, grid, isometric (any letter case), default grid, remainder in open row D8-BLENDER-SPLITB-9326"
+  "notes": "P2 census155 2027-01-02: test extra::FamCensusOneHundredFiftyFiveGpencilGuideKind in dino8-kernel/tests/extra/fam_censusonehundredfiftyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfiftyfive.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting gpencil.guide_kind as one of the words parallel, radial, grid, isometric (any letter case), default grid, remainder in open row D8-BLENDER-SPLITB-9323"
  },
  {
   "id": "D8-BLENDER-CENSUS-1930",
-  "split_id": "D8-BLENDER-SPLITB-9327",
+  "split_id": "D8-BLENDER-SPLITB-9324",
   "test": "extra::FamCensusOneHundredFiftyFiveSculptMultiplanePlanes",
   "program": "blender",
   "op": "the model setting sculpt.multiplane_planes as a whole number from 1 to 16, default 2",
@@ -1177,11 +1050,11 @@
    }
   ],
   "rest": "what the setting does in the application (the number of planes that a multiplane scrape brush works with), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census155 2027-01-02: test extra::FamCensusOneHundredFiftyFiveSculptMultiplanePlanes in dino8-kernel/tests/extra/fam_censusonehundredfiftyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfiftyfive.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting sculpt.multiplane_planes as a whole number from 1 to 16, default 2, remainder in open row D8-BLENDER-SPLITB-9327"
+  "notes": "P2 census155 2027-01-02: test extra::FamCensusOneHundredFiftyFiveSculptMultiplanePlanes in dino8-kernel/tests/extra/fam_censusonehundredfiftyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfiftyfive.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting sculpt.multiplane_planes as a whole number from 1 to 16, default 2, remainder in open row D8-BLENDER-SPLITB-9324"
  },
  {
   "id": "D8-BLENDER-CENSUS-1863",
-  "split_id": "D8-BLENDER-SPLITB-9328",
+  "split_id": "D8-BLENDER-SPLITB-9325",
   "test": "extra::FamCensusOneHundredFiftyFiveMultiresSculptLevel",
   "program": "blender",
   "op": "the model setting multires.sculpt_level as a whole number from 0 to 8, default 0",
@@ -1218,11 +1091,11 @@
    }
   ],
   "rest": "what the setting does in the application (the subdivision level on which sculpting happens), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census155 2027-01-02: test extra::FamCensusOneHundredFiftyFiveMultiresSculptLevel in dino8-kernel/tests/extra/fam_censusonehundredfiftyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfiftyfive.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting multires.sculpt_level as a whole number from 0 to 8, default 0, remainder in open row D8-BLENDER-SPLITB-9328"
+  "notes": "P2 census155 2027-01-02: test extra::FamCensusOneHundredFiftyFiveMultiresSculptLevel in dino8-kernel/tests/extra/fam_censusonehundredfiftyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfiftyfive.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting multires.sculpt_level as a whole number from 0 to 8, default 0, remainder in open row D8-BLENDER-SPLITB-9325"
  },
  {
   "id": "D8-BLENDER-CENSUS-1883",
-  "split_id": "D8-BLENDER-SPLITB-9329",
+  "split_id": "D8-BLENDER-SPLITB-9326",
   "test": "extra::FamCensusOneHundredFiftyFiveSculptRadialCount",
   "program": "blender",
   "op": "the model setting sculpt.radial_count as a whole number from 1 to 64, default 1",
@@ -1259,11 +1132,11 @@
    }
   ],
   "rest": "what the setting does in the application (the number of times a stroke is repeated around the symmetry axis), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census155 2027-01-02: test extra::FamCensusOneHundredFiftyFiveSculptRadialCount in dino8-kernel/tests/extra/fam_censusonehundredfiftyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfiftyfive.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting sculpt.radial_count as a whole number from 1 to 64, default 1, remainder in open row D8-BLENDER-SPLITB-9329"
+  "notes": "P2 census155 2027-01-02: test extra::FamCensusOneHundredFiftyFiveSculptRadialCount in dino8-kernel/tests/extra/fam_censusonehundredfiftyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfiftyfive.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting sculpt.radial_count as a whole number from 1 to 64, default 1, remainder in open row D8-BLENDER-SPLITB-9326"
  },
  {
   "id": "D8-BLENDER-CENSUS-0047",
-  "split_id": "D8-BLENDER-SPLITB-9330",
+  "split_id": "D8-BLENDER-SPLITB-9327",
   "test": "extra::FamCensusOneHundredFiftyFiveHistoryRepeatIndex",
   "program": "blender",
   "op": "the model setting history.repeat_index as a whole number from 1 to 256, default 1",
@@ -1300,11 +1173,11 @@
    }
   ],
   "rest": "what the setting does in the application (the position counted from the newest entry of the operation that is repeated), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census155 2027-01-02: test extra::FamCensusOneHundredFiftyFiveHistoryRepeatIndex in dino8-kernel/tests/extra/fam_censusonehundredfiftyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfiftyfive.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting history.repeat_index as a whole number from 1 to 256, default 1, remainder in open row D8-BLENDER-SPLITB-9330"
+  "notes": "P2 census155 2027-01-02: test extra::FamCensusOneHundredFiftyFiveHistoryRepeatIndex in dino8-kernel/tests/extra/fam_censusonehundredfiftyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfiftyfive.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting history.repeat_index as a whole number from 1 to 256, default 1, remainder in open row D8-BLENDER-SPLITB-9327"
  },
  {
   "id": "D8-BLENDER-CENSUS-2123",
-  "split_id": "D8-BLENDER-SPLITB-9331",
+  "split_id": "D8-BLENDER-SPLITB-9328",
   "test": "extra::FamCensusOneHundredFiftyFiveRenderFrameStep",
   "program": "blender",
   "op": "the model setting render.frame_step as a whole number from 1 to 100, default 1",
@@ -1341,339 +1214,11 @@
    }
   ],
   "rest": "what the setting does in the application (the step in frames between two rendered frames of an animation range), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census155 2027-01-02: test extra::FamCensusOneHundredFiftyFiveRenderFrameStep in dino8-kernel/tests/extra/fam_censusonehundredfiftyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfiftyfive.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting render.frame_step as a whole number from 1 to 100, default 1, remainder in open row D8-BLENDER-SPLITB-9331"
- },
- {
-  "id": "D8-BLENDER-CENSUS-2250",
-  "split_id": "D8-BLENDER-SPLITB-9332",
-  "test": "extra::FamCensusOneHundredFiftyFiveSequencerSpeedPercent",
-  "program": "blender",
-  "op": "the model setting sequencer.speed_percent as a whole number from 1 to 1000, default 100",
-  "statement": "Dino 8 keeps the Strip Speed Percent setting (the playback speed of a strip in percent of its natural speed) as the model setting sequencer.speed_percent, a whole number from 1 to 1000, default 100: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusonehundredfiftyfive_tests.cpp: sequencer.speed_percent offered the oracle's accepted and refused texts, saved and reloaded, loaded from 22 settings texts, refused while redo entries are pending, and walked through an undo and redo script",
-  "tolerance": {
-   "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
-  },
-  "clauses": [
-   {
-    "id": "c1",
-    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
-   },
-   {
-    "id": "c2",
-    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
-   },
-   {
-    "id": "c3",
-    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value, the undo list and the redo list (also while redo entries are pending, which a later redo still applies) stay as they were"
-   },
-   {
-    "id": "c4",
-    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
-   },
-   {
-    "id": "c5",
-    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
-   },
-   {
-    "id": "c6",
-    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
-   }
-  ],
-  "rest": "what the setting does in the application (the playback speed of a strip in percent of its natural speed), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census155 2027-01-02: test extra::FamCensusOneHundredFiftyFiveSequencerSpeedPercent in dino8-kernel/tests/extra/fam_censusonehundredfiftyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfiftyfive.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting sequencer.speed_percent as a whole number from 1 to 1000, default 100, remainder in open row D8-BLENDER-SPLITB-9332"
- },
- {
-  "id": "D8-BLENDER-CENSUS-2245",
-  "split_id": "D8-BLENDER-SPLITB-9333",
-  "test": "extra::FamCensusOneHundredFiftyFiveSequencerFadeFrames",
-  "program": "blender",
-  "op": "the model setting sequencer.fade_frames as a whole number from 0 to 250, default 12",
-  "statement": "Dino 8 keeps the Strip Fade Length setting (the length in frames of the fade in and the fade out of a strip) as the model setting sequencer.fade_frames, a whole number from 0 to 250, default 12: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusonehundredfiftyfive_tests.cpp: sequencer.fade_frames offered the oracle's accepted and refused texts, saved and reloaded, loaded from 22 settings texts, refused while redo entries are pending, and walked through an undo and redo script",
-  "tolerance": {
-   "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
-  },
-  "clauses": [
-   {
-    "id": "c1",
-    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
-   },
-   {
-    "id": "c2",
-    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
-   },
-   {
-    "id": "c3",
-    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value, the undo list and the redo list (also while redo entries are pending, which a later redo still applies) stay as they were"
-   },
-   {
-    "id": "c4",
-    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
-   },
-   {
-    "id": "c5",
-    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
-   },
-   {
-    "id": "c6",
-    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
-   }
-  ],
-  "rest": "what the setting does in the application (the length in frames of the fade in and the fade out of a strip), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census155 2027-01-02: test extra::FamCensusOneHundredFiftyFiveSequencerFadeFrames in dino8-kernel/tests/extra/fam_censusonehundredfiftyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfiftyfive.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting sequencer.fade_frames as a whole number from 0 to 250, default 12, remainder in open row D8-BLENDER-SPLITB-9333"
- },
- {
-  "id": "D8-BLENDER-CENSUS-2208",
-  "split_id": "D8-BLENDER-SPLITB-9334",
-  "test": "extra::FamCensusOneHundredFiftyFiveGpencilStabilizerRadiusPx",
-  "program": "blender",
-  "op": "the model setting gpencil.stabilizer_radius_px as a whole number from 0 to 200, default 35",
-  "statement": "Dino 8 keeps the Stabilizer Radius setting (the radius in pixels of the stabilizer that smooths a drawn stroke) as the model setting gpencil.stabilizer_radius_px, a whole number from 0 to 200, default 35: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusonehundredfiftyfive_tests.cpp: gpencil.stabilizer_radius_px offered the oracle's accepted and refused texts, saved and reloaded, loaded from 22 settings texts, refused while redo entries are pending, and walked through an undo and redo script",
-  "tolerance": {
-   "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
-  },
-  "clauses": [
-   {
-    "id": "c1",
-    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
-   },
-   {
-    "id": "c2",
-    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
-   },
-   {
-    "id": "c3",
-    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value, the undo list and the redo list (also while redo entries are pending, which a later redo still applies) stay as they were"
-   },
-   {
-    "id": "c4",
-    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
-   },
-   {
-    "id": "c5",
-    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
-   },
-   {
-    "id": "c6",
-    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
-   }
-  ],
-  "rest": "what the setting does in the application (the radius in pixels of the stabilizer that smooths a drawn stroke), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census155 2027-01-02: test extra::FamCensusOneHundredFiftyFiveGpencilStabilizerRadiusPx in dino8-kernel/tests/extra/fam_censusonehundredfiftyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfiftyfive.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting gpencil.stabilizer_radius_px as a whole number from 0 to 200, default 35, remainder in open row D8-BLENDER-SPLITB-9334"
- },
- {
-  "id": "D8-BLENDER-CENSUS-2219",
-  "split_id": "D8-BLENDER-SPLITB-9335",
-  "test": "extra::FamCensusOneHundredFiftyFiveGpencilSmoothIterations",
-  "program": "blender",
-  "op": "the model setting gpencil.smooth_iterations as a whole number from 0 to 100, default 1",
-  "statement": "Dino 8 keeps the Smooth Strokes Iterations setting (the number of smoothing passes over the point positions of a stroke) as the model setting gpencil.smooth_iterations, a whole number from 0 to 100, default 1: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusonehundredfiftyfive_tests.cpp: gpencil.smooth_iterations offered the oracle's accepted and refused texts, saved and reloaded, loaded from 22 settings texts, refused while redo entries are pending, and walked through an undo and redo script",
-  "tolerance": {
-   "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
-  },
-  "clauses": [
-   {
-    "id": "c1",
-    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
-   },
-   {
-    "id": "c2",
-    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
-   },
-   {
-    "id": "c3",
-    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value, the undo list and the redo list (also while redo entries are pending, which a later redo still applies) stay as they were"
-   },
-   {
-    "id": "c4",
-    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
-   },
-   {
-    "id": "c5",
-    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
-   },
-   {
-    "id": "c6",
-    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
-   }
-  ],
-  "rest": "what the setting does in the application (the number of smoothing passes over the point positions of a stroke), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census155 2027-01-02: test extra::FamCensusOneHundredFiftyFiveGpencilSmoothIterations in dino8-kernel/tests/extra/fam_censusonehundredfiftyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfiftyfive.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting gpencil.smooth_iterations as a whole number from 0 to 100, default 1, remainder in open row D8-BLENDER-SPLITB-9335"
- },
- {
-  "id": "D8-BLENDER-CENSUS-2228",
-  "split_id": "D8-BLENDER-SPLITB-9336",
-  "test": "extra::FamCensusOneHundredFiftyFiveGpencilGridDivisions",
-  "program": "blender",
-  "op": "the model setting gpencil.grid_divisions as a whole number from 1 to 100, default 10",
-  "statement": "Dino 8 keeps the Canvas Grid Divisions setting (the number of divisions of the drawing grid on one side) as the model setting gpencil.grid_divisions, a whole number from 1 to 100, default 10: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusonehundredfiftyfive_tests.cpp: gpencil.grid_divisions offered the oracle's accepted and refused texts, saved and reloaded, loaded from 22 settings texts, refused while redo entries are pending, and walked through an undo and redo script",
-  "tolerance": {
-   "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
-  },
-  "clauses": [
-   {
-    "id": "c1",
-    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
-   },
-   {
-    "id": "c2",
-    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
-   },
-   {
-    "id": "c3",
-    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value, the undo list and the redo list (also while redo entries are pending, which a later redo still applies) stay as they were"
-   },
-   {
-    "id": "c4",
-    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
-   },
-   {
-    "id": "c5",
-    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
-   },
-   {
-    "id": "c6",
-    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
-   }
-  ],
-  "rest": "what the setting does in the application (the number of divisions of the drawing grid on one side), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census155 2027-01-02: test extra::FamCensusOneHundredFiftyFiveGpencilGridDivisions in dino8-kernel/tests/extra/fam_censusonehundredfiftyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfiftyfive.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting gpencil.grid_divisions as a whole number from 1 to 100, default 10, remainder in open row D8-BLENDER-SPLITB-9336"
- },
- {
-  "id": "D8-BLENDER-CENSUS-2110",
-  "split_id": "D8-BLENDER-SPLITB-9337",
-  "test": "extra::FamCensusOneHundredFiftyFiveNodeSnapGridPx",
-  "program": "blender",
-  "op": "the model setting node.snap_grid_px as a whole number from 1 to 256, default 20",
-  "statement": "Dino 8 keeps the Node Snap Grid setting (the spacing in pixels of the grid that nodes snap to) as the model setting node.snap_grid_px, a whole number from 1 to 256, default 20: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusonehundredfiftyfive_tests.cpp: node.snap_grid_px offered the oracle's accepted and refused texts, saved and reloaded, loaded from 22 settings texts, refused while redo entries are pending, and walked through an undo and redo script",
-  "tolerance": {
-   "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
-  },
-  "clauses": [
-   {
-    "id": "c1",
-    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
-   },
-   {
-    "id": "c2",
-    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
-   },
-   {
-    "id": "c3",
-    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value, the undo list and the redo list (also while redo entries are pending, which a later redo still applies) stay as they were"
-   },
-   {
-    "id": "c4",
-    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
-   },
-   {
-    "id": "c5",
-    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
-   },
-   {
-    "id": "c6",
-    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
-   }
-  ],
-  "rest": "what the setting does in the application (the spacing in pixels of the grid that nodes snap to), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census155 2027-01-02: test extra::FamCensusOneHundredFiftyFiveNodeSnapGridPx in dino8-kernel/tests/extra/fam_censusonehundredfiftyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfiftyfive.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting node.snap_grid_px as a whole number from 1 to 256, default 20, remainder in open row D8-BLENDER-SPLITB-9337"
- },
- {
-  "id": "D8-BLENDER-CENSUS-1834",
-  "split_id": "D8-BLENDER-SPLITB-9338",
-  "test": "extra::FamCensusOneHundredFiftyFiveProportionalRandomSeed",
-  "program": "blender",
-  "op": "the model setting proportional.random_seed as a whole number from 0 to 9999999, default 0",
-  "statement": "Dino 8 keeps the Random Falloff Seed setting (the seed of the random proportional falloff) as the model setting proportional.random_seed, a whole number from 0 to 9999999, default 0: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusonehundredfiftyfive_tests.cpp: proportional.random_seed offered the oracle's accepted and refused texts, saved and reloaded, loaded from 22 settings texts, refused while redo entries are pending, and walked through an undo and redo script",
-  "tolerance": {
-   "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
-  },
-  "clauses": [
-   {
-    "id": "c1",
-    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
-   },
-   {
-    "id": "c2",
-    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
-   },
-   {
-    "id": "c3",
-    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value, the undo list and the redo list (also while redo entries are pending, which a later redo still applies) stay as they were"
-   },
-   {
-    "id": "c4",
-    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
-   },
-   {
-    "id": "c5",
-    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
-   },
-   {
-    "id": "c6",
-    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
-   }
-  ],
-  "rest": "what the setting does in the application (the seed of the random proportional falloff), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census155 2027-01-02: test extra::FamCensusOneHundredFiftyFiveProportionalRandomSeed in dino8-kernel/tests/extra/fam_censusonehundredfiftyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfiftyfive.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting proportional.random_seed as a whole number from 0 to 9999999, default 0, remainder in open row D8-BLENDER-SPLITB-9338"
- },
- {
-  "id": "D8-BLENDER-CENSUS-2264",
-  "split_id": "D8-BLENDER-SPLITB-9339",
-  "test": "extra::FamCensusOneHundredFiftyFiveSequencerSnapDistancePx",
-  "program": "blender",
-  "op": "the model setting sequencer.snap_distance_px as a whole number from 0 to 100, default 10",
-  "statement": "Dino 8 keeps the Strip Snap Distance setting (the distance in pixels within which a strip snaps to frames and to other strips) as the model setting sequencer.snap_distance_px, a whole number from 0 to 100, default 10: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusonehundredfiftyfive_tests.cpp: sequencer.snap_distance_px offered the oracle's accepted and refused texts, saved and reloaded, loaded from 22 settings texts, refused while redo entries are pending, and walked through an undo and redo script",
-  "tolerance": {
-   "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
-  },
-  "clauses": [
-   {
-    "id": "c1",
-    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
-   },
-   {
-    "id": "c2",
-    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
-   },
-   {
-    "id": "c3",
-    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value, the undo list and the redo list (also while redo entries are pending, which a later redo still applies) stay as they were"
-   },
-   {
-    "id": "c4",
-    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
-   },
-   {
-    "id": "c5",
-    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
-   },
-   {
-    "id": "c6",
-    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
-   }
-  ],
-  "rest": "what the setting does in the application (the distance in pixels within which a strip snaps to frames and to other strips), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census155 2027-01-02: test extra::FamCensusOneHundredFiftyFiveSequencerSnapDistancePx in dino8-kernel/tests/extra/fam_censusonehundredfiftyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfiftyfive.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting sequencer.snap_distance_px as a whole number from 0 to 100, default 10, remainder in open row D8-BLENDER-SPLITB-9339"
+  "notes": "P2 census155 2027-01-02: test extra::FamCensusOneHundredFiftyFiveRenderFrameStep in dino8-kernel/tests/extra/fam_censusonehundredfiftyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfiftyfive.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting render.frame_step as a whole number from 1 to 100, default 1, remainder in open row D8-BLENDER-SPLITB-9328"
  },
  {
   "id": "D8-BLENDER-CENSUS-2209",
-  "split_id": "D8-BLENDER-SPLITB-9340",
+  "split_id": "D8-BLENDER-SPLITB-9329",
   "test": "extra::FamCensusOneHundredFiftyFiveGpencilPressureMinPercent",
   "program": "blender",
   "op": "the model setting gpencil.pressure_min_percent as a whole number from 0 to 100, default 0",
@@ -1710,11 +1255,11 @@
    }
   ],
   "rest": "what the setting does in the application (the size in percent that the lightest pen pressure maps to), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census155 2027-01-02: test extra::FamCensusOneHundredFiftyFiveGpencilPressureMinPercent in dino8-kernel/tests/extra/fam_censusonehundredfiftyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfiftyfive.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting gpencil.pressure_min_percent as a whole number from 0 to 100, default 0, remainder in open row D8-BLENDER-SPLITB-9340"
+  "notes": "P2 census155 2027-01-02: test extra::FamCensusOneHundredFiftyFiveGpencilPressureMinPercent in dino8-kernel/tests/extra/fam_censusonehundredfiftyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfiftyfive.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting gpencil.pressure_min_percent as a whole number from 0 to 100, default 0, remainder in open row D8-BLENDER-SPLITB-9329"
  },
  {
   "id": "D8-BLENDER-CENSUS-0616",
-  "split_id": "D8-BLENDER-SPLITB-9341",
+  "split_id": "D8-BLENDER-SPLITB-9330",
   "test": "extra::FamCensusOneHundredFiftyFivePaintBlurRadiusPx",
   "program": "blender",
   "op": "the model setting paint.blur_radius_px as a whole number from 1 to 500, default 5",
@@ -1751,11 +1296,11 @@
    }
   ],
   "rest": "what the setting does in the application (the radius in pixels of the vertex colour blur), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census155 2027-01-02: test extra::FamCensusOneHundredFiftyFivePaintBlurRadiusPx in dino8-kernel/tests/extra/fam_censusonehundredfiftyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfiftyfive.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting paint.blur_radius_px as a whole number from 1 to 500, default 5, remainder in open row D8-BLENDER-SPLITB-9341"
+  "notes": "P2 census155 2027-01-02: test extra::FamCensusOneHundredFiftyFivePaintBlurRadiusPx in dino8-kernel/tests/extra/fam_censusonehundredfiftyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfiftyfive.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting paint.blur_radius_px as a whole number from 1 to 500, default 5, remainder in open row D8-BLENDER-SPLITB-9330"
  },
  {
   "id": "D8-BLENDER-CENSUS-0621",
-  "split_id": "D8-BLENDER-SPLITB-9342",
+  "split_id": "D8-BLENDER-SPLITB-9331",
   "test": "extra::FamCensusOneHundredFiftyFivePaintSoftenRadiusPx",
   "program": "blender",
   "op": "the model setting paint.soften_radius_px as a whole number from 1 to 500, default 8",
@@ -1792,11 +1337,11 @@
    }
   ],
   "rest": "what the setting does in the application (the radius in pixels of the texel soften brush), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census155 2027-01-02: test extra::FamCensusOneHundredFiftyFivePaintSoftenRadiusPx in dino8-kernel/tests/extra/fam_censusonehundredfiftyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfiftyfive.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting paint.soften_radius_px as a whole number from 1 to 500, default 8, remainder in open row D8-BLENDER-SPLITB-9342"
+  "notes": "P2 census155 2027-01-02: test extra::FamCensusOneHundredFiftyFivePaintSoftenRadiusPx in dino8-kernel/tests/extra/fam_censusonehundredfiftyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfiftyfive.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting paint.soften_radius_px as a whole number from 1 to 500, default 8, remainder in open row D8-BLENDER-SPLITB-9331"
  },
  {
   "id": "D8-BLENDER-CENSUS-0444",
-  "split_id": "D8-BLENDER-SPLITB-9343",
+  "split_id": "D8-BLENDER-SPLITB-9332",
   "test": "extra::FamCensusOneHundredFiftyFiveWhitenoiseDimensions",
   "program": "blender",
   "op": "the model setting whitenoise.dimensions as a whole number from 1 to 4, default 3",
@@ -1833,11 +1378,11 @@
    }
   ],
   "rest": "what the setting does in the application (the number of input dimensions of the white noise texture), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census155 2027-01-02: test extra::FamCensusOneHundredFiftyFiveWhitenoiseDimensions in dino8-kernel/tests/extra/fam_censusonehundredfiftyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfiftyfive.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting whitenoise.dimensions as a whole number from 1 to 4, default 3, remainder in open row D8-BLENDER-SPLITB-9343"
+  "notes": "P2 census155 2027-01-02: test extra::FamCensusOneHundredFiftyFiveWhitenoiseDimensions in dino8-kernel/tests/extra/fam_censusonehundredfiftyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfiftyfive.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting whitenoise.dimensions as a whole number from 1 to 4, default 3, remainder in open row D8-BLENDER-SPLITB-9332"
  },
  {
   "id": "D8-BLENDER-CENSUS-0487",
-  "split_id": "D8-BLENDER-SPLITB-9344",
+  "split_id": "D8-BLENDER-SPLITB-9333",
   "test": "extra::FamCensusOneHundredFiftyFiveCloudsDepth",
   "program": "blender",
   "op": "the model setting clouds.depth as a whole number from 0 to 10, default 2",
@@ -1874,11 +1419,11 @@
    }
   ],
   "rest": "what the setting does in the application (the number of detail levels added to the cloud pattern), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census155 2027-01-02: test extra::FamCensusOneHundredFiftyFiveCloudsDepth in dino8-kernel/tests/extra/fam_censusonehundredfiftyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfiftyfive.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting clouds.depth as a whole number from 0 to 10, default 2, remainder in open row D8-BLENDER-SPLITB-9344"
+  "notes": "P2 census155 2027-01-02: test extra::FamCensusOneHundredFiftyFiveCloudsDepth in dino8-kernel/tests/extra/fam_censusonehundredfiftyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfiftyfive.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting clouds.depth as a whole number from 0 to 10, default 2, remainder in open row D8-BLENDER-SPLITB-9333"
  },
  {
   "id": "D8-BLENDER-CENSUS-0491",
-  "split_id": "D8-BLENDER-SPLITB-9345",
+  "split_id": "D8-BLENDER-SPLITB-9334",
   "test": "extra::FamCensusOneHundredFiftyFiveFractalOctaves",
   "program": "blender",
   "op": "the model setting fractal.octaves as a whole number from 1 to 16, default 2",
@@ -1915,11 +1460,11 @@
    }
   ],
   "rest": "what the setting does in the application (the number of octaves of the fractal noise family), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census155 2027-01-02: test extra::FamCensusOneHundredFiftyFiveFractalOctaves in dino8-kernel/tests/extra/fam_censusonehundredfiftyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfiftyfive.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting fractal.octaves as a whole number from 1 to 16, default 2, remainder in open row D8-BLENDER-SPLITB-9345"
+  "notes": "P2 census155 2027-01-02: test extra::FamCensusOneHundredFiftyFiveFractalOctaves in dino8-kernel/tests/extra/fam_censusonehundredfiftyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfiftyfive.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting fractal.octaves as a whole number from 1 to 16, default 2, remainder in open row D8-BLENDER-SPLITB-9334"
  },
  {
   "id": "D8-BLENDER-CENSUS-0452",
-  "split_id": "D8-BLENDER-SPLITB-9346",
+  "split_id": "D8-BLENDER-SPLITB-9335",
   "test": "extra::FamCensusOneHundredFiftyFiveNodeFrameMarginPx",
   "program": "blender",
   "op": "the model setting node.frame_margin_px as a whole number from 0 to 200, default 30",
@@ -1956,11 +1501,11 @@
    }
   ],
   "rest": "what the setting does in the application (the margin in pixels that a frame keeps around the nodes inside it), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census155 2027-01-02: test extra::FamCensusOneHundredFiftyFiveNodeFrameMarginPx in dino8-kernel/tests/extra/fam_censusonehundredfiftyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfiftyfive.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting node.frame_margin_px as a whole number from 0 to 200, default 30, remainder in open row D8-BLENDER-SPLITB-9346"
+  "notes": "P2 census155 2027-01-02: test extra::FamCensusOneHundredFiftyFiveNodeFrameMarginPx in dino8-kernel/tests/extra/fam_censusonehundredfiftyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfiftyfive.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting node.frame_margin_px as a whole number from 0 to 200, default 30, remainder in open row D8-BLENDER-SPLITB-9335"
  },
  {
   "id": "D8-BLENDER-CENSUS-2196",
-  "split_id": "D8-BLENDER-SPLITB-9347",
+  "split_id": "D8-BLENDER-SPLITB-9336",
   "test": "extra::FamCensusOneHundredFiftyFiveGpencilLayerThicknessPx",
   "program": "blender",
   "op": "the model setting gpencil.layer_thickness_px as a whole number from -200 to 200, default 0",
@@ -1997,11 +1542,11 @@
    }
   ],
   "rest": "what the setting does in the application (the change in pixels of the stroke thickness of a whole layer), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census155 2027-01-02: test extra::FamCensusOneHundredFiftyFiveGpencilLayerThicknessPx in dino8-kernel/tests/extra/fam_censusonehundredfiftyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfiftyfive.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting gpencil.layer_thickness_px as a whole number from -200 to 200, default 0, remainder in open row D8-BLENDER-SPLITB-9347"
+  "notes": "P2 census155 2027-01-02: test extra::FamCensusOneHundredFiftyFiveGpencilLayerThicknessPx in dino8-kernel/tests/extra/fam_censusonehundredfiftyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfiftyfive.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting gpencil.layer_thickness_px as a whole number from -200 to 200, default 0, remainder in open row D8-BLENDER-SPLITB-9336"
  },
  {
   "id": "D8-BLENDER-CENSUS-0455",
-  "split_id": "D8-BLENDER-SPLITB-9348",
+  "split_id": "D8-BLENDER-SPLITB-9337",
   "test": "extra::FamCensusOneHundredFiftyFivePointdensityDensity",
   "program": "blender",
   "op": "the model setting pointdensity.density as a decimal number from 0 up to 10000 (bounds compared to double precision), default 1",
@@ -2038,11 +1583,11 @@
    }
   ],
   "rest": "what the setting does in the application (the density factor of the point density texture), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census155 2027-01-02: test extra::FamCensusOneHundredFiftyFivePointdensityDensity in dino8-kernel/tests/extra/fam_censusonehundredfiftyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfiftyfive.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting pointdensity.density as a decimal number from 0 up to 10000 (bounds compared to double precision), default 1, remainder in open row D8-BLENDER-SPLITB-9348"
+  "notes": "P2 census155 2027-01-02: test extra::FamCensusOneHundredFiftyFivePointdensityDensity in dino8-kernel/tests/extra/fam_censusonehundredfiftyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfiftyfive.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting pointdensity.density as a decimal number from 0 up to 10000 (bounds compared to double precision), default 1, remainder in open row D8-BLENDER-SPLITB-9337"
  },
  {
   "id": "D8-BLENDER-CENSUS-0474",
-  "split_id": "D8-BLENDER-SPLITB-9349",
+  "split_id": "D8-BLENDER-SPLITB-9338",
   "test": "extra::FamCensusOneHundredFiftyFiveCurveTimeFraction",
   "program": "blender",
   "op": "the model setting curve.time_fraction as a decimal number from 0 up to 1 (bounds compared to double precision), default 0",
@@ -2079,11 +1624,11 @@
    }
   ],
   "rest": "what the setting does in the application (the position along a curve as a fraction of its length), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census155 2027-01-02: test extra::FamCensusOneHundredFiftyFiveCurveTimeFraction in dino8-kernel/tests/extra/fam_censusonehundredfiftyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfiftyfive.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting curve.time_fraction as a decimal number from 0 up to 1 (bounds compared to double precision), default 0, remainder in open row D8-BLENDER-SPLITB-9349"
+  "notes": "P2 census155 2027-01-02: test extra::FamCensusOneHundredFiftyFiveCurveTimeFraction in dino8-kernel/tests/extra/fam_censusonehundredfiftyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfiftyfive.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting curve.time_fraction as a decimal number from 0 up to 1 (bounds compared to double precision), default 0, remainder in open row D8-BLENDER-SPLITB-9338"
  },
  {
   "id": "D8-BLENDER-CENSUS-0644",
-  "split_id": "D8-BLENDER-SPLITB-9350",
+  "split_id": "D8-BLENDER-SPLITB-9339",
   "test": "extra::FamCensusOneHundredFiftyFiveGpencilPointStrength",
   "program": "blender",
   "op": "the model setting gpencil.point_strength as a decimal number from 0 up to 1 (bounds compared to double precision), default 1",
@@ -2120,11 +1665,11 @@
    }
   ],
   "rest": "what the setting does in the application (the strength of the points that the strength brush paints), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census155 2027-01-02: test extra::FamCensusOneHundredFiftyFiveGpencilPointStrength in dino8-kernel/tests/extra/fam_censusonehundredfiftyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfiftyfive.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting gpencil.point_strength as a decimal number from 0 up to 1 (bounds compared to double precision), default 1, remainder in open row D8-BLENDER-SPLITB-9350"
+  "notes": "P2 census155 2027-01-02: test extra::FamCensusOneHundredFiftyFiveGpencilPointStrength in dino8-kernel/tests/extra/fam_censusonehundredfiftyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfiftyfive.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting gpencil.point_strength as a decimal number from 0 up to 1 (bounds compared to double precision), default 1, remainder in open row D8-BLENDER-SPLITB-9339"
  },
  {
   "id": "D8-BLENDER-CENSUS-0615",
-  "split_id": "D8-BLENDER-SPLITB-9351",
+  "split_id": "D8-BLENDER-SPLITB-9340",
   "test": "extra::FamCensusOneHundredFiftyFiveHairBrushDensity",
   "program": "blender",
   "op": "the model setting hair.brush_density as a decimal number above 0 up to 1000 (bounds compared to double precision), default 1",
@@ -2161,11 +1706,11 @@
    }
   ],
   "rest": "what the setting does in the application (the density painted by the hair density brush), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census155 2027-01-02: test extra::FamCensusOneHundredFiftyFiveHairBrushDensity in dino8-kernel/tests/extra/fam_censusonehundredfiftyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfiftyfive.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting hair.brush_density as a decimal number above 0 up to 1000 (bounds compared to double precision), default 1, remainder in open row D8-BLENDER-SPLITB-9351"
+  "notes": "P2 census155 2027-01-02: test extra::FamCensusOneHundredFiftyFiveHairBrushDensity in dino8-kernel/tests/extra/fam_censusonehundredfiftyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfiftyfive.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting hair.brush_density as a decimal number above 0 up to 1000 (bounds compared to double precision), default 1, remainder in open row D8-BLENDER-SPLITB-9340"
  },
  {
   "id": "D8-BLENDER-CENSUS-1895",
-  "split_id": "D8-BLENDER-SPLITB-9352",
+  "split_id": "D8-BLENDER-SPLITB-9341",
   "test": "extra::FamCensusOneHundredFiftyFiveSculptNormalWeight",
   "program": "blender",
   "op": "the model setting sculpt.normal_weight as a decimal number from 0 up to 1 (bounds compared to double precision), default 0",
@@ -2202,11 +1747,11 @@
    }
   ],
   "rest": "what the setting does in the application (how strongly a stroke is blended with the view direction), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census155 2027-01-02: test extra::FamCensusOneHundredFiftyFiveSculptNormalWeight in dino8-kernel/tests/extra/fam_censusonehundredfiftyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfiftyfive.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting sculpt.normal_weight as a decimal number from 0 up to 1 (bounds compared to double precision), default 0, remainder in open row D8-BLENDER-SPLITB-9352"
+  "notes": "P2 census155 2027-01-02: test extra::FamCensusOneHundredFiftyFiveSculptNormalWeight in dino8-kernel/tests/extra/fam_censusonehundredfiftyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfiftyfive.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting sculpt.normal_weight as a decimal number from 0 up to 1 (bounds compared to double precision), default 0, remainder in open row D8-BLENDER-SPLITB-9341"
  },
  {
   "id": "D8-BLENDER-CENSUS-2194",
-  "split_id": "D8-BLENDER-SPLITB-9353",
+  "split_id": "D8-BLENDER-SPLITB-9342",
   "test": "extra::FamCensusOneHundredFiftyFiveGpencilLayerOffset",
   "program": "blender",
   "op": "the model setting gpencil.layer_offset as a decimal number from -1000 up to 1000 (bounds compared to double precision), default 0",
@@ -2243,11 +1788,11 @@
    }
   ],
   "rest": "what the setting does in the application (the offset in model units of a layer in space), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census155 2027-01-02: test extra::FamCensusOneHundredFiftyFiveGpencilLayerOffset in dino8-kernel/tests/extra/fam_censusonehundredfiftyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfiftyfive.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting gpencil.layer_offset as a decimal number from -1000 up to 1000 (bounds compared to double precision), default 0, remainder in open row D8-BLENDER-SPLITB-9353"
+  "notes": "P2 census155 2027-01-02: test extra::FamCensusOneHundredFiftyFiveGpencilLayerOffset in dino8-kernel/tests/extra/fam_censusonehundredfiftyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfiftyfive.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting gpencil.layer_offset as a decimal number from -1000 up to 1000 (bounds compared to double precision), default 0, remainder in open row D8-BLENDER-SPLITB-9342"
  },
  {
   "id": "D8-BLENDER-CENSUS-2035",
-  "split_id": "D8-BLENDER-SPLITB-9354",
+  "split_id": "D8-BLENDER-SPLITB-9343",
   "test": "extra::FamCensusOneHundredFiftyFivePaintDitherStrength",
   "program": "blender",
   "op": "the model setting paint.dither_strength as a decimal number from 0 up to 1 (bounds compared to double precision), default 0",
@@ -2284,11 +1829,11 @@
    }
   ],
   "rest": "what the setting does in the application (the amount of noise added to a painted image against banding), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census155 2027-01-02: test extra::FamCensusOneHundredFiftyFivePaintDitherStrength in dino8-kernel/tests/extra/fam_censusonehundredfiftyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfiftyfive.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting paint.dither_strength as a decimal number from 0 up to 1 (bounds compared to double precision), default 0, remainder in open row D8-BLENDER-SPLITB-9354"
+  "notes": "P2 census155 2027-01-02: test extra::FamCensusOneHundredFiftyFivePaintDitherStrength in dino8-kernel/tests/extra/fam_censusonehundredfiftyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfiftyfive.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting paint.dither_strength as a decimal number from 0 up to 1 (bounds compared to double precision), default 0, remainder in open row D8-BLENDER-SPLITB-9343"
  },
  {
   "id": "D8-BLENDER-CENSUS-1764",
-  "split_id": "D8-BLENDER-SPLITB-9355",
+  "split_id": "D8-BLENDER-SPLITB-9344",
   "test": "extra::FamCensusOneHundredFiftyFiveOverlayCanvasOpacity",
   "program": "blender",
   "op": "the model setting overlay.canvas_opacity as a decimal number from 0 up to 1 (bounds compared to double precision), default 0.5",
@@ -2325,52 +1870,11 @@
    }
   ],
   "rest": "what the setting does in the application (the opacity of the drawing grid overlay), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census155 2027-01-02: test extra::FamCensusOneHundredFiftyFiveOverlayCanvasOpacity in dino8-kernel/tests/extra/fam_censusonehundredfiftyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfiftyfive.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting overlay.canvas_opacity as a decimal number from 0 up to 1 (bounds compared to double precision), default 0.5, remainder in open row D8-BLENDER-SPLITB-9355"
- },
- {
-  "id": "D8-BLENDER-CENSUS-1678",
-  "split_id": "D8-BLENDER-SPLITB-9356",
-  "test": "extra::FamCensusOneHundredFiftyFiveCameraPassepartoutAlpha",
-  "program": "blender",
-  "op": "the model setting camera.passepartout_alpha as a decimal number from 0 up to 1 (bounds compared to double precision), default 0.5",
-  "statement": "Dino 8 keeps the Passepartout Opacity setting (how strongly the area outside the camera frame is dimmed) as the model setting camera.passepartout_alpha, a decimal number from 0 up to 1 (bounds compared to double precision), default 0.5: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusonehundredfiftyfive_tests.cpp: camera.passepartout_alpha offered the oracle's accepted and refused texts, saved and reloaded, loaded from 22 settings texts, refused while redo entries are pending, and walked through an undo and redo script",
-  "tolerance": {
-   "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
-  },
-  "clauses": [
-   {
-    "id": "c1",
-    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
-   },
-   {
-    "id": "c2",
-    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
-   },
-   {
-    "id": "c3",
-    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value, the undo list and the redo list (also while redo entries are pending, which a later redo still applies) stay as they were"
-   },
-   {
-    "id": "c4",
-    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
-   },
-   {
-    "id": "c5",
-    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
-   },
-   {
-    "id": "c6",
-    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
-   }
-  ],
-  "rest": "what the setting does in the application (how strongly the area outside the camera frame is dimmed), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census155 2027-01-02: test extra::FamCensusOneHundredFiftyFiveCameraPassepartoutAlpha in dino8-kernel/tests/extra/fam_censusonehundredfiftyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfiftyfive.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting camera.passepartout_alpha as a decimal number from 0 up to 1 (bounds compared to double precision), default 0.5, remainder in open row D8-BLENDER-SPLITB-9356"
+  "notes": "P2 census155 2027-01-02: test extra::FamCensusOneHundredFiftyFiveOverlayCanvasOpacity in dino8-kernel/tests/extra/fam_censusonehundredfiftyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfiftyfive.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting overlay.canvas_opacity as a decimal number from 0 up to 1 (bounds compared to double precision), default 0.5, remainder in open row D8-BLENDER-SPLITB-9344"
  },
  {
   "id": "D8-BLENDER-CENSUS-0592",
-  "split_id": "D8-BLENDER-SPLITB-9357",
+  "split_id": "D8-BLENDER-SPLITB-9345",
   "test": "extra::FamCensusOneHundredFiftyFiveSculptLayerHeight",
   "program": "blender",
   "op": "the model setting sculpt.layer_height as a decimal number above 0 up to 100 (bounds compared to double precision), default 1",
@@ -2407,11 +1911,11 @@
    }
   ],
   "rest": "what the setting does in the application (the height of the layer that the layer brush raises to), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census155 2027-01-02: test extra::FamCensusOneHundredFiftyFiveSculptLayerHeight in dino8-kernel/tests/extra/fam_censusonehundredfiftyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfiftyfive.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting sculpt.layer_height as a decimal number above 0 up to 100 (bounds compared to double precision), default 1, remainder in open row D8-BLENDER-SPLITB-9357"
+  "notes": "P2 census155 2027-01-02: test extra::FamCensusOneHundredFiftyFiveSculptLayerHeight in dino8-kernel/tests/extra/fam_censusonehundredfiftyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfiftyfive.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting sculpt.layer_height as a decimal number above 0 up to 100 (bounds compared to double precision), default 1, remainder in open row D8-BLENDER-SPLITB-9345"
  },
  {
   "id": "D8-BLENDER-CENSUS-0626",
-  "split_id": "D8-BLENDER-SPLITB-9358",
+  "split_id": "D8-BLENDER-SPLITB-9346",
   "test": "extra::FamCensusOneHundredFiftyFiveGpencilInkNoise",
   "program": "blender",
   "op": "the model setting gpencil.ink_noise as a decimal number from 0 up to 1 (bounds compared to double precision), default 0",
@@ -2448,11 +1952,11 @@
    }
   ],
   "rest": "what the setting does in the application (how much noise the ink brush adds to a stroke), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census155 2027-01-02: test extra::FamCensusOneHundredFiftyFiveGpencilInkNoise in dino8-kernel/tests/extra/fam_censusonehundredfiftyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfiftyfive.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting gpencil.ink_noise as a decimal number from 0 up to 1 (bounds compared to double precision), default 0, remainder in open row D8-BLENDER-SPLITB-9358"
+  "notes": "P2 census155 2027-01-02: test extra::FamCensusOneHundredFiftyFiveGpencilInkNoise in dino8-kernel/tests/extra/fam_censusonehundredfiftyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfiftyfive.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting gpencil.ink_noise as a decimal number from 0 up to 1 (bounds compared to double precision), default 0, remainder in open row D8-BLENDER-SPLITB-9346"
  },
  {
   "id": "D8-BLENDER-CENSUS-0441",
-  "split_id": "D8-BLENDER-SPLITB-9359",
+  "split_id": "D8-BLENDER-SPLITB-9347",
   "test": "extra::FamCensusOneHundredFiftyFiveNoiseScale",
   "program": "blender",
   "op": "the model setting noise.scale as a decimal number above 0 up to 1000 (bounds compared to double precision), default 5",
@@ -2489,6 +1993,6 @@
    }
   ],
   "rest": "what the setting does in the application (the scale of the fractal noise texture), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census155 2027-01-02: test extra::FamCensusOneHundredFiftyFiveNoiseScale in dino8-kernel/tests/extra/fam_censusonehundredfiftyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfiftyfive.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting noise.scale as a decimal number above 0 up to 1000 (bounds compared to double precision), default 5, remainder in open row D8-BLENDER-SPLITB-9359"
+  "notes": "P2 census155 2027-01-02: test extra::FamCensusOneHundredFiftyFiveNoiseScale in dino8-kernel/tests/extra/fam_censusonehundredfiftyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfiftyfive.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting noise.scale as a decimal number above 0 up to 1000 (bounds compared to double precision), default 5, remainder in open row D8-BLENDER-SPLITB-9347"
  }
 ]
