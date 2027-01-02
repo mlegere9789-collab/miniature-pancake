@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/honeybee_geometry_settings_censusonehundredfiftyseven.h",
+"line": 65,
+"original": "ms::MkChoice(\"hbee.glare.index\", {\"dgp\", \"dgi\", \"ugr\", \"vcp\", \"cgi\", \"udp\"}, \"dgp\"),",
+"mutated": "ms::MkChoice(\"hbee.glare.index\", {\"dgp\", \"dgi\", \"ugr\", \"vcp\", \"cgi\", \"udp\"}, \"dgi\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/honeybee_geometry_settings_censusonehundredfiftyseven.h",
+"line": 65,
+"original": "ms::MkChoice(\"hbee.glare.index\", {\"dgp\", \"dgi\", \"ugr\", \"vcp\", \"cgi\", \"udp\"}, \"dgp\"),",
+"mutated": "ms::MkChoice(\"hbee.glare.indexx\", {\"dgp\", \"dgi\", \"ugr\", \"vcp\", \"cgi\", \"udp\"}, \"dgp\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/honeybee_geometry_settings_censusonehundredfiftyseven.h",
+"line": 65,
+"original": "ms::MkChoice(\"hbee.glare.index\", {\"dgp\", \"dgi\", \"ugr\", \"vcp\", \"cgi\", \"udp\"}, \"dgp\"),",
+"mutated": "ms::MkChoice(\"hbee.glare.index\", {\"dgpz\", \"dgi\", \"ugr\", \"vcp\", \"cgi\", \"udp\"}, \"dgp\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/honeybee_geometry_settings_censusonehundredfiftyseven.h",
+"line": 65,
+"original": "ms::MkChoice(\"hbee.glare.index\", {\"dgp\", \"dgi\", \"ugr\", \"vcp\", \"cgi\", \"udp\"}, \"dgp\"),",
+"mutated": "ms::MkChoice(\"hbee.glare.index\", {\"dgp\", \"dgi\", \"ugr\", \"vcp\", \"cgi\"}, \"dgp\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/honeybee_geometry_settings_censusonehundredfiftyseven.h",
+"line": 65,
+"original": "ms::MkChoice(\"hbee.glare.index\", {\"dgp\", \"dgi\", \"ugr\", \"vcp\", \"cgi\", \"udp\"}, \"dgp\"),",
+"mutated": "ms::MkChoice(\"hbee.glare.index\", {\"dgp\", \"dgi\", \"ugr\", \"vcp\", \"cgi\", \"udp\", \"zz\"}, \"dgp\"),",
+"status": "killed",
+"round": "word added"
+}
+]

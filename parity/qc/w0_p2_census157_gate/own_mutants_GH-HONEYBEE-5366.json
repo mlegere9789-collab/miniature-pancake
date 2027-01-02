@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/honeybee_geometry_settings_censusonehundredfiftyseven.h",
+"line": 59,
+"original": "ms::MkChoice(\"hbee.intensity.units\", {\"si\", \"ip\"}, \"si\"),",
+"mutated": "ms::MkChoice(\"hbee.intensity.units\", {\"si\", \"ip\"}, \"ip\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/honeybee_geometry_settings_censusonehundredfiftyseven.h",
+"line": 59,
+"original": "ms::MkChoice(\"hbee.intensity.units\", {\"si\", \"ip\"}, \"si\"),",
+"mutated": "ms::MkChoice(\"hbee.intensity.unitsx\", {\"si\", \"ip\"}, \"si\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/honeybee_geometry_settings_censusonehundredfiftyseven.h",
+"line": 59,
+"original": "ms::MkChoice(\"hbee.intensity.units\", {\"si\", \"ip\"}, \"si\"),",
+"mutated": "ms::MkChoice(\"hbee.intensity.units\", {\"siz\", \"ip\"}, \"si\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/honeybee_geometry_settings_censusonehundredfiftyseven.h",
+"line": 59,
+"original": "ms::MkChoice(\"hbee.intensity.units\", {\"si\", \"ip\"}, \"si\"),",
+"mutated": "ms::MkChoice(\"hbee.intensity.units\", {\"si\"}, \"si\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/honeybee_geometry_settings_censusonehundredfiftyseven.h",
+"line": 59,
+"original": "ms::MkChoice(\"hbee.intensity.units\", {\"si\", \"ip\"}, \"si\"),",
+"mutated": "ms::MkChoice(\"hbee.intensity.units\", {\"si\", \"ip\", \"zz\"}, \"si\"),",
+"status": "killed",
+"round": "word added"
+}
+]

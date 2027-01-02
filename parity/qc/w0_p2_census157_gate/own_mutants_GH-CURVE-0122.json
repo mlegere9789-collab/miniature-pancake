@@ -1,0 +1,58 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/honeybee_geometry_settings_censusonehundredfiftyseven.h",
+"line": 75,
+"original": "ms::MkWhole(\"gh.curve.polygon_sides\", 5, 3, 1000),",
+"mutated": "ms::MkWhole(\"gh.curve.polygon_sides\", 6, 3, 1000),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/honeybee_geometry_settings_censusonehundredfiftyseven.h",
+"line": 75,
+"original": "ms::MkWhole(\"gh.curve.polygon_sides\", 5, 3, 1000),",
+"mutated": "ms::MkWhole(\"gh.curve.polygon_sidesx\", 5, 3, 1000),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/honeybee_geometry_settings_censusonehundredfiftyseven.h",
+"line": 75,
+"original": "ms::MkWhole(\"gh.curve.polygon_sides\", 5, 3, 1000),",
+"mutated": "ms::MkWhole(\"gh.curve.polygon_sides\", 5, 4, 1000),",
+"status": "killed",
+"round": "lower bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/honeybee_geometry_settings_censusonehundredfiftyseven.h",
+"line": 75,
+"original": "ms::MkWhole(\"gh.curve.polygon_sides\", 5, 3, 1000),",
+"mutated": "ms::MkWhole(\"gh.curve.polygon_sides\", 5, 2, 1000),",
+"status": "killed",
+"round": "lower bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/honeybee_geometry_settings_censusonehundredfiftyseven.h",
+"line": 75,
+"original": "ms::MkWhole(\"gh.curve.polygon_sides\", 5, 3, 1000),",
+"mutated": "ms::MkWhole(\"gh.curve.polygon_sides\", 5, 3, 1001),",
+"status": "killed",
+"round": "upper bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/honeybee_geometry_settings_censusonehundredfiftyseven.h",
+"line": 75,
+"original": "ms::MkWhole(\"gh.curve.polygon_sides\", 5, 3, 1000),",
+"mutated": "ms::MkWhole(\"gh.curve.polygon_sides\", 5, 3, 999),",
+"status": "killed",
+"round": "upper bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+"line": 217,
+"original": "if (v > lim) { msg = sp.key + \": outside the allowed range\"; return false; }",
+"mutated": "if (false) { msg = sp.key + \": outside the allowed range\"; return false; }",
+"status": "killed",
+"round": "overflow guard neutralised"
+}
+]

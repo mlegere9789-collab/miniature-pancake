@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/honeybee_geometry_settings_censusonehundredfiftyseven.h",
+"line": 48,
+"original": "ms::MkChoice(\"hbee.study.quantity\", {\"illuminance\", \"irradiance\", \"luminance\", \"radiance\"}, \"illuminance\"),",
+"mutated": "ms::MkChoice(\"hbee.study.quantity\", {\"illuminance\", \"irradiance\", \"luminance\", \"radiance\"}, \"irradiance\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/honeybee_geometry_settings_censusonehundredfiftyseven.h",
+"line": 48,
+"original": "ms::MkChoice(\"hbee.study.quantity\", {\"illuminance\", \"irradiance\", \"luminance\", \"radiance\"}, \"illuminance\"),",
+"mutated": "ms::MkChoice(\"hbee.study.quantityx\", {\"illuminance\", \"irradiance\", \"luminance\", \"radiance\"}, \"illuminance\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/honeybee_geometry_settings_censusonehundredfiftyseven.h",
+"line": 48,
+"original": "ms::MkChoice(\"hbee.study.quantity\", {\"illuminance\", \"irradiance\", \"luminance\", \"radiance\"}, \"illuminance\"),",
+"mutated": "ms::MkChoice(\"hbee.study.quantity\", {\"illuminancez\", \"irradiance\", \"luminance\", \"radiance\"}, \"illuminance\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/honeybee_geometry_settings_censusonehundredfiftyseven.h",
+"line": 48,
+"original": "ms::MkChoice(\"hbee.study.quantity\", {\"illuminance\", \"irradiance\", \"luminance\", \"radiance\"}, \"illuminance\"),",
+"mutated": "ms::MkChoice(\"hbee.study.quantity\", {\"illuminance\", \"irradiance\", \"luminance\"}, \"illuminance\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/honeybee_geometry_settings_censusonehundredfiftyseven.h",
+"line": 48,
+"original": "ms::MkChoice(\"hbee.study.quantity\", {\"illuminance\", \"irradiance\", \"luminance\", \"radiance\"}, \"illuminance\"),",
+"mutated": "ms::MkChoice(\"hbee.study.quantity\", {\"illuminance\", \"irradiance\", \"luminance\", \"radiance\", \"zz\"}, \"illuminance\"),",
+"status": "killed",
+"round": "word added"
+}
+]

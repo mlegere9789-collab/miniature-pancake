@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/honeybee_geometry_settings_censusonehundredfiftyseven.h",
+"line": 79,
+"original": "ms::MkSwitch(\"gh.curve.polyarc_closed\", false),",
+"mutated": "ms::MkSwitch(\"gh.curve.polyarc_closed\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/honeybee_geometry_settings_censusonehundredfiftyseven.h",
+"line": 79,
+"original": "ms::MkSwitch(\"gh.curve.polyarc_closed\", false),",
+"mutated": "ms::MkSwitch(\"gh.curve.polyarc_closedx\", false),",
+"status": "killed",
+"round": "key renamed"
+}
+]
