@@ -3535,7 +3535,7 @@
  },
  {
   "id": "D8-REVIT-SPLITB-1023",
-  "split_id": "D8-REVIT-SPLITB-3813",
+  "split_id": "D8-REVIT-SPLITB-4221",
   "test": "extra::FamCensusOneHundredSixtyFiveRebarSplitLengthMm",
   "program": "revit",
   "op": "the model setting rebar.split_length_mm as a whole number from 1000 to 24000, default 12000",
@@ -3569,11 +3569,11 @@
    }
   ],
   "rest": "what the setting does in the application (the length in millimetres at which automatic bar splitting cuts a bar), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census165 2027-01-02: test extra::FamCensusOneHundredSixtyFiveRebarSplitLengthMm in dino8-kernel/tests/extra/fam_censusonehundredsixtyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredsixtyfive.py (oracle: a Python model of the setting kinds, the rule text, the listing format and a journal of changes, resets and undo); clauses d1, d2, d3, d4, d5 all asserted; narrowed to Dino 8's own description, listing and reset of rebar.split_length_mm, remainder in open row D8-REVIT-SPLITB-3813"
+  "notes": "P2 census165 2027-01-02: test extra::FamCensusOneHundredSixtyFiveRebarSplitLengthMm in dino8-kernel/tests/extra/fam_censusonehundredsixtyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredsixtyfive.py (oracle: a Python model of the setting kinds, the rule text, the listing format and a journal of changes, resets and undo); clauses d1, d2, d3, d4, d5 all asserted; narrowed to Dino 8's own description, listing and reset of rebar.split_length_mm, remainder in open row D8-REVIT-SPLITB-4221"
  },
  {
   "id": "D8-REVIT-SPLITB-1038",
-  "split_id": "D8-REVIT-SPLITB-3814",
+  "split_id": "D8-REVIT-SPLITB-4222",
   "test": "extra::FamCensusOneHundredSixtyFiveIfcExtrusionToleranceMm",
   "program": "revit",
   "op": "the model setting ifc.extrusion_tolerance_mm as a decimal number above 0 up to 10 (bounds compared to double precision), default 0.01",
@@ -3607,11 +3607,11 @@
    }
   ],
   "rest": "what the setting does in the application (the largest deviation in millimetres with which a solid may still be exported as an extrusion instead of a boundary representation), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census165 2027-01-02: test extra::FamCensusOneHundredSixtyFiveIfcExtrusionToleranceMm in dino8-kernel/tests/extra/fam_censusonehundredsixtyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredsixtyfive.py (oracle: a Python model of the setting kinds, the rule text, the listing format and a journal of changes, resets and undo); clauses d1, d2, d3, d4, d5 all asserted; narrowed to Dino 8's own description, listing and reset of ifc.extrusion_tolerance_mm, remainder in open row D8-REVIT-SPLITB-3814"
+  "notes": "P2 census165 2027-01-02: test extra::FamCensusOneHundredSixtyFiveIfcExtrusionToleranceMm in dino8-kernel/tests/extra/fam_censusonehundredsixtyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredsixtyfive.py (oracle: a Python model of the setting kinds, the rule text, the listing format and a journal of changes, resets and undo); clauses d1, d2, d3, d4, d5 all asserted; narrowed to Dino 8's own description, listing and reset of ifc.extrusion_tolerance_mm, remainder in open row D8-REVIT-SPLITB-4222"
  },
  {
   "id": "D8-REVIT-SPLITB-1040",
-  "split_id": "D8-REVIT-SPLITB-3815",
+  "split_id": "D8-REVIT-SPLITB-4223",
   "test": "extra::FamCensusOneHundredSixtyFiveThemeToneStep",
   "program": "revit",
   "op": "the model setting theme.tone_step as a whole number from 0 to 10, default 3",
@@ -3645,11 +3645,11 @@
    }
   ],
   "rest": "what the setting does in the application (the step from 0 to 10 of the user setting for the tone of a theme), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census165 2027-01-02: test extra::FamCensusOneHundredSixtyFiveThemeToneStep in dino8-kernel/tests/extra/fam_censusonehundredsixtyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredsixtyfive.py (oracle: a Python model of the setting kinds, the rule text, the listing format and a journal of changes, resets and undo); clauses d1, d2, d3, d4, d5 all asserted; narrowed to Dino 8's own description, listing and reset of theme.tone_step, remainder in open row D8-REVIT-SPLITB-3815"
+  "notes": "P2 census165 2027-01-02: test extra::FamCensusOneHundredSixtyFiveThemeToneStep in dino8-kernel/tests/extra/fam_censusonehundredsixtyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredsixtyfive.py (oracle: a Python model of the setting kinds, the rule text, the listing format and a journal of changes, resets and undo); clauses d1, d2, d3, d4, d5 all asserted; narrowed to Dino 8's own description, listing and reset of theme.tone_step, remainder in open row D8-REVIT-SPLITB-4223"
  },
  {
   "id": "D8-REVIT-SPLITB-1051",
-  "split_id": "D8-REVIT-SPLITB-3816",
+  "split_id": "D8-REVIT-SPLITB-4224",
   "test": "extra::FamCensusOneHundredSixtyFiveExportDialogRemember",
   "program": "revit",
   "op": "the model setting export.dialog_remember as a switch (true, false, 1, 0, on or off in any letter case), default true",
@@ -3683,11 +3683,11 @@
    }
   ],
   "rest": "what the setting does in the application (whether the single export dialog remembers all of its settings per project), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census165 2027-01-02: test extra::FamCensusOneHundredSixtyFiveExportDialogRemember in dino8-kernel/tests/extra/fam_censusonehundredsixtyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredsixtyfive.py (oracle: a Python model of the setting kinds, the rule text, the listing format and a journal of changes, resets and undo); clauses d1, d2, d3, d4, d5 all asserted; narrowed to Dino 8's own description, listing and reset of export.dialog_remember, remainder in open row D8-REVIT-SPLITB-3816"
+  "notes": "P2 census165 2027-01-02: test extra::FamCensusOneHundredSixtyFiveExportDialogRemember in dino8-kernel/tests/extra/fam_censusonehundredsixtyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredsixtyfive.py (oracle: a Python model of the setting kinds, the rule text, the listing format and a journal of changes, resets and undo); clauses d1, d2, d3, d4, d5 all asserted; narrowed to Dino 8's own description, listing and reset of export.dialog_remember, remainder in open row D8-REVIT-SPLITB-4224"
  },
  {
   "id": "D8-REVIT-SPLITB-1055",
-  "split_id": "D8-REVIT-SPLITB-3817",
+  "split_id": "D8-REVIT-SPLITB-4225",
   "test": "extra::FamCensusOneHundredSixtyFiveIconsSet",
   "program": "revit",
   "op": "the model setting icons.set as one of the words line, solid, duotone (any letter case), default line",
@@ -3721,11 +3721,11 @@
    }
   ],
   "rest": "what the setting does in the application (which of the skinnable icon sets the interface draws), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census165 2027-01-02: test extra::FamCensusOneHundredSixtyFiveIconsSet in dino8-kernel/tests/extra/fam_censusonehundredsixtyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredsixtyfive.py (oracle: a Python model of the setting kinds, the rule text, the listing format and a journal of changes, resets and undo); clauses d1, d2, d3, d4, d5 all asserted; narrowed to Dino 8's own description, listing and reset of icons.set, remainder in open row D8-REVIT-SPLITB-3817"
+  "notes": "P2 census165 2027-01-02: test extra::FamCensusOneHundredSixtyFiveIconsSet in dino8-kernel/tests/extra/fam_censusonehundredsixtyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredsixtyfive.py (oracle: a Python model of the setting kinds, the rule text, the listing format and a journal of changes, resets and undo); clauses d1, d2, d3, d4, d5 all asserted; narrowed to Dino 8's own description, listing and reset of icons.set, remainder in open row D8-REVIT-SPLITB-4225"
  },
  {
   "id": "D8-REVIT-SPLITB-1059",
-  "split_id": "D8-REVIT-SPLITB-3818",
+  "split_id": "D8-REVIT-SPLITB-4226",
   "test": "extra::FamCensusOneHundredSixtyFiveFeedbackVoteLimit",
   "program": "revit",
   "op": "the model setting feedback.vote_limit as a whole number from 1 to 1000, default 10",
@@ -3759,11 +3759,11 @@
    }
   ],
   "rest": "what the setting does in the application (the most votes that one user may hold on requests at the same time), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census165 2027-01-02: test extra::FamCensusOneHundredSixtyFiveFeedbackVoteLimit in dino8-kernel/tests/extra/fam_censusonehundredsixtyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredsixtyfive.py (oracle: a Python model of the setting kinds, the rule text, the listing format and a journal of changes, resets and undo); clauses d1, d2, d3, d4, d5 all asserted; narrowed to Dino 8's own description, listing and reset of feedback.vote_limit, remainder in open row D8-REVIT-SPLITB-3818"
+  "notes": "P2 census165 2027-01-02: test extra::FamCensusOneHundredSixtyFiveFeedbackVoteLimit in dino8-kernel/tests/extra/fam_censusonehundredsixtyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredsixtyfive.py (oracle: a Python model of the setting kinds, the rule text, the listing format and a journal of changes, resets and undo); clauses d1, d2, d3, d4, d5 all asserted; narrowed to Dino 8's own description, listing and reset of feedback.vote_limit, remainder in open row D8-REVIT-SPLITB-4226"
  },
  {
   "id": "D8-REVIT-SPLITB-2222",
-  "split_id": "D8-REVIT-SPLITB-3819",
+  "split_id": "D8-REVIT-SPLITB-4227",
   "test": "extra::FamCensusOneHundredSixtyFivePhaseDemolishMode",
   "program": "revit",
   "op": "the model setting phase.demolish_mode as a switch (true, false, 1, 0, on or off in any letter case), default false",
@@ -3797,11 +3797,11 @@
    }
   ],
   "rest": "what the setting does in the application (marks elements as demolished in the current phase), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census165 2027-01-02: test extra::FamCensusOneHundredSixtyFivePhaseDemolishMode in dino8-kernel/tests/extra/fam_censusonehundredsixtyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredsixtyfive.py (oracle: a Python model of the setting kinds, the rule text, the listing format and a journal of changes, resets and undo); clauses d1, d2, d3, d4, d5 all asserted; narrowed to Dino 8's own description, listing and reset of phase.demolish_mode, remainder in open row D8-REVIT-SPLITB-3819"
+  "notes": "P2 census165 2027-01-02: test extra::FamCensusOneHundredSixtyFivePhaseDemolishMode in dino8-kernel/tests/extra/fam_censusonehundredsixtyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredsixtyfive.py (oracle: a Python model of the setting kinds, the rule text, the listing format and a journal of changes, resets and undo); clauses d1, d2, d3, d4, d5 all asserted; narrowed to Dino 8's own description, listing and reset of phase.demolish_mode, remainder in open row D8-REVIT-SPLITB-4227"
  },
  {
   "id": "D8-REVIT-SPLITB-2234",
-  "split_id": "D8-REVIT-SPLITB-3820",
+  "split_id": "D8-REVIT-SPLITB-4228",
   "test": "extra::FamCensusOneHundredSixtyFiveSnapPoints",
   "program": "revit",
   "op": "the model setting snap.points as a switch (true, false, 1, 0, on or off in any letter case), default true",
@@ -3835,11 +3835,11 @@
    }
   ],
   "rest": "what the setting does in the application (snap to points), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census165 2027-01-02: test extra::FamCensusOneHundredSixtyFiveSnapPoints in dino8-kernel/tests/extra/fam_censusonehundredsixtyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredsixtyfive.py (oracle: a Python model of the setting kinds, the rule text, the listing format and a journal of changes, resets and undo); clauses d1, d2, d3, d4, d5 all asserted; narrowed to Dino 8's own description, listing and reset of snap.points, remainder in open row D8-REVIT-SPLITB-3820"
+  "notes": "P2 census165 2027-01-02: test extra::FamCensusOneHundredSixtyFiveSnapPoints in dino8-kernel/tests/extra/fam_censusonehundredsixtyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredsixtyfive.py (oracle: a Python model of the setting kinds, the rule text, the listing format and a journal of changes, resets and undo); clauses d1, d2, d3, d4, d5 all asserted; narrowed to Dino 8's own description, listing and reset of snap.points, remainder in open row D8-REVIT-SPLITB-4228"
  },
  {
   "id": "D8-REVIT-SPLITB-2237",
-  "split_id": "D8-REVIT-SPLITB-3821",
+  "split_id": "D8-REVIT-SPLITB-4229",
   "test": "extra::FamCensusOneHundredSixtyFiveUnitsMassDensity",
   "program": "revit",
   "op": "the model setting units.mass_density as one of the words kg_m3, g_cm3, lb_ft3 (any letter case), default kg_m3",
@@ -3873,11 +3873,11 @@
    }
   ],
   "rest": "what the setting does in the application (the density unit setting), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census165 2027-01-02: test extra::FamCensusOneHundredSixtyFiveUnitsMassDensity in dino8-kernel/tests/extra/fam_censusonehundredsixtyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredsixtyfive.py (oracle: a Python model of the setting kinds, the rule text, the listing format and a journal of changes, resets and undo); clauses d1, d2, d3, d4, d5 all asserted; narrowed to Dino 8's own description, listing and reset of units.mass_density, remainder in open row D8-REVIT-SPLITB-3821"
+  "notes": "P2 census165 2027-01-02: test extra::FamCensusOneHundredSixtyFiveUnitsMassDensity in dino8-kernel/tests/extra/fam_censusonehundredsixtyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredsixtyfive.py (oracle: a Python model of the setting kinds, the rule text, the listing format and a journal of changes, resets and undo); clauses d1, d2, d3, d4, d5 all asserted; narrowed to Dino 8's own description, listing and reset of units.mass_density, remainder in open row D8-REVIT-SPLITB-4229"
  },
  {
   "id": "D8-REVIT-SPLITB-2253",
-  "split_id": "D8-REVIT-SPLITB-3822",
+  "split_id": "D8-REVIT-SPLITB-4230",
   "test": "extra::FamCensusOneHundredSixtyFiveLinepatternSpaceLength",
   "program": "revit",
   "op": "the model setting linepattern.space_length as a decimal number from 0 up to 1000 (bounds compared to double precision), default 1.5",
@@ -3911,11 +3911,11 @@
    }
   ],
   "rest": "what the setting does in the application (the line pattern element drawn as a gap), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census165 2027-01-02: test extra::FamCensusOneHundredSixtyFiveLinepatternSpaceLength in dino8-kernel/tests/extra/fam_censusonehundredsixtyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredsixtyfive.py (oracle: a Python model of the setting kinds, the rule text, the listing format and a journal of changes, resets and undo); clauses d1, d2, d3, d4, d5 all asserted; narrowed to Dino 8's own description, listing and reset of linepattern.space_length, remainder in open row D8-REVIT-SPLITB-3822"
+  "notes": "P2 census165 2027-01-02: test extra::FamCensusOneHundredSixtyFiveLinepatternSpaceLength in dino8-kernel/tests/extra/fam_censusonehundredsixtyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredsixtyfive.py (oracle: a Python model of the setting kinds, the rule text, the listing format and a journal of changes, resets and undo); clauses d1, d2, d3, d4, d5 all asserted; narrowed to Dino 8's own description, listing and reset of linepattern.space_length, remainder in open row D8-REVIT-SPLITB-4230"
  },
  {
   "id": "D8-REVIT-SPLITB-2642",
-  "split_id": "D8-REVIT-SPLITB-3823",
+  "split_id": "D8-REVIT-SPLITB-4231",
   "test": "extra::FamCensusOneHundredSixtyFiveColumnTagContent",
   "program": "revit",
   "op": "the model setting column_tag.content as one of the words mark, type, size (any letter case), default mark",
@@ -3949,11 +3949,11 @@
    }
   ],
   "rest": "what the setting does in the application (tags structural columns), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census165 2027-01-02: test extra::FamCensusOneHundredSixtyFiveColumnTagContent in dino8-kernel/tests/extra/fam_censusonehundredsixtyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredsixtyfive.py (oracle: a Python model of the setting kinds, the rule text, the listing format and a journal of changes, resets and undo); clauses d1, d2, d3, d4, d5 all asserted; narrowed to Dino 8's own description, listing and reset of column_tag.content, remainder in open row D8-REVIT-SPLITB-3823"
+  "notes": "P2 census165 2027-01-02: test extra::FamCensusOneHundredSixtyFiveColumnTagContent in dino8-kernel/tests/extra/fam_censusonehundredsixtyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredsixtyfive.py (oracle: a Python model of the setting kinds, the rule text, the listing format and a journal of changes, resets and undo); clauses d1, d2, d3, d4, d5 all asserted; narrowed to Dino 8's own description, listing and reset of column_tag.content, remainder in open row D8-REVIT-SPLITB-4231"
  },
  {
   "id": "D8-REVIT-SPLITB-2647",
-  "split_id": "D8-REVIT-SPLITB-3824",
+  "split_id": "D8-REVIT-SPLITB-4232",
   "test": "extra::FamCensusOneHundredSixtyFiveAirTerminalTagFlowDecimals",
   "program": "revit",
   "op": "the model setting air_terminal_tag.flow_decimals as a whole number from 0 to 4, default 0",
@@ -3987,11 +3987,11 @@
    }
   ],
   "rest": "what the setting does in the application (tags an air terminal with flow), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census165 2027-01-02: test extra::FamCensusOneHundredSixtyFiveAirTerminalTagFlowDecimals in dino8-kernel/tests/extra/fam_censusonehundredsixtyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredsixtyfive.py (oracle: a Python model of the setting kinds, the rule text, the listing format and a journal of changes, resets and undo); clauses d1, d2, d3, d4, d5 all asserted; narrowed to Dino 8's own description, listing and reset of air_terminal_tag.flow_decimals, remainder in open row D8-REVIT-SPLITB-3824"
+  "notes": "P2 census165 2027-01-02: test extra::FamCensusOneHundredSixtyFiveAirTerminalTagFlowDecimals in dino8-kernel/tests/extra/fam_censusonehundredsixtyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredsixtyfive.py (oracle: a Python model of the setting kinds, the rule text, the listing format and a journal of changes, resets and undo); clauses d1, d2, d3, d4, d5 all asserted; narrowed to Dino 8's own description, listing and reset of air_terminal_tag.flow_decimals, remainder in open row D8-REVIT-SPLITB-4232"
  },
  {
   "id": "D8-REVIT-SPLITB-2652",
-  "split_id": "D8-REVIT-SPLITB-3825",
+  "split_id": "D8-REVIT-SPLITB-4233",
   "test": "extra::FamCensusOneHundredSixtyFivePlumbingFixtureTagContent",
   "program": "revit",
   "op": "the model setting plumbing_fixture_tag.content as one of the words type, mark, system (any letter case), default type",
@@ -4025,11 +4025,11 @@
    }
   ],
   "rest": "what the setting does in the application (tags plumbing fixtures), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census165 2027-01-02: test extra::FamCensusOneHundredSixtyFivePlumbingFixtureTagContent in dino8-kernel/tests/extra/fam_censusonehundredsixtyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredsixtyfive.py (oracle: a Python model of the setting kinds, the rule text, the listing format and a journal of changes, resets and undo); clauses d1, d2, d3, d4, d5 all asserted; narrowed to Dino 8's own description, listing and reset of plumbing_fixture_tag.content, remainder in open row D8-REVIT-SPLITB-3825"
+  "notes": "P2 census165 2027-01-02: test extra::FamCensusOneHundredSixtyFivePlumbingFixtureTagContent in dino8-kernel/tests/extra/fam_censusonehundredsixtyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredsixtyfive.py (oracle: a Python model of the setting kinds, the rule text, the listing format and a journal of changes, resets and undo); clauses d1, d2, d3, d4, d5 all asserted; narrowed to Dino 8's own description, listing and reset of plumbing_fixture_tag.content, remainder in open row D8-REVIT-SPLITB-4233"
  },
  {
   "id": "D8-REVIT-SPLITB-2660",
-  "split_id": "D8-REVIT-SPLITB-3826",
+  "split_id": "D8-REVIT-SPLITB-4234",
   "test": "extra::FamCensusOneHundredSixtyFiveElectricalFixtureTagContent",
   "program": "revit",
   "op": "the model setting electrical_fixture_tag.content as one of the words mark, type, circuit (any letter case), default mark",
@@ -4063,11 +4063,11 @@
    }
   ],
   "rest": "what the setting does in the application (tags electrical fixtures), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census165 2027-01-02: test extra::FamCensusOneHundredSixtyFiveElectricalFixtureTagContent in dino8-kernel/tests/extra/fam_censusonehundredsixtyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredsixtyfive.py (oracle: a Python model of the setting kinds, the rule text, the listing format and a journal of changes, resets and undo); clauses d1, d2, d3, d4, d5 all asserted; narrowed to Dino 8's own description, listing and reset of electrical_fixture_tag.content, remainder in open row D8-REVIT-SPLITB-3826"
+  "notes": "P2 census165 2027-01-02: test extra::FamCensusOneHundredSixtyFiveElectricalFixtureTagContent in dino8-kernel/tests/extra/fam_censusonehundredsixtyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredsixtyfive.py (oracle: a Python model of the setting kinds, the rule text, the listing format and a journal of changes, resets and undo); clauses d1, d2, d3, d4, d5 all asserted; narrowed to Dino 8's own description, listing and reset of electrical_fixture_tag.content, remainder in open row D8-REVIT-SPLITB-4234"
  },
  {
   "id": "D8-REVIT-SPLITB-2670",
-  "split_id": "D8-REVIT-SPLITB-3827",
+  "split_id": "D8-REVIT-SPLITB-4235",
   "test": "extra::FamCensusOneHundredSixtyFiveCalloutTagHeadShape",
   "program": "revit",
   "op": "the model setting callout_tag.head_shape as one of the words circle, rectangle, flag (any letter case), default circle",
@@ -4101,11 +4101,11 @@
    }
   ],
   "rest": "what the setting does in the application (selects the callout head family), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census165 2027-01-02: test extra::FamCensusOneHundredSixtyFiveCalloutTagHeadShape in dino8-kernel/tests/extra/fam_censusonehundredsixtyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredsixtyfive.py (oracle: a Python model of the setting kinds, the rule text, the listing format and a journal of changes, resets and undo); clauses d1, d2, d3, d4, d5 all asserted; narrowed to Dino 8's own description, listing and reset of callout_tag.head_shape, remainder in open row D8-REVIT-SPLITB-3827"
+  "notes": "P2 census165 2027-01-02: test extra::FamCensusOneHundredSixtyFiveCalloutTagHeadShape in dino8-kernel/tests/extra/fam_censusonehundredsixtyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredsixtyfive.py (oracle: a Python model of the setting kinds, the rule text, the listing format and a journal of changes, resets and undo); clauses d1, d2, d3, d4, d5 all asserted; narrowed to Dino 8's own description, listing and reset of callout_tag.head_shape, remainder in open row D8-REVIT-SPLITB-4235"
  },
  {
   "id": "D8-REVIT-SPLITB-2686",
-  "split_id": "D8-REVIT-SPLITB-3828",
+  "split_id": "D8-REVIT-SPLITB-4236",
   "test": "extra::FamCensusOneHundredSixtyFiveScheduleFieldCalculation",
   "program": "revit",
   "op": "the model setting schedule_field.calculation as one of the words standard, totals, minimum, maximum, average (any letter case), default standard",
@@ -4139,11 +4139,11 @@
    }
   ],
   "rest": "what the setting does in the application (field of a schedule), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census165 2027-01-02: test extra::FamCensusOneHundredSixtyFiveScheduleFieldCalculation in dino8-kernel/tests/extra/fam_censusonehundredsixtyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredsixtyfive.py (oracle: a Python model of the setting kinds, the rule text, the listing format and a journal of changes, resets and undo); clauses d1, d2, d3, d4, d5 all asserted; narrowed to Dino 8's own description, listing and reset of schedule_field.calculation, remainder in open row D8-REVIT-SPLITB-3828"
+  "notes": "P2 census165 2027-01-02: test extra::FamCensusOneHundredSixtyFiveScheduleFieldCalculation in dino8-kernel/tests/extra/fam_censusonehundredsixtyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredsixtyfive.py (oracle: a Python model of the setting kinds, the rule text, the listing format and a journal of changes, resets and undo); clauses d1, d2, d3, d4, d5 all asserted; narrowed to Dino 8's own description, listing and reset of schedule_field.calculation, remainder in open row D8-REVIT-SPLITB-4236"
  },
  {
   "id": "D8-REVIT-SPLITB-3018",
-  "split_id": "D8-REVIT-SPLITB-3829",
+  "split_id": "D8-REVIT-SPLITB-4237",
   "test": "extra::FamCensusOneHundredSixtyFiveLinkPathType",
   "program": "revit",
   "op": "the model setting link.path_type as one of the words relative, absolute (any letter case), default relative",
@@ -4177,11 +4177,11 @@
    }
   ],
   "rest": "what the setting does in the application (stores the full path for the link), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census165 2027-01-02: test extra::FamCensusOneHundredSixtyFiveLinkPathType in dino8-kernel/tests/extra/fam_censusonehundredsixtyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredsixtyfive.py (oracle: a Python model of the setting kinds, the rule text, the listing format and a journal of changes, resets and undo); clauses d1, d2, d3, d4, d5 all asserted; narrowed to Dino 8's own description, listing and reset of link.path_type, remainder in open row D8-REVIT-SPLITB-3829"
+  "notes": "P2 census165 2027-01-02: test extra::FamCensusOneHundredSixtyFiveLinkPathType in dino8-kernel/tests/extra/fam_censusonehundredsixtyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredsixtyfive.py (oracle: a Python model of the setting kinds, the rule text, the listing format and a journal of changes, resets and undo); clauses d1, d2, d3, d4, d5 all asserted; narrowed to Dino 8's own description, listing and reset of link.path_type, remainder in open row D8-REVIT-SPLITB-4237"
  },
  {
   "id": "D8-REVIT-SPLITB-3026",
-  "split_id": "D8-REVIT-SPLITB-3830",
+  "split_id": "D8-REVIT-SPLITB-4238",
   "test": "extra::FamCensusOneHundredSixtyFiveRenderBackground",
   "program": "revit",
   "op": "the model setting render.background as one of the words sky, colour, image (any letter case), default sky",
@@ -4215,11 +4215,11 @@
    }
   ],
   "rest": "what the setting does in the application (sky, colour or image option for render), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census165 2027-01-02: test extra::FamCensusOneHundredSixtyFiveRenderBackground in dino8-kernel/tests/extra/fam_censusonehundredsixtyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredsixtyfive.py (oracle: a Python model of the setting kinds, the rule text, the listing format and a journal of changes, resets and undo); clauses d1, d2, d3, d4, d5 all asserted; narrowed to Dino 8's own description, listing and reset of render.background, remainder in open row D8-REVIT-SPLITB-3830"
+  "notes": "P2 census165 2027-01-02: test extra::FamCensusOneHundredSixtyFiveRenderBackground in dino8-kernel/tests/extra/fam_censusonehundredsixtyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredsixtyfive.py (oracle: a Python model of the setting kinds, the rule text, the listing format and a journal of changes, resets and undo); clauses d1, d2, d3, d4, d5 all asserted; narrowed to Dino 8's own description, listing and reset of render.background, remainder in open row D8-REVIT-SPLITB-4238"
  },
  {
   "id": "D8-REVIT-SPLITB-3032",
-  "split_id": "D8-REVIT-SPLITB-3831",
+  "split_id": "D8-REVIT-SPLITB-4239",
   "test": "extra::FamCensusOneHundredSixtyFiveRenderDpi",
   "program": "revit",
   "op": "the model setting render.dpi as a whole number from 72 to 1200, default 150",
@@ -4253,11 +4253,11 @@
    }
   ],
   "rest": "what the setting does in the application (resolution and dpi of render), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census165 2027-01-02: test extra::FamCensusOneHundredSixtyFiveRenderDpi in dino8-kernel/tests/extra/fam_censusonehundredsixtyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredsixtyfive.py (oracle: a Python model of the setting kinds, the rule text, the listing format and a journal of changes, resets and undo); clauses d1, d2, d3, d4, d5 all asserted; narrowed to Dino 8's own description, listing and reset of render.dpi, remainder in open row D8-REVIT-SPLITB-3831"
+  "notes": "P2 census165 2027-01-02: test extra::FamCensusOneHundredSixtyFiveRenderDpi in dino8-kernel/tests/extra/fam_censusonehundredsixtyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredsixtyfive.py (oracle: a Python model of the setting kinds, the rule text, the listing format and a journal of changes, resets and undo); clauses d1, d2, d3, d4, d5 all asserted; narrowed to Dino 8's own description, listing and reset of render.dpi, remainder in open row D8-REVIT-SPLITB-4239"
  },
  {
   "id": "D8-REVIT-SPLITB-3039",
-  "split_id": "D8-REVIT-SPLITB-3832",
+  "split_id": "D8-REVIT-SPLITB-4240",
   "test": "extra::FamCensusOneHundredSixtyFiveViewScopeBoxVisible",
   "program": "revit",
   "op": "the model setting view.scope_box_visible as a switch (true, false, 1, 0, on or off in any letter case), default false",
@@ -4291,11 +4291,11 @@
    }
   ],
   "rest": "what the setting does in the application (scope box visibility per view), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census165 2027-01-02: test extra::FamCensusOneHundredSixtyFiveViewScopeBoxVisible in dino8-kernel/tests/extra/fam_censusonehundredsixtyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredsixtyfive.py (oracle: a Python model of the setting kinds, the rule text, the listing format and a journal of changes, resets and undo); clauses d1, d2, d3, d4, d5 all asserted; narrowed to Dino 8's own description, listing and reset of view.scope_box_visible, remainder in open row D8-REVIT-SPLITB-3832"
+  "notes": "P2 census165 2027-01-02: test extra::FamCensusOneHundredSixtyFiveViewScopeBoxVisible in dino8-kernel/tests/extra/fam_censusonehundredsixtyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredsixtyfive.py (oracle: a Python model of the setting kinds, the rule text, the listing format and a journal of changes, resets and undo); clauses d1, d2, d3, d4, d5 all asserted; narrowed to Dino 8's own description, listing and reset of view.scope_box_visible, remainder in open row D8-REVIT-SPLITB-4240"
  },
  {
   "id": "D8-REVIT-SPLITB-3051",
-  "split_id": "D8-REVIT-SPLITB-3833",
+  "split_id": "D8-REVIT-SPLITB-4241",
   "test": "extra::FamCensusOneHundredSixtyFiveMoveConstrain",
   "program": "revit",
   "op": "the model setting move.constrain as a switch (true, false, 1, 0, on or off in any letter case), default false",
@@ -4329,11 +4329,11 @@
    }
   ],
   "rest": "what the setting does in the application (option that restricts movement orthogonally), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census165 2027-01-02: test extra::FamCensusOneHundredSixtyFiveMoveConstrain in dino8-kernel/tests/extra/fam_censusonehundredsixtyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredsixtyfive.py (oracle: a Python model of the setting kinds, the rule text, the listing format and a journal of changes, resets and undo); clauses d1, d2, d3, d4, d5 all asserted; narrowed to Dino 8's own description, listing and reset of move.constrain, remainder in open row D8-REVIT-SPLITB-3833"
+  "notes": "P2 census165 2027-01-02: test extra::FamCensusOneHundredSixtyFiveMoveConstrain in dino8-kernel/tests/extra/fam_censusonehundredsixtyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredsixtyfive.py (oracle: a Python model of the setting kinds, the rule text, the listing format and a journal of changes, resets and undo); clauses d1, d2, d3, d4, d5 all asserted; narrowed to Dino 8's own description, listing and reset of move.constrain, remainder in open row D8-REVIT-SPLITB-4241"
  },
  {
   "id": "D8-REVIT-SPLITB-3147",
-  "split_id": "D8-REVIT-SPLITB-3834",
+  "split_id": "D8-REVIT-SPLITB-4242",
   "test": "extra::FamCensusOneHundredSixtyFiveModifyConstrain",
   "program": "revit",
   "op": "the model setting modify.constrain as a switch (true, false, 1, 0, on or off in any letter case), default false",
@@ -4367,11 +4367,11 @@
    }
   ],
   "rest": "what the setting does in the application (option restricting move or copy directions), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census165 2027-01-02: test extra::FamCensusOneHundredSixtyFiveModifyConstrain in dino8-kernel/tests/extra/fam_censusonehundredsixtyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredsixtyfive.py (oracle: a Python model of the setting kinds, the rule text, the listing format and a journal of changes, resets and undo); clauses d1, d2, d3, d4, d5 all asserted; narrowed to Dino 8's own description, listing and reset of modify.constrain, remainder in open row D8-REVIT-SPLITB-3834"
+  "notes": "P2 census165 2027-01-02: test extra::FamCensusOneHundredSixtyFiveModifyConstrain in dino8-kernel/tests/extra/fam_censusonehundredsixtyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredsixtyfive.py (oracle: a Python model of the setting kinds, the rule text, the listing format and a journal of changes, resets and undo); clauses d1, d2, d3, d4, d5 all asserted; narrowed to Dino 8's own description, listing and reset of modify.constrain, remainder in open row D8-REVIT-SPLITB-4242"
  },
  {
   "id": "D8-REVIT-SPLITB-3612",
-  "split_id": "D8-REVIT-SPLITB-3835",
+  "split_id": "D8-REVIT-SPLITB-4243",
   "test": "extra::FamCensusOneHundredSixtyFiveToposolidSubdivisionOffsetM",
   "program": "revit",
   "op": "the model setting toposolid_subdivision.offset_m as a decimal number from -1000 up to 1000 (bounds compared to double precision), default 0",
@@ -4405,11 +4405,11 @@
    }
   ],
   "rest": "what the setting does in the application (a raise or lowering offset of a sub-division), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census165 2027-01-02: test extra::FamCensusOneHundredSixtyFiveToposolidSubdivisionOffsetM in dino8-kernel/tests/extra/fam_censusonehundredsixtyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredsixtyfive.py (oracle: a Python model of the setting kinds, the rule text, the listing format and a journal of changes, resets and undo); clauses d1, d2, d3, d4, d5 all asserted; narrowed to Dino 8's own description, listing and reset of toposolid_subdivision.offset_m, remainder in open row D8-REVIT-SPLITB-3835"
+  "notes": "P2 census165 2027-01-02: test extra::FamCensusOneHundredSixtyFiveToposolidSubdivisionOffsetM in dino8-kernel/tests/extra/fam_censusonehundredsixtyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredsixtyfive.py (oracle: a Python model of the setting kinds, the rule text, the listing format and a journal of changes, resets and undo); clauses d1, d2, d3, d4, d5 all asserted; narrowed to Dino 8's own description, listing and reset of toposolid_subdivision.offset_m, remainder in open row D8-REVIT-SPLITB-4243"
  },
  {
   "id": "D8-REVIT-SPLITB-3622",
-  "split_id": "D8-REVIT-SPLITB-3836",
+  "split_id": "D8-REVIT-SPLITB-4244",
   "test": "extra::FamCensusOneHundredSixtyFiveWallJoinAutoMode",
   "program": "revit",
   "op": "the model setting wall_join.auto_mode as one of the words off, join, join_lock (any letter case), default join",
@@ -4443,11 +4443,11 @@
    }
   ],
   "rest": "what the setting does in the application (whether a new wall is auto-joined, joined and locked, or left alone), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census165 2027-01-02: test extra::FamCensusOneHundredSixtyFiveWallJoinAutoMode in dino8-kernel/tests/extra/fam_censusonehundredsixtyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredsixtyfive.py (oracle: a Python model of the setting kinds, the rule text, the listing format and a journal of changes, resets and undo); clauses d1, d2, d3, d4, d5 all asserted; narrowed to Dino 8's own description, listing and reset of wall_join.auto_mode, remainder in open row D8-REVIT-SPLITB-3836"
+  "notes": "P2 census165 2027-01-02: test extra::FamCensusOneHundredSixtyFiveWallJoinAutoMode in dino8-kernel/tests/extra/fam_censusonehundredsixtyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredsixtyfive.py (oracle: a Python model of the setting kinds, the rule text, the listing format and a journal of changes, resets and undo); clauses d1, d2, d3, d4, d5 all asserted; narrowed to Dino 8's own description, listing and reset of wall_join.auto_mode, remainder in open row D8-REVIT-SPLITB-4244"
  },
  {
   "id": "D8-REVIT-SPLITB-3628",
-  "split_id": "D8-REVIT-SPLITB-3837",
+  "split_id": "D8-REVIT-SPLITB-4245",
   "test": "extra::FamCensusOneHundredSixtyFiveLineFamilyChain",
   "program": "revit",
   "op": "the model setting line_family.chain as a switch (true, false, 1, 0, on or off in any letter case), default false",
@@ -4481,11 +4481,11 @@
    }
   ],
   "rest": "what the setting does in the application (chaining of connected segments of a line-based family), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census165 2027-01-02: test extra::FamCensusOneHundredSixtyFiveLineFamilyChain in dino8-kernel/tests/extra/fam_censusonehundredsixtyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredsixtyfive.py (oracle: a Python model of the setting kinds, the rule text, the listing format and a journal of changes, resets and undo); clauses d1, d2, d3, d4, d5 all asserted; narrowed to Dino 8's own description, listing and reset of line_family.chain, remainder in open row D8-REVIT-SPLITB-3837"
+  "notes": "P2 census165 2027-01-02: test extra::FamCensusOneHundredSixtyFiveLineFamilyChain in dino8-kernel/tests/extra/fam_censusonehundredsixtyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredsixtyfive.py (oracle: a Python model of the setting kinds, the rule text, the listing format and a journal of changes, resets and undo); clauses d1, d2, d3, d4, d5 all asserted; narrowed to Dino 8's own description, listing and reset of line_family.chain, remainder in open row D8-REVIT-SPLITB-4245"
  },
  {
   "id": "D8-REVIT-SPLITB-3632",
-  "split_id": "D8-REVIT-SPLITB-3838",
+  "split_id": "D8-REVIT-SPLITB-4246",
   "test": "extra::FamCensusOneHundredSixtyFiveLevelElevationM",
   "program": "revit",
   "op": "the model setting level.elevation_m as a decimal number from -10000 up to 10000 (bounds compared to double precision), default 0",
@@ -4519,11 +4519,11 @@
    }
   ],
   "rest": "what the setting does in the application (the elevation of a placed level), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census165 2027-01-02: test extra::FamCensusOneHundredSixtyFiveLevelElevationM in dino8-kernel/tests/extra/fam_censusonehundredsixtyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredsixtyfive.py (oracle: a Python model of the setting kinds, the rule text, the listing format and a journal of changes, resets and undo); clauses d1, d2, d3, d4, d5 all asserted; narrowed to Dino 8's own description, listing and reset of level.elevation_m, remainder in open row D8-REVIT-SPLITB-3838"
+  "notes": "P2 census165 2027-01-02: test extra::FamCensusOneHundredSixtyFiveLevelElevationM in dino8-kernel/tests/extra/fam_censusonehundredsixtyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredsixtyfive.py (oracle: a Python model of the setting kinds, the rule text, the listing format and a journal of changes, resets and undo); clauses d1, d2, d3, d4, d5 all asserted; narrowed to Dino 8's own description, listing and reset of level.elevation_m, remainder in open row D8-REVIT-SPLITB-4246"
  },
  {
   "id": "D8-REVIT-SPLITB-3655",
-  "split_id": "D8-REVIT-SPLITB-3839",
+  "split_id": "D8-REVIT-SPLITB-4247",
   "test": "extra::FamCensusOneHundredSixtyFiveScaleToolFactor",
   "program": "revit",
   "op": "the model setting scale_tool.factor as a decimal number above 0 up to 1000 (bounds compared to double precision), default 1",
@@ -4557,11 +4557,11 @@
    }
   ],
   "rest": "what the setting does in the application (a numeric scale of selected elements), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census165 2027-01-02: test extra::FamCensusOneHundredSixtyFiveScaleToolFactor in dino8-kernel/tests/extra/fam_censusonehundredsixtyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredsixtyfive.py (oracle: a Python model of the setting kinds, the rule text, the listing format and a journal of changes, resets and undo); clauses d1, d2, d3, d4, d5 all asserted; narrowed to Dino 8's own description, listing and reset of scale_tool.factor, remainder in open row D8-REVIT-SPLITB-3839"
+  "notes": "P2 census165 2027-01-02: test extra::FamCensusOneHundredSixtyFiveScaleToolFactor in dino8-kernel/tests/extra/fam_censusonehundredsixtyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredsixtyfive.py (oracle: a Python model of the setting kinds, the rule text, the listing format and a journal of changes, resets and undo); clauses d1, d2, d3, d4, d5 all asserted; narrowed to Dino 8's own description, listing and reset of scale_tool.factor, remainder in open row D8-REVIT-SPLITB-4247"
  },
  {
   "id": "D8-REVIT-SPLITB-3659",
-  "split_id": "D8-REVIT-SPLITB-3840",
+  "split_id": "D8-REVIT-SPLITB-4248",
   "test": "extra::FamCensusOneHundredSixtyFiveDetachWorksets",
   "program": "revit",
   "op": "the model setting detach.worksets as one of the words preserve, discard (any letter case), default preserve",
@@ -4595,11 +4595,11 @@
    }
   ],
   "rest": "what the setting does in the application (whether worksets are preserved or discarded on detach), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census165 2027-01-02: test extra::FamCensusOneHundredSixtyFiveDetachWorksets in dino8-kernel/tests/extra/fam_censusonehundredsixtyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredsixtyfive.py (oracle: a Python model of the setting kinds, the rule text, the listing format and a journal of changes, resets and undo); clauses d1, d2, d3, d4, d5 all asserted; narrowed to Dino 8's own description, listing and reset of detach.worksets, remainder in open row D8-REVIT-SPLITB-3840"
+  "notes": "P2 census165 2027-01-02: test extra::FamCensusOneHundredSixtyFiveDetachWorksets in dino8-kernel/tests/extra/fam_censusonehundredsixtyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredsixtyfive.py (oracle: a Python model of the setting kinds, the rule text, the listing format and a journal of changes, resets and undo); clauses d1, d2, d3, d4, d5 all asserted; narrowed to Dino 8's own description, listing and reset of detach.worksets, remainder in open row D8-REVIT-SPLITB-4248"
  },
  {
   "id": "D8-REVIT-SPLITB-3668",
-  "split_id": "D8-REVIT-SPLITB-3841",
+  "split_id": "D8-REVIT-SPLITB-4249",
   "test": "extra::FamCensusOneHundredSixtyFiveViewShowHiddenLines",
   "program": "revit",
   "op": "the model setting view.show_hidden_lines as a switch (true, false, 1, 0, on or off in any letter case), default false",
@@ -4633,11 +4633,11 @@
    }
   ],
   "rest": "what the setting does in the application (showing or removing hidden lines in 2D representations), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census165 2027-01-02: test extra::FamCensusOneHundredSixtyFiveViewShowHiddenLines in dino8-kernel/tests/extra/fam_censusonehundredsixtyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredsixtyfive.py (oracle: a Python model of the setting kinds, the rule text, the listing format and a journal of changes, resets and undo); clauses d1, d2, d3, d4, d5 all asserted; narrowed to Dino 8's own description, listing and reset of view.show_hidden_lines, remainder in open row D8-REVIT-SPLITB-3841"
+  "notes": "P2 census165 2027-01-02: test extra::FamCensusOneHundredSixtyFiveViewShowHiddenLines in dino8-kernel/tests/extra/fam_censusonehundredsixtyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredsixtyfive.py (oracle: a Python model of the setting kinds, the rule text, the listing format and a journal of changes, resets and undo); clauses d1, d2, d3, d4, d5 all asserted; narrowed to Dino 8's own description, listing and reset of view.show_hidden_lines, remainder in open row D8-REVIT-SPLITB-4249"
  },
  {
   "id": "D8-REVIT-SPLITB-4044",
-  "split_id": "D8-REVIT-SPLITB-3842",
+  "split_id": "D8-REVIT-SPLITB-4250",
   "test": "extra::FamCensusOneHundredSixtyFiveLoadcomboState",
   "program": "revit",
   "op": "the model setting loadcombo.state as one of the words strength, serviceability (any letter case), default strength",
@@ -4671,11 +4671,11 @@
    }
   ],
   "rest": "what the setting does in the application (strength or serviceability state of a combination), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census165 2027-01-02: test extra::FamCensusOneHundredSixtyFiveLoadcomboState in dino8-kernel/tests/extra/fam_censusonehundredsixtyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredsixtyfive.py (oracle: a Python model of the setting kinds, the rule text, the listing format and a journal of changes, resets and undo); clauses d1, d2, d3, d4, d5 all asserted; narrowed to Dino 8's own description, listing and reset of loadcombo.state, remainder in open row D8-REVIT-SPLITB-3842"
+  "notes": "P2 census165 2027-01-02: test extra::FamCensusOneHundredSixtyFiveLoadcomboState in dino8-kernel/tests/extra/fam_censusonehundredsixtyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredsixtyfive.py (oracle: a Python model of the setting kinds, the rule text, the listing format and a journal of changes, resets and undo); clauses d1, d2, d3, d4, d5 all asserted; narrowed to Dino 8's own description, listing and reset of loadcombo.state, remainder in open row D8-REVIT-SPLITB-4250"
  },
  {
   "id": "D8-REVIT-SPLITB-4050",
-  "split_id": "D8-REVIT-SPLITB-3843",
+  "split_id": "D8-REVIT-SPLITB-4251",
   "test": "extra::FamCensusOneHundredSixtyFiveAnalyticalSurfaceMeshSizeMm",
   "program": "revit",
   "op": "the model setting analytical.surface_mesh_size_mm as a whole number from 10 to 10000, default 500",
@@ -4709,11 +4709,11 @@
    }
   ],
   "rest": "what the setting does in the application (analytical surface representing slabs or walls), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census165 2027-01-02: test extra::FamCensusOneHundredSixtyFiveAnalyticalSurfaceMeshSizeMm in dino8-kernel/tests/extra/fam_censusonehundredsixtyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredsixtyfive.py (oracle: a Python model of the setting kinds, the rule text, the listing format and a journal of changes, resets and undo); clauses d1, d2, d3, d4, d5 all asserted; narrowed to Dino 8's own description, listing and reset of analytical.surface_mesh_size_mm, remainder in open row D8-REVIT-SPLITB-3843"
+  "notes": "P2 census165 2027-01-02: test extra::FamCensusOneHundredSixtyFiveAnalyticalSurfaceMeshSizeMm in dino8-kernel/tests/extra/fam_censusonehundredsixtyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredsixtyfive.py (oracle: a Python model of the setting kinds, the rule text, the listing format and a journal of changes, resets and undo); clauses d1, d2, d3, d4, d5 all asserted; narrowed to Dino 8's own description, listing and reset of analytical.surface_mesh_size_mm, remainder in open row D8-REVIT-SPLITB-4251"
  },
  {
   "id": "D8-REVIT-SPLITB-4061",
-  "split_id": "D8-REVIT-SPLITB-3844",
+  "split_id": "D8-REVIT-SPLITB-4252",
   "test": "extra::FamCensusOneHundredSixtyFiveConnectorType",
   "program": "revit",
   "op": "the model setting connector.type as one of the words end, curve, tap, fixed_point, logical (any letter case), default end",
@@ -4747,11 +4747,11 @@
    }
   ],
   "rest": "what the setting does in the application (enum of connector types), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census165 2027-01-02: test extra::FamCensusOneHundredSixtyFiveConnectorType in dino8-kernel/tests/extra/fam_censusonehundredsixtyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredsixtyfive.py (oracle: a Python model of the setting kinds, the rule text, the listing format and a journal of changes, resets and undo); clauses d1, d2, d3, d4, d5 all asserted; narrowed to Dino 8's own description, listing and reset of connector.type, remainder in open row D8-REVIT-SPLITB-3844"
+  "notes": "P2 census165 2027-01-02: test extra::FamCensusOneHundredSixtyFiveConnectorType in dino8-kernel/tests/extra/fam_censusonehundredsixtyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredsixtyfive.py (oracle: a Python model of the setting kinds, the rule text, the listing format and a journal of changes, resets and undo); clauses d1, d2, d3, d4, d5 all asserted; narrowed to Dino 8's own description, listing and reset of connector.type, remainder in open row D8-REVIT-SPLITB-4252"
  },
  {
   "id": "D8-REVIT-SPLITB-4066",
-  "split_id": "D8-REVIT-SPLITB-3845",
+  "split_id": "D8-REVIT-SPLITB-4253",
   "test": "extra::FamCensusOneHundredSixtyFiveAnalysisdisplayVectorScale",
   "program": "revit",
   "op": "the model setting analysisdisplay.vector_scale as a decimal number above 0 up to 100 (bounds compared to double precision), default 1",
@@ -4785,11 +4785,11 @@
    }
   ],
   "rest": "what the setting does in the application (settings for vector display), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census165 2027-01-02: test extra::FamCensusOneHundredSixtyFiveAnalysisdisplayVectorScale in dino8-kernel/tests/extra/fam_censusonehundredsixtyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredsixtyfive.py (oracle: a Python model of the setting kinds, the rule text, the listing format and a journal of changes, resets and undo); clauses d1, d2, d3, d4, d5 all asserted; narrowed to Dino 8's own description, listing and reset of analysisdisplay.vector_scale, remainder in open row D8-REVIT-SPLITB-3845"
+  "notes": "P2 census165 2027-01-02: test extra::FamCensusOneHundredSixtyFiveAnalysisdisplayVectorScale in dino8-kernel/tests/extra/fam_censusonehundredsixtyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredsixtyfive.py (oracle: a Python model of the setting kinds, the rule text, the listing format and a journal of changes, resets and undo); clauses d1, d2, d3, d4, d5 all asserted; narrowed to Dino 8's own description, listing and reset of analysisdisplay.vector_scale, remainder in open row D8-REVIT-SPLITB-4253"
  },
  {
   "id": "D8-REVIT-SPLITB-4083",
-  "split_id": "D8-REVIT-SPLITB-3846",
+  "split_id": "D8-REVIT-SPLITB-4254",
   "test": "extra::FamCensusOneHundredSixtyFiveDuctRoundMaxDiameterMm",
   "program": "revit",
   "op": "the model setting duct.round_max_diameter_mm as a whole number from 50 to 5000, default 1500",
@@ -4823,11 +4823,11 @@
    }
   ],
   "rest": "what the setting does in the application (duct system type family for round section ducts), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census165 2027-01-02: test extra::FamCensusOneHundredSixtyFiveDuctRoundMaxDiameterMm in dino8-kernel/tests/extra/fam_censusonehundredsixtyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredsixtyfive.py (oracle: a Python model of the setting kinds, the rule text, the listing format and a journal of changes, resets and undo); clauses d1, d2, d3, d4, d5 all asserted; narrowed to Dino 8's own description, listing and reset of duct.round_max_diameter_mm, remainder in open row D8-REVIT-SPLITB-3846"
+  "notes": "P2 census165 2027-01-02: test extra::FamCensusOneHundredSixtyFiveDuctRoundMaxDiameterMm in dino8-kernel/tests/extra/fam_censusonehundredsixtyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredsixtyfive.py (oracle: a Python model of the setting kinds, the rule text, the listing format and a journal of changes, resets and undo); clauses d1, d2, d3, d4, d5 all asserted; narrowed to Dino 8's own description, listing and reset of duct.round_max_diameter_mm, remainder in open row D8-REVIT-SPLITB-4254"
  },
  {
   "id": "D8-REVIT-SPLITB-4090",
-  "split_id": "D8-REVIT-SPLITB-3847",
+  "split_id": "D8-REVIT-SPLITB-4255",
   "test": "extra::FamCensusOneHundredSixtyFiveCabletrayTypeShape",
   "program": "revit",
   "op": "the model setting cabletray.type_shape as one of the words ladder, channel, solid, wire_mesh (any letter case), default ladder",
@@ -4861,11 +4861,11 @@
    }
   ],
   "rest": "what the setting does in the application (cable tray type), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census165 2027-01-02: test extra::FamCensusOneHundredSixtyFiveCabletrayTypeShape in dino8-kernel/tests/extra/fam_censusonehundredsixtyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredsixtyfive.py (oracle: a Python model of the setting kinds, the rule text, the listing format and a journal of changes, resets and undo); clauses d1, d2, d3, d4, d5 all asserted; narrowed to Dino 8's own description, listing and reset of cabletray.type_shape, remainder in open row D8-REVIT-SPLITB-3847"
+  "notes": "P2 census165 2027-01-02: test extra::FamCensusOneHundredSixtyFiveCabletrayTypeShape in dino8-kernel/tests/extra/fam_censusonehundredsixtyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredsixtyfive.py (oracle: a Python model of the setting kinds, the rule text, the listing format and a journal of changes, resets and undo); clauses d1, d2, d3, d4, d5 all asserted; narrowed to Dino 8's own description, listing and reset of cabletray.type_shape, remainder in open row D8-REVIT-SPLITB-4255"
  },
  {
   "id": "D8-REVIT-SPLITB-4094",
-  "split_id": "D8-REVIT-SPLITB-3848",
+  "split_id": "D8-REVIT-SPLITB-4256",
   "test": "extra::FamCensusOneHundredSixtyFiveSpaceAreaPerPersonM2",
   "program": "revit",
   "op": "the model setting space.area_per_person_m2 as a decimal number from 0.5 up to 100 (bounds compared to double precision), default 10",
@@ -4899,11 +4899,11 @@
    }
   ],
   "rest": "what the setting does in the application (places an MEP space for loads analysis), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census165 2027-01-02: test extra::FamCensusOneHundredSixtyFiveSpaceAreaPerPersonM2 in dino8-kernel/tests/extra/fam_censusonehundredsixtyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredsixtyfive.py (oracle: a Python model of the setting kinds, the rule text, the listing format and a journal of changes, resets and undo); clauses d1, d2, d3, d4, d5 all asserted; narrowed to Dino 8's own description, listing and reset of space.area_per_person_m2, remainder in open row D8-REVIT-SPLITB-3848"
+  "notes": "P2 census165 2027-01-02: test extra::FamCensusOneHundredSixtyFiveSpaceAreaPerPersonM2 in dino8-kernel/tests/extra/fam_censusonehundredsixtyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredsixtyfive.py (oracle: a Python model of the setting kinds, the rule text, the listing format and a journal of changes, resets and undo); clauses d1, d2, d3, d4, d5 all asserted; narrowed to Dino 8's own description, listing and reset of space.area_per_person_m2, remainder in open row D8-REVIT-SPLITB-4256"
  },
  {
   "id": "D8-REVIT-SPLITB-4098",
-  "split_id": "D8-REVIT-SPLITB-3849",
+  "split_id": "D8-REVIT-SPLITB-4257",
   "test": "extra::FamCensusOneHundredSixtyFiveMepDisconnectsVisible",
   "program": "revit",
   "op": "the model setting mep.disconnects_visible as a switch (true, false, 1, 0, on or off in any letter case), default false",
@@ -4937,11 +4937,11 @@
    }
   ],
   "rest": "what the setting does in the application (highlights unconnected connectors in MEP systems), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census165 2027-01-02: test extra::FamCensusOneHundredSixtyFiveMepDisconnectsVisible in dino8-kernel/tests/extra/fam_censusonehundredsixtyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredsixtyfive.py (oracle: a Python model of the setting kinds, the rule text, the listing format and a journal of changes, resets and undo); clauses d1, d2, d3, d4, d5 all asserted; narrowed to Dino 8's own description, listing and reset of mep.disconnects_visible, remainder in open row D8-REVIT-SPLITB-3849"
+  "notes": "P2 census165 2027-01-02: test extra::FamCensusOneHundredSixtyFiveMepDisconnectsVisible in dino8-kernel/tests/extra/fam_censusonehundredsixtyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredsixtyfive.py (oracle: a Python model of the setting kinds, the rule text, the listing format and a journal of changes, resets and undo); clauses d1, d2, d3, d4, d5 all asserted; narrowed to Dino 8's own description, listing and reset of mep.disconnects_visible, remainder in open row D8-REVIT-SPLITB-4257"
  },
  {
   "id": "D8-REVIT-SPLITB-4115",
-  "split_id": "D8-REVIT-SPLITB-3850",
+  "split_id": "D8-REVIT-SPLITB-4258",
   "test": "extra::FamCensusOneHundredSixtyFiveScheduleSortOrder",
   "program": "revit",
   "op": "the model setting schedule.sort_order as one of the words ascending, descending (any letter case), default ascending",
@@ -4975,11 +4975,11 @@
    }
   ],
   "rest": "what the setting does in the application (tab for ordering and grouping rows), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census165 2027-01-02: test extra::FamCensusOneHundredSixtyFiveScheduleSortOrder in dino8-kernel/tests/extra/fam_censusonehundredsixtyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredsixtyfive.py (oracle: a Python model of the setting kinds, the rule text, the listing format and a journal of changes, resets and undo); clauses d1, d2, d3, d4, d5 all asserted; narrowed to Dino 8's own description, listing and reset of schedule.sort_order, remainder in open row D8-REVIT-SPLITB-3850"
+  "notes": "P2 census165 2027-01-02: test extra::FamCensusOneHundredSixtyFiveScheduleSortOrder in dino8-kernel/tests/extra/fam_censusonehundredsixtyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredsixtyfive.py (oracle: a Python model of the setting kinds, the rule text, the listing format and a journal of changes, resets and undo); clauses d1, d2, d3, d4, d5 all asserted; narrowed to Dino 8's own description, listing and reset of schedule.sort_order, remainder in open row D8-REVIT-SPLITB-4258"
  },
  {
   "id": "D8-REVIT-SPLITB-4126",
-  "split_id": "D8-REVIT-SPLITB-3851",
+  "split_id": "D8-REVIT-SPLITB-4259",
   "test": "extra::FamCensusOneHundredSixtyFiveParamVisible",
   "program": "revit",
   "op": "the model setting param.visible as a switch (true, false, 1, 0, on or off in any letter case), default true",
@@ -5013,11 +5013,11 @@
    }
   ],
   "rest": "what the setting does in the application (parameter that drives the visibility of geometry), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census165 2027-01-02: test extra::FamCensusOneHundredSixtyFiveParamVisible in dino8-kernel/tests/extra/fam_censusonehundredsixtyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredsixtyfive.py (oracle: a Python model of the setting kinds, the rule text, the listing format and a journal of changes, resets and undo); clauses d1, d2, d3, d4, d5 all asserted; narrowed to Dino 8's own description, listing and reset of param.visible, remainder in open row D8-REVIT-SPLITB-3851"
+  "notes": "P2 census165 2027-01-02: test extra::FamCensusOneHundredSixtyFiveParamVisible in dino8-kernel/tests/extra/fam_censusonehundredsixtyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredsixtyfive.py (oracle: a Python model of the setting kinds, the rule text, the listing format and a journal of changes, resets and undo); clauses d1, d2, d3, d4, d5 all asserted; narrowed to Dino 8's own description, listing and reset of param.visible, remainder in open row D8-REVIT-SPLITB-4259"
  },
  {
   "id": "D8-REVIT-SPLITB-4761",
-  "split_id": "D8-REVIT-SPLITB-3852",
+  "split_id": "D8-REVIT-SPLITB-4260",
   "test": "extra::FamCensusOneHundredSixtyFiveDesignOptionVisibility",
   "program": "revit",
   "op": "the model setting design_option.visibility as one of the words automatic, primary, custom (any letter case), default automatic",
@@ -5051,11 +5051,11 @@
    }
   ],
   "rest": "what the setting does in the application (which design option a view shows), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census165 2027-01-02: test extra::FamCensusOneHundredSixtyFiveDesignOptionVisibility in dino8-kernel/tests/extra/fam_censusonehundredsixtyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredsixtyfive.py (oracle: a Python model of the setting kinds, the rule text, the listing format and a journal of changes, resets and undo); clauses d1, d2, d3, d4, d5 all asserted; narrowed to Dino 8's own description, listing and reset of design_option.visibility, remainder in open row D8-REVIT-SPLITB-3852"
+  "notes": "P2 census165 2027-01-02: test extra::FamCensusOneHundredSixtyFiveDesignOptionVisibility in dino8-kernel/tests/extra/fam_censusonehundredsixtyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredsixtyfive.py (oracle: a Python model of the setting kinds, the rule text, the listing format and a journal of changes, resets and undo); clauses d1, d2, d3, d4, d5 all asserted; narrowed to Dino 8's own description, listing and reset of design_option.visibility, remainder in open row D8-REVIT-SPLITB-4260"
  },
  {
   "id": "D8-REVIT-SPLITB-5678",
-  "split_id": "D8-REVIT-SPLITB-3853",
+  "split_id": "D8-REVIT-SPLITB-4261",
   "test": "extra::FamCensusOneHundredSixtyFiveWallTypeVerticalStructureTool",
   "program": "revit",
   "op": "the model setting wall_type.vertical_structure_tool as one of the words sweeps, reveals, split_region, merge_regions, assign_layers (any letter case), default sweeps",
@@ -5089,11 +5089,11 @@
    }
   ],
   "rest": "what the setting does in the application (which edit tool the wall type structure editor has chosen), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census165 2027-01-02: test extra::FamCensusOneHundredSixtyFiveWallTypeVerticalStructureTool in dino8-kernel/tests/extra/fam_censusonehundredsixtyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredsixtyfive.py (oracle: a Python model of the setting kinds, the rule text, the listing format and a journal of changes, resets and undo); clauses d1, d2, d3, d4, d5 all asserted; narrowed to Dino 8's own description, listing and reset of wall_type.vertical_structure_tool, remainder in open row D8-REVIT-SPLITB-3853"
+  "notes": "P2 census165 2027-01-02: test extra::FamCensusOneHundredSixtyFiveWallTypeVerticalStructureTool in dino8-kernel/tests/extra/fam_censusonehundredsixtyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredsixtyfive.py (oracle: a Python model of the setting kinds, the rule text, the listing format and a journal of changes, resets and undo); clauses d1, d2, d3, d4, d5 all asserted; narrowed to Dino 8's own description, listing and reset of wall_type.vertical_structure_tool, remainder in open row D8-REVIT-SPLITB-4261"
  },
  {
   "id": "D8-REVIT-SPLITB-5960",
-  "split_id": "D8-REVIT-SPLITB-3854",
+  "split_id": "D8-REVIT-SPLITB-4262",
   "test": "extra::FamCensusOneHundredSixtyFiveFramingStartCutbackMm",
   "program": "revit",
   "op": "the model setting framing.start_cutback_mm as a decimal number from 0 up to 10000 (bounds compared to double precision), default 0",
@@ -5127,11 +5127,11 @@
    }
   ],
   "rest": "what the setting does in the application (distance trimming a framing member at its start), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census165 2027-01-02: test extra::FamCensusOneHundredSixtyFiveFramingStartCutbackMm in dino8-kernel/tests/extra/fam_censusonehundredsixtyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredsixtyfive.py (oracle: a Python model of the setting kinds, the rule text, the listing format and a journal of changes, resets and undo); clauses d1, d2, d3, d4, d5 all asserted; narrowed to Dino 8's own description, listing and reset of framing.start_cutback_mm, remainder in open row D8-REVIT-SPLITB-3854"
+  "notes": "P2 census165 2027-01-02: test extra::FamCensusOneHundredSixtyFiveFramingStartCutbackMm in dino8-kernel/tests/extra/fam_censusonehundredsixtyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredsixtyfive.py (oracle: a Python model of the setting kinds, the rule text, the listing format and a journal of changes, resets and undo); clauses d1, d2, d3, d4, d5 all asserted; narrowed to Dino 8's own description, listing and reset of framing.start_cutback_mm, remainder in open row D8-REVIT-SPLITB-4262"
  },
  {
   "id": "D8-REVIT-SPLITB-6345",
-  "split_id": "D8-REVIT-SPLITB-3855",
+  "split_id": "D8-REVIT-SPLITB-4263",
   "test": "extra::FamCensusOneHundredSixtyFiveSiteLatitude",
   "program": "revit",
   "op": "the sun and site setting site.latitude as a decimal number from -90 up to 90 (bounds compared to double precision), default 0",
@@ -5165,11 +5165,11 @@
    }
   ],
   "rest": "what the setting does in the application (the latitude of the project in degrees), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census165 2027-01-02: test extra::FamCensusOneHundredSixtyFiveSiteLatitude in dino8-kernel/tests/extra/fam_censusonehundredsixtyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredsixtyfive.py (oracle: a Python model of the setting kinds, the rule text, the listing format and a journal of changes, resets and undo); clauses d1, d2, d3, d4, d5 all asserted; narrowed to Dino 8's own description, listing and reset of site.latitude, remainder in open row D8-REVIT-SPLITB-3855"
+  "notes": "P2 census165 2027-01-02: test extra::FamCensusOneHundredSixtyFiveSiteLatitude in dino8-kernel/tests/extra/fam_censusonehundredsixtyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredsixtyfive.py (oracle: a Python model of the setting kinds, the rule text, the listing format and a journal of changes, resets and undo); clauses d1, d2, d3, d4, d5 all asserted; narrowed to Dino 8's own description, listing and reset of site.latitude, remainder in open row D8-REVIT-SPLITB-4263"
  },
  {
   "id": "D8-REVIT-SPLITB-6459",
-  "split_id": "D8-REVIT-SPLITB-3856",
+  "split_id": "D8-REVIT-SPLITB-4264",
   "test": "extra::FamCensusOneHundredSixtyFiveRepeatingDetailFixedNumber",
   "program": "revit",
   "op": "the model setting repeating_detail.fixed_number as a whole number from 1 to 1000, default 5",
@@ -5203,11 +5203,11 @@
    }
   ],
   "rest": "what the setting does in the application (a repeated detail laid out as a fixed count of copies), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census165 2027-01-02: test extra::FamCensusOneHundredSixtyFiveRepeatingDetailFixedNumber in dino8-kernel/tests/extra/fam_censusonehundredsixtyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredsixtyfive.py (oracle: a Python model of the setting kinds, the rule text, the listing format and a journal of changes, resets and undo); clauses d1, d2, d3, d4, d5 all asserted; narrowed to Dino 8's own description, listing and reset of repeating_detail.fixed_number, remainder in open row D8-REVIT-SPLITB-3856"
+  "notes": "P2 census165 2027-01-02: test extra::FamCensusOneHundredSixtyFiveRepeatingDetailFixedNumber in dino8-kernel/tests/extra/fam_censusonehundredsixtyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredsixtyfive.py (oracle: a Python model of the setting kinds, the rule text, the listing format and a journal of changes, resets and undo); clauses d1, d2, d3, d4, d5 all asserted; narrowed to Dino 8's own description, listing and reset of repeating_detail.fixed_number, remainder in open row D8-REVIT-SPLITB-4264"
  },
  {
   "id": "D8-REVIT-SPLITB-6552",
-  "split_id": "D8-REVIT-SPLITB-3857",
+  "split_id": "D8-REVIT-SPLITB-4265",
   "test": "extra::FamCensusOneHundredSixtyFiveExportDwfQuality",
   "program": "revit",
   "op": "the model setting export.dwf_quality as one of the words draft, standard, high (any letter case), default standard",
@@ -5241,11 +5241,11 @@
    }
   ],
   "rest": "what the setting does in the application (export views as a design web file), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census165 2027-01-02: test extra::FamCensusOneHundredSixtyFiveExportDwfQuality in dino8-kernel/tests/extra/fam_censusonehundredsixtyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredsixtyfive.py (oracle: a Python model of the setting kinds, the rule text, the listing format and a journal of changes, resets and undo); clauses d1, d2, d3, d4, d5 all asserted; narrowed to Dino 8's own description, listing and reset of export.dwf_quality, remainder in open row D8-REVIT-SPLITB-3857"
+  "notes": "P2 census165 2027-01-02: test extra::FamCensusOneHundredSixtyFiveExportDwfQuality in dino8-kernel/tests/extra/fam_censusonehundredsixtyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredsixtyfive.py (oracle: a Python model of the setting kinds, the rule text, the listing format and a journal of changes, resets and undo); clauses d1, d2, d3, d4, d5 all asserted; narrowed to Dino 8's own description, listing and reset of export.dwf_quality, remainder in open row D8-REVIT-SPLITB-4265"
  },
  {
   "id": "D8-REVIT-SPLITB-7240",
-  "split_id": "D8-REVIT-SPLITB-3858",
+  "split_id": "D8-REVIT-SPLITB-4266",
   "test": "extra::FamCensusOneHundredSixtyFiveRevisionIssued",
   "program": "revit",
   "op": "the model setting revision.issued as a switch (true, false, 1, 0, on or off in any letter case), default false",
@@ -5279,11 +5279,11 @@
    }
   ],
   "rest": "what the setting does in the application (marks a revision as issued and locks its clouds), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census165 2027-01-02: test extra::FamCensusOneHundredSixtyFiveRevisionIssued in dino8-kernel/tests/extra/fam_censusonehundredsixtyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredsixtyfive.py (oracle: a Python model of the setting kinds, the rule text, the listing format and a journal of changes, resets and undo); clauses d1, d2, d3, d4, d5 all asserted; narrowed to Dino 8's own description, listing and reset of revision.issued, remainder in open row D8-REVIT-SPLITB-3858"
+  "notes": "P2 census165 2027-01-02: test extra::FamCensusOneHundredSixtyFiveRevisionIssued in dino8-kernel/tests/extra/fam_censusonehundredsixtyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredsixtyfive.py (oracle: a Python model of the setting kinds, the rule text, the listing format and a journal of changes, resets and undo); clauses d1, d2, d3, d4, d5 all asserted; narrowed to Dino 8's own description, listing and reset of revision.issued, remainder in open row D8-REVIT-SPLITB-4266"
  },
  {
   "id": "D8-REVIT-SPLITB-7250",
-  "split_id": "D8-REVIT-SPLITB-3859",
+  "split_id": "D8-REVIT-SPLITB-4267",
   "test": "extra::FamCensusOneHundredSixtyFiveTextnoteAlign",
   "program": "revit",
   "op": "the model setting textnote.align as one of the words left, centre, right (any letter case), default left",
@@ -5317,11 +5317,11 @@
    }
   ],
   "rest": "what the setting does in the application (left, centre and right alignment), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census165 2027-01-02: test extra::FamCensusOneHundredSixtyFiveTextnoteAlign in dino8-kernel/tests/extra/fam_censusonehundredsixtyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredsixtyfive.py (oracle: a Python model of the setting kinds, the rule text, the listing format and a journal of changes, resets and undo); clauses d1, d2, d3, d4, d5 all asserted; narrowed to Dino 8's own description, listing and reset of textnote.align, remainder in open row D8-REVIT-SPLITB-3859"
+  "notes": "P2 census165 2027-01-02: test extra::FamCensusOneHundredSixtyFiveTextnoteAlign in dino8-kernel/tests/extra/fam_censusonehundredsixtyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredsixtyfive.py (oracle: a Python model of the setting kinds, the rule text, the listing format and a journal of changes, resets and undo); clauses d1, d2, d3, d4, d5 all asserted; narrowed to Dino 8's own description, listing and reset of textnote.align, remainder in open row D8-REVIT-SPLITB-4267"
  },
  {
   "id": "D8-REVIT-SPLITB-7253",
-  "split_id": "D8-REVIT-SPLITB-3860",
+  "split_id": "D8-REVIT-SPLITB-4268",
   "test": "extra::FamCensusOneHundredSixtyFiveTextnoteSizeMm",
   "program": "revit",
   "op": "the model setting textnote.size_mm as a decimal number above 0 up to 1000 (bounds compared to double precision), default 2.5",
@@ -5355,11 +5355,11 @@
    }
   ],
   "rest": "what the setting does in the application (the height of text), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census165 2027-01-02: test extra::FamCensusOneHundredSixtyFiveTextnoteSizeMm in dino8-kernel/tests/extra/fam_censusonehundredsixtyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredsixtyfive.py (oracle: a Python model of the setting kinds, the rule text, the listing format and a journal of changes, resets and undo); clauses d1, d2, d3, d4, d5 all asserted; narrowed to Dino 8's own description, listing and reset of textnote.size_mm, remainder in open row D8-REVIT-SPLITB-3860"
+  "notes": "P2 census165 2027-01-02: test extra::FamCensusOneHundredSixtyFiveTextnoteSizeMm in dino8-kernel/tests/extra/fam_censusonehundredsixtyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredsixtyfive.py (oracle: a Python model of the setting kinds, the rule text, the listing format and a journal of changes, resets and undo); clauses d1, d2, d3, d4, d5 all asserted; narrowed to Dino 8's own description, listing and reset of textnote.size_mm, remainder in open row D8-REVIT-SPLITB-4268"
  },
  {
   "id": "D8-REVIT-SPLITB-7281",
-  "split_id": "D8-REVIT-SPLITB-3861",
+  "split_id": "D8-REVIT-SPLITB-4269",
   "test": "extra::FamCensusOneHundredSixtyFiveParamShared",
   "program": "revit",
   "op": "the model setting param.shared as a switch (true, false, 1, 0, on or off in any letter case), default false",
@@ -5393,11 +5393,11 @@
    }
   ],
   "rest": "what the setting does in the application (a parameter shared among projects and families), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census165 2027-01-02: test extra::FamCensusOneHundredSixtyFiveParamShared in dino8-kernel/tests/extra/fam_censusonehundredsixtyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredsixtyfive.py (oracle: a Python model of the setting kinds, the rule text, the listing format and a journal of changes, resets and undo); clauses d1, d2, d3, d4, d5 all asserted; narrowed to Dino 8's own description, listing and reset of param.shared, remainder in open row D8-REVIT-SPLITB-3861"
+  "notes": "P2 census165 2027-01-02: test extra::FamCensusOneHundredSixtyFiveParamShared in dino8-kernel/tests/extra/fam_censusonehundredsixtyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredsixtyfive.py (oracle: a Python model of the setting kinds, the rule text, the listing format and a journal of changes, resets and undo); clauses d1, d2, d3, d4, d5 all asserted; narrowed to Dino 8's own description, listing and reset of param.shared, remainder in open row D8-REVIT-SPLITB-4269"
  },
  {
   "id": "D8-REVIT-SPLITB-7285",
-  "split_id": "D8-REVIT-SPLITB-3862",
+  "split_id": "D8-REVIT-SPLITB-4270",
   "test": "extra::FamCensusOneHundredSixtyFiveExportPdfPaper",
   "program": "revit",
   "op": "the model setting export.pdf_paper as one of the words a4, a3, letter, tabloid (any letter case), default a4",
@@ -5431,11 +5431,11 @@
    }
   ],
   "rest": "what the setting does in the application (the settings for PDF export), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census165 2027-01-02: test extra::FamCensusOneHundredSixtyFiveExportPdfPaper in dino8-kernel/tests/extra/fam_censusonehundredsixtyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredsixtyfive.py (oracle: a Python model of the setting kinds, the rule text, the listing format and a journal of changes, resets and undo); clauses d1, d2, d3, d4, d5 all asserted; narrowed to Dino 8's own description, listing and reset of export.pdf_paper, remainder in open row D8-REVIT-SPLITB-3862"
+  "notes": "P2 census165 2027-01-02: test extra::FamCensusOneHundredSixtyFiveExportPdfPaper in dino8-kernel/tests/extra/fam_censusonehundredsixtyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredsixtyfive.py (oracle: a Python model of the setting kinds, the rule text, the listing format and a journal of changes, resets and undo); clauses d1, d2, d3, d4, d5 all asserted; narrowed to Dino 8's own description, listing and reset of export.pdf_paper, remainder in open row D8-REVIT-SPLITB-4270"
  },
  {
   "id": "D8-REVIT-SPLITB-7490",
-  "split_id": "D8-REVIT-SPLITB-3863",
+  "split_id": "D8-REVIT-SPLITB-4271",
   "test": "extra::FamCensusOneHundredSixtyFiveRibbonToggleOn",
   "program": "revit",
   "op": "the model setting ribbon.toggle_on as a switch (true, false, 1, 0, on or off in any letter case), default false",
@@ -5469,11 +5469,11 @@
    }
   ],
   "rest": "what the setting does in the application (whether a ribbon toggle button is switched on), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census165 2027-01-02: test extra::FamCensusOneHundredSixtyFiveRibbonToggleOn in dino8-kernel/tests/extra/fam_censusonehundredsixtyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredsixtyfive.py (oracle: a Python model of the setting kinds, the rule text, the listing format and a journal of changes, resets and undo); clauses d1, d2, d3, d4, d5 all asserted; narrowed to Dino 8's own description, listing and reset of ribbon.toggle_on, remainder in open row D8-REVIT-SPLITB-3863"
+  "notes": "P2 census165 2027-01-02: test extra::FamCensusOneHundredSixtyFiveRibbonToggleOn in dino8-kernel/tests/extra/fam_censusonehundredsixtyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredsixtyfive.py (oracle: a Python model of the setting kinds, the rule text, the listing format and a journal of changes, resets and undo); clauses d1, d2, d3, d4, d5 all asserted; narrowed to Dino 8's own description, listing and reset of ribbon.toggle_on, remainder in open row D8-REVIT-SPLITB-4271"
  },
  {
   "id": "D8-REVIT-SPLITB-7495",
-  "split_id": "D8-REVIT-SPLITB-3864",
+  "split_id": "D8-REVIT-SPLITB-4272",
   "test": "extra::FamCensusOneHundredSixtyFiveLinkCadType",
   "program": "revit",
   "op": "the model setting link.cad_type as one of the words dwg, dxf, dgn (any letter case), default dwg",
@@ -5507,11 +5507,11 @@
    }
   ],
   "rest": "what the setting does in the application (the file type of a linked CAD drawing), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census165 2027-01-02: test extra::FamCensusOneHundredSixtyFiveLinkCadType in dino8-kernel/tests/extra/fam_censusonehundredsixtyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredsixtyfive.py (oracle: a Python model of the setting kinds, the rule text, the listing format and a journal of changes, resets and undo); clauses d1, d2, d3, d4, d5 all asserted; narrowed to Dino 8's own description, listing and reset of link.cad_type, remainder in open row D8-REVIT-SPLITB-3864"
+  "notes": "P2 census165 2027-01-02: test extra::FamCensusOneHundredSixtyFiveLinkCadType in dino8-kernel/tests/extra/fam_censusonehundredsixtyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredsixtyfive.py (oracle: a Python model of the setting kinds, the rule text, the listing format and a journal of changes, resets and undo); clauses d1, d2, d3, d4, d5 all asserted; narrowed to Dino 8's own description, listing and reset of link.cad_type, remainder in open row D8-REVIT-SPLITB-4272"
  },
  {
   "id": "D8-REVIT-SPLITB-7499",
-  "split_id": "D8-REVIT-SPLITB-3865",
+  "split_id": "D8-REVIT-SPLITB-4273",
   "test": "extra::FamCensusOneHundredSixtyFiveLineworkModelScaleRows",
   "program": "revit",
   "op": "the model setting linework.model_scale_rows as a whole number from 1 to 64, default 8",
@@ -5545,11 +5545,11 @@
    }
   ],
   "rest": "what the setting does in the application (the number of scale rows of the table of model line widths), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census165 2027-01-02: test extra::FamCensusOneHundredSixtyFiveLineworkModelScaleRows in dino8-kernel/tests/extra/fam_censusonehundredsixtyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredsixtyfive.py (oracle: a Python model of the setting kinds, the rule text, the listing format and a journal of changes, resets and undo); clauses d1, d2, d3, d4, d5 all asserted; narrowed to Dino 8's own description, listing and reset of linework.model_scale_rows, remainder in open row D8-REVIT-SPLITB-3865"
+  "notes": "P2 census165 2027-01-02: test extra::FamCensusOneHundredSixtyFiveLineworkModelScaleRows in dino8-kernel/tests/extra/fam_censusonehundredsixtyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredsixtyfive.py (oracle: a Python model of the setting kinds, the rule text, the listing format and a journal of changes, resets and undo); clauses d1, d2, d3, d4, d5 all asserted; narrowed to Dino 8's own description, listing and reset of linework.model_scale_rows, remainder in open row D8-REVIT-SPLITB-4273"
  },
  {
   "id": "D8-REVIT-SPLITB-8235",
-  "split_id": "D8-REVIT-SPLITB-3866",
+  "split_id": "D8-REVIT-SPLITB-4274",
   "test": "extra::FamCensusOneHundredSixtyFiveRebarBarStyle",
   "program": "revit",
   "op": "the model setting rebar.bar_style as one of the words standard, stirrup_tie (any letter case), default standard",
@@ -5583,11 +5583,11 @@
    }
   ],
   "rest": "what the setting does in the application (bar style that is a regular bar), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census165 2027-01-02: test extra::FamCensusOneHundredSixtyFiveRebarBarStyle in dino8-kernel/tests/extra/fam_censusonehundredsixtyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredsixtyfive.py (oracle: a Python model of the setting kinds, the rule text, the listing format and a journal of changes, resets and undo); clauses d1, d2, d3, d4, d5 all asserted; narrowed to Dino 8's own description, listing and reset of rebar.bar_style, remainder in open row D8-REVIT-SPLITB-3866"
+  "notes": "P2 census165 2027-01-02: test extra::FamCensusOneHundredSixtyFiveRebarBarStyle in dino8-kernel/tests/extra/fam_censusonehundredsixtyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredsixtyfive.py (oracle: a Python model of the setting kinds, the rule text, the listing format and a journal of changes, resets and undo); clauses d1, d2, d3, d4, d5 all asserted; narrowed to Dino 8's own description, listing and reset of rebar.bar_style, remainder in open row D8-REVIT-SPLITB-4274"
  },
  {
   "id": "D8-REVIT-SPLITB-8256",
-  "split_id": "D8-REVIT-SPLITB-3867",
+  "split_id": "D8-REVIT-SPLITB-4275",
   "test": "extra::FamCensusOneHundredSixtyFiveDesignoptionRole",
   "program": "revit",
   "op": "the model setting designoption.role as one of the words main_model, primary, secondary (any letter case), default main_model",
@@ -5621,11 +5621,11 @@
    }
   ],
   "rest": "what the setting does in the application (the part of a project not in any design option), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census165 2027-01-02: test extra::FamCensusOneHundredSixtyFiveDesignoptionRole in dino8-kernel/tests/extra/fam_censusonehundredsixtyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredsixtyfive.py (oracle: a Python model of the setting kinds, the rule text, the listing format and a journal of changes, resets and undo); clauses d1, d2, d3, d4, d5 all asserted; narrowed to Dino 8's own description, listing and reset of designoption.role, remainder in open row D8-REVIT-SPLITB-3867"
+  "notes": "P2 census165 2027-01-02: test extra::FamCensusOneHundredSixtyFiveDesignoptionRole in dino8-kernel/tests/extra/fam_censusonehundredsixtyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredsixtyfive.py (oracle: a Python model of the setting kinds, the rule text, the listing format and a journal of changes, resets and undo); clauses d1, d2, d3, d4, d5 all asserted; narrowed to Dino 8's own description, listing and reset of designoption.role, remainder in open row D8-REVIT-SPLITB-4275"
  },
  {
   "id": "D8-REVIT-SPLITB-9505",
-  "split_id": "D8-REVIT-SPLITB-3868",
+  "split_id": "D8-REVIT-SPLITB-4276",
   "test": "extra::FamCensusOneHundredSixtyFivePublishManualBatchesMax",
   "program": "revit",
   "op": "the model setting publish.manual_batches_max as a whole number from 0 to 100, default 0",
@@ -5659,11 +5659,11 @@
    }
   ],
   "rest": "what the setting does in the application (the most manual batches a large sheet set may need to publish), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census165 2027-01-02: test extra::FamCensusOneHundredSixtyFivePublishManualBatchesMax in dino8-kernel/tests/extra/fam_censusonehundredsixtyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredsixtyfive.py (oracle: a Python model of the setting kinds, the rule text, the listing format and a journal of changes, resets and undo); clauses d1, d2, d3, d4, d5 all asserted; narrowed to Dino 8's own description, listing and reset of publish.manual_batches_max, remainder in open row D8-REVIT-SPLITB-3868"
+  "notes": "P2 census165 2027-01-02: test extra::FamCensusOneHundredSixtyFivePublishManualBatchesMax in dino8-kernel/tests/extra/fam_censusonehundredsixtyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredsixtyfive.py (oracle: a Python model of the setting kinds, the rule text, the listing format and a journal of changes, resets and undo); clauses d1, d2, d3, d4, d5 all asserted; narrowed to Dino 8's own description, listing and reset of publish.manual_batches_max, remainder in open row D8-REVIT-SPLITB-4276"
  },
  {
   "id": "D8-REVIT-SPLITB-9514",
-  "split_id": "D8-REVIT-SPLITB-3869",
+  "split_id": "D8-REVIT-SPLITB-4277",
   "test": "extra::FamCensusOneHundredSixtyFiveMacSuiteFailuresMax",
   "program": "revit",
   "op": "the model setting mac.suite_failures_max as a whole number from 0 to 1000, default 0",
@@ -5697,6 +5697,6 @@
    }
   ],
   "rest": "what the setting does in the application (the most failing tests of the parity suite allowed on the macOS build), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census165 2027-01-02: test extra::FamCensusOneHundredSixtyFiveMacSuiteFailuresMax in dino8-kernel/tests/extra/fam_censusonehundredsixtyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredsixtyfive.py (oracle: a Python model of the setting kinds, the rule text, the listing format and a journal of changes, resets and undo); clauses d1, d2, d3, d4, d5 all asserted; narrowed to Dino 8's own description, listing and reset of mac.suite_failures_max, remainder in open row D8-REVIT-SPLITB-3869"
+  "notes": "P2 census165 2027-01-02: test extra::FamCensusOneHundredSixtyFiveMacSuiteFailuresMax in dino8-kernel/tests/extra/fam_censusonehundredsixtyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredsixtyfive.py (oracle: a Python model of the setting kinds, the rule text, the listing format and a journal of changes, resets and undo); clauses d1, d2, d3, d4, d5 all asserted; narrowed to Dino 8's own description, listing and reset of mac.suite_failures_max, remainder in open row D8-REVIT-SPLITB-4277"
  }
 ]

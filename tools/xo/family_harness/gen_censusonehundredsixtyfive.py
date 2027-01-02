@@ -19,7 +19,7 @@ import sys
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", ".."))
 BASE_REF = "origin/claude/pdf-audit-i2bvwm"
 # remainder row ids: two free blocks of four-digit numbers (no SPLITB id of that number exists in the Register or on any origin/w0-* branch for any program)
-SPLIT_BLOCKS = [(508, 93), (3813, 57)]
+SPLIT_BLOCKS = [(508, 93), (4221, 57)]
 
 
 def split_number(idx):
