@@ -1,0 +1,1777 @@
+[
+ {
+  "id": "D8-ARCHICAD-SPLITB-0103",
+  "key": "ifc.reference_import_mode",
+  "kind": "c",
+  "default": "reference",
+  "params": [
+   "reference",
+   "editable"
+  ],
+  "does": "IFC Import Reference Model (IFC Translator) that opens an IFC model as a reference geometry source",
+  "prog": "ARCHICAD"
+ },
+ {
+  "id": "D8-ARCHICAD-SPLITB-0108",
+  "key": "dwg.linetype_scale",
+  "kind": "r",
+  "default": 1.0,
+  "params": [
+   0.0,
+   1000.0,
+   true
+  ],
+  "does": "DWG Line Type Conversion (DWG Translator Setup) that maps CAD line types to Archicad line types",
+  "prog": "ARCHICAD"
+ },
+ {
+  "id": "D8-ARCHICAD-SPLITB-0114",
+  "key": "obj.export_group_vertex_limit",
+  "kind": "i",
+  "default": 65535,
+  "params": [
+   1,
+   100000
+  ],
+  "does": "Save as OBJ (Interoperability > Model 3D Formats) that exports model as Wavefront OBJ",
+  "prog": "ARCHICAD"
+ },
+ {
+  "id": "D8-ARCHICAD-SPLITB-0116",
+  "key": "obj.import_as_part",
+  "kind": "b",
+  "default": true,
+  "params": null,
+  "does": "Import OBJ as Library Part (Interoperability) that converts an OBJ file into a GDL object",
+  "prog": "ARCHICAD"
+ },
+ {
+  "id": "D8-ARCHICAD-SPLITB-0118",
+  "key": "dwg.link_reference_mode",
+  "kind": "c",
+  "default": "overlay",
+  "params": [
+   "overlay",
+   "attach"
+  ],
+  "does": "Hotlinked DWG XREF under Hotlink Manager: CAD drawing linked as reference",
+  "prog": "ARCHICAD"
+ },
+ {
+  "id": "D8-ARCHICAD-SPLITB-0425",
+  "key": "support.coordinate_system",
+  "kind": "c",
+  "default": "global",
+  "params": [
+   "global",
+   "element_local"
+  ],
+  "does": "supports in global or element-local coordinates",
+  "prog": "ARCHICAD"
+ },
+ {
+  "id": "D8-ARCHICAD-SPLITB-0440",
+  "key": "render_marquee.mode",
+  "kind": "c",
+  "default": "crop",
+  "params": [
+   "crop",
+   "region_rerender"
+  ],
+  "does": "limits rendering to a region by cropping or re-rendering the region",
+  "prog": "ARCHICAD"
+ },
+ {
+  "id": "D8-ARCHICAD-SPLITB-0459",
+  "key": "plan_view.cut_plane_height_m",
+  "kind": "r",
+  "default": 1.0,
+  "params": [
+   0.0,
+   20.0,
+   true
+  ],
+  "does": "a plan view stores its own floor plan cut plane height",
+  "prog": "ARCHICAD"
+ },
+ {
+  "id": "D8-ARCHICAD-SPLITB-0461",
+  "key": "energy_export.format",
+  "kind": "c",
+  "default": "ifc_zone_boundaries",
+  "params": [
+   "ifc_zone_boundaries",
+   "excel_table"
+  ],
+  "does": "exports model data as an IFC with zone boundaries or as an Excel geometry table",
+  "prog": "ARCHICAD"
+ },
+ {
+  "id": "D8-ARCHICAD-SPLITB-1000",
+  "key": "document.drawing_scale",
+  "kind": "i",
+  "default": 100,
+  "params": [
+   1,
+   100000
+  ],
+  "does": "sets scale of the current floor plan or view",
+  "prog": "ARCHICAD"
+ },
+ {
+  "id": "D8-ARCHICAD-SPLITB-1001",
+  "key": "wall.link_to_home_story",
+  "kind": "b",
+  "default": true,
+  "params": null,
+  "does": "binds the element bottom to a story",
+  "prog": "ARCHICAD"
+ },
+ {
+  "id": "D8-ARCHICAD-SPLITB-1010",
+  "key": "zone.manual_area",
+  "kind": "r",
+  "default": 0.0,
+  "params": [
+   0.0,
+   1000000.0,
+   false
+  ],
+  "does": "area typed in by the user",
+  "prog": "ARCHICAD"
+ },
+ {
+  "id": "D8-ARCHICAD-SPLITB-1026",
+  "key": "sun.intensity",
+  "kind": "r",
+  "default": 1.0,
+  "params": [
+   0.0,
+   10.0,
+   false
+  ],
+  "does": "light strength of the sun",
+  "prog": "ARCHICAD"
+ },
+ {
+  "id": "D8-ARCHICAD-SPLITB-1027",
+  "key": "linetype.scale_mode",
+  "kind": "c",
+  "default": "drawing",
+  "params": [
+   "drawing",
+   "paper"
+  ],
+  "does": "scale with drawing or fixed on paper",
+  "prog": "ARCHICAD"
+ },
+ {
+  "id": "D8-ARCHICAD-SPLITB-1051",
+  "key": "teamwork.show_unreserved",
+  "kind": "b",
+  "default": false,
+  "params": null,
+  "does": "highlights elements nobody owns",
+  "prog": "ARCHICAD"
+ },
+ {
+  "id": "D8-ARCHICAD-SPLITB-1055",
+  "key": "trace.opacity",
+  "kind": "r",
+  "default": 0.5,
+  "params": [
+   0.0,
+   1.0,
+   false
+  ],
+  "does": "transparency of the traced reference",
+  "prog": "ARCHICAD"
+ },
+ {
+  "id": "D8-ARCHICAD-SPLITB-2690",
+  "key": "schedule_export.decimal_separator",
+  "kind": "c",
+  "default": "dot",
+  "params": [
+   "dot",
+   "comma"
+  ],
+  "does": "saves schedule as spreadsheet file",
+  "prog": "ARCHICAD"
+ },
+ {
+  "id": "D8-ARCHICAD-SPLITB-7141",
+  "key": "sheet.refresh_block_ms",
+  "kind": "i",
+  "default": 200,
+  "params": [
+   1,
+   10000
+  ],
+  "does": "the longest time in milliseconds an edit may be blocked by a sheet drawing refresh",
+  "prog": "ARCHICAD"
+ },
+ {
+  "id": "D8-ARCHICAD-SPLITB-7151",
+  "key": "mobile.walkthrough_fps",
+  "kind": "i",
+  "default": 20,
+  "params": [
+   1,
+   240
+  ],
+  "does": "the lowest frame rate a walkthrough on a modest mobile device is meant to hold",
+  "prog": "ARCHICAD"
+ },
+ {
+  "id": "D8-ARCHICAD-SPLITB-7153",
+  "key": "coordinate.max_error_mm",
+  "kind": "r",
+  "default": 0.1,
+  "params": [
+   0.0,
+   10.0,
+   true
+  ],
+  "does": "the largest error in millimetres a model at real-world coordinates may have compared with one near the origin",
+  "prog": "ARCHICAD"
+ },
+ {
+  "id": "D8-ARCHICAD-SPLITB-7166",
+  "key": "terrain.volume_percent",
+  "kind": "r",
+  "default": 1.0,
+  "params": [
+   0.0,
+   100.0,
+   true
+  ],
+  "does": "how far in percent a cut or fill volume may differ from a reference volume",
+  "prog": "ARCHICAD"
+ },
+ {
+  "id": "D8-ARCHICAD-SPLITB-7169",
+  "key": "view.update_ms",
+  "kind": "i",
+  "default": 300,
+  "params": [
+   1,
+   10000
+  ],
+  "does": "the time in milliseconds within which all detached live views update",
+  "prog": "ARCHICAD"
+ },
+ {
+  "id": "D8-ARCHICAD-SPLITB-7183",
+  "key": "publish.flatten_dpi",
+  "kind": "i",
+  "default": 300,
+  "params": [
+   72,
+   1200
+  ],
+  "does": "the resolution in dots per inch to which published pages are flattened",
+  "prog": "ARCHICAD"
+ },
+ {
+  "id": "D8-ARCHICAD-SPLITB-7189",
+  "key": "workspace.rating_target",
+  "kind": "r",
+  "default": 4.3,
+  "params": [
+   1.0,
+   5.0,
+   false
+  ],
+  "does": "the lowest average rating out of five the default workspace is meant to reach among new users",
+  "prog": "ARCHICAD"
+ },
+ {
+  "id": "D8-ARCHICAD-SPLITB-7198",
+  "key": "session.recover_seconds",
+  "kind": "i",
+  "default": 30,
+  "params": [
+   1,
+   3600
+  ],
+  "does": "the most seconds of work lost when a long session recovers after a failure",
+  "prog": "ARCHICAD"
+ },
+ {
+  "id": "D8-ARCHICAD-SPLITB-8106",
+  "key": "guides.visible",
+  "kind": "b",
+  "default": true,
+  "params": null,
+  "does": "toggles display of guide lines",
+  "prog": "ARCHICAD"
+ },
+ {
+  "id": "D8-ARCHICAD-SPLITB-8110",
+  "key": "mouse.middle_button",
+  "kind": "c",
+  "default": "pan",
+  "params": [
+   "pan",
+   "orbit",
+   "none"
+  ],
+  "does": "mouse wheel and button behaviour",
+  "prog": "ARCHICAD"
+ },
+ {
+  "id": "D8-ARCHICAD-SPLITB-8126",
+  "key": "view.cut_plane_height",
+  "kind": "r",
+  "default": 1100.0,
+  "params": [
+   -100000.0,
+   100000.0,
+   false
+  ],
+  "does": "edits cut plane height from the bar",
+  "prog": "ARCHICAD"
+ },
+ {
+  "id": "D8-ARCHICAD-SPLITB-8143",
+  "key": "element.cut_line_pen",
+  "kind": "i",
+  "default": 1,
+  "params": [
+   1,
+   255
+  ],
+  "does": "pen number of the cut contour",
+  "prog": "ARCHICAD"
+ },
+ {
+  "id": "D8-ARCHICAD-SPLITB-8145",
+  "key": "element.overhead_line_type",
+  "kind": "c",
+  "default": "dashed",
+  "params": [
+   "solid",
+   "dashed",
+   "dotted",
+   "dash_dot"
+  ],
+  "does": "line style of overhead edges",
+  "prog": "ARCHICAD"
+ },
+ {
+  "id": "D8-ARCHICAD-SPLITB-8147",
+  "key": "element.use_fill_origin",
+  "kind": "b",
+  "default": false,
+  "params": null,
+  "does": "aligns fill pattern to the fill's own origin",
+  "prog": "ARCHICAD"
+ },
+ {
+  "id": "D8-ARCHICAD-SPLITB-9742",
+  "key": "window.snap_distance_px",
+  "kind": "i",
+  "default": 12,
+  "params": [
+   0,
+   100
+  ],
+  "does": "the distance in pixels within which a floating window snaps to an edge or another window",
+  "prog": "ARCHICAD"
+ },
+ {
+  "id": "D8-ARCHICAD-SPLITB-9816",
+  "key": "issues.import_scope",
+  "kind": "c",
+  "default": "all",
+  "params": [
+   "selected",
+   "marked",
+   "all"
+  ],
+  "does": "which issues are imported: selected, marked or all",
+  "prog": "ARCHICAD"
+ },
+ {
+  "id": "D8-ARCHICAD-SPLITB-9827",
+  "key": "pdf.output",
+  "kind": "c",
+  "default": "merged",
+  "params": [
+   "merged",
+   "separate"
+  ],
+  "does": "whether layouts or views are published to one merged PDF or to separate PDFs",
+  "prog": "ARCHICAD"
+ },
+ {
+  "id": "D8-ARCHICAD-SPLITB-9835",
+  "key": "hotlink.nested_modules",
+  "kind": "c",
+  "default": "include",
+  "params": [
+   "include",
+   "skip"
+  ],
+  "does": "whether nested modules are included or skipped in a placed hotlink",
+  "prog": "ARCHICAD"
+ },
+ {
+  "id": "D8-ARCHICAD-SPLITB-9846",
+  "key": "team.colour_mode",
+  "kind": "c",
+  "default": "own_free_others",
+  "params": [
+   "by_user",
+   "own_free_others"
+  ],
+  "does": "whether the model is coloured by owning user or as own, free and others",
+  "prog": "ARCHICAD"
+ },
+ {
+  "id": "D8-ARCHICAD-SPLITB-9857",
+  "key": "fill.orientation",
+  "kind": "c",
+  "default": "project_origin",
+  "params": [
+   "project_origin",
+   "fill_origin"
+  ],
+  "does": "whether fill patterns are oriented to the project origin or to a fill origin",
+  "prog": "ARCHICAD"
+ },
+ {
+  "id": "D8-ARCHICAD-SPLITB-9961",
+  "key": "new.reset_settings",
+  "kind": "b",
+  "default": false,
+  "params": null,
+  "does": "whether a new project also resets the program settings to their defaults",
+  "prog": "ARCHICAD"
+ },
+ {
+  "id": "D8-ARCHICAD-SPLITB-9964",
+  "key": "fill.spacing",
+  "kind": "r",
+  "default": 10.0,
+  "params": [
+   0.0,
+   10000.0,
+   true
+  ],
+  "does": "the spacing between the lines of a defined fill",
+  "prog": "ARCHICAD"
+ },
+ {
+  "id": "D8-AUTOCAD-SPLITB-1612",
+  "key": "layout.layer_override_display",
+  "kind": "c",
+  "default": "shown",
+  "params": [
+   "hidden",
+   "shown",
+   "highlighted"
+  ],
+  "does": "display of layer override in layout viewports",
+  "prog": "AUTOCAD"
+ },
+ {
+  "id": "D8-AUTOCAD-SPLITB-1636",
+  "key": "plotstyle.adaptive_adjustment",
+  "kind": "b",
+  "default": false,
+  "params": null,
+  "does": "adjusts linetype scale to complete the pattern",
+  "prog": "AUTOCAD"
+ },
+ {
+  "id": "D8-AUTOCAD-SPLITB-1930",
+  "key": "sysvar.autocompletemode",
+  "kind": "i",
+  "default": 3,
+  "params": [
+   0,
+   7
+  ],
+  "does": "keyword search and auto-complete behaviours in command line",
+  "prog": "AUTOCAD"
+ },
+ {
+  "id": "D8-AUTOCAD-SPLITB-1947",
+  "key": "sysvar.menuecho",
+  "kind": "i",
+  "default": 0,
+  "params": [
+   0,
+   15
+  ],
+  "does": "menu echo and prompt suppression",
+  "prog": "AUTOCAD"
+ },
+ {
+  "id": "D8-AUTOCAD-SPLITB-1957",
+  "key": "sysvar.tableindicator",
+  "kind": "b",
+  "default": true,
+  "params": null,
+  "does": "row and column headings in table cell editing",
+  "prog": "AUTOCAD"
+ },
+ {
+  "id": "D8-AUTOCAD-SPLITB-1959",
+  "key": "sysvar.texted",
+  "kind": "c",
+  "default": "internal",
+  "params": [
+   "internal",
+   "external"
+  ],
+  "does": "text editor used by DTEXT",
+  "prog": "AUTOCAD"
+ },
+ {
+  "id": "D8-AUTOCAD-SPLITB-1962",
+  "key": "sysvar.treemax",
+  "kind": "i",
+  "default": 10000000,
+  "params": [
+   0,
+   99999999
+  ],
+  "does": "limits memory consumed during drawing regeneration",
+  "prog": "AUTOCAD"
+ },
+ {
+  "id": "D8-AUTOCAD-SPLITB-3101",
+  "key": "ui.scroll_bars",
+  "kind": "b",
+  "default": true,
+  "params": null,
+  "does": "shows scroll bars in the canvas",
+  "prog": "AUTOCAD"
+ },
+ {
+  "id": "D8-AUTOCAD-SPLITB-3111",
+  "key": "display.true_silhouettes",
+  "kind": "b",
+  "default": false,
+  "params": null,
+  "does": "shows silhouette edges in wireframe",
+  "prog": "AUTOCAD"
+ },
+ {
+  "id": "D8-AUTOCAD-SPLITB-3121",
+  "key": "snap.ignore_negative_z",
+  "kind": "b",
+  "default": false,
+  "params": null,
+  "does": "skips negative Z snaps",
+  "prog": "AUTOCAD"
+ },
+ {
+  "id": "D8-AUTOCAD-SPLITB-3132",
+  "key": "general.recent_files",
+  "kind": "i",
+  "default": 9,
+  "params": [
+   0,
+   9
+  ],
+  "does": "length of recent file list",
+  "prog": "AUTOCAD"
+ },
+ {
+  "id": "D8-AUTOCAD-SPLITB-3339",
+  "key": "drawing.last_update_julian",
+  "kind": "r",
+  "default": 2451544.5,
+  "params": [
+   0.0,
+   10000000.0,
+   true
+  ],
+  "does": "the local time of the last update as a Julian date number",
+  "prog": "AUTOCAD"
+ },
+ {
+  "id": "D8-AUTOCAD-SPLITB-3344",
+  "key": "save.thumbnail_preview",
+  "kind": "c",
+  "default": "small",
+  "params": [
+   "none",
+   "small",
+   "large"
+  ],
+  "does": "the size of the preview image saved with a drawing",
+  "prog": "AUTOCAD"
+ },
+ {
+  "id": "D8-AUTOCAD-SPLITB-4162",
+  "key": "updates.check_only_while_open",
+  "kind": "b",
+  "default": true,
+  "params": null,
+  "does": "checks for updates only while the app is open and installs no always-on background process",
+  "prog": "AUTOCAD"
+ },
+ {
+  "id": "D8-AUTOCAD-SPLITB-4168",
+  "key": "licence.renewal_notice_days",
+  "kind": "i",
+  "default": 90,
+  "params": [
+   90,
+   365
+  ],
+  "does": "shows a renewal notice in the app at least 90 days before renewal",
+  "prog": "AUTOCAD"
+ },
+ {
+  "id": "D8-AUTOCAD-SPLITB-5646",
+  "key": "snap.object_keyword",
+  "kind": "c",
+  "default": "non",
+  "params": [
+   "nod",
+   "ins",
+   "tan",
+   "nea",
+   "app",
+   "ext",
+   "par",
+   "non",
+   "gce",
+   "end",
+   "mid",
+   "cen",
+   "qua",
+   "int",
+   "per"
+  ],
+  "does": "which object snap a typed keyword asks for",
+  "prog": "AUTOCAD"
+ },
+ {
+  "id": "D8-AUTOCAD-SPLITB-6219",
+  "key": "var.dimsho",
+  "kind": "b",
+  "default": true,
+  "params": null,
+  "does": "obsolete dynamic dimension display",
+  "prog": "AUTOCAD"
+ },
+ {
+  "id": "D8-AUTOCAD-SPLITB-6230",
+  "key": "var.rtdisplay",
+  "kind": "b",
+  "default": true,
+  "params": null,
+  "does": "raster and OLE display during realtime zoom",
+  "prog": "AUTOCAD"
+ },
+ {
+  "id": "D8-AUTOCAD-SPLITB-6237",
+  "key": "var.edgemode",
+  "kind": "c",
+  "default": "no_extend",
+  "params": [
+   "no_extend",
+   "extend"
+  ],
+  "does": "trim and extend boundary edge mode",
+  "prog": "AUTOCAD"
+ },
+ {
+  "id": "D8-AUTOCAD-SPLITB-6247",
+  "key": "var.hideprecision",
+  "kind": "i",
+  "default": 0,
+  "params": [
+   0,
+   1
+  ],
+  "does": "precision of hide and shade calculations",
+  "prog": "AUTOCAD"
+ },
+ {
+  "id": "D8-AUTOCAD-SPLITB-6256",
+  "key": "var.mtextfixed",
+  "kind": "i",
+  "default": 2,
+  "params": [
+   0,
+   2
+  ],
+  "does": "size and position of in-place editor",
+  "prog": "AUTOCAD"
+ },
+ {
+  "id": "D8-AUTOCAD-SPLITB-6258",
+  "key": "var.msolescale",
+  "kind": "r",
+  "default": 1.0,
+  "params": [
+   0.0,
+   1000000.0,
+   true
+  ],
+  "does": "scale of OLE objects in model space",
+  "prog": "AUTOCAD"
+ },
+ {
+  "id": "D8-AUTOCAD-SPLITB-6472",
+  "key": "polysolid.justify",
+  "kind": "c",
+  "default": "left",
+  "params": [
+   "left",
+   "centre",
+   "right"
+  ],
+  "does": "a polysolid whose path sits at the left, centre or right of its width",
+  "prog": "AUTOCAD"
+ },
+ {
+  "id": "D8-AUTOCAD-SPLITB-6602",
+  "key": "acad.arrayeditstate",
+  "kind": "b",
+  "default": false,
+  "params": null,
+  "does": "whether array edit mode is active",
+  "prog": "AUTOCAD"
+ },
+ {
+  "id": "D8-AUTOCAD-SPLITB-6612",
+  "key": "acad.matstate",
+  "kind": "b",
+  "default": false,
+  "params": null,
+  "does": "whether the materials window is open",
+  "prog": "AUTOCAD"
+ },
+ {
+  "id": "D8-AUTOCAD-SPLITB-6622",
+  "key": "acad.ssmstate",
+  "kind": "b",
+  "default": false,
+  "params": null,
+  "does": "whether the sheet set manager is open",
+  "prog": "AUTOCAD"
+ },
+ {
+  "id": "D8-AUTOCAD-SPLITB-6632",
+  "key": "acad.paperupdate",
+  "kind": "b",
+  "default": false,
+  "params": null,
+  "does": "warning when printing a layout with a different paper size",
+  "prog": "AUTOCAD"
+ },
+ {
+  "id": "D8-AUTOCAD-SPLITB-6639",
+  "key": "acad.zoomwheel",
+  "kind": "c",
+  "default": "forward_in",
+  "params": [
+   "forward_in",
+   "forward_out"
+  ],
+  "does": "direction of wheel zoom",
+  "prog": "AUTOCAD"
+ },
+ {
+  "id": "D8-AUTOCAD-SPLITB-6649",
+  "key": "acad.selectionareaopacity",
+  "kind": "i",
+  "default": 25,
+  "params": [
+   0,
+   100
+  ],
+  "does": "transparency of selection area",
+  "prog": "AUTOCAD"
+ },
+ {
+  "id": "D8-AUTOCAD-SPLITB-6651",
+  "key": "acad.loftmag1",
+  "kind": "r",
+  "default": 0.0,
+  "params": [
+   -100.0,
+   100.0,
+   false
+  ],
+  "does": "magnitude of first section draft angle",
+  "prog": "AUTOCAD"
+ },
+ {
+  "id": "D8-AUTOCAD-SPLITB-7036",
+  "key": "block.parameter_grip_count",
+  "kind": "c",
+  "default": "1",
+  "params": [
+   "0",
+   "1",
+   "2",
+   "4"
+  ],
+  "does": "how many grips a dynamic block parameter shows",
+  "prog": "AUTOCAD"
+ },
+ {
+  "id": "D8-AUTOCAD-SPLITB-7054",
+  "key": "cmdline.tablet_transform",
+  "kind": "c",
+  "default": "orthogonal",
+  "params": [
+   "orthogonal",
+   "affine",
+   "projective"
+  ],
+  "does": "the kind of transformation used to calibrate a digitizing tablet",
+  "prog": "AUTOCAD"
+ },
+ {
+  "id": "D8-AUTOCAD-SPLITB-7063",
+  "key": "lisp.command_version",
+  "kind": "i",
+  "default": 1,
+  "params": [
+   1,
+   99
+  ],
+  "does": "the behaviour version that a version-aware command runs at",
+  "prog": "AUTOCAD"
+ },
+ {
+  "id": "D8-AUTOCAD-SPLITB-7066",
+  "key": "solid3d.auto_validate",
+  "kind": "b",
+  "default": true,
+  "params": null,
+  "does": "whether 3D solids are validated automatically",
+  "prog": "AUTOCAD"
+ },
+ {
+  "id": "D8-AUTOCAD-SPLITB-7076",
+  "key": "solid3d.wall_justification",
+  "kind": "c",
+  "default": "centre",
+  "params": [
+   "left",
+   "centre",
+   "right"
+  ],
+  "does": "the justification of a wall-like solid drawn along a path",
+  "prog": "AUTOCAD"
+ },
+ {
+  "id": "D8-AUTOCAD-SPLITB-7380",
+  "key": "boolean.success_percent",
+  "kind": "r",
+  "default": 99.9,
+  "params": [
+   0.0,
+   100.0,
+   false
+  ],
+  "does": "the smallest share in percent of hard boolean pairs that must succeed with valid solids",
+  "prog": "AUTOCAD"
+ },
+ {
+  "id": "D8-AUTOCAD-SPLITB-7382",
+  "key": "help.load_ms",
+  "kind": "i",
+  "default": 500,
+  "params": [
+   1,
+   60000
+  ],
+  "does": "the time in milliseconds within which an offline help page loads",
+  "prog": "AUTOCAD"
+ },
+ {
+  "id": "D8-AUTOCAD-SPLITB-9053",
+  "key": "hatch.gradient.inverted_curved.tint_percent",
+  "kind": "i",
+  "default": 0,
+  "params": [
+   0,
+   100
+  ],
+  "does": "curved gradient reversed",
+  "prog": "AUTOCAD"
+ },
+ {
+  "id": "D8-AUTOCAD-SPLITB-9061",
+  "key": "xref.workingset.add_nested",
+  "kind": "b",
+  "default": true,
+  "params": null,
+  "does": "includes objects in in-place editing",
+  "prog": "AUTOCAD"
+ },
+ {
+  "id": "D8-AUTOCAD-SPLITB-9073",
+  "key": "wblock.source",
+  "kind": "c",
+  "default": "objects",
+  "params": [
+   "block",
+   "entire_drawing",
+   "objects"
+  ],
+  "does": "uses an existing block as source",
+  "prog": "AUTOCAD"
+ },
+ {
+  "id": "D8-AUTOCAD-SPLITB-9083",
+  "key": "dynblock.grip_linear.step",
+  "kind": "r",
+  "default": 1.0,
+  "params": [
+   0.0,
+   10000.0,
+   true
+  ],
+  "does": "stretch grip along a direction",
+  "prog": "AUTOCAD"
+ },
+ {
+  "id": "D8-AUTOCAD-SPLITB-9089",
+  "key": "xref.retain_layer_changes",
+  "kind": "b",
+  "default": true,
+  "params": null,
+  "does": "keeps layer property edits across sessions",
+  "prog": "AUTOCAD"
+ },
+ {
+  "id": "D8-AUTOCAD-SPLITB-9311",
+  "key": "autocad.fullplotpath",
+  "kind": "b",
+  "default": true,
+  "params": null,
+  "does": "whether full path is sent to plot spooler",
+  "prog": "AUTOCAD"
+ },
+ {
+  "id": "D8-AUTOCAD-SPLITB-9330",
+  "key": "autocad.northdirection",
+  "kind": "r",
+  "default": 0.0,
+  "params": [
+   0.0,
+   360.0,
+   false
+  ],
+  "does": "angle of north relative to the WCS",
+  "prog": "AUTOCAD"
+ },
+ {
+  "id": "D8-AUTOCAD-SPLITB-9333",
+  "key": "autocad.facetersmoothlev",
+  "kind": "i",
+  "default": 0,
+  "params": [
+   0,
+   4
+  ],
+  "does": "default smoothness level when converting",
+  "prog": "AUTOCAD"
+ },
+ {
+  "id": "D8-AUTOCAD-SPLITB-9340",
+  "key": "autocad.xreftype",
+  "kind": "c",
+  "default": "attach",
+  "params": [
+   "attach",
+   "overlay"
+  ],
+  "does": "default attach or overlay type",
+  "prog": "AUTOCAD"
+ },
+ {
+  "id": "D8-AUTOCAD-SPLITB-9704",
+  "key": "platform.feature_gap_max",
+  "kind": "i",
+  "default": 0,
+  "params": [
+   0,
+   1000
+  ],
+  "does": "the most commands that one platform edition may lack compared with the others",
+  "prog": "AUTOCAD"
+ },
+ {
+  "id": "D8-AUTOCAD-SPLITB-9716",
+  "key": "collab.editors_max",
+  "kind": "i",
+  "default": 10,
+  "params": [
+   1,
+   200
+  ],
+  "does": "the number of people who can edit one drawing at the same time",
+  "prog": "AUTOCAD"
+ },
+ {
+  "id": "D8-AUTOCAD-SPLITB-9969",
+  "key": "diesel.rtos_precision",
+  "kind": "i",
+  "default": 4,
+  "params": [
+   0,
+   8
+  ],
+  "does": "the count of decimals a number is written with when converted to a string",
+  "prog": "AUTOCAD"
+ },
+ {
+  "id": "D8-REVIT-SPLITB-0126",
+  "key": "dwg.import_unit",
+  "kind": "c",
+  "default": "auto",
+  "params": [
+   "auto",
+   "mm",
+   "cm",
+   "m",
+   "inch",
+   "foot"
+  ],
+  "does": "DWGImportOptions (Revit: Revit API: elements and geometry), i.e. options for importing DWG",
+  "prog": "REVIT"
+ },
+ {
+  "id": "D8-REVIT-SPLITB-0129",
+  "key": "ifc.import_keep_properties",
+  "kind": "b",
+  "default": true,
+  "params": null,
+  "does": "IFCImportOptions (Revit: Revit API: elements and geometry), i.e. options for importing IFC",
+  "prog": "REVIT"
+ },
+ {
+  "id": "D8-REVIT-SPLITB-0133",
+  "key": "dwg.export_line_scale",
+  "kind": "r",
+  "default": 1.0,
+  "params": [
+   0.01,
+   100.0,
+   false
+  ],
+  "does": "DWG Export: Lines, i.e. tab for line scaling and patterns",
+  "prog": "REVIT"
+ },
+ {
+  "id": "D8-REVIT-SPLITB-1010",
+  "key": "stair.stringer_count",
+  "kind": "i",
+  "default": 2,
+  "params": [
+   0,
+   6
+  ],
+  "does": "the number of stringers a parametric stair carries",
+  "prog": "REVIT"
+ },
+ {
+  "id": "D8-REVIT-SPLITB-1014",
+  "key": "filter.override_source",
+  "kind": "c",
+  "default": "filter",
+  "params": [
+   "filter",
+   "template",
+   "view"
+  ],
+  "does": "where the graphic overrides of a filter are stored: on the filter itself, in the template or in the view",
+  "prog": "REVIT"
+ },
+ {
+  "id": "D8-REVIT-SPLITB-1023",
+  "key": "rebar.split_length_mm",
+  "kind": "i",
+  "default": 12000,
+  "params": [
+   1000,
+   24000
+  ],
+  "does": "the length in millimetres at which automatic bar splitting cuts a bar",
+  "prog": "REVIT"
+ },
+ {
+  "id": "D8-REVIT-SPLITB-1038",
+  "key": "ifc.extrusion_tolerance_mm",
+  "kind": "r",
+  "default": 0.01,
+  "params": [
+   0.0,
+   10.0,
+   true
+  ],
+  "does": "the largest deviation in millimetres with which a solid may still be exported as an extrusion instead of a boundary representation",
+  "prog": "REVIT"
+ },
+ {
+  "id": "D8-REVIT-SPLITB-1040",
+  "key": "theme.tone_step",
+  "kind": "i",
+  "default": 3,
+  "params": [
+   0,
+   10
+  ],
+  "does": "the step from 0 to 10 of the user setting for the tone of a theme",
+  "prog": "REVIT"
+ },
+ {
+  "id": "D8-REVIT-SPLITB-1051",
+  "key": "export.dialog_remember",
+  "kind": "b",
+  "default": true,
+  "params": null,
+  "does": "whether the single export dialog remembers all of its settings per project",
+  "prog": "REVIT"
+ },
+ {
+  "id": "D8-REVIT-SPLITB-1055",
+  "key": "icons.set",
+  "kind": "c",
+  "default": "line",
+  "params": [
+   "line",
+   "solid",
+   "duotone"
+  ],
+  "does": "which of the skinnable icon sets the interface draws",
+  "prog": "REVIT"
+ },
+ {
+  "id": "D8-REVIT-SPLITB-1059",
+  "key": "feedback.vote_limit",
+  "kind": "i",
+  "default": 10,
+  "params": [
+   1,
+   1000
+  ],
+  "does": "the most votes that one user may hold on requests at the same time",
+  "prog": "REVIT"
+ },
+ {
+  "id": "D8-REVIT-SPLITB-2222",
+  "key": "phase.demolish_mode",
+  "kind": "b",
+  "default": false,
+  "params": null,
+  "does": "marks elements as demolished in the current phase",
+  "prog": "REVIT"
+ },
+ {
+  "id": "D8-REVIT-SPLITB-2234",
+  "key": "snap.points",
+  "kind": "b",
+  "default": true,
+  "params": null,
+  "does": "snap to points",
+  "prog": "REVIT"
+ },
+ {
+  "id": "D8-REVIT-SPLITB-2237",
+  "key": "units.mass_density",
+  "kind": "c",
+  "default": "kg_m3",
+  "params": [
+   "kg_m3",
+   "g_cm3",
+   "lb_ft3"
+  ],
+  "does": "the density unit setting",
+  "prog": "REVIT"
+ },
+ {
+  "id": "D8-REVIT-SPLITB-2253",
+  "key": "linepattern.space_length",
+  "kind": "r",
+  "default": 1.5,
+  "params": [
+   0.0,
+   1000.0,
+   false
+  ],
+  "does": "the line pattern element drawn as a gap",
+  "prog": "REVIT"
+ },
+ {
+  "id": "D8-REVIT-SPLITB-2642",
+  "key": "column_tag.content",
+  "kind": "c",
+  "default": "mark",
+  "params": [
+   "mark",
+   "type",
+   "size"
+  ],
+  "does": "tags structural columns",
+  "prog": "REVIT"
+ },
+ {
+  "id": "D8-REVIT-SPLITB-2647",
+  "key": "air_terminal_tag.flow_decimals",
+  "kind": "i",
+  "default": 0,
+  "params": [
+   0,
+   4
+  ],
+  "does": "tags an air terminal with flow",
+  "prog": "REVIT"
+ },
+ {
+  "id": "D8-REVIT-SPLITB-2652",
+  "key": "plumbing_fixture_tag.content",
+  "kind": "c",
+  "default": "type",
+  "params": [
+   "type",
+   "mark",
+   "system"
+  ],
+  "does": "tags plumbing fixtures",
+  "prog": "REVIT"
+ },
+ {
+  "id": "D8-REVIT-SPLITB-2660",
+  "key": "electrical_fixture_tag.content",
+  "kind": "c",
+  "default": "mark",
+  "params": [
+   "mark",
+   "type",
+   "circuit"
+  ],
+  "does": "tags electrical fixtures",
+  "prog": "REVIT"
+ },
+ {
+  "id": "D8-REVIT-SPLITB-2670",
+  "key": "callout_tag.head_shape",
+  "kind": "c",
+  "default": "circle",
+  "params": [
+   "circle",
+   "rectangle",
+   "flag"
+  ],
+  "does": "selects the callout head family",
+  "prog": "REVIT"
+ },
+ {
+  "id": "D8-REVIT-SPLITB-2686",
+  "key": "schedule_field.calculation",
+  "kind": "c",
+  "default": "standard",
+  "params": [
+   "standard",
+   "totals",
+   "minimum",
+   "maximum",
+   "average"
+  ],
+  "does": "field of a schedule",
+  "prog": "REVIT"
+ },
+ {
+  "id": "D8-REVIT-SPLITB-3018",
+  "key": "link.path_type",
+  "kind": "c",
+  "default": "relative",
+  "params": [
+   "relative",
+   "absolute"
+  ],
+  "does": "stores the full path for the link",
+  "prog": "REVIT"
+ },
+ {
+  "id": "D8-REVIT-SPLITB-3026",
+  "key": "render.background",
+  "kind": "c",
+  "default": "sky",
+  "params": [
+   "sky",
+   "colour",
+   "image"
+  ],
+  "does": "sky, colour or image option for render",
+  "prog": "REVIT"
+ },
+ {
+  "id": "D8-REVIT-SPLITB-3032",
+  "key": "render.dpi",
+  "kind": "i",
+  "default": 150,
+  "params": [
+   72,
+   1200
+  ],
+  "does": "resolution and dpi of render",
+  "prog": "REVIT"
+ },
+ {
+  "id": "D8-REVIT-SPLITB-3039",
+  "key": "view.scope_box_visible",
+  "kind": "b",
+  "default": false,
+  "params": null,
+  "does": "scope box visibility per view",
+  "prog": "REVIT"
+ },
+ {
+  "id": "D8-REVIT-SPLITB-3051",
+  "key": "move.constrain",
+  "kind": "b",
+  "default": false,
+  "params": null,
+  "does": "option that restricts movement orthogonally",
+  "prog": "REVIT"
+ },
+ {
+  "id": "D8-REVIT-SPLITB-3147",
+  "key": "modify.constrain",
+  "kind": "b",
+  "default": false,
+  "params": null,
+  "does": "option restricting move or copy directions",
+  "prog": "REVIT"
+ },
+ {
+  "id": "D8-REVIT-SPLITB-3612",
+  "key": "toposolid_subdivision.offset_m",
+  "kind": "r",
+  "default": 0.0,
+  "params": [
+   -1000.0,
+   1000.0,
+   false
+  ],
+  "does": "a raise or lowering offset of a sub-division",
+  "prog": "REVIT"
+ },
+ {
+  "id": "D8-REVIT-SPLITB-3622",
+  "key": "wall_join.auto_mode",
+  "kind": "c",
+  "default": "join",
+  "params": [
+   "off",
+   "join",
+   "join_lock"
+  ],
+  "does": "whether a new wall is auto-joined, joined and locked, or left alone",
+  "prog": "REVIT"
+ },
+ {
+  "id": "D8-REVIT-SPLITB-3628",
+  "key": "line_family.chain",
+  "kind": "b",
+  "default": false,
+  "params": null,
+  "does": "chaining of connected segments of a line-based family",
+  "prog": "REVIT"
+ },
+ {
+  "id": "D8-REVIT-SPLITB-3632",
+  "key": "level.elevation_m",
+  "kind": "r",
+  "default": 0.0,
+  "params": [
+   -10000.0,
+   10000.0,
+   false
+  ],
+  "does": "the elevation of a placed level",
+  "prog": "REVIT"
+ },
+ {
+  "id": "D8-REVIT-SPLITB-3655",
+  "key": "scale_tool.factor",
+  "kind": "r",
+  "default": 1.0,
+  "params": [
+   0.0,
+   1000.0,
+   true
+  ],
+  "does": "a numeric scale of selected elements",
+  "prog": "REVIT"
+ },
+ {
+  "id": "D8-REVIT-SPLITB-3659",
+  "key": "detach.worksets",
+  "kind": "c",
+  "default": "preserve",
+  "params": [
+   "preserve",
+   "discard"
+  ],
+  "does": "whether worksets are preserved or discarded on detach",
+  "prog": "REVIT"
+ },
+ {
+  "id": "D8-REVIT-SPLITB-3668",
+  "key": "view.show_hidden_lines",
+  "kind": "b",
+  "default": false,
+  "params": null,
+  "does": "showing or removing hidden lines in 2D representations",
+  "prog": "REVIT"
+ },
+ {
+  "id": "D8-REVIT-SPLITB-4044",
+  "key": "loadcombo.state",
+  "kind": "c",
+  "default": "strength",
+  "params": [
+   "strength",
+   "serviceability"
+  ],
+  "does": "strength or serviceability state of a combination",
+  "prog": "REVIT"
+ },
+ {
+  "id": "D8-REVIT-SPLITB-4050",
+  "key": "analytical.surface_mesh_size_mm",
+  "kind": "i",
+  "default": 500,
+  "params": [
+   10,
+   10000
+  ],
+  "does": "analytical surface representing slabs or walls",
+  "prog": "REVIT"
+ },
+ {
+  "id": "D8-REVIT-SPLITB-4061",
+  "key": "connector.type",
+  "kind": "c",
+  "default": "end",
+  "params": [
+   "end",
+   "curve",
+   "tap",
+   "fixed_point",
+   "logical"
+  ],
+  "does": "enum of connector types",
+  "prog": "REVIT"
+ },
+ {
+  "id": "D8-REVIT-SPLITB-4066",
+  "key": "analysisdisplay.vector_scale",
+  "kind": "r",
+  "default": 1.0,
+  "params": [
+   0.0,
+   100.0,
+   true
+  ],
+  "does": "settings for vector display",
+  "prog": "REVIT"
+ },
+ {
+  "id": "D8-REVIT-SPLITB-4083",
+  "key": "duct.round_max_diameter_mm",
+  "kind": "i",
+  "default": 1500,
+  "params": [
+   50,
+   5000
+  ],
+  "does": "duct system type family for round section ducts",
+  "prog": "REVIT"
+ },
+ {
+  "id": "D8-REVIT-SPLITB-4090",
+  "key": "cabletray.type_shape",
+  "kind": "c",
+  "default": "ladder",
+  "params": [
+   "ladder",
+   "channel",
+   "solid",
+   "wire_mesh"
+  ],
+  "does": "cable tray type",
+  "prog": "REVIT"
+ },
+ {
+  "id": "D8-REVIT-SPLITB-4094",
+  "key": "space.area_per_person_m2",
+  "kind": "r",
+  "default": 10.0,
+  "params": [
+   0.5,
+   100.0,
+   false
+  ],
+  "does": "places an MEP space for loads analysis",
+  "prog": "REVIT"
+ },
+ {
+  "id": "D8-REVIT-SPLITB-4098",
+  "key": "mep.disconnects_visible",
+  "kind": "b",
+  "default": false,
+  "params": null,
+  "does": "highlights unconnected connectors in MEP systems",
+  "prog": "REVIT"
+ },
+ {
+  "id": "D8-REVIT-SPLITB-4115",
+  "key": "schedule.sort_order",
+  "kind": "c",
+  "default": "ascending",
+  "params": [
+   "ascending",
+   "descending"
+  ],
+  "does": "tab for ordering and grouping rows",
+  "prog": "REVIT"
+ },
+ {
+  "id": "D8-REVIT-SPLITB-4126",
+  "key": "param.visible",
+  "kind": "b",
+  "default": true,
+  "params": null,
+  "does": "parameter that drives the visibility of geometry",
+  "prog": "REVIT"
+ },
+ {
+  "id": "D8-REVIT-SPLITB-4761",
+  "key": "design_option.visibility",
+  "kind": "c",
+  "default": "automatic",
+  "params": [
+   "automatic",
+   "primary",
+   "custom"
+  ],
+  "does": "which design option a view shows",
+  "prog": "REVIT"
+ },
+ {
+  "id": "D8-REVIT-SPLITB-5678",
+  "key": "wall_type.vertical_structure_tool",
+  "kind": "c",
+  "default": "sweeps",
+  "params": [
+   "sweeps",
+   "reveals",
+   "split_region",
+   "merge_regions",
+   "assign_layers"
+  ],
+  "does": "which edit tool the wall type structure editor has chosen",
+  "prog": "REVIT"
+ },
+ {
+  "id": "D8-REVIT-SPLITB-5960",
+  "key": "framing.start_cutback_mm",
+  "kind": "r",
+  "default": 0.0,
+  "params": [
+   0.0,
+   10000.0,
+   false
+  ],
+  "does": "distance trimming a framing member at its start",
+  "prog": "REVIT"
+ },
+ {
+  "id": "D8-REVIT-SPLITB-6345",
+  "key": "site.latitude",
+  "kind": "r",
+  "default": 0.0,
+  "params": [
+   -90.0,
+   90.0,
+   false
+  ],
+  "does": "the latitude of the project in degrees",
+  "prog": "REVIT"
+ },
+ {
+  "id": "D8-REVIT-SPLITB-6459",
+  "key": "repeating_detail.fixed_number",
+  "kind": "i",
+  "default": 5,
+  "params": [
+   1,
+   1000
+  ],
+  "does": "a repeated detail laid out as a fixed count of copies",
+  "prog": "REVIT"
+ },
+ {
+  "id": "D8-REVIT-SPLITB-6552",
+  "key": "export.dwf_quality",
+  "kind": "c",
+  "default": "standard",
+  "params": [
+   "draft",
+   "standard",
+   "high"
+  ],
+  "does": "export views as a design web file",
+  "prog": "REVIT"
+ },
+ {
+  "id": "D8-REVIT-SPLITB-7240",
+  "key": "revision.issued",
+  "kind": "b",
+  "default": false,
+  "params": null,
+  "does": "marks a revision as issued and locks its clouds",
+  "prog": "REVIT"
+ },
+ {
+  "id": "D8-REVIT-SPLITB-7250",
+  "key": "textnote.align",
+  "kind": "c",
+  "default": "left",
+  "params": [
+   "left",
+   "centre",
+   "right"
+  ],
+  "does": "left, centre and right alignment",
+  "prog": "REVIT"
+ },
+ {
+  "id": "D8-REVIT-SPLITB-7253",
+  "key": "textnote.size_mm",
+  "kind": "r",
+  "default": 2.5,
+  "params": [
+   0.0,
+   1000.0,
+   true
+  ],
+  "does": "the height of text",
+  "prog": "REVIT"
+ },
+ {
+  "id": "D8-REVIT-SPLITB-7281",
+  "key": "param.shared",
+  "kind": "b",
+  "default": false,
+  "params": null,
+  "does": "a parameter shared among projects and families",
+  "prog": "REVIT"
+ },
+ {
+  "id": "D8-REVIT-SPLITB-7285",
+  "key": "export.pdf_paper",
+  "kind": "c",
+  "default": "a4",
+  "params": [
+   "a4",
+   "a3",
+   "letter",
+   "tabloid"
+  ],
+  "does": "the settings for PDF export",
+  "prog": "REVIT"
+ },
+ {
+  "id": "D8-REVIT-SPLITB-7490",
+  "key": "ribbon.toggle_on",
+  "kind": "b",
+  "default": false,
+  "params": null,
+  "does": "whether a ribbon toggle button is switched on",
+  "prog": "REVIT"
+ },
+ {
+  "id": "D8-REVIT-SPLITB-7495",
+  "key": "link.cad_type",
+  "kind": "c",
+  "default": "dwg",
+  "params": [
+   "dwg",
+   "dxf",
+   "dgn"
+  ],
+  "does": "the file type of a linked CAD drawing",
+  "prog": "REVIT"
+ },
+ {
+  "id": "D8-REVIT-SPLITB-7499",
+  "key": "linework.model_scale_rows",
+  "kind": "i",
+  "default": 8,
+  "params": [
+   1,
+   64
+  ],
+  "does": "the number of scale rows of the table of model line widths",
+  "prog": "REVIT"
+ },
+ {
+  "id": "D8-REVIT-SPLITB-8235",
+  "key": "rebar.bar_style",
+  "kind": "c",
+  "default": "standard",
+  "params": [
+   "standard",
+   "stirrup_tie"
+  ],
+  "does": "bar style that is a regular bar",
+  "prog": "REVIT"
+ },
+ {
+  "id": "D8-REVIT-SPLITB-8256",
+  "key": "designoption.role",
+  "kind": "c",
+  "default": "main_model",
+  "params": [
+   "main_model",
+   "primary",
+   "secondary"
+  ],
+  "does": "the part of a project not in any design option",
+  "prog": "REVIT"
+ },
+ {
+  "id": "D8-REVIT-SPLITB-9505",
+  "key": "publish.manual_batches_max",
+  "kind": "i",
+  "default": 0,
+  "params": [
+   0,
+   100
+  ],
+  "does": "the most manual batches a large sheet set may need to publish",
+  "prog": "REVIT"
+ },
+ {
+  "id": "D8-REVIT-SPLITB-9514",
+  "key": "mac.suite_failures_max",
+  "kind": "i",
+  "default": 0,
+  "params": [
+   0,
+   1000
+  ],
+  "does": "the most failing tests of the parity suite allowed on the macOS build",
+  "prog": "REVIT"
+ }
+]
