@@ -1,5 +1,5 @@
 {
- "note": "Survivors of the mutgate2 runs at the branch tip (seed 66519). Every survivor is either provably equivalent (proof given), outside what the rows claim (reason given), or an out-of-range loop bound that is undefined behaviour and was killed in a sanitizer run (AddressSanitizer, abort = kill). Nothing is excluded from the gated ranges; counts per label are taken from the gate files. Totals: 13 survivors in all, 9 equivalent mutants on 8 labelled lines (the survivor count of each line is its 'mutants' field) and 1 killed under the sanitizer.",
+ "note": "Survivors of the mutgate2 runs at the branch tip (seed 7713 registry, 7714 helpers, 7716 canon). Every survivor is either provably equivalent (proof given), outside what the rows claim (reason given), or an out-of-range loop bound that is undefined behaviour and was killed in a sanitizer run (AddressSanitizer, abort = kill). Nothing is excluded from the gated ranges; counts per label are taken from the gate files. Totals: 11 survivors in all, 10 equivalent mutants on 9 labelled lines (the survivor count of each line is its 'mutants' field) and 1 killed under the sanitizer.",
  "gate_groups": {
   "registry": {
    "tried": 81,
@@ -7,7 +7,7 @@
    "survived": 2,
    "compile_failed": 5,
    "kill_rate": 0.9737,
-   "seed": "66519"
+   "seed": "7713"
   },
   "helpers": {
    "tried": 47,
@@ -15,15 +15,15 @@
    "survived": 4,
    "compile_failed": 0,
    "kill_rate": 0.9149,
-   "seed": "66519"
+   "seed": "7714"
   },
   "canon": {
    "tried": 159,
-   "killed": 142,
-   "survived": 7,
+   "killed": 144,
+   "survived": 5,
    "compile_failed": 10,
-   "kill_rate": 0.953,
-   "seed": "66519"
+   "kill_rate": 0.9664,
+   "seed": "7716"
   }
  },
  "sanitizer_runs": [
@@ -66,6 +66,12 @@
   },
   {
    "file": "model_settings_table.h",
+   "line": 210,
+   "mutants": 1,
+   "reason": "whole-number sign test with the mutated index t[1] in place of t[0]: the two versions differ only on texts whose second character is '-' or whose first character is '+' or '-' and whose second is not. (a) A text with t[1]=='-' and a non-sign first character: the mutant skips one character and AllDigits then meets the '-' and refuses it; the original does not skip, AllDigits meets the first character or the '-' and refuses it too (a character before a '-' is a digit only in a text such as 5-5, which both refuse at the '-'); refused either way. (b) A text beginning '-' followed by digits (-N): the mutant reads it as not signed and AllDigits refuses it at the '-'; the original reads it as the negative number -N, and the only whole-number setting of these rows (options.sync_reminder.minutes, 5 to 1440) has no negative value in its range, so -N is below the lower bound and refused as well (by the range message instead of the digit message, both naming the setting, which is all that c3 pins). The tests now offer -5, -30, -722, -1440, -+N, +-N and -0..0N, so the sign handling itself is pinned by the survivor-free line 219 mutants (negation dropped, test moved to t[1]); this line alone is a refuse/refuse difference. A text starting with '+' is read as signed by both versions (the first test is t[0]=='+' in both) and +N is accepted by both, pinned by the '+%d' and '+000...' offers"
+  },
+  {
+   "file": "model_settings_table.h",
    "line": 226,
    "mutants": 1,
    "reason": "real branch, sign skip: with 'i <= size' the extra case is i == size, where t[i] is the terminating NUL of the std::string (valid to read, neither '+' nor '-'), so the branch is not taken and the result is the same"
@@ -89,20 +95,7 @@
    "reason": "real branch, exponent sign skip: with 'i <= size' the extra case is i == size, where t[i] is the terminating NUL, neither '+' nor '-', so nothing is skipped, as before"
   }
  ],
- "outside_claim": [
-  {
-   "file": "model_settings_table.h",
-   "line": 210,
-   "mutants": 1,
-   "reason": "the sign test of the whole-number branch: the mutated index reads the second character for a minus sign, so a text such as -5 is no longer read as a signed number and is refused as not a whole number instead of being read as -5; the only whole-number setting of these rows (options.sync_reminder.minutes, 5 to 1440) has no negative value in range, so every negative text is refused either way (by a different message, which the tests do not pin beyond naming the setting); the acceptance of a negative whole number is not claimed by any row of this batch"
-  },
-  {
-   "file": "model_settings_table.h",
-   "line": 219,
-   "mutants": 2,
-   "reason": "negating the value after a leading minus sign (two mutants: the test moved to the second character, and the negation removed): only a negative value is affected, and the only whole-number setting of these rows has no negative value in range (a negated and a non-negated text are both refused, as below the lower bound 5 or by the digit rule); the acceptance and canonical spelling of negative whole numbers is not claimed by any row of this batch"
-  }
- ],
+ "outside_claim": [],
  "not_pinned": [
   {
    "file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",

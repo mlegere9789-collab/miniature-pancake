@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/cad_limit_settings_censusonehundredsixtythree.h",
+"line": 44,
+"original": "ms::MkSwitch(\"macros.document_ask_first\", true),",
+"mutated": "ms::MkSwitch(\"macros.document_ask_first\", false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/cad_limit_settings_censusonehundredsixtythree.h",
+"line": 44,
+"original": "ms::MkSwitch(\"macros.document_ask_first\", true),",
+"mutated": "ms::MkSwitch(\"macros.document_ask_firstx\", true),",
+"status": "killed",
+"round": "key renamed"
+}
+]

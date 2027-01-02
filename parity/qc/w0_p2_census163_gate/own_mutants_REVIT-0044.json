@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/cad_limit_settings_censusonehundredsixtythree.h",
+"line": 40,
+"original": "ms::MkSwitch(\"wall.room_bounding\", true),",
+"mutated": "ms::MkSwitch(\"wall.room_bounding\", false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/cad_limit_settings_censusonehundredsixtythree.h",
+"line": 40,
+"original": "ms::MkSwitch(\"wall.room_bounding\", true),",
+"mutated": "ms::MkSwitch(\"wall.room_boundingx\", true),",
+"status": "killed",
+"round": "key renamed"
+}
+]

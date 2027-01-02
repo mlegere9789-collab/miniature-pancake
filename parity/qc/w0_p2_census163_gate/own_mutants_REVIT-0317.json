@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/cad_limit_settings_censusonehundredsixtythree.h",
+"line": 34,
+"original": "ms::MkChoice(\"piping.system_class\", {\"domestic_hot_water\", \"domestic_cold_water\", \"sanitary\", \"fire_protection_wet\", \"fire_protection_dry\"}, \"sanitary\"),",
+"mutated": "ms::MkChoice(\"piping.system_class\", {\"domestic_hot_water\", \"domestic_cold_water\", \"sanitary\", \"fire_protection_wet\", \"fire_protection_dry\"}, \"domestic_hot_water\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/cad_limit_settings_censusonehundredsixtythree.h",
+"line": 34,
+"original": "ms::MkChoice(\"piping.system_class\", {\"domestic_hot_water\", \"domestic_cold_water\", \"sanitary\", \"fire_protection_wet\", \"fire_protection_dry\"}, \"sanitary\"),",
+"mutated": "ms::MkChoice(\"piping.system_classx\", {\"domestic_hot_water\", \"domestic_cold_water\", \"sanitary\", \"fire_protection_wet\", \"fire_protection_dry\"}, \"sanitary\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/cad_limit_settings_censusonehundredsixtythree.h",
+"line": 34,
+"original": "ms::MkChoice(\"piping.system_class\", {\"domestic_hot_water\", \"domestic_cold_water\", \"sanitary\", \"fire_protection_wet\", \"fire_protection_dry\"}, \"sanitary\"),",
+"mutated": "ms::MkChoice(\"piping.system_class\", {\"domestic_hot_waterz\", \"domestic_cold_water\", \"sanitary\", \"fire_protection_wet\", \"fire_protection_dry\"}, \"sanitary\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/cad_limit_settings_censusonehundredsixtythree.h",
+"line": 34,
+"original": "ms::MkChoice(\"piping.system_class\", {\"domestic_hot_water\", \"domestic_cold_water\", \"sanitary\", \"fire_protection_wet\", \"fire_protection_dry\"}, \"sanitary\"),",
+"mutated": "ms::MkChoice(\"piping.system_class\", {\"domestic_hot_water\", \"domestic_cold_water\", \"sanitary\", \"fire_protection_wet\"}, \"sanitary\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/cad_limit_settings_censusonehundredsixtythree.h",
+"line": 34,
+"original": "ms::MkChoice(\"piping.system_class\", {\"domestic_hot_water\", \"domestic_cold_water\", \"sanitary\", \"fire_protection_wet\", \"fire_protection_dry\"}, \"sanitary\"),",
+"mutated": "ms::MkChoice(\"piping.system_class\", {\"domestic_hot_water\", \"domestic_cold_water\", \"sanitary\", \"fire_protection_wet\", \"fire_protection_dry\", \"zz\"}, \"sanitary\"),",
+"status": "killed",
+"round": "word added"
+}
+]
