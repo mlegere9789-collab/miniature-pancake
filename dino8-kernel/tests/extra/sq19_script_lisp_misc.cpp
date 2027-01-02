@@ -248,6 +248,8 @@ D8_EXTRA_TEST(Sq19ScriptLisp0314VlCmdf) {
   h.accept = false;
   ExpectError(in, row, "(vl-cmdf \"._line\" '(0 0))");
   Report(h.calls.size() == 1, row, "refused command", "the command line was called once", std::to_string(h.calls.size()));
+  // The refusal names the command (the first piece), not a later piece.
+  ExpectErrorHas(in, row, "(vl-cmdf \"._line\" '(0 0))", "command failed: ._line");
   h.accept = true;
   h.calls.clear();
   CheckOutputBeforeCommand(in, h, row, "vl-cmdf");
@@ -303,6 +305,8 @@ D8_EXTRA_TEST(Sq19ScriptLisp0136Command) {
   Report(h.calls.empty(), row, "bad arguments", "the command line was never called", std::to_string(h.calls.size()));
   h.accept = false;
   ExpectError(in, row, "(command \"._line\" \"0,0\")");
+  // The refusal names the command (the first piece), not a later piece.
+  ExpectErrorHas(in, row, "(command \"._circle\" \"5,4\" \"_d\")", "command failed: ._circle");
   h.accept = true;
   CheckOutputBeforeCommand(in, h, row, "command");
   ExpectNil(in, row, "(command \"regen\")");
