@@ -68,6 +68,7 @@ for r in rows:
     lines.append(json.dumps({"row": r["id"], "tests": [r["test"]], "files": [GROUPS[g][0] for g in gs], "gate_files": gfiles, "gate_kill_rate": round(killed / float(killed + survived), 4),
                              "gate_mutants": valid, "gate_group": "enscape_family", "gate_scope": "; ".join("%s: %s" % (GROUPS[g][0].split("/")[-1], GROUPS[g][1]) for g in gs) + "; every mutant of the ranges, seeds " + ", ".join("%s %s" % (g, gate[g]["seed"]) for g in gs) + ", run at the branch tip commit " + gate[gs[0]]["commit"][:12],
                              "survivors_justified": surv.get("justified", []), "own_mutants": len(own) if suf in OWN_ROWS else 0, "own_killed": sum(1 for o in own if o["status"].startswith("killed")) if suf in OWN_ROWS else 0}))
+manifest["allow_test_edits"] = ["dino8-kernel/tests/extra/data/fam_bimarch3_data.h:generated table of the bimarch3 family regenerated with added cases on this branch; every pre-existing line is kept apart from the numbering of the arrays and the counts of the block row"]
 json.dump(manifest, open(os.path.join(ROOT, "tools", "xo", "batch_enscape.json"), "w"), indent=1)
 open(os.path.join(ROOT, "parity", "qc", "w0_p2_enscape_mutants.jsonl"), "w").write("\n".join(lines) + "\n")
 tot = lambda k: sum(g[k] for g in gate.values())

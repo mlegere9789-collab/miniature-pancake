@@ -547,5 +547,8 @@
     "dino8-kernel/include/dino8/kernel/outscape_sq29.h": "all code of the header, lines 28 to the end"
    }
   }
+ ],
+ "allow_test_edits": [
+  "dino8-kernel/tests/extra/data/fam_bimarch3_data.h:generated table regenerated with added cases; every pre-existing line is kept apart from the numbering of the arrays and the counts of the block row (checked by comparing the lines with the numbering removed)"
  ]
 }
