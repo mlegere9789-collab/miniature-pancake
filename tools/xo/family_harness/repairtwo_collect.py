@@ -9,6 +9,7 @@ line and the row is in `rows` (when given). Labels: equivalent (with the proof i
 sanitizer, see the asan record) or outside the claim (with the reason). A survivor that no rule matches stops the run. Python 3.9, standard library only."""
 import json
 import os
+import subprocess
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -50,7 +51,13 @@ def main():
         if valid < 1 or rate < 0.9:
             problems.append("%s: raw rate %.4f below 0.9 (valid %d)" % (rid, rate, valid))
         if d.get("commit", "")[:8] != commit[:8]:
-            problems.append("%s: gate commit %s is not the tip %s" % (rid, d.get("commit", "")[:8], commit[:8]))
+            # a record older than the tip is accepted only when no file of the code or the tests differs between its commit and the tip, except the two shared support
+            # headers of the settings families, and the row is not of those two families
+            changed = subprocess.run(["git", "diff", "--name-only", d["commit"], commit, "--", "dino8-kernel", "dino8-app"], cwd=wt, stdout=subprocess.PIPE, universal_newlines=True).stdout.split()
+            support = {"dino8-kernel/tests/extra/fam_censusfortythree_support.h", "dino8-kernel/tests/extra/fam_censusfiftysix_support.h"}
+            of_families = any(f in (RG.C43, RG.C56) for f in spec)
+            if of_families or not set(changed) <= support:
+                problems.append("%s: gate commit %s is not the tip %s (changed: %s)" % (rid, d.get("commit", "")[:8], commit[:8], changed[:3]))
         rec[rid] = {"seed": d["seed"], "commit": d["commit"], "valid": valid, "killed": d["killed"], "survived": d["survived"], "compile_failed": d["compile_failed"], "kill_rate": rate,
                     "below_20_valid": valid < 20, "files": list(spec), "lines": {f: ["%d-%d" % r for r in RG.merged(rg)] for f, rg in spec.items()}, "survivors": sv_out}
         groups.append({"gate": path, "test": test, "files": list(spec), "lines": [f + ":" + ",".join("%d-%d" % r for r in RG.merged(rg)) for f, rg in spec.items()], "seed": str(d["seed"]), "rows": [rid]})
@@ -76,7 +83,7 @@ def main():
     old = json.load(open(os.path.join(wt, "parity/qc/w0_p2_repair2_gate/survivors.json"), encoding="utf-8"))
     out = {"note": "Survivors of the row-level mutgate2 runs of this batch (each row gated alone with its own test over the lines it claims, every mutant the tool generates). label: equivalent (with the proof), "
                    "ub-killed (the mutant reads outside an array; it aborts under -fsanitize=address,undefined with the library assertions, see the asan_*.json records) or outside the claim.",
-           "rows": rec, "sanitizer_records": old.get("sanitizer_records", [])}
+           "rows": rec, "sanitizer_records": sorted(f for f in os.listdir(os.path.join(wt, "parity/qc/w0_p2_repair2_gate")) if f.startswith("asan_repairtwo_"))}
     json.dump(out, open(os.path.join(wt, "parity/qc/w0_p2_repair2_gate/survivors.json"), "w", encoding="utf-8"), indent=1, ensure_ascii=False)
     print("collected %d rows; rows with fewer than 20 valid mutants: %s" % (len(rec), [r for r, v in rec.items() if v["below_20_valid"]]))
 

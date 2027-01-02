@@ -6,6 +6,6 @@
   "mutated": "    for (std::size_t i = 0; i <= kSpecCount; ++i) values_.push_back(kSpecs[i].def);",
   "operator": "relational",
   "status": "killed (sanitizer or library assertion abort)",
-  "abort": "/tmp/claude-0/s/459424957204/scratchpad/w/r2_asan/a43/san_ovl/dino8/kernel/option_settings_census43.h:226:77: runtime error: index 42 out of bounds for type 'Spec [42]'"
+  "abort": "/tmp/claude-0/s/459424957204/scratchpad/b/asan_scr43/san_ovl/dino8/kernel/option_settings_census43.h:226:77: runtime error: index 42 out of bounds for type 'Spec [42]'"
  }
 ]

@@ -1,612 +1,2259 @@
 {
- "note": "Survivors of the mutgate2 runs of this batch (every mutant the tool generates over the claimed lines, --max above the mutant count, --jobs 1). label: equivalent (with the proof), ub-killed (the mutant reads outside an array or string; it aborts under -fsanitize=address,undefined with the library assertions, see the asan_*.json records) or outside the claim. Labels taken from the family survivor records (tools/xo/family_harness) where the survivor is the same line and change, new ones written here.",
- "gates": {
-  "census39_tex": {
-   "seed": "9107",
-   "mutants_tried": 330,
-   "killed": 316,
-   "survived": 5,
-   "compile_failed": 9,
-   "kill_rate": 0.9844,
-   "commit": "7c34a23fd12c5e5ee743bc933c9fb310afe39aaa",
-   "worktrees_clean": true
-  },
-  "census40_profile": {
-   "seed": "9109",
-   "mutants_tried": 446,
-   "killed": 400,
-   "survived": 1,
-   "compile_failed": 45,
-   "kill_rate": 0.9975,
-   "commit": "7c34a23fd12c5e5ee743bc933c9fb310afe39aaa",
-   "worktrees_clean": true
-  },
-  "census43_settings": {
-   "seed": "9104",
-   "mutants_tried": 455,
-   "killed": 395,
-   "survived": 15,
-   "compile_failed": 45,
-   "kill_rate": 0.9634,
-   "commit": "7c34a23fd12c5e5ee743bc933c9fb310afe39aaa",
-   "worktrees_clean": true
-  },
-  "census53_acad": {
-   "seed": "9105",
-   "mutants_tried": 81,
-   "killed": 74,
-   "survived": 2,
-   "compile_failed": 5,
-   "kill_rate": 0.9737,
-   "commit": "7c34a23fd12c5e5ee743bc933c9fb310afe39aaa",
-   "worktrees_clean": true
-  },
-  "census53_model": {
-   "seed": "9106",
-   "mutants_tried": 257,
-   "killed": 233,
-   "survived": 8,
-   "compile_failed": 16,
-   "kill_rate": 0.9668,
-   "commit": "7c34a23fd12c5e5ee743bc933c9fb310afe39aaa",
-   "worktrees_clean": true
-  },
-  "census54_xf": {
-   "seed": "9102",
-   "mutants_tried": 369,
-   "killed": 352,
+ "note": "Survivors of the row-level mutgate2 runs of this batch (each row gated alone with its own test over the lines it claims, every mutant the tool generates). label: equivalent (with the proof), ub-killed (the mutant reads outside an array; it aborts under -fsanitize=address,undefined with the library assertions, see the asan_*.json records) or outside the claim.",
+ "rows": {
+  "D8-ARCHICAD-CENSUS-0400": {
+   "seed": "9500",
+   "commit": "749d7af70a1755f590b73954c20a31b3e17b1419",
+   "valid": 133,
+   "killed": 129,
    "survived": 4,
-   "compile_failed": 13,
-   "kill_rate": 0.9888,
-   "commit": "7c34a23fd12c5e5ee743bc933c9fb310afe39aaa",
-   "worktrees_clean": true
+   "compile_failed": 5,
+   "kill_rate": 0.9699,
+   "below_20_valid": false,
+   "files": [
+    "dino8-kernel/include/dino8/kernel/transform_stack.h"
+   ],
+   "lines": {
+    "dino8-kernel/include/dino8/kernel/transform_stack.h": [
+     "27-40",
+     "43-51",
+     "57-68",
+     "70-76",
+     "84-87",
+     "122-124",
+     "126-135"
+    ]
+   },
+   "survivors": [
+    {
+     "file": "dino8-kernel/include/dino8/kernel/transform_stack.h",
+     "line": 128,
+     "operator": "literal-int",
+     "mutation": "3 -> 4",
+     "label": "equivalent",
+     "reason": "a parameter declared as an array of N doubles has the type pointer to double, so the bound N is ignored by the compiler and the changed bound changes no behaviour"
+    },
+    {
+     "file": "dino8-kernel/include/dino8/kernel/transform_stack.h",
+     "line": 128,
+     "operator": "literal-int",
+     "mutation": "3 -> 4",
+     "label": "equivalent",
+     "reason": "a parameter declared as an array of N doubles has the type pointer to double, so the bound N is ignored by the compiler and the changed bound changes no behaviour"
+    },
+    {
+     "file": "dino8-kernel/include/dino8/kernel/transform_stack.h",
+     "line": 128,
+     "operator": "literal-int",
+     "mutation": "3 -> 2",
+     "label": "equivalent",
+     "reason": "a parameter declared as an array of N doubles has the type pointer to double, so the bound N is ignored by the compiler and the changed bound changes no behaviour"
+    },
+    {
+     "file": "dino8-kernel/include/dino8/kernel/transform_stack.h",
+     "line": 128,
+     "operator": "literal-int",
+     "mutation": "3 -> 2",
+     "label": "equivalent",
+     "reason": "a parameter declared as an array of N doubles has the type pointer to double, so the bound N is ignored by the compiler and the changed bound changes no behaviour"
+    }
+   ]
   },
-  "census56_settings": {
-   "seed": "9103",
-   "mutants_tried": 273,
-   "killed": 240,
-   "survived": 6,
-   "compile_failed": 27,
-   "kill_rate": 0.9756,
-   "commit": "7c34a23fd12c5e5ee743bc933c9fb310afe39aaa",
-   "worktrees_clean": true
+  "D8-ARCHICAD-CENSUS-0401": {
+   "seed": "9501",
+   "commit": "749d7af70a1755f590b73954c20a31b3e17b1419",
+   "valid": 133,
+   "killed": 129,
+   "survived": 4,
+   "compile_failed": 5,
+   "kill_rate": 0.9699,
+   "below_20_valid": false,
+   "files": [
+    "dino8-kernel/include/dino8/kernel/transform_stack.h"
+   ],
+   "lines": {
+    "dino8-kernel/include/dino8/kernel/transform_stack.h": [
+     "27-40",
+     "43-51",
+     "57-68",
+     "70-76",
+     "84-87",
+     "122-124",
+     "126-135"
+    ]
+   },
+   "survivors": [
+    {
+     "file": "dino8-kernel/include/dino8/kernel/transform_stack.h",
+     "line": 128,
+     "operator": "literal-int",
+     "mutation": "3 -> 2",
+     "label": "equivalent",
+     "reason": "a parameter declared as an array of N doubles has the type pointer to double, so the bound N is ignored by the compiler and the changed bound changes no behaviour"
+    },
+    {
+     "file": "dino8-kernel/include/dino8/kernel/transform_stack.h",
+     "line": 128,
+     "operator": "literal-int",
+     "mutation": "3 -> 2",
+     "label": "equivalent",
+     "reason": "a parameter declared as an array of N doubles has the type pointer to double, so the bound N is ignored by the compiler and the changed bound changes no behaviour"
+    },
+    {
+     "file": "dino8-kernel/include/dino8/kernel/transform_stack.h",
+     "line": 128,
+     "operator": "literal-int",
+     "mutation": "3 -> 4",
+     "label": "equivalent",
+     "reason": "a parameter declared as an array of N doubles has the type pointer to double, so the bound N is ignored by the compiler and the changed bound changes no behaviour"
+    },
+    {
+     "file": "dino8-kernel/include/dino8/kernel/transform_stack.h",
+     "line": 128,
+     "operator": "literal-int",
+     "mutation": "3 -> 4",
+     "label": "equivalent",
+     "reason": "a parameter declared as an array of N doubles has the type pointer to double, so the bound N is ignored by the compiler and the changed bound changes no behaviour"
+    }
+   ]
   },
-  "census88_prompt": {
-   "seed": "9101",
-   "mutants_tried": 322,
-   "killed": 312,
-   "survived": 3,
+  "D8-ARCHICAD-CENSUS-0402": {
+   "seed": "9502",
+   "commit": "749d7af70a1755f590b73954c20a31b3e17b1419",
+   "valid": 133,
+   "killed": 129,
+   "survived": 4,
+   "compile_failed": 5,
+   "kill_rate": 0.9699,
+   "below_20_valid": false,
+   "files": [
+    "dino8-kernel/include/dino8/kernel/transform_stack.h"
+   ],
+   "lines": {
+    "dino8-kernel/include/dino8/kernel/transform_stack.h": [
+     "27-40",
+     "43-51",
+     "57-68",
+     "70-76",
+     "84-87",
+     "122-124",
+     "126-135"
+    ]
+   },
+   "survivors": [
+    {
+     "file": "dino8-kernel/include/dino8/kernel/transform_stack.h",
+     "line": 128,
+     "operator": "literal-int",
+     "mutation": "3 -> 4",
+     "label": "equivalent",
+     "reason": "a parameter declared as an array of N doubles has the type pointer to double, so the bound N is ignored by the compiler and the changed bound changes no behaviour"
+    },
+    {
+     "file": "dino8-kernel/include/dino8/kernel/transform_stack.h",
+     "line": 128,
+     "operator": "literal-int",
+     "mutation": "3 -> 2",
+     "label": "equivalent",
+     "reason": "a parameter declared as an array of N doubles has the type pointer to double, so the bound N is ignored by the compiler and the changed bound changes no behaviour"
+    },
+    {
+     "file": "dino8-kernel/include/dino8/kernel/transform_stack.h",
+     "line": 128,
+     "operator": "literal-int",
+     "mutation": "3 -> 4",
+     "label": "equivalent",
+     "reason": "a parameter declared as an array of N doubles has the type pointer to double, so the bound N is ignored by the compiler and the changed bound changes no behaviour"
+    },
+    {
+     "file": "dino8-kernel/include/dino8/kernel/transform_stack.h",
+     "line": 128,
+     "operator": "literal-int",
+     "mutation": "3 -> 2",
+     "label": "equivalent",
+     "reason": "a parameter declared as an array of N doubles has the type pointer to double, so the bound N is ignored by the compiler and the changed bound changes no behaviour"
+    }
+   ]
+  },
+  "D8-ARCHICAD-CENSUS-0403": {
+   "seed": "9503",
+   "commit": "749d7af70a1755f590b73954c20a31b3e17b1419",
+   "valid": 133,
+   "killed": 129,
+   "survived": 4,
+   "compile_failed": 5,
+   "kill_rate": 0.9699,
+   "below_20_valid": false,
+   "files": [
+    "dino8-kernel/include/dino8/kernel/transform_stack.h"
+   ],
+   "lines": {
+    "dino8-kernel/include/dino8/kernel/transform_stack.h": [
+     "27-40",
+     "43-51",
+     "57-68",
+     "70-76",
+     "84-84",
+     "88-91",
+     "122-124",
+     "126-135"
+    ]
+   },
+   "survivors": [
+    {
+     "file": "dino8-kernel/include/dino8/kernel/transform_stack.h",
+     "line": 128,
+     "operator": "literal-int",
+     "mutation": "3 -> 2",
+     "label": "equivalent",
+     "reason": "a parameter declared as an array of N doubles has the type pointer to double, so the bound N is ignored by the compiler and the changed bound changes no behaviour"
+    },
+    {
+     "file": "dino8-kernel/include/dino8/kernel/transform_stack.h",
+     "line": 128,
+     "operator": "literal-int",
+     "mutation": "3 -> 4",
+     "label": "equivalent",
+     "reason": "a parameter declared as an array of N doubles has the type pointer to double, so the bound N is ignored by the compiler and the changed bound changes no behaviour"
+    },
+    {
+     "file": "dino8-kernel/include/dino8/kernel/transform_stack.h",
+     "line": 128,
+     "operator": "literal-int",
+     "mutation": "3 -> 2",
+     "label": "equivalent",
+     "reason": "a parameter declared as an array of N doubles has the type pointer to double, so the bound N is ignored by the compiler and the changed bound changes no behaviour"
+    },
+    {
+     "file": "dino8-kernel/include/dino8/kernel/transform_stack.h",
+     "line": 128,
+     "operator": "literal-int",
+     "mutation": "3 -> 4",
+     "label": "equivalent",
+     "reason": "a parameter declared as an array of N doubles has the type pointer to double, so the bound N is ignored by the compiler and the changed bound changes no behaviour"
+    }
+   ]
+  },
+  "D8-ARCHICAD-CENSUS-0404": {
+   "seed": "9504",
+   "commit": "749d7af70a1755f590b73954c20a31b3e17b1419",
+   "valid": 142,
+   "killed": 138,
+   "survived": 4,
+   "compile_failed": 6,
+   "kill_rate": 0.9718,
+   "below_20_valid": false,
+   "files": [
+    "dino8-kernel/include/dino8/kernel/transform_stack.h"
+   ],
+   "lines": {
+    "dino8-kernel/include/dino8/kernel/transform_stack.h": [
+     "27-40",
+     "43-51",
+     "57-68",
+     "70-76",
+     "84-84",
+     "92-95",
+     "122-124",
+     "126-135"
+    ]
+   },
+   "survivors": [
+    {
+     "file": "dino8-kernel/include/dino8/kernel/transform_stack.h",
+     "line": 128,
+     "operator": "literal-int",
+     "mutation": "3 -> 4",
+     "label": "equivalent",
+     "reason": "a parameter declared as an array of N doubles has the type pointer to double, so the bound N is ignored by the compiler and the changed bound changes no behaviour"
+    },
+    {
+     "file": "dino8-kernel/include/dino8/kernel/transform_stack.h",
+     "line": 128,
+     "operator": "literal-int",
+     "mutation": "3 -> 2",
+     "label": "equivalent",
+     "reason": "a parameter declared as an array of N doubles has the type pointer to double, so the bound N is ignored by the compiler and the changed bound changes no behaviour"
+    },
+    {
+     "file": "dino8-kernel/include/dino8/kernel/transform_stack.h",
+     "line": 128,
+     "operator": "literal-int",
+     "mutation": "3 -> 2",
+     "label": "equivalent",
+     "reason": "a parameter declared as an array of N doubles has the type pointer to double, so the bound N is ignored by the compiler and the changed bound changes no behaviour"
+    },
+    {
+     "file": "dino8-kernel/include/dino8/kernel/transform_stack.h",
+     "line": 128,
+     "operator": "literal-int",
+     "mutation": "3 -> 4",
+     "label": "equivalent",
+     "reason": "a parameter declared as an array of N doubles has the type pointer to double, so the bound N is ignored by the compiler and the changed bound changes no behaviour"
+    }
+   ]
+  },
+  "D8-ARCHICAD-CENSUS-0405": {
+   "seed": "9505",
+   "commit": "749d7af70a1755f590b73954c20a31b3e17b1419",
+   "valid": 142,
+   "killed": 138,
+   "survived": 4,
+   "compile_failed": 6,
+   "kill_rate": 0.9718,
+   "below_20_valid": false,
+   "files": [
+    "dino8-kernel/include/dino8/kernel/transform_stack.h"
+   ],
+   "lines": {
+    "dino8-kernel/include/dino8/kernel/transform_stack.h": [
+     "27-40",
+     "43-51",
+     "57-68",
+     "70-76",
+     "84-84",
+     "92-95",
+     "122-124",
+     "126-135"
+    ]
+   },
+   "survivors": [
+    {
+     "file": "dino8-kernel/include/dino8/kernel/transform_stack.h",
+     "line": 128,
+     "operator": "literal-int",
+     "mutation": "3 -> 2",
+     "label": "equivalent",
+     "reason": "a parameter declared as an array of N doubles has the type pointer to double, so the bound N is ignored by the compiler and the changed bound changes no behaviour"
+    },
+    {
+     "file": "dino8-kernel/include/dino8/kernel/transform_stack.h",
+     "line": 128,
+     "operator": "literal-int",
+     "mutation": "3 -> 4",
+     "label": "equivalent",
+     "reason": "a parameter declared as an array of N doubles has the type pointer to double, so the bound N is ignored by the compiler and the changed bound changes no behaviour"
+    },
+    {
+     "file": "dino8-kernel/include/dino8/kernel/transform_stack.h",
+     "line": 128,
+     "operator": "literal-int",
+     "mutation": "3 -> 2",
+     "label": "equivalent",
+     "reason": "a parameter declared as an array of N doubles has the type pointer to double, so the bound N is ignored by the compiler and the changed bound changes no behaviour"
+    },
+    {
+     "file": "dino8-kernel/include/dino8/kernel/transform_stack.h",
+     "line": 128,
+     "operator": "literal-int",
+     "mutation": "3 -> 4",
+     "label": "equivalent",
+     "reason": "a parameter declared as an array of N doubles has the type pointer to double, so the bound N is ignored by the compiler and the changed bound changes no behaviour"
+    }
+   ]
+  },
+  "D8-ARCHICAD-CENSUS-0406": {
+   "seed": "9506",
+   "commit": "749d7af70a1755f590b73954c20a31b3e17b1419",
+   "valid": 142,
+   "killed": 138,
+   "survived": 4,
+   "compile_failed": 6,
+   "kill_rate": 0.9718,
+   "below_20_valid": false,
+   "files": [
+    "dino8-kernel/include/dino8/kernel/transform_stack.h"
+   ],
+   "lines": {
+    "dino8-kernel/include/dino8/kernel/transform_stack.h": [
+     "27-40",
+     "43-51",
+     "57-68",
+     "70-76",
+     "84-84",
+     "92-95",
+     "122-124",
+     "126-135"
+    ]
+   },
+   "survivors": [
+    {
+     "file": "dino8-kernel/include/dino8/kernel/transform_stack.h",
+     "line": 128,
+     "operator": "literal-int",
+     "mutation": "3 -> 2",
+     "label": "equivalent",
+     "reason": "a parameter declared as an array of N doubles has the type pointer to double, so the bound N is ignored by the compiler and the changed bound changes no behaviour"
+    },
+    {
+     "file": "dino8-kernel/include/dino8/kernel/transform_stack.h",
+     "line": 128,
+     "operator": "literal-int",
+     "mutation": "3 -> 4",
+     "label": "equivalent",
+     "reason": "a parameter declared as an array of N doubles has the type pointer to double, so the bound N is ignored by the compiler and the changed bound changes no behaviour"
+    },
+    {
+     "file": "dino8-kernel/include/dino8/kernel/transform_stack.h",
+     "line": 128,
+     "operator": "literal-int",
+     "mutation": "3 -> 2",
+     "label": "equivalent",
+     "reason": "a parameter declared as an array of N doubles has the type pointer to double, so the bound N is ignored by the compiler and the changed bound changes no behaviour"
+    },
+    {
+     "file": "dino8-kernel/include/dino8/kernel/transform_stack.h",
+     "line": 128,
+     "operator": "literal-int",
+     "mutation": "3 -> 4",
+     "label": "equivalent",
+     "reason": "a parameter declared as an array of N doubles has the type pointer to double, so the bound N is ignored by the compiler and the changed bound changes no behaviour"
+    }
+   ]
+  },
+  "D8-ARCHICAD-CENSUS-0407": {
+   "seed": "9507",
+   "commit": "749d7af70a1755f590b73954c20a31b3e17b1419",
+   "valid": 147,
+   "killed": 143,
+   "survived": 4,
+   "compile_failed": 6,
+   "kill_rate": 0.9728,
+   "below_20_valid": false,
+   "files": [
+    "dino8-kernel/include/dino8/kernel/transform_stack.h"
+   ],
+   "lines": {
+    "dino8-kernel/include/dino8/kernel/transform_stack.h": [
+     "27-40",
+     "43-51",
+     "57-68",
+     "70-76",
+     "84-84",
+     "96-100",
+     "122-124",
+     "126-135"
+    ]
+   },
+   "survivors": [
+    {
+     "file": "dino8-kernel/include/dino8/kernel/transform_stack.h",
+     "line": 128,
+     "operator": "literal-int",
+     "mutation": "3 -> 2",
+     "label": "equivalent",
+     "reason": "a parameter declared as an array of N doubles has the type pointer to double, so the bound N is ignored by the compiler and the changed bound changes no behaviour"
+    },
+    {
+     "file": "dino8-kernel/include/dino8/kernel/transform_stack.h",
+     "line": 128,
+     "operator": "literal-int",
+     "mutation": "3 -> 4",
+     "label": "equivalent",
+     "reason": "a parameter declared as an array of N doubles has the type pointer to double, so the bound N is ignored by the compiler and the changed bound changes no behaviour"
+    },
+    {
+     "file": "dino8-kernel/include/dino8/kernel/transform_stack.h",
+     "line": 128,
+     "operator": "literal-int",
+     "mutation": "3 -> 4",
+     "label": "equivalent",
+     "reason": "a parameter declared as an array of N doubles has the type pointer to double, so the bound N is ignored by the compiler and the changed bound changes no behaviour"
+    },
+    {
+     "file": "dino8-kernel/include/dino8/kernel/transform_stack.h",
+     "line": 128,
+     "operator": "literal-int",
+     "mutation": "3 -> 2",
+     "label": "equivalent",
+     "reason": "a parameter declared as an array of N doubles has the type pointer to double, so the bound N is ignored by the compiler and the changed bound changes no behaviour"
+    }
+   ]
+  },
+  "D8-ARCHICAD-CENSUS-0408": {
+   "seed": "9508",
+   "commit": "749d7af70a1755f590b73954c20a31b3e17b1419",
+   "valid": 185,
+   "killed": 181,
+   "survived": 4,
+   "compile_failed": 5,
+   "kill_rate": 0.9784,
+   "below_20_valid": false,
+   "files": [
+    "dino8-kernel/include/dino8/kernel/transform_stack.h"
+   ],
+   "lines": {
+    "dino8-kernel/include/dino8/kernel/transform_stack.h": [
+     "27-40",
+     "43-51",
+     "57-68",
+     "70-76",
+     "84-84",
+     "101-111",
+     "122-124",
+     "126-135"
+    ]
+   },
+   "survivors": [
+    {
+     "file": "dino8-kernel/include/dino8/kernel/transform_stack.h",
+     "line": 128,
+     "operator": "literal-int",
+     "mutation": "3 -> 2",
+     "label": "equivalent",
+     "reason": "a parameter declared as an array of N doubles has the type pointer to double, so the bound N is ignored by the compiler and the changed bound changes no behaviour"
+    },
+    {
+     "file": "dino8-kernel/include/dino8/kernel/transform_stack.h",
+     "line": 128,
+     "operator": "literal-int",
+     "mutation": "3 -> 2",
+     "label": "equivalent",
+     "reason": "a parameter declared as an array of N doubles has the type pointer to double, so the bound N is ignored by the compiler and the changed bound changes no behaviour"
+    },
+    {
+     "file": "dino8-kernel/include/dino8/kernel/transform_stack.h",
+     "line": 128,
+     "operator": "literal-int",
+     "mutation": "3 -> 4",
+     "label": "equivalent",
+     "reason": "a parameter declared as an array of N doubles has the type pointer to double, so the bound N is ignored by the compiler and the changed bound changes no behaviour"
+    },
+    {
+     "file": "dino8-kernel/include/dino8/kernel/transform_stack.h",
+     "line": 128,
+     "operator": "literal-int",
+     "mutation": "3 -> 4",
+     "label": "equivalent",
+     "reason": "a parameter declared as an array of N doubles has the type pointer to double, so the bound N is ignored by the compiler and the changed bound changes no behaviour"
+    }
+   ]
+  },
+  "D8-ARCHICAD-CENSUS-0409": {
+   "seed": "9509",
+   "commit": "749d7af70a1755f590b73954c20a31b3e17b1419",
+   "valid": 185,
+   "killed": 181,
+   "survived": 4,
+   "compile_failed": 5,
+   "kill_rate": 0.9784,
+   "below_20_valid": false,
+   "files": [
+    "dino8-kernel/include/dino8/kernel/transform_stack.h"
+   ],
+   "lines": {
+    "dino8-kernel/include/dino8/kernel/transform_stack.h": [
+     "27-40",
+     "43-51",
+     "57-68",
+     "70-76",
+     "84-84",
+     "101-111",
+     "122-124",
+     "126-135"
+    ]
+   },
+   "survivors": [
+    {
+     "file": "dino8-kernel/include/dino8/kernel/transform_stack.h",
+     "line": 128,
+     "operator": "literal-int",
+     "mutation": "3 -> 4",
+     "label": "equivalent",
+     "reason": "a parameter declared as an array of N doubles has the type pointer to double, so the bound N is ignored by the compiler and the changed bound changes no behaviour"
+    },
+    {
+     "file": "dino8-kernel/include/dino8/kernel/transform_stack.h",
+     "line": 128,
+     "operator": "literal-int",
+     "mutation": "3 -> 4",
+     "label": "equivalent",
+     "reason": "a parameter declared as an array of N doubles has the type pointer to double, so the bound N is ignored by the compiler and the changed bound changes no behaviour"
+    },
+    {
+     "file": "dino8-kernel/include/dino8/kernel/transform_stack.h",
+     "line": 128,
+     "operator": "literal-int",
+     "mutation": "3 -> 2",
+     "label": "equivalent",
+     "reason": "a parameter declared as an array of N doubles has the type pointer to double, so the bound N is ignored by the compiler and the changed bound changes no behaviour"
+    },
+    {
+     "file": "dino8-kernel/include/dino8/kernel/transform_stack.h",
+     "line": 128,
+     "operator": "literal-int",
+     "mutation": "3 -> 2",
+     "label": "equivalent",
+     "reason": "a parameter declared as an array of N doubles has the type pointer to double, so the bound N is ignored by the compiler and the changed bound changes no behaviour"
+    }
+   ]
+  },
+  "D8-ARCHICAD-CENSUS-0410": {
+   "seed": "9510",
+   "commit": "749d7af70a1755f590b73954c20a31b3e17b1419",
+   "valid": 185,
+   "killed": 181,
+   "survived": 4,
+   "compile_failed": 5,
+   "kill_rate": 0.9784,
+   "below_20_valid": false,
+   "files": [
+    "dino8-kernel/include/dino8/kernel/transform_stack.h"
+   ],
+   "lines": {
+    "dino8-kernel/include/dino8/kernel/transform_stack.h": [
+     "27-40",
+     "43-51",
+     "57-68",
+     "70-76",
+     "84-84",
+     "101-111",
+     "122-124",
+     "126-135"
+    ]
+   },
+   "survivors": [
+    {
+     "file": "dino8-kernel/include/dino8/kernel/transform_stack.h",
+     "line": 128,
+     "operator": "literal-int",
+     "mutation": "3 -> 4",
+     "label": "equivalent",
+     "reason": "a parameter declared as an array of N doubles has the type pointer to double, so the bound N is ignored by the compiler and the changed bound changes no behaviour"
+    },
+    {
+     "file": "dino8-kernel/include/dino8/kernel/transform_stack.h",
+     "line": 128,
+     "operator": "literal-int",
+     "mutation": "3 -> 2",
+     "label": "equivalent",
+     "reason": "a parameter declared as an array of N doubles has the type pointer to double, so the bound N is ignored by the compiler and the changed bound changes no behaviour"
+    },
+    {
+     "file": "dino8-kernel/include/dino8/kernel/transform_stack.h",
+     "line": 128,
+     "operator": "literal-int",
+     "mutation": "3 -> 4",
+     "label": "equivalent",
+     "reason": "a parameter declared as an array of N doubles has the type pointer to double, so the bound N is ignored by the compiler and the changed bound changes no behaviour"
+    },
+    {
+     "file": "dino8-kernel/include/dino8/kernel/transform_stack.h",
+     "line": 128,
+     "operator": "literal-int",
+     "mutation": "3 -> 2",
+     "label": "equivalent",
+     "reason": "a parameter declared as an array of N doubles has the type pointer to double, so the bound N is ignored by the compiler and the changed bound changes no behaviour"
+    }
+   ]
+  },
+  "D8-ARCHICAD-CENSUS-0411": {
+   "seed": "9511",
+   "commit": "749d7af70a1755f590b73954c20a31b3e17b1419",
+   "valid": 185,
+   "killed": 181,
+   "survived": 4,
+   "compile_failed": 5,
+   "kill_rate": 0.9784,
+   "below_20_valid": false,
+   "files": [
+    "dino8-kernel/include/dino8/kernel/transform_stack.h"
+   ],
+   "lines": {
+    "dino8-kernel/include/dino8/kernel/transform_stack.h": [
+     "27-40",
+     "43-51",
+     "57-68",
+     "70-76",
+     "84-84",
+     "101-111",
+     "122-124",
+     "126-135"
+    ]
+   },
+   "survivors": [
+    {
+     "file": "dino8-kernel/include/dino8/kernel/transform_stack.h",
+     "line": 128,
+     "operator": "literal-int",
+     "mutation": "3 -> 2",
+     "label": "equivalent",
+     "reason": "a parameter declared as an array of N doubles has the type pointer to double, so the bound N is ignored by the compiler and the changed bound changes no behaviour"
+    },
+    {
+     "file": "dino8-kernel/include/dino8/kernel/transform_stack.h",
+     "line": 128,
+     "operator": "literal-int",
+     "mutation": "3 -> 4",
+     "label": "equivalent",
+     "reason": "a parameter declared as an array of N doubles has the type pointer to double, so the bound N is ignored by the compiler and the changed bound changes no behaviour"
+    },
+    {
+     "file": "dino8-kernel/include/dino8/kernel/transform_stack.h",
+     "line": 128,
+     "operator": "literal-int",
+     "mutation": "3 -> 4",
+     "label": "equivalent",
+     "reason": "a parameter declared as an array of N doubles has the type pointer to double, so the bound N is ignored by the compiler and the changed bound changes no behaviour"
+    },
+    {
+     "file": "dino8-kernel/include/dino8/kernel/transform_stack.h",
+     "line": 128,
+     "operator": "literal-int",
+     "mutation": "3 -> 2",
+     "label": "equivalent",
+     "reason": "a parameter declared as an array of N doubles has the type pointer to double, so the bound N is ignored by the compiler and the changed bound changes no behaviour"
+    }
+   ]
+  },
+  "D8-ARCHICAD-CENSUS-0412": {
+   "seed": "9512",
+   "commit": "749d7af70a1755f590b73954c20a31b3e17b1419",
+   "valid": 153,
+   "killed": 149,
+   "survived": 4,
+   "compile_failed": 5,
+   "kill_rate": 0.9739,
+   "below_20_valid": false,
+   "files": [
+    "dino8-kernel/include/dino8/kernel/transform_stack.h"
+   ],
+   "lines": {
+    "dino8-kernel/include/dino8/kernel/transform_stack.h": [
+     "27-40",
+     "43-51",
+     "57-68",
+     "70-76",
+     "84-84",
+     "112-117",
+     "122-124",
+     "126-135"
+    ]
+   },
+   "survivors": [
+    {
+     "file": "dino8-kernel/include/dino8/kernel/transform_stack.h",
+     "line": 128,
+     "operator": "literal-int",
+     "mutation": "3 -> 4",
+     "label": "equivalent",
+     "reason": "a parameter declared as an array of N doubles has the type pointer to double, so the bound N is ignored by the compiler and the changed bound changes no behaviour"
+    },
+    {
+     "file": "dino8-kernel/include/dino8/kernel/transform_stack.h",
+     "line": 128,
+     "operator": "literal-int",
+     "mutation": "3 -> 2",
+     "label": "equivalent",
+     "reason": "a parameter declared as an array of N doubles has the type pointer to double, so the bound N is ignored by the compiler and the changed bound changes no behaviour"
+    },
+    {
+     "file": "dino8-kernel/include/dino8/kernel/transform_stack.h",
+     "line": 128,
+     "operator": "literal-int",
+     "mutation": "3 -> 2",
+     "label": "equivalent",
+     "reason": "a parameter declared as an array of N doubles has the type pointer to double, so the bound N is ignored by the compiler and the changed bound changes no behaviour"
+    },
+    {
+     "file": "dino8-kernel/include/dino8/kernel/transform_stack.h",
+     "line": 128,
+     "operator": "literal-int",
+     "mutation": "3 -> 4",
+     "label": "equivalent",
+     "reason": "a parameter declared as an array of N doubles has the type pointer to double, so the bound N is ignored by the compiler and the changed bound changes no behaviour"
+    }
+   ]
+  },
+  "D8-ARCHICAD-CENSUS-0413": {
+   "seed": "9513",
+   "commit": "749d7af70a1755f590b73954c20a31b3e17b1419",
+   "valid": 158,
+   "killed": 154,
+   "survived": 4,
+   "compile_failed": 6,
+   "kill_rate": 0.9747,
+   "below_20_valid": false,
+   "files": [
+    "dino8-kernel/include/dino8/kernel/transform_stack.h"
+   ],
+   "lines": {
+    "dino8-kernel/include/dino8/kernel/transform_stack.h": [
+     "27-40",
+     "43-51",
+     "57-84",
+     "121-124",
+     "126-135"
+    ]
+   },
+   "survivors": [
+    {
+     "file": "dino8-kernel/include/dino8/kernel/transform_stack.h",
+     "line": 128,
+     "operator": "literal-int",
+     "mutation": "3 -> 2",
+     "label": "equivalent",
+     "reason": "a parameter declared as an array of N doubles has the type pointer to double, so the bound N is ignored by the compiler and the changed bound changes no behaviour"
+    },
+    {
+     "file": "dino8-kernel/include/dino8/kernel/transform_stack.h",
+     "line": 128,
+     "operator": "literal-int",
+     "mutation": "3 -> 4",
+     "label": "equivalent",
+     "reason": "a parameter declared as an array of N doubles has the type pointer to double, so the bound N is ignored by the compiler and the changed bound changes no behaviour"
+    },
+    {
+     "file": "dino8-kernel/include/dino8/kernel/transform_stack.h",
+     "line": 128,
+     "operator": "literal-int",
+     "mutation": "3 -> 2",
+     "label": "equivalent",
+     "reason": "a parameter declared as an array of N doubles has the type pointer to double, so the bound N is ignored by the compiler and the changed bound changes no behaviour"
+    },
+    {
+     "file": "dino8-kernel/include/dino8/kernel/transform_stack.h",
+     "line": 128,
+     "operator": "literal-int",
+     "mutation": "3 -> 4",
+     "label": "equivalent",
+     "reason": "a parameter declared as an array of N doubles has the type pointer to double, so the bound N is ignored by the compiler and the changed bound changes no behaviour"
+    }
+   ]
+  },
+  "D8-RHINO-CENSUS-0289": {
+   "seed": "9514",
+   "commit": "749d7af70a1755f590b73954c20a31b3e17b1419",
+   "valid": 12,
+   "killed": 12,
+   "survived": 0,
+   "compile_failed": 0,
+   "kill_rate": 1.0,
+   "below_20_valid": true,
+   "files": [
+    "dino8-kernel/include/dino8/kernel/command_prompt_census88.h"
+   ],
+   "lines": {
+    "dino8-kernel/include/dino8/kernel/command_prompt_census88.h": [
+     "20-39"
+    ]
+   },
+   "survivors": []
+  },
+  "D8-RHINO-CENSUS-0292": {
+   "seed": "9515",
+   "commit": "749d7af70a1755f590b73954c20a31b3e17b1419",
+   "valid": 239,
+   "killed": 235,
+   "survived": 4,
    "compile_failed": 7,
-   "kill_rate": 0.9905,
-   "commit": "7c34a23fd12c5e5ee743bc933c9fb310afe39aaa",
-   "worktrees_clean": true
+   "kill_rate": 0.9833,
+   "below_20_valid": false,
+   "files": [
+    "dino8-kernel/include/dino8/kernel/command_prompt_census88.h"
+   ],
+   "lines": {
+    "dino8-kernel/include/dino8/kernel/command_prompt_census88.h": [
+     "41-61",
+     "72-107",
+     "116-139",
+     "190-258"
+    ]
+   },
+   "survivors": [
+    {
+     "file": "dino8-kernel/include/dino8/kernel/command_prompt_census88.h",
+     "line": 49,
+     "operator": "relational",
+     "mutation": "<= -> <",
+     "label": "equivalent",
+     "reason": "Lower is compared only with the word cancel, which has no letter z: a text with a Z is unequal to it whether or not the Z is lowered"
+    },
+    {
+     "file": "dino8-kernel/include/dino8/kernel/command_prompt_census88.h",
+     "line": 106,
+     "operator": "return-default",
+     "mutation": "return <expr> -> return {}",
+     "label": "equivalent",
+     "reason": "GetPoint tests only for Cancel and Empty; the value 0 that {} gives falls through exactly like Value"
+    },
+    {
+     "file": "dino8-kernel/include/dino8/kernel/command_prompt_census88.h",
+     "line": 209,
+     "operator": "unary-minus",
+     "mutation": "insert unary minus before 360.0",
+     "label": "equivalent",
+     "reason": "fmod(x, y) and fmod(x, -y) are equal (the result takes the sign of x and the magnitude does not depend on the sign of y)"
+    },
+    {
+     "file": "dino8-kernel/include/dino8/kernel/command_prompt_census88.h",
+     "line": 210,
+     "operator": "relational",
+     "mutation": "< -> <=",
+     "label": "equivalent",
+     "reason": "for m == 0 the mutant adds 360 and the next line maps 360 back to 0; a zero of either sign prints as 0 (RealText), so no output differs"
+    }
+   ]
   },
-  "lisp_command": {
-   "seed": "9201",
-   "mutants_tried": 61,
-   "killed": 42,
+  "D8-RHINO-CENSUS-0512": {
+   "seed": "9516",
+   "commit": "749d7af70a1755f590b73954c20a31b3e17b1419",
+   "valid": 42,
+   "killed": 39,
    "survived": 3,
+   "compile_failed": 0,
+   "kill_rate": 0.9286,
+   "below_20_valid": false,
+   "files": [
+    "dino8-kernel/include/dino8/kernel/census39_textures.h"
+   ],
+   "lines": {
+    "dino8-kernel/include/dino8/kernel/census39_textures.h": [
+     "42-69"
+    ]
+   },
+   "survivors": [
+    {
+     "file": "dino8-kernel/include/dino8/kernel/census39_textures.h",
+     "line": 60,
+     "operator": "return-default",
+     "mutation": "return <expr> -> return {}",
+     "label": "equivalent",
+     "reason": "a long long value-initialised by {} is 0LL"
+    },
+    {
+     "file": "dino8-kernel/include/dino8/kernel/census39_textures.h",
+     "line": 62,
+     "operator": "relational",
+     "mutation": ">= -> >",
+     "label": "equivalent",
+     "reason": "at c exactly 2^62 the fall-through cast gives the same 2^62 (representable), so >= and > agree"
+    },
+    {
+     "file": "dino8-kernel/include/dino8/kernel/census39_textures.h",
+     "line": 63,
+     "operator": "relational",
+     "mutation": "<= -> <",
+     "label": "equivalent",
+     "reason": "at c exactly -2^62 the fall-through cast gives the same -2^62 (representable), so <= and < agree"
+    }
+   ]
+  },
+  "D8-RHINO-CENSUS-0517": {
+   "seed": "9517",
+   "commit": "749d7af70a1755f590b73954c20a31b3e17b1419",
+   "valid": 50,
+   "killed": 46,
+   "survived": 4,
+   "compile_failed": 1,
+   "kill_rate": 0.92,
+   "below_20_valid": false,
+   "files": [
+    "dino8-kernel/include/dino8/kernel/census39_textures.h"
+   ],
+   "lines": {
+    "dino8-kernel/include/dino8/kernel/census39_textures.h": [
+     "59-65",
+     "233-254"
+    ]
+   },
+   "survivors": [
+    {
+     "file": "dino8-kernel/include/dino8/kernel/census39_textures.h",
+     "line": 60,
+     "operator": "return-default",
+     "mutation": "return <expr> -> return {}",
+     "label": "equivalent",
+     "reason": "a long long value-initialised by {} is 0LL"
+    },
+    {
+     "file": "dino8-kernel/include/dino8/kernel/census39_textures.h",
+     "line": 62,
+     "operator": "relational",
+     "mutation": ">= -> >",
+     "label": "equivalent",
+     "reason": "at c exactly 2^62 the fall-through cast gives the same 2^62 (representable), so >= and > agree"
+    },
+    {
+     "file": "dino8-kernel/include/dino8/kernel/census39_textures.h",
+     "line": 63,
+     "operator": "relational",
+     "mutation": "<= -> <",
+     "label": "equivalent",
+     "reason": "at c exactly -2^62 the fall-through cast gives the same -2^62 (representable), so <= and < agree"
+    },
+    {
+     "file": "dino8-kernel/include/dino8/kernel/census39_textures.h",
+     "line": 241,
+     "operator": "return-default",
+     "mutation": "return <expr> -> return {}",
+     "label": "equivalent",
+     "reason": "Rgb3 has member initialisers of 0.0, so {} is the same black"
+    }
+   ]
+  },
+  "D8-RHINO-CENSUS-0034": {
+   "seed": "9518",
+   "commit": "32d8fa2549f54a34610a2a274c4d69add708b5cc",
+   "valid": 212,
+   "killed": 202,
+   "survived": 10,
+   "compile_failed": 30,
+   "kill_rate": 0.9528,
+   "below_20_valid": false,
+   "files": [
+    "dino8-kernel/include/dino8/kernel/option_settings_census43.h"
+   ],
+   "lines": {
+    "dino8-kernel/include/dino8/kernel/option_settings_census43.h": [
+     "49-50",
+     "88-101",
+     "103-113",
+     "141-147",
+     "163-166",
+     "171-173",
+     "180-185",
+     "213-216",
+     "218-302",
+     "311-339"
+    ]
+   },
+   "survivors": [
+    {
+     "file": "dino8-kernel/include/dino8/kernel/option_settings_census43.h",
+     "line": 105,
+     "operator": "arith",
+     "mutation": "- -> +",
+     "label": "equivalent",
+     "reason": "for the entry of this row (distance.precision, range 0 to 8) a negative number is refused with the same message whether the reader or the range check refuses it: the mutant changes the digit count limit only for texts with a minus sign, which are below the range anyway"
+    },
+    {
+     "file": "dino8-kernel/include/dino8/kernel/option_settings_census43.h",
+     "line": 142,
+     "operator": "literal-int",
+     "mutation": "0 -> 1",
+     "label": "equivalent",
+     "reason": "the variable is written by ParseInt on every path on which it is read afterwards, so its initial value is never read"
+    },
+    {
+     "file": "dino8-kernel/include/dino8/kernel/option_settings_census43.h",
+     "line": 226,
+     "operator": "relational",
+     "mutation": "< -> <=",
+     "label": "ub-killed",
+     "reason": "the mutant reads kSpecs[kSpecCount], one past the table; it aborts under -fsanitize=address,undefined (asan_repairtwo_*.json)"
+    },
+    {
+     "file": "dino8-kernel/include/dino8/kernel/option_settings_census43.h",
+     "line": 278,
+     "operator": "delete-statement",
+     "mutation": "delete statement",
+     "label": "equivalent",
+     "reason": "Load: fresh is a newly constructed store whose redo list is empty and only Undo (never called on fresh) could fill it; the statement clears an empty list"
+    },
+    {
+     "file": "dino8-kernel/include/dino8/kernel/option_settings_census43.h",
+     "line": 312,
+     "operator": "return-default",
+     "mutation": "return <expr> -> return {}",
+     "label": "equivalent",
+     "reason": "std::string{} and \"\" are the same empty string"
+    },
+    {
+     "file": "dino8-kernel/include/dino8/kernel/option_settings_census43.h",
+     "line": 318,
+     "operator": "return-default",
+     "mutation": "return <expr> -> return {}",
+     "label": "equivalent",
+     "reason": "std::string{} and \"\" are the same empty string"
+    },
+    {
+     "file": "dino8-kernel/include/dino8/kernel/option_settings_census43.h",
+     "line": 321,
+     "operator": "relational",
+     "mutation": "< -> <=",
+     "label": "equivalent",
+     "reason": "units > 0 needs a length of at least a quarter of the smallest step, so inches is not 0 whenever units > 0: < and <= agree"
+    },
+    {
+     "file": "dino8-kernel/include/dino8/kernel/option_settings_census43.h",
+     "line": 326,
+     "operator": "unary-minus",
+     "mutation": "insert unary minus before 2",
+     "label": "equivalent",
+     "reason": "n is not negative, so n % -2 equals n % 2 (the result of % takes the sign of the left operand); and the loop body cannot run for n == 1 (1 % 2 is 1), so n > 0 and n > 1 agree"
+    },
+    {
+     "file": "dino8-kernel/include/dino8/kernel/option_settings_census43.h",
+     "line": 326,
+     "operator": "literal-int",
+     "mutation": "0 -> 1",
+     "label": "equivalent",
+     "reason": "n is not negative, so n % -2 equals n % 2 (the result of % takes the sign of the left operand); and the loop body cannot run for n == 1 (1 % 2 is 1), so n > 0 and n > 1 agree"
+    },
+    {
+     "file": "dino8-kernel/include/dino8/kernel/option_settings_census43.h",
+     "line": 337,
+     "operator": "unary-minus",
+     "mutation": "insert unary minus before 12",
+     "label": "equivalent",
+     "reason": "whole is not negative, so whole % -12 equals whole % 12 (the result of % takes the sign of the left operand)"
+    }
+   ]
+  },
+  "D8-RHINO-CENSUS-0550": {
+   "seed": "9519",
+   "commit": "32d8fa2549f54a34610a2a274c4d69add708b5cc",
+   "valid": 98,
+   "killed": 94,
+   "survived": 4,
    "compile_failed": 16,
-   "kill_rate": 0.9333,
-   "commit": "7c34a23fd12c5e5ee743bc933c9fb310afe39aaa",
-   "worktrees_clean": true
+   "kill_rate": 0.9592,
+   "below_20_valid": false,
+   "files": [
+    "dino8-kernel/include/dino8/kernel/option_settings_census43.h"
+   ],
+   "lines": {
+    "dino8-kernel/include/dino8/kernel/option_settings_census43.h": [
+     "49-49",
+     "88-101",
+     "163-166",
+     "180-185",
+     "213-216",
+     "218-302",
+     "311-318"
+    ]
+   },
+   "survivors": [
+    {
+     "file": "dino8-kernel/include/dino8/kernel/option_settings_census43.h",
+     "line": 226,
+     "operator": "relational",
+     "mutation": "< -> <=",
+     "label": "ub-killed",
+     "reason": "the mutant reads kSpecs[kSpecCount], one past the table; it aborts under -fsanitize=address,undefined (asan_repairtwo_*.json)"
+    },
+    {
+     "file": "dino8-kernel/include/dino8/kernel/option_settings_census43.h",
+     "line": 278,
+     "operator": "delete-statement",
+     "mutation": "delete statement",
+     "label": "equivalent",
+     "reason": "Load: fresh is a newly constructed store whose redo list is empty and only Undo (never called on fresh) could fill it; the statement clears an empty list"
+    },
+    {
+     "file": "dino8-kernel/include/dino8/kernel/option_settings_census43.h",
+     "line": 312,
+     "operator": "return-default",
+     "mutation": "return <expr> -> return {}",
+     "label": "equivalent",
+     "reason": "std::string{} and \"\" are the same empty string"
+    },
+    {
+     "file": "dino8-kernel/include/dino8/kernel/option_settings_census43.h",
+     "line": 318,
+     "operator": "return-default",
+     "mutation": "return <expr> -> return {}",
+     "label": "equivalent",
+     "reason": "std::string{} and \"\" are the same empty string"
+    }
+   ]
   },
-  "lisp_dirs": {
-   "seed": "9202",
-   "mutants_tried": 36,
-   "killed": 29,
+  "D8-RHINO-CENSUS-0423": {
+   "seed": "9520",
+   "commit": "32d8fa2549f54a34610a2a274c4d69add708b5cc",
+   "valid": 107,
+   "killed": 102,
+   "survived": 5,
+   "compile_failed": 16,
+   "kill_rate": 0.9533,
+   "below_20_valid": false,
+   "files": [
+    "dino8-kernel/include/dino8/kernel/option_settings_census56.h"
+   ],
+   "lines": {
+    "dino8-kernel/include/dino8/kernel/option_settings_census56.h": [
+     "59-59",
+     "88-101",
+     "115-126",
+     "128-132",
+     "134-139",
+     "163-166",
+     "174-179",
+     "196-199",
+     "201-285"
+    ]
+   },
+   "survivors": [
+    {
+     "file": "dino8-kernel/include/dino8/kernel/option_settings_census56.h",
+     "line": 164,
+     "operator": "bool-literal",
+     "mutation": "false -> true",
+     "label": "equivalent",
+     "reason": "Validate: every enumerator of Kind has a case that assigns ok before it is read, so the initial value is never read"
+    },
+    {
+     "file": "dino8-kernel/include/dino8/kernel/option_settings_census56.h",
+     "line": 175,
+     "operator": "literal-int",
+     "mutation": "0 -> 1",
+     "label": "equivalent",
+     "reason": "the variable is written by ParseReal on every path on which it is read afterwards (the && or the return false after a failed parse never reads it), so its initial value is never read"
+    },
+    {
+     "file": "dino8-kernel/include/dino8/kernel/option_settings_census56.h",
+     "line": 209,
+     "operator": "relational",
+     "mutation": "< -> <=",
+     "label": "ub-killed",
+     "reason": "the mutant reads kSpecs[kSpecCount], one past the table; it aborts under -fsanitize=address,undefined (asan_repairtwo_*.json)"
+    },
+    {
+     "file": "dino8-kernel/include/dino8/kernel/option_settings_census56.h",
+     "line": 213,
+     "operator": "relational",
+     "mutation": "< -> <=",
+     "label": "ub-killed",
+     "reason": "the mutant reads kSpecs[kSpecCount], one past the table; it aborts under -fsanitize=address,undefined (asan_repairtwo_*.json)"
+    },
+    {
+     "file": "dino8-kernel/include/dino8/kernel/option_settings_census56.h",
+     "line": 261,
+     "operator": "delete-statement",
+     "mutation": "delete statement",
+     "label": "equivalent",
+     "reason": "Load: fresh is a newly constructed store whose redo list is empty and only Undo (never called on fresh) could fill it; the statement clears an empty list"
+    }
+   ]
+  },
+  "D8-RHINO-CENSUS-0452": {
+   "seed": "9521",
+   "commit": "32d8fa2549f54a34610a2a274c4d69add708b5cc",
+   "valid": 107,
+   "killed": 98,
+   "survived": 9,
+   "compile_failed": 16,
+   "kill_rate": 0.9159,
+   "below_20_valid": false,
+   "files": [
+    "dino8-kernel/include/dino8/kernel/option_settings_census56.h"
+   ],
+   "lines": {
+    "dino8-kernel/include/dino8/kernel/option_settings_census56.h": [
+     "62-62",
+     "88-101",
+     "115-126",
+     "128-132",
+     "134-139",
+     "163-166",
+     "174-179",
+     "196-199",
+     "201-285"
+    ]
+   },
+   "survivors": [
+    {
+     "file": "dino8-kernel/include/dino8/kernel/option_settings_census56.h",
+     "line": 116,
+     "operator": "bool-literal",
+     "mutation": "false -> true",
+     "label": "equivalent",
+     "reason": "the mutant answers true for an empty text without setting the number, so Validate goes on with its initial 0; 0 lies outside the range of this entry (lower end excluded, or starting at 1) and the range check refuses it with the same message as the reader does"
+    },
+    {
+     "file": "dino8-kernel/include/dino8/kernel/option_settings_census56.h",
+     "line": 118,
+     "operator": "bool-literal",
+     "mutation": "false -> true",
+     "label": "equivalent",
+     "reason": "the mutant answers true for a text with another character without setting the number, so Validate goes on with its initial 0; 0 lies outside the range of this entry (lower end excluded, or starting at 1) and the range check refuses it with the same message as the reader does"
+    },
+    {
+     "file": "dino8-kernel/include/dino8/kernel/option_settings_census56.h",
+     "line": 122,
+     "operator": "bool-literal",
+     "mutation": "false -> true",
+     "label": "equivalent",
+     "reason": "the mutant answers true for a text the number reader takes only in part without setting the number, so Validate goes on with its initial 0; 0 lies outside the range of this entry (lower end excluded, or starting at 1) and the range check refuses it with the same message as the reader does"
+    },
+    {
+     "file": "dino8-kernel/include/dino8/kernel/option_settings_census56.h",
+     "line": 123,
+     "operator": "bool-literal",
+     "mutation": "false -> true",
+     "label": "equivalent",
+     "reason": "the mutant answers true for a text that reads as infinity without setting the number, so Validate goes on with its initial 0; 0 lies outside the range of this entry (lower end excluded, or starting at 1) and the range check refuses it with the same message as the reader does"
+    },
+    {
+     "file": "dino8-kernel/include/dino8/kernel/option_settings_census56.h",
+     "line": 164,
+     "operator": "bool-literal",
+     "mutation": "false -> true",
+     "label": "equivalent",
+     "reason": "Validate: every enumerator of Kind has a case that assigns ok before it is read, so the initial value is never read"
+    },
+    {
+     "file": "dino8-kernel/include/dino8/kernel/option_settings_census56.h",
+     "line": 175,
+     "operator": "literal-int",
+     "mutation": "0 -> 1",
+     "label": "equivalent",
+     "reason": "the variable is written by ParseReal on every path on which it is read afterwards (the && or the return false after a failed parse never reads it), so its initial value is never read"
+    },
+    {
+     "file": "dino8-kernel/include/dino8/kernel/option_settings_census56.h",
+     "line": 209,
+     "operator": "relational",
+     "mutation": "< -> <=",
+     "label": "ub-killed",
+     "reason": "the mutant reads kSpecs[kSpecCount], one past the table; it aborts under -fsanitize=address,undefined (asan_repairtwo_*.json)"
+    },
+    {
+     "file": "dino8-kernel/include/dino8/kernel/option_settings_census56.h",
+     "line": 213,
+     "operator": "relational",
+     "mutation": "< -> <=",
+     "label": "ub-killed",
+     "reason": "the mutant reads kSpecs[kSpecCount], one past the table; it aborts under -fsanitize=address,undefined (asan_repairtwo_*.json)"
+    },
+    {
+     "file": "dino8-kernel/include/dino8/kernel/option_settings_census56.h",
+     "line": 261,
+     "operator": "delete-statement",
+     "mutation": "delete statement",
+     "label": "equivalent",
+     "reason": "Load: fresh is a newly constructed store whose redo list is empty and only Undo (never called on fresh) could fill it; the statement clears an empty list"
+    }
+   ]
+  },
+  "D8-RHINO-CENSUS-0467": {
+   "seed": "9522",
+   "commit": "32d8fa2549f54a34610a2a274c4d69add708b5cc",
+   "valid": 124,
+   "killed": 119,
+   "survived": 5,
+   "compile_failed": 18,
+   "kill_rate": 0.9597,
+   "below_20_valid": false,
+   "files": [
+    "dino8-kernel/include/dino8/kernel/option_settings_census56.h"
+   ],
+   "lines": {
+    "dino8-kernel/include/dino8/kernel/option_settings_census56.h": [
+     "71-71",
+     "88-101",
+     "115-126",
+     "128-132",
+     "134-139",
+     "149-161",
+     "163-166",
+     "193-199",
+     "201-285"
+    ]
+   },
+   "survivors": [
+    {
+     "file": "dino8-kernel/include/dino8/kernel/option_settings_census56.h",
+     "line": 152,
+     "operator": "literal-int",
+     "mutation": "0 -> 1",
+     "label": "equivalent",
+     "reason": "the variable is written by ParseReal on every path on which it is read afterwards (the && or the return false after a failed parse never reads it), so its initial value is never read"
+    },
+    {
+     "file": "dino8-kernel/include/dino8/kernel/option_settings_census56.h",
+     "line": 164,
+     "operator": "bool-literal",
+     "mutation": "false -> true",
+     "label": "equivalent",
+     "reason": "Validate: every enumerator of Kind has a case that assigns ok before it is read, so the initial value is never read"
+    },
+    {
+     "file": "dino8-kernel/include/dino8/kernel/option_settings_census56.h",
+     "line": 209,
+     "operator": "relational",
+     "mutation": "< -> <=",
+     "label": "ub-killed",
+     "reason": "the mutant reads kSpecs[kSpecCount], one past the table; it aborts under -fsanitize=address,undefined (asan_repairtwo_*.json)"
+    },
+    {
+     "file": "dino8-kernel/include/dino8/kernel/option_settings_census56.h",
+     "line": 213,
+     "operator": "relational",
+     "mutation": "< -> <=",
+     "label": "ub-killed",
+     "reason": "the mutant reads kSpecs[kSpecCount], one past the table; it aborts under -fsanitize=address,undefined (asan_repairtwo_*.json)"
+    },
+    {
+     "file": "dino8-kernel/include/dino8/kernel/option_settings_census56.h",
+     "line": 261,
+     "operator": "delete-statement",
+     "mutation": "delete statement",
+     "label": "equivalent",
+     "reason": "Load: fresh is a newly constructed store whose redo list is empty and only Undo (never called on fresh) could fill it; the statement clears an empty list"
+    }
+   ]
+  },
+  "D8-RHINO-CENSUS-0495": {
+   "seed": "9523",
+   "commit": "32d8fa2549f54a34610a2a274c4d69add708b5cc",
+   "valid": 116,
+   "killed": 111,
+   "survived": 5,
+   "compile_failed": 16,
+   "kill_rate": 0.9569,
+   "below_20_valid": false,
+   "files": [
+    "dino8-kernel/include/dino8/kernel/option_settings_census56.h"
+   ],
+   "lines": {
+    "dino8-kernel/include/dino8/kernel/option_settings_census56.h": [
+     "73-73",
+     "88-101",
+     "115-126",
+     "128-132",
+     "134-139",
+     "163-166",
+     "174-179",
+     "196-199",
+     "201-285",
+     "293-293"
+    ]
+   },
+   "survivors": [
+    {
+     "file": "dino8-kernel/include/dino8/kernel/option_settings_census56.h",
+     "line": 164,
+     "operator": "bool-literal",
+     "mutation": "false -> true",
+     "label": "equivalent",
+     "reason": "Validate: every enumerator of Kind has a case that assigns ok before it is read, so the initial value is never read"
+    },
+    {
+     "file": "dino8-kernel/include/dino8/kernel/option_settings_census56.h",
+     "line": 175,
+     "operator": "literal-int",
+     "mutation": "0 -> 1",
+     "label": "equivalent",
+     "reason": "the variable is written by ParseReal on every path on which it is read afterwards (the && or the return false after a failed parse never reads it), so its initial value is never read"
+    },
+    {
+     "file": "dino8-kernel/include/dino8/kernel/option_settings_census56.h",
+     "line": 209,
+     "operator": "relational",
+     "mutation": "< -> <=",
+     "label": "ub-killed",
+     "reason": "the mutant reads kSpecs[kSpecCount], one past the table; it aborts under -fsanitize=address,undefined (asan_repairtwo_*.json)"
+    },
+    {
+     "file": "dino8-kernel/include/dino8/kernel/option_settings_census56.h",
+     "line": 213,
+     "operator": "relational",
+     "mutation": "< -> <=",
+     "label": "ub-killed",
+     "reason": "the mutant reads kSpecs[kSpecCount], one past the table; it aborts under -fsanitize=address,undefined (asan_repairtwo_*.json)"
+    },
+    {
+     "file": "dino8-kernel/include/dino8/kernel/option_settings_census56.h",
+     "line": 261,
+     "operator": "delete-statement",
+     "mutation": "delete statement",
+     "label": "equivalent",
+     "reason": "Load: fresh is a newly constructed store whose redo list is empty and only Undo (never called on fresh) could fill it; the statement clears an empty list"
+    }
+   ]
+  },
+  "D8-RHINO-CENSUS-0496": {
+   "seed": "9524",
+   "commit": "32d8fa2549f54a34610a2a274c4d69add708b5cc",
+   "valid": 108,
+   "killed": 103,
+   "survived": 5,
+   "compile_failed": 16,
+   "kill_rate": 0.9537,
+   "below_20_valid": false,
+   "files": [
+    "dino8-kernel/include/dino8/kernel/option_settings_census56.h"
+   ],
+   "lines": {
+    "dino8-kernel/include/dino8/kernel/option_settings_census56.h": [
+     "74-74",
+     "88-101",
+     "115-126",
+     "128-132",
+     "134-139",
+     "163-166",
+     "174-179",
+     "196-199",
+     "201-285",
+     "296-296"
+    ]
+   },
+   "survivors": [
+    {
+     "file": "dino8-kernel/include/dino8/kernel/option_settings_census56.h",
+     "line": 164,
+     "operator": "bool-literal",
+     "mutation": "false -> true",
+     "label": "equivalent",
+     "reason": "Validate: every enumerator of Kind has a case that assigns ok before it is read, so the initial value is never read"
+    },
+    {
+     "file": "dino8-kernel/include/dino8/kernel/option_settings_census56.h",
+     "line": 175,
+     "operator": "literal-int",
+     "mutation": "0 -> 1",
+     "label": "equivalent",
+     "reason": "the variable is written by ParseReal on every path on which it is read afterwards (the && or the return false after a failed parse never reads it), so its initial value is never read"
+    },
+    {
+     "file": "dino8-kernel/include/dino8/kernel/option_settings_census56.h",
+     "line": 209,
+     "operator": "relational",
+     "mutation": "< -> <=",
+     "label": "ub-killed",
+     "reason": "the mutant reads kSpecs[kSpecCount], one past the table; it aborts under -fsanitize=address,undefined (asan_repairtwo_*.json)"
+    },
+    {
+     "file": "dino8-kernel/include/dino8/kernel/option_settings_census56.h",
+     "line": 213,
+     "operator": "relational",
+     "mutation": "< -> <=",
+     "label": "ub-killed",
+     "reason": "the mutant reads kSpecs[kSpecCount], one past the table; it aborts under -fsanitize=address,undefined (asan_repairtwo_*.json)"
+    },
+    {
+     "file": "dino8-kernel/include/dino8/kernel/option_settings_census56.h",
+     "line": 261,
+     "operator": "delete-statement",
+     "mutation": "delete statement",
+     "label": "equivalent",
+     "reason": "Load: fresh is a newly constructed store whose redo list is empty and only Undo (never called on fresh) could fill it; the statement clears an empty list"
+    }
+   ]
+  },
+  "D8-RHINO-CENSUS-0497": {
+   "seed": "9525",
+   "commit": "32d8fa2549f54a34610a2a274c4d69add708b5cc",
+   "valid": 114,
+   "killed": 109,
+   "survived": 5,
+   "compile_failed": 16,
+   "kill_rate": 0.9561,
+   "below_20_valid": false,
+   "files": [
+    "dino8-kernel/include/dino8/kernel/option_settings_census56.h"
+   ],
+   "lines": {
+    "dino8-kernel/include/dino8/kernel/option_settings_census56.h": [
+     "75-75",
+     "88-101",
+     "115-126",
+     "128-132",
+     "134-139",
+     "163-166",
+     "174-179",
+     "196-199",
+     "201-285",
+     "299-299"
+    ]
+   },
+   "survivors": [
+    {
+     "file": "dino8-kernel/include/dino8/kernel/option_settings_census56.h",
+     "line": 164,
+     "operator": "bool-literal",
+     "mutation": "false -> true",
+     "label": "equivalent",
+     "reason": "Validate: every enumerator of Kind has a case that assigns ok before it is read, so the initial value is never read"
+    },
+    {
+     "file": "dino8-kernel/include/dino8/kernel/option_settings_census56.h",
+     "line": 175,
+     "operator": "literal-int",
+     "mutation": "0 -> 1",
+     "label": "equivalent",
+     "reason": "the variable is written by ParseReal on every path on which it is read afterwards (the && or the return false after a failed parse never reads it), so its initial value is never read"
+    },
+    {
+     "file": "dino8-kernel/include/dino8/kernel/option_settings_census56.h",
+     "line": 209,
+     "operator": "relational",
+     "mutation": "< -> <=",
+     "label": "ub-killed",
+     "reason": "the mutant reads kSpecs[kSpecCount], one past the table; it aborts under -fsanitize=address,undefined (asan_repairtwo_*.json)"
+    },
+    {
+     "file": "dino8-kernel/include/dino8/kernel/option_settings_census56.h",
+     "line": 213,
+     "operator": "relational",
+     "mutation": "< -> <=",
+     "label": "ub-killed",
+     "reason": "the mutant reads kSpecs[kSpecCount], one past the table; it aborts under -fsanitize=address,undefined (asan_repairtwo_*.json)"
+    },
+    {
+     "file": "dino8-kernel/include/dino8/kernel/option_settings_census56.h",
+     "line": 261,
+     "operator": "delete-statement",
+     "mutation": "delete statement",
+     "label": "equivalent",
+     "reason": "Load: fresh is a newly constructed store whose redo list is empty and only Undo (never called on fresh) could fill it; the statement clears an empty list"
+    }
+   ]
+  },
+  "D8-RHINO-CENSUS-0498": {
+   "seed": "9526",
+   "commit": "32d8fa2549f54a34610a2a274c4d69add708b5cc",
+   "valid": 117,
+   "killed": 108,
+   "survived": 9,
+   "compile_failed": 16,
+   "kill_rate": 0.9231,
+   "below_20_valid": false,
+   "files": [
+    "dino8-kernel/include/dino8/kernel/option_settings_census56.h"
+   ],
+   "lines": {
+    "dino8-kernel/include/dino8/kernel/option_settings_census56.h": [
+     "76-76",
+     "88-101",
+     "115-126",
+     "128-132",
+     "134-139",
+     "163-166",
+     "174-179",
+     "196-199",
+     "201-285",
+     "302-304"
+    ]
+   },
+   "survivors": [
+    {
+     "file": "dino8-kernel/include/dino8/kernel/option_settings_census56.h",
+     "line": 116,
+     "operator": "bool-literal",
+     "mutation": "false -> true",
+     "label": "equivalent",
+     "reason": "the mutant answers true for an empty text without setting the number, so Validate goes on with its initial 0; 0 lies outside the range of this entry (lower end excluded, or starting at 1) and the range check refuses it with the same message as the reader does"
+    },
+    {
+     "file": "dino8-kernel/include/dino8/kernel/option_settings_census56.h",
+     "line": 118,
+     "operator": "bool-literal",
+     "mutation": "false -> true",
+     "label": "equivalent",
+     "reason": "the mutant answers true for a text with another character without setting the number, so Validate goes on with its initial 0; 0 lies outside the range of this entry (lower end excluded, or starting at 1) and the range check refuses it with the same message as the reader does"
+    },
+    {
+     "file": "dino8-kernel/include/dino8/kernel/option_settings_census56.h",
+     "line": 122,
+     "operator": "bool-literal",
+     "mutation": "false -> true",
+     "label": "equivalent",
+     "reason": "the mutant answers true for a text the number reader takes only in part without setting the number, so Validate goes on with its initial 0; 0 lies outside the range of this entry (lower end excluded, or starting at 1) and the range check refuses it with the same message as the reader does"
+    },
+    {
+     "file": "dino8-kernel/include/dino8/kernel/option_settings_census56.h",
+     "line": 123,
+     "operator": "bool-literal",
+     "mutation": "false -> true",
+     "label": "equivalent",
+     "reason": "the mutant answers true for a text that reads as infinity without setting the number, so Validate goes on with its initial 0; 0 lies outside the range of this entry (lower end excluded, or starting at 1) and the range check refuses it with the same message as the reader does"
+    },
+    {
+     "file": "dino8-kernel/include/dino8/kernel/option_settings_census56.h",
+     "line": 164,
+     "operator": "bool-literal",
+     "mutation": "false -> true",
+     "label": "equivalent",
+     "reason": "Validate: every enumerator of Kind has a case that assigns ok before it is read, so the initial value is never read"
+    },
+    {
+     "file": "dino8-kernel/include/dino8/kernel/option_settings_census56.h",
+     "line": 175,
+     "operator": "literal-int",
+     "mutation": "0 -> 1",
+     "label": "equivalent",
+     "reason": "the variable is written by ParseReal on every path on which it is read afterwards (the && or the return false after a failed parse never reads it), so its initial value is never read"
+    },
+    {
+     "file": "dino8-kernel/include/dino8/kernel/option_settings_census56.h",
+     "line": 209,
+     "operator": "relational",
+     "mutation": "< -> <=",
+     "label": "ub-killed",
+     "reason": "the mutant reads kSpecs[kSpecCount], one past the table; it aborts under -fsanitize=address,undefined (asan_repairtwo_*.json)"
+    },
+    {
+     "file": "dino8-kernel/include/dino8/kernel/option_settings_census56.h",
+     "line": 213,
+     "operator": "relational",
+     "mutation": "< -> <=",
+     "label": "ub-killed",
+     "reason": "the mutant reads kSpecs[kSpecCount], one past the table; it aborts under -fsanitize=address,undefined (asan_repairtwo_*.json)"
+    },
+    {
+     "file": "dino8-kernel/include/dino8/kernel/option_settings_census56.h",
+     "line": 261,
+     "operator": "delete-statement",
+     "mutation": "delete statement",
+     "label": "equivalent",
+     "reason": "Load: fresh is a newly constructed store whose redo list is empty and only Undo (never called on fresh) could fill it; the statement clears an empty list"
+    }
+   ]
+  },
+  "D8-RHINO-CENSUS-0499": {
+   "seed": "9527",
+   "commit": "32d8fa2549f54a34610a2a274c4d69add708b5cc",
+   "valid": 107,
+   "killed": 102,
+   "survived": 5,
+   "compile_failed": 16,
+   "kill_rate": 0.9533,
+   "below_20_valid": false,
+   "files": [
+    "dino8-kernel/include/dino8/kernel/option_settings_census56.h"
+   ],
+   "lines": {
+    "dino8-kernel/include/dino8/kernel/option_settings_census56.h": [
+     "77-77",
+     "88-101",
+     "115-126",
+     "128-132",
+     "134-139",
+     "163-166",
+     "174-179",
+     "196-199",
+     "201-285"
+    ]
+   },
+   "survivors": [
+    {
+     "file": "dino8-kernel/include/dino8/kernel/option_settings_census56.h",
+     "line": 164,
+     "operator": "bool-literal",
+     "mutation": "false -> true",
+     "label": "equivalent",
+     "reason": "Validate: every enumerator of Kind has a case that assigns ok before it is read, so the initial value is never read"
+    },
+    {
+     "file": "dino8-kernel/include/dino8/kernel/option_settings_census56.h",
+     "line": 175,
+     "operator": "literal-int",
+     "mutation": "0 -> 1",
+     "label": "equivalent",
+     "reason": "the variable is written by ParseReal on every path on which it is read afterwards (the && or the return false after a failed parse never reads it), so its initial value is never read"
+    },
+    {
+     "file": "dino8-kernel/include/dino8/kernel/option_settings_census56.h",
+     "line": 209,
+     "operator": "relational",
+     "mutation": "< -> <=",
+     "label": "ub-killed",
+     "reason": "the mutant reads kSpecs[kSpecCount], one past the table; it aborts under -fsanitize=address,undefined (asan_repairtwo_*.json)"
+    },
+    {
+     "file": "dino8-kernel/include/dino8/kernel/option_settings_census56.h",
+     "line": 213,
+     "operator": "relational",
+     "mutation": "< -> <=",
+     "label": "ub-killed",
+     "reason": "the mutant reads kSpecs[kSpecCount], one past the table; it aborts under -fsanitize=address,undefined (asan_repairtwo_*.json)"
+    },
+    {
+     "file": "dino8-kernel/include/dino8/kernel/option_settings_census56.h",
+     "line": 261,
+     "operator": "delete-statement",
+     "mutation": "delete statement",
+     "label": "equivalent",
+     "reason": "Load: fresh is a newly constructed store whose redo list is empty and only Undo (never called on fresh) could fill it; the statement clears an empty list"
+    }
+   ]
+  },
+  "D8-RHINO-CENSUS-0500": {
+   "seed": "9528",
+   "commit": "32d8fa2549f54a34610a2a274c4d69add708b5cc",
+   "valid": 107,
+   "killed": 102,
+   "survived": 5,
+   "compile_failed": 16,
+   "kill_rate": 0.9533,
+   "below_20_valid": false,
+   "files": [
+    "dino8-kernel/include/dino8/kernel/option_settings_census56.h"
+   ],
+   "lines": {
+    "dino8-kernel/include/dino8/kernel/option_settings_census56.h": [
+     "78-78",
+     "88-101",
+     "115-126",
+     "128-132",
+     "134-139",
+     "163-166",
+     "174-179",
+     "196-199",
+     "201-285"
+    ]
+   },
+   "survivors": [
+    {
+     "file": "dino8-kernel/include/dino8/kernel/option_settings_census56.h",
+     "line": 164,
+     "operator": "bool-literal",
+     "mutation": "false -> true",
+     "label": "equivalent",
+     "reason": "Validate: every enumerator of Kind has a case that assigns ok before it is read, so the initial value is never read"
+    },
+    {
+     "file": "dino8-kernel/include/dino8/kernel/option_settings_census56.h",
+     "line": 175,
+     "operator": "literal-int",
+     "mutation": "0 -> 1",
+     "label": "equivalent",
+     "reason": "the variable is written by ParseReal on every path on which it is read afterwards (the && or the return false after a failed parse never reads it), so its initial value is never read"
+    },
+    {
+     "file": "dino8-kernel/include/dino8/kernel/option_settings_census56.h",
+     "line": 209,
+     "operator": "relational",
+     "mutation": "< -> <=",
+     "label": "ub-killed",
+     "reason": "the mutant reads kSpecs[kSpecCount], one past the table; it aborts under -fsanitize=address,undefined (asan_repairtwo_*.json)"
+    },
+    {
+     "file": "dino8-kernel/include/dino8/kernel/option_settings_census56.h",
+     "line": 213,
+     "operator": "relational",
+     "mutation": "< -> <=",
+     "label": "ub-killed",
+     "reason": "the mutant reads kSpecs[kSpecCount], one past the table; it aborts under -fsanitize=address,undefined (asan_repairtwo_*.json)"
+    },
+    {
+     "file": "dino8-kernel/include/dino8/kernel/option_settings_census56.h",
+     "line": 261,
+     "operator": "delete-statement",
+     "mutation": "delete statement",
+     "label": "equivalent",
+     "reason": "Load: fresh is a newly constructed store whose redo list is empty and only Undo (never called on fresh) could fill it; the statement clears an empty list"
+    }
+   ]
+  },
+  "D8-AUTOCAD-CENSUS-0532": {
+   "seed": "9529",
+   "commit": "749d7af70a1755f590b73954c20a31b3e17b1419",
+   "valid": 120,
+   "killed": 114,
+   "survived": 6,
+   "compile_failed": 8,
+   "kill_rate": 0.95,
+   "below_20_valid": false,
+   "files": [
+    "dino8-kernel/include/dino8/kernel/acad_settings_table.h",
+    "dino8-kernel/include/dino8/kernel/model_settings_table.h"
+   ],
+   "lines": {
+    "dino8-kernel/include/dino8/kernel/acad_settings_table.h": [
+     "89-89",
+     "94-191"
+    ],
+    "dino8-kernel/include/dino8/kernel/model_settings_table.h": [
+     "36-41",
+     "100-108",
+     "173-182",
+     "192-194",
+     "257-267"
+    ]
+   },
+   "survivors": [
+    {
+     "file": "dino8-kernel/include/dino8/kernel/acad_settings_table.h",
+     "line": 102,
+     "operator": "return-default",
+     "mutation": "return <expr> -> return {}",
+     "label": "equivalent",
+     "reason": "a null pointer returned as {} is the same null pointer"
+    },
+    {
+     "file": "dino8-kernel/include/dino8/kernel/acad_settings_table.h",
+     "line": 158,
+     "operator": "relational",
+     "mutation": "< -> <=",
+     "label": "equivalent",
+     "reason": "one more pass at pos == size reads an empty line, which is skipped (t.empty() continue), and ends the loop"
+    },
+    {
+     "file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+     "line": 38,
+     "operator": "loop-bound",
+     "mutation": "loop bound: last iteration dropped (i + 1 < n)",
+     "label": "equivalent",
+     "reason": "a <= b first reads s[size], the terminating zero, which is no blank; and stopping one early (a + 1 < b) leaves one blank that the next loop removes"
+    },
+    {
+     "file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+     "line": 38,
+     "operator": "relational",
+     "mutation": "< -> <=",
+     "label": "equivalent",
+     "reason": "a <= b first reads s[size], the terminating zero, which is no blank; and stopping one early (a + 1 < b) leaves one blank that the next loop removes"
+    },
+    {
+     "file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+     "line": 39,
+     "operator": "relational",
+     "mutation": "> -> >=",
+     "label": "ub-killed",
+     "reason": "the mutant b >= a reads s[-1] for an empty string; it aborts under the library assertions (asan_repairtwo_*.json)"
+    },
+    {
+     "file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+     "line": 260,
+     "operator": "bool-literal",
+     "mutation": "false -> true",
+     "label": "outside the claim",
+     "reason": "this branch refuses an empty text for a setting that forbids it; acad.shpname allows an empty text, the row that claims the refusal is the acad.ucsname row"
+    }
+   ]
+  },
+  "D8-AUTOCAD-CENSUS-0585": {
+   "seed": "9530",
+   "commit": "749d7af70a1755f590b73954c20a31b3e17b1419",
+   "valid": 120,
+   "killed": 115,
+   "survived": 5,
+   "compile_failed": 8,
+   "kill_rate": 0.9583,
+   "below_20_valid": false,
+   "files": [
+    "dino8-kernel/include/dino8/kernel/acad_settings_table.h",
+    "dino8-kernel/include/dino8/kernel/model_settings_table.h"
+   ],
+   "lines": {
+    "dino8-kernel/include/dino8/kernel/acad_settings_table.h": [
+     "90-90",
+     "94-191"
+    ],
+    "dino8-kernel/include/dino8/kernel/model_settings_table.h": [
+     "36-41",
+     "100-108",
+     "173-182",
+     "192-194",
+     "257-267"
+    ]
+   },
+   "survivors": [
+    {
+     "file": "dino8-kernel/include/dino8/kernel/acad_settings_table.h",
+     "line": 102,
+     "operator": "return-default",
+     "mutation": "return <expr> -> return {}",
+     "label": "equivalent",
+     "reason": "a null pointer returned as {} is the same null pointer"
+    },
+    {
+     "file": "dino8-kernel/include/dino8/kernel/acad_settings_table.h",
+     "line": 158,
+     "operator": "relational",
+     "mutation": "< -> <=",
+     "label": "equivalent",
+     "reason": "one more pass at pos == size reads an empty line, which is skipped (t.empty() continue), and ends the loop"
+    },
+    {
+     "file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+     "line": 38,
+     "operator": "relational",
+     "mutation": "< -> <=",
+     "label": "equivalent",
+     "reason": "a <= b first reads s[size], the terminating zero, which is no blank; and stopping one early (a + 1 < b) leaves one blank that the next loop removes"
+    },
+    {
+     "file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+     "line": 38,
+     "operator": "loop-bound",
+     "mutation": "loop bound: last iteration dropped (i + 1 < n)",
+     "label": "equivalent",
+     "reason": "a <= b first reads s[size], the terminating zero, which is no blank; and stopping one early (a + 1 < b) leaves one blank that the next loop removes"
+    },
+    {
+     "file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+     "line": 39,
+     "operator": "relational",
+     "mutation": "> -> >=",
+     "label": "ub-killed",
+     "reason": "the mutant b >= a reads s[-1] for an empty string; it aborts under the library assertions (asan_repairtwo_*.json)"
+    }
+   ]
+  },
+  "D8-REVIT-CENSUS-2416": {
+   "seed": "9531",
+   "commit": "749d7af70a1755f590b73954c20a31b3e17b1419",
+   "valid": 124,
+   "killed": 123,
+   "survived": 1,
+   "compile_failed": 15,
+   "kill_rate": 0.9919,
+   "below_20_valid": false,
+   "files": [
+    "dino8-kernel/src/interop_profile.cpp"
+   ],
+   "lines": {
+    "dino8-kernel/src/interop_profile.cpp": [
+     "14-25",
+     "36-39",
+     "66-120",
+     "123-135",
+     "147-156",
+     "158-158",
+     "161-163",
+     "216-218",
+     "299-322",
+     "363-378",
+     "386-402"
+    ]
+   },
+   "survivors": [
+    {
+     "file": "dino8-kernel/src/interop_profile.cpp",
+     "line": 16,
+     "operator": "return-default",
+     "mutation": "return <expr> -> return {}",
+     "label": "equivalent",
+     "reason": "std::string{} and \"\" are the same empty string"
+    }
+   ]
+  },
+  "D8-AUTOCAD-LISP-0341": {
+   "seed": "9532",
+   "commit": "749d7af70a1755f590b73954c20a31b3e17b1419",
+   "valid": 33,
+   "killed": 30,
    "survived": 3,
-   "compile_failed": 4,
-   "kill_rate": 0.9062,
-   "commit": "7c34a23fd12c5e5ee743bc933c9fb310afe39aaa",
-   "worktrees_clean": true
+   "compile_failed": 8,
+   "kill_rate": 0.9091,
+   "below_20_valid": false,
+   "files": [
+    "dino8-app/src/script/Lisp.cpp"
+   ],
+   "lines": {
+    "dino8-app/src/script/Lisp.cpp": [
+     "115-117",
+     "126-129",
+     "1835-1841",
+     "1939-1944",
+     "3350-3353"
+    ]
+   },
+   "survivors": [
+    {
+     "file": "dino8-app/src/script/Lisp.cpp",
+     "line": 116,
+     "operator": "relational",
+     "mutation": "< -> <=",
+     "label": "equivalent",
+     "reason": "the choice of the word is made only when size < lo or size > hi; for size > hi (and hi is not below lo) size <= lo is false as size < lo is, and for size < lo both are true"
+    },
+    {
+     "file": "dino8-app/src/script/Lisp.cpp",
+     "line": 1942,
+     "operator": "return-default",
+     "mutation": "return <expr> -> return {}",
+     "label": "equivalent",
+     "reason": "Nil() is Value{} and so is {}"
+    },
+    {
+     "file": "dino8-app/src/script/Lisp.cpp",
+     "line": 1943,
+     "operator": "logical",
+     "mutation": "&& -> ||",
+     "label": "equivalent",
+     "reason": "create_directory answers false without an error only when the path exists as a directory, which the line before has just ruled out (exists answered false); so && and || agree unless another process makes the directory between the two calls"
+    }
+   ]
+  },
+  "D8-AUTOCAD-LISP-0519": {
+   "seed": "9533",
+   "commit": "749d7af70a1755f590b73954c20a31b3e17b1419",
+   "valid": 33,
+   "killed": 30,
+   "survived": 3,
+   "compile_failed": 8,
+   "kill_rate": 0.9091,
+   "below_20_valid": false,
+   "files": [
+    "dino8-app/src/script/Lisp.cpp"
+   ],
+   "lines": {
+    "dino8-app/src/script/Lisp.cpp": [
+     "115-117",
+     "126-129",
+     "1835-1841",
+     "1939-1944",
+     "3355-3358"
+    ]
+   },
+   "survivors": [
+    {
+     "file": "dino8-app/src/script/Lisp.cpp",
+     "line": 116,
+     "operator": "relational",
+     "mutation": "< -> <=",
+     "label": "equivalent",
+     "reason": "the choice of the word is made only when size < lo or size > hi; for size > hi (and hi is not below lo) size <= lo is false as size < lo is, and for size < lo both are true"
+    },
+    {
+     "file": "dino8-app/src/script/Lisp.cpp",
+     "line": 1942,
+     "operator": "return-default",
+     "mutation": "return <expr> -> return {}",
+     "label": "equivalent",
+     "reason": "Nil() is Value{} and so is {}"
+    },
+    {
+     "file": "dino8-app/src/script/Lisp.cpp",
+     "line": 1943,
+     "operator": "logical",
+     "mutation": "&& -> ||",
+     "label": "equivalent",
+     "reason": "create_directory answers false without an error only when the path exists as a directory, which the line before has just ruled out (exists answered false); so && and || agree unless another process makes the directory between the two calls"
+    }
+   ]
+  },
+  "D8-AUTOCAD-LISP-0522": {
+   "seed": "9534",
+   "commit": "749d7af70a1755f590b73954c20a31b3e17b1419",
+   "valid": 31,
+   "killed": 29,
+   "survived": 2,
+   "compile_failed": 9,
+   "kill_rate": 0.9355,
+   "below_20_valid": false,
+   "files": [
+    "dino8-app/src/script/Lisp.cpp"
+   ],
+   "lines": {
+    "dino8-app/src/script/Lisp.cpp": [
+     "115-117",
+     "126-129",
+     "1835-1841",
+     "3360-3367"
+    ]
+   },
+   "survivors": [
+    {
+     "file": "dino8-app/src/script/Lisp.cpp",
+     "line": 116,
+     "operator": "relational",
+     "mutation": "< -> <=",
+     "label": "equivalent",
+     "reason": "the choice of the word is made only when size < lo or size > hi; for size > hi (and hi is not below lo) size <= lo is false as size < lo is, and for size < lo both are true"
+    },
+    {
+     "file": "dino8-app/src/script/Lisp.cpp",
+     "line": 3366,
+     "operator": "logical",
+     "mutation": "&& -> ||",
+     "label": "equivalent",
+     "reason": "remove answers false without an error only when the path does not exist, which is_directory has just ruled out; so && and || agree unless another process removes the directory between the two calls"
+    }
+   ]
+  },
+  "D8-AUTOCAD-LISP-0136": {
+   "seed": "9535",
+   "commit": "749d7af70a1755f590b73954c20a31b3e17b1419",
+   "valid": 43,
+   "killed": 40,
+   "survived": 3,
+   "compile_failed": 15,
+   "kill_rate": 0.9302,
+   "below_20_valid": false,
+   "files": [
+    "dino8-app/src/script/Lisp.cpp"
+   ],
+   "lines": {
+    "dino8-app/src/script/Lisp.cpp": [
+     "1947-1953",
+     "1955-1981",
+     "2530-2534"
+    ]
+   },
+   "survivors": [
+    {
+     "file": "dino8-app/src/script/Lisp.cpp",
+     "line": 1963,
+     "operator": "literal-int",
+     "mutation": "64 -> 63",
+     "label": "equivalent",
+     "reason": "%.12g writes at most 20 characters (sign, 12 digits, point, exponent), so 63 or 65 bytes hold it equally"
+    },
+    {
+     "file": "dino8-app/src/script/Lisp.cpp",
+     "line": 1963,
+     "operator": "literal-int",
+     "mutation": "64 -> 65",
+     "label": "equivalent",
+     "reason": "%.12g writes at most 20 characters (sign, 12 digits, point, exponent), so 63 or 65 bytes hold it equally"
+    },
+    {
+     "file": "dino8-app/src/script/Lisp.cpp",
+     "line": 1976,
+     "operator": "bool-literal",
+     "mutation": "true -> false",
+     "label": "equivalent",
+     "reason": "the quote flag of Format matters only for strings (alone or inside a list) and this branch is reached only by values that are neither (strings, numbers, lists and nil are handled before)"
+    }
+   ]
+  },
+  "D8-AUTOCAD-LISP-0314": {
+   "seed": "9536",
+   "commit": "749d7af70a1755f590b73954c20a31b3e17b1419",
+   "valid": 43,
+   "killed": 40,
+   "survived": 3,
+   "compile_failed": 15,
+   "kill_rate": 0.9302,
+   "below_20_valid": false,
+   "files": [
+    "dino8-app/src/script/Lisp.cpp"
+   ],
+   "lines": {
+    "dino8-app/src/script/Lisp.cpp": [
+     "1947-1953",
+     "1955-1981",
+     "2537-2541"
+    ]
+   },
+   "survivors": [
+    {
+     "file": "dino8-app/src/script/Lisp.cpp",
+     "line": 1963,
+     "operator": "literal-int",
+     "mutation": "64 -> 65",
+     "label": "equivalent",
+     "reason": "%.12g writes at most 20 characters (sign, 12 digits, point, exponent), so 63 or 65 bytes hold it equally"
+    },
+    {
+     "file": "dino8-app/src/script/Lisp.cpp",
+     "line": 1963,
+     "operator": "literal-int",
+     "mutation": "64 -> 63",
+     "label": "equivalent",
+     "reason": "%.12g writes at most 20 characters (sign, 12 digits, point, exponent), so 63 or 65 bytes hold it equally"
+    },
+    {
+     "file": "dino8-app/src/script/Lisp.cpp",
+     "line": 1976,
+     "operator": "bool-literal",
+     "mutation": "true -> false",
+     "label": "equivalent",
+     "reason": "the quote flag of Format matters only for strings (alone or inside a list) and this branch is reached only by values that are neither (strings, numbers, lists and nil are handled before)"
+    }
+   ]
   }
  },
  "sanitizer_records": [
-  "asan_censusfiftythree.json",
-  "asan_censusfortythree.json",
-  "asan_censusfiftysix.json"
- ],
- "survivors": [
-  {
-   "gate": "census39_tex",
-   "file": "dino8-kernel/include/dino8/kernel/census39_textures.h",
-   "line": 60,
-   "operator": "return-default",
-   "mutation": "return <expr> -> return {}",
-   "label": "equivalent",
-   "reason": "ClampCell: `return 0LL` and `return {}` are the same value, a long long value-initialised to 0",
-   "source": "census39 survivor labels"
-  },
-  {
-   "gate": "census39_tex",
-   "file": "dino8-kernel/include/dino8/kernel/census39_textures.h",
-   "line": 62,
-   "operator": "relational",
-   "mutation": ">= -> >",
-   "label": "equivalent",
-   "reason": "ClampCell: at c exactly 2^62 the branch returns 2^62 and the fall-through cast of c = 2^62 (representable, inside the long long range) returns the same 2^62, so >= and > give the same result for every double",
-   "source": "census39 survivor labels"
-  },
-  {
-   "gate": "census39_tex",
-   "file": "dino8-kernel/include/dino8/kernel/census39_textures.h",
-   "line": 63,
-   "operator": "relational",
-   "mutation": "<= -> <",
-   "label": "equivalent",
-   "reason": "ClampCell: at c exactly -2^62 the branch returns -2^62 and the fall-through cast of -2^62 gives the same value, so <= and < give the same result for every double",
-   "source": "census39 survivor labels"
-  },
-  {
-   "gate": "census39_tex",
-   "file": "dino8-kernel/include/dino8/kernel/census39_textures.h",
-   "line": 143,
-   "operator": "literal-float",
-   "mutation": "0.0 -> 1.0",
-   "label": "equivalent",
-   "reason": "GradientPosition: the starting value of t is overwritten by every case of the switch over the four enum values (each assigns t), so it is never read; the enum has no other value",
-   "source": "census39 survivor labels"
-  },
-  {
-   "gate": "census39_tex",
-   "file": "dino8-kernel/include/dino8/kernel/census39_textures.h",
-   "line": 241,
-   "operator": "return-default",
-   "mutation": "return <expr> -> return {}",
-   "label": "equivalent",
-   "reason": "SampleBitmap: `return {0.0, 0.0, 0.0}` and `return {}` are the same value, an Rgb3 with all members default-initialised to 0.0",
-   "source": "census39 survivor labels"
-  },
-  {
-   "gate": "census40_profile",
-   "file": "dino8-kernel/src/interop_profile.cpp",
-   "line": 16,
-   "operator": "return-default",
-   "mutation": "return <expr> -> return {}",
-   "label": "equivalent",
-   "reason": "the function returns a std::string; a value-initialised std::string is the empty string, the same value as the literal empty text it replaces",
-   "source": "this batch"
-  },
-  {
-   "gate": "census43_settings",
-   "file": "dino8-kernel/include/dino8/kernel/option_settings_census43.h",
-   "line": 142,
-   "operator": "literal-int",
-   "mutation": "0 -> 1",
-   "label": "equivalent",
-   "reason": "the initial value of v is never read: ParseInt writes v whenever it returns true and the && chain does not read v when it returns false",
-   "source": "census43 survivor labels"
-  },
-  {
-   "gate": "census43_settings",
-   "file": "dino8-kernel/include/dino8/kernel/option_settings_census43.h",
-   "line": 152,
-   "operator": "literal-int",
-   "mutation": "0 -> 1",
-   "label": "equivalent",
-   "reason": "the initial value of v is never read: ParseReal writes v whenever it returns true and the && chain does not read v when it returns false",
-   "source": "census43 survivor labels"
-  },
-  {
-   "gate": "census43_settings",
-   "file": "dino8-kernel/include/dino8/kernel/option_settings_census43.h",
-   "line": 175,
-   "operator": "literal-int",
-   "mutation": "0 -> 1",
-   "label": "equivalent",
-   "reason": "the initial value of v is never read: ParseReal writes v whenever it returns true and the || chain stops before any read when it returns false",
-   "source": "census43 survivor labels"
-  },
-  {
-   "gate": "census43_settings",
-   "file": "dino8-kernel/include/dino8/kernel/option_settings_census43.h",
-   "line": 208,
-   "operator": "literal-int",
-   "mutation": "2 -> 1",
-   "label": "equivalent",
-   "reason": "a list from Split has at least one part and the test % 2 == 0 follows, so size >= 1 and even means size >= 2",
-   "source": "census43 survivor labels"
-  },
-  {
-   "gate": "census43_settings",
-   "file": "dino8-kernel/include/dino8/kernel/option_settings_census43.h",
-   "line": 208,
-   "operator": "literal-int",
-   "mutation": "16 -> 17",
-   "label": "equivalent",
-   "reason": "17 is odd and the test % 2 == 0 follows, so <= 17 and <= 16 accept the same even sizes",
-   "source": "census43 survivor labels"
-  },
-  {
-   "gate": "census43_settings",
-   "file": "dino8-kernel/include/dino8/kernel/option_settings_census43.h",
-   "line": 226,
-   "operator": "relational",
-   "mutation": "< -> <=",
-   "label": "ub-killed",
-   "reason": "UB survivor: reads kSpecs[kSpecCount], one past the table; aborts under AddressSanitizer (SEGV in strlen on the garbage default pointer), see asan_survivors.txt (re-run at this tip: asan_*.json in this directory)",
-   "source": "census43 survivor labels"
-  },
-  {
-   "gate": "census43_settings",
-   "file": "dino8-kernel/include/dino8/kernel/option_settings_census43.h",
-   "line": 278,
-   "operator": "delete-statement",
-   "mutation": "delete statement",
-   "label": "equivalent",
-   "reason": "the redo history of the freshly built local copy is empty at that point: only Set was called on it and Set clears redo, Undo was never called",
-   "source": "census43 survivor labels"
-  },
-  {
-   "gate": "census43_settings",
-   "file": "dino8-kernel/include/dino8/kernel/option_settings_census43.h",
-   "line": 312,
-   "operator": "return-default",
-   "mutation": "return <expr> -> return {}",
-   "label": "equivalent",
-   "reason": "return {} builds the same empty std::string as return \"\"",
-   "source": "census43 survivor labels"
-  },
-  {
-   "gate": "census43_settings",
-   "file": "dino8-kernel/include/dino8/kernel/option_settings_census43.h",
-   "line": 318,
-   "operator": "return-default",
-   "mutation": "return <expr> -> return {}",
-   "label": "equivalent",
-   "reason": "return {} builds the same empty std::string as return \"\"",
-   "source": "census43 survivor labels"
-  },
-  {
-   "gate": "census43_settings",
-   "file": "dino8-kernel/include/dino8/kernel/option_settings_census43.h",
-   "line": 321,
-   "operator": "relational",
-   "mutation": "< -> <=",
-   "label": "equivalent",
-   "reason": "inches == 0 gives units == 0 and the sign is only written when units > 0, so < and <= give the same text",
-   "source": "census43 survivor labels"
-  },
-  {
-   "gate": "census43_settings",
-   "file": "dino8-kernel/include/dino8/kernel/option_settings_census43.h",
-   "line": 326,
-   "operator": "unary-minus",
-   "mutation": "insert unary minus before 2",
-   "label": "equivalent",
-   "reason": "in C++ the sign of n % -2 follows n and its magnitude equals n % 2, so the test == 0 is the same",
-   "source": "census43 survivor labels"
-  },
-  {
-   "gate": "census43_settings",
-   "file": "dino8-kernel/include/dino8/kernel/option_settings_census43.h",
-   "line": 326,
-   "operator": "literal-int",
-   "mutation": "0 -> 1",
-   "label": "equivalent",
-   "reason": "n == 1 gives 1 % 2 == 1, so the loop body is not entered for n == 1 either way",
-   "source": "census43 survivor labels"
-  },
-  {
-   "gate": "census43_settings",
-   "file": "dino8-kernel/include/dino8/kernel/option_settings_census43.h",
-   "line": 337,
-   "operator": "unary-minus",
-   "mutation": "insert unary minus before 12",
-   "label": "equivalent",
-   "reason": "whole is not negative and in C++ a % -b equals a % b for a >= 0",
-   "source": "census43 survivor labels"
-  },
-  {
-   "gate": "census43_settings",
-   "file": "dino8-kernel/include/dino8/kernel/option_settings_census43.h",
-   "line": 347,
-   "operator": "unary-minus",
-   "mutation": "insert unary minus before 180.0",
-   "label": "equivalent",
-   "reason": "cos is an even function and negating the argument exactly gives the same double",
-   "source": "census43 survivor labels"
-  },
-  {
-   "gate": "census43_settings",
-   "file": "dino8-kernel/include/dino8/kernel/option_settings_census43.h",
-   "line": 350,
-   "operator": "unary-minus",
-   "mutation": "insert unary minus before 180.0",
-   "label": "equivalent",
-   "reason": "cos is an even function and negating the argument exactly gives the same double",
-   "source": "census43 survivor labels"
-  },
-  {
-   "gate": "census53_acad",
-   "file": "dino8-kernel/include/dino8/kernel/acad_settings_table.h",
-   "line": 102,
-   "operator": "return-default",
-   "mutation": "return <expr> -> return {}",
-   "label": "equivalent",
-   "reason": "FindSpec returns a pointer; 'return {}' of a pointer type is the null pointer, the same value as 'return nullptr'",
-   "source": "census53 survivor labels"
-  },
-  {
-   "gate": "census53_acad",
-   "file": "dino8-kernel/include/dino8/kernel/acad_settings_table.h",
-   "line": 158,
-   "operator": "relational",
-   "mutation": "< -> <=",
-   "label": "equivalent",
-   "reason": "Store::Load line loop: with 'pos <= size' the extra pass is at pos == size, where find returns npos, the line is the empty string, and an empty line is skipped, so the loop ends the same way (pos = size + 1 afterwards)",
-   "source": "census53 survivor labels"
-  },
-  {
-   "gate": "census53_model",
-   "file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
-   "line": 38,
-   "operator": "loop-bound",
-   "mutation": "loop bound: last iteration dropped (i + 1 < n)",
-   "label": "equivalent",
-   "reason": "TrimBlanks leading-blank loop: with 'a <= b' the extra step is at a == b, where s[a] is the terminating NUL of the string (always valid for a std::string, not a blank), so the loop stops as before; with 'a + 1 < b' the loop stops one blank early only when the single remaining position is a blank that is also the last character, and the trailing-blank loop that follows removes it, so the returned text is the same",
-   "source": "census53 survivor labels"
-  },
-  {
-   "gate": "census53_model",
-   "file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
-   "line": 38,
-   "operator": "relational",
-   "mutation": "< -> <=",
-   "label": "equivalent",
-   "reason": "TrimBlanks leading-blank loop: with 'a <= b' the extra step is at a == b, where s[a] is the terminating NUL of the string (always valid for a std::string, not a blank), so the loop stops as before; with 'a + 1 < b' the loop stops one blank early only when the single remaining position is a blank that is also the last character, and the trailing-blank loop that follows removes it, so the returned text is the same",
-   "source": "census53 survivor labels"
-  },
-  {
-   "gate": "census53_model",
-   "file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
-   "line": 39,
-   "operator": "relational",
-   "mutation": "> -> >=",
-   "label": "ub-killed",
-   "reason": "TrimBlanks reads s[b - 1] with b equal to a equal to 0: a read before the start of the string (undefined behaviour); run under -fsanitize=address,undefined with the library assertions on, the family test aborts (record asan_censusfiftythree.json), counted as killed",
-   "source": "this batch"
-  },
-  {
-   "gate": "census53_model",
-   "file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
-   "line": 51,
-   "operator": "delete-statement",
-   "mutation": "delete statement",
-   "label": "equivalent",
-   "reason": "MkSwitch sets kind = Switch, which is also the default member initialiser of Spec::kind, so deleting the assignment changes nothing",
-   "source": "census53 survivor labels"
-  },
-  {
-   "gate": "census53_model",
-   "file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
-   "line": 226,
-   "operator": "relational",
-   "mutation": "< -> <=",
-   "label": "equivalent",
-   "reason": "Real grammar: with 'i <= size' the extra position reads t[size()], the terminating NUL of a std::string (a valid read, neither a sign nor a digit nor a dot nor an exponent mark), so every condition is false there as before",
-   "source": "census53 survivor labels"
-  },
-  {
-   "gate": "census53_model",
-   "file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
-   "line": 228,
-   "operator": "relational",
-   "mutation": "< -> <=",
-   "label": "equivalent",
-   "reason": "Real grammar digit loop: at i == size the read t[size()] is the terminating NUL, not a digit or dot, so the loop stops as before",
-   "source": "census53 survivor labels"
-  },
-  {
-   "gate": "census53_model",
-   "file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
-   "line": 233,
-   "operator": "relational",
-   "mutation": "< -> <=",
-   "label": "equivalent",
-   "reason": "Real grammar exponent mark: at i == size the read t[size()] is the terminating NUL, not an e or E, so the branch is not taken as before",
-   "source": "census53 survivor labels"
-  },
-  {
-   "gate": "census53_model",
-   "file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
-   "line": 235,
-   "operator": "relational",
-   "mutation": "< -> <=",
-   "label": "equivalent",
-   "reason": "Real grammar exponent sign: at i == size the read t[size()] is the terminating NUL, not a sign, so nothing is skipped as before",
-   "source": "census53 survivor labels"
-  },
-  {
-   "gate": "census54_xf",
-   "file": "dino8-kernel/include/dino8/kernel/transform_stack.h",
-   "line": 128,
-   "operator": "literal-int",
-   "mutation": "3 -> 4",
-   "label": "equivalent",
-   "reason": "array bounds in a function parameter list (double in[3], double out[3]) are ignored by the compiler (the parameter is a pointer), so changing 3 to 2 or 4 changes no generated code",
-   "source": "census54 survivor labels"
-  },
-  {
-   "gate": "census54_xf",
-   "file": "dino8-kernel/include/dino8/kernel/transform_stack.h",
-   "line": 128,
-   "operator": "literal-int",
-   "mutation": "3 -> 2",
-   "label": "equivalent",
-   "reason": "array bounds in a function parameter list (double in[3], double out[3]) are ignored by the compiler (the parameter is a pointer), so changing 3 to 2 or 4 changes no generated code",
-   "source": "census54 survivor labels"
-  },
-  {
-   "gate": "census54_xf",
-   "file": "dino8-kernel/include/dino8/kernel/transform_stack.h",
-   "line": 128,
-   "operator": "literal-int",
-   "mutation": "3 -> 4",
-   "label": "equivalent",
-   "reason": "array bounds in a function parameter list (double in[3], double out[3]) are ignored by the compiler (the parameter is a pointer), so changing 3 to 2 or 4 changes no generated code",
-   "source": "census54 survivor labels"
-  },
-  {
-   "gate": "census54_xf",
-   "file": "dino8-kernel/include/dino8/kernel/transform_stack.h",
-   "line": 128,
-   "operator": "literal-int",
-   "mutation": "3 -> 2",
-   "label": "equivalent",
-   "reason": "array bounds in a function parameter list (double in[3], double out[3]) are ignored by the compiler (the parameter is a pointer), so changing 3 to 2 or 4 changes no generated code",
-   "source": "census54 survivor labels"
-  },
-  {
-   "gate": "census56_settings",
-   "file": "dino8-kernel/include/dino8/kernel/option_settings_census56.h",
-   "line": 142,
-   "operator": "literal-int",
-   "mutation": "0 -> 1",
-   "label": "equivalent",
-   "reason": "the initial value of v is never read: ParseInt writes v whenever it returns true, and IntInRange reads v only after ParseInt returned true",
-   "source": "census56 survivor labels"
-  },
-  {
-   "gate": "census56_settings",
-   "file": "dino8-kernel/include/dino8/kernel/option_settings_census56.h",
-   "line": 152,
-   "operator": "literal-int",
-   "mutation": "0 -> 1",
-   "label": "equivalent",
-   "reason": "the initial value of v is never read: ParseReal writes v whenever it returns true and the || chain does not read v when it returns false",
-   "source": "census56 survivor labels"
-  },
-  {
-   "gate": "census56_settings",
-   "file": "dino8-kernel/include/dino8/kernel/option_settings_census56.h",
-   "line": 175,
-   "operator": "literal-int",
-   "mutation": "0 -> 1",
-   "label": "equivalent",
-   "reason": "the initial value of v is never read: ParseReal writes v whenever it returns true and the && chain does not read v when it returns false",
-   "source": "census56 survivor labels"
-  },
-  {
-   "gate": "census56_settings",
-   "file": "dino8-kernel/include/dino8/kernel/option_settings_census56.h",
-   "line": 209,
-   "operator": "relational",
-   "mutation": "< -> <=",
-   "label": "ub-killed",
-   "reason": "UB survivor: the constructor loop reads kSpecs[kSpecCount], one past the table; aborts under AddressSanitizer (SEGV in the string copy of the garbage default pointer), see asan_survivors.txt (re-run at this tip: asan_*.json in this directory)",
-   "source": "census56 survivor labels"
-  },
-  {
-   "gate": "census56_settings",
-   "file": "dino8-kernel/include/dino8/kernel/option_settings_census56.h",
-   "line": 213,
-   "operator": "relational",
-   "mutation": "< -> <=",
-   "label": "ub-killed",
-   "reason": "UB survivor: IndexOf compares the key with kSpecs[kSpecCount].key, one past the table; aborts under AddressSanitizer (SEGV in strlen of the garbage pointer), see asan_survivors.txt (re-run at this tip: asan_*.json in this directory)",
-   "source": "census56 survivor labels"
-  },
-  {
-   "gate": "census56_settings",
-   "file": "dino8-kernel/include/dino8/kernel/option_settings_census56.h",
-   "line": 261,
-   "operator": "delete-statement",
-   "mutation": "delete statement",
-   "label": "equivalent",
-   "reason": "the redo history of the freshly built local copy is empty at that point: only Set was called on it and Set clears redo; Undo was never called on it",
-   "source": "census56 survivor labels"
-  },
-  {
-   "gate": "census88_prompt",
-   "file": "dino8-kernel/include/dino8/kernel/command_prompt_census88.h",
-   "line": 49,
-   "operator": "relational",
-   "mutation": "<= -> <",
-   "label": "equivalent",
-   "reason": "Lower: the only words ever compared after Lower (cancel, success, failure, nothing) contain no letter z, so Z kept as Z or lowered to z never equals any letter of them",
-   "source": "this batch"
-  },
-  {
-   "gate": "census88_prompt",
-   "file": "dino8-kernel/include/dino8/kernel/command_prompt_census88.h",
-   "line": 209,
-   "operator": "unary-minus",
-   "mutation": "insert unary minus before 360.0",
-   "label": "equivalent",
-   "reason": "fmod(a, -360.0) and fmod(a, 360.0) are the same value by the C standard (the result takes the sign of the dividend, its size does not depend on the sign of the divisor)",
-   "source": "this batch"
-  },
-  {
-   "gate": "census88_prompt",
-   "file": "dino8-kernel/include/dino8/kernel/command_prompt_census88.h",
-   "line": 210,
-   "operator": "relational",
-   "mutation": "< -> <=",
-   "label": "equivalent",
-   "reason": "m equal to zero (also negative zero) gives 360 and the next line maps 360 back to 0.0, and the result text writes negative zero as 0, so the output is identical",
-   "source": "this batch"
-  },
-  {
-   "gate": "lisp_command",
-   "file": "dino8-app/src/script/Lisp.cpp",
-   "line": 1963,
-   "operator": "literal-int",
-   "mutation": "64 -> 65",
-   "label": "equivalent",
-   "reason": "the buffer holds the text of %.12g of one double: at most 19 characters (sign, 12 digits, point, e, sign, 3 digits) or 4 for nan and inf, plus the terminating NUL, so any size from 63 to 65 holds it and snprintf never truncates",
-   "source": "this batch"
-  },
-  {
-   "gate": "lisp_command",
-   "file": "dino8-app/src/script/Lisp.cpp",
-   "line": 1963,
-   "operator": "literal-int",
-   "mutation": "64 -> 63",
-   "label": "equivalent",
-   "reason": "the buffer holds the text of %.12g of one double: at most 19 characters (sign, 12 digits, point, e, sign, 3 digits) or 4 for nan and inf, plus the terminating NUL, so any size from 63 to 65 holds it and snprintf never truncates",
-   "source": "this batch"
-  },
-  {
-   "gate": "lisp_command",
-   "file": "dino8-app/src/script/Lisp.cpp",
-   "line": 1976,
-   "operator": "bool-literal",
-   "mutation": "true -> false",
-   "label": "equivalent",
-   "reason": "the branch is reached only by a value that is not a string, integer, real, list or nil (a symbol, T, a function, a file or an object); Interp::Format ignores its quote argument for every one of those types and uses it only for strings, so true and false print the same text",
-   "source": "this batch"
-  },
-  {
-   "gate": "lisp_dirs",
-   "file": "dino8-app/src/script/Lisp.cpp",
-   "line": 1942,
-   "operator": "return-default",
-   "mutation": "return <expr> -> return {}",
-   "label": "equivalent",
-   "reason": "Nil() is Value{} (a default-constructed Value has type Nil), so return {} is the same value",
-   "source": "this batch"
-  },
-  {
-   "gate": "lisp_dirs",
-   "file": "dino8-app/src/script/Lisp.cpp",
-   "line": 1943,
-   "operator": "logical",
-   "mutation": "&& -> ||",
-   "label": "equivalent",
-   "reason": "create_directory returns false without an error only when the directory exists already, and that case returned nil on the line above; with an error both forms give false, with success both give true",
-   "source": "this batch"
-  },
-  {
-   "gate": "lisp_dirs",
-   "file": "dino8-app/src/script/Lisp.cpp",
-   "line": 3366,
-   "operator": "logical",
-   "mutation": "&& -> ||",
-   "label": "equivalent",
-   "reason": "remove returns false without an error only when the path does not exist, and the line above returned nil for anything that is not an existing directory; with an error both forms give false, with success both give true",
-   "source": "this batch"
-  }
+  "asan_repairtwo_census43.json",
+  "asan_repairtwo_census53.json",
+  "asan_repairtwo_census56.json"
  ]
 }

@@ -16,159 +16,528 @@
   "dino8-kernel/tests/extra/data/fam_exchange_settings_data.h:generated, more values in the scripts of the modify row"
  ],
  "claim_map": {
+  "note": "one group per row: the row's own test alone, over only the line ranges that the row claims (see tools/xo/family_harness/repairtwo_rowgate.py)",
   "groups": [
    {
-    "gate": "parity/qc/w0_p2_repair2_gate/census39_tex.json",
+    "gate": "parity/qc/w0_p2_repair2_gate/rows/D8-ARCHICAD-CENSUS-0400.json",
+    "test": "extra::FamCensusFiftyFourGdlAddX",
+    "files": [
+     "dino8-kernel/include/dino8/kernel/transform_stack.h"
+    ],
+    "lines": [
+     "dino8-kernel/include/dino8/kernel/transform_stack.h:27-40,43-51,57-68,70-76,84-87,122-124,126-135"
+    ],
+    "seed": "9500",
+    "rows": [
+     "D8-ARCHICAD-CENSUS-0400"
+    ]
+   },
+   {
+    "gate": "parity/qc/w0_p2_repair2_gate/rows/D8-ARCHICAD-CENSUS-0401.json",
+    "test": "extra::FamCensusFiftyFourGdlAddY",
+    "files": [
+     "dino8-kernel/include/dino8/kernel/transform_stack.h"
+    ],
+    "lines": [
+     "dino8-kernel/include/dino8/kernel/transform_stack.h:27-40,43-51,57-68,70-76,84-87,122-124,126-135"
+    ],
+    "seed": "9501",
+    "rows": [
+     "D8-ARCHICAD-CENSUS-0401"
+    ]
+   },
+   {
+    "gate": "parity/qc/w0_p2_repair2_gate/rows/D8-ARCHICAD-CENSUS-0402.json",
+    "test": "extra::FamCensusFiftyFourGdlAddZ",
+    "files": [
+     "dino8-kernel/include/dino8/kernel/transform_stack.h"
+    ],
+    "lines": [
+     "dino8-kernel/include/dino8/kernel/transform_stack.h:27-40,43-51,57-68,70-76,84-87,122-124,126-135"
+    ],
+    "seed": "9502",
+    "rows": [
+     "D8-ARCHICAD-CENSUS-0402"
+    ]
+   },
+   {
+    "gate": "parity/qc/w0_p2_repair2_gate/rows/D8-ARCHICAD-CENSUS-0403.json",
+    "test": "extra::FamCensusFiftyFourGdlAdd2",
+    "files": [
+     "dino8-kernel/include/dino8/kernel/transform_stack.h"
+    ],
+    "lines": [
+     "dino8-kernel/include/dino8/kernel/transform_stack.h:27-40,43-51,57-68,70-76,84-84,88-91,122-124,126-135"
+    ],
+    "seed": "9503",
+    "rows": [
+     "D8-ARCHICAD-CENSUS-0403"
+    ]
+   },
+   {
+    "gate": "parity/qc/w0_p2_repair2_gate/rows/D8-ARCHICAD-CENSUS-0404.json",
+    "test": "extra::FamCensusFiftyFourGdlMulX",
+    "files": [
+     "dino8-kernel/include/dino8/kernel/transform_stack.h"
+    ],
+    "lines": [
+     "dino8-kernel/include/dino8/kernel/transform_stack.h:27-40,43-51,57-68,70-76,84-84,92-95,122-124,126-135"
+    ],
+    "seed": "9504",
+    "rows": [
+     "D8-ARCHICAD-CENSUS-0404"
+    ]
+   },
+   {
+    "gate": "parity/qc/w0_p2_repair2_gate/rows/D8-ARCHICAD-CENSUS-0405.json",
+    "test": "extra::FamCensusFiftyFourGdlMulY",
+    "files": [
+     "dino8-kernel/include/dino8/kernel/transform_stack.h"
+    ],
+    "lines": [
+     "dino8-kernel/include/dino8/kernel/transform_stack.h:27-40,43-51,57-68,70-76,84-84,92-95,122-124,126-135"
+    ],
+    "seed": "9505",
+    "rows": [
+     "D8-ARCHICAD-CENSUS-0405"
+    ]
+   },
+   {
+    "gate": "parity/qc/w0_p2_repair2_gate/rows/D8-ARCHICAD-CENSUS-0406.json",
+    "test": "extra::FamCensusFiftyFourGdlMulZ",
+    "files": [
+     "dino8-kernel/include/dino8/kernel/transform_stack.h"
+    ],
+    "lines": [
+     "dino8-kernel/include/dino8/kernel/transform_stack.h:27-40,43-51,57-68,70-76,84-84,92-95,122-124,126-135"
+    ],
+    "seed": "9506",
+    "rows": [
+     "D8-ARCHICAD-CENSUS-0406"
+    ]
+   },
+   {
+    "gate": "parity/qc/w0_p2_repair2_gate/rows/D8-ARCHICAD-CENSUS-0407.json",
+    "test": "extra::FamCensusFiftyFourGdlMul2",
+    "files": [
+     "dino8-kernel/include/dino8/kernel/transform_stack.h"
+    ],
+    "lines": [
+     "dino8-kernel/include/dino8/kernel/transform_stack.h:27-40,43-51,57-68,70-76,84-84,96-100,122-124,126-135"
+    ],
+    "seed": "9507",
+    "rows": [
+     "D8-ARCHICAD-CENSUS-0407"
+    ]
+   },
+   {
+    "gate": "parity/qc/w0_p2_repair2_gate/rows/D8-ARCHICAD-CENSUS-0408.json",
+    "test": "extra::FamCensusFiftyFourGdlRotX",
+    "files": [
+     "dino8-kernel/include/dino8/kernel/transform_stack.h"
+    ],
+    "lines": [
+     "dino8-kernel/include/dino8/kernel/transform_stack.h:27-40,43-51,57-68,70-76,84-84,101-111,122-124,126-135"
+    ],
+    "seed": "9508",
+    "rows": [
+     "D8-ARCHICAD-CENSUS-0408"
+    ]
+   },
+   {
+    "gate": "parity/qc/w0_p2_repair2_gate/rows/D8-ARCHICAD-CENSUS-0409.json",
+    "test": "extra::FamCensusFiftyFourGdlRotY",
+    "files": [
+     "dino8-kernel/include/dino8/kernel/transform_stack.h"
+    ],
+    "lines": [
+     "dino8-kernel/include/dino8/kernel/transform_stack.h:27-40,43-51,57-68,70-76,84-84,101-111,122-124,126-135"
+    ],
+    "seed": "9509",
+    "rows": [
+     "D8-ARCHICAD-CENSUS-0409"
+    ]
+   },
+   {
+    "gate": "parity/qc/w0_p2_repair2_gate/rows/D8-ARCHICAD-CENSUS-0410.json",
+    "test": "extra::FamCensusFiftyFourGdlRotZ",
+    "files": [
+     "dino8-kernel/include/dino8/kernel/transform_stack.h"
+    ],
+    "lines": [
+     "dino8-kernel/include/dino8/kernel/transform_stack.h:27-40,43-51,57-68,70-76,84-84,101-111,122-124,126-135"
+    ],
+    "seed": "9510",
+    "rows": [
+     "D8-ARCHICAD-CENSUS-0410"
+    ]
+   },
+   {
+    "gate": "parity/qc/w0_p2_repair2_gate/rows/D8-ARCHICAD-CENSUS-0411.json",
+    "test": "extra::FamCensusFiftyFourGdlRot2",
+    "files": [
+     "dino8-kernel/include/dino8/kernel/transform_stack.h"
+    ],
+    "lines": [
+     "dino8-kernel/include/dino8/kernel/transform_stack.h:27-40,43-51,57-68,70-76,84-84,101-111,122-124,126-135"
+    ],
+    "seed": "9511",
+    "rows": [
+     "D8-ARCHICAD-CENSUS-0411"
+    ]
+   },
+   {
+    "gate": "parity/qc/w0_p2_repair2_gate/rows/D8-ARCHICAD-CENSUS-0412.json",
+    "test": "extra::FamCensusFiftyFourGdlXform",
+    "files": [
+     "dino8-kernel/include/dino8/kernel/transform_stack.h"
+    ],
+    "lines": [
+     "dino8-kernel/include/dino8/kernel/transform_stack.h:27-40,43-51,57-68,70-76,84-84,112-117,122-124,126-135"
+    ],
+    "seed": "9512",
+    "rows": [
+     "D8-ARCHICAD-CENSUS-0412"
+    ]
+   },
+   {
+    "gate": "parity/qc/w0_p2_repair2_gate/rows/D8-ARCHICAD-CENSUS-0413.json",
+    "test": "extra::FamCensusFiftyFourGdlNtr",
+    "files": [
+     "dino8-kernel/include/dino8/kernel/transform_stack.h"
+    ],
+    "lines": [
+     "dino8-kernel/include/dino8/kernel/transform_stack.h:27-40,43-51,57-84,121-124,126-135"
+    ],
+    "seed": "9513",
+    "rows": [
+     "D8-ARCHICAD-CENSUS-0413"
+    ]
+   },
+   {
+    "gate": "parity/qc/w0_p2_repair2_gate/rows/D8-RHINO-CENSUS-0289.json",
+    "test": "extra::FamCensusEightyEightResultWords",
+    "files": [
+     "dino8-kernel/include/dino8/kernel/command_prompt_census88.h"
+    ],
+    "lines": [
+     "dino8-kernel/include/dino8/kernel/command_prompt_census88.h:20-39"
+    ],
+    "seed": "9514",
+    "rows": [
+     "D8-RHINO-CENSUS-0289"
+    ]
+   },
+   {
+    "gate": "parity/qc/w0_p2_repair2_gate/rows/D8-RHINO-CENSUS-0292.json",
+    "test": "extra::FamCensusEightyEightGetPoint",
+    "files": [
+     "dino8-kernel/include/dino8/kernel/command_prompt_census88.h"
+    ],
+    "lines": [
+     "dino8-kernel/include/dino8/kernel/command_prompt_census88.h:41-61,72-107,116-139,190-258"
+    ],
+    "seed": "9515",
+    "rows": [
+     "D8-RHINO-CENSUS-0292"
+    ]
+   },
+   {
+    "gate": "parity/qc/w0_p2_repair2_gate/rows/D8-RHINO-CENSUS-0512.json",
+    "test": "extra::FamCensusThirtyNineProceduralNoise",
     "files": [
      "dino8-kernel/include/dino8/kernel/census39_textures.h"
     ],
-    "lines": [],
-    "seed": "9107",
+    "lines": [
+     "dino8-kernel/include/dino8/kernel/census39_textures.h:42-69"
+    ],
+    "seed": "9516",
     "rows": [
-     "D8-RHINO-CENSUS-0512",
+     "D8-RHINO-CENSUS-0512"
+    ]
+   },
+   {
+    "gate": "parity/qc/w0_p2_repair2_gate/rows/D8-RHINO-CENSUS-0517.json",
+    "test": "extra::FamCensusThirtyNineProceduralSimpleBitmap",
+    "files": [
+     "dino8-kernel/include/dino8/kernel/census39_textures.h"
+    ],
+    "lines": [
+     "dino8-kernel/include/dino8/kernel/census39_textures.h:59-65,233-254"
+    ],
+    "seed": "9517",
+    "rows": [
      "D8-RHINO-CENSUS-0517"
     ]
    },
    {
-    "gate": "parity/qc/w0_p2_repair2_gate/census40_profile.json",
+    "gate": "parity/qc/w0_p2_repair2_gate/rows/D8-RHINO-CENSUS-0034.json",
+    "test": "extra::FamCensusFortyThreeDistanceDisplayMode",
+    "files": [
+     "dino8-kernel/include/dino8/kernel/option_settings_census43.h"
+    ],
+    "lines": [
+     "dino8-kernel/include/dino8/kernel/option_settings_census43.h:49-50,88-101,103-113,141-147,163-166,171-173,180-185,213-216,218-302,311-339"
+    ],
+    "seed": "9518",
+    "rows": [
+     "D8-RHINO-CENSUS-0034"
+    ]
+   },
+   {
+    "gate": "parity/qc/w0_p2_repair2_gate/rows/D8-RHINO-CENSUS-0550.json",
+    "test": "extra::FamCensusFortyThreeDistanceDecimal",
+    "files": [
+     "dino8-kernel/include/dino8/kernel/option_settings_census43.h"
+    ],
+    "lines": [
+     "dino8-kernel/include/dino8/kernel/option_settings_census43.h:49-49,88-101,163-166,180-185,213-216,218-302,311-318"
+    ],
+    "seed": "9519",
+    "rows": [
+     "D8-RHINO-CENSUS-0550"
+    ]
+   },
+   {
+    "gate": "parity/qc/w0_p2_repair2_gate/rows/D8-RHINO-CENSUS-0423.json",
+    "test": "extra::FamCensusFiftySixViewportRotation",
+    "files": [
+     "dino8-kernel/include/dino8/kernel/option_settings_census56.h"
+    ],
+    "lines": [
+     "dino8-kernel/include/dino8/kernel/option_settings_census56.h:59-59,88-101,115-126,128-132,134-139,163-166,174-179,196-199,201-285"
+    ],
+    "seed": "9520",
+    "rows": [
+     "D8-RHINO-CENSUS-0423"
+    ]
+   },
+   {
+    "gate": "parity/qc/w0_p2_repair2_gate/rows/D8-RHINO-CENSUS-0452.json",
+    "test": "extra::FamCensusFiftySixLoftRefitTolerance",
+    "files": [
+     "dino8-kernel/include/dino8/kernel/option_settings_census56.h"
+    ],
+    "lines": [
+     "dino8-kernel/include/dino8/kernel/option_settings_census56.h:62-62,88-101,115-126,128-132,134-139,163-166,174-179,196-199,201-285"
+    ],
+    "seed": "9521",
+    "rows": [
+     "D8-RHINO-CENSUS-0452"
+    ]
+   },
+   {
+    "gate": "parity/qc/w0_p2_repair2_gate/rows/D8-RHINO-CENSUS-0467.json",
+    "test": "extra::FamCensusFiftySixExtrudeDirection",
+    "files": [
+     "dino8-kernel/include/dino8/kernel/option_settings_census56.h"
+    ],
+    "lines": [
+     "dino8-kernel/include/dino8/kernel/option_settings_census56.h:71-71,88-101,115-126,128-132,134-139,149-161,163-166,193-199,201-285"
+    ],
+    "seed": "9522",
+    "rows": [
+     "D8-RHINO-CENSUS-0467"
+    ]
+   },
+   {
+    "gate": "parity/qc/w0_p2_repair2_gate/rows/D8-RHINO-CENSUS-0495.json",
+    "test": "extra::FamCensusFiftySixMaterialMetallic",
+    "files": [
+     "dino8-kernel/include/dino8/kernel/option_settings_census56.h"
+    ],
+    "lines": [
+     "dino8-kernel/include/dino8/kernel/option_settings_census56.h:73-73,88-101,115-126,128-132,134-139,163-166,174-179,196-199,201-285,293-293"
+    ],
+    "seed": "9523",
+    "rows": [
+     "D8-RHINO-CENSUS-0495"
+    ]
+   },
+   {
+    "gate": "parity/qc/w0_p2_repair2_gate/rows/D8-RHINO-CENSUS-0496.json",
+    "test": "extra::FamCensusFiftySixMaterialRoughness",
+    "files": [
+     "dino8-kernel/include/dino8/kernel/option_settings_census56.h"
+    ],
+    "lines": [
+     "dino8-kernel/include/dino8/kernel/option_settings_census56.h:74-74,88-101,115-126,128-132,134-139,163-166,174-179,196-199,201-285,296-296"
+    ],
+    "seed": "9524",
+    "rows": [
+     "D8-RHINO-CENSUS-0496"
+    ]
+   },
+   {
+    "gate": "parity/qc/w0_p2_repair2_gate/rows/D8-RHINO-CENSUS-0497.json",
+    "test": "extra::FamCensusFiftySixMaterialOpacity",
+    "files": [
+     "dino8-kernel/include/dino8/kernel/option_settings_census56.h"
+    ],
+    "lines": [
+     "dino8-kernel/include/dino8/kernel/option_settings_census56.h:75-75,88-101,115-126,128-132,134-139,163-166,174-179,196-199,201-285,299-299"
+    ],
+    "seed": "9525",
+    "rows": [
+     "D8-RHINO-CENSUS-0497"
+    ]
+   },
+   {
+    "gate": "parity/qc/w0_p2_repair2_gate/rows/D8-RHINO-CENSUS-0498.json",
+    "test": "extra::FamCensusFiftySixMaterialIndexOfRefraction",
+    "files": [
+     "dino8-kernel/include/dino8/kernel/option_settings_census56.h"
+    ],
+    "lines": [
+     "dino8-kernel/include/dino8/kernel/option_settings_census56.h:76-76,88-101,115-126,128-132,134-139,163-166,174-179,196-199,201-285,302-304"
+    ],
+    "seed": "9526",
+    "rows": [
+     "D8-RHINO-CENSUS-0498"
+    ]
+   },
+   {
+    "gate": "parity/qc/w0_p2_repair2_gate/rows/D8-RHINO-CENSUS-0499.json",
+    "test": "extra::FamCensusFiftySixMaterialEmission",
+    "files": [
+     "dino8-kernel/include/dino8/kernel/option_settings_census56.h"
+    ],
+    "lines": [
+     "dino8-kernel/include/dino8/kernel/option_settings_census56.h:77-77,88-101,115-126,128-132,134-139,163-166,174-179,196-199,201-285"
+    ],
+    "seed": "9527",
+    "rows": [
+     "D8-RHINO-CENSUS-0499"
+    ]
+   },
+   {
+    "gate": "parity/qc/w0_p2_repair2_gate/rows/D8-RHINO-CENSUS-0500.json",
+    "test": "extra::FamCensusFiftySixMaterialBumpDepth",
+    "files": [
+     "dino8-kernel/include/dino8/kernel/option_settings_census56.h"
+    ],
+    "lines": [
+     "dino8-kernel/include/dino8/kernel/option_settings_census56.h:78-78,88-101,115-126,128-132,134-139,163-166,174-179,196-199,201-285"
+    ],
+    "seed": "9528",
+    "rows": [
+     "D8-RHINO-CENSUS-0500"
+    ]
+   },
+   {
+    "gate": "parity/qc/w0_p2_repair2_gate/rows/D8-AUTOCAD-CENSUS-0532.json",
+    "test": "extra::FamCensusFiftyThreeAcadShpname",
+    "files": [
+     "dino8-kernel/include/dino8/kernel/acad_settings_table.h",
+     "dino8-kernel/include/dino8/kernel/model_settings_table.h"
+    ],
+    "lines": [
+     "dino8-kernel/include/dino8/kernel/acad_settings_table.h:89-89,94-191",
+     "dino8-kernel/include/dino8/kernel/model_settings_table.h:36-41,100-108,173-182,192-194,257-267"
+    ],
+    "seed": "9529",
+    "rows": [
+     "D8-AUTOCAD-CENSUS-0532"
+    ]
+   },
+   {
+    "gate": "parity/qc/w0_p2_repair2_gate/rows/D8-AUTOCAD-CENSUS-0585.json",
+    "test": "extra::FamCensusFiftyThreeAcadUcsname",
+    "files": [
+     "dino8-kernel/include/dino8/kernel/acad_settings_table.h",
+     "dino8-kernel/include/dino8/kernel/model_settings_table.h"
+    ],
+    "lines": [
+     "dino8-kernel/include/dino8/kernel/acad_settings_table.h:90-90,94-191",
+     "dino8-kernel/include/dino8/kernel/model_settings_table.h:36-41,100-108,173-182,192-194,257-267"
+    ],
+    "seed": "9530",
+    "rows": [
+     "D8-AUTOCAD-CENSUS-0585"
+    ]
+   },
+   {
+    "gate": "parity/qc/w0_p2_repair2_gate/rows/D8-REVIT-CENSUS-2416.json",
+    "test": "extra::FamExchangeSettingsRevit2416",
     "files": [
      "dino8-kernel/src/interop_profile.cpp"
     ],
-    "lines": [],
-    "seed": "9109",
+    "lines": [
+     "dino8-kernel/src/interop_profile.cpp:14-25,36-39,66-120,123-135,147-156,158-158,161-163,216-218,299-322,363-378,386-402"
+    ],
+    "seed": "9531",
     "rows": [
      "D8-REVIT-CENSUS-2416"
     ]
    },
    {
-    "gate": "parity/qc/w0_p2_repair2_gate/census43_settings.json",
-    "files": [
-     "dino8-kernel/include/dino8/kernel/option_settings_census43.h"
-    ],
-    "lines": [],
-    "seed": "9104",
-    "rows": [
-     "D8-RHINO-CENSUS-0034",
-     "D8-RHINO-CENSUS-0550"
-    ]
-   },
-   {
-    "gate": "parity/qc/w0_p2_repair2_gate/census53_acad.json",
-    "files": [
-     "dino8-kernel/include/dino8/kernel/acad_settings_table.h"
-    ],
-    "lines": [
-     "dino8-kernel/include/dino8/kernel/acad_settings_table.h:26-189"
-    ],
-    "seed": "9105",
-    "rows": [
-     "D8-AUTOCAD-CENSUS-0532",
-     "D8-AUTOCAD-CENSUS-0585"
-    ]
-   },
-   {
-    "gate": "parity/qc/w0_p2_repair2_gate/census53_model.json",
-    "files": [
-     "dino8-kernel/include/dino8/kernel/model_settings_table.h"
-    ],
-    "lines": [
-     "dino8-kernel/include/dino8/kernel/model_settings_table.h:34-354"
-    ],
-    "seed": "9106",
-    "rows": [
-     "D8-AUTOCAD-CENSUS-0532",
-     "D8-AUTOCAD-CENSUS-0585"
-    ]
-   },
-   {
-    "gate": "parity/qc/w0_p2_repair2_gate/census54_xf.json",
-    "files": [
-     "dino8-kernel/include/dino8/kernel/transform_stack.h"
-    ],
-    "lines": [
-     "dino8-kernel/include/dino8/kernel/transform_stack.h:1-141"
-    ],
-    "seed": "9102",
-    "rows": [
-     "D8-ARCHICAD-CENSUS-0400",
-     "D8-ARCHICAD-CENSUS-0401",
-     "D8-ARCHICAD-CENSUS-0402",
-     "D8-ARCHICAD-CENSUS-0403",
-     "D8-ARCHICAD-CENSUS-0404",
-     "D8-ARCHICAD-CENSUS-0405",
-     "D8-ARCHICAD-CENSUS-0406",
-     "D8-ARCHICAD-CENSUS-0407",
-     "D8-ARCHICAD-CENSUS-0408",
-     "D8-ARCHICAD-CENSUS-0409",
-     "D8-ARCHICAD-CENSUS-0410",
-     "D8-ARCHICAD-CENSUS-0411",
-     "D8-ARCHICAD-CENSUS-0412",
-     "D8-ARCHICAD-CENSUS-0413"
-    ]
-   },
-   {
-    "gate": "parity/qc/w0_p2_repair2_gate/census56_settings.json",
-    "files": [
-     "dino8-kernel/include/dino8/kernel/option_settings_census56.h"
-    ],
-    "lines": [
-     "dino8-kernel/include/dino8/kernel/option_settings_census56.h:39-305"
-    ],
-    "seed": "9103",
-    "rows": [
-     "D8-RHINO-CENSUS-0423",
-     "D8-RHINO-CENSUS-0452",
-     "D8-RHINO-CENSUS-0467",
-     "D8-RHINO-CENSUS-0495",
-     "D8-RHINO-CENSUS-0496",
-     "D8-RHINO-CENSUS-0497",
-     "D8-RHINO-CENSUS-0498",
-     "D8-RHINO-CENSUS-0499",
-     "D8-RHINO-CENSUS-0500"
-    ]
-   },
-   {
-    "gate": "parity/qc/w0_p2_repair2_gate/census88_prompt.json",
-    "files": [
-     "dino8-kernel/include/dino8/kernel/command_prompt_census88.h"
-    ],
-    "lines": [],
-    "seed": "9101",
-    "rows": [
-     "D8-RHINO-CENSUS-0289",
-     "D8-RHINO-CENSUS-0292"
-    ]
-   },
-   {
-    "gate": "parity/qc/w0_p2_repair2_gate/lisp_command.json",
+    "gate": "parity/qc/w0_p2_repair2_gate/rows/D8-AUTOCAD-LISP-0341.json",
+    "test": "extra::Sq14ScriptLisp0341VlMkdir",
     "files": [
      "dino8-app/src/script/Lisp.cpp"
     ],
     "lines": [
-     "dino8-app/src/script/Lisp.cpp:1947-1953",
-     "dino8-app/src/script/Lisp.cpp:1955-1981",
-     "dino8-app/src/script/Lisp.cpp:2530-2541"
+     "dino8-app/src/script/Lisp.cpp:115-117,126-129,1835-1841,1939-1944,3350-3353"
     ],
-    "seed": "9201",
+    "seed": "9532",
     "rows": [
-     "D8-AUTOCAD-LISP-0136",
-     "D8-AUTOCAD-LISP-0314"
+     "D8-AUTOCAD-LISP-0341"
     ]
    },
    {
-    "gate": "parity/qc/w0_p2_repair2_gate/lisp_dirs.json",
+    "gate": "parity/qc/w0_p2_repair2_gate/rows/D8-AUTOCAD-LISP-0519.json",
+    "test": "extra::Sq14ScriptLisp0519FileMkdir",
     "files": [
      "dino8-app/src/script/Lisp.cpp"
     ],
     "lines": [
-     "dino8-app/src/script/Lisp.cpp:1939-1944",
-     "dino8-app/src/script/Lisp.cpp:3349-3367"
+     "dino8-app/src/script/Lisp.cpp:115-117,126-129,1835-1841,1939-1944,3355-3358"
     ],
-    "seed": "9202",
+    "seed": "9533",
     "rows": [
-     "D8-AUTOCAD-LISP-0341",
-     "D8-AUTOCAD-LISP-0519",
+     "D8-AUTOCAD-LISP-0519"
+    ]
+   },
+   {
+    "gate": "parity/qc/w0_p2_repair2_gate/rows/D8-AUTOCAD-LISP-0522.json",
+    "test": "extra::Sq14ScriptLisp0522FileRmdir",
+    "files": [
+     "dino8-app/src/script/Lisp.cpp"
+    ],
+    "lines": [
+     "dino8-app/src/script/Lisp.cpp:115-117,126-129,1835-1841,3360-3367"
+    ],
+    "seed": "9534",
+    "rows": [
      "D8-AUTOCAD-LISP-0522"
+    ]
+   },
+   {
+    "gate": "parity/qc/w0_p2_repair2_gate/rows/D8-AUTOCAD-LISP-0136.json",
+    "test": "extra::Sq19ScriptLisp0136Command",
+    "files": [
+     "dino8-app/src/script/Lisp.cpp"
+    ],
+    "lines": [
+     "dino8-app/src/script/Lisp.cpp:1947-1953,1955-1981,2530-2534"
+    ],
+    "seed": "9535",
+    "rows": [
+     "D8-AUTOCAD-LISP-0136"
+    ]
+   },
+   {
+    "gate": "parity/qc/w0_p2_repair2_gate/rows/D8-AUTOCAD-LISP-0314.json",
+    "test": "extra::Sq19ScriptLisp0314VlCmdf",
+    "files": [
+     "dino8-app/src/script/Lisp.cpp"
+    ],
+    "lines": [
+     "dino8-app/src/script/Lisp.cpp:1947-1953,1955-1981,2537-2541"
+    ],
+    "seed": "9536",
+    "rows": [
+     "D8-AUTOCAD-LISP-0314"
     ]
    }
   ]
@@ -194,10 +563,10 @@
     }
    ],
    "gate_files": [
-    "parity/qc/w0_p2_repair2_gate/census54_xf.json"
+    "parity/qc/w0_p2_repair2_gate/rows/D8-ARCHICAD-CENSUS-0400.json"
    ],
-   "own_mutants": 0,
-   "own_killed": 0
+   "own_mutants": 133,
+   "own_killed": 129
   },
   {
    "id": "D8-ARCHICAD-CENSUS-0401",
@@ -219,10 +588,10 @@
     }
    ],
    "gate_files": [
-    "parity/qc/w0_p2_repair2_gate/census54_xf.json"
+    "parity/qc/w0_p2_repair2_gate/rows/D8-ARCHICAD-CENSUS-0401.json"
    ],
-   "own_mutants": 0,
-   "own_killed": 0
+   "own_mutants": 133,
+   "own_killed": 129
   },
   {
    "id": "D8-ARCHICAD-CENSUS-0402",
@@ -244,10 +613,10 @@
     }
    ],
    "gate_files": [
-    "parity/qc/w0_p2_repair2_gate/census54_xf.json"
+    "parity/qc/w0_p2_repair2_gate/rows/D8-ARCHICAD-CENSUS-0402.json"
    ],
-   "own_mutants": 0,
-   "own_killed": 0
+   "own_mutants": 133,
+   "own_killed": 129
   },
   {
    "id": "D8-ARCHICAD-CENSUS-0403",
@@ -269,10 +638,10 @@
     }
    ],
    "gate_files": [
-    "parity/qc/w0_p2_repair2_gate/census54_xf.json"
+    "parity/qc/w0_p2_repair2_gate/rows/D8-ARCHICAD-CENSUS-0403.json"
    ],
-   "own_mutants": 0,
-   "own_killed": 0
+   "own_mutants": 133,
+   "own_killed": 129
   },
   {
    "id": "D8-ARCHICAD-CENSUS-0404",
@@ -294,10 +663,10 @@
     }
    ],
    "gate_files": [
-    "parity/qc/w0_p2_repair2_gate/census54_xf.json"
+    "parity/qc/w0_p2_repair2_gate/rows/D8-ARCHICAD-CENSUS-0404.json"
    ],
-   "own_mutants": 0,
-   "own_killed": 0
+   "own_mutants": 142,
+   "own_killed": 138
   },
   {
    "id": "D8-ARCHICAD-CENSUS-0405",
@@ -319,10 +688,10 @@
     }
    ],
    "gate_files": [
-    "parity/qc/w0_p2_repair2_gate/census54_xf.json"
+    "parity/qc/w0_p2_repair2_gate/rows/D8-ARCHICAD-CENSUS-0405.json"
    ],
-   "own_mutants": 0,
-   "own_killed": 0
+   "own_mutants": 142,
+   "own_killed": 138
   },
   {
    "id": "D8-ARCHICAD-CENSUS-0406",
@@ -344,10 +713,10 @@
     }
    ],
    "gate_files": [
-    "parity/qc/w0_p2_repair2_gate/census54_xf.json"
+    "parity/qc/w0_p2_repair2_gate/rows/D8-ARCHICAD-CENSUS-0406.json"
    ],
-   "own_mutants": 0,
-   "own_killed": 0
+   "own_mutants": 142,
+   "own_killed": 138
   },
   {
    "id": "D8-ARCHICAD-CENSUS-0407",
@@ -369,10 +738,10 @@
     }
    ],
    "gate_files": [
-    "parity/qc/w0_p2_repair2_gate/census54_xf.json"
+    "parity/qc/w0_p2_repair2_gate/rows/D8-ARCHICAD-CENSUS-0407.json"
    ],
-   "own_mutants": 0,
-   "own_killed": 0
+   "own_mutants": 147,
+   "own_killed": 143
   },
   {
    "id": "D8-ARCHICAD-CENSUS-0408",
@@ -394,10 +763,10 @@
     }
    ],
    "gate_files": [
-    "parity/qc/w0_p2_repair2_gate/census54_xf.json"
+    "parity/qc/w0_p2_repair2_gate/rows/D8-ARCHICAD-CENSUS-0408.json"
    ],
-   "own_mutants": 0,
-   "own_killed": 0
+   "own_mutants": 185,
+   "own_killed": 181
   },
   {
    "id": "D8-ARCHICAD-CENSUS-0409",
@@ -419,10 +788,10 @@
     }
    ],
    "gate_files": [
-    "parity/qc/w0_p2_repair2_gate/census54_xf.json"
+    "parity/qc/w0_p2_repair2_gate/rows/D8-ARCHICAD-CENSUS-0409.json"
    ],
-   "own_mutants": 0,
-   "own_killed": 0
+   "own_mutants": 185,
+   "own_killed": 181
   },
   {
    "id": "D8-ARCHICAD-CENSUS-0410",
@@ -444,10 +813,10 @@
     }
    ],
    "gate_files": [
-    "parity/qc/w0_p2_repair2_gate/census54_xf.json"
+    "parity/qc/w0_p2_repair2_gate/rows/D8-ARCHICAD-CENSUS-0410.json"
    ],
-   "own_mutants": 0,
-   "own_killed": 0
+   "own_mutants": 185,
+   "own_killed": 181
   },
   {
    "id": "D8-ARCHICAD-CENSUS-0411",
@@ -469,10 +838,10 @@
     }
    ],
    "gate_files": [
-    "parity/qc/w0_p2_repair2_gate/census54_xf.json"
+    "parity/qc/w0_p2_repair2_gate/rows/D8-ARCHICAD-CENSUS-0411.json"
    ],
-   "own_mutants": 0,
-   "own_killed": 0
+   "own_mutants": 185,
+   "own_killed": 181
   },
   {
    "id": "D8-ARCHICAD-CENSUS-0412",
@@ -494,10 +863,10 @@
     }
    ],
    "gate_files": [
-    "parity/qc/w0_p2_repair2_gate/census54_xf.json"
+    "parity/qc/w0_p2_repair2_gate/rows/D8-ARCHICAD-CENSUS-0412.json"
    ],
-   "own_mutants": 0,
-   "own_killed": 0
+   "own_mutants": 153,
+   "own_killed": 149
   },
   {
    "id": "D8-ARCHICAD-CENSUS-0413",
@@ -519,10 +888,10 @@
     }
    ],
    "gate_files": [
-    "parity/qc/w0_p2_repair2_gate/census54_xf.json"
+    "parity/qc/w0_p2_repair2_gate/rows/D8-ARCHICAD-CENSUS-0413.json"
    ],
-   "own_mutants": 0,
-   "own_killed": 0
+   "own_mutants": 158,
+   "own_killed": 154
   },
   {
    "id": "D8-AUTOCAD-CENSUS-0532",
@@ -556,11 +925,10 @@
     }
    ],
    "gate_files": [
-    "parity/qc/w0_p2_repair2_gate/census53_acad.json",
-    "parity/qc/w0_p2_repair2_gate/census53_model.json"
+    "parity/qc/w0_p2_repair2_gate/rows/D8-AUTOCAD-CENSUS-0532.json"
    ],
-   "own_mutants": 5,
-   "own_killed": 5
+   "own_mutants": 120,
+   "own_killed": 114
   },
   {
    "id": "D8-AUTOCAD-CENSUS-0585",
@@ -594,11 +962,10 @@
     }
    ],
    "gate_files": [
-    "parity/qc/w0_p2_repair2_gate/census53_acad.json",
-    "parity/qc/w0_p2_repair2_gate/census53_model.json"
+    "parity/qc/w0_p2_repair2_gate/rows/D8-AUTOCAD-CENSUS-0585.json"
    ],
-   "own_mutants": 5,
-   "own_killed": 5
+   "own_mutants": 120,
+   "own_killed": 115
   },
   {
    "id": "D8-AUTOCAD-LISP-0136",
@@ -632,10 +999,10 @@
     }
    ],
    "gate_files": [
-    "parity/qc/w0_p2_repair2_gate/lisp_command.json"
+    "parity/qc/w0_p2_repair2_gate/rows/D8-AUTOCAD-LISP-0136.json"
    ],
-   "own_mutants": 0,
-   "own_killed": 0
+   "own_mutants": 43,
+   "own_killed": 40
   },
   {
    "id": "D8-AUTOCAD-LISP-0314",
@@ -669,10 +1036,10 @@
     }
    ],
    "gate_files": [
-    "parity/qc/w0_p2_repair2_gate/lisp_command.json"
+    "parity/qc/w0_p2_repair2_gate/rows/D8-AUTOCAD-LISP-0314.json"
    ],
-   "own_mutants": 0,
-   "own_killed": 0
+   "own_mutants": 43,
+   "own_killed": 40
   },
   {
    "id": "D8-AUTOCAD-LISP-0341",
@@ -718,10 +1085,10 @@
     }
    ],
    "gate_files": [
-    "parity/qc/w0_p2_repair2_gate/lisp_dirs.json"
+    "parity/qc/w0_p2_repair2_gate/rows/D8-AUTOCAD-LISP-0341.json"
    ],
-   "own_mutants": 0,
-   "own_killed": 0
+   "own_mutants": 33,
+   "own_killed": 30
   },
   {
    "id": "D8-AUTOCAD-LISP-0519",
@@ -751,10 +1118,10 @@
     }
    ],
    "gate_files": [
-    "parity/qc/w0_p2_repair2_gate/lisp_dirs.json"
+    "parity/qc/w0_p2_repair2_gate/rows/D8-AUTOCAD-LISP-0519.json"
    ],
-   "own_mutants": 0,
-   "own_killed": 0
+   "own_mutants": 33,
+   "own_killed": 30
   },
   {
    "id": "D8-AUTOCAD-LISP-0522",
@@ -792,10 +1159,10 @@
     }
    ],
    "gate_files": [
-    "parity/qc/w0_p2_repair2_gate/lisp_dirs.json"
+    "parity/qc/w0_p2_repair2_gate/rows/D8-AUTOCAD-LISP-0522.json"
    ],
-   "own_mutants": 0,
-   "own_killed": 0
+   "own_mutants": 31,
+   "own_killed": 29
   },
   {
    "id": "D8-REVIT-CENSUS-2416",
@@ -817,10 +1184,10 @@
     }
    ],
    "gate_files": [
-    "parity/qc/w0_p2_repair2_gate/census40_profile.json"
+    "parity/qc/w0_p2_repair2_gate/rows/D8-REVIT-CENSUS-2416.json"
    ],
-   "own_mutants": 0,
-   "own_killed": 0
+   "own_mutants": 124,
+   "own_killed": 123
   },
   {
    "id": "D8-RHINO-CENSUS-0034",
@@ -854,10 +1221,10 @@
     }
    ],
    "gate_files": [
-    "parity/qc/w0_p2_repair2_gate/census43_settings.json"
+    "parity/qc/w0_p2_repair2_gate/rows/D8-RHINO-CENSUS-0034.json"
    ],
-   "own_mutants": 0,
-   "own_killed": 0
+   "own_mutants": 212,
+   "own_killed": 202
   },
   {
    "id": "D8-RHINO-CENSUS-0289",
@@ -875,10 +1242,10 @@
     }
    ],
    "gate_files": [
-    "parity/qc/w0_p2_repair2_gate/census88_prompt.json"
+    "parity/qc/w0_p2_repair2_gate/rows/D8-RHINO-CENSUS-0289.json"
    ],
-   "own_mutants": 0,
-   "own_killed": 0
+   "own_mutants": 12,
+   "own_killed": 12
   },
   {
    "id": "D8-RHINO-CENSUS-0292",
@@ -904,10 +1271,10 @@
     }
    ],
    "gate_files": [
-    "parity/qc/w0_p2_repair2_gate/census88_prompt.json"
+    "parity/qc/w0_p2_repair2_gate/rows/D8-RHINO-CENSUS-0292.json"
    ],
-   "own_mutants": 0,
-   "own_killed": 0
+   "own_mutants": 239,
+   "own_killed": 235
   },
   {
    "id": "D8-RHINO-CENSUS-0423",
@@ -937,10 +1304,10 @@
     }
    ],
    "gate_files": [
-    "parity/qc/w0_p2_repair2_gate/census56_settings.json"
+    "parity/qc/w0_p2_repair2_gate/rows/D8-RHINO-CENSUS-0423.json"
    ],
-   "own_mutants": 0,
-   "own_killed": 0
+   "own_mutants": 107,
+   "own_killed": 102
   },
   {
    "id": "D8-RHINO-CENSUS-0452",
@@ -970,10 +1337,10 @@
     }
    ],
    "gate_files": [
-    "parity/qc/w0_p2_repair2_gate/census56_settings.json"
+    "parity/qc/w0_p2_repair2_gate/rows/D8-RHINO-CENSUS-0452.json"
    ],
-   "own_mutants": 0,
-   "own_killed": 0
+   "own_mutants": 107,
+   "own_killed": 98
   },
   {
    "id": "D8-RHINO-CENSUS-0467",
@@ -1003,10 +1370,10 @@
     }
    ],
    "gate_files": [
-    "parity/qc/w0_p2_repair2_gate/census56_settings.json"
+    "parity/qc/w0_p2_repair2_gate/rows/D8-RHINO-CENSUS-0467.json"
    ],
-   "own_mutants": 0,
-   "own_killed": 0
+   "own_mutants": 124,
+   "own_killed": 119
   },
   {
    "id": "D8-RHINO-CENSUS-0495",
@@ -1040,10 +1407,10 @@
     }
    ],
    "gate_files": [
-    "parity/qc/w0_p2_repair2_gate/census56_settings.json"
+    "parity/qc/w0_p2_repair2_gate/rows/D8-RHINO-CENSUS-0495.json"
    ],
-   "own_mutants": 0,
-   "own_killed": 0
+   "own_mutants": 116,
+   "own_killed": 111
   },
   {
    "id": "D8-RHINO-CENSUS-0496",
@@ -1077,10 +1444,10 @@
     }
    ],
    "gate_files": [
-    "parity/qc/w0_p2_repair2_gate/census56_settings.json"
+    "parity/qc/w0_p2_repair2_gate/rows/D8-RHINO-CENSUS-0496.json"
    ],
-   "own_mutants": 0,
-   "own_killed": 0
+   "own_mutants": 108,
+   "own_killed": 103
   },
   {
    "id": "D8-RHINO-CENSUS-0497",
@@ -1114,10 +1481,10 @@
     }
    ],
    "gate_files": [
-    "parity/qc/w0_p2_repair2_gate/census56_settings.json"
+    "parity/qc/w0_p2_repair2_gate/rows/D8-RHINO-CENSUS-0497.json"
    ],
-   "own_mutants": 0,
-   "own_killed": 0
+   "own_mutants": 114,
+   "own_killed": 109
   },
   {
    "id": "D8-RHINO-CENSUS-0498",
@@ -1151,10 +1518,10 @@
     }
    ],
    "gate_files": [
-    "parity/qc/w0_p2_repair2_gate/census56_settings.json"
+    "parity/qc/w0_p2_repair2_gate/rows/D8-RHINO-CENSUS-0498.json"
    ],
-   "own_mutants": 0,
-   "own_killed": 0
+   "own_mutants": 117,
+   "own_killed": 108
   },
   {
    "id": "D8-RHINO-CENSUS-0499",
@@ -1184,10 +1551,10 @@
     }
    ],
    "gate_files": [
-    "parity/qc/w0_p2_repair2_gate/census56_settings.json"
+    "parity/qc/w0_p2_repair2_gate/rows/D8-RHINO-CENSUS-0499.json"
    ],
-   "own_mutants": 0,
-   "own_killed": 0
+   "own_mutants": 107,
+   "own_killed": 102
   },
   {
    "id": "D8-RHINO-CENSUS-0500",
@@ -1217,10 +1584,10 @@
     }
    ],
    "gate_files": [
-    "parity/qc/w0_p2_repair2_gate/census56_settings.json"
+    "parity/qc/w0_p2_repair2_gate/rows/D8-RHINO-CENSUS-0500.json"
    ],
-   "own_mutants": 0,
-   "own_killed": 0
+   "own_mutants": 107,
+   "own_killed": 102
   },
   {
    "id": "D8-RHINO-CENSUS-0512",
@@ -1242,10 +1609,10 @@
     }
    ],
    "gate_files": [
-    "parity/qc/w0_p2_repair2_gate/census39_tex.json"
+    "parity/qc/w0_p2_repair2_gate/rows/D8-RHINO-CENSUS-0512.json"
    ],
-   "own_mutants": 0,
-   "own_killed": 0
+   "own_mutants": 42,
+   "own_killed": 39
   },
   {
    "id": "D8-RHINO-CENSUS-0517",
@@ -1271,10 +1638,10 @@
     }
    ],
    "gate_files": [
-    "parity/qc/w0_p2_repair2_gate/census39_tex.json"
+    "parity/qc/w0_p2_repair2_gate/rows/D8-RHINO-CENSUS-0517.json"
    ],
-   "own_mutants": 0,
-   "own_killed": 0
+   "own_mutants": 50,
+   "own_killed": 46
   },
   {
    "id": "D8-RHINO-CENSUS-0550",
@@ -1304,10 +1671,10 @@
     }
    ],
    "gate_files": [
-    "parity/qc/w0_p2_repair2_gate/census43_settings.json"
+    "parity/qc/w0_p2_repair2_gate/rows/D8-RHINO-CENSUS-0550.json"
    ],
-   "own_mutants": 0,
-   "own_killed": 0
+   "own_mutants": 98,
+   "own_killed": 94
   }
  ]
 }

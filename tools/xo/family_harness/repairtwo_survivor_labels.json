@@ -1,0 +1,316 @@
+{
+ "note": "rules that label the survivors of the row-level gate of the repair2 batch",
+ "rules": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/transform_stack.h",
+   "original": "void Apply(const double in[3], double out[3]) const {",
+   "label": "equivalent",
+   "reason": "a parameter declared as an array of N doubles has the type pointer to double, so the bound N is ignored by the compiler and the changed bound changes no behaviour"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/option_settings_census43.h",
+   "original": "bool ok = false;",
+   "label": "equivalent",
+   "reason": "Validate: every enumerator of Kind has a case that assigns ok before it is read, so the initial value is never read"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/option_settings_census43.h",
+   "original": "double v = 0;",
+   "label": "equivalent",
+   "reason": "the variable is written by ParseReal on every path on which it is read afterwards (the && or the return false after a failed parse never reads it), so its initial value is never read"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/option_settings_census43.h",
+   "original": "long v = 0;",
+   "label": "equivalent",
+   "reason": "the variable is written by ParseInt on every path on which it is read afterwards, so its initial value is never read"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/option_settings_census43.h",
+   "original": "for (std::size_t i = 0; i < kSpecCount; ++i) values_.push_back(kSpecs[i].def);",
+   "label": "ub-killed",
+   "reason": "the mutant reads kSpecs[kSpecCount], one past the table; it aborts under -fsanitize=address,undefined (asan_repairtwo_*.json)",
+   "mutated_contains": "<= kSpecCount"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/option_settings_census43.h",
+   "original": "for (std::size_t i = 0; i < kSpecCount; ++i) {",
+   "label": "ub-killed",
+   "reason": "the mutant reads kSpecs[kSpecCount], one past the table; it aborts under -fsanitize=address,undefined (asan_repairtwo_*.json)",
+   "mutated_contains": "<= kSpecCount"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/option_settings_census43.h",
+   "original": "fresh.redo_.clear();",
+   "label": "equivalent",
+   "reason": "Load: fresh is a newly constructed store whose redo list is empty and only Undo (never called on fresh) could fill it; the statement clears an empty list"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/option_settings_census56.h",
+   "original": "bool ok = false;",
+   "label": "equivalent",
+   "reason": "Validate: every enumerator of Kind has a case that assigns ok before it is read, so the initial value is never read"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/option_settings_census56.h",
+   "original": "double v = 0;",
+   "label": "equivalent",
+   "reason": "the variable is written by ParseReal on every path on which it is read afterwards (the && or the return false after a failed parse never reads it), so its initial value is never read"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/option_settings_census56.h",
+   "original": "long v = 0;",
+   "label": "equivalent",
+   "reason": "the variable is written by ParseInt on every path on which it is read afterwards, so its initial value is never read"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/option_settings_census56.h",
+   "original": "for (std::size_t i = 0; i < kSpecCount; ++i) values_.push_back(kSpecs[i].def);",
+   "label": "ub-killed",
+   "reason": "the mutant reads kSpecs[kSpecCount], one past the table; it aborts under -fsanitize=address,undefined (asan_repairtwo_*.json)",
+   "mutated_contains": "<= kSpecCount"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/option_settings_census56.h",
+   "original": "for (std::size_t i = 0; i < kSpecCount; ++i) {",
+   "label": "ub-killed",
+   "reason": "the mutant reads kSpecs[kSpecCount], one past the table; it aborts under -fsanitize=address,undefined (asan_repairtwo_*.json)",
+   "mutated_contains": "<= kSpecCount"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/option_settings_census56.h",
+   "original": "fresh.redo_.clear();",
+   "label": "equivalent",
+   "reason": "Load: fresh is a newly constructed store whose redo list is empty and only Undo (never called on fresh) could fill it; the statement clears an empty list"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/option_settings_census43.h",
+   "original": "if (s.size() - start < 1 || s.size() - start > 9) return false;",
+   "label": "equivalent",
+   "reason": "for the entry of this row (distance.precision, range 0 to 8) a negative number is refused with the same message whether the reader or the range check refuses it: the mutant changes the digit count limit only for texts with a minus sign, which are below the range anyway",
+   "mutated_contains": "s.size() + start",
+   "rows": [
+    "D8-RHINO-CENSUS-0034"
+   ]
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/option_settings_census43.h",
+   "original": "if (precision < 0 || precision > 8) return \"\";",
+   "label": "equivalent",
+   "reason": "std::string{} and \"\" are the same empty string",
+   "mutated_contains": "return {}"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/option_settings_census43.h",
+   "original": "if (mode != \"fractional\" && mode != \"feet-inches\") return \"\";",
+   "label": "equivalent",
+   "reason": "std::string{} and \"\" are the same empty string",
+   "mutated_contains": "return {}"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/option_settings_census43.h",
+   "original": "const std::string sign = (inches < 0 && units > 0) ? \"-\" : \"\";",
+   "label": "equivalent",
+   "reason": "units > 0 needs a length of at least a quarter of the smallest step, so inches is not 0 whenever units > 0: < and <= agree",
+   "mutated_contains": "inches <= 0"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/option_settings_census43.h",
+   "original": "while (n > 0 && n % 2 == 0) {",
+   "label": "equivalent",
+   "reason": "n is not negative, so n % -2 equals n % 2 (the result of % takes the sign of the left operand); and the loop body cannot run for n == 1 (1 % 2 is 1), so n > 0 and n > 1 agree"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/option_settings_census43.h",
+   "original": "whole = whole % 12;",
+   "label": "equivalent",
+   "reason": "whole is not negative, so whole % -12 equals whole % 12 (the result of % takes the sign of the left operand)",
+   "mutated_contains": "% -12"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/command_prompt_census88.h",
+   "original": "if (c >= 'A' && c <= 'Z') c = static_cast<char>(c - 'A' + 'a');",
+   "label": "equivalent",
+   "reason": "Lower is compared only with the word cancel, which has no letter z: a text with a Z is unequal to it whether or not the Z is lowered",
+   "mutated_contains": "c < 'Z'"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/command_prompt_census88.h",
+   "original": "return Entry::Value;",
+   "label": "equivalent",
+   "reason": "GetPoint tests only for Cancel and Empty; the value 0 that {} gives falls through exactly like Value",
+   "mutated_contains": "return {};"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/command_prompt_census88.h",
+   "original": "double m = std::fmod(a, 360.0);",
+   "label": "equivalent",
+   "reason": "fmod(x, y) and fmod(x, -y) are equal (the result takes the sign of x and the magnitude does not depend on the sign of y)",
+   "mutated_contains": "-360.0"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/command_prompt_census88.h",
+   "original": "if (m < 0) m += 360.0;",
+   "label": "equivalent",
+   "reason": "for m == 0 the mutant adds 360 and the next line maps 360 back to 0; a zero of either sign prints as 0 (RealText), so no output differs",
+   "mutated_contains": "m <= 0"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/census39_textures.h",
+   "original": "if (!std::isfinite(c)) return 0LL;",
+   "label": "equivalent",
+   "reason": "a long long value-initialised by {} is 0LL",
+   "mutated_contains": "return {}"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/census39_textures.h",
+   "original": "if (c >= lim) return 4611686018427387904LL;",
+   "label": "equivalent",
+   "reason": "at c exactly 2^62 the fall-through cast gives the same 2^62 (representable), so >= and > agree",
+   "mutated_contains": "c > lim"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/census39_textures.h",
+   "original": "if (c <= -lim) return -4611686018427387904LL;",
+   "label": "equivalent",
+   "reason": "at c exactly -2^62 the fall-through cast gives the same -2^62 (representable), so <= and < agree",
+   "mutated_contains": "c < -lim"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/census39_textures.h",
+   "original": "if (bm.width < 1 || bm.height < 1 || bm.texels.size() != static_cast<std::size_t>(bm.width) * static_cast<std::size_t>(bm.height)) return {0.0, 0.0, 0.0};",
+   "label": "equivalent",
+   "reason": "Rgb3 has member initialisers of 0.0, so {} is the same black",
+   "mutated_contains": "return {};"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/acad_settings_table.h",
+   "original": "return nullptr;",
+   "label": "equivalent",
+   "reason": "a null pointer returned as {} is the same null pointer",
+   "mutated_contains": "return {}"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/acad_settings_table.h",
+   "original": "while (pos < text.size()) {",
+   "label": "equivalent",
+   "reason": "one more pass at pos == size reads an empty line, which is skipped (t.empty() continue), and ends the loop",
+   "mutated_contains": "pos <= text.size()"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+   "original": "while (a < b && (s[a] == ' ' || s[a] == '\\t')) ++a;",
+   "label": "equivalent",
+   "reason": "a <= b first reads s[size], the terminating zero, which is no blank; and stopping one early (a + 1 < b) leaves one blank that the next loop removes"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+   "original": "while (b > a && (s[b - 1] == ' ' || s[b - 1] == '\\t')) --b;",
+   "label": "ub-killed",
+   "reason": "the mutant b >= a reads s[-1] for an empty string; it aborts under the library assertions (asan_repairtwo_*.json)",
+   "mutated_contains": "b >= a"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+   "original": "if (t.empty() && !sp.allow_empty) { msg = sp.key + \": must not be empty\"; return false; }",
+   "label": "outside the claim",
+   "reason": "this branch refuses an empty text for a setting that forbids it; acad.shpname allows an empty text, the row that claims the refusal is the acad.ucsname row",
+   "rows": [
+    "D8-AUTOCAD-CENSUS-0532"
+   ]
+  },
+  {
+   "file": "dino8-kernel/src/interop_profile.cpp",
+   "original": "if (a == std::string::npos) return \"\";",
+   "label": "equivalent",
+   "reason": "std::string{} and \"\" are the same empty string",
+   "mutated_contains": "return {}"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "original": "if (a.size() < lo || a.size() > hi) Fail(std::string(\"too \") + (a.size() < lo ? \"few\" : \"many\") + \" arguments to \" + fn);",
+   "label": "equivalent",
+   "reason": "the choice of the word is made only when size < lo or size > hi; for size > hi (and hi is not below lo) size <= lo is false as size < lo is, and for size < lo both are true",
+   "mutated_contains": "a.size() <= lo ? "
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "original": "if (std::filesystem::exists(p, ec)) return Nil();",
+   "label": "equivalent",
+   "reason": "Nil() is Value{} and so is {}",
+   "mutated_contains": "return {}"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "original": "return Bool(std::filesystem::create_directory(p, ec) && !ec);",
+   "label": "equivalent",
+   "reason": "create_directory answers false without an error only when the path exists as a directory, which the line before has just ruled out (exists answered false); so && and || agree unless another process makes the directory between the two calls",
+   "mutated_contains": "|| !ec"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "original": "return Bool(fs::remove(p, ec) && !ec);",
+   "label": "equivalent",
+   "reason": "remove answers false without an error only when the path does not exist, which is_directory has just ruled out; so && and || agree unless another process removes the directory between the two calls",
+   "mutated_contains": "|| !ec"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "original": "else if (v.t == Value::T::Real) { char b[64]; std::snprintf(b, sizeof b, \"%.12g\", v.r); parts.push_back(b); }",
+   "label": "equivalent",
+   "reason": "%.12g writes at most 20 characters (sign, 12 digits, point, exponent), so 63 or 65 bytes hold it equally",
+   "mutated_contains": "char b[6"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "original": "Fail(std::string(\"bad argument type in \") + fn + \": \" + Interp::Format(v, true));",
+   "label": "equivalent",
+   "reason": "the quote flag of Format matters only for strings (alone or inside a list) and this branch is reached only by values that are neither (strings, numbers, lists and nil are handled before)",
+   "mutated_contains": "Format(v, false)"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/option_settings_census56.h",
+   "original": "if (s.empty()) return false;",
+   "label": "equivalent",
+   "reason": "the mutant answers true for an empty text without setting the number, so Validate goes on with its initial 0; 0 lies outside the range of this entry (lower end excluded, or starting at 1) and the range check refuses it with the same message as the reader does",
+   "mutated_contains": "return true",
+   "rows": [
+    "D8-RHINO-CENSUS-0452",
+    "D8-RHINO-CENSUS-0498"
+   ]
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/option_settings_census56.h",
+   "original": "if (std::string(\"+-0123456789.eE\").find(c) == std::string::npos) return false;",
+   "label": "equivalent",
+   "reason": "the mutant answers true for a text with another character without setting the number, so Validate goes on with its initial 0; 0 lies outside the range of this entry (lower end excluded, or starting at 1) and the range check refuses it with the same message as the reader does",
+   "mutated_contains": "return true",
+   "rows": [
+    "D8-RHINO-CENSUS-0452",
+    "D8-RHINO-CENSUS-0498"
+   ]
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/option_settings_census56.h",
+   "original": "if (end != s.c_str() + s.size()) return false;",
+   "label": "equivalent",
+   "reason": "the mutant answers true for a text the number reader takes only in part without setting the number, so Validate goes on with its initial 0; 0 lies outside the range of this entry (lower end excluded, or starting at 1) and the range check refuses it with the same message as the reader does",
+   "mutated_contains": "return true",
+   "rows": [
+    "D8-RHINO-CENSUS-0452",
+    "D8-RHINO-CENSUS-0498"
+   ]
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/option_settings_census56.h",
+   "original": "if (!std::isfinite(x)) return false;",
+   "label": "equivalent",
+   "reason": "the mutant answers true for a text that reads as infinity without setting the number, so Validate goes on with its initial 0; 0 lies outside the range of this entry (lower end excluded, or starting at 1) and the range check refuses it with the same message as the reader does",
+   "mutated_contains": "return true",
+   "rows": [
+    "D8-RHINO-CENSUS-0452",
+    "D8-RHINO-CENSUS-0498"
+   ]
+  }
+ ]
+}

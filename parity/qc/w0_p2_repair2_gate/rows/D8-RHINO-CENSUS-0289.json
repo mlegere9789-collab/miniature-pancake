@@ -1,0 +1,457 @@
+{
+ "tool": "mutgate2 2.0",
+ "tests": [
+  "extra::FamCensusEightyEightResultWords"
+ ],
+ "control": null,
+ "lines": [
+  "dino8-kernel/include/dino8/kernel/command_prompt_census88.h:20-39"
+ ],
+ "files": [
+  "dino8-kernel/include/dino8/kernel/command_prompt_census88.h"
+ ],
+ "commit": "749d7af70a1755f590b73954c20a31b3e17b1419",
+ "seed": "9514",
+ "executed_line_count": 13,
+ "candidate_mutants": 12,
+ "baseline": {
+  "extra::FamCensusEightyEightResultWords": {
+   "seconds": 0.08,
+   "checks_ok": 36,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamCensusEightyEightResultWords"
+   ],
+   "ok_hash": "64f6a7ba77a78fd1"
+  }
+ },
+ "mutants_tried": 12,
+ "killed": 12,
+ "survived": 0,
+ "compile_failed": 0,
+ "timeout_killed": 0,
+ "crash_killed": 0,
+ "kill_rate": 1.0,
+ "survivors": [],
+ "kills": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/command_prompt_census88.h",
+   "line": 31,
+   "function": "dino8::kernel::commandprompt_censuseightyeight::ParseResult(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::commandprompt_censuseightyeight::Result*)",
+   "original": "  for (int i = 0; i < 4; ++i) {",
+   "mutated": "  for (int i = 0; i <= 4; ++i) {",
+   "operator": "relational",
+   "desc": "< -> <=",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-RHINO-CENSUS-0289 [parse] read or refused for entry \"4\"",
+   "killed_by": "extra::FamCensusEightyEightResultWords"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/command_prompt_census88.h",
+   "line": 31,
+   "function": "dino8::kernel::commandprompt_censuseightyeight::ParseResult(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::commandprompt_censuseightyeight::Result*)",
+   "original": "  for (int i = 0; i < 4; ++i) {",
+   "mutated": "  for (int i = 0; i < 5; ++i) {",
+   "operator": "literal-int",
+   "desc": "4 -> 5",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-RHINO-CENSUS-0289 [parse] read or refused for entry \"4\"",
+   "killed_by": "extra::FamCensusEightyEightResultWords"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/command_prompt_census88.h",
+   "line": 31,
+   "function": "dino8::kernel::commandprompt_censuseightyeight::ParseResult(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::commandprompt_censuseightyeight::Result*)",
+   "original": "  for (int i = 0; i < 4; ++i) {",
+   "mutated": "  for (int i = 0; i + 1 < 4; ++i) {",
+   "operator": "loop-bound",
+   "desc": "loop bound: last iteration dropped (i + 1 < n)",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-RHINO-CENSUS-0289 [parse] read or refused for entry \"nothing\"",
+   "killed_by": "extra::FamCensusEightyEightResultWords"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/command_prompt_census88.h",
+   "line": 31,
+   "function": "dino8::kernel::commandprompt_censuseightyeight::ParseResult(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::commandprompt_censuseightyeight::Result*)",
+   "original": "  for (int i = 0; i < 4; ++i) {",
+   "mutated": "  for (int i = 0; i < 3; ++i) {",
+   "operator": "literal-int",
+   "desc": "4 -> 3",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-RHINO-CENSUS-0289 [parse] read or refused for entry \"nothing\"",
+   "killed_by": "extra::FamCensusEightyEightResultWords"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/command_prompt_census88.h",
+   "line": 31,
+   "function": "dino8::kernel::commandprompt_censuseightyeight::ParseResult(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::commandprompt_censuseightyeight::Result*)",
+   "original": "  for (int i = 0; i < 4; ++i) {",
+   "mutated": "  for (int i = 1; i < 4; ++i) {",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-RHINO-CENSUS-0289 [parse] read or refused for entry \"cancel\"",
+   "killed_by": "extra::FamCensusEightyEightResultWords"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/command_prompt_census88.h",
+   "line": 31,
+   "function": "dino8::kernel::commandprompt_censuseightyeight::ParseResult(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::commandprompt_censuseightyeight::Result*)",
+   "original": "  for (int i = 0; i < 4; ++i) {",
+   "mutated": "  for (int i = 0; i > 4; ++i) {",
+   "operator": "relational",
+   "desc": "< -> >",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-RHINO-CENSUS-0289 [parse] read or refused for entry \"success\"",
+   "killed_by": "extra::FamCensusEightyEightResultWords"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/command_prompt_census88.h",
+   "line": 33,
+   "function": "dino8::kernel::commandprompt_censuseightyeight::ParseResult(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::commandprompt_censuseightyeight::Result*)",
+   "original": "    if (t == ResultName(r) || t == std::to_string(i)) {",
+   "mutated": "    if (!(t == ResultName(r) || t == std::to_string(i))) {",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-RHINO-CENSUS-0289 [parse] code for entry \"success\"",
+   "killed_by": "extra::FamCensusEightyEightResultWords"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/command_prompt_census88.h",
+   "line": 33,
+   "function": "dino8::kernel::commandprompt_censuseightyeight::ParseResult(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::commandprompt_censuseightyeight::Result*)",
+   "original": "    if (t == ResultName(r) || t == std::to_string(i)) {",
+   "mutated": "    if (t == ResultName(r) || t != std::to_string(i)) {",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-RHINO-CENSUS-0289 [parse] code for entry \"success\"",
+   "killed_by": "extra::FamCensusEightyEightResultWords"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/command_prompt_census88.h",
+   "line": 33,
+   "function": "dino8::kernel::commandprompt_censuseightyeight::ParseResult(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::commandprompt_censuseightyeight::Result*)",
+   "original": "    if (t == ResultName(r) || t == std::to_string(i)) {",
+   "mutated": "    if (t == ResultName(r) && t == std::to_string(i)) {",
+   "operator": "logical",
+   "desc": "|| -> &&",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-RHINO-CENSUS-0289 [parse] read or refused for entry \"success\"",
+   "killed_by": "extra::FamCensusEightyEightResultWords"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/command_prompt_census88.h",
+   "line": 33,
+   "function": "dino8::kernel::commandprompt_censuseightyeight::ParseResult(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::commandprompt_censuseightyeight::Result*)",
+   "original": "    if (t == ResultName(r) || t == std::to_string(i)) {",
+   "mutated": "    if (t != ResultName(r) || t == std::to_string(i)) {",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-RHINO-CENSUS-0289 [parse] code for entry \"success\"",
+   "killed_by": "extra::FamCensusEightyEightResultWords"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/command_prompt_census88.h",
+   "line": 35,
+   "function": "dino8::kernel::commandprompt_censuseightyeight::ParseResult(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::commandprompt_censuseightyeight::Result*)",
+   "original": "      return true;",
+   "mutated": "      return false;",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-RHINO-CENSUS-0289 [parse] read or refused for entry \"success\"",
+   "killed_by": "extra::FamCensusEightyEightResultWords"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/command_prompt_census88.h",
+   "line": 38,
+   "function": "dino8::kernel::commandprompt_censuseightyeight::ParseResult(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::commandprompt_censuseightyeight::Result*)",
+   "original": "  return false;",
+   "mutated": "  return true;",
+   "operator": "bool-literal",
+   "desc": "false -> true",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-RHINO-CENSUS-0289 [parse] read or refused for entry \"4\"",
+   "killed_by": "extra::FamCensusEightyEightResultWords"
+  }
+ ],
+ "compile_failures": [],
+ "by_operator": {
+  "relational": {
+   "killed": 4,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "literal-int": {
+   "killed": 3,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "loop-bound": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "negation": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "logical": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "bool-literal": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-kernel/include/dino8/kernel/command_prompt_census88.h :: dino8::kernel::commandprompt_censuseightyeight::ParseResult(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::commandprompt_censuseightyeight::Result*)": {
+   "killed": 12,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 6.2,
+  "per_mutant_wall": 0.52,
+  "per_mutant_worker_mean": 0.09,
+  "build_mean": null,
+  "test_mean": 0.09,
+  "baseline_tests": 0.1,
+  "jobs": 1,
+  "schemata_build_total": 5.0,
+  "end_to_end": 18.9
+ },
+ "jobs": 1,
+ "max": 6000,
+ "paths": {
+  "schemata": 12,
+  "fallback_rebuild": 0,
+  "syntax_check_compile_failed": 0,
+  "fallback_compile_failed": 0,
+  "fallback_reasons": {}
+ },
+ "schemata": {
+  "enabled": true,
+  "generations": 1,
+  "builds": 1,
+  "planned_in_pool": 12,
+  "rejected_in_pool": 0
+ },
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/command_prompt_census88.h",
+   "line": 31,
+   "function": "dino8::kernel::commandprompt_censuseightyeight::ParseResult(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::commandprompt_censuseightyeight::Result*)",
+   "operator": "relational",
+   "desc": "< -> <=",
+   "original": "  for (int i = 0; i < 4; ++i) {",
+   "mutated": "  for (int i = 0; i <= 4; ++i) {",
+   "mutant_id": 1,
+   "path": "schemata",
+   "killed_by": "extra::FamCensusEightyEightResultWords",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-RHINO-CENSUS-0289 [parse] read or refused for entry \"4\"",
+   "test_seconds": 0.11,
+   "seconds": 0.11
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/command_prompt_census88.h",
+   "line": 31,
+   "function": "dino8::kernel::commandprompt_censuseightyeight::ParseResult(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::commandprompt_censuseightyeight::Result*)",
+   "operator": "literal-int",
+   "desc": "4 -> 5",
+   "original": "  for (int i = 0; i < 4; ++i) {",
+   "mutated": "  for (int i = 0; i < 5; ++i) {",
+   "mutant_id": 5,
+   "path": "schemata",
+   "killed_by": "extra::FamCensusEightyEightResultWords",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-RHINO-CENSUS-0289 [parse] read or refused for entry \"4\"",
+   "test_seconds": 0.08,
+   "seconds": 0.08
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/command_prompt_census88.h",
+   "line": 31,
+   "function": "dino8::kernel::commandprompt_censuseightyeight::ParseResult(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::commandprompt_censuseightyeight::Result*)",
+   "operator": "loop-bound",
+   "desc": "loop bound: last iteration dropped (i + 1 < n)",
+   "original": "  for (int i = 0; i < 4; ++i) {",
+   "mutated": "  for (int i = 0; i + 1 < 4; ++i) {",
+   "mutant_id": 7,
+   "path": "schemata",
+   "killed_by": "extra::FamCensusEightyEightResultWords",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-RHINO-CENSUS-0289 [parse] read or refused for entry \"nothing\"",
+   "test_seconds": 0.07,
+   "seconds": 0.07
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/command_prompt_census88.h",
+   "line": 31,
+   "function": "dino8::kernel::commandprompt_censuseightyeight::ParseResult(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::commandprompt_censuseightyeight::Result*)",
+   "operator": "literal-int",
+   "desc": "4 -> 3",
+   "original": "  for (int i = 0; i < 4; ++i) {",
+   "mutated": "  for (int i = 0; i < 3; ++i) {",
+   "mutant_id": 9,
+   "path": "schemata",
+   "killed_by": "extra::FamCensusEightyEightResultWords",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-RHINO-CENSUS-0289 [parse] read or refused for entry \"nothing\"",
+   "test_seconds": 0.07,
+   "seconds": 0.07
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/command_prompt_census88.h",
+   "line": 31,
+   "function": "dino8::kernel::commandprompt_censuseightyeight::ParseResult(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::commandprompt_censuseightyeight::Result*)",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "  for (int i = 0; i < 4; ++i) {",
+   "mutated": "  for (int i = 1; i < 4; ++i) {",
+   "mutant_id": 11,
+   "path": "schemata",
+   "killed_by": "extra::FamCensusEightyEightResultWords",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-RHINO-CENSUS-0289 [parse] read or refused for entry \"cancel\"",
+   "test_seconds": 0.1,
+   "seconds": 0.1
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/command_prompt_census88.h",
+   "line": 31,
+   "function": "dino8::kernel::commandprompt_censuseightyeight::ParseResult(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::commandprompt_censuseightyeight::Result*)",
+   "operator": "relational",
+   "desc": "< -> >",
+   "original": "  for (int i = 0; i < 4; ++i) {",
+   "mutated": "  for (int i = 0; i > 4; ++i) {",
+   "mutant_id": 12,
+   "path": "schemata",
+   "killed_by": "extra::FamCensusEightyEightResultWords",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-RHINO-CENSUS-0289 [parse] read or refused for entry \"success\"",
+   "test_seconds": 0.11,
+   "seconds": 0.11
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/command_prompt_census88.h",
+   "line": 33,
+   "function": "dino8::kernel::commandprompt_censuseightyeight::ParseResult(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::commandprompt_censuseightyeight::Result*)",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "    if (t == ResultName(r) || t == std::to_string(i)) {",
+   "mutated": "    if (!(t == ResultName(r) || t == std::to_string(i))) {",
+   "mutant_id": 3,
+   "path": "schemata",
+   "killed_by": "extra::FamCensusEightyEightResultWords",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-RHINO-CENSUS-0289 [parse] code for entry \"success\"",
+   "test_seconds": 0.11,
+   "seconds": 0.11
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/command_prompt_census88.h",
+   "line": 33,
+   "function": "dino8::kernel::commandprompt_censuseightyeight::ParseResult(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::commandprompt_censuseightyeight::Result*)",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "original": "    if (t == ResultName(r) || t == std::to_string(i)) {",
+   "mutated": "    if (t == ResultName(r) || t != std::to_string(i)) {",
+   "mutant_id": 6,
+   "path": "schemata",
+   "killed_by": "extra::FamCensusEightyEightResultWords",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-RHINO-CENSUS-0289 [parse] code for entry \"success\"",
+   "test_seconds": 0.08,
+   "seconds": 0.08
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/command_prompt_census88.h",
+   "line": 33,
+   "function": "dino8::kernel::commandprompt_censuseightyeight::ParseResult(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::commandprompt_censuseightyeight::Result*)",
+   "operator": "logical",
+   "desc": "|| -> &&",
+   "original": "    if (t == ResultName(r) || t == std::to_string(i)) {",
+   "mutated": "    if (t == ResultName(r) && t == std::to_string(i)) {",
+   "mutant_id": 8,
+   "path": "schemata",
+   "killed_by": "extra::FamCensusEightyEightResultWords",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-RHINO-CENSUS-0289 [parse] read or refused for entry \"success\"",
+   "test_seconds": 0.07,
+   "seconds": 0.07
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/command_prompt_census88.h",
+   "line": 33,
+   "function": "dino8::kernel::commandprompt_censuseightyeight::ParseResult(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::commandprompt_censuseightyeight::Result*)",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "original": "    if (t == ResultName(r) || t == std::to_string(i)) {",
+   "mutated": "    if (t != ResultName(r) || t == std::to_string(i)) {",
+   "mutant_id": 10,
+   "path": "schemata",
+   "killed_by": "extra::FamCensusEightyEightResultWords",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-RHINO-CENSUS-0289 [parse] code for entry \"success\"",
+   "test_seconds": 0.1,
+   "seconds": 0.1
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/command_prompt_census88.h",
+   "line": 35,
+   "function": "dino8::kernel::commandprompt_censuseightyeight::ParseResult(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::commandprompt_censuseightyeight::Result*)",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "original": "      return true;",
+   "mutated": "      return false;",
+   "mutant_id": 2,
+   "path": "schemata",
+   "killed_by": "extra::FamCensusEightyEightResultWords",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-RHINO-CENSUS-0289 [parse] read or refused for entry \"success\"",
+   "test_seconds": 0.1,
+   "seconds": 0.1
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/command_prompt_census88.h",
+   "line": 38,
+   "function": "dino8::kernel::commandprompt_censuseightyeight::ParseResult(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::commandprompt_censuseightyeight::Result*)",
+   "operator": "bool-literal",
+   "desc": "false -> true",
+   "original": "  return false;",
+   "mutated": "  return true;",
+   "mutant_id": 4,
+   "path": "schemata",
+   "killed_by": "extra::FamCensusEightyEightResultWords",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-RHINO-CENSUS-0289 [parse] read or refused for entry \"4\"",
+   "test_seconds": 0.09,
+   "seconds": 0.09
+  }
+ ]
+}
