@@ -265,8 +265,8 @@
    "gate_files": [
     "parity/qc/w0_p2_census152_gate/dsc.json"
    ],
-   "own_mutants": 0,
-   "own_killed": 0,
+   "own_mutants": 1,
+   "own_killed": 1,
    "split_rows": [
     "D8-REVIT-SPLITB-3557"
    ]
@@ -377,8 +377,8 @@
    "gate_files": [
     "parity/qc/w0_p2_census152_gate/dsc.json"
    ],
-   "own_mutants": 0,
-   "own_killed": 0,
+   "own_mutants": 1,
+   "own_killed": 1,
    "split_rows": [
     "D8-REVIT-SPLITB-3561"
    ]
@@ -433,8 +433,8 @@
    "gate_files": [
     "parity/qc/w0_p2_census152_gate/dsc.json"
    ],
-   "own_mutants": 0,
-   "own_killed": 0,
+   "own_mutants": 1,
+   "own_killed": 1,
    "split_rows": [
     "D8-REVIT-SPLITB-3563"
    ]
@@ -461,8 +461,8 @@
    "gate_files": [
     "parity/qc/w0_p2_census152_gate/dsc.json"
    ],
-   "own_mutants": 0,
-   "own_killed": 0,
+   "own_mutants": 1,
+   "own_killed": 1,
    "split_rows": [
     "D8-REVIT-SPLITB-3564"
    ]
