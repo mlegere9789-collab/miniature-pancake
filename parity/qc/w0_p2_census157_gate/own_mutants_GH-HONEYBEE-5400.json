@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/honeybee_geometry_settings_censusonehundredfiftyseven.h",
+"line": 72,
+"original": "ms::MkChoice(\"hbee.output.frequency\", {\"timestep\", \"hourly\", \"daily\", \"monthly\", \"annual\"}, \"hourly\"),",
+"mutated": "ms::MkChoice(\"hbee.output.frequency\", {\"timestep\", \"hourly\", \"daily\", \"monthly\", \"annual\"}, \"timestep\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/honeybee_geometry_settings_censusonehundredfiftyseven.h",
+"line": 72,
+"original": "ms::MkChoice(\"hbee.output.frequency\", {\"timestep\", \"hourly\", \"daily\", \"monthly\", \"annual\"}, \"hourly\"),",
+"mutated": "ms::MkChoice(\"hbee.output.frequencyx\", {\"timestep\", \"hourly\", \"daily\", \"monthly\", \"annual\"}, \"hourly\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/honeybee_geometry_settings_censusonehundredfiftyseven.h",
+"line": 72,
+"original": "ms::MkChoice(\"hbee.output.frequency\", {\"timestep\", \"hourly\", \"daily\", \"monthly\", \"annual\"}, \"hourly\"),",
+"mutated": "ms::MkChoice(\"hbee.output.frequency\", {\"timestepz\", \"hourly\", \"daily\", \"monthly\", \"annual\"}, \"hourly\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/honeybee_geometry_settings_censusonehundredfiftyseven.h",
+"line": 72,
+"original": "ms::MkChoice(\"hbee.output.frequency\", {\"timestep\", \"hourly\", \"daily\", \"monthly\", \"annual\"}, \"hourly\"),",
+"mutated": "ms::MkChoice(\"hbee.output.frequency\", {\"timestep\", \"hourly\", \"daily\", \"monthly\"}, \"hourly\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/honeybee_geometry_settings_censusonehundredfiftyseven.h",
+"line": 72,
+"original": "ms::MkChoice(\"hbee.output.frequency\", {\"timestep\", \"hourly\", \"daily\", \"monthly\", \"annual\"}, \"hourly\"),",
+"mutated": "ms::MkChoice(\"hbee.output.frequency\", {\"timestep\", \"hourly\", \"daily\", \"monthly\", \"annual\", \"zz\"}, \"hourly\"),",
+"status": "killed",
+"round": "word added"
+}
+]

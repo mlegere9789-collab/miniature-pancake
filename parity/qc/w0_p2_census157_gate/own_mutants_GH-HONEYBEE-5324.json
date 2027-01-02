@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/honeybee_geometry_settings_censusonehundredfiftyseven.h",
+"line": 45,
+"original": "ms::MkChoice(\"hbee.sky.cie_type\", {\"sunny\", \"intermediate\", \"cloudy\", \"uniform\"}, \"sunny\"),",
+"mutated": "ms::MkChoice(\"hbee.sky.cie_type\", {\"sunny\", \"intermediate\", \"cloudy\", \"uniform\"}, \"intermediate\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/honeybee_geometry_settings_censusonehundredfiftyseven.h",
+"line": 45,
+"original": "ms::MkChoice(\"hbee.sky.cie_type\", {\"sunny\", \"intermediate\", \"cloudy\", \"uniform\"}, \"sunny\"),",
+"mutated": "ms::MkChoice(\"hbee.sky.cie_typex\", {\"sunny\", \"intermediate\", \"cloudy\", \"uniform\"}, \"sunny\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/honeybee_geometry_settings_censusonehundredfiftyseven.h",
+"line": 45,
+"original": "ms::MkChoice(\"hbee.sky.cie_type\", {\"sunny\", \"intermediate\", \"cloudy\", \"uniform\"}, \"sunny\"),",
+"mutated": "ms::MkChoice(\"hbee.sky.cie_type\", {\"sunnyz\", \"intermediate\", \"cloudy\", \"uniform\"}, \"sunny\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/honeybee_geometry_settings_censusonehundredfiftyseven.h",
+"line": 45,
+"original": "ms::MkChoice(\"hbee.sky.cie_type\", {\"sunny\", \"intermediate\", \"cloudy\", \"uniform\"}, \"sunny\"),",
+"mutated": "ms::MkChoice(\"hbee.sky.cie_type\", {\"sunny\", \"intermediate\", \"cloudy\"}, \"sunny\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/honeybee_geometry_settings_censusonehundredfiftyseven.h",
+"line": 45,
+"original": "ms::MkChoice(\"hbee.sky.cie_type\", {\"sunny\", \"intermediate\", \"cloudy\", \"uniform\"}, \"sunny\"),",
+"mutated": "ms::MkChoice(\"hbee.sky.cie_type\", {\"sunny\", \"intermediate\", \"cloudy\", \"uniform\", \"zz\"}, \"sunny\"),",
+"status": "killed",
+"round": "word added"
+}
+]

@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/honeybee_geometry_settings_censusonehundredfiftyseven.h",
+"line": 44,
+"original": "ms::MkChoice(\"hbee.bsdf.kind\", {\"bsdf\", \"absdf\"}, \"bsdf\"),",
+"mutated": "ms::MkChoice(\"hbee.bsdf.kind\", {\"bsdf\", \"absdf\"}, \"absdf\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/honeybee_geometry_settings_censusonehundredfiftyseven.h",
+"line": 44,
+"original": "ms::MkChoice(\"hbee.bsdf.kind\", {\"bsdf\", \"absdf\"}, \"bsdf\"),",
+"mutated": "ms::MkChoice(\"hbee.bsdf.kindx\", {\"bsdf\", \"absdf\"}, \"bsdf\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/honeybee_geometry_settings_censusonehundredfiftyseven.h",
+"line": 44,
+"original": "ms::MkChoice(\"hbee.bsdf.kind\", {\"bsdf\", \"absdf\"}, \"bsdf\"),",
+"mutated": "ms::MkChoice(\"hbee.bsdf.kind\", {\"bsdfz\", \"absdf\"}, \"bsdf\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/honeybee_geometry_settings_censusonehundredfiftyseven.h",
+"line": 44,
+"original": "ms::MkChoice(\"hbee.bsdf.kind\", {\"bsdf\", \"absdf\"}, \"bsdf\"),",
+"mutated": "ms::MkChoice(\"hbee.bsdf.kind\", {\"bsdf\"}, \"bsdf\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/honeybee_geometry_settings_censusonehundredfiftyseven.h",
+"line": 44,
+"original": "ms::MkChoice(\"hbee.bsdf.kind\", {\"bsdf\", \"absdf\"}, \"bsdf\"),",
+"mutated": "ms::MkChoice(\"hbee.bsdf.kind\", {\"bsdf\", \"absdf\", \"zz\"}, \"bsdf\"),",
+"status": "killed",
+"round": "word added"
+}
+]
