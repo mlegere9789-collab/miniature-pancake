@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_parameter_settings_censusonehundredfiftyeight.h",
+"line": 37,
+"original": "ms::MkSwitch(\"ribbon.toggle_on\", false),",
+"mutated": "ms::MkSwitch(\"ribbon.toggle_on\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_parameter_settings_censusonehundredfiftyeight.h",
+"line": 37,
+"original": "ms::MkSwitch(\"ribbon.toggle_on\", false),",
+"mutated": "ms::MkSwitch(\"ribbon.toggle_onx\", false),",
+"status": "killed",
+"round": "key renamed"
+}
+]
