@@ -49,7 +49,7 @@ inline std::vector<Spec> BuildRegistry() {
       ms::MkWhole("sequencer.strip.crop_px", 0, 0, 16384),
       ms::MkChoice("sequencer.strip.blend_type", {"replace", "cross", "add", "subtract", "multiply", "screen", "overlay", "alpha_over"}, "replace"),
       ms::MkChoice("sequencer.strip.color_tag", {"none", "color_01", "color_02", "color_03", "color_04", "color_05", "color_06", "color_07", "color_08", "color_09"}, "none"),
-      ms::MkReal("sequencer.strip.speed", 1.0, 0.0, 100.0, true),
+      ms::MkReal("sequencer.strip.speed", 1.0, 0.01, 100.0, false),
       ms::MkSwitch("sequencer.strip.show_waveform", false),
       ms::MkWhole("sequencer.multicam.source_channel", 1, 1, 128),
       ms::MkChoice("sequencer.scope.kind", {"none", "histogram", "waveform", "vectorscope", "parade"}, "none"),

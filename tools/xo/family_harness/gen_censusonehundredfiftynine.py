@@ -50,7 +50,7 @@ SPEC = [
     ('D8-BLENDER-CENSUS-2247', 'sequencer.strip.crop_px', 'i', 0, (0, 16384), 'Sequencer Strip Crop', 'the number of pixels trimmed from each edge of a strip'),
     ('D8-BLENDER-CENSUS-2248', 'sequencer.strip.blend_type', 'c', 'replace', ['replace', 'cross', 'add', 'subtract', 'multiply', 'screen', 'overlay', 'alpha_over'], 'Sequencer Strip Blend Mode', 'how a strip is blended with the strips below it'),
     ('D8-BLENDER-CENSUS-2249', 'sequencer.strip.color_tag', 'c', 'none', ['none', 'color_01', 'color_02', 'color_03', 'color_04', 'color_05', 'color_06', 'color_07', 'color_08', 'color_09'], 'Sequencer Strip Color Tag', 'the colour label of a strip'),
-    ('D8-BLENDER-CENSUS-2250', 'sequencer.strip.speed', 'r', 1.0, (0.0, 100.0, True), 'Sequencer Strip Speed', 'the playback speed factor of a strip'),
+    ('D8-BLENDER-CENSUS-2250', 'sequencer.strip.speed', 'r', 1.0, (0.01, 100.0, False), 'Sequencer Strip Speed', 'the playback speed factor of a strip, from one hundredth to one hundred'),
     ('D8-BLENDER-CENSUS-2251', 'sequencer.strip.show_waveform', 'b', False, None, 'Sequencer Strip Sound Waveform', 'whether the waveform of an audio strip is drawn'),
     ('D8-BLENDER-CENSUS-2253', 'sequencer.multicam.source_channel', 'i', 1, (1, 128), 'Sequencer Multicam', 'the channel that a multi-camera strip currently shows'),
     ('D8-BLENDER-CENSUS-2255', 'sequencer.scope.kind', 'c', 'none', ['none', 'histogram', 'waveform', 'vectorscope', 'parade'], 'Sequencer Scopes Histogram', 'which analysis scope the preview shows'),

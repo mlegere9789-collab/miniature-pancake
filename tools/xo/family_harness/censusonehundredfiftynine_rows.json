@@ -1045,8 +1045,8 @@
   "split_id": "D8-BLENDER-SPLITB-6156",
   "test": "extra::FamCensusOneHundredFiftyNineSequencerStripSpeed",
   "program": "blender",
-  "op": "the model setting sequencer.strip.speed as a decimal number above 0 up to 100 (bounds compared to double precision), default 1",
-  "statement": "Dino 8 keeps the Sequencer Strip Speed setting (the playback speed factor of a strip) as the model setting sequencer.strip.speed, a decimal number above 0 up to 100 (bounds compared to double precision), default 1: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "op": "the model setting sequencer.strip.speed as a decimal number from 0.01 up to 100 (bounds compared to double precision), default 1",
+  "statement": "Dino 8 keeps the Sequencer Strip Speed setting (the playback speed factor of a strip, from one hundredth to one hundred) as the model setting sequencer.strip.speed, a decimal number from 0.01 up to 100 (bounds compared to double precision), default 1: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
   "corpus": "fam_censusonehundredfiftynine_tests.cpp: sequencer.strip.speed offered the oracle's accepted and refused texts, saved and reloaded, loaded from 22 settings texts, refused while redo entries are pending, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
@@ -1078,8 +1078,8 @@
     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
    }
   ],
-  "rest": "what the setting does in the application (the playback speed factor of a strip), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census159 2027-01-01: test extra::FamCensusOneHundredFiftyNineSequencerStripSpeed in dino8-kernel/tests/extra/fam_censusonehundredfiftynine_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfiftynine.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting sequencer.strip.speed as a decimal number above 0 up to 100 (bounds compared to double precision), default 1, remainder in open row D8-BLENDER-SPLITB-6156"
+  "rest": "what the setting does in the application (the playback speed factor of a strip, from one hundredth to one hundred), the reference application's own panel, values, ranges and defaults, and its own file format",
+  "notes": "P2 census159 2027-01-01: test extra::FamCensusOneHundredFiftyNineSequencerStripSpeed in dino8-kernel/tests/extra/fam_censusonehundredfiftynine_tests.cpp, tables from tools/xo/family_harness/gen_censusonehundredfiftynine.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting sequencer.strip.speed as a decimal number from 0.01 up to 100 (bounds compared to double precision), default 1, remainder in open row D8-BLENDER-SPLITB-6156"
  },
  {
   "id": "D8-BLENDER-CENSUS-2251",
