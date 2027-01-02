@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/cad_limit_settings_censusonehundredsixty.h",
+"line": 32,
+"original": "ms::MkChoice(\"wall.layer_function\", {\"structure\", \"substrate\", \"thermal_air\", \"finish_1\", \"finish_2\", \"membrane\"}, \"structure\"),",
+"mutated": "ms::MkChoice(\"wall.layer_function\", {\"structure\", \"substrate\", \"thermal_air\", \"finish_1\", \"finish_2\", \"membrane\"}, \"substrate\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/cad_limit_settings_censusonehundredsixty.h",
+"line": 32,
+"original": "ms::MkChoice(\"wall.layer_function\", {\"structure\", \"substrate\", \"thermal_air\", \"finish_1\", \"finish_2\", \"membrane\"}, \"structure\"),",
+"mutated": "ms::MkChoice(\"wall.layer_functionx\", {\"structure\", \"substrate\", \"thermal_air\", \"finish_1\", \"finish_2\", \"membrane\"}, \"structure\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/cad_limit_settings_censusonehundredsixty.h",
+"line": 32,
+"original": "ms::MkChoice(\"wall.layer_function\", {\"structure\", \"substrate\", \"thermal_air\", \"finish_1\", \"finish_2\", \"membrane\"}, \"structure\"),",
+"mutated": "ms::MkChoice(\"wall.layer_function\", {\"structurez\", \"substrate\", \"thermal_air\", \"finish_1\", \"finish_2\", \"membrane\"}, \"structure\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/cad_limit_settings_censusonehundredsixty.h",
+"line": 32,
+"original": "ms::MkChoice(\"wall.layer_function\", {\"structure\", \"substrate\", \"thermal_air\", \"finish_1\", \"finish_2\", \"membrane\"}, \"structure\"),",
+"mutated": "ms::MkChoice(\"wall.layer_function\", {\"structure\", \"substrate\", \"thermal_air\", \"finish_1\", \"finish_2\"}, \"structure\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/cad_limit_settings_censusonehundredsixty.h",
+"line": 32,
+"original": "ms::MkChoice(\"wall.layer_function\", {\"structure\", \"substrate\", \"thermal_air\", \"finish_1\", \"finish_2\", \"membrane\"}, \"structure\"),",
+"mutated": "ms::MkChoice(\"wall.layer_function\", {\"structure\", \"substrate\", \"thermal_air\", \"finish_1\", \"finish_2\", \"membrane\", \"zz\"}, \"structure\"),",
+"status": "killed",
+"round": "word added"
+}
+]

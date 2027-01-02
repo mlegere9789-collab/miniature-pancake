@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/cad_limit_settings_censusonehundredsixty.h",
+"line": 31,
+"original": "ms::MkChoice(\"snap.object_keyword\", {\"nod\", \"ins\", \"tan\", \"nea\", \"app\", \"ext\", \"par\", \"non\", \"gce\", \"end\", \"mid\", \"cen\", \"qua\", \"int\", \"per\"}, \"non\"),",
+"mutated": "ms::MkChoice(\"snap.object_keyword\", {\"nod\", \"ins\", \"tan\", \"nea\", \"app\", \"ext\", \"par\", \"non\", \"gce\", \"end\", \"mid\", \"cen\", \"qua\", \"int\", \"per\"}, \"nod\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/cad_limit_settings_censusonehundredsixty.h",
+"line": 31,
+"original": "ms::MkChoice(\"snap.object_keyword\", {\"nod\", \"ins\", \"tan\", \"nea\", \"app\", \"ext\", \"par\", \"non\", \"gce\", \"end\", \"mid\", \"cen\", \"qua\", \"int\", \"per\"}, \"non\"),",
+"mutated": "ms::MkChoice(\"snap.object_keywordx\", {\"nod\", \"ins\", \"tan\", \"nea\", \"app\", \"ext\", \"par\", \"non\", \"gce\", \"end\", \"mid\", \"cen\", \"qua\", \"int\", \"per\"}, \"non\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/cad_limit_settings_censusonehundredsixty.h",
+"line": 31,
+"original": "ms::MkChoice(\"snap.object_keyword\", {\"nod\", \"ins\", \"tan\", \"nea\", \"app\", \"ext\", \"par\", \"non\", \"gce\", \"end\", \"mid\", \"cen\", \"qua\", \"int\", \"per\"}, \"non\"),",
+"mutated": "ms::MkChoice(\"snap.object_keyword\", {\"nodz\", \"ins\", \"tan\", \"nea\", \"app\", \"ext\", \"par\", \"non\", \"gce\", \"end\", \"mid\", \"cen\", \"qua\", \"int\", \"per\"}, \"non\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/cad_limit_settings_censusonehundredsixty.h",
+"line": 31,
+"original": "ms::MkChoice(\"snap.object_keyword\", {\"nod\", \"ins\", \"tan\", \"nea\", \"app\", \"ext\", \"par\", \"non\", \"gce\", \"end\", \"mid\", \"cen\", \"qua\", \"int\", \"per\"}, \"non\"),",
+"mutated": "ms::MkChoice(\"snap.object_keyword\", {\"nod\", \"ins\", \"tan\", \"nea\", \"app\", \"ext\", \"par\", \"non\", \"gce\", \"end\", \"mid\", \"cen\", \"qua\", \"int\"}, \"non\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/cad_limit_settings_censusonehundredsixty.h",
+"line": 31,
+"original": "ms::MkChoice(\"snap.object_keyword\", {\"nod\", \"ins\", \"tan\", \"nea\", \"app\", \"ext\", \"par\", \"non\", \"gce\", \"end\", \"mid\", \"cen\", \"qua\", \"int\", \"per\"}, \"non\"),",
+"mutated": "ms::MkChoice(\"snap.object_keyword\", {\"nod\", \"ins\", \"tan\", \"nea\", \"app\", \"ext\", \"par\", \"non\", \"gce\", \"end\", \"mid\", \"cen\", \"qua\", \"int\", \"per\", \"zz\"}, \"non\"),",
+"status": "killed",
+"round": "word added"
+}
+]

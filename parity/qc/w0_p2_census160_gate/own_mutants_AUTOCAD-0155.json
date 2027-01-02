@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/cad_limit_settings_censusonehundredsixty.h",
+"line": 35,
+"original": "ms::MkChoice(\"block.parameter_set\", {\"linear_move\", \"linear_move_pair\", \"linear_stretch_pair\", \"polar_move\", \"polar_stretch_pair\", \"xy_move_pair\", \"xy_move_box_set\", \"xy_array_box_set\", \"rotation_set\"}, \"linear_move\"),",
+"mutated": "ms::MkChoice(\"block.parameter_set\", {\"linear_move\", \"linear_move_pair\", \"linear_stretch_pair\", \"polar_move\", \"polar_stretch_pair\", \"xy_move_pair\", \"xy_move_box_set\", \"xy_array_box_set\", \"rotation_set\"}, \"linear_move_pair\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/cad_limit_settings_censusonehundredsixty.h",
+"line": 35,
+"original": "ms::MkChoice(\"block.parameter_set\", {\"linear_move\", \"linear_move_pair\", \"linear_stretch_pair\", \"polar_move\", \"polar_stretch_pair\", \"xy_move_pair\", \"xy_move_box_set\", \"xy_array_box_set\", \"rotation_set\"}, \"linear_move\"),",
+"mutated": "ms::MkChoice(\"block.parameter_setx\", {\"linear_move\", \"linear_move_pair\", \"linear_stretch_pair\", \"polar_move\", \"polar_stretch_pair\", \"xy_move_pair\", \"xy_move_box_set\", \"xy_array_box_set\", \"rotation_set\"}, \"linear_move\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/cad_limit_settings_censusonehundredsixty.h",
+"line": 35,
+"original": "ms::MkChoice(\"block.parameter_set\", {\"linear_move\", \"linear_move_pair\", \"linear_stretch_pair\", \"polar_move\", \"polar_stretch_pair\", \"xy_move_pair\", \"xy_move_box_set\", \"xy_array_box_set\", \"rotation_set\"}, \"linear_move\"),",
+"mutated": "ms::MkChoice(\"block.parameter_set\", {\"linear_movez\", \"linear_move_pair\", \"linear_stretch_pair\", \"polar_move\", \"polar_stretch_pair\", \"xy_move_pair\", \"xy_move_box_set\", \"xy_array_box_set\", \"rotation_set\"}, \"linear_move\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/cad_limit_settings_censusonehundredsixty.h",
+"line": 35,
+"original": "ms::MkChoice(\"block.parameter_set\", {\"linear_move\", \"linear_move_pair\", \"linear_stretch_pair\", \"polar_move\", \"polar_stretch_pair\", \"xy_move_pair\", \"xy_move_box_set\", \"xy_array_box_set\", \"rotation_set\"}, \"linear_move\"),",
+"mutated": "ms::MkChoice(\"block.parameter_set\", {\"linear_move\", \"linear_move_pair\", \"linear_stretch_pair\", \"polar_move\", \"polar_stretch_pair\", \"xy_move_pair\", \"xy_move_box_set\", \"xy_array_box_set\"}, \"linear_move\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/cad_limit_settings_censusonehundredsixty.h",
+"line": 35,
+"original": "ms::MkChoice(\"block.parameter_set\", {\"linear_move\", \"linear_move_pair\", \"linear_stretch_pair\", \"polar_move\", \"polar_stretch_pair\", \"xy_move_pair\", \"xy_move_box_set\", \"xy_array_box_set\", \"rotation_set\"}, \"linear_move\"),",
+"mutated": "ms::MkChoice(\"block.parameter_set\", {\"linear_move\", \"linear_move_pair\", \"linear_stretch_pair\", \"polar_move\", \"polar_stretch_pair\", \"xy_move_pair\", \"xy_move_box_set\", \"xy_array_box_set\", \"rotation_set\", \"zz\"}, \"linear_move\"),",
+"status": "killed",
+"round": "word added"
+}
+]

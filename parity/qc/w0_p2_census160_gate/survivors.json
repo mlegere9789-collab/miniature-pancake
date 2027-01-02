@@ -1,0 +1,79 @@
+{
+ "note": "Survivors of the mutgate2 runs at the branch tip. Every survivor is either provably equivalent (proof given), outside what the rows claim (reason given), or an out-of-range loop bound that is undefined behaviour and was killed in a sanitizer run (AddressSanitizer, abort = kill). Nothing is excluded from the gated ranges; counts per label are taken from the gate files. Totals: 5 survivors in all, 4 equivalent mutants on 3 labelled lines (the survivor count of each line is its 'mutants' field) and 1 killed under the sanitizer.",
+ "gate_groups": {
+  "registry": {
+   "tried": 81,
+   "killed": 74,
+   "survived": 2,
+   "compile_failed": 5,
+   "kill_rate": 0.9737,
+   "seed": "71843"
+  },
+  "canon": {
+   "tried": 65,
+   "killed": 61,
+   "survived": 0,
+   "compile_failed": 4,
+   "kill_rate": 1.0,
+   "seed": "71843"
+  },
+  "helpers": {
+   "tried": 34,
+   "killed": 31,
+   "survived": 3,
+   "compile_failed": 0,
+   "kill_rate": 0.9118,
+   "seed": "71843"
+  }
+ },
+ "sanitizer_runs": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+   "line": 39,
+   "original": "  while (b > a && (s[b - 1] == ' ' || s[b - 1] == '\\t')) --b;",
+   "mutated": "  while (b >= a && (s[b - 1] == ' ' || s[b - 1] == '\\t')) --b;",
+   "operator": "relational",
+   "status": "killed (sanitizer or library assertion abort)",
+   "abort": "ok: D8-AUTOCAD-CENSUS-0150 [refused text #rotation_setx] the message names/usr/include/c++/13/bits/basic_string.h:1238: std::__cxx11::basic_string<_CharT, _Traits, _Alloc>::const_reference std::__cxx11::basic_string<_CharT, _Traits, _Alloc>::operator[](size_type) const [with _CharT = char; _Traits =",
+   "group": "helpers",
+   "method": "the mutated file compiled with -fsanitize=address and linked with the family tests; the out-of-range read is inside an uninstrumented library call, so the run adds -D_GLIBCXX_ASSERTIONS and the vector index check aborts"
+  }
+ ],
+ "equivalent": [
+  {
+   "file": "cad_limit_settings_censusonehundredsixty.h",
+   "line": 50,
+   "mutants": 1,
+   "reason": "FindSpec returns a pointer; 'return {}' of a pointer type is the null pointer, the same value as 'return nullptr'"
+  },
+  {
+   "file": "cad_limit_settings_censusonehundredsixty.h",
+   "line": 106,
+   "mutants": 1,
+   "reason": "Load line loop: with 'pos <= size' the extra pass happens only when pos == size; there find returns npos, nl becomes size, the line is the empty text, which the loop skips as a blank line, and pos then exceeds size and the loop ends; the returned count and the stored values are the same"
+  },
+  {
+   "file": "model_settings_table.h",
+   "line": 38,
+   "mutants": 2,
+   "reason": "TrimBlanks leading-blank loop: with 'a <= b' the extra step is at a == b, where s[a] is the terminating NUL of the string (always valid for a std::string, not a blank), so the loop stops as before; with 'a + 1 < b' the loop stops one blank early only when the single remaining position is a blank that is also the last character, and the trailing-blank loop that follows removes it, so the returned text is the same"
+  }
+ ],
+ "outside_claim": [],
+ "not_pinned": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+   "line": 241,
+   "text": "the 'expected a finite number' message of the real branch is not pinned and no row claims it: the isfinite check is a dead branch, because a text that reads as an infinite value (for example 1e999) is refused by the upper bound of every real setting anyway, with the 'outside the allowed range' message; the tests pin that such texts are refused and name the setting, not which of the two messages says so"
+  }
+ ],
+ "own_mutant_equivalents": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+   "line": 216,
+   "mutant": "overflow guard of the whole-number branch compared against lim * 1e12 instead of lim",
+   "label": "equivalent for the settings of this family (proof by bounds: no wrap is reachable); not equivalent for a setting with a bound near one million, which is outside this claim",
+   "reason": "the largest whole-number bound of the 60 settings of this family is 10000 (options.save_reminder.minutes 1440, grip.array_spacing 10000), so the mutated guard refuses at lim * 1e12 = 1e16 at most. The guard is checked after every digit, so the value before a digit is at most 1e16 and the next value at most 1e17 + 9, far below the signed 64-bit limit of about 9.22e18: the accumulation never wraps. The mutated guard then differs from the real one only in letting a value between lim and lim * 1e12 take more digits. Such a value is a true non-negative integer above lim and a further digit never lowers it, so it cannot come back into the range: the closing range check refuses it (a leading minus gives a value below the lower bound or above the upper one in the same way) with the same message. So no input of any setting of this family changes outcome. For a setting with a bound near 1e6 the guard would be 1e18 and a digit string of 38 to 41 digits could wrap, so the label is given only for the registry of this family, where the claim is made; no test pins the form of the guard and no row claims it beyond the neutralised-guard mutant, which is killed (own mutants)."
+  }
+ ]
+}
