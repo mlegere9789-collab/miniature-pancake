@@ -1,0 +1,20 @@
+[
+ {
+  "file": "dino8-kernel/include/dino8/kernel/option_settings_census56.h",
+  "line": 209,
+  "original": "    for (std::size_t i = 0; i < kSpecCount; ++i) values_.push_back(kSpecs[i].def);",
+  "mutated": "    for (std::size_t i = 0; i <= kSpecCount; ++i) values_.push_back(kSpecs[i].def);",
+  "operator": "relational",
+  "status": "killed (sanitizer or library assertion abort)",
+  "abort": "/tmp/claude-0/s/459424957204/scratchpad/w/r2_asan/a56/san_ovl/dino8/kernel/option_settings_census56.h:209:77: runtime error: index 43 out of bounds for type 'Spec [43]'"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/option_settings_census56.h",
+  "line": 213,
+  "original": "    for (std::size_t i = 0; i < kSpecCount; ++i) {",
+  "mutated": "    for (std::size_t i = 0; i <= kSpecCount; ++i) {",
+  "operator": "relational",
+  "status": "killed (sanitizer or library assertion abort)",
+  "abort": "/tmp/claude-0/s/459424957204/scratchpad/w/r2_asan/a56/san_ovl/dino8/kernel/option_settings_census56.h:214:26: runtime error: index 43 out of bounds for type 'Spec [43]'"
+ }
+]

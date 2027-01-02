@@ -48,6 +48,15 @@ std::string Q(const std::string& t) {
 // the last name is created, one level per call; names with spaces and with non-ASCII characters (UTF-8) are created under exactly those bytes; a trailing
 // separator does not matter; a non-string argument and a wrong argument count are refused.
 // Oracle: after each call the test asks std::filesystem whether the directory exists; the expected answers follow from mkdir(2): EEXIST and ENOENT fail.
+// clause: D8-AUTOCAD-LISP-0341 c1
+// clause: D8-AUTOCAD-LISP-0341 c2
+// clause: D8-AUTOCAD-LISP-0341 c3
+// clause: D8-AUTOCAD-LISP-0341 c4
+// clause: D8-AUTOCAD-LISP-0341 c5
+// clause: D8-AUTOCAD-LISP-0341 c6
+// clause: D8-AUTOCAD-LISP-0341 c7
+// clause: D8-AUTOCAD-LISP-0341 c8
+// clause: D8-AUTOCAD-LISP-0341 c9
 D8_EXTRA_TEST(Sq14ScriptLisp0341VlMkdir) {
   Dirs d("vlmkdir");
   const char* row = "LISP-0341 vl-mkdir";
@@ -97,6 +106,11 @@ D8_EXTRA_TEST(Sq14ScriptLisp0341VlMkdir) {
 // directory (its content stays) or as a file; nil when the parent folder is missing (nothing made); a name with a space is created as written; non-string
 // and wrong counts are refused.
 // Oracle: std::filesystem asked by the test after each call; mkdir(2) semantics.
+// clause: D8-AUTOCAD-LISP-0519 c1
+// clause: D8-AUTOCAD-LISP-0519 c2
+// clause: D8-AUTOCAD-LISP-0519 c3
+// clause: D8-AUTOCAD-LISP-0519 c4
+// clause: D8-AUTOCAD-LISP-0519 c5
 D8_EXTRA_TEST(Sq14ScriptLisp0519FileMkdir) {
   Dirs d("mkdir");
   const char* row = "LISP-0519 acet-file-mkdir";
@@ -125,6 +139,13 @@ D8_EXTRA_TEST(Sq14ScriptLisp0519FileMkdir) {
 // name gives nil; a regular file is not removed by rmdir (nil, the file survives); only the named directory goes (its parent and siblings stay); relative
 // and absolute names; non-string and wrong counts are refused.
 // Oracle: std::filesystem asked by the test before and after each call; rmdir(2) fails with ENOTEMPTY / ENOENT / ENOTDIR.
+// clause: D8-AUTOCAD-LISP-0522 c1
+// clause: D8-AUTOCAD-LISP-0522 c2
+// clause: D8-AUTOCAD-LISP-0522 c3
+// clause: D8-AUTOCAD-LISP-0522 c4
+// clause: D8-AUTOCAD-LISP-0522 c5
+// clause: D8-AUTOCAD-LISP-0522 c6
+// clause: D8-AUTOCAD-LISP-0522 c7
 D8_EXTRA_TEST(Sq14ScriptLisp0522FileRmdir) {
   Dirs d("rmdir");
   const char* row = "LISP-0522 acet-file-rmdir";

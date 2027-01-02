@@ -1,0 +1,612 @@
+{
+ "note": "Survivors of the mutgate2 runs of this batch (every mutant the tool generates over the claimed lines, --max above the mutant count, --jobs 1). label: equivalent (with the proof), ub-killed (the mutant reads outside an array or string; it aborts under -fsanitize=address,undefined with the library assertions, see the asan_*.json records) or outside the claim. Labels taken from the family survivor records (tools/xo/family_harness) where the survivor is the same line and change, new ones written here.",
+ "gates": {
+  "census39_tex": {
+   "seed": "9107",
+   "mutants_tried": 330,
+   "killed": 316,
+   "survived": 5,
+   "compile_failed": 9,
+   "kill_rate": 0.9844,
+   "commit": "7c34a23fd12c5e5ee743bc933c9fb310afe39aaa",
+   "worktrees_clean": true
+  },
+  "census40_profile": {
+   "seed": "9109",
+   "mutants_tried": 446,
+   "killed": 400,
+   "survived": 1,
+   "compile_failed": 45,
+   "kill_rate": 0.9975,
+   "commit": "7c34a23fd12c5e5ee743bc933c9fb310afe39aaa",
+   "worktrees_clean": true
+  },
+  "census43_settings": {
+   "seed": "9104",
+   "mutants_tried": 455,
+   "killed": 395,
+   "survived": 15,
+   "compile_failed": 45,
+   "kill_rate": 0.9634,
+   "commit": "7c34a23fd12c5e5ee743bc933c9fb310afe39aaa",
+   "worktrees_clean": true
+  },
+  "census53_acad": {
+   "seed": "9105",
+   "mutants_tried": 81,
+   "killed": 74,
+   "survived": 2,
+   "compile_failed": 5,
+   "kill_rate": 0.9737,
+   "commit": "7c34a23fd12c5e5ee743bc933c9fb310afe39aaa",
+   "worktrees_clean": true
+  },
+  "census53_model": {
+   "seed": "9106",
+   "mutants_tried": 257,
+   "killed": 233,
+   "survived": 8,
+   "compile_failed": 16,
+   "kill_rate": 0.9668,
+   "commit": "7c34a23fd12c5e5ee743bc933c9fb310afe39aaa",
+   "worktrees_clean": true
+  },
+  "census54_xf": {
+   "seed": "9102",
+   "mutants_tried": 369,
+   "killed": 352,
+   "survived": 4,
+   "compile_failed": 13,
+   "kill_rate": 0.9888,
+   "commit": "7c34a23fd12c5e5ee743bc933c9fb310afe39aaa",
+   "worktrees_clean": true
+  },
+  "census56_settings": {
+   "seed": "9103",
+   "mutants_tried": 273,
+   "killed": 240,
+   "survived": 6,
+   "compile_failed": 27,
+   "kill_rate": 0.9756,
+   "commit": "7c34a23fd12c5e5ee743bc933c9fb310afe39aaa",
+   "worktrees_clean": true
+  },
+  "census88_prompt": {
+   "seed": "9101",
+   "mutants_tried": 322,
+   "killed": 312,
+   "survived": 3,
+   "compile_failed": 7,
+   "kill_rate": 0.9905,
+   "commit": "7c34a23fd12c5e5ee743bc933c9fb310afe39aaa",
+   "worktrees_clean": true
+  },
+  "lisp_command": {
+   "seed": "9201",
+   "mutants_tried": 61,
+   "killed": 42,
+   "survived": 3,
+   "compile_failed": 16,
+   "kill_rate": 0.9333,
+   "commit": "7c34a23fd12c5e5ee743bc933c9fb310afe39aaa",
+   "worktrees_clean": true
+  },
+  "lisp_dirs": {
+   "seed": "9202",
+   "mutants_tried": 36,
+   "killed": 29,
+   "survived": 3,
+   "compile_failed": 4,
+   "kill_rate": 0.9062,
+   "commit": "7c34a23fd12c5e5ee743bc933c9fb310afe39aaa",
+   "worktrees_clean": true
+  }
+ },
+ "sanitizer_records": [
+  "asan_censusfiftythree.json",
+  "asan_censusfortythree.json",
+  "asan_censusfiftysix.json"
+ ],
+ "survivors": [
+  {
+   "gate": "census39_tex",
+   "file": "dino8-kernel/include/dino8/kernel/census39_textures.h",
+   "line": 60,
+   "operator": "return-default",
+   "mutation": "return <expr> -> return {}",
+   "label": "equivalent",
+   "reason": "ClampCell: `return 0LL` and `return {}` are the same value, a long long value-initialised to 0",
+   "source": "census39 survivor labels"
+  },
+  {
+   "gate": "census39_tex",
+   "file": "dino8-kernel/include/dino8/kernel/census39_textures.h",
+   "line": 62,
+   "operator": "relational",
+   "mutation": ">= -> >",
+   "label": "equivalent",
+   "reason": "ClampCell: at c exactly 2^62 the branch returns 2^62 and the fall-through cast of c = 2^62 (representable, inside the long long range) returns the same 2^62, so >= and > give the same result for every double",
+   "source": "census39 survivor labels"
+  },
+  {
+   "gate": "census39_tex",
+   "file": "dino8-kernel/include/dino8/kernel/census39_textures.h",
+   "line": 63,
+   "operator": "relational",
+   "mutation": "<= -> <",
+   "label": "equivalent",
+   "reason": "ClampCell: at c exactly -2^62 the branch returns -2^62 and the fall-through cast of -2^62 gives the same value, so <= and < give the same result for every double",
+   "source": "census39 survivor labels"
+  },
+  {
+   "gate": "census39_tex",
+   "file": "dino8-kernel/include/dino8/kernel/census39_textures.h",
+   "line": 143,
+   "operator": "literal-float",
+   "mutation": "0.0 -> 1.0",
+   "label": "equivalent",
+   "reason": "GradientPosition: the starting value of t is overwritten by every case of the switch over the four enum values (each assigns t), so it is never read; the enum has no other value",
+   "source": "census39 survivor labels"
+  },
+  {
+   "gate": "census39_tex",
+   "file": "dino8-kernel/include/dino8/kernel/census39_textures.h",
+   "line": 241,
+   "operator": "return-default",
+   "mutation": "return <expr> -> return {}",
+   "label": "equivalent",
+   "reason": "SampleBitmap: `return {0.0, 0.0, 0.0}` and `return {}` are the same value, an Rgb3 with all members default-initialised to 0.0",
+   "source": "census39 survivor labels"
+  },
+  {
+   "gate": "census40_profile",
+   "file": "dino8-kernel/src/interop_profile.cpp",
+   "line": 16,
+   "operator": "return-default",
+   "mutation": "return <expr> -> return {}",
+   "label": "equivalent",
+   "reason": "the function returns a std::string; a value-initialised std::string is the empty string, the same value as the literal empty text it replaces",
+   "source": "this batch"
+  },
+  {
+   "gate": "census43_settings",
+   "file": "dino8-kernel/include/dino8/kernel/option_settings_census43.h",
+   "line": 142,
+   "operator": "literal-int",
+   "mutation": "0 -> 1",
+   "label": "equivalent",
+   "reason": "the initial value of v is never read: ParseInt writes v whenever it returns true and the && chain does not read v when it returns false",
+   "source": "census43 survivor labels"
+  },
+  {
+   "gate": "census43_settings",
+   "file": "dino8-kernel/include/dino8/kernel/option_settings_census43.h",
+   "line": 152,
+   "operator": "literal-int",
+   "mutation": "0 -> 1",
+   "label": "equivalent",
+   "reason": "the initial value of v is never read: ParseReal writes v whenever it returns true and the && chain does not read v when it returns false",
+   "source": "census43 survivor labels"
+  },
+  {
+   "gate": "census43_settings",
+   "file": "dino8-kernel/include/dino8/kernel/option_settings_census43.h",
+   "line": 175,
+   "operator": "literal-int",
+   "mutation": "0 -> 1",
+   "label": "equivalent",
+   "reason": "the initial value of v is never read: ParseReal writes v whenever it returns true and the || chain stops before any read when it returns false",
+   "source": "census43 survivor labels"
+  },
+  {
+   "gate": "census43_settings",
+   "file": "dino8-kernel/include/dino8/kernel/option_settings_census43.h",
+   "line": 208,
+   "operator": "literal-int",
+   "mutation": "2 -> 1",
+   "label": "equivalent",
+   "reason": "a list from Split has at least one part and the test % 2 == 0 follows, so size >= 1 and even means size >= 2",
+   "source": "census43 survivor labels"
+  },
+  {
+   "gate": "census43_settings",
+   "file": "dino8-kernel/include/dino8/kernel/option_settings_census43.h",
+   "line": 208,
+   "operator": "literal-int",
+   "mutation": "16 -> 17",
+   "label": "equivalent",
+   "reason": "17 is odd and the test % 2 == 0 follows, so <= 17 and <= 16 accept the same even sizes",
+   "source": "census43 survivor labels"
+  },
+  {
+   "gate": "census43_settings",
+   "file": "dino8-kernel/include/dino8/kernel/option_settings_census43.h",
+   "line": 226,
+   "operator": "relational",
+   "mutation": "< -> <=",
+   "label": "ub-killed",
+   "reason": "UB survivor: reads kSpecs[kSpecCount], one past the table; aborts under AddressSanitizer (SEGV in strlen on the garbage default pointer), see asan_survivors.txt (re-run at this tip: asan_*.json in this directory)",
+   "source": "census43 survivor labels"
+  },
+  {
+   "gate": "census43_settings",
+   "file": "dino8-kernel/include/dino8/kernel/option_settings_census43.h",
+   "line": 278,
+   "operator": "delete-statement",
+   "mutation": "delete statement",
+   "label": "equivalent",
+   "reason": "the redo history of the freshly built local copy is empty at that point: only Set was called on it and Set clears redo, Undo was never called",
+   "source": "census43 survivor labels"
+  },
+  {
+   "gate": "census43_settings",
+   "file": "dino8-kernel/include/dino8/kernel/option_settings_census43.h",
+   "line": 312,
+   "operator": "return-default",
+   "mutation": "return <expr> -> return {}",
+   "label": "equivalent",
+   "reason": "return {} builds the same empty std::string as return \"\"",
+   "source": "census43 survivor labels"
+  },
+  {
+   "gate": "census43_settings",
+   "file": "dino8-kernel/include/dino8/kernel/option_settings_census43.h",
+   "line": 318,
+   "operator": "return-default",
+   "mutation": "return <expr> -> return {}",
+   "label": "equivalent",
+   "reason": "return {} builds the same empty std::string as return \"\"",
+   "source": "census43 survivor labels"
+  },
+  {
+   "gate": "census43_settings",
+   "file": "dino8-kernel/include/dino8/kernel/option_settings_census43.h",
+   "line": 321,
+   "operator": "relational",
+   "mutation": "< -> <=",
+   "label": "equivalent",
+   "reason": "inches == 0 gives units == 0 and the sign is only written when units > 0, so < and <= give the same text",
+   "source": "census43 survivor labels"
+  },
+  {
+   "gate": "census43_settings",
+   "file": "dino8-kernel/include/dino8/kernel/option_settings_census43.h",
+   "line": 326,
+   "operator": "unary-minus",
+   "mutation": "insert unary minus before 2",
+   "label": "equivalent",
+   "reason": "in C++ the sign of n % -2 follows n and its magnitude equals n % 2, so the test == 0 is the same",
+   "source": "census43 survivor labels"
+  },
+  {
+   "gate": "census43_settings",
+   "file": "dino8-kernel/include/dino8/kernel/option_settings_census43.h",
+   "line": 326,
+   "operator": "literal-int",
+   "mutation": "0 -> 1",
+   "label": "equivalent",
+   "reason": "n == 1 gives 1 % 2 == 1, so the loop body is not entered for n == 1 either way",
+   "source": "census43 survivor labels"
+  },
+  {
+   "gate": "census43_settings",
+   "file": "dino8-kernel/include/dino8/kernel/option_settings_census43.h",
+   "line": 337,
+   "operator": "unary-minus",
+   "mutation": "insert unary minus before 12",
+   "label": "equivalent",
+   "reason": "whole is not negative and in C++ a % -b equals a % b for a >= 0",
+   "source": "census43 survivor labels"
+  },
+  {
+   "gate": "census43_settings",
+   "file": "dino8-kernel/include/dino8/kernel/option_settings_census43.h",
+   "line": 347,
+   "operator": "unary-minus",
+   "mutation": "insert unary minus before 180.0",
+   "label": "equivalent",
+   "reason": "cos is an even function and negating the argument exactly gives the same double",
+   "source": "census43 survivor labels"
+  },
+  {
+   "gate": "census43_settings",
+   "file": "dino8-kernel/include/dino8/kernel/option_settings_census43.h",
+   "line": 350,
+   "operator": "unary-minus",
+   "mutation": "insert unary minus before 180.0",
+   "label": "equivalent",
+   "reason": "cos is an even function and negating the argument exactly gives the same double",
+   "source": "census43 survivor labels"
+  },
+  {
+   "gate": "census53_acad",
+   "file": "dino8-kernel/include/dino8/kernel/acad_settings_table.h",
+   "line": 102,
+   "operator": "return-default",
+   "mutation": "return <expr> -> return {}",
+   "label": "equivalent",
+   "reason": "FindSpec returns a pointer; 'return {}' of a pointer type is the null pointer, the same value as 'return nullptr'",
+   "source": "census53 survivor labels"
+  },
+  {
+   "gate": "census53_acad",
+   "file": "dino8-kernel/include/dino8/kernel/acad_settings_table.h",
+   "line": 158,
+   "operator": "relational",
+   "mutation": "< -> <=",
+   "label": "equivalent",
+   "reason": "Store::Load line loop: with 'pos <= size' the extra pass is at pos == size, where find returns npos, the line is the empty string, and an empty line is skipped, so the loop ends the same way (pos = size + 1 afterwards)",
+   "source": "census53 survivor labels"
+  },
+  {
+   "gate": "census53_model",
+   "file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+   "line": 38,
+   "operator": "loop-bound",
+   "mutation": "loop bound: last iteration dropped (i + 1 < n)",
+   "label": "equivalent",
+   "reason": "TrimBlanks leading-blank loop: with 'a <= b' the extra step is at a == b, where s[a] is the terminating NUL of the string (always valid for a std::string, not a blank), so the loop stops as before; with 'a + 1 < b' the loop stops one blank early only when the single remaining position is a blank that is also the last character, and the trailing-blank loop that follows removes it, so the returned text is the same",
+   "source": "census53 survivor labels"
+  },
+  {
+   "gate": "census53_model",
+   "file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+   "line": 38,
+   "operator": "relational",
+   "mutation": "< -> <=",
+   "label": "equivalent",
+   "reason": "TrimBlanks leading-blank loop: with 'a <= b' the extra step is at a == b, where s[a] is the terminating NUL of the string (always valid for a std::string, not a blank), so the loop stops as before; with 'a + 1 < b' the loop stops one blank early only when the single remaining position is a blank that is also the last character, and the trailing-blank loop that follows removes it, so the returned text is the same",
+   "source": "census53 survivor labels"
+  },
+  {
+   "gate": "census53_model",
+   "file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+   "line": 39,
+   "operator": "relational",
+   "mutation": "> -> >=",
+   "label": "ub-killed",
+   "reason": "TrimBlanks reads s[b - 1] with b equal to a equal to 0: a read before the start of the string (undefined behaviour); run under -fsanitize=address,undefined with the library assertions on, the family test aborts (record asan_censusfiftythree.json), counted as killed",
+   "source": "this batch"
+  },
+  {
+   "gate": "census53_model",
+   "file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+   "line": 51,
+   "operator": "delete-statement",
+   "mutation": "delete statement",
+   "label": "equivalent",
+   "reason": "MkSwitch sets kind = Switch, which is also the default member initialiser of Spec::kind, so deleting the assignment changes nothing",
+   "source": "census53 survivor labels"
+  },
+  {
+   "gate": "census53_model",
+   "file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+   "line": 226,
+   "operator": "relational",
+   "mutation": "< -> <=",
+   "label": "equivalent",
+   "reason": "Real grammar: with 'i <= size' the extra position reads t[size()], the terminating NUL of a std::string (a valid read, neither a sign nor a digit nor a dot nor an exponent mark), so every condition is false there as before",
+   "source": "census53 survivor labels"
+  },
+  {
+   "gate": "census53_model",
+   "file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+   "line": 228,
+   "operator": "relational",
+   "mutation": "< -> <=",
+   "label": "equivalent",
+   "reason": "Real grammar digit loop: at i == size the read t[size()] is the terminating NUL, not a digit or dot, so the loop stops as before",
+   "source": "census53 survivor labels"
+  },
+  {
+   "gate": "census53_model",
+   "file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+   "line": 233,
+   "operator": "relational",
+   "mutation": "< -> <=",
+   "label": "equivalent",
+   "reason": "Real grammar exponent mark: at i == size the read t[size()] is the terminating NUL, not an e or E, so the branch is not taken as before",
+   "source": "census53 survivor labels"
+  },
+  {
+   "gate": "census53_model",
+   "file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+   "line": 235,
+   "operator": "relational",
+   "mutation": "< -> <=",
+   "label": "equivalent",
+   "reason": "Real grammar exponent sign: at i == size the read t[size()] is the terminating NUL, not a sign, so nothing is skipped as before",
+   "source": "census53 survivor labels"
+  },
+  {
+   "gate": "census54_xf",
+   "file": "dino8-kernel/include/dino8/kernel/transform_stack.h",
+   "line": 128,
+   "operator": "literal-int",
+   "mutation": "3 -> 4",
+   "label": "equivalent",
+   "reason": "array bounds in a function parameter list (double in[3], double out[3]) are ignored by the compiler (the parameter is a pointer), so changing 3 to 2 or 4 changes no generated code",
+   "source": "census54 survivor labels"
+  },
+  {
+   "gate": "census54_xf",
+   "file": "dino8-kernel/include/dino8/kernel/transform_stack.h",
+   "line": 128,
+   "operator": "literal-int",
+   "mutation": "3 -> 2",
+   "label": "equivalent",
+   "reason": "array bounds in a function parameter list (double in[3], double out[3]) are ignored by the compiler (the parameter is a pointer), so changing 3 to 2 or 4 changes no generated code",
+   "source": "census54 survivor labels"
+  },
+  {
+   "gate": "census54_xf",
+   "file": "dino8-kernel/include/dino8/kernel/transform_stack.h",
+   "line": 128,
+   "operator": "literal-int",
+   "mutation": "3 -> 4",
+   "label": "equivalent",
+   "reason": "array bounds in a function parameter list (double in[3], double out[3]) are ignored by the compiler (the parameter is a pointer), so changing 3 to 2 or 4 changes no generated code",
+   "source": "census54 survivor labels"
+  },
+  {
+   "gate": "census54_xf",
+   "file": "dino8-kernel/include/dino8/kernel/transform_stack.h",
+   "line": 128,
+   "operator": "literal-int",
+   "mutation": "3 -> 2",
+   "label": "equivalent",
+   "reason": "array bounds in a function parameter list (double in[3], double out[3]) are ignored by the compiler (the parameter is a pointer), so changing 3 to 2 or 4 changes no generated code",
+   "source": "census54 survivor labels"
+  },
+  {
+   "gate": "census56_settings",
+   "file": "dino8-kernel/include/dino8/kernel/option_settings_census56.h",
+   "line": 142,
+   "operator": "literal-int",
+   "mutation": "0 -> 1",
+   "label": "equivalent",
+   "reason": "the initial value of v is never read: ParseInt writes v whenever it returns true, and IntInRange reads v only after ParseInt returned true",
+   "source": "census56 survivor labels"
+  },
+  {
+   "gate": "census56_settings",
+   "file": "dino8-kernel/include/dino8/kernel/option_settings_census56.h",
+   "line": 152,
+   "operator": "literal-int",
+   "mutation": "0 -> 1",
+   "label": "equivalent",
+   "reason": "the initial value of v is never read: ParseReal writes v whenever it returns true and the || chain does not read v when it returns false",
+   "source": "census56 survivor labels"
+  },
+  {
+   "gate": "census56_settings",
+   "file": "dino8-kernel/include/dino8/kernel/option_settings_census56.h",
+   "line": 175,
+   "operator": "literal-int",
+   "mutation": "0 -> 1",
+   "label": "equivalent",
+   "reason": "the initial value of v is never read: ParseReal writes v whenever it returns true and the && chain does not read v when it returns false",
+   "source": "census56 survivor labels"
+  },
+  {
+   "gate": "census56_settings",
+   "file": "dino8-kernel/include/dino8/kernel/option_settings_census56.h",
+   "line": 209,
+   "operator": "relational",
+   "mutation": "< -> <=",
+   "label": "ub-killed",
+   "reason": "UB survivor: the constructor loop reads kSpecs[kSpecCount], one past the table; aborts under AddressSanitizer (SEGV in the string copy of the garbage default pointer), see asan_survivors.txt (re-run at this tip: asan_*.json in this directory)",
+   "source": "census56 survivor labels"
+  },
+  {
+   "gate": "census56_settings",
+   "file": "dino8-kernel/include/dino8/kernel/option_settings_census56.h",
+   "line": 213,
+   "operator": "relational",
+   "mutation": "< -> <=",
+   "label": "ub-killed",
+   "reason": "UB survivor: IndexOf compares the key with kSpecs[kSpecCount].key, one past the table; aborts under AddressSanitizer (SEGV in strlen of the garbage pointer), see asan_survivors.txt (re-run at this tip: asan_*.json in this directory)",
+   "source": "census56 survivor labels"
+  },
+  {
+   "gate": "census56_settings",
+   "file": "dino8-kernel/include/dino8/kernel/option_settings_census56.h",
+   "line": 261,
+   "operator": "delete-statement",
+   "mutation": "delete statement",
+   "label": "equivalent",
+   "reason": "the redo history of the freshly built local copy is empty at that point: only Set was called on it and Set clears redo; Undo was never called on it",
+   "source": "census56 survivor labels"
+  },
+  {
+   "gate": "census88_prompt",
+   "file": "dino8-kernel/include/dino8/kernel/command_prompt_census88.h",
+   "line": 49,
+   "operator": "relational",
+   "mutation": "<= -> <",
+   "label": "equivalent",
+   "reason": "Lower: the only words ever compared after Lower (cancel, success, failure, nothing) contain no letter z, so Z kept as Z or lowered to z never equals any letter of them",
+   "source": "this batch"
+  },
+  {
+   "gate": "census88_prompt",
+   "file": "dino8-kernel/include/dino8/kernel/command_prompt_census88.h",
+   "line": 209,
+   "operator": "unary-minus",
+   "mutation": "insert unary minus before 360.0",
+   "label": "equivalent",
+   "reason": "fmod(a, -360.0) and fmod(a, 360.0) are the same value by the C standard (the result takes the sign of the dividend, its size does not depend on the sign of the divisor)",
+   "source": "this batch"
+  },
+  {
+   "gate": "census88_prompt",
+   "file": "dino8-kernel/include/dino8/kernel/command_prompt_census88.h",
+   "line": 210,
+   "operator": "relational",
+   "mutation": "< -> <=",
+   "label": "equivalent",
+   "reason": "m equal to zero (also negative zero) gives 360 and the next line maps 360 back to 0.0, and the result text writes negative zero as 0, so the output is identical",
+   "source": "this batch"
+  },
+  {
+   "gate": "lisp_command",
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 1963,
+   "operator": "literal-int",
+   "mutation": "64 -> 65",
+   "label": "equivalent",
+   "reason": "the buffer holds the text of %.12g of one double: at most 19 characters (sign, 12 digits, point, e, sign, 3 digits) or 4 for nan and inf, plus the terminating NUL, so any size from 63 to 65 holds it and snprintf never truncates",
+   "source": "this batch"
+  },
+  {
+   "gate": "lisp_command",
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 1963,
+   "operator": "literal-int",
+   "mutation": "64 -> 63",
+   "label": "equivalent",
+   "reason": "the buffer holds the text of %.12g of one double: at most 19 characters (sign, 12 digits, point, e, sign, 3 digits) or 4 for nan and inf, plus the terminating NUL, so any size from 63 to 65 holds it and snprintf never truncates",
+   "source": "this batch"
+  },
+  {
+   "gate": "lisp_command",
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 1976,
+   "operator": "bool-literal",
+   "mutation": "true -> false",
+   "label": "equivalent",
+   "reason": "the branch is reached only by a value that is not a string, integer, real, list or nil (a symbol, T, a function, a file or an object); Interp::Format ignores its quote argument for every one of those types and uses it only for strings, so true and false print the same text",
+   "source": "this batch"
+  },
+  {
+   "gate": "lisp_dirs",
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 1942,
+   "operator": "return-default",
+   "mutation": "return <expr> -> return {}",
+   "label": "equivalent",
+   "reason": "Nil() is Value{} (a default-constructed Value has type Nil), so return {} is the same value",
+   "source": "this batch"
+  },
+  {
+   "gate": "lisp_dirs",
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 1943,
+   "operator": "logical",
+   "mutation": "&& -> ||",
+   "label": "equivalent",
+   "reason": "create_directory returns false without an error only when the directory exists already, and that case returned nil on the line above; with an error both forms give false, with success both give true",
+   "source": "this batch"
+  },
+  {
+   "gate": "lisp_dirs",
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3366,
+   "operator": "logical",
+   "mutation": "&& -> ||",
+   "label": "equivalent",
+   "reason": "remove returns false without an error only when the path does not exist, and the line above returned nil for anything that is not an existing directory; with an error both forms give false, with success both give true",
+   "source": "this batch"
+  }
+ ]
+}

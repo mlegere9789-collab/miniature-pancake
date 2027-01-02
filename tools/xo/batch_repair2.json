@@ -1,0 +1,1305 @@
+{
+ "batch_id": "p2-repair2",
+ "branch": "w0-p2-repair2",
+ "base": "05f0b685f85e61ffe438955a51f86c10423e922f",
+ "scope_note": "Repair batch: rows that carry a real registered test plus a hold placeholder, re-gated exhaustively at the code tip (mutgate2, every mutant of the claimed lines, --jobs 1) with every survivor labelled. No register row is edited and no statement is changed: the hold marker is lifted by the XO. Test edits: the command and vl-cmdf tests name the refused command and the first argument in their refusal texts (two surviving mutants killed); the file-function tests use a fixed directory name so the printed lines repeat between runs (mutgate2 refuses a test whose output varies); clause tags added above the Lisp tests.",
+ "allow_test_edits": [
+  "dino8-kernel/tests/extra/sq14_script_files.cpp:fixed directory name instead of a clock-based name so the test output repeats (the directory is removed and made afresh at the start of every test)",
+  "dino8-kernel/tests/extra/sq19_script_lisp_misc.cpp:four added refusal-text assertions and clause tags"
+ ],
+ "claim_map": {
+  "groups": [
+   {
+    "gate": "parity/qc/w0_p2_repair2_gate/census39_tex.json",
+    "files": [
+     "dino8-kernel/include/dino8/kernel/census39_textures.h"
+    ],
+    "lines": [],
+    "seed": "9107",
+    "rows": [
+     "D8-RHINO-CENSUS-0512",
+     "D8-RHINO-CENSUS-0517"
+    ]
+   },
+   {
+    "gate": "parity/qc/w0_p2_repair2_gate/census40_profile.json",
+    "files": [
+     "dino8-kernel/src/interop_profile.cpp"
+    ],
+    "lines": [],
+    "seed": "9109",
+    "rows": [
+     "D8-REVIT-CENSUS-2416"
+    ]
+   },
+   {
+    "gate": "parity/qc/w0_p2_repair2_gate/census43_settings.json",
+    "files": [
+     "dino8-kernel/include/dino8/kernel/option_settings_census43.h"
+    ],
+    "lines": [],
+    "seed": "9104",
+    "rows": [
+     "D8-RHINO-CENSUS-0034",
+     "D8-RHINO-CENSUS-0550"
+    ]
+   },
+   {
+    "gate": "parity/qc/w0_p2_repair2_gate/census53_acad.json",
+    "files": [
+     "dino8-kernel/include/dino8/kernel/acad_settings_table.h"
+    ],
+    "lines": [
+     "dino8-kernel/include/dino8/kernel/acad_settings_table.h:26-189"
+    ],
+    "seed": "9105",
+    "rows": [
+     "D8-AUTOCAD-CENSUS-0532",
+     "D8-AUTOCAD-CENSUS-0585"
+    ]
+   },
+   {
+    "gate": "parity/qc/w0_p2_repair2_gate/census53_model.json",
+    "files": [
+     "dino8-kernel/include/dino8/kernel/model_settings_table.h"
+    ],
+    "lines": [
+     "dino8-kernel/include/dino8/kernel/model_settings_table.h:34-354"
+    ],
+    "seed": "9106",
+    "rows": [
+     "D8-AUTOCAD-CENSUS-0532",
+     "D8-AUTOCAD-CENSUS-0585"
+    ]
+   },
+   {
+    "gate": "parity/qc/w0_p2_repair2_gate/census54_xf.json",
+    "files": [
+     "dino8-kernel/include/dino8/kernel/transform_stack.h"
+    ],
+    "lines": [
+     "dino8-kernel/include/dino8/kernel/transform_stack.h:1-141"
+    ],
+    "seed": "9102",
+    "rows": [
+     "D8-ARCHICAD-CENSUS-0400",
+     "D8-ARCHICAD-CENSUS-0401",
+     "D8-ARCHICAD-CENSUS-0402",
+     "D8-ARCHICAD-CENSUS-0403",
+     "D8-ARCHICAD-CENSUS-0404",
+     "D8-ARCHICAD-CENSUS-0405",
+     "D8-ARCHICAD-CENSUS-0406",
+     "D8-ARCHICAD-CENSUS-0407",
+     "D8-ARCHICAD-CENSUS-0408",
+     "D8-ARCHICAD-CENSUS-0409",
+     "D8-ARCHICAD-CENSUS-0410",
+     "D8-ARCHICAD-CENSUS-0411",
+     "D8-ARCHICAD-CENSUS-0412",
+     "D8-ARCHICAD-CENSUS-0413"
+    ]
+   },
+   {
+    "gate": "parity/qc/w0_p2_repair2_gate/census56_settings.json",
+    "files": [
+     "dino8-kernel/include/dino8/kernel/option_settings_census56.h"
+    ],
+    "lines": [
+     "dino8-kernel/include/dino8/kernel/option_settings_census56.h:39-305"
+    ],
+    "seed": "9103",
+    "rows": [
+     "D8-RHINO-CENSUS-0423",
+     "D8-RHINO-CENSUS-0452",
+     "D8-RHINO-CENSUS-0467",
+     "D8-RHINO-CENSUS-0495",
+     "D8-RHINO-CENSUS-0496",
+     "D8-RHINO-CENSUS-0497",
+     "D8-RHINO-CENSUS-0498",
+     "D8-RHINO-CENSUS-0499",
+     "D8-RHINO-CENSUS-0500"
+    ]
+   },
+   {
+    "gate": "parity/qc/w0_p2_repair2_gate/census88_prompt.json",
+    "files": [
+     "dino8-kernel/include/dino8/kernel/command_prompt_census88.h"
+    ],
+    "lines": [],
+    "seed": "9101",
+    "rows": [
+     "D8-RHINO-CENSUS-0289",
+     "D8-RHINO-CENSUS-0292"
+    ]
+   },
+   {
+    "gate": "parity/qc/w0_p2_repair2_gate/lisp_command.json",
+    "files": [
+     "dino8-app/src/script/Lisp.cpp"
+    ],
+    "lines": [
+     "dino8-app/src/script/Lisp.cpp:1947-1953",
+     "dino8-app/src/script/Lisp.cpp:1955-1981",
+     "dino8-app/src/script/Lisp.cpp:2530-2541"
+    ],
+    "seed": "9201",
+    "rows": [
+     "D8-AUTOCAD-LISP-0136",
+     "D8-AUTOCAD-LISP-0314"
+    ]
+   },
+   {
+    "gate": "parity/qc/w0_p2_repair2_gate/lisp_dirs.json",
+    "files": [
+     "dino8-app/src/script/Lisp.cpp"
+    ],
+    "lines": [
+     "dino8-app/src/script/Lisp.cpp:1939-1944",
+     "dino8-app/src/script/Lisp.cpp:3349-3367"
+    ],
+    "seed": "9202",
+    "rows": [
+     "D8-AUTOCAD-LISP-0341",
+     "D8-AUTOCAD-LISP-0519",
+     "D8-AUTOCAD-LISP-0522"
+    ]
+   }
+  ]
+ },
+ "rows": [
+  {
+   "id": "D8-ARCHICAD-CENSUS-0400",
+   "tests": [
+    "extra::FamCensusFiftyFourGdlAddX"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every accepted line is answered ok and the point images of three probe points after the script equal the independent model's within 1e-9 relative (a 0.1 percent error in any term is far outside)"
+    },
+    {
+     "id": "c2",
+     "text": "every refused line is answered with exactly the model's message (it starts with the command name) and the number of active steps stays as it was"
+    },
+    {
+     "id": "c3",
+     "text": "after every line the number of active steps (Count) equals the model's, and the newest step acts on a point first (both orders of two unlike steps are listed)"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_repair2_gate/census54_xf.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0
+  },
+  {
+   "id": "D8-ARCHICAD-CENSUS-0401",
+   "tests": [
+    "extra::FamCensusFiftyFourGdlAddY"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every accepted line is answered ok and the point images of three probe points after the script equal the independent model's within 1e-9 relative (a 0.1 percent error in any term is far outside)"
+    },
+    {
+     "id": "c2",
+     "text": "every refused line is answered with exactly the model's message (it starts with the command name) and the number of active steps stays as it was"
+    },
+    {
+     "id": "c3",
+     "text": "after every line the number of active steps (Count) equals the model's, and the newest step acts on a point first (both orders of two unlike steps are listed)"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_repair2_gate/census54_xf.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0
+  },
+  {
+   "id": "D8-ARCHICAD-CENSUS-0402",
+   "tests": [
+    "extra::FamCensusFiftyFourGdlAddZ"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every accepted line is answered ok and the point images of three probe points after the script equal the independent model's within 1e-9 relative (a 0.1 percent error in any term is far outside)"
+    },
+    {
+     "id": "c2",
+     "text": "every refused line is answered with exactly the model's message (it starts with the command name) and the number of active steps stays as it was"
+    },
+    {
+     "id": "c3",
+     "text": "after every line the number of active steps (Count) equals the model's, and the newest step acts on a point first (both orders of two unlike steps are listed)"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_repair2_gate/census54_xf.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0
+  },
+  {
+   "id": "D8-ARCHICAD-CENSUS-0403",
+   "tests": [
+    "extra::FamCensusFiftyFourGdlAdd2"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every accepted line is answered ok and the point images of three probe points after the script equal the independent model's within 1e-9 relative (a 0.1 percent error in any term is far outside)"
+    },
+    {
+     "id": "c2",
+     "text": "every refused line is answered with exactly the model's message (it starts with the command name) and the number of active steps stays as it was"
+    },
+    {
+     "id": "c3",
+     "text": "after every line the number of active steps (Count) equals the model's, and the newest step acts on a point first (both orders of two unlike steps are listed)"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_repair2_gate/census54_xf.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0
+  },
+  {
+   "id": "D8-ARCHICAD-CENSUS-0404",
+   "tests": [
+    "extra::FamCensusFiftyFourGdlMulX"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every accepted line is answered ok and the point images of three probe points after the script equal the independent model's within 1e-9 relative (a 0.1 percent error in any term is far outside)"
+    },
+    {
+     "id": "c2",
+     "text": "every refused line is answered with exactly the model's message (it starts with the command name) and the number of active steps stays as it was"
+    },
+    {
+     "id": "c3",
+     "text": "after every line the number of active steps (Count) equals the model's, and the newest step acts on a point first (both orders of two unlike steps are listed)"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_repair2_gate/census54_xf.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0
+  },
+  {
+   "id": "D8-ARCHICAD-CENSUS-0405",
+   "tests": [
+    "extra::FamCensusFiftyFourGdlMulY"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every accepted line is answered ok and the point images of three probe points after the script equal the independent model's within 1e-9 relative (a 0.1 percent error in any term is far outside)"
+    },
+    {
+     "id": "c2",
+     "text": "every refused line is answered with exactly the model's message (it starts with the command name) and the number of active steps stays as it was"
+    },
+    {
+     "id": "c3",
+     "text": "after every line the number of active steps (Count) equals the model's, and the newest step acts on a point first (both orders of two unlike steps are listed)"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_repair2_gate/census54_xf.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0
+  },
+  {
+   "id": "D8-ARCHICAD-CENSUS-0406",
+   "tests": [
+    "extra::FamCensusFiftyFourGdlMulZ"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every accepted line is answered ok and the point images of three probe points after the script equal the independent model's within 1e-9 relative (a 0.1 percent error in any term is far outside)"
+    },
+    {
+     "id": "c2",
+     "text": "every refused line is answered with exactly the model's message (it starts with the command name) and the number of active steps stays as it was"
+    },
+    {
+     "id": "c3",
+     "text": "after every line the number of active steps (Count) equals the model's, and the newest step acts on a point first (both orders of two unlike steps are listed)"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_repair2_gate/census54_xf.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0
+  },
+  {
+   "id": "D8-ARCHICAD-CENSUS-0407",
+   "tests": [
+    "extra::FamCensusFiftyFourGdlMul2"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every accepted line is answered ok and the point images of three probe points after the script equal the independent model's within 1e-9 relative (a 0.1 percent error in any term is far outside)"
+    },
+    {
+     "id": "c2",
+     "text": "every refused line is answered with exactly the model's message (it starts with the command name) and the number of active steps stays as it was"
+    },
+    {
+     "id": "c3",
+     "text": "after every line the number of active steps (Count) equals the model's, and the newest step acts on a point first (both orders of two unlike steps are listed)"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_repair2_gate/census54_xf.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0
+  },
+  {
+   "id": "D8-ARCHICAD-CENSUS-0408",
+   "tests": [
+    "extra::FamCensusFiftyFourGdlRotX"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every accepted line is answered ok and the point images of three probe points after the script equal the independent model's within 1e-9 relative (a 0.1 percent error in any term is far outside)"
+    },
+    {
+     "id": "c2",
+     "text": "every refused line is answered with exactly the model's message (it starts with the command name) and the number of active steps stays as it was"
+    },
+    {
+     "id": "c3",
+     "text": "after every line the number of active steps (Count) equals the model's, and the newest step acts on a point first (both orders of two unlike steps are listed)"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_repair2_gate/census54_xf.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0
+  },
+  {
+   "id": "D8-ARCHICAD-CENSUS-0409",
+   "tests": [
+    "extra::FamCensusFiftyFourGdlRotY"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every accepted line is answered ok and the point images of three probe points after the script equal the independent model's within 1e-9 relative (a 0.1 percent error in any term is far outside)"
+    },
+    {
+     "id": "c2",
+     "text": "every refused line is answered with exactly the model's message (it starts with the command name) and the number of active steps stays as it was"
+    },
+    {
+     "id": "c3",
+     "text": "after every line the number of active steps (Count) equals the model's, and the newest step acts on a point first (both orders of two unlike steps are listed)"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_repair2_gate/census54_xf.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0
+  },
+  {
+   "id": "D8-ARCHICAD-CENSUS-0410",
+   "tests": [
+    "extra::FamCensusFiftyFourGdlRotZ"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every accepted line is answered ok and the point images of three probe points after the script equal the independent model's within 1e-9 relative (a 0.1 percent error in any term is far outside)"
+    },
+    {
+     "id": "c2",
+     "text": "every refused line is answered with exactly the model's message (it starts with the command name) and the number of active steps stays as it was"
+    },
+    {
+     "id": "c3",
+     "text": "after every line the number of active steps (Count) equals the model's, and the newest step acts on a point first (both orders of two unlike steps are listed)"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_repair2_gate/census54_xf.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0
+  },
+  {
+   "id": "D8-ARCHICAD-CENSUS-0411",
+   "tests": [
+    "extra::FamCensusFiftyFourGdlRot2"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every accepted line is answered ok and the point images of three probe points after the script equal the independent model's within 1e-9 relative (a 0.1 percent error in any term is far outside)"
+    },
+    {
+     "id": "c2",
+     "text": "every refused line is answered with exactly the model's message (it starts with the command name) and the number of active steps stays as it was"
+    },
+    {
+     "id": "c3",
+     "text": "after every line the number of active steps (Count) equals the model's, and the newest step acts on a point first (both orders of two unlike steps are listed)"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_repair2_gate/census54_xf.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0
+  },
+  {
+   "id": "D8-ARCHICAD-CENSUS-0412",
+   "tests": [
+    "extra::FamCensusFiftyFourGdlXform"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every accepted line is answered ok and the point images of three probe points after the script equal the independent model's within 1e-9 relative (a 0.1 percent error in any term is far outside)"
+    },
+    {
+     "id": "c2",
+     "text": "every refused line is answered with exactly the model's message (it starts with the command name) and the number of active steps stays as it was"
+    },
+    {
+     "id": "c3",
+     "text": "after every line the number of active steps (Count) equals the model's, and the newest step acts on a point first (both orders of two unlike steps are listed)"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_repair2_gate/census54_xf.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0
+  },
+  {
+   "id": "D8-ARCHICAD-CENSUS-0413",
+   "tests": [
+    "extra::FamCensusFiftyFourGdlNtr"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every accepted line is answered ok and the point images of three probe points after the script equal the independent model's within 1e-9 relative (a 0.1 percent error in any term is far outside)"
+    },
+    {
+     "id": "c2",
+     "text": "every refused line is answered with exactly the model's message (it starts with the command name) and the number of active steps stays as it was"
+    },
+    {
+     "id": "c3",
+     "text": "after every line the number of active steps (Count) equals the model's, and the newest step acts on a point first (both orders of two unlike steps are listed)"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_repair2_gate/census54_xf.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-0532",
+   "tests": [
+    "extra::FamCensusFiftyThreeAcadShpname"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_repair2_gate/census53_acad.json",
+    "parity/qc/w0_p2_repair2_gate/census53_model.json"
+   ],
+   "own_mutants": 5,
+   "own_killed": 5
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-0585",
+   "tests": [
+    "extra::FamCensusFiftyThreeAcadUcsname"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_repair2_gate/census53_acad.json",
+    "parity/qc/w0_p2_repair2_gate/census53_model.json"
+   ],
+   "own_mutants": 5,
+   "own_killed": 5
+  },
+  {
+   "id": "D8-AUTOCAD-LISP-0136",
+   "tests": [
+    "extra::Sq19ScriptLisp0136Command"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the command name, strings, numbers and points of two or three coordinates reach the command line in argument order as one call, nil and the empty string standing for Enter"
+    },
+    {
+     "id": "c2",
+     "text": "numbers read back to their value and a point is written x,y or x,y,z"
+    },
+    {
+     "id": "c3",
+     "text": "the result is nil whatever the command"
+    },
+    {
+     "id": "c4",
+     "text": "a bad argument (fails to evaluate, a list that is not a point, a symbol, a first argument that is not a non-empty string) starts nothing"
+    },
+    {
+     "id": "c5",
+     "text": "a command line that refuses the input is an error naming the command, and with no command line the call is refused"
+    },
+    {
+     "id": "c6",
+     "text": "(command) with no argument is refused when there is no cancel hook in the host"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_repair2_gate/lisp_command.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0
+  },
+  {
+   "id": "D8-AUTOCAD-LISP-0314",
+   "tests": [
+    "extra::Sq19ScriptLisp0314VlCmdf"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "one call to the command line with the pieces in argument order, strings as written"
+    },
+    {
+     "id": "c2",
+     "text": "integers and reals as numbers that read back to the value, a 2D point as x,y and a 3D point as x,y,z"
+    },
+    {
+     "id": "c3",
+     "text": "the empty string and nil stand for Enter (the empty piece)"
+    },
+    {
+     "id": "c4",
+     "text": "the result is T"
+    },
+    {
+     "id": "c5",
+     "text": "an argument that fails to evaluate, a one-number list, a four-number list, a list with a string, a symbol, a first argument that is not a non-empty string and no argument at all start nothing"
+    },
+    {
+     "id": "c6",
+     "text": "a command line that answers no is an error naming the command, and without a command line the call is refused"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_repair2_gate/lisp_command.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0
+  },
+  {
+   "id": "D8-AUTOCAD-LISP-0341",
+   "tests": [
+    "extra::Sq14ScriptLisp0341VlMkdir"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "a new directory is created and T is returned, relative names taken from the drawing directory and absolute names as they are"
+    },
+    {
+     "id": "c2",
+     "text": "the answer is the symbol T, not a number"
+    },
+    {
+     "id": "c3",
+     "text": "a second call for the same name gives nil and leaves the directory and its content alone"
+    },
+    {
+     "id": "c4",
+     "text": "a name already used by a regular file gives nil and the file keeps its bytes"
+    },
+    {
+     "id": "c5",
+     "text": "a directory below a missing folder is not made: nil, and the missing folder stays missing"
+    },
+    {
+     "id": "c6",
+     "text": "only the last name is created, one level per call"
+    },
+    {
+     "id": "c7",
+     "text": "names with spaces and with non-ASCII characters are created under exactly those bytes"
+    },
+    {
+     "id": "c8",
+     "text": "a trailing separator does not matter"
+    },
+    {
+     "id": "c9",
+     "text": "a non-string argument and a wrong argument count are refused"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_repair2_gate/lisp_dirs.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0
+  },
+  {
+   "id": "D8-AUTOCAD-LISP-0519",
+   "tests": [
+    "extra::Sq14ScriptLisp0519FileMkdir"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "T and an existing empty directory for a new name, relative to the drawing directory or absolute"
+    },
+    {
+     "id": "c2",
+     "text": "nil and no change when the name exists as a directory (its content stays) or as a file"
+    },
+    {
+     "id": "c3",
+     "text": "nil when the parent folder is missing, nothing is made"
+    },
+    {
+     "id": "c4",
+     "text": "a name with a space is created as written"
+    },
+    {
+     "id": "c5",
+     "text": "a non-string argument and a wrong argument count are refused"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_repair2_gate/lisp_dirs.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0
+  },
+  {
+   "id": "D8-AUTOCAD-LISP-0522",
+   "tests": [
+    "extra::Sq14ScriptLisp0522FileRmdir"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "an empty directory is removed and T is returned"
+    },
+    {
+     "id": "c2",
+     "text": "a directory that still holds a file or a folder is not removed: nil, content intact"
+    },
+    {
+     "id": "c3",
+     "text": "a missing name gives nil"
+    },
+    {
+     "id": "c4",
+     "text": "a regular file is not removed by rmdir: nil, the file survives"
+    },
+    {
+     "id": "c5",
+     "text": "only the named directory goes, its parent and siblings stay"
+    },
+    {
+     "id": "c6",
+     "text": "relative and absolute names are both read"
+    },
+    {
+     "id": "c7",
+     "text": "a non-string argument and a wrong argument count are refused"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_repair2_gate/lisp_dirs.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0
+  },
+  {
+   "id": "D8-REVIT-CENSUS-2416",
+   "tests": [
+    "extra::FamExchangeSettingsRevit2416"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "a setup is found by name in any letter case, changing an option of one setup leaves the others alone and reading an unknown setup or option fails"
+    },
+    {
+     "id": "c2",
+     "text": "a change to an unknown setup, an unknown option or an invalid value is refused with a message and changes nothing"
+    },
+    {
+     "id": "c3",
+     "text": "each accepted change is one undo step with redo, re-entering the current value is not a step, and a refused change is not a step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_repair2_gate/census40_profile.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0
+  },
+  {
+   "id": "D8-RHINO-CENSUS-0034",
+   "tests": [
+    "extra::FamCensusFortyThreeDistanceDisplayMode"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the entry exists with the declared kind, range or words and default, the default is a valid canonical value and a fresh store holds it"
+    },
+    {
+     "id": "c2",
+     "text": "every accepted input is stored in its canonical text and changes no other entry, at both range edges and just inside them"
+    },
+    {
+     "id": "c3",
+     "text": "every refused input (just outside both edges, wrong shapes, wrong digit counts, other letter case) is refused with a message that starts with the entry name and leaves value, saved text and history unchanged"
+    },
+    {
+     "id": "c4",
+     "text": "the saved text reloads to the same value and the same whole text, a loaded document has no history, and a bad text (no equals sign, unknown entry, invalid value) is refused with its line number and leaves the target unchanged"
+    },
+    {
+     "id": "c5",
+     "text": "undo restores the previous value and then the default, redo returns them, setting the same value adds no history, and a new change clears redo"
+    },
+    {
+     "id": "c6",
+     "text": "a length in inches is written in the three display modes at precisions 0, 2, 4 and 8 (round half away from zero for fractions, carry into feet, sign only when the rounded value is not zero), and an unknown mode or a precision outside 0 to 8 gives no text"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_repair2_gate/census43_settings.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0
+  },
+  {
+   "id": "D8-RHINO-CENSUS-0289",
+   "tests": [
+    "extra::FamCensusEightyEightResultWords"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the four codes 0 to 3 carry the words cancel, success, failure and nothing"
+    },
+    {
+     "id": "c2",
+     "text": "a text is read as a result exactly when it is one of the four lower-case words or one of the digits 0 to 3, and gives that code; every other text is refused"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_repair2_gate/census88_prompt.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0
+  },
+  {
+   "id": "D8-RHINO-CENSUS-0292",
+   "tests": [
+    "extra::FamCensusEightyEightGetPoint"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "x,y and x,y,z entries give the typed coordinates (z = 0 when missing) and relative entries add the last point"
+    },
+    {
+     "id": "c2",
+     "text": "polar entries r<a give r times cosine and sine of the angle in degrees, exactly at multiples of 90 degrees, for negative angles and for angles of 360 or more, including angles of 17 and more digits (reduced by an exact remainder, so the direction is right up to the largest typed angle, with both a representable axis angle and an angle that rounds to a neighbour pinned)"
+    },
+    {
+     "id": "c3",
+     "text": "empty line gives nothing and cancel gives cancel in any letter case; blanks around the entry and its parts are ignored"
+    },
+    {
+     "id": "c4",
+     "text": "malformed entries, wrong coordinate counts, numbers beyond 1e9 and results beyond 1e9 fail with a message that starts with point; both sides of the 1e9 limit are pinned"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_repair2_gate/census88_prompt.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0
+  },
+  {
+   "id": "D8-RHINO-CENSUS-0423",
+   "tests": [
+    "extra::FamCensusFiftySixViewportRotation"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the entry exists with the declared kind, range or words and default, the default is a valid canonical value and a fresh store holds it"
+    },
+    {
+     "id": "c2",
+     "text": "every accepted input is stored in its canonical text and changes no other entry, at both range edges and just inside them"
+    },
+    {
+     "id": "c3",
+     "text": "every refused input (just outside both edges, wrong shapes, wrong digit counts, other letter case) is refused with a message that starts with the entry name and leaves value, saved text and history unchanged"
+    },
+    {
+     "id": "c4",
+     "text": "the saved text reloads to the same value and the same whole text, a loaded document has no history, and a bad text (no equals sign, unknown entry, invalid value) is refused with its line number and leaves the target unchanged"
+    },
+    {
+     "id": "c5",
+     "text": "undo restores the previous value and then the default, redo returns them, setting the same value adds no history, and a new change clears redo"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_repair2_gate/census56_settings.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0
+  },
+  {
+   "id": "D8-RHINO-CENSUS-0452",
+   "tests": [
+    "extra::FamCensusFiftySixLoftRefitTolerance"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the entry exists with the declared kind, range or words and default, the default is a valid canonical value and a fresh store holds it"
+    },
+    {
+     "id": "c2",
+     "text": "every accepted input is stored in its canonical text and changes no other entry, at both range edges and just inside them"
+    },
+    {
+     "id": "c3",
+     "text": "every refused input (just outside both edges, wrong shapes, wrong digit counts, other letter case) is refused with a message that starts with the entry name and leaves value, saved text and history unchanged"
+    },
+    {
+     "id": "c4",
+     "text": "the saved text reloads to the same value and the same whole text, a loaded document has no history, and a bad text (no equals sign, unknown entry, invalid value) is refused with its line number and leaves the target unchanged"
+    },
+    {
+     "id": "c5",
+     "text": "undo restores the previous value and then the default, redo returns them, setting the same value adds no history, and a new change clears redo"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_repair2_gate/census56_settings.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0
+  },
+  {
+   "id": "D8-RHINO-CENSUS-0467",
+   "tests": [
+    "extra::FamCensusFiftySixExtrudeDirection"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the entry exists with the declared kind, range or words and default, the default is a valid canonical value and a fresh store holds it"
+    },
+    {
+     "id": "c2",
+     "text": "every accepted input is stored in its canonical text and changes no other entry, at both range edges and just inside them"
+    },
+    {
+     "id": "c3",
+     "text": "every refused input (just outside both edges, wrong shapes, wrong digit counts, other letter case) is refused with a message that starts with the entry name and leaves value, saved text and history unchanged"
+    },
+    {
+     "id": "c4",
+     "text": "the saved text reloads to the same value and the same whole text, a loaded document has no history, and a bad text (no equals sign, unknown entry, invalid value) is refused with its line number and leaves the target unchanged"
+    },
+    {
+     "id": "c5",
+     "text": "undo restores the previous value and then the default, redo returns them, setting the same value adds no history, and a new change clears redo"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_repair2_gate/census56_settings.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0
+  },
+  {
+   "id": "D8-RHINO-CENSUS-0495",
+   "tests": [
+    "extra::FamCensusFiftySixMaterialMetallic"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the entry exists with the declared kind, range or words and default, the default is a valid canonical value and a fresh store holds it"
+    },
+    {
+     "id": "c2",
+     "text": "every accepted input is stored in its canonical text and changes no other entry, at both range edges and just inside them"
+    },
+    {
+     "id": "c3",
+     "text": "every refused input (just outside both edges, wrong shapes, wrong digit counts, other letter case) is refused with a message that starts with the entry name and leaves value, saved text and history unchanged"
+    },
+    {
+     "id": "c4",
+     "text": "the saved text reloads to the same value and the same whole text, a loaded document has no history, and a bad text (no equals sign, unknown entry, invalid value) is refused with its line number and leaves the target unchanged"
+    },
+    {
+     "id": "c5",
+     "text": "undo restores the previous value and then the default, redo returns them, setting the same value adds no history, and a new change clears redo"
+    },
+    {
+     "id": "c6",
+     "text": "0.04(1-m)+c m for the stored metallic value m and base channels c of the table (metallic 0 and 1 included)"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_repair2_gate/census56_settings.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0
+  },
+  {
+   "id": "D8-RHINO-CENSUS-0496",
+   "tests": [
+    "extra::FamCensusFiftySixMaterialRoughness"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the entry exists with the declared kind, range or words and default, the default is a valid canonical value and a fresh store holds it"
+    },
+    {
+     "id": "c2",
+     "text": "every accepted input is stored in its canonical text and changes no other entry, at both range edges and just inside them"
+    },
+    {
+     "id": "c3",
+     "text": "every refused input (just outside both edges, wrong shapes, wrong digit counts, other letter case) is refused with a message that starts with the entry name and leaves value, saved text and history unchanged"
+    },
+    {
+     "id": "c4",
+     "text": "the saved text reloads to the same value and the same whole text, a loaded document has no history, and a bad text (no equals sign, unknown entry, invalid value) is refused with its line number and leaves the target unchanged"
+    },
+    {
+     "id": "c5",
+     "text": "undo restores the previous value and then the default, redo returns them, setting the same value adds no history, and a new change clears redo"
+    },
+    {
+     "id": "c6",
+     "text": "the square of the stored roughness for the values of the table, both range edges included"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_repair2_gate/census56_settings.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0
+  },
+  {
+   "id": "D8-RHINO-CENSUS-0497",
+   "tests": [
+    "extra::FamCensusFiftySixMaterialOpacity"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the entry exists with the declared kind, range or words and default, the default is a valid canonical value and a fresh store holds it"
+    },
+    {
+     "id": "c2",
+     "text": "every accepted input is stored in its canonical text and changes no other entry, at both range edges and just inside them"
+    },
+    {
+     "id": "c3",
+     "text": "every refused input (just outside both edges, wrong shapes, wrong digit counts, other letter case) is refused with a message that starts with the entry name and leaves value, saved text and history unchanged"
+    },
+    {
+     "id": "c4",
+     "text": "the saved text reloads to the same value and the same whole text, a loaded document has no history, and a bad text (no equals sign, unknown entry, invalid value) is refused with its line number and leaves the target unchanged"
+    },
+    {
+     "id": "c5",
+     "text": "undo restores the previous value and then the default, redo returns them, setting the same value adds no history, and a new change clears redo"
+    },
+    {
+     "id": "c6",
+     "text": "o s + (1-o) b for the stored opacity o and surface and background values of the table, both range edges included"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_repair2_gate/census56_settings.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0
+  },
+  {
+   "id": "D8-RHINO-CENSUS-0498",
+   "tests": [
+    "extra::FamCensusFiftySixMaterialIndexOfRefraction"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the entry exists with the declared kind, range or words and default, the default is a valid canonical value and a fresh store holds it"
+    },
+    {
+     "id": "c2",
+     "text": "every accepted input is stored in its canonical text and changes no other entry, at both range edges and just inside them"
+    },
+    {
+     "id": "c3",
+     "text": "every refused input (just outside both edges, wrong shapes, wrong digit counts, other letter case) is refused with a message that starts with the entry name and leaves value, saved text and history unchanged"
+    },
+    {
+     "id": "c4",
+     "text": "the saved text reloads to the same value and the same whole text, a loaded document has no history, and a bad text (no equals sign, unknown entry, invalid value) is refused with its line number and leaves the target unchanged"
+    },
+    {
+     "id": "c5",
+     "text": "undo restores the previous value and then the default, redo returns them, setting the same value adds no history, and a new change clears redo"
+    },
+    {
+     "id": "c6",
+     "text": "asin(sin a / n) in degrees for the stored index n and incident angles of the table (index 1 and 10 at the range edges)"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_repair2_gate/census56_settings.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0
+  },
+  {
+   "id": "D8-RHINO-CENSUS-0499",
+   "tests": [
+    "extra::FamCensusFiftySixMaterialEmission"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the entry exists with the declared kind, range or words and default, the default is a valid canonical value and a fresh store holds it"
+    },
+    {
+     "id": "c2",
+     "text": "every accepted input is stored in its canonical text and changes no other entry, at both range edges and just inside them"
+    },
+    {
+     "id": "c3",
+     "text": "every refused input (just outside both edges, wrong shapes, wrong digit counts, other letter case) is refused with a message that starts with the entry name and leaves value, saved text and history unchanged"
+    },
+    {
+     "id": "c4",
+     "text": "the saved text reloads to the same value and the same whole text, a loaded document has no history, and a bad text (no equals sign, unknown entry, invalid value) is refused with its line number and leaves the target unchanged"
+    },
+    {
+     "id": "c5",
+     "text": "undo restores the previous value and then the default, redo returns them, setting the same value adds no history, and a new change clears redo"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_repair2_gate/census56_settings.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0
+  },
+  {
+   "id": "D8-RHINO-CENSUS-0500",
+   "tests": [
+    "extra::FamCensusFiftySixMaterialBumpDepth"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the entry exists with the declared kind, range or words and default, the default is a valid canonical value and a fresh store holds it"
+    },
+    {
+     "id": "c2",
+     "text": "every accepted input is stored in its canonical text and changes no other entry, at both range edges and just inside them"
+    },
+    {
+     "id": "c3",
+     "text": "every refused input (just outside both edges, wrong shapes, wrong digit counts, other letter case) is refused with a message that starts with the entry name and leaves value, saved text and history unchanged"
+    },
+    {
+     "id": "c4",
+     "text": "the saved text reloads to the same value and the same whole text, a loaded document has no history, and a bad text (no equals sign, unknown entry, invalid value) is refused with its line number and leaves the target unchanged"
+    },
+    {
+     "id": "c5",
+     "text": "undo restores the previous value and then the default, redo returns them, setting the same value adds no history, and a new change clears redo"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_repair2_gate/census56_settings.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0
+  },
+  {
+   "id": "D8-RHINO-CENSUS-0512",
+   "tests": [
+    "extra::FamCensusThirtyNineProceduralNoise"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the value of fixed cells (0 0 0, 1 0 0, 0 1 0, 0 0 1, 5 -7 12, a large cell 123456789) with seeds 0, 1 and 4000000000, equal to the hash chain"
+    },
+    {
+     "id": "c2",
+     "text": "negative cell numbers are taken modulo 2^32: cell -1 gives the same value as cell 4294967295, and cell 2^32 + 3 the value of cell 3"
+    },
+    {
+     "id": "c3",
+     "text": "the texture is constant over a cell and changes between cells: points inside cell 2 1 0 at scale 4, the cell border and the cell next to it"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_repair2_gate/census39_tex.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0
+  },
+  {
+   "id": "D8-RHINO-CENSUS-0517",
+   "tests": [
+    "extra::FamCensusThirtyNineProceduralSimpleBitmap"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the centres of the six texels of a 3 by 2 bitmap, and the lower edges of texels (u = 1/3 starts column 1, v = 1/2 starts row 1)"
+    },
+    {
+     "id": "c2",
+     "text": "limit mode takes the first texel below 0 and the last above 1, wrap mode repeats with period 1 also for negative coordinates and takes u = 1 as column 0"
+    },
+    {
+     "id": "c3",
+     "text": "an empty bitmap, one with five texels instead of six, and ones with a width or a height of 0 read black"
+    },
+    {
+     "id": "c4",
+     "text": "a bitmap of one texel is valid and is read everywhere, wrapped or limited"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_repair2_gate/census39_tex.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0
+  },
+  {
+   "id": "D8-RHINO-CENSUS-0550",
+   "tests": [
+    "extra::FamCensusFortyThreeDistanceDecimal"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the entry is declared with these words and default and the word is accepted from a different start word and stored as given"
+    },
+    {
+     "id": "c2",
+     "text": "the saved text holds the line key=word and reloading it gives the word and the same whole text"
+    },
+    {
+     "id": "c3",
+     "text": "undo restores the start word, redo returns the word, and then nothing is left to redo"
+    },
+    {
+     "id": "c4",
+     "text": "near misses of the word are refused with a message that starts with the entry name and change neither the value nor the history"
+    },
+    {
+     "id": "c5",
+     "text": "a length in inches is written in the three display modes at precisions 0, 2, 4 and 8 (round half away from zero for fractions, carry into feet, sign only when the rounded value is not zero), and an unknown mode or a precision outside 0 to 8 gives no text (only the cases of this mode)"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_repair2_gate/census43_settings.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0
+  }
+ ]
+}

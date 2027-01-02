@@ -190,6 +190,12 @@ void CheckOutputBeforeCommand(Interp& in, CmdHost& h, const char* row, const cha
 // four-number list, a list with a string, a symbol, a first argument that is not a non-empty string, and no argument at all start nothing (the command line is not
 // called); a command line that answers no is an error; without a command line the call is refused.
 // Oracle (the statement and the sketch): (vl-cmdf "._line" '(0 0) '(10 5) "") gives the pieces ._line, 0,0, 10,5 and the empty string; a number piece converts back with strtod.
+// clause: D8-AUTOCAD-LISP-0314 c1
+// clause: D8-AUTOCAD-LISP-0314 c2
+// clause: D8-AUTOCAD-LISP-0314 c3
+// clause: D8-AUTOCAD-LISP-0314 c4
+// clause: D8-AUTOCAD-LISP-0314 c5
+// clause: D8-AUTOCAD-LISP-0314 c6
 D8_EXTRA_TEST(Sq19ScriptLisp0314VlCmdf) {
   Interp in;
   const char* row = "LISP-0314 vl-cmdf";
@@ -267,6 +273,12 @@ D8_EXTRA_TEST(Sq19ScriptLisp0314VlCmdf) {
 // the input is an error."
 // Clauses: as for vl-cmdf but the result is nil whatever the command; (command) with no argument is refused (the cancel of the active command is the split row).
 // Oracle (the row sketch): (command "_.circle" "5,4" "_d" 2.75) gives the pieces _.circle, 5,4, _d, 2.75; a point list gives "x,y".
+// clause: D8-AUTOCAD-LISP-0136 c1
+// clause: D8-AUTOCAD-LISP-0136 c2
+// clause: D8-AUTOCAD-LISP-0136 c3
+// clause: D8-AUTOCAD-LISP-0136 c4
+// clause: D8-AUTOCAD-LISP-0136 c5
+// clause: D8-AUTOCAD-LISP-0136 c6
 D8_EXTRA_TEST(Sq19ScriptLisp0136Command) {
   Interp in;
   const char* row = "LISP-0136 command";
