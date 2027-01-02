@@ -52,6 +52,20 @@ inline const KeyCase* FindKey(const std::vector<KeyCase>& keys, const char* key)
   return nullptr;
 }
 
+// The interval test on its own, written out from the definition of an interval with ends 0 and 1: an end that is excluded does not belong, an end that is included does.
+inline void CheckRangeHelper(const char* row, const char* key) {
+  k::Spec sp{"synthetic", k::Kind::Real, 0, 1, false, false, "", "0"};
+  const double vals[7] = {-1e-9, 0.0, 1e-9, 0.5, 1 - 1e-9, 1.0, 1 + 1e-9};
+  for (int lx = 0; lx < 2; ++lx) {
+    for (int hx = 0; hx < 2; ++hx) {
+      sp.lo_excl = lx != 0;
+      sp.hi_excl = hx != 0;
+      const bool want[7] = {false, lx == 0, true, true, true, hx == 0, false};
+      for (int i = 0; i < 7; ++i) Ck(k::detail::InRange(vals[i], sp) == want[i], row, key, "interval membership of " + Num(vals[i]) + " with excluded ends " + std::to_string(lx) + std::to_string(hx));
+    }
+  }
+}
+
 // c1: the entry exists with the declared kind, range, words and default, the default is itself a valid canonical value, a fresh store holds it.
 inline void CheckSpec(const char* row, const std::vector<KeyCase>& keys, std::size_t table_size, const char* key) {
   const KeyCase* kc = FindKey(keys, key);
@@ -75,6 +89,8 @@ inline void CheckSpec(const char* row, const std::vector<KeyCase>& keys, std::si
   Ck(std::string(sp.def) == kc->def, row, key, std::string("default ") + sp.def + " want " + kc->def);
   k::Settings fresh;
   Ck(fresh.Get(key) == kc->def, row, key, "a fresh store holds the default");
+  for (std::size_t i = 0; i < k::kSpecCount; ++i) Ck(fresh.Get(k::kSpecs[i].key) == k::kSpecs[i].def, row, k::kSpecs[i].key, "a fresh store holds the default of every entry");
+  if (sp.kind == k::Kind::Real) CheckRangeHelper(row, key);
   std::string canon, msg;
   Ck(k::Validate(sp, kc->def, canon, msg) && canon == kc->def, row, key, "the default is a valid canonical value");
   Ck(fresh.UndoDepth() == 0 && fresh.RedoDepth() == 0, row, key, "a fresh store has no history");
@@ -139,6 +155,16 @@ inline void CheckReject(const char* row, const std::vector<KeyCase>& keys, const
     Ck(s.Save() == saved, row, bad, "the saved text is unchanged");
     Ck(s.UndoDepth() == depth, row, bad, "no history entry was added");
   }
+  if (kc->kind == static_cast<int>(k::Kind::Real) || kc->kind == static_cast<int>(k::Kind::Point3)) {
+    // numbers made only of the characters of a decimal number that are still no decimal numbers: the reader takes only part of them, or reads infinity
+    const std::string pre = kc->kind == static_cast<int>(k::Kind::Point3) ? "0,0," : "";
+    for (const char* bad : {"1.2.3", "--1", "+-1", "1e", "1e+", "1ee1", "1e999", "-1e999"}) {
+      k::Settings s;
+      const std::string saved = s.Save();
+      const k::Result r = s.Set(key, pre + bad);
+      Ck(!r.ok && Starts(r.message, std::string(key) + ": ") && s.Save() == saved, row, bad, "a malformed or infinite number is refused");
+    }
+  }
 }
 
 inline void CheckRoundTrip(const char* row, const std::vector<KeyCase>& keys, const char* key) {
@@ -149,6 +175,10 @@ inline void CheckRoundTrip(const char* row, const std::vector<KeyCase>& keys, co
     k::Settings a;
     a.Set(key, sm.in);
     const std::string text = a.Save();
+    std::size_t newlines = 0;
+    for (char ch : text) newlines += ch == '\n' ? 1 : 0;
+    Ck(newlines == k::kSpecCount, row, sm.in, "one saved line per entry of the table");
+    for (std::size_t i = 0; i < k::kSpecCount; ++i) Ck(text.find(std::string(k::kSpecs[i].key) + "=") != std::string::npos, row, k::kSpecs[i].key, "the saved text names every entry");
     k::Settings b;
     b.Set(key, kc->valid[0].in);
     b.Set(key, kc->valid[1].in);

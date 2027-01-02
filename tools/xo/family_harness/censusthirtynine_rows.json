@@ -67,10 +67,14 @@
    {
     "id": "c3",
     "text": "the texture is constant over a cell and changes between cells: points inside cell 2 1 0 at scale 4, the cell border and the cell next to it"
+   },
+   {
+    "id": "c4",
+    "text": "the cell number of a point (floor of the point times the scale) is exact below the limit, saturates at plus and minus 2^62 on both sides of the limit and is 0 when the point or the product is not finite"
    }
   ],
-  "cases": 27,
-  "corpus": "tables of 27 cases in tools/xo/family_harness/gen_censusthirtynine.py (independent Python oracle), grouped into 3 clauses",
+  "cases": 44,
+  "corpus": "tables of 44 cases in tools/xo/family_harness/gen_censusthirtynine.py (independent Python oracle), grouped into 4 clauses",
   "tolerance": {
    "class": "ABS",
    "threshold": "ABS per case as listed in the table (1e-10 for closed forms, 1e-12 for noise sums, 1e-14 for hashed values; exact for flags, texels and refusals)"
@@ -444,15 +448,15 @@
    },
    {
     "id": "c3",
-    "text": "an empty bitmap, one with five texels instead of six, and ones with a width or a height of 0 read black"
+    "text": "an empty bitmap, ones with five or with seven texels instead of six, and ones with a width or a height of 0 read black"
    },
    {
     "id": "c4",
     "text": "a bitmap of one texel is valid and is read everywhere, wrapped or limited"
    }
   ],
-  "cases": 32,
-  "corpus": "tables of 32 cases in tools/xo/family_harness/gen_censusthirtynine.py (independent Python oracle), grouped into 4 clauses",
+  "cases": 34,
+  "corpus": "tables of 34 cases in tools/xo/family_harness/gen_censusthirtynine.py (independent Python oracle), grouped into 4 clauses",
   "tolerance": {
    "class": "ABS",
    "threshold": "ABS per case as listed in the table (1e-10 for closed forms, 1e-12 for noise sums, 1e-14 for hashed values; exact for flags, texels and refusals)"

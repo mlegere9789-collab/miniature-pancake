@@ -110,6 +110,10 @@ def cof(v, sc):
     return clampcell(math.floor(c)) if math.isfinite(c) else 0
 
 
+def o_cellof(i):
+    return [float(cof(i[0], i[1]))]
+
+
 def o_noisetex(i):
     x, y, z, sc, seed = i
     return [cell(cof(x, sc), cof(y, sc), cof(z, sc), int(seed))]
@@ -298,7 +302,7 @@ def o_mapper(i):
     return [(2 * w * cy * t + (1 - 2 * w * cy) * t * t) / D]
 
 
-ORACLE = {"add": o_add, "expose": o_expose, "cell": o_cell, "noisetex": o_noisetex, "granite": o_granite, "fbm": o_fbm, "turb": o_turb, "pmarble": o_pmarble, "waves": o_waves,
+ORACLE = {"add": o_add, "expose": o_expose, "cell": o_cell, "cellof": o_cellof, "noisetex": o_noisetex, "granite": o_granite, "fbm": o_fbm, "turb": o_turb, "pmarble": o_pmarble, "waves": o_waves,
           "warp": o_warp, "wood": o_wood, "grad": o_grad, "grid": o_grid, "mask": o_mask, "perturb": o_perturb, "project": o_project, "resample": o_resample, "bitmap": o_bitmap,
           "mapper": o_mapper}
 
@@ -375,7 +379,12 @@ row("D8-RHINO-CENSUS-0512", "ProceduralNoise", "CellNoise, NoiseTexture",
          mk("noisetex", "next cell in y", [0.5, 0.5, 0.0, 4, 3], 1e-14), mk("noisetex", "next cell in z", [0.5, 0.25, 0.25, 4, 3], 1e-14), mk("noisetex", "negative point", [-0.1, -0.6, -0.3, 2, 3], 1e-14),
          mk("noisetex", "scale 1", [2.5, 1.5, 0.5, 1, 9], 1e-14), mk("noisetex", "not finite point reads cell 0", [float("nan"), 0.5, 0.5, 1, 9], 1e-14),
          mk("noisetex", "huge point saturates", [1e30, -1e30, 1e19, 1, 9], 1e-14), mk("noisetex", "huge scale saturates", [3.0, -3.0, 0.5, 1e300, 9], 1e-14), mk("noisetex", "just below the limit", [4611686018427387392.0, -4611686018427387392.0, 0.0, 1, 9], 1e-14),
-         mk("noisetex", "between 2^62 and 2^63", [6e18, -6e18, 5e18, 1, 9], 1e-14), mk("noisetex", "at the limit", [4611686018427387904.0, -4611686018427387904.0, 0.0, 1, 9], 1e-14), mk("noisetex", "product overflows to infinity", [1e300, 1e300, 1e300, 1e300, 9], 1e-14)])])
+         mk("noisetex", "between 2^62 and 2^63", [6e18, -6e18, 5e18, 1, 9], 1e-14), mk("noisetex", "at the limit", [4611686018427387904.0, -4611686018427387904.0, 0.0, 1, 9], 1e-14), mk("noisetex", "product overflows to infinity", [1e300, 1e300, 1e300, 1e300, 9], 1e-14)]),
+     cl("c4", "the cell number of a point (floor of the point times the scale) is exact below the limit, saturates at plus and minus 2^62 on both sides of the limit and is 0 when the point or the product is not finite", "cellof",
+        [mk("cellof", "ordinary %s" % t, [v, sc], 0.0) for t, v, sc in (("up", 3.7, 2.0), ("down", -3.7, 2.0), ("zero", 0.5, 1.0), ("minus zero side", -0.5, 1.0))] +
+        [mk("cellof", "limit case %s" % t, [v, 1.0], 0.0) for t, v in (("huge", 1e30), ("huge negative", -1e30), ("exactly 2^62", 4611686018427387904.0), ("exactly minus 2^62", -4611686018427387904.0),
+                                                                         ("just below", 4611686018427387392.0), ("just above minus", -4611686018427387392.0), ("between 2^62 and 2^63", 6e18), ("negative between", -6e18))] +
+        [mk("cellof", "not finite %s" % t, [v, sc], 0.0) for t, v, sc in (("nan", float("nan"), 1.0), ("infinity", float("inf"), 1.0), ("minus infinity", -float("inf"), 1.0), ("product overflows", 1e300, 1e300), ("zero times infinity", 0.0, float("inf")))])])
 row("D8-RHINO-CENSUS-0506", "ProceduralGranite", "GraniteColour",
     "Granite procedural texture (kernel GraniteColour): speckles by cell noise: a point takes the speck colour where the noise of its cell floor(scale p) is below the density and the base colour elsewhere, so a density of 0 gives no speck and a density of 1 every cell.",
     "the texture editor panel, speck size distribution, colour variation inside a speck, the resemblance to real granite and the reference application's pattern",
@@ -522,7 +531,7 @@ row("D8-RHINO-CENSUS-0517", "ProceduralSimpleBitmap", "SampleBitmap",
         [mk("bitmap", "limit below", [-0.7, -0.2, 0, 0], 0), mk("bitmap", "limit above", [1.7, 4.2, 0, 0], 0), mk("bitmap", "limit at one", [1.0, 1.0, 0, 0], 0), mk("bitmap", "wrap at one", [1.0, 1.0, 1, 0], 0),
          mk("bitmap", "wrap period", [1.5, 1.75, 1, 0], 0), mk("bitmap", "wrap negative", [-0.1, -0.25, 1, 0], 0), mk("bitmap", "wrap far negative", [-3.5, -2.25, 1, 0], 0), mk("bitmap", "not finite reads index 0", [float("nan"), float("nan"), 1, 0], 0),
          mk("bitmap", "huge wrapped saturates", [1e30, -1e30, 1, 0], 0), mk("bitmap", "huge wrapped other sign", [-1e30, 1e19, 1, 0], 0), mk("bitmap", "between 2^62 and 2^63 wrapped", [2e18, -2.5e18, 1, 0], 0), mk("bitmap", "huge limited", [1e30, -1e30, 0, 0], 0), mk("bitmap", "huge limited other sign", [-1e30, 1e30, 0, 0], 0)]),
-     cl("c3", "an empty bitmap, one with five texels instead of six, and ones with a width or a height of 0 read black", "bitmap", [mk("bitmap", "empty", [0.5, 0.5, 0, 1], 0), mk("bitmap", "texel count mismatch", [0.5, 0.5, 0, 2], 0), mk("bitmap", "texel count mismatch wrapped", [0.1, 0.1, 1, 2], 0),
+     cl("c3", "an empty bitmap, ones with five or with seven texels instead of six, and ones with a width or a height of 0 read black", "bitmap", [mk("bitmap", "empty", [0.5, 0.5, 0, 1], 0), mk("bitmap", "texel count mismatch", [0.5, 0.5, 0, 2], 0), mk("bitmap", "texel count mismatch wrapped", [0.1, 0.1, 1, 2], 0), mk("bitmap", "too many texels", [0.1, 0.1, 0, 6], 0), mk("bitmap", "too many texels wrapped", [0.9, 0.9, 1, 6], 0),
                                     mk("bitmap", "width 0", [0.5, 0.5, 0, 3], 0), mk("bitmap", "width 0 wrapped", [0.5, 0.5, 1, 3], 0), mk("bitmap", "height 0", [0.5, 0.5, 0, 4], 0), mk("bitmap", "height 0 wrapped", [0.5, 0.5, 1, 4], 0)]),
      cl("c4", "a bitmap of one texel is valid and is read everywhere, wrapped or limited", "bitmap", [mk("bitmap", "one texel limited", [0.7, 0.2, 0, 5], 0), mk("bitmap", "one texel wrapped far", [-4.3, 9.9, 1, 5], 0)])])
 

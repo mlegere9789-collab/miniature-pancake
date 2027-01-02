@@ -325,7 +325,55 @@ GDL = [
      [["ntr"], [""], ["   "], ["addx 1", ""], ["addx 1", "ntr"], ["addx 1", "rotz 5", "mul2 2 2", "ntr"], ["addx 1", "mulx 0", "ntr"], ["addx 1", "addx abc", "ntr"], ["ntr 1"], ["addx 1", "addy 1", "addz 1", "del 2", "ntr"], ["addx 1", "del 1", "ntr"], ["del 1"], ["addx 1", "del 0"],
       ["addx 1", "del 2"], ["addx 1", "del 1.5"], ["addx 1", "del"], ["addx 1", "del 1 1"], ["addx 1", "del x"], ["addx 1", "del 1", "del 1"], ["addx 1", "addy 2", "del 1", "addz 3", "ntr"]] + [["addx 1"] * 64 + ["ntr"], ["addx 1"] * 65 + ["ntr"], ["addx 1"] * 64 + ["del 1", "addy 1", "ntr"]]),
 ]
+# One pair of unlike steps per command that does not commute with its partner, listed in both orders, so that swapping the two operands of the
+# composition changes the answer (checked here with the independent oracle, not assumed).
+PAIR_OWN = {"addx": "addx 2", "addy": "addy 3", "addz": "addz 4", "add2": "add2 1 2", "mulx": "mulx 2", "muly": "muly 3", "mulz": "mulz 2", "mul2": "mul2 2 3",
+            "rotx": "rotx 30", "roty": "roty 45", "rotz": "rotz 60", "rot2": "rot2 30", "xform": "xform 1 1 0 0 0 1 0 0 0 0 1 0"}
+PAIR_PARTNER = {"addx": "rotz 90", "addy": "rotz 90", "addz": "rotx 90", "add2": "rotz 90", "mulx": "rotz 90", "muly": "rotz 90", "mulz": "rotx 90", "mul2": "rot2 90",
+                "rotx": "roty 45", "roty": "rotz 60", "rotz": "rotx 30", "rot2": "mulx 2", "xform": "addy 1"}
+
+
+# The accepted line of every command that shares one branch of the interpreter with this command, so that the branch's own word test is pinned too.
+_ADD, _MUL, _ROT = ["addx 2", "addy 3", "addz 4"], ["mulx 2", "muly 3", "mulz 2"], ["rotx 30", "roty 45", "rotz 60", "rot2 30"]
+SIBLINGS = {"addx": _ADD, "addy": _ADD, "addz": _ADD, "mulx": _MUL, "muly": _MUL, "mulz": _MUL, "rotx": _ROT, "roty": _ROT, "rotz": _ROT, "rot2": _ROT}
+
+
+def unlike_pairs(cmd):
+    if cmd == "ntr":
+        return [p + ["ntr"] for p in unlike_pairs("addx")]
+    if cmd not in PAIR_OWN:
+        return []
+    a, b = PAIR_OWN[cmd], PAIR_PARTNER[cmd]
+    s1, s2 = O.Stack(), O.Stack()
+    for ln in (a, b):
+        assert s1.run(ln)[0]
+    for ln in (b, a):
+        assert s2.run(ln)[0]
+    assert max(abs(s1.mats[-1][i][j] - s2.mats[-1][i][j]) for i in range(4) for j in range(4)) > 0.1, (a, b)
+    return [[a, b], [b, a]]
+
+
+# Words of the number grammar every command shares: accepted words use every character of the grammar (digits 0 and 9 included, both exponent letters, both signs,
+# the point), refused words are ones that the C library's number reader alone would take (hexadecimal, infinities, not a number), ones it reads only in part, and
+# the neighbours of the accepted character ranges. A third, general composition: two steps of full 3 by 4 matrices after the command's own step, so that every
+# term of the composition of matrices (each row, column and the translation part) reaches the result.
+NARGS = {"addx": 1, "addy": 1, "addz": 1, "add2": 2, "mulx": 1, "muly": 1, "mulz": 1, "mul2": 2, "rotx": 1, "roty": 1, "rotz": 1, "rot2": 1, "xform": 12}
+GOOD_WORDS = ["1E+02", "-9.5e-0", "+0.9", "90"]
+BAD_WORDS = ["0x10", "0x1p3", "nan", "inf", "-infinity", "1e999", "-1e999", "1e", "e", "--1", "+-1", "1.2.3", "1/2", "1:2", "1d5", "1f", "12ab", "1e+"]
+G1, G2 = "xform 1 2 3 4 5 6 7 8 9 10 11 12", "xform 2 -1 0.5 3 1 4 -2 5 0.5 1 3 -4"
+
+
+def number_battery(cmd):
+    c = "addx" if cmd == "ntr" else cmd
+    n = NARGS[c]
+    out = [[c + " " + " ".join([w] * n)] for w in GOOD_WORDS]
+    out += [[c + " " + " ".join([w] + ["1"] * (n - 1))] for w in BAD_WORDS]
+    out.append([PAIR_OWN[c], G1, G2])
+    return out
+
+
 for rid, test, cmd, desc, eff, cs in GDL:
+    cs = cs + unlike_pairs(cmd) + [[x] for x in SIBLINGS.get(cmd, [])] + number_battery(cmd)
     row(rid, test, cmd, desc, eff + "; each push multiplies the active transformation on the right by the new step (the newest step acts on a point first); the script is refused with a message starting with the command name for a wrong number of words, a word that is not a finite decimal number (an exponent such as 1e2 is allowed)" + (", or a zero factor" if cmd in ("mulx", "muly", "mulz", "mul2") else ""),
         "the reference language's own script semantics, matrix storage order, angle conventions and what a transformation does to library part shapes", cs, kind="gdl")
 

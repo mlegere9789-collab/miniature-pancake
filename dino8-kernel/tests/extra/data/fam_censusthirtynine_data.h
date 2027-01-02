@@ -73,6 +73,26 @@ inline const std::vector<Case> k_rhino0512_c3 = {
     {"product overflows to infinity", {1e+300, 1e+300, 1e+300, 1e+300, 9.0}, {0.24801649525761604}, 1e-14},
 };
 
+inline const std::vector<Case> k_rhino0512_c4 = {
+    {"ordinary up", {3.7, 2.0}, {7.0}, 0.0},
+    {"ordinary down", {-3.7, 2.0}, {-8.0}, 0.0},
+    {"ordinary zero", {0.5, 1.0}, {0.0}, 0.0},
+    {"ordinary minus zero side", {-0.5, 1.0}, {-1.0}, 0.0},
+    {"limit case huge", {1e+30, 1.0}, {4.611686018427388e+18}, 0.0},
+    {"limit case huge negative", {-1e+30, 1.0}, {-4.611686018427388e+18}, 0.0},
+    {"limit case exactly 2^62", {4.611686018427388e+18, 1.0}, {4.611686018427388e+18}, 0.0},
+    {"limit case exactly minus 2^62", {-4.611686018427388e+18, 1.0}, {-4.611686018427388e+18}, 0.0},
+    {"limit case just below", {4.6116860184273874e+18, 1.0}, {4.6116860184273874e+18}, 0.0},
+    {"limit case just above minus", {-4.6116860184273874e+18, 1.0}, {-4.6116860184273874e+18}, 0.0},
+    {"limit case between 2^62 and 2^63", {6e+18, 1.0}, {4.611686018427388e+18}, 0.0},
+    {"limit case negative between", {-6e+18, 1.0}, {-4.611686018427388e+18}, 0.0},
+    {"not finite nan", {NAN, 1.0}, {0.0}, 0.0},
+    {"not finite infinity", {INFINITY, 1.0}, {0.0}, 0.0},
+    {"not finite minus infinity", {-INFINITY, 1.0}, {0.0}, 0.0},
+    {"not finite product overflows", {1e+300, 1e+300}, {0.0}, 0.0},
+    {"not finite zero times infinity", {0.0, INFINITY}, {0.0}, 0.0},
+};
+
 inline const std::vector<Case> k_rhino0506_c1 = {
     {"point 0", {-3.6743, 3.6645, -0.3643, 3.0, 0.5, 11.0}, {0.9, 0.8, 0.7}, 1e-14},
     {"point 1", {-2.4135, 3.2023, -3.4569, 3.0, 0.5, 11.0}, {0.9, 0.8, 0.7}, 1e-14},
@@ -492,6 +512,8 @@ inline const std::vector<Case> k_rhino0517_c3 = {
     {"empty", {0.5, 0.5, 0.0, 1.0}, {0.0, 0.0, 0.0}, 0.0},
     {"texel count mismatch", {0.5, 0.5, 0.0, 2.0}, {0.0, 0.0, 0.0}, 0.0},
     {"texel count mismatch wrapped", {0.1, 0.1, 1.0, 2.0}, {0.0, 0.0, 0.0}, 0.0},
+    {"too many texels", {0.1, 0.1, 0.0, 6.0}, {0.0, 0.0, 0.0}, 0.0},
+    {"too many texels wrapped", {0.9, 0.9, 1.0, 6.0}, {0.0, 0.0, 0.0}, 0.0},
     {"width 0", {0.5, 0.5, 0.0, 3.0}, {0.0, 0.0, 0.0}, 0.0},
     {"width 0 wrapped", {0.5, 0.5, 1.0, 3.0}, {0.0, 0.0, 0.0}, 0.0},
     {"height 0", {0.5, 0.5, 0.0, 4.0}, {0.0, 0.0, 0.0}, 0.0},

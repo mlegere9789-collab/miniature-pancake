@@ -505,7 +505,7 @@ EFFECT_TEXT = {
     "tol": ("the absolute tolerance is the setting times the object size",
             "for relative tolerances and object sizes of the table the absolute tolerance is the stored relative value times the size"),
     "dist": ("a length in inches is written by the display mode and precision settings: decimal with that many places, fractional to the nearest 1/2^precision inch with the fraction reduced, or feet and inches",
-             "a length in inches is written in the three display modes at precisions 0, 2, 4 and 8 (round half away from zero for fractions, carry into feet, sign only when the rounded value is not zero), and an unknown mode or a precision outside 0 to 8 gives no text"),
+             "a length in inches is written in the three display modes at precisions 0, 2, 4 and 8; decimal mode follows the C library's printf rule for that many places (the exact binary value rounded to nearest, so a small negative length gives -0 or -0.00, and no exact tie is pinned there); the fractional and feet-inches modes round half away from zero to the nearest 1/2^precision inch (exact ties pinned), carry into feet and write a minus sign only when the rounded value is not zero; an unknown mode and the precisions 9 and -1 give no text while 0 and 8 give text"),
     "north": ("the north direction vector is (sin a, cos a) for the angle a in degrees",
               "the compass direction vector (sin a, cos a) of the stored angle for the angles of the table"),
     "grid": ("a span of c major cells has c times d plus 1 grid lines for d minor lines per major cell, and the lines whose index is a multiple of d are the major lines",
@@ -574,7 +574,12 @@ def build():
                    ("c4", "near misses of the word are refused with a message that starts with the entry name and change neither the value nor the history")]
         if effect:
             stmt += "; closed form: %s" % EFFECT_TEXT[effect][0]
-            clauses.append(("c5", EFFECT_TEXT[effect][1] + " (only the cases of this mode)"))
+            if effect == "dist" and word == "decimal":
+                clauses.append(("c5", "a length in inches is written in decimal mode at precisions 0, 2, 4 and 8 by the C library's printf rule for that many places (the exact binary value rounded to nearest, so a small negative length gives -0 or -0.00, and no exact tie is pinned); an unknown mode and the precisions 9 and -1 give no text while 0 and 8 give text, and the other two declared modes give some text (only the cases of this mode)"))
+            elif effect == "dist":
+                clauses.append(("c5", "a length in inches is written in the three display modes at precisions 0, 2, 4 and 8 (round half away from zero for fractions, carry into feet, sign only when the rounded value is not zero), and an unknown mode or a precision outside 0 to 8 gives no text (only the cases of this mode)"))
+            else:
+                clauses.append(("c5", EFFECT_TEXT[effect][1] + " (only the cases of this mode)"))
         stmt += "."
         rest = ("whether the reference application offers, names and draws this choice the same way (%s); its effect in the running application, its dialog and its command-line form" % what)
         rows.append(dict(id=full, tname=tname, kind="value", keys=[key], word=word, effects=[effect] if effect else [], name=name, what=what,

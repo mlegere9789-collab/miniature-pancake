@@ -75,6 +75,7 @@ inline void CheckSpec(const char* row, const std::vector<KeyCase>& keys, std::si
   Ck(std::string(sp.def) == kc->def, row, key, std::string("default ") + sp.def + " want " + kc->def);
   k::Settings fresh;
   Ck(fresh.Get(key) == kc->def, row, key, "a fresh store holds the default");
+  for (std::size_t i = 0; i < k::kSpecCount; ++i) Ck(fresh.Get(k::kSpecs[i].key) == k::kSpecs[i].def, row, k::kSpecs[i].key, "a fresh store holds the default of every entry");
   std::string canon, msg;
   Ck(k::Validate(sp, kc->def, canon, msg) && canon == kc->def, row, key, "the default is a valid canonical value");
   Ck(fresh.UndoDepth() == 0 && fresh.RedoDepth() == 0, row, key, "a fresh store has no history");
@@ -139,6 +140,15 @@ inline void CheckReject(const char* row, const std::vector<KeyCase>& keys, const
     Ck(s.Save() == saved, row, bad, "the saved text is unchanged");
     Ck(s.UndoDepth() == depth, row, bad, "no history entry was added");
   }
+  if (kc->kind == static_cast<int>(k::Kind::Int)) {
+    // two characters just outside the digits whose place values add up to a number inside the usual ranges (0 and 1) are no whole numbers
+    for (const char* bad : {"/:", "/;"}) {
+      k::Settings s;
+      const std::string saved = s.Save();
+      const k::Result r = s.Set(key, bad);
+      Ck(!r.ok && Starts(r.message, std::string(key) + ": ") && s.Save() == saved, row, bad, "characters beside the digits are refused");
+    }
+  }
 }
 
 inline void CheckRoundTrip(const char* row, const std::vector<KeyCase>& keys, const char* key) {
@@ -149,6 +159,10 @@ inline void CheckRoundTrip(const char* row, const std::vector<KeyCase>& keys, co
     k::Settings a;
     a.Set(key, sm.in);
     const std::string text = a.Save();
+    std::size_t newlines = 0;
+    for (char ch : text) newlines += ch == '\n' ? 1 : 0;
+    Ck(newlines == k::kSpecCount, row, sm.in, "one saved line per entry of the table");
+    for (std::size_t i = 0; i < k::kSpecCount; ++i) Ck(text.find(std::string(k::kSpecs[i].key) + "=") != std::string::npos, row, k::kSpecs[i].key, "the saved text names every entry");
     k::Settings b;
     b.Set(key, kc->valid[0].in);
     b.Set(key, kc->valid[1].in);
@@ -225,6 +239,12 @@ inline void CheckValueAccept(const char* row, const std::vector<KeyCase>& keys, 
   Ck(r.ok && r.message.empty(), row, value, "the word is accepted");
   Ck(s.Get(key) == value, row, value, "stored as given: " + s.Get(key));
   Ck(s.Get(key) != vc->start, row, value, "it differs from the start word");
+  for (std::size_t i = 0; i < k::kSpecCount; ++i) {
+    if (std::string(k::kSpecs[i].key) != key) Ck(s.Get(k::kSpecs[i].key) == k::kSpecs[i].def, row, k::kSpecs[i].key, "an entry other than the word's keeps its default");
+  }
+  const k::Result unknown = s.Set("no.such.setting", value);
+  Ck(!unknown.ok && Starts(unknown.message, "unknown setting"), row, value, "an unknown entry is refused: " + unknown.message);
+  Ck(s.Get("no.such.setting").empty() && s.Get(key) == value, row, value, "an unknown entry holds no text and the word stays");
 }
 
 inline void CheckValueSave(const char* row, const std::vector<ValueCase>& values, const char* key, const char* value) {
@@ -243,6 +263,28 @@ inline void CheckValueSave(const char* row, const std::vector<ValueCase>& values
   t.Set(key, vc->start);
   Ck(k::Settings::Load(text, t).ok && t.Get(key) == value, row, value, "the word is back after a load");
   Ck(t.Save() == text, row, value, "the whole text is reproduced");
+  for (std::size_t i = 0; i < k::kSpecCount; ++i) {
+    if (std::string(k::kSpecs[i].key) == key) continue;
+    bool has = false;
+    for (const std::string& line : Lines(text)) has = has || line == std::string(k::kSpecs[i].key) + "=" + k::kSpecs[i].def;
+    Ck(has, row, k::kSpecs[i].key, "the saved text has a line for every other entry");
+  }
+  k::Settings u;
+  u.Set(key, vc->start);
+  Ck(k::Settings::Load("\n" + text + "\n\n", u).ok && u.Get(key) == value, row, value, "blank lines before and after the lines are read");
+  Ck(u.UndoDepth() == 0 && u.RedoDepth() == 0, row, value, "a loaded document has no history");
+  const std::vector<std::string> bad = {"no equals sign", "no.such.key=1", std::string(key) + "=" + value + "x", std::string(key) + "=" + value + "\nno.such.key=1"};
+  const std::vector<std::string> start = {"line 1: ", "line 1: ", "line 1: ", "line 2: "};
+  for (std::size_t i = 0; i < bad.size(); ++i) {
+    k::Settings w;
+    w.Set(key, vc->start);
+    const std::string saved = w.Save();
+    const std::size_t depth0 = w.UndoDepth();
+    const k::Result r = k::Settings::Load(bad[i], w);
+    Ck(!r.ok, row, bad[i].c_str(), "a bad text is refused");
+    Ck(Starts(r.message, start[i]), row, bad[i].c_str(), "the message starts with the line number: " + r.message);
+    Ck(w.Save() == saved && w.UndoDepth() == depth0, row, bad[i].c_str(), "the target and its history are unchanged");
+  }
 }
 
 inline void CheckValueUndo(const char* row, const std::vector<ValueCase>& values, const char* key, const char* value) {
@@ -255,6 +297,10 @@ inline void CheckValueUndo(const char* row, const std::vector<ValueCase>& values
   Ck(s.Undo() && s.Get(key) == vc->start, row, value, "undo restores the start word");
   Ck(s.Redo() && s.Get(key) == value, row, value, "redo returns the word");
   Ck(!s.Redo(), row, value, "nothing left to redo");
+  Ck(s.Undo() && s.Get(key) == vc->start && s.RedoDepth() == 1, row, value, "undo again and one redo is held");
+  Ck(s.Set(key, value).ok && s.RedoDepth() == 0 && !s.Redo(), row, value, "a new change clears what was left to redo");
+  const std::size_t depth_now = s.UndoDepth();
+  Ck(s.Set(key, value).ok && s.UndoDepth() == depth_now, row, value, "setting the same word again adds no history");
 }
 
 inline void CheckValueNear(const char* row, const std::vector<ValueCase>& values, const char* key, const char* value) {
@@ -285,10 +331,16 @@ inline void CheckDist(const char* row, const std::vector<DistCase>& cases, const
     Ck(got == c.want, row, c.label, "formatted as <" + got + ">, want <" + c.want + ">");
   }
   Ck(n > 0, row, "dist", "the clause has cases");
+  // the refusals and the two ends of the precision range, in the run's own mode (decimal and fractional when every mode is run)
+  const std::string m = only_mode == nullptr ? std::string("decimal") : std::string(only_mode);
+  const std::string m2 = only_mode == nullptr ? std::string("fractional") : std::string(only_mode);
+  Ck(k::FormatDistance(1.0, "metric", 2).empty(), row, "dist", "an unknown mode gives no text");
+  Ck(!k::FormatDistance(1.0, "fractional", 2).empty() && !k::FormatDistance(1.0, "feet-inches", 2).empty(), row, "dist", "the other two declared modes give text");
+  Ck(k::FormatDistance(1.0, m, 9).empty(), row, "dist", "precision 9 gives no text");
+  Ck(k::FormatDistance(1.0, m2, -1).empty(), row, "dist", "precision -1 gives no text");
+  Ck(!k::FormatDistance(1.0, m, 8).empty(), row, "dist", "precision 8 is the largest that gives text");
+  Ck(!k::FormatDistance(1.0, m2, 0).empty(), row, "dist", "precision 0 is the smallest that gives text");
   if (only_mode == nullptr) {
-    Ck(k::FormatDistance(1.0, "metric", 2).empty(), row, "dist", "an unknown mode gives no text");
-    Ck(k::FormatDistance(1.0, "decimal", 9).empty(), row, "dist", "precision 9 gives no text");
-    Ck(k::FormatDistance(1.0, "fractional", -1).empty(), row, "dist", "precision -1 gives no text");
     Ck(k::FormatDistance(1.0, "decimal", 8) == "1.00000000", row, "dist", "precision 8 is the largest");
     Ck(k::FormatDistance(1.0, "decimal", 0) == "1", row, "dist", "precision 0 is the smallest");
   }

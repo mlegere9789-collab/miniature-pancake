@@ -391,7 +391,7 @@
    },
    {
     "id": "c6",
-    "text": "a length in inches is written in the three display modes at precisions 0, 2, 4 and 8 (round half away from zero for fractions, carry into feet, sign only when the rounded value is not zero), and an unknown mode or a precision outside 0 to 8 gives no text"
+    "text": "a length in inches is written in the three display modes at precisions 0, 2, 4 and 8; decimal mode follows the C library's printf rule for that many places (the exact binary value rounded to nearest, so a small negative length gives -0 or -0.00, and no exact tie is pinned there); the fractional and feet-inches modes round half away from zero to the nearest 1/2^precision inch (exact ties pinned), carry into feet and write a minus sign only when the rounded value is not zero; an unknown mode and the precisions 9 and -1 give no text while 0 and 8 give text"
    }
   ],
   "rest": "whether the reference application stores, names, ranges and defaults this setting the same way; its settings page, its effect in the running application, its command-line option and the exact message wording",
@@ -1562,7 +1562,7 @@
    },
    {
     "id": "c5",
-    "text": "a length in inches is written in the three display modes at precisions 0, 2, 4 and 8 (round half away from zero for fractions, carry into feet, sign only when the rounded value is not zero), and an unknown mode or a precision outside 0 to 8 gives no text (only the cases of this mode)"
+    "text": "a length in inches is written in decimal mode at precisions 0, 2, 4 and 8 by the C library's printf rule for that many places (the exact binary value rounded to nearest, so a small negative length gives -0 or -0.00, and no exact tie is pinned); an unknown mode and the precisions 9 and -1 give no text while 0 and 8 give text, and the other two declared modes give some text (only the cases of this mode)"
    }
   ],
   "rest": "whether the reference application offers, names and draws this choice the same way (show lengths as decimal numbers); its effect in the running application, its dialog and its command-line form",

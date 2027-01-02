@@ -25,6 +25,8 @@ D8_EXTRA_TEST(FamCensusThirtyNineProceduralNoise) {
   fam_censusthirtynine::RunCell("D8-RHINO-CENSUS-0512", "c2", fam_censusthirtynine::k_rhino0512_c2);
   // clause: D8-RHINO-CENSUS-0512 c3
   fam_censusthirtynine::RunNoisetex("D8-RHINO-CENSUS-0512", "c3", fam_censusthirtynine::k_rhino0512_c3);
+  // clause: D8-RHINO-CENSUS-0512 c4
+  fam_censusthirtynine::RunCellof("D8-RHINO-CENSUS-0512", "c4", fam_censusthirtynine::k_rhino0512_c4);
 }
 
 D8_EXTRA_TEST(FamCensusThirtyNineProceduralGranite) {

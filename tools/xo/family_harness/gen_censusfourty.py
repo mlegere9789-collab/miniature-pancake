@@ -728,6 +728,31 @@ def RefMapText(pairs, kspec, vspec):
     return r.text()
 
 
+def modify_values_ok():
+    """values of the three option types written in other spellings (blanks and a tab around, capitals at both ends of the alphabet, every yes-no word, a text of the
+    longest length and one with the required start), each read back"""
+    ops = [("M", "second", "file_type", "  IfcXml \t"), ("G", "second", "file_type"), ("M", "second", "file_type", "IFCZIP"), ("G", "second", "file_type"),
+           ("M", "second", "link_path_mode", "ABSOLUTE"), ("G", "second", "link_path_mode"), ("M", "second", "additional_content", "EXTRA_ELEMENTS"), ("G", "second", "additional_content")]
+    for w, _ in (("TRUE", 1), ("yes", 1), ("On", 1), ("1", 1), ("false", 0), ("No", 0), ("OFF", 0), ("0", 0), ("  tRuE\t", 1), (" 0 ", 0)):
+        ops += [("M", "second", "split_by_level", w), ("G", "second", "split_by_level")]
+    ops += [("M", "second", "phase_to_export", "x" * 64), ("G", "second", "phase_to_export"), ("M", "second", "phase_to_export", " keeps blanks "), ("G", "second", "phase_to_export"),
+            ("M", "second", "export_as_class", "IfcWall"), ("G", "second", "export_as_class"), ("M", "second", "export_as_class", "IfcX"), ("G", "second", "export_as_class")]
+    return ops
+
+
+def modify_values_refused():
+    """the refusals of the three option types, each with its message and the value read back unchanged"""
+    ops = []
+    for w in ("2", "tru", "yess", "y", "o", "-1", "t r u e"):
+        ops += [("M", "default", "split_by_level", w), ("G", "default", "split_by_level")]
+    ops += [("M", "default", "link_path_mode", "abs"), ("M", "default", "link_path_mode", "absolutes"), ("M", "default", "link_path_mode", "abso lute"), ("G", "default", "link_path_mode"),
+            ("M", "default", "phase_to_export", ""), ("M", "default", "phase_to_export", "x" * 65), ("M", "default", "phase_to_export", "a\x01b"), ("M", "default", "phase_to_export", "a\x7fb"),
+            ("M", "default", "phase_to_export", "\x1f"), ("G", "default", "phase_to_export"),
+            ("M", "default", "export_as_class", "Ifc"), ("M", "default", "export_as_class", "Xfc123"), ("M", "default", "export_as_class", "ifcWall"), ("M", "default", "export_as_class", "IfWall"),
+            ("M", "default", "export_as_class", " IfcWall"), ("M", "default", "export_as_class", "I"), ("G", "default", "export_as_class")]
+    return ops
+
+
 def setup_scripts(op):
     specs = PROFILES[IFC]
     d0 = {s["key"]: s["default"] for s in specs}
@@ -763,9 +788,9 @@ def setup_scripts(op):
     long_name = "n" * 40
     if op == "modify":
         run("c1", [("G", "default", "ifc_version"), ("G", "default", "file_type"), ("G", "nobody", "ifc_version"), ("G", "default", "no_such_key"), ("A", "second"),
-                   ("M", "second", "file_type", "IFCXML"), ("G", "second", "file_type"), ("G", "default", "file_type"), ("M", "SECOND", "level_of_detail", "high"), ("G", "second", "level_of_detail")])
+                   ("M", "second", "file_type", "IFCXML"), ("G", "second", "file_type"), ("G", "default", "file_type"), ("M", "SECOND", "level_of_detail", "high"), ("G", "second", "level_of_detail")] + modify_values_ok())
         run("c2", [("M", "nobody", "file_type", "ifc"), ("M", "default", "no_such_key", "ifc"), ("M", "default", "file_type", "zip"), ("M", "default", "ifc_version", ""),
-                   ("M", "default", "split_by_level", "maybe"), ("G", "default", "split_by_level"), ("M", "default", "export_as_class", "Wall"), ("G", "default", "export_as_class")])
+                   ("M", "default", "split_by_level", "maybe"), ("G", "default", "split_by_level"), ("M", "default", "export_as_class", "Wall"), ("G", "default", "export_as_class")] + modify_values_refused())
         run("c3", [("M", "default", "file_type", "ifcxml"), ("M", "default", "file_type", "ifcxml"), ("M", "default", "split_by_level", "yes"), ("U",), ("G", "default", "split_by_level"), ("G", "default", "file_type"),
                    ("U",), ("G", "default", "file_type"), ("U",), ("Y",), ("Y",), ("Y",), ("G", "default", "split_by_level"),
                    ("U",), ("M", "default", "level_of_detail", "low"), ("Y",), ("A", "extra"), ("U",), ("M", "extra", "file_type", "ifc"), ("U",)])

@@ -34,6 +34,25 @@ struct Dirs {
   bool Has(const std::string& n) const { std::error_code ec; return fs::exists(P(n), ec); }
 };
 
+// Moves the process to `to` for the life of the object (a relative name is then taken from there when no drawing directory is known).
+struct CwdGuard {
+  fs::path old;
+  explicit CwdGuard(const fs::path& to) : old(fs::current_path()) { fs::current_path(to); }
+  ~CwdGuard() { std::error_code ec; fs::current_path(old, ec); }
+};
+
+// A relative name with no drawing directory callback, and with a callback that answers an empty text, is taken from the current directory.
+template <class F, class G> void CheckNoDrawingDir(const Dirs& d, const char* row, const std::string& expr_none, F after_none, const std::string& expr_blank, G after_blank) {
+  const CwdGuard g(d.root);
+  Interp none;
+  ExpectT(none, row, expr_none);
+  d8test::Check(after_none(), (std::string(row) + ": with no drawing directory callback a relative name is taken from the current directory").c_str());
+  Interp blank;
+  blank.host.drawing_dir = []() { return std::string(); };
+  ExpectT(blank, row, expr_blank);
+  d8test::Check(after_blank(), (std::string(row) + ": a callback answering an empty text leaves the relative name as it is (current directory)").c_str());
+}
+
 std::string Q(const std::string& t) {
   std::string o = "\"";
   for (char ch : t) { if (ch == '"' || ch == '\\') o += '\\'; o += ch; }
@@ -94,11 +113,15 @@ D8_EXTRA_TEST(Sq14ScriptLisp0341VlMkdir) {
   d8test::Check(d.IsDir("trail"), "LISP-0341: a trailing separator is accepted");
   ExpectNil(d.in, row, "(vl-mkdir \"trail\")");
   // argument checks
-  ExpectError(d.in, row, "(vl-mkdir 5)");
-  ExpectError(d.in, row, "(vl-mkdir nil)");
-  ExpectError(d.in, row, "(vl-mkdir)");
-  ExpectError(d.in, row, "(vl-mkdir \"a\" \"b\")");
+  ExpectErrorHas(d.in, row, "(vl-mkdir 5)", "bad argument type: stringp: 5 in vl-mkdir");
+  ExpectErrorHas(d.in, row, "(vl-mkdir nil)", "bad argument type: stringp: nil in vl-mkdir");
+  ExpectErrorHas(d.in, row, "(vl-mkdir)", "too few arguments to vl-mkdir");
+  ExpectErrorHas(d.in, row, "(vl-mkdir (list \"a\"))", "bad argument type: stringp: (\"a\") in vl-mkdir");   // the offending value is shown as it is written (quoted strings)
+  ExpectErrorHas(d.in, row, "(vl-mkdir \"a\" \"b\")", "too many arguments to vl-mkdir");
   d8test::Check(!d.Has("b"), "LISP-0341: a refused call creates nothing");
+  // a relative name without a known drawing directory is taken from the current directory; an empty name names nothing
+  CheckNoDrawingDir(d, row, "(vl-mkdir \"cwd_a\")", [&] { return d.IsDir("cwd_a"); }, "(vl-mkdir \"cwd_b\")", [&] { return d.IsDir("cwd_b"); });
+  ExpectNil(d.in, row, "(vl-mkdir \"\")");
 }
 
 // D8-AUTOCAD-LISP-0519: "acet-file-mkdir, which creates a directory and returns T on success."
@@ -129,9 +152,12 @@ D8_EXTRA_TEST(Sq14ScriptLisp0519FileMkdir) {
   ExpectT(d.in, row, "(acet-file-mkdir \"up\")");
   ExpectT(d.in, row, "(acet-file-mkdir \"up/down\")");
   d8test::Check(d.IsDir("up/down"), "LISP-0519: below an existing folder it works");
-  ExpectError(d.in, row, "(acet-file-mkdir 5)");
-  ExpectError(d.in, row, "(acet-file-mkdir)");
-  ExpectError(d.in, row, "(acet-file-mkdir \"a\" \"b\")");
+  ExpectErrorHas(d.in, row, "(acet-file-mkdir 5)", "bad argument type: stringp: 5 in acet-file-mkdir");
+  ExpectErrorHas(d.in, row, "(acet-file-mkdir)", "too few arguments to acet-file-mkdir");
+  ExpectErrorHas(d.in, row, "(acet-file-mkdir (list \"a\"))", "bad argument type: stringp: (\"a\") in acet-file-mkdir");   // the offending value is shown as it is written (quoted strings)
+  ExpectErrorHas(d.in, row, "(acet-file-mkdir \"a\" \"b\")", "too many arguments to acet-file-mkdir");
+  CheckNoDrawingDir(d, row, "(acet-file-mkdir \"cwd_a\")", [&] { return d.IsDir("cwd_a"); }, "(acet-file-mkdir \"cwd_b\")", [&] { return d.IsDir("cwd_b"); });
+  ExpectNil(d.in, row, "(acet-file-mkdir \"\")");
 }
 
 // D8-AUTOCAD-LISP-0522: "acet-file-rmdir, which removes the named directory and returns T on success."
@@ -149,6 +175,8 @@ D8_EXTRA_TEST(Sq14ScriptLisp0519FileMkdir) {
 D8_EXTRA_TEST(Sq14ScriptLisp0522FileRmdir) {
   Dirs d("rmdir");
   const char* row = "LISP-0522 acet-file-rmdir";
+  ExpectNil(d.in, row, "(acet-file-rmdir \"\")");   // an empty name names nothing (not the drawing directory itself, which is empty here)
+  d8test::Check(fs::exists(d.root), "LISP-0522: the drawing directory is still there after an empty name");
   fs::create_directories(d.P("empty"));
   fs::create_directories(d.P("sibling"));
   ExpectT(d.in, row, "(acet-file-rmdir \"empty\")");
@@ -172,9 +200,13 @@ D8_EXTRA_TEST(Sq14ScriptLisp0522FileRmdir) {
   fs::create_directories(d.P("abs"));
   ExpectT(d.in, row, "(acet-file-rmdir " + Q(d.P("abs").string()) + ")");
   d8test::Check(!d.Has("abs"), "LISP-0522: an absolute name works");
-  ExpectError(d.in, row, "(acet-file-rmdir 5)");
-  ExpectError(d.in, row, "(acet-file-rmdir)");
-  ExpectError(d.in, row, "(acet-file-rmdir \"a\" \"b\")");
+  ExpectErrorHas(d.in, row, "(acet-file-rmdir 5)", "bad argument type: stringp: 5 in acet-file-rmdir");
+  ExpectErrorHas(d.in, row, "(acet-file-rmdir)", "too few arguments to acet-file-rmdir");
+  ExpectErrorHas(d.in, row, "(acet-file-rmdir (list \"a\"))", "bad argument type: stringp: (\"a\") in acet-file-rmdir");   // the offending value is shown as it is written (quoted strings)
+  ExpectErrorHas(d.in, row, "(acet-file-rmdir \"a\" \"b\")", "too many arguments to acet-file-rmdir");
+  fs::create_directories(d.P("cwd_a"));
+  fs::create_directories(d.P("cwd_b"));
+  CheckNoDrawingDir(d, row, "(acet-file-rmdir \"cwd_a\")", [&] { return !d.Has("cwd_a"); }, "(acet-file-rmdir \"cwd_b\")", [&] { return !d.Has("cwd_b"); });
 }
 
 // D8-AUTOCAD-LISP-0520: "acet-file-move, which moves or renames a file or location and returns T on success." (the runtime also refuses to replace a name that

@@ -896,7 +896,7 @@
     "text": "each accepted change is one undo step with redo, re-entering the current value is not a step, and a refused change is not a step"
    }
   ],
-  "corpus": "generated table: 41 scripted steps from tools/xo/family_harness/gen_censusfourty.py (spec table in the generator, expected values from its separate reference model)",
+  "corpus": "generated table: 108 scripted steps from tools/xo/family_harness/gen_censusfourty.py (spec table in the generator, expected values from its separate reference model)",
   "tolerance": {
    "class": "EXACT",
    "threshold": "every refusal message, canonical value, saved text and undo depth equals the reference model's string exactly (no numeric tolerance)"

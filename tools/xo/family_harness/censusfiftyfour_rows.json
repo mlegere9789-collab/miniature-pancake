@@ -1312,7 +1312,7 @@
   "statement": "Dino 8 keeps the ADDX (GDL Transformations) feature as the command addx of its transformation script: it pushes a step that adds the given number to the x coordinate of a point; each push multiplies the active transformation on the right by the new step (the newest step acts on a point first); the script is refused with a message starting with the command name for a wrong number of words, a word that is not a finite decimal number (an exponent such as 1e2 is allowed); it takes only the declared arguments and refuses every other call with a message that starts with the command name, leaving the step stack as it was.",
   "split_id": "D8-ARCHICAD-SPLITB-7946",
   "rest": "the reference language's own script semantics, matrix storage order, angle conventions and what a transformation does to library part shapes",
-  "corpus": "fam_censusfiftyfour_tests.cpp: 16 scripted lines of the transformation script command addx with three probe points each, replayed against the independent model",
+  "corpus": "fam_censusfiftyfour_tests.cpp: 48 scripted lines of the transformation script command addx with three probe points each, replayed against the independent model",
   "tolerance": {
    "class": "EXACT",
    "threshold": "messages and step counts exactly; probe points within 1e-9 relative (and absolute 1e-9 near zero)"
@@ -1341,7 +1341,7 @@
   "statement": "Dino 8 keeps the ADDY (GDL Transformations) feature as the command addy of its transformation script: it pushes a step that adds the given number to the y coordinate of a point; each push multiplies the active transformation on the right by the new step (the newest step acts on a point first); the script is refused with a message starting with the command name for a wrong number of words, a word that is not a finite decimal number (an exponent such as 1e2 is allowed); it takes only the declared arguments and refuses every other call with a message that starts with the command name, leaving the step stack as it was.",
   "split_id": "D8-ARCHICAD-SPLITB-7947",
   "rest": "the reference language's own script semantics, matrix storage order, angle conventions and what a transformation does to library part shapes",
-  "corpus": "fam_censusfiftyfour_tests.cpp: 11 scripted lines of the transformation script command addy with three probe points each, replayed against the independent model",
+  "corpus": "fam_censusfiftyfour_tests.cpp: 43 scripted lines of the transformation script command addy with three probe points each, replayed against the independent model",
   "tolerance": {
    "class": "EXACT",
    "threshold": "messages and step counts exactly; probe points within 1e-9 relative (and absolute 1e-9 near zero)"
@@ -1370,7 +1370,7 @@
   "statement": "Dino 8 keeps the ADDZ (GDL Transformations) feature as the command addz of its transformation script: it pushes a step that adds the given number to the z coordinate of a point; each push multiplies the active transformation on the right by the new step (the newest step acts on a point first); the script is refused with a message starting with the command name for a wrong number of words, a word that is not a finite decimal number (an exponent such as 1e2 is allowed); it takes only the declared arguments and refuses every other call with a message that starts with the command name, leaving the step stack as it was.",
   "split_id": "D8-ARCHICAD-SPLITB-7948",
   "rest": "the reference language's own script semantics, matrix storage order, angle conventions and what a transformation does to library part shapes",
-  "corpus": "fam_censusfiftyfour_tests.cpp: 10 scripted lines of the transformation script command addz with three probe points each, replayed against the independent model",
+  "corpus": "fam_censusfiftyfour_tests.cpp: 42 scripted lines of the transformation script command addz with three probe points each, replayed against the independent model",
   "tolerance": {
    "class": "EXACT",
    "threshold": "messages and step counts exactly; probe points within 1e-9 relative (and absolute 1e-9 near zero)"
@@ -1399,7 +1399,7 @@
   "statement": "Dino 8 keeps the ADD2 (GDL Transformations) feature as the command add2 of its transformation script: it pushes a step that adds the two given numbers to x and y of a point and leaves z; each push multiplies the active transformation on the right by the new step (the newest step acts on a point first); the script is refused with a message starting with the command name for a wrong number of words, a word that is not a finite decimal number (an exponent such as 1e2 is allowed); it takes only the declared arguments and refuses every other call with a message that starts with the command name, leaving the step stack as it was.",
   "split_id": "D8-ARCHICAD-SPLITB-7949",
   "rest": "the reference language's own script semantics, matrix storage order, angle conventions and what a transformation does to library part shapes",
-  "corpus": "fam_censusfiftyfour_tests.cpp: 12 scripted lines of the transformation script command add2 with three probe points each, replayed against the independent model",
+  "corpus": "fam_censusfiftyfour_tests.cpp: 41 scripted lines of the transformation script command add2 with three probe points each, replayed against the independent model",
   "tolerance": {
    "class": "EXACT",
    "threshold": "messages and step counts exactly; probe points within 1e-9 relative (and absolute 1e-9 near zero)"
@@ -1428,7 +1428,7 @@
   "statement": "Dino 8 keeps the MULX (GDL Transformations) feature as the command mulx of its transformation script: it pushes a step that multiplies the x coordinate of a point by the given non-zero number; each push multiplies the active transformation on the right by the new step (the newest step acts on a point first); the script is refused with a message starting with the command name for a wrong number of words, a word that is not a finite decimal number (an exponent such as 1e2 is allowed), or a zero factor; it takes only the declared arguments and refuses every other call with a message that starts with the command name, leaving the step stack as it was.",
   "split_id": "D8-ARCHICAD-SPLITB-7950",
   "rest": "the reference language's own script semantics, matrix storage order, angle conventions and what a transformation does to library part shapes",
-  "corpus": "fam_censusfiftyfour_tests.cpp: 15 scripted lines of the transformation script command mulx with three probe points each, replayed against the independent model",
+  "corpus": "fam_censusfiftyfour_tests.cpp: 47 scripted lines of the transformation script command mulx with three probe points each, replayed against the independent model",
   "tolerance": {
    "class": "EXACT",
    "threshold": "messages and step counts exactly; probe points within 1e-9 relative (and absolute 1e-9 near zero)"
@@ -1457,7 +1457,7 @@
   "statement": "Dino 8 keeps the MULY (GDL Transformations) feature as the command muly of its transformation script: it pushes a step that multiplies the y coordinate of a point by the given non-zero number; each push multiplies the active transformation on the right by the new step (the newest step acts on a point first); the script is refused with a message starting with the command name for a wrong number of words, a word that is not a finite decimal number (an exponent such as 1e2 is allowed), or a zero factor; it takes only the declared arguments and refuses every other call with a message that starts with the command name, leaving the step stack as it was.",
   "split_id": "D8-ARCHICAD-SPLITB-7951",
   "rest": "the reference language's own script semantics, matrix storage order, angle conventions and what a transformation does to library part shapes",
-  "corpus": "fam_censusfiftyfour_tests.cpp: 12 scripted lines of the transformation script command muly with three probe points each, replayed against the independent model",
+  "corpus": "fam_censusfiftyfour_tests.cpp: 44 scripted lines of the transformation script command muly with three probe points each, replayed against the independent model",
   "tolerance": {
    "class": "EXACT",
    "threshold": "messages and step counts exactly; probe points within 1e-9 relative (and absolute 1e-9 near zero)"
@@ -1486,7 +1486,7 @@
   "statement": "Dino 8 keeps the MULZ (GDL Transformations) feature as the command mulz of its transformation script: it pushes a step that multiplies the z coordinate of a point by the given non-zero number; each push multiplies the active transformation on the right by the new step (the newest step acts on a point first); the script is refused with a message starting with the command name for a wrong number of words, a word that is not a finite decimal number (an exponent such as 1e2 is allowed), or a zero factor; it takes only the declared arguments and refuses every other call with a message that starts with the command name, leaving the step stack as it was.",
   "split_id": "D8-ARCHICAD-SPLITB-7952",
   "rest": "the reference language's own script semantics, matrix storage order, angle conventions and what a transformation does to library part shapes",
-  "corpus": "fam_censusfiftyfour_tests.cpp: 12 scripted lines of the transformation script command mulz with three probe points each, replayed against the independent model",
+  "corpus": "fam_censusfiftyfour_tests.cpp: 44 scripted lines of the transformation script command mulz with three probe points each, replayed against the independent model",
   "tolerance": {
    "class": "EXACT",
    "threshold": "messages and step counts exactly; probe points within 1e-9 relative (and absolute 1e-9 near zero)"
@@ -1515,7 +1515,7 @@
   "statement": "Dino 8 keeps the MUL2 (GDL Transformations) feature as the command mul2 of its transformation script: it pushes a step that multiplies x and y of a point by the two given non-zero numbers and leaves z; each push multiplies the active transformation on the right by the new step (the newest step acts on a point first); the script is refused with a message starting with the command name for a wrong number of words, a word that is not a finite decimal number (an exponent such as 1e2 is allowed), or a zero factor; it takes only the declared arguments and refuses every other call with a message that starts with the command name, leaving the step stack as it was.",
   "split_id": "D8-ARCHICAD-SPLITB-7953",
   "rest": "the reference language's own script semantics, matrix storage order, angle conventions and what a transformation does to library part shapes",
-  "corpus": "fam_censusfiftyfour_tests.cpp: 14 scripted lines of the transformation script command mul2 with three probe points each, replayed against the independent model",
+  "corpus": "fam_censusfiftyfour_tests.cpp: 43 scripted lines of the transformation script command mul2 with three probe points each, replayed against the independent model",
   "tolerance": {
    "class": "EXACT",
    "threshold": "messages and step counts exactly; probe points within 1e-9 relative (and absolute 1e-9 near zero)"
@@ -1544,7 +1544,7 @@
   "statement": "Dino 8 keeps the ROTX (GDL Transformations) feature as the command rotx of its transformation script: it pushes a step that turns a point about the x axis by the given angle in degrees, counter-clockwise looking against the axis (y towards z); each push multiplies the active transformation on the right by the new step (the newest step acts on a point first); the script is refused with a message starting with the command name for a wrong number of words, a word that is not a finite decimal number (an exponent such as 1e2 is allowed); it takes only the declared arguments and refuses every other call with a message that starts with the command name, leaving the step stack as it was.",
   "split_id": "D8-ARCHICAD-SPLITB-7954",
   "rest": "the reference language's own script semantics, matrix storage order, angle conventions and what a transformation does to library part shapes",
-  "corpus": "fam_censusfiftyfour_tests.cpp: 21 scripted lines of the transformation script command rotx with three probe points each, replayed against the independent model",
+  "corpus": "fam_censusfiftyfour_tests.cpp: 54 scripted lines of the transformation script command rotx with three probe points each, replayed against the independent model",
   "tolerance": {
    "class": "EXACT",
    "threshold": "messages and step counts exactly; probe points within 1e-9 relative (and absolute 1e-9 near zero)"
@@ -1573,7 +1573,7 @@
   "statement": "Dino 8 keeps the ROTY (GDL Transformations) feature as the command roty of its transformation script: it pushes a step that turns a point about the y axis by the given angle in degrees, counter-clockwise looking against the axis (z towards x); each push multiplies the active transformation on the right by the new step (the newest step acts on a point first); the script is refused with a message starting with the command name for a wrong number of words, a word that is not a finite decimal number (an exponent such as 1e2 is allowed); it takes only the declared arguments and refuses every other call with a message that starts with the command name, leaving the step stack as it was.",
   "split_id": "D8-ARCHICAD-SPLITB-7955",
   "rest": "the reference language's own script semantics, matrix storage order, angle conventions and what a transformation does to library part shapes",
-  "corpus": "fam_censusfiftyfour_tests.cpp: 18 scripted lines of the transformation script command roty with three probe points each, replayed against the independent model",
+  "corpus": "fam_censusfiftyfour_tests.cpp: 51 scripted lines of the transformation script command roty with three probe points each, replayed against the independent model",
   "tolerance": {
    "class": "EXACT",
    "threshold": "messages and step counts exactly; probe points within 1e-9 relative (and absolute 1e-9 near zero)"
@@ -1602,7 +1602,7 @@
   "statement": "Dino 8 keeps the ROTZ (GDL Transformations) feature as the command rotz of its transformation script: it pushes a step that turns a point about the z axis by the given angle in degrees, counter-clockwise looking against the axis (x towards y); each push multiplies the active transformation on the right by the new step (the newest step acts on a point first); the script is refused with a message starting with the command name for a wrong number of words, a word that is not a finite decimal number (an exponent such as 1e2 is allowed); it takes only the declared arguments and refuses every other call with a message that starts with the command name, leaving the step stack as it was.",
   "split_id": "D8-ARCHICAD-SPLITB-7956",
   "rest": "the reference language's own script semantics, matrix storage order, angle conventions and what a transformation does to library part shapes",
-  "corpus": "fam_censusfiftyfour_tests.cpp: 18 scripted lines of the transformation script command rotz with three probe points each, replayed against the independent model",
+  "corpus": "fam_censusfiftyfour_tests.cpp: 51 scripted lines of the transformation script command rotz with three probe points each, replayed against the independent model",
   "tolerance": {
    "class": "EXACT",
    "threshold": "messages and step counts exactly; probe points within 1e-9 relative (and absolute 1e-9 near zero)"
@@ -1631,7 +1631,7 @@
   "statement": "Dino 8 keeps the ROT2 (GDL Transformations) feature as the command rot2 of its transformation script: it pushes a step that turns x and y of a point about the origin by the given angle in degrees, counter-clockwise, leaving z; each push multiplies the active transformation on the right by the new step (the newest step acts on a point first); the script is refused with a message starting with the command name for a wrong number of words, a word that is not a finite decimal number (an exponent such as 1e2 is allowed); it takes only the declared arguments and refuses every other call with a message that starts with the command name, leaving the step stack as it was.",
   "split_id": "D8-ARCHICAD-SPLITB-7957",
   "rest": "the reference language's own script semantics, matrix storage order, angle conventions and what a transformation does to library part shapes",
-  "corpus": "fam_censusfiftyfour_tests.cpp: 18 scripted lines of the transformation script command rot2 with three probe points each, replayed against the independent model",
+  "corpus": "fam_censusfiftyfour_tests.cpp: 51 scripted lines of the transformation script command rot2 with three probe points each, replayed against the independent model",
   "tolerance": {
    "class": "EXACT",
    "threshold": "messages and step counts exactly; probe points within 1e-9 relative (and absolute 1e-9 near zero)"
@@ -1660,7 +1660,7 @@
   "statement": "Dino 8 keeps the XFORM (GDL Transformations) feature as the command xform of its transformation script: it pushes a step given by twelve numbers m11 m12 m13 t1 m21 m22 m23 t2 m31 m32 m33 t3 (row by row, the last of each row is the translation) that takes a point p to M p + t; each push multiplies the active transformation on the right by the new step (the newest step acts on a point first); the script is refused with a message starting with the command name for a wrong number of words, a word that is not a finite decimal number (an exponent such as 1e2 is allowed); it takes only the declared arguments and refuses every other call with a message that starts with the command name, leaving the step stack as it was.",
   "split_id": "D8-ARCHICAD-SPLITB-7958",
   "rest": "the reference language's own script semantics, matrix storage order, angle conventions and what a transformation does to library part shapes",
-  "corpus": "fam_censusfiftyfour_tests.cpp: 13 scripted lines of the transformation script command xform with three probe points each, replayed against the independent model",
+  "corpus": "fam_censusfiftyfour_tests.cpp: 42 scripted lines of the transformation script command xform with three probe points each, replayed against the independent model",
   "tolerance": {
    "class": "EXACT",
    "threshold": "messages and step counts exactly; probe points within 1e-9 relative (and absolute 1e-9 near zero)"
@@ -1689,7 +1689,7 @@
   "statement": "Dino 8 keeps the NTR (GDL Transformations) feature as the command ntr of its transformation script: it answers the number of active steps as decimal text (0 when none), counting every accepted push and not the refused ones, and drops the newest n steps with del n (refused for a count of zero, a fraction or more than are active); at most 64 steps can be active; each push multiplies the active transformation on the right by the new step (the newest step acts on a point first); the script is refused with a message starting with the command name for a wrong number of words, a word that is not a finite decimal number (an exponent such as 1e2 is allowed); it takes only the declared arguments and refuses every other call with a message that starts with the command name, leaving the step stack as it was.",
   "split_id": "D8-ARCHICAD-SPLITB-7959",
   "rest": "the reference language's own script semantics, matrix storage order, angle conventions and what a transformation does to library part shapes",
-  "corpus": "fam_censusfiftyfour_tests.cpp: 245 scripted lines of the transformation script command ntr with three probe points each, replayed against the independent model",
+  "corpus": "fam_censusfiftyfour_tests.cpp: 276 scripted lines of the transformation script command ntr with three probe points each, replayed against the independent model",
   "tolerance": {
    "class": "EXACT",
    "threshold": "messages and step counts exactly; probe points within 1e-9 relative (and absolute 1e-9 near zero)"

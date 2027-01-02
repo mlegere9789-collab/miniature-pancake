@@ -306,8 +306,8 @@ class Settings {
 inline constexpr double kPi = 3.14159265358979323846;
 
 // distance.display: the length in inches written as decimal (precision decimals), fractional (nearest 1/2^precision inch, fraction reduced)
-// or feet-inches (feet, a hyphen, the whole and fractional inches); half a step rounds away from zero. "" for an unknown mode or a precision
-// outside 0 to 8.
+// or feet-inches (feet, a hyphen, the whole and fractional inches); in those two modes half a step rounds away from zero, decimal follows printf.
+// "" for an unknown mode or a precision outside 0 to 8.
 inline std::string FormatDistance(double inches, const std::string& mode, int precision) {
   if (precision < 0 || precision > 8) return "";
   char b[64];

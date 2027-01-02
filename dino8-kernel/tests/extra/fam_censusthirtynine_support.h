@@ -53,6 +53,10 @@ inline void RunExpose(const char* row, const char* clause, const std::vector<Cas
 inline void RunCell(const char* row, const char* clause, const std::vector<Case>& cases) {
   for (const Case& c : cases) Compare(row, clause, c, {k::CellNoise(static_cast<long long>(c.in[0]), static_cast<long long>(c.in[1]), static_cast<long long>(c.in[2]), static_cast<std::uint32_t>(c.in[3]))});
 }
+// in = point coordinate, scale; the cell number as a double (every value of the table is exactly representable)
+inline void RunCellof(const char* row, const char* clause, const std::vector<Case>& cases) {
+  for (const Case& c : cases) Compare(row, clause, c, {static_cast<double>(k::CellOf(c.in[0], c.in[1]))});
+}
 // in = x, y, z, scale, seed
 inline void RunNoisetex(const char* row, const char* clause, const std::vector<Case>& cases) {
   for (const Case& c : cases) Compare(row, clause, c, {k::NoiseTexture(c.in[0], c.in[1], c.in[2], c.in[3], static_cast<std::uint32_t>(c.in[4]))});
@@ -162,7 +166,7 @@ inline void RunResample(const char* row, const char* clause, const std::vector<C
   for (const Case& c : cases) Compare(row, clause, c, Pair(k::ResampleUv(c.in[0], c.in[1], c.in[2], c.in[3], c.in[4], c.in[5], c.in[6] != 0.0)));
 }
 // in = u, v, wrap flag, variant (0 a 3 by 2 bitmap of red green blue / yellow cyan magenta, 1 an empty bitmap, 2 a 3 by 2 bitmap with five texels, 3 width 0 and height 2 without texels,
-// 4 width 3 and height 0 without texels, 5 a 1 by 1 bitmap of white)
+// 4 width 3 and height 0 without texels, 5 a 1 by 1 bitmap of white, 6 a 3 by 2 bitmap with seven texels)
 inline void RunBitmap(const char* row, const char* clause, const std::vector<Case>& cases) {
   for (const Case& c : cases) {
     k::Bitmap bm;
@@ -182,6 +186,7 @@ inline void RunBitmap(const char* row, const char* clause, const std::vector<Cas
       bm.height = 2;
       bm.texels = {{1, 0, 0}, {0, 1, 0}, {0, 0, 1}, {1, 1, 0}, {0, 1, 1}, {1, 0, 1}};
       if (variant == 2) bm.texels.pop_back();
+      if (variant == 6) bm.texels.push_back({1, 1, 1});
     }
     Compare(row, clause, c, Rgb(k::SampleBitmap(bm, c.in[0], c.in[1], c.in[2] != 0.0)));
   }

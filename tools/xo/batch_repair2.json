@@ -2,10 +2,18 @@
  "batch_id": "p2-repair2",
  "branch": "w0-p2-repair2",
  "base": "05f0b685f85e61ffe438955a51f86c10423e922f",
- "scope_note": "Repair batch: rows that carry a real registered test plus a hold placeholder, re-gated exhaustively at the code tip (mutgate2, every mutant of the claimed lines, --jobs 1) with every survivor labelled. No register row is edited and no statement is changed: the hold marker is lifted by the XO. Test edits: the command and vl-cmdf tests name the refused command and the first argument in their refusal texts (two surviving mutants killed); the file-function tests use a fixed directory name so the printed lines repeat between runs (mutgate2 refuses a test whose output varies); clause tags added above the Lisp tests.",
+ "scope_note": "Repair batch (second repair): rows that carry a real registered test plus a hold placeholder, re-gated exhaustively at the code tip, one row at a time (mutgate2 with the filter set to the row's own test only and --lines restricted to the functions the row claims, every mutant the tool generates, --jobs 1), with every survivor labelled. Changes after the independent review: more table cases for the point getter (40 and 41 character numbers, exponents without digits, signs without digits), a bitmap with seven texels, composition checks with steps that do not commute and full matrices for the transformation script rows, the decimal distance mode described as printf rounding, direct tests of the cell number of the noise texture, more checks of the shared settings model (defaults of every entry, saved text of every entry, interval ends, malformed numbers, digit neighbours), more values for the setup list modify row, the path helper and argument checks of the directory functions in the claimed ranges, and the corpus counts of the rows whose table grew. No statement is changed; the hold marker is lifted by the XO.",
  "allow_test_edits": [
   "dino8-kernel/tests/extra/sq14_script_files.cpp:fixed directory name instead of a clock-based name so the test output repeats (the directory is removed and made afresh at the start of every test)",
-  "dino8-kernel/tests/extra/sq19_script_lisp_misc.cpp:four added refusal-text assertions and clause tags"
+  "dino8-kernel/tests/extra/sq19_script_lisp_misc.cpp:four added refusal-text assertions and clause tags",
+  "dino8-kernel/tests/extra/fam_censusfortythree_support.h:extra checks only (defaults of every entry, saved text of every entry, blank lines and bad texts of a loaded text, characters beside the digits, history after a new change, the declared modes give text)",
+  "dino8-kernel/tests/extra/fam_censusfiftysix_support.h:extra checks only (defaults of every entry, saved text of every entry, interval ends of the range test, malformed and infinite numbers)",
+  "dino8-kernel/tests/extra/fam_censusthirtynine_support.h:a bitmap with seven texels and a direct check of the cell number",
+  "dino8-kernel/tests/extra/fam_censusthirtynine_tests.cpp:generated, one more clause call of the noise row",
+  "dino8-kernel/tests/extra/data/fam_censuseightyeight_data.h:generated, more point cases",
+  "dino8-kernel/tests/extra/data/fam_censusfiftyfour_data.h:generated, cases of steps that do not commute, number words and full matrices",
+  "dino8-kernel/tests/extra/data/fam_censusthirtynine_data.h:generated, cases of the seven texel bitmap and of the cell number",
+  "dino8-kernel/tests/extra/data/fam_exchange_settings_data.h:generated, more values in the scripts of the modify row"
  ],
  "claim_map": {
   "groups": [
@@ -620,7 +628,7 @@
     },
     {
      "id": "c6",
-     "text": "(command) with no argument is refused when there is no cancel hook in the host"
+     "text": "(command) with no argument is refused when there is no cancel callback in the host"
     }
    ],
    "gate_files": [
