@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/cad_limit_settings_censusonehundredsixtythree.h",
+"line": 31,
+"original": "ms::MkChoice(\"family.category\", {\"generic_model\", \"specialty_equipment\", \"casework\", \"furniture\", \"furniture_system\", \"planting\", \"entourage\", \"parking\", \"site\", \"topography\", \"curtain_panels\", \"curtain_wall_mullions\", \"railings\", \"roofs\"}, \"generic_model\"),",
+"mutated": "ms::MkChoice(\"family.category\", {\"generic_model\", \"specialty_equipment\", \"casework\", \"furniture\", \"furniture_system\", \"planting\", \"entourage\", \"parking\", \"site\", \"topography\", \"curtain_panels\", \"curtain_wall_mullions\", \"railings\", \"roofs\"}, \"specialty_equipment\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/cad_limit_settings_censusonehundredsixtythree.h",
+"line": 31,
+"original": "ms::MkChoice(\"family.category\", {\"generic_model\", \"specialty_equipment\", \"casework\", \"furniture\", \"furniture_system\", \"planting\", \"entourage\", \"parking\", \"site\", \"topography\", \"curtain_panels\", \"curtain_wall_mullions\", \"railings\", \"roofs\"}, \"generic_model\"),",
+"mutated": "ms::MkChoice(\"family.categoryx\", {\"generic_model\", \"specialty_equipment\", \"casework\", \"furniture\", \"furniture_system\", \"planting\", \"entourage\", \"parking\", \"site\", \"topography\", \"curtain_panels\", \"curtain_wall_mullions\", \"railings\", \"roofs\"}, \"generic_model\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/cad_limit_settings_censusonehundredsixtythree.h",
+"line": 31,
+"original": "ms::MkChoice(\"family.category\", {\"generic_model\", \"specialty_equipment\", \"casework\", \"furniture\", \"furniture_system\", \"planting\", \"entourage\", \"parking\", \"site\", \"topography\", \"curtain_panels\", \"curtain_wall_mullions\", \"railings\", \"roofs\"}, \"generic_model\"),",
+"mutated": "ms::MkChoice(\"family.category\", {\"generic_modelz\", \"specialty_equipment\", \"casework\", \"furniture\", \"furniture_system\", \"planting\", \"entourage\", \"parking\", \"site\", \"topography\", \"curtain_panels\", \"curtain_wall_mullions\", \"railings\", \"roofs\"}, \"generic_model\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/cad_limit_settings_censusonehundredsixtythree.h",
+"line": 31,
+"original": "ms::MkChoice(\"family.category\", {\"generic_model\", \"specialty_equipment\", \"casework\", \"furniture\", \"furniture_system\", \"planting\", \"entourage\", \"parking\", \"site\", \"topography\", \"curtain_panels\", \"curtain_wall_mullions\", \"railings\", \"roofs\"}, \"generic_model\"),",
+"mutated": "ms::MkChoice(\"family.category\", {\"generic_model\", \"specialty_equipment\", \"casework\", \"furniture\", \"furniture_system\", \"planting\", \"entourage\", \"parking\", \"site\", \"topography\", \"curtain_panels\", \"curtain_wall_mullions\", \"railings\"}, \"generic_model\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/cad_limit_settings_censusonehundredsixtythree.h",
+"line": 31,
+"original": "ms::MkChoice(\"family.category\", {\"generic_model\", \"specialty_equipment\", \"casework\", \"furniture\", \"furniture_system\", \"planting\", \"entourage\", \"parking\", \"site\", \"topography\", \"curtain_panels\", \"curtain_wall_mullions\", \"railings\", \"roofs\"}, \"generic_model\"),",
+"mutated": "ms::MkChoice(\"family.category\", {\"generic_model\", \"specialty_equipment\", \"casework\", \"furniture\", \"furniture_system\", \"planting\", \"entourage\", \"parking\", \"site\", \"topography\", \"curtain_panels\", \"curtain_wall_mullions\", \"railings\", \"roofs\", \"zz\"}, \"generic_model\"),",
+"status": "killed",
+"round": "word added"
+}
+]

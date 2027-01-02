@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/cad_limit_settings_censusonehundredsixtythree.h",
+"line": 37,
+"original": "ms::MkChoice(\"script.python_engine\", {\"ironpython2\", \"cpython3\"}, \"cpython3\"),",
+"mutated": "ms::MkChoice(\"script.python_engine\", {\"ironpython2\", \"cpython3\"}, \"ironpython2\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/cad_limit_settings_censusonehundredsixtythree.h",
+"line": 37,
+"original": "ms::MkChoice(\"script.python_engine\", {\"ironpython2\", \"cpython3\"}, \"cpython3\"),",
+"mutated": "ms::MkChoice(\"script.python_enginex\", {\"ironpython2\", \"cpython3\"}, \"cpython3\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/cad_limit_settings_censusonehundredsixtythree.h",
+"line": 37,
+"original": "ms::MkChoice(\"script.python_engine\", {\"ironpython2\", \"cpython3\"}, \"cpython3\"),",
+"mutated": "ms::MkChoice(\"script.python_engine\", {\"ironpython2z\", \"cpython3\"}, \"cpython3\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/cad_limit_settings_censusonehundredsixtythree.h",
+"line": 37,
+"original": "ms::MkChoice(\"script.python_engine\", {\"ironpython2\", \"cpython3\"}, \"cpython3\"),",
+"mutated": "ms::MkChoice(\"script.python_engine\", {\"cpython3\"}, \"cpython3\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/cad_limit_settings_censusonehundredsixtythree.h",
+"line": 37,
+"original": "ms::MkChoice(\"script.python_engine\", {\"ironpython2\", \"cpython3\"}, \"cpython3\"),",
+"mutated": "ms::MkChoice(\"script.python_engine\", {\"ironpython2\", \"cpython3\", \"zz\"}, \"cpython3\"),",
+"status": "killed",
+"round": "word added"
+}
+]

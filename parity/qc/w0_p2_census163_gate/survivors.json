@@ -1,0 +1,106 @@
+{
+ "note": "Survivors of the mutgate2 runs at the branch tip (seed 7713 registry, 7714 helpers, 7716 canon). Every survivor is either provably equivalent (proof given), outside what the rows claim (reason given), or an out-of-range loop bound that is undefined behaviour and was killed in a sanitizer run (AddressSanitizer, abort = kill). Nothing is excluded from the gated ranges; counts per label are taken from the gate files. Totals: 11 survivors in all, 10 equivalent mutants on 9 labelled lines (the survivor count of each line is its 'mutants' field) and 1 killed under the sanitizer.",
+ "gate_groups": {
+  "registry": {
+   "tried": 81,
+   "killed": 74,
+   "survived": 2,
+   "compile_failed": 5,
+   "kill_rate": 0.9737,
+   "seed": "7713"
+  },
+  "helpers": {
+   "tried": 47,
+   "killed": 43,
+   "survived": 4,
+   "compile_failed": 0,
+   "kill_rate": 0.9149,
+   "seed": "7714"
+  },
+  "canon": {
+   "tried": 159,
+   "killed": 144,
+   "survived": 5,
+   "compile_failed": 10,
+   "kill_rate": 0.9664,
+   "seed": "7716"
+  }
+ },
+ "sanitizer_runs": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+   "line": 39,
+   "original": "  while (b > a && (s[b - 1] == ' ' || s[b - 1] == '\\t')) --b;",
+   "mutated": "  while (b >= a && (s[b - 1] == ' ' || s[b - 1] == '\\t')) --b;",
+   "operator": "relational",
+   "status": "killed (sanitizer or library assertion abort)",
+   "abort": "ok: D8-REVIT-CENSUS-2338 [refused text #tick tick] the stored va/usr/include/c++/13/bits/basic_string.h:1238: std::__cxx11::basic_string<_CharT, _Traits, _Alloc>::const_reference std::__cxx11::basic_string<_CharT, _Traits, _Alloc>::operator[](size_type) const [with _CharT = char; _Traits = std::char",
+   "group": "helpers",
+   "method": "the mutated file compiled with -fsanitize=address and linked with the family tests; the out-of-range read is inside an uninstrumented library call, so the run adds -D_GLIBCXX_ASSERTIONS and the vector index check aborts"
+  }
+ ],
+ "equivalent": [
+  {
+   "file": "cad_limit_settings_censusonehundredsixtythree.h",
+   "line": 60,
+   "mutants": 1,
+   "reason": "FindSpec returns a pointer; 'return {}' of a pointer type is the null pointer, the same value as 'return nullptr'"
+  },
+  {
+   "file": "cad_limit_settings_censusonehundredsixtythree.h",
+   "line": 116,
+   "mutants": 1,
+   "reason": "Load line loop: with 'pos <= size' the extra pass happens only when pos == size; there find returns npos, nl becomes size, the line is the empty text, which the loop skips as a blank line, and pos then exceeds size and the loop ends; the returned count and the stored values are the same"
+  },
+  {
+   "file": "model_settings_table.h",
+   "line": 38,
+   "mutants": 2,
+   "reason": "TrimBlanks leading-blank loop: with 'a <= b' the extra step is at a == b, where s[a] is the terminating NUL of the string (always valid for a std::string, not a blank), so the loop stops as before; with 'a + 1 < b' the loop stops one blank early only when the single remaining position is a blank that is also the last character, and the trailing-blank loop that follows removes it, so the returned text is the same"
+  },
+  {
+   "file": "model_settings_table.h",
+   "line": 51,
+   "mutants": 1,
+   "reason": "MkSwitch: the deleted statement 's.kind = Kind::Switch;' assigns the value that the member initialiser of Spec::kind (Kind kind = Kind::Switch) already gave to the freshly built Spec, so the built setting is the same"
+  },
+  {
+   "file": "model_settings_table.h",
+   "line": 210,
+   "mutants": 1,
+   "reason": "whole-number sign test with the mutated index t[1] in place of t[0]: the two versions differ only on texts whose second character is '-' or whose first character is '+' or '-' and whose second is not. (a) A text with t[1]=='-' and a non-sign first character: the mutant skips one character and AllDigits then meets the '-' and refuses it; the original does not skip, AllDigits meets the first character or the '-' and refuses it too (a character before a '-' is a digit only in a text such as 5-5, which both refuse at the '-'); refused either way. (b) A text beginning '-' followed by digits (-N): the mutant reads it as not signed and AllDigits refuses it at the '-'; the original reads it as the negative number -N, and the only whole-number setting of these rows (options.sync_reminder.minutes, 5 to 1440) has no negative value in its range, so -N is below the lower bound and refused as well (by the range message instead of the digit message, both naming the setting, which is all that c3 pins). The tests now offer -5, -30, -722, -1440, -+N, +-N and -0..0N, so the sign handling itself is pinned by the survivor-free line 219 mutants (negation dropped, test moved to t[1]); this line alone is a refuse/refuse difference. A text starting with '+' is read as signed by both versions (the first test is t[0]=='+' in both) and +N is accepted by both, pinned by the '+%d' and '+000...' offers"
+  },
+  {
+   "file": "model_settings_table.h",
+   "line": 226,
+   "mutants": 1,
+   "reason": "real branch, sign skip: with 'i <= size' the extra case is i == size, where t[i] is the terminating NUL of the std::string (valid to read, neither '+' nor '-'), so the branch is not taken and the result is the same"
+  },
+  {
+   "file": "model_settings_table.h",
+   "line": 228,
+   "mutants": 1,
+   "reason": "real branch, digit loop: with 'i <= size' the extra pass is at i == size, where t[i] is the terminating NUL, neither a digit nor a dot, so the loop ends there as before"
+  },
+  {
+   "file": "model_settings_table.h",
+   "line": 233,
+   "mutants": 1,
+   "reason": "real branch, exponent test: with 'i <= size' the extra case is i == size, where t[i] is the terminating NUL and not an e or E, so the exponent branch is not taken, as before"
+  },
+  {
+   "file": "model_settings_table.h",
+   "line": 235,
+   "mutants": 1,
+   "reason": "real branch, exponent sign skip: with 'i <= size' the extra case is i == size, where t[i] is the terminating NUL, neither '+' nor '-', so nothing is skipped, as before"
+  }
+ ],
+ "outside_claim": [],
+ "not_pinned": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+   "line": 241,
+   "text": "the 'expected a finite number' message of the real branch is not pinned and no row claims it: the isfinite check is a dead branch, because a text that reads as an infinite value (for example 1e999) is refused by the upper bound of every real setting anyway, with the 'outside the allowed range' message; the tests pin that such texts are refused and name the setting, not which of the two messages says so"
+  }
+ ]
+}
