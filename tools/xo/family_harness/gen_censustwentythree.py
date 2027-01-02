@@ -516,8 +516,8 @@ def o_toprail(profile, s, h, follow):
 
 r14 = Row("D8-REVIT-SPLIT-0014", "extra::FamCensusTwentyThreeRampRailing", "PlanRailing and TopRailElevation (bim3)",
           "Railing on a ramp host (kernel bim3::PlanRailing and TopRailElevation, with the host given as its profile of horizontal distance against elevation): along a ramp's sloped run the railing length is the true "
-          "length of the run, posts stand at both ends and at every vertex with equal bays no longer than the maximum post spacing (the fewest bays that satisfy it), each bay holds the fewest "
-          "balusters of the given width that leave every clear gap within the limit, evenly spaced between the posts; the top rail of a railing that follows its host is the profile elevation at the station "
+          "length of the run, posts stand at both ends and at every vertex with equal bays no longer than the maximum post spacing (the fewest bays that satisfy it, where a run longer than a whole number of spacings by at most 1e-9 of a spacing counts as that whole number, so a bay may exceed the spacing by up to that much and a run longer by more gets another bay), each bay holds the fewest "
+          "balusters of the given width that leave every clear gap within the limit (a count needed by no more than 1e-12 above a whole number is that whole number, and by more than that the next one), evenly spaced between the posts; the top rail of a railing that follows its host is the profile elevation at the station "
           "(linear between profile vertices, a station within 1e-12 beyond a vertex counting as at that vertex, a segment shorter than 1e-12 taking its start elevation, the first elevation before the start and the last one beyond the end) plus the rail height, and with the follow flag off it is the starting elevation plus the "
           "height, so a host profile with another slope gives the new elevations at the same stations; an empty or single-vertex path has no posts",
           "railings created on an existing ramp element, their automatic update when the ramp is edited in a model, ramp landings as separate elements, profile-based rail geometry and the reference application's own results",
@@ -532,10 +532,13 @@ r14.add("one ramp run: the length is the true hypotenuse, equal bays no longer t
                            rc("run 10.5 by 0.7, spacing 1.5 (bays exactly 7)", 1.5, 0.03, 0.12, [(0, 0), (10.5, 0)]), rc("bay narrower than the clear limit", 5.0, 0.02, 0.5, [(0, 0), (0.45, 0)]),
                            rc("bay exactly at the clear limit", 5.0, 0.02, 0.5, [(0, 0), (0.5, 0)]),
                            rc("spacing 0.8", 0.8, 0.02, 0.1, [(0, 0), (4, 0)]), rc("spacing exactly 1", 1.0, 0.02, 0.1, [(0, 0), (4, 0)]),
-                           rc("ratio 3.0000002 needs 4 bays", 1.0, 0.02, 0.1, [(0, 0), (3.0000002, 0)]), rc("ratio 3 + 5e-10 still 3 bays", 1.0, 0.02, 0.1, [(0, 0), (3.0000000005, 0)]),
+                           rc("ratio 3.0000002 needs 4 bays", 1.0, 0.02, 0.1, [(0, 0), (3.0000002, 0)]), rc("ratio 3 + 5e-10 still 3 bays", 1.0, 0.02, 0.1, [(0, 0), (3.0000000005, 0)]), rc("ratio 3 + 0.9e-9 still 3 bays", 1.0, 0.02, 0.1, [(0, 0), (3.0000000009, 0)]),
+                           rc("ratio 3 + 1.1e-9 needs 4 bays", 1.0, 0.02, 0.1, [(0, 0), (3.0000000011, 0)]), rc("ratio 3 + 2e-9 needs 4 bays", 1.0, 0.02, 0.1, [(0, 0), (3.000000002, 0)]),
                            rc("segment 1e-12 long, spacing 1: two posts, one bay", 1.0, 0.02, 0.1, [(0, 0), (1e-12, 0)]), rc("segment 5e-10 long, spacing 1", 1.0, 0.02, 0.1, [(0, 0), (5e-10, 0)]),
                            rc("segment 1e-12 long, spacing 1e-3", 1e-3, 0.02, 0.1, [(0, 0), (1e-12, 0)]),
-                           rc("balusters: ratio 2 + 5e-10 needs 3", 5.0, 0.02, 0.1, [(0, 0), (0.34 + 6e-11, 0)]), rc("balusters: ratio 2 - 5e-13 needs 2", 5.0, 0.02, 0.1, [(0, 0), (0.34 - 6e-14, 0)])])
+                           rc("balusters: ratio 2 + 5e-10 needs 3", 5.0, 0.02, 0.1, [(0, 0), (0.34 + 6e-11, 0)]), rc("balusters: ratio 2 - 5e-13 needs 2", 5.0, 0.02, 0.1, [(0, 0), (0.34 - 6e-14, 0)]),
+                           rc("balusters: ratio 2 + 0.8e-12 needs 2", 5.0, 0.02, 0.1, [(0, 0), (0.34 + 0.96e-13, 0)]), rc("balusters: ratio 2 + 1.5e-12 needs 3", 5.0, 0.02, 0.1, [(0, 0), (0.34 + 1.8e-13, 0)]),
+                           rc("balusters: ratio 2 + 5e-11 needs 3", 5.0, 0.02, 0.1, [(0, 0), (0.34 + 6e-12, 0)])])
 r14.add("a ramp with a level landing (three runs, a post at each vertex shared by the neighbouring runs)",
         "RunRailingPath", [rc("ramp, landing, ramp", 1.5, 0.02, 0.1, ramp2), rc("two inclined runs of different slope", 1.2, 0.03, 0.1, [(0, 0), (6, 0.5), (11, 1.5)]), rc("ramp then landing, spacing 2.5", 2.5, 0.025, 0.12, [(0, 0), (8, 0.7), (10, 0.7)])])
 r14.add("nothing to plan: an empty path or one vertex has length 0 and no posts; a spacing of 0 or below gives no posts (the length is still the path length); a zero-length segment adds none",

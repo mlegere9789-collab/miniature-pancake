@@ -64,7 +64,7 @@
   "program": "blender",
   "op": "the Select Column function of census27_sq31.h",
   "statement": "In the kernel's selection model (census27_sq31.h: a key has a frame, a value and a selected flag, a curve is a list of keys, every operation is a pure function that returns the changed list of curves and moves no key), the Dope Sheet \"Select Column\" operation selects every key that lies on the frame of a selected key (column mode 0; selected keys stay selected) or exactly the keys on a given frame (mode 1; all others deselected); a column mode outside 0 to 1 and a non-finite frame are refused with an invalid-argument error",
-  "corpus": "fam_censustwentyseven_tests.cpp with data/fam_censustwentyseven_data.h (gen_censustwentyseven.py): 16 cases in 3 clause groups (c1 4, c2 4, c3 8 refusals and edges), expected values from an exact-arithmetic Python oracle of the stated model",
+  "corpus": "fam_censustwentyseven_tests.cpp with data/fam_censustwentyseven_data.h (gen_censustwentyseven.py): 18 cases in 3 clause groups (c1 4, c2 6, c3 8 refusals and edges), expected values from an exact-arithmetic Python oracle of the stated model",
   "tolerance": {
    "class": "EXACT",
    "threshold": "selection flags, flags, ids, groups and names equal exactly; keys' frames and values unchanged bit for bit; refusals equal exactly"
@@ -93,7 +93,7 @@
   "program": "blender",
   "op": "the Select Column function of census27_sq31.h",
   "statement": "In the kernel's selection model (census27_sq31.h: a key has a frame, a value and a selected flag, a curve is a list of keys, every operation is a pure function that returns the changed list of curves and moves no key), the Graph Editor \"Select Column\" operation selects every key that lies on the frame of a selected key (column mode 0; selected keys stay selected) or exactly the keys on a given frame (mode 1; all others deselected); a column mode outside 0 to 1 and a non-finite frame are refused with an invalid-argument error",
-  "corpus": "fam_censustwentyseven_tests.cpp with data/fam_censustwentyseven_data.h (gen_censustwentyseven.py): 16 cases in 3 clause groups (c1 4, c2 4, c3 8 refusals and edges), expected values from an exact-arithmetic Python oracle of the stated model",
+  "corpus": "fam_censustwentyseven_tests.cpp with data/fam_censustwentyseven_data.h (gen_censustwentyseven.py): 18 cases in 3 clause groups (c1 4, c2 6, c3 8 refusals and edges), expected values from an exact-arithmetic Python oracle of the stated model",
   "tolerance": {
    "class": "EXACT",
    "threshold": "selection flags, flags, ids, groups and names equal exactly; keys' frames and values unchanged bit for bit; refusals equal exactly"

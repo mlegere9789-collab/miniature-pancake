@@ -523,8 +523,8 @@
     "text": "the limit of a million segments (only the number of interior lines is compared)"
    }
   ],
-  "cases": 38,
-  "corpus": "tables of 38 cases in tools/xo/family_harness/gen_censussixteen.py (independent closed-form oracle), grouped into 6 clauses",
+  "cases": 42,
+  "corpus": "tables of 42 cases in tools/xo/family_harness/gen_censussixteen.py (independent closed-form oracle), grouped into 6 clauses",
   "tolerance": {
    "class": "ABS",
    "threshold": "ABS 1e-10 times the larger of 1 and the largest expected value of the case; counts, flags and refusals exact"
@@ -564,8 +564,8 @@
     "text": "the kernel's own limit of a million panels (only the number of interior lines is compared): a million panels from a spacing or from a count is accepted, more are refused"
    }
   ],
-  "cases": 29,
-  "corpus": "tables of 29 cases in tools/xo/family_harness/gen_censussixteen.py (independent closed-form oracle), grouped into 6 clauses",
+  "cases": 31,
+  "corpus": "tables of 31 cases in tools/xo/family_harness/gen_censussixteen.py (independent closed-form oracle), grouped into 6 clauses",
   "tolerance": {
    "class": "ABS",
    "threshold": "ABS 1e-10 times the larger of 1 and the largest expected value of the case; counts, flags and refusals exact"

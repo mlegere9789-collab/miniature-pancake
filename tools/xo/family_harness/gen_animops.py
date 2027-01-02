@@ -743,15 +743,15 @@ def bad_enum(idx, v):
     return {"sel": 0, "ex": 0, "keys": [k, key(3, 2)]}
 
 
-def bad_ex():
-    return {"sel": 0, "ex": 2, "keys": [key(0, 1), key(3, 2)]}
+def bad_ex(v=2):
+    return {"sel": 0, "ex": v, "keys": [key(0, 1), key(3, 2)]}
 
 
 def refusals_curve_inputs(kind, prm, fn):
     """the invalid-curve refusals shared by every single-curve operation: unsorted frames, a non-finite number, a handle type, an interpolation, an easing and an extrapolation out of range"""
     return [rc("keys with equal frames", kind, bad_unsorted(), prm, fn), rc("a handle with an infinite value", kind, bad_inf(), prm, fn),
             rc("handle type 5 on a key", kind, bad_enum(LT, 5), prm, fn), rc("interpolation 10 on a key", kind, bad_enum(IP, 10), prm, fn),
-            rc("easing 3 on a key", kind, bad_enum(EA, 3), prm, fn), rc("extrapolation 2 on the curve", kind, bad_ex(), prm, fn),
+            rc("easing 3 on a key", kind, bad_enum(EA, 3), prm, fn), rc("extrapolation 2 on the curve", kind, bad_ex(), prm, fn), rc("extrapolation -1 on the curve", kind, bad_ex(-1), prm, fn),
             rc("right handle type 5 on a key", kind, bad_enum(RT, 5), prm, fn), rc("left handle type -1 on a key", kind, bad_enum(LT, -1), prm, fn), rc("right handle type -1 on a key", kind, bad_enum(RT, -1), prm, fn),
             rc("interpolation -1 on a key", kind, bad_enum(IP, -1), prm, fn), rc("easing -1 on a key", kind, bad_enum(EA, -1), prm, fn)]
 
@@ -976,7 +976,7 @@ def rows_b():
     g2.append(cc("aligned handle follows a short opposite handle (0.5 long)", "handle_type", sels(free_handles([(0.0, 0.0), (6.0, 1.0)], [((-2, 1), (0.5, 0)), ((-2, 0), (2, 0))]), [1, 0]), [1.0, 0.0], o_handle_type, group=2))
     g2.append(cc("aligned right handle follows a short left handle (0.3 long)", "handle_type", sels(free_handles([(0.0, 0.0), (6.0, 1.0)], [((-0.3, 0), (2, 1)), ((-2, 0), (2, 0))]), [1, 0]), [1.0, 1.0], o_handle_type, group=2))
     g2.append(cc("aligned right handle with a zero-length left handle stays put", "handle_type", sels(free_handles([(0.0, 0.0), (6.0, 1.0)], [((0, 0), (2, 1)), ((-2, 0), (2, 0))]), [1, 0]), [1.0, 1.0], o_handle_type, group=2))
-    g4 = [rc("type 5 with no key selected", "handle_type", F5, [5.0, 2.0], o_handle_type), rc("side 3 with no key selected", "handle_type", F5, [3.0, 3.0], o_handle_type),
+    g4 = [rc("type 5 with no key selected", "handle_type", F5, [5.0, 2.0], o_handle_type), rc("side 3 with no key selected", "handle_type", F5, [3.0, 3.0], o_handle_type), rc("type -1 with no key selected", "handle_type", F5, [-1.0, 2.0], o_handle_type), rc("side -1 with no key selected", "handle_type", F5, [3.0, -1.0], o_handle_type),
           rc("a selected key with an invalid handle type is refused even though the new type is valid", "handle_type", sels(withc(bad_enum(LT, 5)), [1, 1]), [3.0, 2.0], o_handle_type),
           rc("type 5", "handle_type", sels(F5, ALL5), [5.0, 2.0], o_handle_type), rc("type -1", "handle_type", sels(F5, ALL5), [-1.0, 2.0], o_handle_type),
           rc("side 3", "handle_type", sels(F5, ALL5), [3.0, 3.0], o_handle_type), rc("side -1", "handle_type", sels(F5, ALL5), [3.0, -1.0], o_handle_type)] + refusals_curve_inputs("handle_type", [3.0, 2.0], o_handle_type)
@@ -1481,7 +1481,8 @@ def rows_e():
           fn_("a side word that is only part of a word", "Cool.Lamp", group=2), fn_("mixed case Left is not a side word", "Arm.lEFT", group=2), fn_("a side letter in the middle", "a.L.b", group=2),
           fn_("a leading separator then the side letter", ".L", group=2), fn_("a trailing separator after a prefix side letter", "L.", group=2), fn_("a prefix side word with a number suffix only", "L.001", group=2),
           fn_("a trailing dot and digits that are not a number group", "Arm.L5", group=2), fn_("digits glued to the name", "Arm5", group=2), fn_("two number groups", "Arm.L.001.002", group=2), fn_("a trailing dot without digits", "Arm.L.", group=2), fn_("digits only", "123", group=2), fn_("two characters ending in a side letter, no separator", "xL", group=2),
-          fn_("two characters ending in a right-hand letter, no separator", "aR", group=2), fn_("a trailing dot after a name", "Arm.", group=2), fn_("a side letter first, no separator", "Lx", group=2), fn_("a right-hand letter first, no separator", "rb", group=2), fn_("a side word first, no separator", "Leftie", group=2), fn_("a side prefix word and a bare number group", "Left.001", group=2), fn_("a side prefix with a number group", "L.arm.001", group=2), fn_("a suffix side word after a prefix side word", "Left.Arm.Right", group=2)]
+          fn_("two characters ending in a right-hand letter, no separator", "aR", group=2), fn_("a trailing dot after a name", "Arm.", group=2), fn_("a side letter first, no separator", "Lx", group=2), fn_("a right-hand letter first, no separator", "rb", group=2), fn_("a side word first, no separator", "Leftie", group=2), fn_("a side prefix word and a bare number group", "Left.001", group=2), fn_("a side prefix with a number group", "L.arm.001", group=2), fn_("a suffix side word after a prefix side word", "Left.Arm.Right", group=2),
+          fn_("a number group joined by an underscore is not a number group", "arm.L_001", group=2), fn_("a number group joined by a dash is not a number group", "arm.L-5", group=2), fn_("a right-hand word before a dash number", "arm.R-12", group=2), fn_("a left word before an underscore number", "arm.Left_007", group=2)]
     R.append(dict(id="D8-BLENDER-POSE-0011", name="FlipNames", op="FlipName", const="Flip Names", model="name", cases=cs + g2,
         what='turns the side of a bone name: after setting aside a trailing number group (a dot and digits), the word after the last separator (dot, underscore or dash) is flipped when it is one of L, l, Left, left, LEFT and their right-hand counterparts, otherwise the word before the first separator is flipped by the same rule, and a name with no such word is returned unchanged',
         edge="names without separators, with no side word, with number groups, with side words that are only part of a word or have another case, and the empty name",
@@ -1500,7 +1501,9 @@ def rows_e():
     g2 = [mc("every channel selected", chs_([1, 1, 1]), 0, group=2), mc("no channel selected", chs_([0, 0, 0]), 1, group=2), mc("a single channel", chs_([1]), 2, group=2), mc("an empty list", [], 3, group=2),
           mc("the first channel selected cannot go up", chs_([1, 0, 0]), 0, group=2), mc("the last channel selected cannot go down", chs_([0, 0, 1]), 1, group=2),
           mc("selected channels already on top stay for to-top", chs_([1, 1, 0, 0]), 2, group=2), mc("selected channels already at the bottom stay for to-bottom", chs_([0, 0, 1, 1]), 3, group=2),
-          mc("two channels swap", chs_([0, 1]), 0, group=2), mc("two channels swap downwards", chs_([1, 0]), 1, group=2)]
+          mc("two channels swap", chs_([0, 1]), 0, group=2), mc("two channels swap downwards", chs_([1, 0]), 1, group=2),
+          mc("down with a selected run of two at the bottom stays in order", chs_([0, 1, 1]), 1, group=2), mc("down with every channel selected", chs_([1, 1, 1]), 1, group=2),
+          mc("down with a selected run of three at the bottom under an unselected one", chs_([0, 0, 1, 1, 1]), 1, group=2), mc("up with a selected run of two at the top stays in order", chs_([1, 1, 0]), 0, group=2)]
     g4 = [Case("direction 4", 4, K("move_channels"), f_chans(S6), (), [4.0]), Case("direction -1", 4, K("move_channels"), f_chans(S6), (), [-1.0])]
     R.append(dict(id="D8-BLENDER-ANIM-0013", name="MoveChannels", op="MoveChannels", const="Move Channels", model="chan", cases=cs + g2 + g4,
         what='moves the selected channels of a flat channel list up or down by one place past an unselected neighbour (a selected run moves as one block and stays in order, a selected channel at the end of the list stays), or to the top or the bottom of the list (selected channels first or last in their own order, the others keeping theirs), never changes which channels exist or their fields, and refuses a direction outside 0 to 3',

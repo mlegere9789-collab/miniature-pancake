@@ -171,16 +171,16 @@ ROWS = [
         "The kernel places the grid lines of one direction at the base point plus whole multiples of the spacing, every line inside the window including those on its two edges and those up to "
         "1e-9 of a spacing outside an edge (a line within a few units of floating-point rounding of exactly that distance is not pinned), in increasing order; a spacing of 0 or below or a window "
         "whose top is below its bottom gives no lines.",
-        "44 windows (base shifted by fractions and by whole numbers of spacings, negative bases, bases far outside the window, windows on lines, between lines, inside one cell, single-point "
-        "windows, empty and invalid windows, edge offsets of 1e-10 and 1e-8 of a spacing on both ends, 18 seeded lattices) against exact rational lattices",
+        "48 windows (base shifted by fractions and by whole numbers of spacings, negative bases, bases far outside the window, windows on lines, between lines, inside one cell, single-point "
+        "windows, empty and invalid windows, edge offsets of 1e-10, 0.95e-9, 1.05e-9 and 1e-8 of a spacing on both ends, 18 seeded lattices) against exact rational lattices",
         "positions within 1e-12 relative of base + k x spacing; counts equal",
-        ["lines at base plus whole multiples of the spacing inside the window, edges included, and lines up to 1e-9 of a spacing outside an edge (offsets 1e-10 and 1e-8 pinned), increasing order", "invalid spacing or window gives no lines"],
+        ["lines at base plus whole multiples of the spacing inside the window, edges included, and lines up to 1e-9 of a spacing outside an edge (offsets 1e-10 and 0.95e-9 inside, 1.05e-9 and 1e-8 outside, on both ends), increasing order", "invalid spacing or window gives no lines"],
         "Everything in the statement of D8-AUTOCAD-CENSUS-0984 that its test leaves unpinned: the dialog field, the second direction's separate base, rotated grids and the drawn display.",
         "narrowed to the lattice of grid lines from a base point (GridLines); the settings dialog, the other direction and rotation are in D8-AUTOCAD-SPLITB-4815."),
     row("D8-AUTOCAD-CENSUS-0986", "D8-AUTOCAD-SPLITB-4816", "GridLinesFromBaseWithMajorFrequency",
         "The kernel marks every n-th grid line as a major line, counting whole spacings from the base point (the line at the base itself, and every line a multiple of n spacings from it in "
         "either direction, are major; n = 1 makes every line major); n below 1 gives no lines.",
-        "the same 44 windows as the lattice row, with major frequencies 1, 2, 3, 4, 5, 7 and 50 and the invalid values 0 and -3, against k mod n == 0 on the exact lattice index",
+        "the same 48 windows as the lattice row, with major frequencies 1, 2, 3, 4, 5, 7 and 50 and the invalid values 0 and -3, against k mod n == 0 on the exact lattice index",
         "major flags exactly equal to the oracle",
         ["every n-th line counted from the base is major, in both directions", "n = 1 makes every line major, n below 1 gives no lines"],
         "Everything in the statement of D8-AUTOCAD-CENSUS-0986 that its test leaves unpinned: the dialog field, the colour or weight with which major lines are drawn and the relation to the "

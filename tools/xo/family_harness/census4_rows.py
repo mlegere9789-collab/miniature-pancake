@@ -261,11 +261,11 @@ ROWS += [
 ROWS += [
     row("0891", "5024", "MistPassLinear",
         "The kernel gives the mist pass value of a surface at a distance z from the camera with linear falloff as 1 - clamp((z - start) / depth, 0, 1): 1 up to the start distance, "
-        "falling evenly to 0 at start + depth and staying 0 beyond; a depth of 0 or below, a start below 0 or a non-finite start, depth or distance gives no value (not a number).",
+        "falling evenly to 0 at start + depth and staying 0 beyond; a depth of 0 or below, a start below 0, a non-finite start or depth, or a distance that is not a number gives no value (not a number); an infinite distance is clamped like any distance beyond the ends of the range, giving 0 for plus infinity and 1 for minus infinity.",
         "24 distances for the linear falloff (before, at, just past, a quarter, halfway, three quarters, just before and at the end, beyond, negative, tiny depth, small start, refused start and depth, a start just under 0, a depth of 1e-300, "
         "non-finite distances) against the formula",
-        "value within 1e-13 relative; refusals are not a number",
-        ["value 1 at and before the start, 0 at and beyond start + depth, evenly falling between", "start below 0, depth at or below 0 and non-finite settings or distance are refused"],
+        "value within 1e-13 relative; refusals are not a number; infinite distances give exactly 0 and 1",
+        ["value 1 at and before the start, 0 at and beyond start + depth, evenly falling between", "start below 0, depth at or below 0, a non-finite start or depth and a distance that is not a number are refused", "plus infinity distance gives 0 and minus infinity gives 1"],
         "The part of the statement of D8-BLENDER-CENSUS-0891 that the linear test leaves unpinned: the pass as an image output, its storage precision and its use in the compositor.",
         "narrowed to the linear mist value (MistValue); the pass output is in D8-BLENDER-SPLITB-5024.", extra_tests=()),
     row("0948", "5025", "MistWorldFalloff",

@@ -419,6 +419,9 @@ for name in ("column",):
     add(QK, name, "given frame with no key clears the selection", "c2", K_COL, [1, 2.5])
     add(QK, name, "given frame of a selected key", "c2", K_COL, [1, 2])
     add(QK, name, "fractional frames match exactly", "c2", K_COL, [0, 0])
+    NEAR = [[(3.0 - 1e-12, 0, 1), (3.0, 1, 0), (3.0 + 1e-12, 2, 0), (math.nextafter(3.0, 4.0) if hasattr(math, "nextafter") else 3.0 + 4.440892098500626e-16, 3, 0), (3.0 - 4.440892098500626e-16, 4, 0)]]
+    add(QK, name, "keys one trillionth or one ulp off the frame are not on it (mode 1)", "c2", NEAR, [1, 3.0])
+    add(QK, name, "keys one trillionth or one ulp off a selected key frame are not on it (mode 0)", "c2", [[(3.0, 0, 1), (3.0 - 1e-12, 1, 0), (3.0 + 1e-12, 2, 0), (3.0 + 4.440892098500626e-16, 3, 0), (3.0 - 4.440892098500626e-16, 4, 0), (3.0, 5, 0)]], [0, 0])
     add(QK, name, "empty list", "c1", K_EMPTY, [0, 0])
     add(QK, name, "column mode 2 refused", "c3", K_COL, [2, 0])
     add(QK, name, "not a number frame refused", "c3", K_COL, [1, NAN])

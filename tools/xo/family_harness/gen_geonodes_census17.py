@@ -281,6 +281,8 @@ def gen_g0196():
     add("case differs so the target is free", base, "weight", "Weight")
     add("a swap is refused one way: renaming a to b when b exists", ["a", "b"], "a", "b")
     add("with duplicate source names the first is renamed", ["x", "y", "x"], "x", "z")
+    add("an empty source changes nothing even when an empty name is in the list", ["a", "", "b"], "", "c")
+    add("an empty target changes nothing even when an empty name is in the list", ["a", "", "b"], "a", "")
     add("no names", [], "a", "b", group=2)
     add("one name renamed", ["a"], "a", "b", group=2)
     add("one name renamed to itself", ["a"], "a", "a", group=2)

@@ -791,7 +791,7 @@ grid_case("negative spacing", 0, 10, 0, -1, 5)
 grid_case("major zero", 0, 10, 0, 1, 0)
 grid_case("major negative", 0, 10, 0, 1, -3)
 # lines just outside and just inside the window edges (tolerance 1e-9 of the spacing)
-for off, tag in ((F(1, 10**10), "1e-10"), (F(1, 10**8), "1e-8")):
+for off, tag in ((F(1, 10**10), "1e-10"), (F(95, 10**11), "0.95e-9"), (F(105, 10**11), "1.05e-9"), (F(1, 10**8), "1e-8")):
     sp = F(4)
     grid_case("window ends %s of a spacing short of a line (above)" % tag, F(0), 12 - sp * F(float(off)), 0, sp, 2)
     grid_case("window starts %s of a spacing beyond a line" % tag, 4 + sp * F(float(off)), 16, 0, sp, 2)
