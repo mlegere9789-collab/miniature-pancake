@@ -1,9 +1,6 @@
 {
  "batch_id": "p2-repair1-lane4-fix",
  "branch": "w0-p2-repair1",
- "split_rows": [
-  "D8-BLENDER-SPLITB-9991"
- ],
  "legacy": false,
  "claim_map": {
   "animops": "animops_sq29.cpp lines 15-772 (all top-level functions, helpers and constants)",
