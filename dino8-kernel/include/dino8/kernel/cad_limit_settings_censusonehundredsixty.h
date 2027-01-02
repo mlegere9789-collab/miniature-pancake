@@ -2,7 +2,7 @@
 
 // Typed settings of the measurable limit, default and mode rows of one program's grease pencil, sequencer, viewport and transform features (counts, sizes,
 // factors, modes chosen from word lists and switches)
-// (header only, namespace dino8::kernel::cadtypedsettingsonehundredfiftynine). The setting kinds, their text rules (Spec, Canonical) come from
+// (header only, namespace dino8::kernel::cadlimitsettingsonehundredsixty). The setting kinds, their text rules (Spec, Canonical) come from
 // model_settings_table.h; this file declares the settings registry and a Model over it that behaves the same way: Set takes the text a person
 // types, checks it against the setting's declared rules, stores the canonical spelling and refuses anything else with a message that
 // names the setting, leaving the stored value as it was; every change that alters a value is journaled for Undo and Redo; Save writes one
@@ -17,7 +17,7 @@
 
 #include "dino8/kernel/model_settings_table.h"
 
-namespace dino8::kernel::cadtypedsettingsonehundredfiftynine {
+namespace dino8::kernel::cadlimitsettingsonehundredsixty {
 
 namespace ms = dino8::kernel::modelsettings;
 
@@ -135,4 +135,4 @@ class Model {
   size_t cursor_ = 0;
 };
 
-}  // namespace dino8::kernel::cadtypedsettingsonehundredfiftynine
+}  // namespace dino8::kernel::cadlimitsettingsonehundredsixty
