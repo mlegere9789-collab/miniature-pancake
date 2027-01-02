@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/cad_limit_settings_censusonehundredsixty.h",
+"line": 33,
+"original": "ms::MkChoice(\"family.reference_position\", {\"not_a_reference\", \"left\", \"right\", \"front\", \"back\", \"bottom\", \"top\", \"center_left_right\", \"center_front_back\", \"center_elevation\"}, \"not_a_reference\"),",
+"mutated": "ms::MkChoice(\"family.reference_position\", {\"not_a_reference\", \"left\", \"right\", \"front\", \"back\", \"bottom\", \"top\", \"center_left_right\", \"center_front_back\", \"center_elevation\"}, \"left\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/cad_limit_settings_censusonehundredsixty.h",
+"line": 33,
+"original": "ms::MkChoice(\"family.reference_position\", {\"not_a_reference\", \"left\", \"right\", \"front\", \"back\", \"bottom\", \"top\", \"center_left_right\", \"center_front_back\", \"center_elevation\"}, \"not_a_reference\"),",
+"mutated": "ms::MkChoice(\"family.reference_positionx\", {\"not_a_reference\", \"left\", \"right\", \"front\", \"back\", \"bottom\", \"top\", \"center_left_right\", \"center_front_back\", \"center_elevation\"}, \"not_a_reference\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/cad_limit_settings_censusonehundredsixty.h",
+"line": 33,
+"original": "ms::MkChoice(\"family.reference_position\", {\"not_a_reference\", \"left\", \"right\", \"front\", \"back\", \"bottom\", \"top\", \"center_left_right\", \"center_front_back\", \"center_elevation\"}, \"not_a_reference\"),",
+"mutated": "ms::MkChoice(\"family.reference_position\", {\"not_a_referencez\", \"left\", \"right\", \"front\", \"back\", \"bottom\", \"top\", \"center_left_right\", \"center_front_back\", \"center_elevation\"}, \"not_a_reference\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/cad_limit_settings_censusonehundredsixty.h",
+"line": 33,
+"original": "ms::MkChoice(\"family.reference_position\", {\"not_a_reference\", \"left\", \"right\", \"front\", \"back\", \"bottom\", \"top\", \"center_left_right\", \"center_front_back\", \"center_elevation\"}, \"not_a_reference\"),",
+"mutated": "ms::MkChoice(\"family.reference_position\", {\"not_a_reference\", \"left\", \"right\", \"front\", \"back\", \"bottom\", \"top\", \"center_left_right\", \"center_front_back\"}, \"not_a_reference\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/cad_limit_settings_censusonehundredsixty.h",
+"line": 33,
+"original": "ms::MkChoice(\"family.reference_position\", {\"not_a_reference\", \"left\", \"right\", \"front\", \"back\", \"bottom\", \"top\", \"center_left_right\", \"center_front_back\", \"center_elevation\"}, \"not_a_reference\"),",
+"mutated": "ms::MkChoice(\"family.reference_position\", {\"not_a_reference\", \"left\", \"right\", \"front\", \"back\", \"bottom\", \"top\", \"center_left_right\", \"center_front_back\", \"center_elevation\", \"zz\"}, \"not_a_reference\"),",
+"status": "killed",
+"round": "word added"
+}
+]

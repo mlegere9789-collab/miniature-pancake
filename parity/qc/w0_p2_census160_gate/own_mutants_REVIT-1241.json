@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/cad_limit_settings_censusonehundredsixty.h",
+"line": 30,
+"original": "ms::MkChoice(\"family.template_kind\", {\"generic_model\", \"metric_door\", \"metric_window\", \"metric_column\", \"metric_structural_column\", \"metric_structural_foundation\", \"metric_furniture\", \"metric_casework\", \"metric_lighting_fixture\", \"metric_mechanical_equipment\", \"metric_plumbing_fixture\", \"metric_generic_annotation\", \"metric_detail_component_line_based\", \"metric_title_block\", \"metric_rebar_shape\", \"metric_entourage\", \"metric_planting\", \"metric_site\", \"metric_specialty_equipment\", \"metric_parking\", \"metric_electrical_equipment\"}, \"generic_model\"),",
+"mutated": "ms::MkChoice(\"family.template_kind\", {\"generic_model\", \"metric_door\", \"metric_window\", \"metric_column\", \"metric_structural_column\", \"metric_structural_foundation\", \"metric_furniture\", \"metric_casework\", \"metric_lighting_fixture\", \"metric_mechanical_equipment\", \"metric_plumbing_fixture\", \"metric_generic_annotation\", \"metric_detail_component_line_based\", \"metric_title_block\", \"metric_rebar_shape\", \"metric_entourage\", \"metric_planting\", \"metric_site\", \"metric_specialty_equipment\", \"metric_parking\", \"metric_electrical_equipment\"}, \"metric_door\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/cad_limit_settings_censusonehundredsixty.h",
+"line": 30,
+"original": "ms::MkChoice(\"family.template_kind\", {\"generic_model\", \"metric_door\", \"metric_window\", \"metric_column\", \"metric_structural_column\", \"metric_structural_foundation\", \"metric_furniture\", \"metric_casework\", \"metric_lighting_fixture\", \"metric_mechanical_equipment\", \"metric_plumbing_fixture\", \"metric_generic_annotation\", \"metric_detail_component_line_based\", \"metric_title_block\", \"metric_rebar_shape\", \"metric_entourage\", \"metric_planting\", \"metric_site\", \"metric_specialty_equipment\", \"metric_parking\", \"metric_electrical_equipment\"}, \"generic_model\"),",
+"mutated": "ms::MkChoice(\"family.template_kindx\", {\"generic_model\", \"metric_door\", \"metric_window\", \"metric_column\", \"metric_structural_column\", \"metric_structural_foundation\", \"metric_furniture\", \"metric_casework\", \"metric_lighting_fixture\", \"metric_mechanical_equipment\", \"metric_plumbing_fixture\", \"metric_generic_annotation\", \"metric_detail_component_line_based\", \"metric_title_block\", \"metric_rebar_shape\", \"metric_entourage\", \"metric_planting\", \"metric_site\", \"metric_specialty_equipment\", \"metric_parking\", \"metric_electrical_equipment\"}, \"generic_model\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/cad_limit_settings_censusonehundredsixty.h",
+"line": 30,
+"original": "ms::MkChoice(\"family.template_kind\", {\"generic_model\", \"metric_door\", \"metric_window\", \"metric_column\", \"metric_structural_column\", \"metric_structural_foundation\", \"metric_furniture\", \"metric_casework\", \"metric_lighting_fixture\", \"metric_mechanical_equipment\", \"metric_plumbing_fixture\", \"metric_generic_annotation\", \"metric_detail_component_line_based\", \"metric_title_block\", \"metric_rebar_shape\", \"metric_entourage\", \"metric_planting\", \"metric_site\", \"metric_specialty_equipment\", \"metric_parking\", \"metric_electrical_equipment\"}, \"generic_model\"),",
+"mutated": "ms::MkChoice(\"family.template_kind\", {\"generic_modelz\", \"metric_door\", \"metric_window\", \"metric_column\", \"metric_structural_column\", \"metric_structural_foundation\", \"metric_furniture\", \"metric_casework\", \"metric_lighting_fixture\", \"metric_mechanical_equipment\", \"metric_plumbing_fixture\", \"metric_generic_annotation\", \"metric_detail_component_line_based\", \"metric_title_block\", \"metric_rebar_shape\", \"metric_entourage\", \"metric_planting\", \"metric_site\", \"metric_specialty_equipment\", \"metric_parking\", \"metric_electrical_equipment\"}, \"generic_model\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/cad_limit_settings_censusonehundredsixty.h",
+"line": 30,
+"original": "ms::MkChoice(\"family.template_kind\", {\"generic_model\", \"metric_door\", \"metric_window\", \"metric_column\", \"metric_structural_column\", \"metric_structural_foundation\", \"metric_furniture\", \"metric_casework\", \"metric_lighting_fixture\", \"metric_mechanical_equipment\", \"metric_plumbing_fixture\", \"metric_generic_annotation\", \"metric_detail_component_line_based\", \"metric_title_block\", \"metric_rebar_shape\", \"metric_entourage\", \"metric_planting\", \"metric_site\", \"metric_specialty_equipment\", \"metric_parking\", \"metric_electrical_equipment\"}, \"generic_model\"),",
+"mutated": "ms::MkChoice(\"family.template_kind\", {\"generic_model\", \"metric_door\", \"metric_window\", \"metric_column\", \"metric_structural_column\", \"metric_structural_foundation\", \"metric_furniture\", \"metric_casework\", \"metric_lighting_fixture\", \"metric_mechanical_equipment\", \"metric_plumbing_fixture\", \"metric_generic_annotation\", \"metric_detail_component_line_based\", \"metric_title_block\", \"metric_rebar_shape\", \"metric_entourage\", \"metric_planting\", \"metric_site\", \"metric_specialty_equipment\", \"metric_parking\"}, \"generic_model\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/cad_limit_settings_censusonehundredsixty.h",
+"line": 30,
+"original": "ms::MkChoice(\"family.template_kind\", {\"generic_model\", \"metric_door\", \"metric_window\", \"metric_column\", \"metric_structural_column\", \"metric_structural_foundation\", \"metric_furniture\", \"metric_casework\", \"metric_lighting_fixture\", \"metric_mechanical_equipment\", \"metric_plumbing_fixture\", \"metric_generic_annotation\", \"metric_detail_component_line_based\", \"metric_title_block\", \"metric_rebar_shape\", \"metric_entourage\", \"metric_planting\", \"metric_site\", \"metric_specialty_equipment\", \"metric_parking\", \"metric_electrical_equipment\"}, \"generic_model\"),",
+"mutated": "ms::MkChoice(\"family.template_kind\", {\"generic_model\", \"metric_door\", \"metric_window\", \"metric_column\", \"metric_structural_column\", \"metric_structural_foundation\", \"metric_furniture\", \"metric_casework\", \"metric_lighting_fixture\", \"metric_mechanical_equipment\", \"metric_plumbing_fixture\", \"metric_generic_annotation\", \"metric_detail_component_line_based\", \"metric_title_block\", \"metric_rebar_shape\", \"metric_entourage\", \"metric_planting\", \"metric_site\", \"metric_specialty_equipment\", \"metric_parking\", \"metric_electrical_equipment\", \"zz\"}, \"generic_model\"),",
+"status": "killed",
+"round": "word added"
+}
+]
