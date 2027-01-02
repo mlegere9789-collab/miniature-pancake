@@ -1,0 +1,106 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/settings_reset_censusonehundredsixtytwo.h",
+"line": 76,
+"original": "ms::MkWhole(\"exchange.incremental_minutes\", 1, 1, 600),",
+"mutated": "ms::MkWhole(\"exchange.incremental_minutes\", 2, 1, 600),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/settings_reset_censusonehundredsixtytwo.h",
+"line": 76,
+"original": "ms::MkWhole(\"exchange.incremental_minutes\", 1, 1, 600),",
+"mutated": "ms::MkWhole(\"exchange.incremental_minutesx\", 1, 1, 600),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/settings_reset_censusonehundredsixtytwo.h",
+"line": 76,
+"original": "ms::MkWhole(\"exchange.incremental_minutes\", 1, 1, 600),",
+"mutated": "ms::MkWhole(\"exchange.incremental_minutes\", 1, 2, 600),",
+"status": "killed",
+"round": "lower bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/settings_reset_censusonehundredsixtytwo.h",
+"line": 76,
+"original": "ms::MkWhole(\"exchange.incremental_minutes\", 1, 1, 600),",
+"mutated": "ms::MkWhole(\"exchange.incremental_minutes\", 1, 0, 600),",
+"status": "killed",
+"round": "lower bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/settings_reset_censusonehundredsixtytwo.h",
+"line": 76,
+"original": "ms::MkWhole(\"exchange.incremental_minutes\", 1, 1, 600),",
+"mutated": "ms::MkWhole(\"exchange.incremental_minutes\", 1, 1, 601),",
+"status": "killed",
+"round": "upper bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/settings_reset_censusonehundredsixtytwo.h",
+"line": 76,
+"original": "ms::MkWhole(\"exchange.incremental_minutes\", 1, 1, 600),",
+"mutated": "ms::MkWhole(\"exchange.incremental_minutes\", 1, 1, 599),",
+"status": "killed",
+"round": "upper bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+"line": 217,
+"original": "if (v > lim) { msg = sp.key + \": outside the allowed range\"; return false; }",
+"mutated": "if (false) { msg = sp.key + \": outside the allowed range\"; return false; }",
+"status": "killed",
+"round": "overflow guard neutralised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/settings_reset_censusonehundredsixtytwo.h",
+"line": 146,
+"original": "if (cur != s.def) ch.push_back({s.key, cur, s.def});",
+"mutated": "if (cur != s.def && ch.size() < 2) ch.push_back({s.key, cur, s.def});",
+"status": "killed",
+"round": "reset of all collects at most two changed settings"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/settings_reset_censusonehundredsixtytwo.h",
+"line": 149,
+"original": "const int n = static_cast<int>(ch.size());",
+"mutated": "const int n = static_cast<int>(ch.size()) > 2 ? 2 : static_cast<int>(ch.size());",
+"status": "killed",
+"round": "reset of all reports at most two changed settings"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/settings_reset_censusonehundredsixtytwo.h",
+"line": 150,
+"original": "for (const Item& it : ch) values_[it.key] = it.after;",
+"mutated": "for (size_t q = 0; q < ch.size() && q < 2; ++q) values_[ch[q].key] = ch[q].after;",
+"status": "killed",
+"round": "reset of all restores at most two settings"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/settings_reset_censusonehundredsixtytwo.h",
+"line": 149,
+"original": "const int n = static_cast<int>(ch.size());",
+"mutated": "const int n = static_cast<int>(ch.size()) > 16 ? 16 : static_cast<int>(ch.size());",
+"status": "killed",
+"round": "reset of all reports at most sixteen changed settings"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/settings_reset_censusonehundredsixtytwo.h",
+"line": 146,
+"original": "if (cur != s.def) ch.push_back({s.key, cur, s.def});",
+"mutated": "if (cur != s.def && ch.size() < 16) ch.push_back({s.key, cur, s.def});",
+"status": "killed",
+"round": "reset of all collects at most sixteen changed settings"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/settings_reset_censusonehundredsixtytwo.h",
+"line": 207,
+"original": "if (kv.second != FindSpec(kv.first)->def) out += ListLine(kv.first);",
+"mutated": "if (kv.second != FindSpec(kv.first)->def && (out.find('\\n') == std::string::npos || out.find('\\n', out.find('\\n') + 1) == std::string::npos)) out += ListLine(kv.first);",
+"status": "killed",
+"round": "changed listing stops after two lines"
+}
+]

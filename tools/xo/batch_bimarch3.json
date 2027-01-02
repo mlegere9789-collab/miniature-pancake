@@ -1,8 +1,11 @@
 {
  "batch_id": "p2-bimarch3",
  "branch": "w0-p2-bimarch3",
- "scope_note": "exhaustive over every valid mutant of the claimed ranges, seed 211 (max-per-line 99, max 3000), run on the worktree at the branch content (commit 3b4b99ed): group dxf = dino8-kernel/src/dxf_doc.cpp lines 20-24, 33-51, 118-165, 167-206, 208-250, 387-433, 523-524, 539-559, 565-581, 646-653, 661-756, 758-763, 776, 789-795 and 801-906 (1162 valid of 1200 candidates, 1092 killed, 70 survived, 94.0 percent; claim map: value-type table, Fail (33-36), trim and number parsing, group writer, release ids, header and section filtering of Write, thumbnail section, SplitRecords (646-653), symbol tables, block sections); excluded from the claim and from the gate: Write lines 525-538 (duplicate and empty section names, OBJECTS ordering) and 560-564 (the pre-write file check), the NUL-in-string refusal at line 207, the table count comparison at line 757, the block name rules at lines 796-800, and EncodeText (lines 435-465, the escaping of text values in the write path), whose text escapes no row claims; group units = dino8-kernel/include/dino8/kernel/cad2d_sysvars.h lines 558-592 (UnitMetres and InsertionScale), seed 212: 29 valid, 29 killed. Survivor labels: tools/xo/family_harness/bimarch3_survivor_labels.json (63 equivalent with the reason per mutant, 2 undefined-behaviour mutants killed under address and undefined-behaviour sanitizers by tools/xo/family_harness/asan_mut_bimarch3.py, 5 outside the claim).",
+ "scope_note": "exhaustive over every valid mutant of the claimed ranges, seed 417 (max-per-line 99, max 3000), run on the worktree at the branch content (tip of the lane3-fix work): group dxf = dino8-kernel/src/dxf_doc.cpp lines 20-24, 33-250, 387-465, 523-524, 539-559, 565-581, 646-653, 661-756 and 758-906 (1417 valid of 1417 candidates, 1287 killed, 87 survived, 93.7 percent; claim map: value-type table, Fail (33-36), the UTF-8 decoder and the escape writer (52-116), trim and number parsing, group writer with the NUL refusal of the binary value encoder (line 207), EncodeText (435-465), release ids, header and section filtering of Write, thumbnail section, SplitRecords (646-653), symbol tables, block sections including the block name rules (IsValidBlockName), the same-name test and the duplicate check); excluded from the claim and from the gate: Write lines 525-538 (duplicate and empty section names, OBJECTS ordering) and 560-564 (the pre-write file check) and the table count comparison at line 757; group units = dino8-kernel/include/dino8/kernel/cad2d_sysvars.h lines 558-592 (UnitMetres and InsertionScale), seed 212: 29 valid, 29 killed. Survivor labels: tools/xo/family_harness/bimarch3_survivor_labels.json (74 equivalent with the reason per mutant, 2 undefined-behaviour mutants killed under address and undefined-behaviour sanitizers by tools/xo/family_harness/asan_mut_bimarch3.py, 11 outside the claim: ill-formed UTF-8 and the other remainder-row behaviour).",
  "legacy": false,
+ "allow_test_edits": [
+  "dino8-kernel/tests/extra/data/fam_bimarch3_data.h:generated table regenerated with added cases; every pre-existing line is kept apart from the numbering of the arrays and the counts of the block row (checked by comparing the lines with the numbering removed)"
+ ],
  "rows": [
   {
    "id": "D8-AUTOCAD-DWGFID-0110",
@@ -372,7 +375,7 @@
     },
     {
      "id": "c5",
-     "text": "an entity record of type BLOCK, ENDBLK, SECTION, ENDSEC or EOF, a malformed entity, external-reference flags without a path, a path without the flags, flags outside 0 to 127 and missing handles are refused"
+     "text": "an entity record of type BLOCK, ENDBLK, SECTION, ENDSEC or EOF, a malformed entity, external-reference flags without a path, a path without the flags, flags outside 0 to 127, missing handles, an empty or too long name, a forbidden character, a star after the first character and a name used twice (letters compared without case) are refused"
     },
     {
      "id": "c6",
@@ -381,6 +384,10 @@
     {
      "id": "c7",
      "text": "a value outside the type of its group code is refused and a value on the type limit accepted, in both encodings"
+    },
+    {
+     "id": "c8",
+     "text": "a text value holding a NUL byte (layer or path) is refused by the binary writer without a file, and a name holding one by the builder"
     }
    ],
    "gate_files": [

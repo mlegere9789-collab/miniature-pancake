@@ -324,8 +324,25 @@ def make_table(seed, scale=1000.0):
     return t
 
 
+def layout_fold(h, H):
+    """Type C layouts by the first and last horizontal angle (range ends within 1e-9 degrees): 0 to 90 mirrors about the 0-180 and the 90-270 planes, 0 to 180 about the 0-180 plane,
+    90 to 270 about the 90-270 plane; a single angle or any other range is read as it stands. h is in [0, 360). Written with remainders, not with the branches of the code."""
+    if len(H) < 2:
+        return h
+    def at(a, b):
+        return abs(H[0] - a) <= 1e-9 and abs(H[-1] - b) <= 1e-9
+    dist0 = abs(((h + 180.0) % 360.0) - 180.0)  # angular distance from the 0 degree direction, 0 to 180
+    if at(0, 90):
+        return min(dist0, 180.0 - dist0)
+    if at(0, 180):
+        return dist0
+    if at(90, 270):
+        return h if 90.0 <= h <= 270.0 else (180.0 - h) % 360.0
+    return h
+
+
 def candela_at(table, v, h, V=None, H=None):
-    """A table over horizontal angles H (rows) and vertical angles V (columns) that the file does not declare symmetric: bilinear, h folded into [0, 360) and then limited
+    """A type C table over horizontal angles H (rows) and vertical angles V (columns): bilinear, h folded into [0, 360), then by the layout the first and last horizontal angle declare (layout_fold) and then limited
     to the first and last horizontal angle, nothing outside the vertical range (a tolerance of 1e-9 degrees at both ends)."""
     V = IES_V if V is None else V
     H = IES_H if H is None else H
@@ -336,6 +353,7 @@ def candela_at(table, v, h, V=None, H=None):
     hh = math.fmod(h, 360.0)
     if hh < 0:
         hh += 360.0
+    hh = layout_fold(hh, H)
     hh = min(max(hh, H[0]), H[-1])
     h1 = 0
     while h1 + 1 < len(H) - 1 and H[h1 + 1] < hh:
@@ -373,6 +391,12 @@ def opening_area(ok, units, w, l, hgt):
         return NAN
     mx = lambda a: a if (a != a or a > 0.0) else 0.0
     return mx(o[0]) * mx(o[1])
+
+
+LAYOUT_SYM = [(0, 90), (1e-9, 90), (1e-9, 180), (0, 180), (90, 270), (0, 90 + 5e-10), (5e-10, 90), (0, 180 + 5e-10), (90 - 5e-10, 270), (90, 270 + 5e-10), (0, 90 - 5e-10)]
+LAYOUT_NEAR = [(0, 89),
+               (0, 90 + 2e-9), (2e-9, 90), (0, 180 + 2e-9), (2e-9, 180), (90 - 2e-9, 270), (90, 270 + 2e-9), (0, 91), (1, 90), (0, 90 + 5e-7), (5e-7, 90), (0, 179), (0, 181), (1, 180), (0, 180 + 5e-7), (5e-7, 180), (90, 269), (90, 271), (89, 270), (91, 270),
+               (90, 270 + 5e-7), (90 - 5e-7, 270), (-90, 270), (0, 359), (1, 360)]
 
 
 def gen_opening():
@@ -439,6 +463,25 @@ def gen_opening():
         tt = rtab(len(H), len(V))
         run("table reads: " + nm, 3, True, 2, 0.6, 0.6, 0.0, qgrid(V, H), t=tt, V=V, H=H)
     # the first two horizontal angles equal (a hard step at the start); the range 0 to 50 is none of the symmetric layouts, so the table is read as it stands
+    lrng2 = random.Random(6062)  # an own generator: the tables of the cases above and below stay as they were
+    def ltab(nh, nv):
+        return [[round(lrng2.uniform(5, 900), 1) for _ in range(nv)] for _ in range(nh)]
+    # the horizontal ranges next to the three symmetric layouts (0 to 90, 0 to 180, 90 to 270) and the tolerance at their ends: each is read as it stands, held between its
+    # first and last angle; a range that starts below 0 and a type C table whose vertical angles run from -90 to 90 are read the same way
+    lq = [(v, h) for v in (20.0, 50.0) for h in (0.0, 30.0, 60.0, 89.5, 100.0, 150.0, 179.5, 200.0, 250.0, 269.5, 300.0, 330.0, 359.5, -20.0)]
+    # the symmetric layouts of a type C table: the horizontal angle is mirrored into the stored range; read over the whole circle and beyond, at the mirror planes and next to them
+    sq = [(v, h) for v in (0.0, 20.0, 50.0, 80.0) for h in (0.0, 15.0, 45.0, 89.0, 90.0, 91.0, 135.0, 165.0, 179.0, 180.0, 181.0, 225.0, 269.0, 270.0, 271.0, 300.0, 345.0, 359.0, 360.0, 450.0, -15.0, -100.0, -200.0)]
+    for lo, hi in LAYOUT_SYM:
+        for nh in (2, 3, 5):
+            Hs = [lo + (hi - lo) * i / (nh - 1.0) for i in range(nh)]
+            run("a type C table with horizontal angles %g to %g, %d angles" % (lo, hi, nh), 3, True, 2, 0.6, 0.6, 0.0, sq, t=ltab(nh, 3), V=[0, 40, 80], H=Hs)
+    for lo, hi in LAYOUT_NEAR:
+        mid = (lo + hi) / 2.0
+        run("a table with horizontal angles %g, %g, %g is read as it stands" % (lo, mid, hi), 3, True, 2, 0.6, 0.6, 0.0, lq, t=ltab(3, 3), V=[0, 40, 80], H=[lo, mid, hi])
+    run("a table with horizontal angles 0 and 89 only", 3, True, 2, 0.6, 0.6, 0.0, lq, t=ltab(2, 3), V=[0, 40, 80], H=[0, 89])
+    run("a table with horizontal angles 90 and 271 only", 3, True, 2, 0.6, 0.6, 0.0, lq, t=ltab(2, 3), V=[0, 40, 80], H=[90, 271])
+    run("a table with vertical angles -90, 0, 90 and horizontal angles -90, 0, 90", 3, True, 2, 0.6, 0.6, 0.0,
+        [(v, h) for v in (-60.0, -10.0, 0.0, 45.0, 89.0) for h in (0.0, 45.0, 90.0, 120.0, 200.0, 350.0, -30.0)], t=ltab(3, 3), V=[-90, 0, 90], H=[-90, 0, 90])
     t0 = [[100.0, 200.0, 300.0, 400.0], [10.0, 20.0, 30.0, 40.0], [500.0, 600.0, 700.0, 800.0]]
     run("a table whose first two horizontal angles are equal, read at and between them", 3, True, 2, 0.6, 0.6, 0.0,
         [(v, h) for v in (0.0, 15.0, 40.0, 75.0) for h in (0.0, 10.0, 25.0, 50.0, 60.0, 360.0)], t=t0, V=[0, 20, 50, 80], H=[0, 0, 50])
@@ -513,6 +556,19 @@ def gen_pose():
         ds = [(1, 0, -1), (1, 0, 0), (2, 0, -1), (0, 1, -1), (-1, 0, -1), (1, 0.2, -3), (0.5, 0, -0.1)]
         want = [lamp_candela(t3r, ang, d, V3r, H3r) for d in ds]
         case(row, "a table whose first horizontal angle is repeated, pose %s" % (ang,), 1, want, p=[1.0, 2, 0.5, 0.5, 0.0] + list(ang), a=V3r, b=H3r, c=ies_cd(t3r), d=[x for d in ds for x in d])
+    # tables whose horizontal range is next to a symmetric layout are read as they stand (columns at the lamp axis equal, so its horizontal angle does not matter)
+    lv = [0, 60, 120, 180]
+    ldirs = [(1, 0, -1), (0, 1, -1), (-1, 0, -1), (0, -1, -1), (1, 1, -0.3), (-0.4, 0.8, -0.2), (1, 0, 0), (0, 0, -1), (0, 0, 1), (0.2, -0.9, 0.5), (-1, -1, 1), (1.3, 0.4, 0.2)]
+    lrng = random.Random(6070)
+    for lo, hi in LAYOUT_NEAR + LAYOUT_SYM:
+        mid = (lo + hi) / 2.0
+        lt = [[round(lrng.uniform(5, 900), 1) for _ in lv] for _ in range(3)]
+        for r in range(3):
+            lt[r][0] = lt[0][0]
+            lt[r][-1] = lt[0][-1]
+        for ang in ((0.0, 0.0, 0.0), (75.0, 0.0, 0.0), (-130.0, 0.0, 0.0)):
+            want = [lamp_candela(lt, ang, d, lv, [lo, mid, hi]) for d in ldirs]
+            case(row, "a table with horizontal angles %g, %g, %g, yaw %g" % (lo, mid, hi, ang[0]), 1, want, p=[1.0, 2, 0.5, 0.5, 0.0] + list(ang), a=lv, b=[lo, mid, hi], c=ies_cd(lt), d=[x for d in ldirs for x in d])
     run("a lamp pitched 180 degrees sees the table backwards", 2, (0.0, 180.0, 0.0), [(0, 0, 1), (0.3, 0, 1), (0, 0, -1)])
 
 
@@ -1497,15 +1553,15 @@ def describe_rows():
         "Table k0603c: 56 text cases (36 accepted spellings, 20 refused) and 9 conversion cases (one per unit and a zero case, and the angle and level case) from gen_enscape.py.",
         "unit index and ok flag exact; converted lengths within 1e-12 relative")
     row("D8-ENSCAPE-SPLITB-0606", "OpeningAreaLight", "IesOpeningArea and IesOpeningLuminance (outscape_sq29.h)",
-        "The luminous opening of a photometric file becomes an area light: its width, length and height in metres follow from the unit type (a file in feet is converted with 1 ft = 0.3048 m, so a square foot is 0.09290304 square metres; a file in metres keeps its numbers) and its area in square metres is width x length with a side that is not above 0 counted as 0 (a point source has area 0 and no luminance, NaN), while a profile that did not parse, has a unit type other than feet or metres or a side that is not a number gives NaN; the luminance seen from a direction at vertical angle v is the candela of the table divided by the area times cos v, and is 0 from 90 degrees up; the candela is read from a table over horizontal angles (rows) and vertical angles (columns) bilinearly, with the horizontal angle folded into one turn and then held between the first and the last horizontal angle of the table (for a table that declares no symmetric layout: a first to last horizontal range that is none of 0 to 90, 0 to 180 and 90 to 270 degrees, and for a type C table not a single angle; the symmetric layouts and the layouts of type A and B tables are left to the remainder row), a repeated horizontal or vertical angle being a hard step, and nothing (0) outside the vertical range of the table with a tolerance of 1e-9 degrees at both ends.",
+        "The luminous opening of a photometric file becomes an area light: its width, length and height in metres follow from the unit type (a file in feet is converted with 1 ft = 0.3048 m, so a square foot is 0.09290304 square metres; a file in metres keeps its numbers) and its area in square metres is width x length with a side that is not above 0 counted as 0 (a point source has area 0 and no luminance, NaN), while a profile that did not parse, has a unit type other than feet or metres or a side that is not a number gives NaN; the luminance seen from a direction at vertical angle v is the candela of the table divided by the area times cos v, and is 0 from 90 degrees up; the candela is read from a table over horizontal angles (rows) and vertical angles (columns) bilinearly, with the horizontal angle folded into one turn, then mirrored by the layout the first and last horizontal angle of a type C table declare (a single angle: that angle; 0 to 90 degrees: into the first quarter turn about the 0-180 and 90-270 planes; 0 to 180: about the 0-180 plane; 90 to 270: about the 90-270 plane; each end of the range within 1e-9 degrees; any other range: as it stands) and then held between the first and the last horizontal angle of the table (the layouts of type A and B tables are left to the remainder row), a repeated horizontal or vertical angle being a hard step, and nothing (0) outside the vertical range of the table with a tolerance of 1e-9 degrees at both ends.",
         [("c1", "area in square metres for files in feet and in metres, and luminance = candela / (area cos v) at several directions"), ("c2", "point sources, negative sides, other unit types, unparsed profiles, non-finite directions and directions from 90 degrees up"), ("c3", "the table read on 2 x 2, 3 x 3, 3 x 4 and 6 x 5 tables at and between the grid angles, with horizontal angles folded, held at the first and last angle, and the 1e-9 degree tolerance of the vertical range")],
-        "the unit handling of photometric files inside the renderer's light loader and the area light being drawn from the opening (equality with the reference application's lights), and the reading of tables that declare a symmetric horizontal layout (horizontal range 0 to 90, 0 to 180 or 90 to 270 degrees for type C, and the front-mirrored and front-signed layouts of type A and B tables), where the horizontal angle is mirrored into the stored range",
-        "Table k0606c: 12 cases with a 7 x 5 full-turn candela table (vertical 0 to 180, horizontal 0 to 360) of 11 query directions each, openings in feet and metres, point sources, negative sides, unit types 0 and 3 and an unparsed file, from gen_enscape.py.",
+        "the unit handling of photometric files inside the renderer's light loader and the area light being drawn from the opening (equality with the reference application's lights), and the reading of type A and B tables (the front-mirrored and front-signed layouts, where the horizontal angle is mirrored or signed into the stored range)",
+        "Table k0606c: 59 cases with a 7 x 5 full-turn candela table (vertical 0 to 180, horizontal 0 to 360) of 11 query directions each, openings in feet and metres, point sources, negative sides, unit types 0 and 3 and an unparsed file, from gen_enscape.py.",
         "each area and luminance within 1e-12 relative of the oracle; NaN where the oracle has NaN")
     row("D8-ENSCAPE-SPLITB-0607", "LampPoseTurnsPattern", "LampPoseFromYawPitchRoll and IesCandelaTowardWorld (outscape_sq29.h)",
-        "A photometric lamp placed with a pose turns its pattern with it: the pose is the rotation Rz(yaw) Ry(pitch) Rx(roll) in degrees (angles that are not finite count as 0), the candela sent toward a world direction is the table value (read as in the opening row, for a table whose first and last horizontal angle are not 0 and 90, 0 and 180 or 90 and 270) at the vertical angle from the lamp's own nadir and the horizontal angle atan2(local y, local x) of that direction in the lamp's frame (on the lamp's axis the horizontal angle does not matter when the table's first and last vertical columns are equal over all horizontal angles, as the planes of a lamp meet there), so a yaw turns the pattern about the vertical axis, a pitch or roll tips the lamp, a full turn restores the pattern, and a zero or non-finite direction, a profile that did not parse or a table without angles gives 0.",
+        "A photometric lamp placed with a pose turns its pattern with it: the pose is the rotation Rz(yaw) Ry(pitch) Rx(roll) in degrees (angles that are not finite count as 0), the candela sent toward a world direction is the table value (a type C table, read as in the opening row) at the vertical angle from the lamp's own nadir and the horizontal angle atan2(local y, local x) of that direction in the lamp's frame (on the lamp's axis the horizontal angle does not matter when the table's first and last vertical columns are equal over all horizontal angles, as the planes of a lamp meet there), so a yaw turns the pattern about the vertical axis, a pitch or roll tips the lamp, a full turn restores the pattern, and a zero or non-finite direction, a profile that did not parse or a table without angles gives 0.",
         [("c1", "candela toward 13 world directions for yaw, pitch, roll and combined poses equals the table read in the lamp's frame"), ("c2", "non-finite angles count as 0, zero and non-finite directions give 0, a full turn restores the pattern, a lamp pitched 180 degrees reads the table upside down")],
-        "the rotation control of the light in the settings window and the transform of the light following its lamp asset in the scene (equality with the reference application), and lamps whose table has a symmetric horizontal layout (first and last horizontal angle 0 and 90, 0 and 180 or 90 and 270)",
+        "the rotation control of the light in the settings window and the transform of the light following its lamp asset in the scene (equality with the reference application), and lamps whose table is of type A or B",
         "Table k0607c: 20 cases with a 7 x 5 candela table whose first and last vertical columns are equal for all horizontal angles, 13 directions each, for poses with yaw 0, 30, 90, 180, 270, 450, -90, 45 and 359, pitch 90, -90, 35 and 180, roll 90 and -40, two combined poses, non-finite angles and degenerate directions, from gen_enscape.py (matrix product written out in Python).",
         "each candela within 1e-12 relative of the oracle")
     row("D8-ENSCAPE-SPLITB-0608", "DistanceHazePerPixel", "ApplyDepthHaze (outscape_sq29.h)",
@@ -1641,8 +1697,8 @@ def write_all():
 CORPUS_DESC = {
     "0601": "a 6-pixel wall image with a 2x2 decal image of alpha 1, 0.5, 1 and 0.25 at opacities 0, 0.25, 0.5, 0.9 and 1 and the edge opacities NaN, 2, -1 and infinity, and an 8-pixel image with pixels outside the box, a pixel that sees no surface and buffers of the wrong length",
     "0603": "36 accepted and 20 refused unit texts, and the material and sound lengths in each of the eight units, a zero case and an angle and level case",
-    "0606": "a 7 x 5 full-turn candela table (vertical 0 to 180 degrees, horizontal 0 to 360) with up to 11 query directions, tables whose first two horizontal angles are equal (ranges 0 to 50 and 20 to 60, read at, below, between and above them), openings in feet and metres, point sources, negative sides, unit types 0 and 3, an unparsed file and non-finite directions, and 2 x 2, 3 x 3, 3 x 4 and 6 x 5 tables and tables with a single or a repeated horizontal or vertical angle read at and between their angles",
-    "0607": "a 7 x 5 candela table whose first and last vertical columns are equal for all horizontal angles, 13 world directions, poses with yaw 0, 30, 90, 180, 270, 450, -90, 45 and 359, pitch 90, -90, 35 and 180, roll 90, -40 and combined poses, non-finite angles and degenerate directions, and a 2 x 2 table",
+    "0606": "a 7 x 5 full-turn candela table (vertical 0 to 180 degrees, horizontal 0 to 360) with up to 11 query directions, tables whose first two horizontal angles are equal (ranges 0 to 50 and 20 to 60, read at, below, between and above them), openings in feet and metres, point sources, negative sides, unit types 0 and 3, an unparsed file and non-finite directions, 2 x 2, 3 x 3, 3 x 4 and 6 x 5 tables, tables with a single or a repeated horizontal or vertical angle read at and between their angles, 25 three-angle tables and two two-angle tables with a horizontal range next to the three symmetric layouts (0 to 89, 0 to 91, 1 to 90, 0 to 90.0000005, 0 to 90.000000002 and the like for 0 to 180 and 90 to 270, and -90 to 270) read as they stand, and the type C layouts 0 to 90, 0 to 180 and 90 to 270 (11 ranges, ends also 1e-9 and 5e-10 degrees off) with 2, 3 and 5 horizontal angles read over the whole circle, at the mirror planes and next to them, and a table with vertical angles from -90 to 90",
+    "0607": "a 7 x 5 candela table whose first and last vertical columns are equal for all horizontal angles, 13 world directions, poses with yaw 0, 30, 90, 180, 270, 450, -90, 45 and 359, pitch 90, -90, 35 and 180, roll 90, -40 and combined poses, non-finite angles and degenerate directions, a 2 x 2 table, and 36 three-row tables whose horizontal range is next to (25) or equal to (11) the layouts 0 to 90, 0 to 180 and 90 to 270 read through three yaw poses each",
     "0608": "a 6-pixel image (black, white and four colours) with depths from 0 to 150000 m at visibilities 200 m, 1 km and 50 km, densities 0.5, 1 and 2, two air colours, background and non-numeric depths, switched-off and unusable settings",
     "0610": "wall, edge, turned, shifted and uncovered-pixel decal cases with a 2x2 image, and unusable boxes, non-finite positions and mismatching buffers",
     "0611": "width 3 typed in each of the eight units on a 2:1 image, height-only, both, neither, tall and square images, and sizes that count as not given",

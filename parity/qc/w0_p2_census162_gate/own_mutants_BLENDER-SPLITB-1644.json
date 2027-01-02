@@ -1,0 +1,90 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/settings_reset_censusonehundredsixtytwo.h",
+"line": 40,
+"original": "ms::MkChoice(\"object.parent.bone_follow\", {\"absolute\", \"relative\"}, \"absolute\"),",
+"mutated": "ms::MkChoice(\"object.parent.bone_follow\", {\"absolute\", \"relative\"}, \"relative\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/settings_reset_censusonehundredsixtytwo.h",
+"line": 40,
+"original": "ms::MkChoice(\"object.parent.bone_follow\", {\"absolute\", \"relative\"}, \"absolute\"),",
+"mutated": "ms::MkChoice(\"object.parent.bone_followx\", {\"absolute\", \"relative\"}, \"absolute\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/settings_reset_censusonehundredsixtytwo.h",
+"line": 40,
+"original": "ms::MkChoice(\"object.parent.bone_follow\", {\"absolute\", \"relative\"}, \"absolute\"),",
+"mutated": "ms::MkChoice(\"object.parent.bone_follow\", {\"absolutez\", \"relative\"}, \"absolute\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/settings_reset_censusonehundredsixtytwo.h",
+"line": 40,
+"original": "ms::MkChoice(\"object.parent.bone_follow\", {\"absolute\", \"relative\"}, \"absolute\"),",
+"mutated": "ms::MkChoice(\"object.parent.bone_follow\", {\"absolute\"}, \"absolute\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/settings_reset_censusonehundredsixtytwo.h",
+"line": 40,
+"original": "ms::MkChoice(\"object.parent.bone_follow\", {\"absolute\", \"relative\"}, \"absolute\"),",
+"mutated": "ms::MkChoice(\"object.parent.bone_follow\", {\"absolute\", \"relative\", \"zz\"}, \"absolute\"),",
+"status": "killed",
+"round": "word added"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/settings_reset_censusonehundredsixtytwo.h",
+"line": 146,
+"original": "if (cur != s.def) ch.push_back({s.key, cur, s.def});",
+"mutated": "if (cur != s.def && ch.size() < 2) ch.push_back({s.key, cur, s.def});",
+"status": "killed",
+"round": "reset of all collects at most two changed settings"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/settings_reset_censusonehundredsixtytwo.h",
+"line": 149,
+"original": "const int n = static_cast<int>(ch.size());",
+"mutated": "const int n = static_cast<int>(ch.size()) > 2 ? 2 : static_cast<int>(ch.size());",
+"status": "killed",
+"round": "reset of all reports at most two changed settings"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/settings_reset_censusonehundredsixtytwo.h",
+"line": 150,
+"original": "for (const Item& it : ch) values_[it.key] = it.after;",
+"mutated": "for (size_t q = 0; q < ch.size() && q < 2; ++q) values_[ch[q].key] = ch[q].after;",
+"status": "killed",
+"round": "reset of all restores at most two settings"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/settings_reset_censusonehundredsixtytwo.h",
+"line": 149,
+"original": "const int n = static_cast<int>(ch.size());",
+"mutated": "const int n = static_cast<int>(ch.size()) > 16 ? 16 : static_cast<int>(ch.size());",
+"status": "killed",
+"round": "reset of all reports at most sixteen changed settings"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/settings_reset_censusonehundredsixtytwo.h",
+"line": 146,
+"original": "if (cur != s.def) ch.push_back({s.key, cur, s.def});",
+"mutated": "if (cur != s.def && ch.size() < 16) ch.push_back({s.key, cur, s.def});",
+"status": "killed",
+"round": "reset of all collects at most sixteen changed settings"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/settings_reset_censusonehundredsixtytwo.h",
+"line": 207,
+"original": "if (kv.second != FindSpec(kv.first)->def) out += ListLine(kv.first);",
+"mutated": "if (kv.second != FindSpec(kv.first)->def && (out.find('\\n') == std::string::npos || out.find('\\n', out.find('\\n') + 1) == std::string::npos)) out += ListLine(kv.first);",
+"status": "killed",
+"round": "changed listing stops after two lines"
+}
+]

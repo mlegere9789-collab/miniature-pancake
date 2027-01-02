@@ -1,0 +1,367 @@
+{
+ "note": "Index of existing byte-identical mutgate2 records (not copied; paths are in this tree). Code and test files of every row verified unchanged between each gate commit and the branch base (git diff --stat empty).",
+ "gates": {
+  "parity/qc/w0_p2_bimarch3_gate/bimarch3_dxf.json": {
+   "family": "bimarch3",
+   "commit": "3b4b99ed972bb25607751df6464124c3fa56f628",
+   "seed": "211",
+   "killed": 1092,
+   "survived": 70,
+   "kill_rate": 0.9398,
+   "lines": [
+    "dino8-kernel/src/dxf_doc.cpp:20-24,33-51,118-165,167-206,208-250,387-433,523-524,539-559,565-581,646-653,661-756,758-763,776-776,789-795,801-906"
+   ],
+   "files": [
+    "dino8-kernel/src/dxf_doc.cpp"
+   ]
+  },
+  "parity/qc/w0_p2_census101_gate/settings.json": {
+   "family": "census101",
+   "commit": "9e619e0adbf7c51f9ea236094fbc21136b2798d3",
+   "seed": "20321",
+   "killed": 74,
+   "survived": 2,
+   "kill_rate": 0.9737,
+   "lines": [],
+   "files": [
+    "dino8-kernel/include/dino8/kernel/drafting_option_settings_census101.h"
+   ]
+  },
+  "parity/qc/w0_p2_census101_gate/table.json": {
+   "family": "census101",
+   "commit": "9e619e0adbf7c51f9ea236094fbc21136b2798d3",
+   "seed": "20322",
+   "killed": 210,
+   "survived": 8,
+   "kill_rate": 0.9633,
+   "lines": [
+    "dino8-kernel/include/dino8/kernel/model_settings_table.h:36-90",
+    "dino8-kernel/include/dino8/kernel/model_settings_table.h:100-109",
+    "dino8-kernel/include/dino8/kernel/model_settings_table.h:184-245",
+    "dino8-kernel/include/dino8/kernel/model_settings_table.h:257-264"
+   ],
+   "files": [
+    "dino8-kernel/include/dino8/kernel/model_settings_table.h"
+   ]
+  },
+  "parity/qc/w0_p2_census108_gate/registry.json": {
+   "family": "census108",
+   "commit": "2ad92079a40a4e5bd7e019177712d0e56709fa96",
+   "seed": "8108",
+   "killed": 74,
+   "survived": 2,
+   "kill_rate": 0.9737,
+   "lines": [
+    "dino8-kernel/include/dino8/kernel/measurement_settings_censusonehundredeight.h:1-182"
+   ],
+   "files": [
+    "dino8-kernel/include/dino8/kernel/measurement_settings_censusonehundredeight.h"
+   ]
+  },
+  "parity/qc/w0_p2_census108_gate/helpers.json": {
+   "family": "census108",
+   "commit": "2ad92079a40a4e5bd7e019177712d0e56709fa96",
+   "seed": "8108",
+   "killed": 43,
+   "survived": 4,
+   "kill_rate": 0.9149,
+   "lines": [
+    "dino8-kernel/include/dino8/kernel/model_settings_table.h:36-108"
+   ],
+   "files": [
+    "dino8-kernel/include/dino8/kernel/model_settings_table.h"
+   ]
+  },
+  "parity/qc/w0_p2_census108_gate/canon.json": {
+   "family": "census108",
+   "commit": "2ad92079a40a4e5bd7e019177712d0e56709fa96",
+   "seed": "8108",
+   "killed": 145,
+   "survived": 4,
+   "kill_rate": 0.9732,
+   "lines": [
+    "dino8-kernel/include/dino8/kernel/model_settings_table.h:184-267"
+   ],
+   "files": [
+    "dino8-kernel/include/dino8/kernel/model_settings_table.h"
+   ]
+  },
+  "parity/qc/w0_p2_census110_gate/family.json": {
+   "family": "census110",
+   "commit": "882c92a65202d01a4da97b110657d84f7e1e8b7d",
+   "seed": "404",
+   "killed": 642,
+   "survived": 6,
+   "kill_rate": 0.9907,
+   "lines": [
+    "dino8-kernel/src/gh_censusonehundredten.cpp:10-248"
+   ],
+   "files": [
+    "dino8-kernel/src/gh_censusonehundredten.cpp"
+   ]
+  },
+  "parity/qc/w0_p2_census112_gate/textcodes.json": {
+   "family": "census112",
+   "commit": "e26084392152a61d2dfcbea96682dc21d2963d6f",
+   "seed": "5531",
+   "killed": 364,
+   "survived": 28,
+   "kill_rate": 0.9286,
+   "lines": [
+    "dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h:207-230",
+    "dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h:241-368",
+    "dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h:371-388",
+    "dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h:394-418"
+   ],
+   "files": [
+    "dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h"
+   ]
+  },
+  "parity/qc/w0_p2_census123_gate/registry.json": {
+   "family": "census123",
+   "commit": "ca8c9faeb34fadcfaee339b2344a18f605af5f18",
+   "seed": "9377",
+   "killed": 74,
+   "survived": 2,
+   "kill_rate": 0.9737,
+   "lines": [
+    "dino8-kernel/include/dino8/kernel/sketchup_workflow_settings_censusonehundredtwentythree.h:1-187"
+   ],
+   "files": [
+    "dino8-kernel/include/dino8/kernel/sketchup_workflow_settings_censusonehundredtwentythree.h"
+   ]
+  },
+  "parity/qc/w0_p2_census123_gate/helpers.json": {
+   "family": "census123",
+   "commit": "ca8c9faeb34fadcfaee339b2344a18f605af5f18",
+   "seed": "9377",
+   "killed": 53,
+   "survived": 4,
+   "kill_rate": 0.9298,
+   "lines": [
+    "dino8-kernel/include/dino8/kernel/model_settings_table.h:23-109"
+   ],
+   "files": [
+    "dino8-kernel/include/dino8/kernel/model_settings_table.h"
+   ]
+  },
+  "parity/qc/w0_p2_census123_gate/canon.json": {
+   "family": "census123",
+   "commit": "ca8c9faeb34fadcfaee339b2344a18f605af5f18",
+   "seed": "9377",
+   "killed": 180,
+   "survived": 4,
+   "kill_rate": 0.9783,
+   "lines": [
+    "dino8-kernel/include/dino8/kernel/model_settings_table.h:184-267"
+   ],
+   "files": [
+    "dino8-kernel/include/dino8/kernel/model_settings_table.h"
+   ]
+  },
+  "parity/qc/w0_p2_census79_gate/draft79.json": {
+   "family": "census79",
+   "commit": "3d2f75734116ba6c68128f3b5a9889b595435c77",
+   "seed": "8131",
+   "killed": 98,
+   "survived": 2,
+   "kill_rate": 0.98,
+   "lines": [
+    "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h:22-210"
+   ],
+   "files": [
+    "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h"
+   ]
+  },
+  "parity/qc/w0_p2_census79_gate/settings38.json": {
+   "family": "census79",
+   "commit": "3d2f75734116ba6c68128f3b5a9889b595435c77",
+   "seed": "8132",
+   "killed": 233,
+   "survived": 8,
+   "kill_rate": 0.9668,
+   "lines": [
+    "dino8-kernel/include/dino8/kernel/model_settings_table.h:36-108,184-267"
+   ],
+   "files": [
+    "dino8-kernel/include/dino8/kernel/model_settings_table.h"
+   ]
+  },
+  "parity/qc/w0_p2_census83_gate/census83.json": {
+   "family": "census83",
+   "commit": "8c80bd5de202723256c2216fff681389d5d5c718",
+   "seed": "31337",
+   "killed": 1584,
+   "survived": 81,
+   "kill_rate": 0.9514,
+   "lines": [],
+   "files": [
+    "dino8-kernel/include/dino8/kernel/canvas_doc_censuseightythree.h"
+   ]
+  },
+  "parity/qc/w0_p2_draft2d_gate/draft2d_cpp.json": {
+   "family": "draft2d",
+   "commit": "168acb57b17594706ec6679e663414d18de36c98",
+   "seed": "78",
+   "killed": 1044,
+   "survived": 27,
+   "kill_rate": 0.9748,
+   "lines": [],
+   "files": [
+    "dino8-kernel/src/cad2d_draft2d.cpp"
+   ]
+  },
+  "parity/qc/w0_p2_enscape_gate/sq29.json": {
+   "family": "enscape",
+   "commit": "f26498751cb5190f5e822f022f6d25ba0da8a6a4",
+   "seed": "31",
+   "killed": 780,
+   "survived": 13,
+   "kill_rate": 0.9836,
+   "lines": [
+    "dino8-kernel/include/dino8/kernel/outscape_sq29.h:28-700"
+   ],
+   "files": [
+    "dino8-kernel/include/dino8/kernel/outscape_sq29.h"
+   ]
+  },
+  "parity/qc/w0_p2_enscape_gate/sq21.json": {
+   "family": "enscape",
+   "commit": "f26498751cb5190f5e822f022f6d25ba0da8a6a4",
+   "seed": "31",
+   "killed": 189,
+   "survived": 2,
+   "kill_rate": 0.9895,
+   "lines": [
+    "dino8-kernel/include/dino8/kernel/outscape_sq21.h:37-48,56-64,66-66,70-73,92-92,118-133,172-175,180-187,336-339,348-356,526-531,540-545"
+   ],
+   "files": [
+    "dino8-kernel/include/dino8/kernel/outscape_sq21.h"
+   ]
+  },
+  "parity/qc/w0_p2_enscape_gate/anim.json": {
+   "family": "enscape",
+   "commit": "f26498751cb5190f5e822f022f6d25ba0da8a6a4",
+   "seed": "31",
+   "killed": 21,
+   "survived": 1,
+   "kill_rate": 0.9545,
+   "lines": [
+    "dino8-kernel/include/dino8/kernel/outscape_anim.h:367-376"
+   ],
+   "files": [
+    "dino8-kernel/include/dino8/kernel/outscape_anim.h"
+   ]
+  },
+  "parity/qc/w0_p2_enscape_gate/ies.json": {
+   "family": "enscape",
+   "commit": "f26498751cb5190f5e822f022f6d25ba0da8a6a4",
+   "seed": "31",
+   "killed": 99,
+   "survived": 10,
+   "kill_rate": 0.9083,
+   "lines": [
+    "dino8-kernel/include/dino8/kernel/outscape_calc.h:339-342,349-351,362-376"
+   ],
+   "files": [
+    "dino8-kernel/include/dino8/kernel/outscape_calc.h"
+   ]
+  },
+  "parity/qc/w0_p2_enscape_gate/small.json": {
+   "family": "enscape",
+   "commit": "f26498751cb5190f5e822f022f6d25ba0da8a6a4",
+   "seed": "31",
+   "killed": 134,
+   "survived": 2,
+   "kill_rate": 0.9853,
+   "lines": [
+    "dino8-kernel/include/dino8/kernel/outscape_sq24.h:33-39,52-58,67-76,81-81"
+   ],
+   "files": [
+    "dino8-kernel/include/dino8/kernel/outscape_sq24.h"
+   ]
+  },
+  "parity/qc/w0_p2_enscape_gate/post.json": {
+   "family": "enscape",
+   "commit": "f26498751cb5190f5e822f022f6d25ba0da8a6a4",
+   "seed": "31",
+   "killed": 118,
+   "survived": 3,
+   "kill_rate": 0.9752,
+   "lines": [
+    "dino8-kernel/include/dino8/kernel/outscape_post.h:34-48,108-113,160-168,234-242"
+   ],
+   "files": [
+    "dino8-kernel/include/dino8/kernel/outscape_post.h"
+   ]
+  },
+  "parity/qc/w0_p2_enscape_gate/calc.json": {
+   "family": "enscape",
+   "commit": "f26498751cb5190f5e822f022f6d25ba0da8a6a4",
+   "seed": "31",
+   "killed": 35,
+   "survived": 2,
+   "kill_rate": 0.9459,
+   "lines": [
+    "dino8-kernel/include/dino8/kernel/outscape_calc.h:48-58,64-67,71-71"
+   ],
+   "files": [
+    "dino8-kernel/include/dino8/kernel/outscape_calc.h"
+   ]
+  },
+  "parity/qc/w0_p2_enscape_gate/grade.json": {
+   "family": "enscape",
+   "commit": "f26498751cb5190f5e822f022f6d25ba0da8a6a4",
+   "seed": "31",
+   "killed": 21,
+   "survived": 0,
+   "kill_rate": 1.0,
+   "lines": [
+    "dino8-kernel/include/dino8/kernel/outscape_grade.h:78-81"
+   ],
+   "files": [
+    "dino8-kernel/include/dino8/kernel/outscape_grade.h"
+   ]
+  },
+  "parity/qc/w0_p2_enscape_gate/rm.json": {
+   "family": "enscape",
+   "commit": "f26498751cb5190f5e822f022f6d25ba0da8a6a4",
+   "seed": "31",
+   "killed": 12,
+   "survived": 0,
+   "kill_rate": 1.0,
+   "lines": [
+    "dino8-kernel/include/dino8/kernel/render_math.h:29-29"
+   ],
+   "files": [
+    "dino8-kernel/include/dino8/kernel/render_math.h"
+   ]
+  },
+  "parity/qc/w0_p2_enscape_gate/cam.json": {
+   "family": "enscape",
+   "commit": "f26498751cb5190f5e822f022f6d25ba0da8a6a4",
+   "seed": "31",
+   "killed": 83,
+   "survived": 1,
+   "kill_rate": 0.9881,
+   "lines": [
+    "dino8-kernel/include/dino8/kernel/outscape_sq26_cam.h:66-83"
+   ],
+   "files": [
+    "dino8-kernel/include/dino8/kernel/outscape_sq26_cam.h"
+   ]
+  },
+  "parity/qc/w0_p2_rigmath_gate/rigmath_family.json": {
+   "family": "rigmath",
+   "commit": "34a6206e01fec89370ef090d52966dc0f04c4013",
+   "seed": "77",
+   "killed": 1672,
+   "survived": 19,
+   "kill_rate": 0.9888,
+   "lines": [],
+   "files": [
+    "dino8-kernel/src/rigmath_sq31.cpp"
+   ]
+  }
+ }
+}
