@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_limit_settings_censusonehundredfiftynine.h",
+"line": 76,
+"original": "ms::MkChoice(\"proportional.falloff\", {\"smooth\", \"sphere\", \"root\", \"inverse_square\", \"sharp\", \"linear\", \"constant\", \"random\"}, \"smooth\"),",
+"mutated": "ms::MkChoice(\"proportional.falloff\", {\"smooth\", \"sphere\", \"root\", \"inverse_square\", \"sharp\", \"linear\", \"constant\", \"random\"}, \"sphere\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_limit_settings_censusonehundredfiftynine.h",
+"line": 76,
+"original": "ms::MkChoice(\"proportional.falloff\", {\"smooth\", \"sphere\", \"root\", \"inverse_square\", \"sharp\", \"linear\", \"constant\", \"random\"}, \"smooth\"),",
+"mutated": "ms::MkChoice(\"proportional.falloffx\", {\"smooth\", \"sphere\", \"root\", \"inverse_square\", \"sharp\", \"linear\", \"constant\", \"random\"}, \"smooth\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_limit_settings_censusonehundredfiftynine.h",
+"line": 76,
+"original": "ms::MkChoice(\"proportional.falloff\", {\"smooth\", \"sphere\", \"root\", \"inverse_square\", \"sharp\", \"linear\", \"constant\", \"random\"}, \"smooth\"),",
+"mutated": "ms::MkChoice(\"proportional.falloff\", {\"smoothz\", \"sphere\", \"root\", \"inverse_square\", \"sharp\", \"linear\", \"constant\", \"random\"}, \"smooth\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_limit_settings_censusonehundredfiftynine.h",
+"line": 76,
+"original": "ms::MkChoice(\"proportional.falloff\", {\"smooth\", \"sphere\", \"root\", \"inverse_square\", \"sharp\", \"linear\", \"constant\", \"random\"}, \"smooth\"),",
+"mutated": "ms::MkChoice(\"proportional.falloff\", {\"smooth\", \"sphere\", \"root\", \"inverse_square\", \"sharp\", \"linear\", \"constant\"}, \"smooth\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_limit_settings_censusonehundredfiftynine.h",
+"line": 76,
+"original": "ms::MkChoice(\"proportional.falloff\", {\"smooth\", \"sphere\", \"root\", \"inverse_square\", \"sharp\", \"linear\", \"constant\", \"random\"}, \"smooth\"),",
+"mutated": "ms::MkChoice(\"proportional.falloff\", {\"smooth\", \"sphere\", \"root\", \"inverse_square\", \"sharp\", \"linear\", \"constant\", \"random\", \"zz\"}, \"smooth\"),",
+"status": "killed",
+"round": "word added"
+}
+]
