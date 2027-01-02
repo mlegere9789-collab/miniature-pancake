@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_limit_settings_censusonehundredfiftynine.h",
+"line": 50,
+"original": "ms::MkChoice(\"sequencer.strip.blend_type\", {\"replace\", \"cross\", \"add\", \"subtract\", \"multiply\", \"screen\", \"overlay\", \"alpha_over\"}, \"replace\"),",
+"mutated": "ms::MkChoice(\"sequencer.strip.blend_type\", {\"replace\", \"cross\", \"add\", \"subtract\", \"multiply\", \"screen\", \"overlay\", \"alpha_over\"}, \"cross\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_limit_settings_censusonehundredfiftynine.h",
+"line": 50,
+"original": "ms::MkChoice(\"sequencer.strip.blend_type\", {\"replace\", \"cross\", \"add\", \"subtract\", \"multiply\", \"screen\", \"overlay\", \"alpha_over\"}, \"replace\"),",
+"mutated": "ms::MkChoice(\"sequencer.strip.blend_typex\", {\"replace\", \"cross\", \"add\", \"subtract\", \"multiply\", \"screen\", \"overlay\", \"alpha_over\"}, \"replace\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_limit_settings_censusonehundredfiftynine.h",
+"line": 50,
+"original": "ms::MkChoice(\"sequencer.strip.blend_type\", {\"replace\", \"cross\", \"add\", \"subtract\", \"multiply\", \"screen\", \"overlay\", \"alpha_over\"}, \"replace\"),",
+"mutated": "ms::MkChoice(\"sequencer.strip.blend_type\", {\"replacez\", \"cross\", \"add\", \"subtract\", \"multiply\", \"screen\", \"overlay\", \"alpha_over\"}, \"replace\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_limit_settings_censusonehundredfiftynine.h",
+"line": 50,
+"original": "ms::MkChoice(\"sequencer.strip.blend_type\", {\"replace\", \"cross\", \"add\", \"subtract\", \"multiply\", \"screen\", \"overlay\", \"alpha_over\"}, \"replace\"),",
+"mutated": "ms::MkChoice(\"sequencer.strip.blend_type\", {\"replace\", \"cross\", \"add\", \"subtract\", \"multiply\", \"screen\", \"overlay\"}, \"replace\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_limit_settings_censusonehundredfiftynine.h",
+"line": 50,
+"original": "ms::MkChoice(\"sequencer.strip.blend_type\", {\"replace\", \"cross\", \"add\", \"subtract\", \"multiply\", \"screen\", \"overlay\", \"alpha_over\"}, \"replace\"),",
+"mutated": "ms::MkChoice(\"sequencer.strip.blend_type\", {\"replace\", \"cross\", \"add\", \"subtract\", \"multiply\", \"screen\", \"overlay\", \"alpha_over\", \"zz\"}, \"replace\"),",
+"status": "killed",
+"round": "word added"
+}
+]

@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_limit_settings_censusonehundredfiftynine.h",
+"line": 58,
+"original": "ms::MkSwitch(\"sequencer.channel.muted\", false),",
+"mutated": "ms::MkSwitch(\"sequencer.channel.muted\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_limit_settings_censusonehundredfiftynine.h",
+"line": 58,
+"original": "ms::MkSwitch(\"sequencer.channel.muted\", false),",
+"mutated": "ms::MkSwitch(\"sequencer.channel.mutedx\", false),",
+"status": "killed",
+"round": "key renamed"
+}
+]

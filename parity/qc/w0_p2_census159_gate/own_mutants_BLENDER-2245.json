@@ -1,0 +1,138 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_limit_settings_censusonehundredfiftynine.h",
+"line": 47,
+"original": "ms::MkReal(\"sequencer.fade.seconds\", 1.0, 0.0, 60.0, false),",
+"mutated": "ms::MkReal(\"sequencer.fade.seconds\", 1.5, 0.0, 60.0, false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_limit_settings_censusonehundredfiftynine.h",
+"line": 47,
+"original": "ms::MkReal(\"sequencer.fade.seconds\", 1.0, 0.0, 60.0, false),",
+"mutated": "ms::MkReal(\"sequencer.fade.secondsx\", 1.0, 0.0, 60.0, false),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_limit_settings_censusonehundredfiftynine.h",
+"line": 47,
+"original": "ms::MkReal(\"sequencer.fade.seconds\", 1.0, 0.0, 60.0, false),",
+"mutated": "ms::MkReal(\"sequencer.fade.seconds\", 1.0, 0.001, 60.0, false),",
+"status": "killed",
+"round": "lower bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_limit_settings_censusonehundredfiftynine.h",
+"line": 47,
+"original": "ms::MkReal(\"sequencer.fade.seconds\", 1.0, 0.0, 60.0, false),",
+"mutated": "ms::MkReal(\"sequencer.fade.seconds\", 1.0, -0.001, 60.0, false),",
+"status": "killed",
+"round": "lower bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_limit_settings_censusonehundredfiftynine.h",
+"line": 47,
+"original": "ms::MkReal(\"sequencer.fade.seconds\", 1.0, 0.0, 60.0, false),",
+"mutated": "ms::MkReal(\"sequencer.fade.seconds\", 1.0, 0.0, 60.06, false),",
+"status": "killed",
+"round": "upper bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_limit_settings_censusonehundredfiftynine.h",
+"line": 47,
+"original": "ms::MkReal(\"sequencer.fade.seconds\", 1.0, 0.0, 60.0, false),",
+"mutated": "ms::MkReal(\"sequencer.fade.seconds\", 1.0, 0.0, 59.94, false),",
+"status": "killed",
+"round": "upper bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_limit_settings_censusonehundredfiftynine.h",
+"line": 47,
+"original": "ms::MkReal(\"sequencer.fade.seconds\", 1.0, 0.0, 60.0, false),",
+"mutated": "ms::MkReal(\"sequencer.fade.seconds\", 1.0, 0.0, 60.0, true),",
+"status": "killed",
+"round": "exclusive bound flag flipped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+"line": 77,
+"original": "std::snprintf(b, sizeof b, \"%.10g\", v);",
+"mutated": "std::snprintf(b, sizeof b, \"%.11g\", v);",
+"status": "killed",
+"round": "real text precision raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+"line": 77,
+"original": "std::snprintf(b, sizeof b, \"%.10g\", v);",
+"mutated": "std::snprintf(b, sizeof b, \"%.9g\", v);",
+"status": "killed",
+"round": "real text precision lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+"line": 77,
+"original": "std::snprintf(b, sizeof b, \"%.10g\", v);",
+"mutated": "std::snprintf(b, sizeof b, \"%.17g\", v);",
+"status": "killed",
+"round": "real text precision raised far"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+"line": 242,
+"original": "if (v < sp.lo || (sp.lo_excl && v == sp.lo) || v > sp.hi) { msg = sp.key + \": outside the allowed range\"; return false; }",
+"mutated": "if (v < sp.lo || (sp.lo_excl && v == sp.lo) || v > sp.hi * (1 + 1e-12)) { msg = sp.key + \": outside the allowed range\"; return false; }",
+"status": "killed",
+"round": "real upper compare loosened by a relative 1e-12"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+"line": 242,
+"original": "if (v < sp.lo || (sp.lo_excl && v == sp.lo) || v > sp.hi) { msg = sp.key + \": outside the allowed range\"; return false; }",
+"mutated": "if (v < sp.lo || (sp.lo_excl && v == sp.lo) || v > sp.hi * (1 - 1e-12)) { msg = sp.key + \": outside the allowed range\"; return false; }",
+"status": "killed",
+"round": "real upper compare tightened by a relative 1e-12"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_limit_settings_censusonehundredfiftynine.h",
+"line": 47,
+"original": "ms::MkReal(\"sequencer.fade.seconds\", 1.0, 0.0, 60.0, false),",
+"mutated": "ms::MkReal(\"sequencer.fade.seconds\", 1.0, 5e-324, 60.0, false),",
+"status": "killed",
+"round": "registry lower bound one double up"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_limit_settings_censusonehundredfiftynine.h",
+"line": 47,
+"original": "ms::MkReal(\"sequencer.fade.seconds\", 1.0, 0.0, 60.0, false),",
+"mutated": "ms::MkReal(\"sequencer.fade.seconds\", 1.0, -5e-324, 60.0, false),",
+"status": "killed",
+"round": "registry lower bound one double down"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_limit_settings_censusonehundredfiftynine.h",
+"line": 47,
+"original": "ms::MkReal(\"sequencer.fade.seconds\", 1.0, 0.0, 60.0, false),",
+"mutated": "ms::MkReal(\"sequencer.fade.seconds\", 1.0, 0.0, 60.00000000000001, false),",
+"status": "killed",
+"round": "registry upper bound one double up"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_limit_settings_censusonehundredfiftynine.h",
+"line": 47,
+"original": "ms::MkReal(\"sequencer.fade.seconds\", 1.0, 0.0, 60.0, false),",
+"mutated": "ms::MkReal(\"sequencer.fade.seconds\", 1.0, 0.0, 59.99999999999999, false),",
+"status": "killed",
+"round": "registry upper bound one double down"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_limit_settings_censusonehundredfiftynine.h",
+"line": 47,
+"original": "ms::MkReal(\"sequencer.fade.seconds\", 1.0, 0.0, 60.0, false),",
+"mutated": "ms::MkReal(\"sequencer.fade.seconds\", 1.0, 0.0, 60.000000000060005, false),",
+"status": "killed",
+"round": "registry upper bound raised by a relative 1e-12"
+}
+]

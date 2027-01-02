@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_limit_settings_censusonehundredfiftynine.h",
+"line": 66,
+"original": "ms::MkSwitch(\"view.material_preview.scene_lights\", false),",
+"mutated": "ms::MkSwitch(\"view.material_preview.scene_lights\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_limit_settings_censusonehundredfiftynine.h",
+"line": 66,
+"original": "ms::MkSwitch(\"view.material_preview.scene_lights\", false),",
+"mutated": "ms::MkSwitch(\"view.material_preview.scene_lightsx\", false),",
+"status": "killed",
+"round": "key renamed"
+}
+]

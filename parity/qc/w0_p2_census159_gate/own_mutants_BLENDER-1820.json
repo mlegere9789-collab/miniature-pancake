@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_limit_settings_censusonehundredfiftynine.h",
+"line": 75,
+"original": "ms::MkChoice(\"transform.orientation\", {\"global\", \"local\", \"normal\", \"gimbal\", \"view\", \"cursor\", \"custom\"}, \"global\"),",
+"mutated": "ms::MkChoice(\"transform.orientation\", {\"global\", \"local\", \"normal\", \"gimbal\", \"view\", \"cursor\", \"custom\"}, \"local\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_limit_settings_censusonehundredfiftynine.h",
+"line": 75,
+"original": "ms::MkChoice(\"transform.orientation\", {\"global\", \"local\", \"normal\", \"gimbal\", \"view\", \"cursor\", \"custom\"}, \"global\"),",
+"mutated": "ms::MkChoice(\"transform.orientationx\", {\"global\", \"local\", \"normal\", \"gimbal\", \"view\", \"cursor\", \"custom\"}, \"global\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_limit_settings_censusonehundredfiftynine.h",
+"line": 75,
+"original": "ms::MkChoice(\"transform.orientation\", {\"global\", \"local\", \"normal\", \"gimbal\", \"view\", \"cursor\", \"custom\"}, \"global\"),",
+"mutated": "ms::MkChoice(\"transform.orientation\", {\"globalz\", \"local\", \"normal\", \"gimbal\", \"view\", \"cursor\", \"custom\"}, \"global\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_limit_settings_censusonehundredfiftynine.h",
+"line": 75,
+"original": "ms::MkChoice(\"transform.orientation\", {\"global\", \"local\", \"normal\", \"gimbal\", \"view\", \"cursor\", \"custom\"}, \"global\"),",
+"mutated": "ms::MkChoice(\"transform.orientation\", {\"global\", \"local\", \"normal\", \"gimbal\", \"view\", \"cursor\"}, \"global\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_limit_settings_censusonehundredfiftynine.h",
+"line": 75,
+"original": "ms::MkChoice(\"transform.orientation\", {\"global\", \"local\", \"normal\", \"gimbal\", \"view\", \"cursor\", \"custom\"}, \"global\"),",
+"mutated": "ms::MkChoice(\"transform.orientation\", {\"global\", \"local\", \"normal\", \"gimbal\", \"view\", \"cursor\", \"custom\", \"zz\"}, \"global\"),",
+"status": "killed",
+"round": "word added"
+}
+]

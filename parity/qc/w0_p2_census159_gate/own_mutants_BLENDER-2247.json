@@ -1,0 +1,58 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_limit_settings_censusonehundredfiftynine.h",
+"line": 49,
+"original": "ms::MkWhole(\"sequencer.strip.crop_px\", 0, 0, 16384),",
+"mutated": "ms::MkWhole(\"sequencer.strip.crop_px\", 1, 0, 16384),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_limit_settings_censusonehundredfiftynine.h",
+"line": 49,
+"original": "ms::MkWhole(\"sequencer.strip.crop_px\", 0, 0, 16384),",
+"mutated": "ms::MkWhole(\"sequencer.strip.crop_pxx\", 0, 0, 16384),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_limit_settings_censusonehundredfiftynine.h",
+"line": 49,
+"original": "ms::MkWhole(\"sequencer.strip.crop_px\", 0, 0, 16384),",
+"mutated": "ms::MkWhole(\"sequencer.strip.crop_px\", 0, 1, 16384),",
+"status": "killed",
+"round": "lower bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_limit_settings_censusonehundredfiftynine.h",
+"line": 49,
+"original": "ms::MkWhole(\"sequencer.strip.crop_px\", 0, 0, 16384),",
+"mutated": "ms::MkWhole(\"sequencer.strip.crop_px\", 0, -1, 16384),",
+"status": "killed",
+"round": "lower bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_limit_settings_censusonehundredfiftynine.h",
+"line": 49,
+"original": "ms::MkWhole(\"sequencer.strip.crop_px\", 0, 0, 16384),",
+"mutated": "ms::MkWhole(\"sequencer.strip.crop_px\", 0, 0, 16385),",
+"status": "killed",
+"round": "upper bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_limit_settings_censusonehundredfiftynine.h",
+"line": 49,
+"original": "ms::MkWhole(\"sequencer.strip.crop_px\", 0, 0, 16384),",
+"mutated": "ms::MkWhole(\"sequencer.strip.crop_px\", 0, 0, 16383),",
+"status": "killed",
+"round": "upper bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+"line": 217,
+"original": "if (v > lim) { msg = sp.key + \": outside the allowed range\"; return false; }",
+"mutated": "if (false) { msg = sp.key + \": outside the allowed range\"; return false; }",
+"status": "killed",
+"round": "overflow guard neutralised"
+}
+]

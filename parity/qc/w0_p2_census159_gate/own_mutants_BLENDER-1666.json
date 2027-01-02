@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_limit_settings_censusonehundredfiftynine.h",
+"line": 70,
+"original": "ms::MkSwitch(\"view.shading.cavity\", false),",
+"mutated": "ms::MkSwitch(\"view.shading.cavity\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_limit_settings_censusonehundredfiftynine.h",
+"line": 70,
+"original": "ms::MkSwitch(\"view.shading.cavity\", false),",
+"mutated": "ms::MkSwitch(\"view.shading.cavityx\", false),",
+"status": "killed",
+"round": "key renamed"
+}
+]
