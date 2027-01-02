@@ -54,6 +54,12 @@ D8_EXTRA_TEST(Sq23Repair3ShpNumbersHeadersAndErrors) {
   d8test::Check(p.bad == 0 && BytesAre(p, 5, {5, 0}), "a plus sign is accepted: +5 is the byte 5");
   p = ParseR3("*6,4,H\n0A,0a,0F,0");
   d8test::Check(p.bad == 0 && BytesAre(p, 6, {10, 10, 15, 0}), "0A, 0a and 0F are hexadecimal 10, 10 and 15");
+  p = ParseR3("*6,4,H\n0f,0ff,0Ff,0");
+  d8test::Check(p.bad == 0 && BytesAre(p, 6, {15, 255, 255, 0}), "0f, 0ff and 0Ff are hexadecimal 15, 255 and 255 (lower case f is a digit)");
+  p = ParseR3("*5,2,X\n\t5\t,0\t\r");
+  d8test::Check(p.bad == 0 && BytesAre(p, 5, {5, 0}), "a tab or a carriage return before or after an item or at the end of a line is trimmed");
+  p = ParseR3("*5,2,X \t\n5,0");
+  d8test::Check(p.bad == 0 && BytesAre(p, 5, {5, 0}) && p.lib[5].name == "X", "blanks after the name are trimmed");
   p = ParseR3("*7,2,H\n010,0");
   d8test::Check(p.bad == 0 && BytesAre(p, 7, {16, 0}), "010 is hexadecimal 16");
   p = ParseR3("*8,2,H\n00,0");
@@ -177,6 +183,29 @@ D8_EXTRA_TEST(Sq23Repair3ShpEveryCodeAtTheEndOfItsBytes) {
     r = InterpretShape(lib, 7, st);
     d8test::Check(!r.ok && r.error == "Position stack overflow in shape 9" && r.pen_down, "a fifth push in a sub-shape names that shape");
   }
+  {
+    ShpLib lib;
+    lib[7].bytes = {7, 8, 2, 0};
+    lib[8].bytes = {7, 9, 0};
+    lib[9].bytes = {6, 0};
+    ShpState st = ShpStart();
+    r = InterpretShape(lib, 7, st);
+    d8test::Check(!r.ok && r.error == "Position stack underflow in shape 9" && r.pen_down, "an error two levels down stops every calling shape at once");
+    // Shapes that fall off the end of their bytes without a closing 0 still return to the caller and give the nesting level back.
+    lib[9].bytes = {1};
+    lib[8].bytes = {4, 1};
+    lib[7].bytes = {7, 9, 2};
+    st = ShpStart();
+    r = InterpretShape(lib, 7, st);
+    d8test::Check(r.ok && !r.pen_down && NearR3(r.scale, 1.0), "a sub-shape without a closing 0 returns to its caller, which goes on (pen up)");
+    ShpBytes many;
+    for (int k = 0; k < 40; ++k) { many.push_back(7); many.push_back(9); }
+    many.push_back(2);
+    lib[7].bytes = many;
+    st = ShpStart();
+    r = InterpretShape(lib, 7, st);
+    d8test::Check(r.ok && !r.pen_down, "forty calls in a row of a sub-shape that ends without 0 do not add up to a nesting error");
+  }
   r = GoR3({8, 3, 4});
   d8test::Check(r.ok && AtR3(r.pos, 3, 4), "a displacement with its two bytes at the very end runs");
   r = GoR3({8, 3});
@@ -188,7 +217,7 @@ D8_EXTRA_TEST(Sq23Repair3ShpEveryCodeAtTheEndOfItsBytes) {
   r = GoR3({9, 0, 0});
   d8test::Check(r.ok && AtR3(r.pos, 0, 0), "an empty displacement list runs");
   r = GoR3({9, 3, 4, 0});
-  d8test::Check(!r.ok && r.error == "shape 7: a displacement list is not closed by (0,0)", "a displacement list that is cut after the pair is an error");
+  d8test::Check(!r.ok && r.error == "shape 7: a displacement list is not closed by (0,0)" && AtR3(r.pos, 3, 4), "a displacement list that is cut after the pair is an error, the pair before it was made");
   r = GoR3({9, 3});
   d8test::Check(!r.ok && r.error == "shape 7: a displacement list is not closed by (0,0)", "a displacement list with one byte is an error");
   r = GoR3({10, 5, 2});
@@ -372,7 +401,8 @@ D8_EXTRA_TEST(Sq23Repair3ShpMakeShapePackingAndLimits) {
   const struct { double x, y; ShpBytes want; } clamp[] = {
       {127, 0, {9, 127, 0, 0, 0, 0}},          {128, 0, {9, 127, 0, 1, 0, 0, 0, 0}},          {-127, 0, {9, 129, 0, 0, 0, 0}},
       {-128, 0, {9, 129, 0, 255, 0, 0, 0, 0}}, {0, 127, {9, 0, 127, 0, 0, 0}},                {0, 128, {9, 0, 127, 0, 1, 0, 0, 0}},
-      {0, -127, {9, 0, 129, 0, 0, 0}},         {0, -128, {9, 0, 129, 0, 255, 0, 0, 0}},       {300, -200, {9, 127, 129, 127, 183, 46, 0, 0, 0, 0}}};
+      {0, -127, {9, 0, 129, 0, 0, 0}},         {0, -128, {9, 0, 129, 0, 255, 0, 0, 0}},       {300, -200, {9, 127, 129, 127, 183, 46, 0, 0, 0, 0}},
+      {-126, 0, {9, 130, 0, 0, 0, 0}},         {0, -126, {9, 0, 130, 0, 0, 0}},               {126, 0, {9, 126, 0, 0, 0, 0}},         {0, 126, {9, 0, 126, 0, 0, 0}}};
   for (const auto& c : clamp) {
     const MadeShape m = MakeShapeFromStrokes({{{0, 0}, {c.x, c.y}}}, 200, "C");
     d8test::Check(m.ok && m.lib.at(200).bytes == c.want, ("the displacement (" + std::to_string(static_cast<int>(c.x)) + "," + std::to_string(static_cast<int>(c.y)) + ") is cut into steps of at most 127").c_str());
@@ -392,5 +422,7 @@ D8_EXTRA_TEST(Sq23Repair3ShpMakeShapePackingAndLimits) {
   d8test::Check(m.ok && m.numbers.size() == 1, "number 1 and a limit of exactly 12 are allowed");
   m = MakeShapeFromStrokes({{{0, 0}, {1, 0}}}, 2, "S", 1.0, 12);
   d8test::Check(m.ok && m.numbers.size() == 1 && m.lib.count(2) == 1, "number 2 is allowed");
+  m = MakeShapeFromStrokes({{{0, 0}, {1, 0}}}, 256, "S");
+  d8test::Check(!m.ok && m.error == "bad number, size limit or units", "a number of 256 is refused by the argument check (not as too many sub-shapes)");
   d8test::Check(!MakeShapeFromStrokes({{{0, 0}, {1, 0}}}, 1, "S", 1.0, 11).ok && !MakeShapeFromStrokes({{{0, 0}, {1, 0}}}, 0, "S").ok, "a limit of 11 and a number of 0 are refused");
 }
