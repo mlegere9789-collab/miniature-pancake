@@ -426,7 +426,7 @@ def build_rows(reg):
         cl = dict(CL)
         if tok:
             cl["c7"] = "the word %s is one of the declared words: it is accepted, stored and written to the saved text under this key" % tok
-        test = "FamCensusOneHundredFortyNine" + camel(key) + (camel(tok) if tok else "")
+        test = "FamCensusOneHundredFiftyFour" + camel(key) + (camel(tok) if tok else "")
         op = "the model setting %s as %s" % (key, type_text(spec))
         rows.append({
             "id": rid, "program_dir": pdir, "key": key, "token": tok, "test": test, "spec": spec,

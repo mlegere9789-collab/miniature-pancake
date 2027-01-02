@@ -248,7 +248,7 @@ def main():
         if c.returncode != 0:
             print("COMPILE-FAILED round %s\n%s" % (name, c.stderr[:600]))
             continue
-        r = run([exe], env=dict(os.environ, DINO8_TEST_FILTER="FamCensusOneHundredFortyNine"), timeout=900)
+        r = run([exe], env=dict(os.environ, DINO8_TEST_FILTER="FamCensusOneHundredFiftyFour"), timeout=900)
         failed = r.stderr + r.stdout
         for rid, (ln, orig, mut) in meta.items():
             dead = ("FAILED: " + rid) in failed
