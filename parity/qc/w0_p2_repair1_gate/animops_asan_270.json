@@ -1,0 +1,34 @@
+[
+ {
+  "file": "dino8-kernel/src/animops_sq29.cpp",
+  "line": 270,
+  "original": "    const bool interior = i > 0 && i + 1 < c.keys.size();",
+  "mutated": "    const bool interior = i > 0 && i + 0 < c.keys.size();",
+  "status": "killed (test failed)",
+  "detail": ""
+ },
+ {
+  "file": "dino8-kernel/src/animops_sq29.cpp",
+  "line": 270,
+  "original": "    const bool interior = i > 0 && i + 1 < c.keys.size();",
+  "mutated": "    const bool interior = i > 0 && i + -1 < c.keys.size();",
+  "status": "killed (test failed)",
+  "detail": ""
+ },
+ {
+  "file": "dino8-kernel/src/animops_sq29.cpp",
+  "line": 270,
+  "original": "    const bool interior = i > 0 && i + 1 < c.keys.size();",
+  "mutated": "    const bool interior = i > 0 && i - 1 < c.keys.size();",
+  "status": "killed (test failed)",
+  "detail": ""
+ },
+ {
+  "file": "dino8-kernel/src/animops_sq29.cpp",
+  "line": 270,
+  "original": "    const bool interior = i > 0 && i + 1 < c.keys.size();",
+  "mutated": "    const bool interior = i > 0 && i + 1 <= c.keys.size();",
+  "status": "killed (test failed)",
+  "detail": ""
+ }
+]

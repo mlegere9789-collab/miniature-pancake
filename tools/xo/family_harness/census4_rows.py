@@ -265,7 +265,7 @@ ROWS += [
         "24 distances for the linear falloff (before, at, just past, a quarter, halfway, three quarters, just before and at the end, beyond, negative, tiny depth, small start, refused start and depth, a start just under 0, a depth of 1e-300, "
         "non-finite distances) against the formula",
         "value within 1e-13 relative; refusals are not a number; infinite distances give exactly 0 and 1",
-        ["value 1 at and before the start, 0 at and beyond start + depth, evenly falling between", "start below 0, depth at or below 0, a non-finite start or depth and a distance that is not a number are refused", "plus infinity distance gives 0 and minus infinity gives 1"],
+        ["value 1 at and before the start (minus infinity included), 0 at and beyond start + depth (plus infinity included), evenly falling between", "start below 0, depth at or below 0, a non-finite start or depth and a distance that is not a number are refused"],
         "The part of the statement of D8-BLENDER-CENSUS-0891 that the linear test leaves unpinned: the pass as an image output, its storage precision and its use in the compositor.",
         "narrowed to the linear mist value (MistValue); the pass output is in D8-BLENDER-SPLITB-5024.", extra_tests=()),
     row("0948", "5025", "MistWorldFalloff",

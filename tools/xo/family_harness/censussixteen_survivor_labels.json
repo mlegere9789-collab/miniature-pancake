@@ -425,15 +425,6 @@
  {
   "gate": "grid",
   "file": "dino8-kernel/src/sq15_bim_layout.cpp",
-  "line": 43,
-  "operator": "arith",
-  "mutation": "- -> +",
-  "label": "equivalent",
-  "reason": "CurtainGridLines: the integer range of the loop is a superset of the needed k (k0 - 1 and kmax + 1 give positions outside (0, length)); changing these by one or the sign of the added term only widens or narrows the part that is outside (0, length) and filtered out by the next line"
- },
- {
-  "gate": "grid",
-  "file": "dino8-kernel/src/sq15_bim_layout.cpp",
   "line": 44,
   "operator": "loop-bound",
   "mutation": "loop bound: last iteration dropped (i + 1 <= n)",

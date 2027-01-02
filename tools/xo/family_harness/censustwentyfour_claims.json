@@ -1,6 +1,6 @@
 {
  "file": "dino8-kernel/src/gh_censustwentyfour.cpp",
- "note": "Claimed code: every function of gh_censustwentyfour.cpp including the anonymous helpers (lines 11-220), gated in two ranges with every mutant the tool generates (--max-per-line 100, --max 3000, both above the candidate counts, so nothing is sampled out), at the branch tip 613da9c7a (code and tests unchanged since), seed 505; tuning runs used seeds 101, 202, 303 and 404 (earlier tips). Survivors are labelled in censustwentyfour_survivor_labels.json. The header declares the functions and result types and holds no logic.",
+ "note": "Claimed code: every function of gh_censustwentyfour.cpp including the anonymous helpers (lines 11-220; Finite, used by RotateDirection, is on line 23), gated in two ranges with every mutant the tool generates (--max-per-line 100, --max 5000, both above the candidate counts, so nothing is sampled out): lines 11-113 (parity/qc/w0_p2_repair1_gate/census24_numbers.json) and lines 114-220 (parity/qc/w0_p2_repair1_gate/census24_shapes.json), both at seed 4419 at commit 4b56c0c4d (the tests kill the Finite mutants return true and not-isnan). Survivors are labelled in censustwentyfour_survivor_labels.json. The header declares the functions and result types and holds no logic.",
  "tests_run": "all 25 tests of the family",
  "groups": [
   {

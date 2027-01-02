@@ -1,0 +1,581 @@
+{
+ "batch_id": "p2-repair1-lane4-fix",
+ "branch": "w0-p2-repair1",
+ "split_rows": [
+  "D8-BLENDER-SPLITB-9991"
+ ],
+ "legacy": false,
+ "claim_map": {
+  "animops": "animops_sq29.cpp lines 15-772 (all top-level functions, helpers and constants)",
+  "census27": "census27_sq31.h lines 31-301",
+  "census17": "geonodes_census17.cpp, the whole file",
+  "census23_bim3": "bim3_calc.h lines 24, 227-270, 295-307, 528",
+  "census24_numbers": "gh_censustwentyfour.cpp lines 11-113 (includes Finite on line 23)",
+  "census24_shapes": "gh_censustwentyfour.cpp lines 114-220 (RotateDirection)",
+  "census16_grid": "sq15_bim_layout.cpp lines 8-9, 13-61",
+  "census16_arch": "arch_calc.cpp lines 10, 21-80, 133-192, 220-250",
+  "census2_g5grid": "cad2d_sq11_snap.h lines 100, 174-201",
+  "census4": "render_census4.h lines 19-151 and the render_math.h ranges of census4_g1own.json and census4_g2col.json (seed 9137 at 815b6855e, unchanged)",
+  "census2_g2tan": "cad2d_census2.h lines 23, 34-42, 87-223 (seed 9137 at 815b6855e, unchanged)"
+ },
+ "rows": [
+  {
+   "id": "D8-BLENDER-CENSUS-0891",
+   "tests": [
+    "extra::BlenderCensus4MistPassLinear"
+   ],
+   "clauses": [
+    {
+     "id": "1",
+     "text": "value 1 at and before the start (minus infinity included), 0 at and beyond start + depth (plus infinity included), evenly falling between"
+    },
+    {
+     "id": "2",
+     "text": "start below 0, depth at or below 0, a non-finite start or depth and a distance that is not a number are refused"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_repair1_gate/census4_g1own.json",
+    "parity/qc/w0_p2_repair1_gate/census4_g2col.json"
+   ],
+   "own_mutants": 1,
+   "own_killed": 1,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-9991"
+   ]
+  },
+  {
+   "id": "D8-REVIT-SPLIT-0014",
+   "tests": [
+    "extra::FamCensusTwentyThreeRampRailing"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "one ramp run: the length is the true hypotenuse, equal bays no longer than the spacing and balusters in each bay (spacings 1.2, 1.5, 2 and 5, widths 0.02 and 0.04, clear limits 0.1 and 0.11)"
+    },
+    {
+     "id": "c2",
+     "text": "a ramp with a level landing (three runs, a post at each vertex shared by the neighbouring runs)"
+    },
+    {
+     "id": "c3",
+     "text": "nothing to plan: an empty path or one vertex has length 0 and no posts; a spacing of 0 or below gives no posts (the length is still the path length); a zero-length segment adds none"
+    },
+    {
+     "id": "c4",
+     "text": "top rail following the host: stations before the start, at the start, inside runs, at vertices, in the middle of the profile and beyond its end (three profiles, rail height 1.0)"
+    },
+    {
+     "id": "c5",
+     "text": "the vertex tolerance: a station within 1e-12 beyond a vertex still belongs to the segment before it (and 5e-10 beyond does not); a profile segment shorter than 1e-12 is a step taking its start elevation, one of exactly 1e-12 or of 5e-10 is interpolated"
+    },
+    {
+     "id": "c6",
+     "text": "a railing that does not follow its host stays at the starting elevation plus the height at every station"
+    },
+    {
+     "id": "c7",
+     "text": "editing the host's slope moves the rail with it: heights at the same stations for slopes 0.05, 1/12, 0.125 and a falling -0.04"
+    },
+    {
+     "id": "c8",
+     "text": "an empty host profile gives the rail height alone"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_repair1_gate/census23_bim3.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-8405"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-0002",
+   "tests": [
+    "extra::Census2CircleCentresTwoObjectsRadius",
+    "extra::Census2ContactToleranceEdges"
+   ],
+   "clauses": [
+    {
+     "id": "1",
+     "text": "lines that cross give four centres, parallel or equal lines none"
+    },
+    {
+     "id": "2",
+     "text": "line and circle or two circles: outside and inside contacts, double contact gives one centre, every centre touches both objects"
+    },
+    {
+     "id": "3",
+     "text": "invalid radius, objects without extent and concentric circles give none"
+    },
+    {
+     "id": "4",
+     "text": "tolerance 1e-9 on both sides: near-contact offsets, line pairs at a sine of 1e-10 and 1e-8 (float-noise parallels included), circle centres 1e-10 and 1e-8 apart, radius differing from the given radius by 1e-10 and 1e-8"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_repair1_gate/census2_g2tan.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-0984",
+   "tests": [
+    "extra::Census2GridLinesFromBaseWithMajorFrequency"
+   ],
+   "clauses": [
+    {
+     "id": "1",
+     "text": "lines at base plus whole multiples of the spacing inside the window, edges included, and lines up to 1e-9 of a spacing outside an edge (offsets 1e-10 and 1e-8 pinned), increasing order"
+    },
+    {
+     "id": "2",
+     "text": "invalid spacing or window gives no lines"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_repair1_gate/census2_g5grid.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0
+  },
+  {
+   "id": "D8-BLENDER-ACTION-0025",
+   "tests": [
+    "extra::FamCensusTwentySevenActionSelectColumn"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "mode 0 selects all keys on the frames of selected keys, nothing selected selects nothing, mode 1 selects the keys on the frame"
+    },
+    {
+     "id": "c2",
+     "text": "a frame with no key clears the selection in mode 1, frames compare exactly, an empty list is returned empty"
+    },
+    {
+     "id": "c3",
+     "text": "column modes 2 and -1 and a not-a-number or infinite frame (in both column modes) are refused"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_repair1_gate/census27_census27.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-8003"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-GRAPH-0052",
+   "tests": [
+    "extra::FamCensusTwentySevenGraphSelectColumn"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "mode 0 selects all keys on the frames of selected keys, nothing selected selects nothing, mode 1 selects the keys on the frame"
+    },
+    {
+     "id": "c2",
+     "text": "a frame with no key clears the selection in mode 1, frames compare exactly, an empty list is returned empty"
+    },
+    {
+     "id": "c3",
+     "text": "column modes 2 and -1 and a not-a-number or infinite frame (in both column modes) are refused"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_repair1_gate/census27_census27.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-8004"
+   ]
+  },
+  {
+   "id": "D8-GH-XFORM-0033",
+   "tests": [
+    "extra::FamCensusTwentyFourRotateDirection"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "rotation about the origin carrying one direction onto the other"
+    },
+    {
+     "id": "c2",
+     "text": "rotation about another centre"
+    },
+    {
+     "id": "c3",
+     "text": "parallel directions leave the point"
+    },
+    {
+     "id": "c4",
+     "text": "zero, opposite and non-finite refused"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_repair1_gate/census24_numbers.json",
+    "parity/qc/w0_p2_repair1_gate/census24_shapes.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-GH-SPLITB-8525"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-GEONODE-0196",
+   "tests": [
+    "extra::FamGeoNodesCensus0196"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the value cases of the table (closed-form and generated inputs of several shapes and sizes) give exactly the result of the stated model, every number of every case compared within the stated tolerance"
+    },
+    {
+     "id": "c2",
+     "text": "the edge cases of the table (empty inputs, out-of-range numbers, degenerate shapes, thresholds on both sides, identities) give the stated result, and each invalid input of the table is refused with std::invalid_argument and no result"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_repair1_gate/census17_census17_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-7813"
+   ],
+   "claim_map": {
+    "file": "dino8-kernel/src/geonodes_census17.cpp",
+    "functions": {
+     "RenameAttribute": [
+      [
+       139,
+       146
+      ]
+     ]
+    },
+    "helpers_anonymous_namespace_lines": [
+     [
+      9,
+      72
+     ]
+    ]
+   }
+  },
+  {
+   "id": "D8-BLENDER-GRAPH-0035",
+   "tests": [
+    "extra::FamAnimopsSetInterpolation"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the result equals the closed form on every main table case: sets the interpolation mode (constant, linear, Bezier or one of the seven easing curves) of the selected keys only, leaving every other key, handle and setting alone, and the curve then evaluates between its keys by those modes: constant holds the left key's value, linear is the straight line, Bezier is the cubic through the keys with the stored handles (handle frames limited to the segment and scaled together when they overreach, a handle pointing backwards or straight up collapsing onto its key) solved on the frame, and the value on a key frame is the key's value"
+    },
+    {
+     "id": "c2",
+     "text": "the same holds on the edge cases of the table: a single key, evaluation exactly on key frames, two-key curves and a Bezier curve evaluated with stored modes"
+    },
+    {
+     "id": "c3",
+     "text": "every invalid argument of the table is refused with an invalid-argument error and nothing else is returned"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_repair1_gate/animops_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-5501"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-GRAPH-0021",
+   "tests": [
+    "extra::FamAnimopsSetEasing"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the result equals the closed form on every main table case: sets the easing (in, out or in-out) of the selected keys only, and a segment whose left key has an easing interpolation (sine, quad, cubic, quart, quint, expo or circ) runs from the left key's value to the right key's value along the standard easing function of that mode and easing at the segment fraction"
+    },
+    {
+     "id": "c2",
+     "text": "the same holds on the edge cases of the table: the ends of the fraction range, both sides of the in-out midpoint, the exponential special cases at 0 and 1, and keys that keep their own easing when unselected"
+    },
+    {
+     "id": "c3",
+     "text": "every invalid argument of the table is refused with an invalid-argument error and nothing else is returned"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_repair1_gate/animops_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-5502"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-GRAPH-0033",
+   "tests": [
+    "extra::FamAnimopsSetHandleType"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the result equals the closed form on every main table case: sets the handle type (free, aligned, vector, auto or auto-clamped) of the left, the right or both handles of the selected keys, then recomputes every handle whose type is a formula: vector puts the handle a third of the way to the neighbouring key (an end key mirrors the handle of its other side), auto puts both handles on the line with the slope between the neighbours at a third of the frame distance to each (slope 0 at an end key), auto-clamped is auto with slope 0 at a key whose value is at least the value of both neighbours or at most the value of both neighbours (ties included), and aligned turns the handle to point away from the opposite one keeping its own length (the left follows the right when both are aligned); free handles keep their place"
+    },
+    {
+     "id": "c2",
+     "text": "the same holds on the edge cases of the table: single-key and two-key curves, flat stretches, extremes, an aligned handle next to a zero-length handle and a curve without keys"
+    },
+    {
+     "id": "c3",
+     "text": "every invalid argument of the table is refused with an invalid-argument error and nothing else is returned"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_repair1_gate/animops_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-5504"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-GRAPH-0022",
+   "tests": [
+    "extra::FamAnimopsEqualizeHandles"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the result equals the closed form on every main table case: gives the left, the right or both handles of the selected keys the stated length along the frame axis on its own side of the key, scaling its value offset from the key by the factor length divided by its old frame extent (a handle on the correct side of its key keeps its direction; one on the wrong side is moved to the correct side with its scaled value offset), leaves a handle that has no frame extent and every unselected key alone, and changes no key, no handle type and no other handle (handles of the input that are away from their formula position stay where they are)"
+    },
+    {
+     "id": "c2",
+     "text": "the same holds on the edge cases of the table: a vertical handle, a handle on the wrong side of its key, no selection, a curve without keys and handles that already have the length"
+    },
+    {
+     "id": "c3",
+     "text": "every invalid argument of the table is refused with an invalid-argument error and nothing else is returned"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_repair1_gate/animops_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-5510"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-GRAPH-0041",
+   "tests": [
+    "extra::FamAnimopsMirrorKeys"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the result equals the closed form on every main table case: mirrors the frames (axis 0) or the values (axis 1) of the selected keys about a centre, taking the handles with them (a frame mirror swaps the left and right handles and their types), sorts the keys by frame, recomputes the formula handles, and refuses a mirror that puts two keys on one frame"
+    },
+    {
+     "id": "c2",
+     "text": "the same holds on the edge cases of the table: a single key, no selection, a key on the mirror line, a negative centre and a curve without keys"
+    },
+    {
+     "id": "c3",
+     "text": "every invalid argument of the table is refused with an invalid-argument error and nothing else is returned"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_repair1_gate/animops_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-5511"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-POSE-0011",
+   "tests": [
+    "extra::FamAnimopsFlipNames"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the result equals the closed form on every main table case: turns the side of a bone name: after setting aside a trailing number group (a dot and digits), the word after the last separator (dot, underscore or dash) is flipped when it is one of L, l, Left, left, LEFT and their right-hand counterparts, otherwise the word before the first separator is flipped by the same rule, and a name with no such word is returned unchanged"
+    },
+    {
+     "id": "c2",
+     "text": "the same holds on the edge cases of the table: names without separators, with no side word, with number groups, with side words that are only part of a word or have another case, and the empty name"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_repair1_gate/animops_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-5528"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-ANIM-0013",
+   "tests": [
+    "extra::FamAnimopsMoveChannels"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the result equals the closed form on every main table case: moves the selected channels of a flat channel list up or down by one place past an unselected neighbour (a selected run moves as one block and stays in order, a selected channel at the end of the list stays), or to the top or the bottom of the list (selected channels first or last in their own order, the others keeping theirs), never changes which channels exist or their fields, and refuses a direction outside 0 to 3"
+    },
+    {
+     "id": "c2",
+     "text": "the same holds on the edge cases of the table: all or no channel selected, one channel, an empty list, selected channels already at the end they move towards and two-channel lists"
+    },
+    {
+     "id": "c3",
+     "text": "every invalid argument of the table is refused with an invalid-argument error and nothing else is returned"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_repair1_gate/animops_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-5529"
+   ]
+  },
+  {
+   "id": "D8-ARCHICAD-CENSUS-0129",
+   "tests": [
+    "extra::FamCensusSixteenStairNumberOfRisers"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "riser counts for rises 2.8, 3.0, 2.4, 1.0 and 5.0 under the default range"
+    },
+    {
+     "id": "c2",
+     "text": "the range limits inclusive: rise 1.9 (10 risers at exactly 0.19), 1.9 plus 5e-10 and 2e-9, rise 0.1 and 0.1 less 2e-9 (one riser at the minimum)"
+    },
+    {
+     "id": "c3",
+     "text": "a reference count orders the list by distance from it, ties to the smaller count: reference 15, 17, 1 and 40 for rise 2.8, and a negative or zero reference leaves the plain order"
+    },
+    {
+     "id": "c4",
+     "text": "a count whose tread cannot fit is dropped: a large minimum tread 0.35 drops the high counts (0.35 tread needs a riser of at most 0.155 to keep the formula) and a minimum tread 0.45 leaves none"
+    },
+    {
+     "id": "c5",
+     "text": "a rise that is not positive offers no count; other limits (range 0.15 to 0.2, minimum 0.12) change the list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_repair1_gate/census16_arch.json"
+   ],
+   "own_mutants": 5,
+   "own_killed": 5,
+   "split_rows": [
+    "D8-ARCHICAD-SPLITB-7604"
+   ]
+  },
+  {
+   "id": "D8-ARCHICAD-CENSUS-0142",
+   "tests": [
+    "extra::FamCensusSixteenDivisionFrame"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "largest spacing 1.2 on lengths 1.0, 1.2, 3.0, 3.6 and 6.1"
+    },
+    {
+     "id": "c2",
+     "text": "the quotient snap: 0.6 over 0.2 style quotients (length 0.6 spacing 0.2, 1.8 over 0.6, 3.3 over 1.1) and one clearly above a whole number"
+    },
+    {
+     "id": "c3",
+     "text": "a number of panels: 1, 2, 3 and 8 on length 5.0, and a leaning grid of 4 panels at 20 degrees"
+    },
+    {
+     "id": "c4",
+     "text": "refusals: a spacing of 0 and a negative spacing, a panel count of 0, 2.5 and negative"
+    },
+    {
+     "id": "c5",
+     "text": "large values: a length 1e4 with largest spacing 1e3, a length 1000.0000005 with spacing 1.0 (within the snap tolerance of 1000 panels)"
+    },
+    {
+     "id": "c6",
+     "text": "the kernel's own limit of a million panels (only the number of interior lines is compared): a million panels from a spacing or from a count is accepted, more are refused"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_repair1_gate/census16_grid.json"
+   ],
+   "own_mutants": 7,
+   "own_killed": 7,
+   "split_rows": [
+    "D8-ARCHICAD-SPLITB-7618"
+   ]
+  },
+  {
+   "id": "D8-ARCHICAD-CENSUS-0140",
+   "tests": [
+    "extra::FamCensusSixteenTransomSpacing"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "a wall 3.6 high divided into 2, 3 and 4 bands"
+    },
+    {
+     "id": "c2",
+     "text": "a largest band 1.0 on heights 2.0, 2.5, 3.0 and 3.7, and 0.9 over 0.3 style quotients"
+    },
+    {
+     "id": "c4",
+     "text": "the snap of the quotient to a whole number is pinned on both sides: 2.1 over 0.7 (a quotient of 3.0000000000000004) gives 3 bands, a quotient 2e-9 above a whole number (3.000000002 over 1.0, inside 1e-9 times the quotient) gives 3 bands, 4e-9 above (outside) and 3.000001 over 1.0 give 4, and the tolerance grows with the quotient (1000.0000005 over 1.0 gives 1000, 1000.000002 over 1.0 gives 1001; only the number of frames is compared there)"
+    },
+    {
+     "id": "c5",
+     "text": "the snap tolerance scales with the quotient"
+    },
+    {
+     "id": "c3",
+     "text": "a band wider than the wall leaves one band and no frame; a band of 0 is refused"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_repair1_gate/census16_grid.json"
+   ],
+   "own_mutants": 5,
+   "own_killed": 5,
+   "split_rows": [
+    "D8-ARCHICAD-SPLITB-7619"
+   ]
+  }
+ ]
+}

@@ -80,7 +80,7 @@
   ],
   "hand_mutants": {
    "line": 100,
-   "note": "the gate tool makes no mutants on a namespace-scope constant (no executed line); hand mutants of kMinGridPixels = 8.0 (7.5, 8.5, 7.0, 9.0, 16.0, 4.0), build and run of extra::Census2, all 6 killed (by the 28 displayed-spacing cases and the 44 grid windows)"
+   "note": "the gate tool makes no mutants on a namespace-scope constant (no executed line); hand mutants of kMinGridPixels = 8.0 (7.5, 8.5, 7.0, 9.0, 16.0, 4.0), build and run of extra::Census2, all 6 killed (by the 28 displayed-spacing cases and the 44 grid windows); repair 1: the edge tolerance eps = spacing * 1e-9 was also mutated by hand to 0.9e-9, 1.1e-9, 2e-9 and 5e-10 of a spacing, all 4 killed by the edge offsets 0.95e-9 (inside) and 1.05e-9 (outside) on both ends"
   }
  },
  "g6osnap": {
