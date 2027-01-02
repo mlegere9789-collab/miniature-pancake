@@ -1,0 +1,122 @@
+[
+ {
+  "file": "dino8-kernel/src/calc_censusonehundredfiftythree.cpp",
+  "line": 19,
+  "original": "std::snprintf(b, sizeof b, \"%.15g\", v);",
+  "mutated": "std::snprintf(b, sizeof b, \"%.15gx\", v);",
+  "status": "killed",
+  "round": "message or word text lengthened by one character"
+ },
+ {
+  "file": "dino8-kernel/src/calc_censusonehundredfiftythree.cpp",
+  "line": 21,
+  "original": "std::snprintf(b, sizeof b, \"%.17g\", v);",
+  "mutated": "std::snprintf(b, sizeof b, \"%.17gx\", v);",
+  "status": "killed",
+  "round": "message or word text lengthened by one character"
+ },
+ {
+  "file": "dino8-kernel/src/calc_censusonehundredfiftythree.cpp",
+  "line": 26,
+  "original": "return std::string(what) + \" needs \" + std::to_string(want) + \" numbers, got \" + std::to_string(got);",
+  "mutated": "return std::string(what) + \" needs x\" + std::to_string(want) + \" numbers, got \" + std::to_string(got);",
+  "status": "killed",
+  "round": "message or word text lengthened by one character"
+ },
+ {
+  "file": "dino8-kernel/src/calc_censusonehundredfiftythree.cpp",
+  "line": 26,
+  "original": "return std::string(what) + \" needs \" + std::to_string(want) + \" numbers, got \" + std::to_string(got);",
+  "mutated": "return std::string(what) + \" needs \" + std::to_string(want) + \" numbers, got x\" + std::to_string(got);",
+  "status": "killed",
+  "round": "message or word text lengthened by one character"
+ },
+ {
+  "file": "dino8-kernel/src/calc_censusonehundredfiftythree.cpp",
+  "line": 32,
+  "original": "if (!std::isfinite(in[i])) return std::string(what) + \" must be finite numbers, got \" + Show(in[i]);",
+  "mutated": "if (!std::isfinite(in[i])) return std::string(what) + \" must be finite numbers, got x\" + Show(in[i]);",
+  "status": "killed",
+  "round": "message or word text lengthened by one character"
+ },
+ {
+  "file": "dino8-kernel/src/calc_censusonehundredfiftythree.cpp",
+  "line": 326,
+  "original": "if (in.size() != 1) return Count(\"a number to round\", 1, in.size());",
+  "mutated": "if (in.size() != 1) return Count(\"a number to roundx\", 1, in.size());",
+  "status": "killed",
+  "round": "message or word text lengthened by one character"
+ },
+ {
+  "file": "dino8-kernel/src/calc_censusonehundredfiftythree.cpp",
+  "line": 326,
+  "original": "if (in.size() != 1) return Count(\"a number to round\", 1, in.size());",
+  "mutated": "if (in.size() != 1) return Count(\"Z number to round\", 1, in.size());",
+  "status": "killed",
+  "round": "first character of the text changed"
+ },
+ {
+  "file": "dino8-kernel/src/calc_censusonehundredfiftythree.cpp",
+  "line": 327,
+  "original": "if (!std::isfinite(in[0])) return \"the number must be finite, got \" + Show(in[0]);",
+  "mutated": "if (!std::isfinite(in[0])) return \"the number must be finite, got x\" + Show(in[0]);",
+  "status": "killed",
+  "round": "message or word text lengthened by one character"
+ },
+ {
+  "file": "dino8-kernel/src/calc_censusonehundredfiftythree.cpp",
+  "line": 327,
+  "original": "if (!std::isfinite(in[0])) return \"the number must be finite, got \" + Show(in[0]);",
+  "mutated": "if (!std::isfinite(in[0])) return \"Zhe number must be finite, got \" + Show(in[0]);",
+  "status": "killed",
+  "round": "first character of the text changed"
+ },
+ {
+  "file": "dino8-kernel/src/calc_censusonehundredfiftythree.cpp",
+  "line": 328,
+  "original": "if (std::fabs(in[0]) > 9007199254740991.0) return \"the number must be within 9007199254740991 of zero, got \" + Show(in[0]);",
+  "mutated": "if (std::fabs(in[0]) > 9007199254740991.0) return \"the number must be within 9007199254740991 of zero, got x\" + Show(in[0]);",
+  "status": "killed",
+  "round": "message or word text lengthened by one character"
+ },
+ {
+  "file": "dino8-kernel/src/calc_censusonehundredfiftythree.cpp",
+  "line": 328,
+  "original": "if (std::fabs(in[0]) > 9007199254740991.0) return \"the number must be within 9007199254740991 of zero, got \" + Show(in[0]);",
+  "mutated": "if (std::fabs(in[0]) > 9007199254740991.0) return \"Zhe number must be within 9007199254740991 of zero, got \" + Show(in[0]);",
+  "status": "killed",
+  "round": "first character of the text changed"
+ },
+ {
+  "file": "dino8-kernel/src/calc_censusonehundredfiftythree.cpp",
+  "line": 328,
+  "original": "if (std::fabs(in[0]) > 9007199254740991.0) return \"the number must be within 9007199254740991 of zero, got \" + Show(in[0]);",
+  "mutated": "if (false) return \"the number must be within 9007199254740991 of zero, got \" + Show(in[0]);",
+  "status": "killed",
+  "round": "size guard of the rounding removed"
+ },
+ {
+  "file": "dino8-kernel/src/calc_censusonehundredfiftythree.cpp",
+  "line": 328,
+  "original": "if (std::fabs(in[0]) > 9007199254740991.0) return \"the number must be within 9007199254740991 of zero, got \" + Show(in[0]);",
+  "mutated": "if (std::fabs(in[0]) > 9007199254740992.0) return \"the number must be within 9007199254740991 of zero, got \" + Show(in[0]);",
+  "status": "killed",
+  "round": "size limit moved by one"
+ },
+ {
+  "file": "dino8-kernel/src/calc_censusonehundredfiftythree.cpp",
+  "line": 20,
+  "original": "if (std::strtod(b, nullptr) == v) return b;",
+  "mutated": "if (true) return b;",
+  "status": "killed",
+  "round": "shortest-digits round trip test removed"
+ },
+ {
+  "file": "dino8-kernel/src/calc_censusonehundredfiftythree.cpp",
+  "line": 19,
+  "original": "std::snprintf(b, sizeof b, \"%.15g\", v);",
+  "mutated": "std::snprintf(b, sizeof b, \"%.10g\", v);",
+  "status": "killed",
+  "round": "fifteen digits cut to ten"
+ }
+]

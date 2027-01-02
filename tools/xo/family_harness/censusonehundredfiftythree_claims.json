@@ -1,0 +1,43 @@
+{
+ "file": "dino8-kernel/src/calc_censusonehundredfiftythree.cpp",
+ "note": "Claimed code: every function of calc_censusonehundredfiftythree.cpp (lines 1-355, the whole file; the header declares the functions and holds no logic), gated with every mutant the tool generates (--max-per-line 100, --max 3000, above the candidate count, so nothing is sampled out), at the branch tip. Survivors are labelled in censusonehundredfiftythree_survivor_labels.json.",
+ "tests_run": "all 27 tests of the family",
+ "groups": [
+  {
+   "gate": "parity/qc/w0_p2_census153_gate/family.json",
+   "file": "dino8-kernel/src/calc_censusonehundredfiftythree.cpp",
+   "lines": "1-355",
+   "what": "axis vectors, vector subtraction, world planes, bounding box corners, colour channels, lightness, saturation, components and range sampling, closed-mesh volume and centroid, point to segment distance, polyline closure and equal division, point equality, rounding, the three text functions and all shared helpers (number text, counts, finite and whole-number checks, colour parsing, mesh checking, integration)",
+   "excluded": "nothing inside the file",
+   "rows": [
+    "D8-REVIT-CENSUS-1668",
+    "D8-REVIT-CENSUS-1669",
+    "D8-REVIT-CENSUS-1670",
+    "D8-REVIT-CENSUS-1672",
+    "D8-REVIT-CENSUS-1685",
+    "D8-REVIT-CENSUS-1686",
+    "D8-REVIT-CENSUS-1687",
+    "D8-REVIT-CENSUS-1696",
+    "D8-REVIT-CENSUS-1697",
+    "D8-REVIT-CENSUS-1724",
+    "D8-REVIT-CENSUS-1725",
+    "D8-REVIT-CENSUS-1726",
+    "D8-REVIT-CENSUS-1727",
+    "D8-REVIT-CENSUS-1728",
+    "D8-REVIT-CENSUS-1729",
+    "D8-REVIT-CENSUS-1731",
+    "D8-REVIT-CENSUS-1733",
+    "D8-REVIT-CENSUS-1635",
+    "D8-REVIT-CENSUS-1636",
+    "D8-REVIT-CENSUS-1658",
+    "D8-REVIT-CENSUS-1604",
+    "D8-REVIT-CENSUS-1610",
+    "D8-REVIT-CENSUS-1663",
+    "D8-ARCHICAD-CENSUS-0458",
+    "D8-ARCHICAD-CENSUS-0453",
+    "D8-ARCHICAD-CENSUS-0454",
+    "D8-ARCHICAD-CENSUS-0455"
+   ]
+  }
+ ]
+}

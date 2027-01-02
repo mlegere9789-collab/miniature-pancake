@@ -1,0 +1,20 @@
+[
+ {
+  "file": "dino8-kernel/src/calc_censusonehundredfiftythree.cpp",
+  "line": 138,
+  "original": "  for (std::size_t t = 0; t < nt; ++t) {",
+  "mutated": "  for (std::size_t t = 0; t <= nt; ++t) {",
+  "operator": "relational",
+  "status": "killed (sanitizer or library assertion abort)",
+  "abort": "ok: D8-ARCHICAD-CENSUS-0458 [size 9007199254740992] the /usr/include/c++/13/bits/stl_vector.h:1147: std::vector<_Tp, _Alloc>::const_reference std::vector<_Tp, _Alloc>::operator[](size_type) const [with _Tp = double; _Alloc = std::allocator<double>; const_reference = const double&; size_type = long u"
+ },
+ {
+  "file": "dino8-kernel/src/calc_censusonehundredfiftythree.cpp",
+  "line": 187,
+  "original": "std::string ColorRed(const Vec& in, Vec& out) { return Channel(in, out, 16); }",
+  "mutated": "std::string ColorRed(const Vec& in, Vec& out) { return Channel(in, out, -16); }",
+  "operator": "unary-minus",
+  "status": "killed (sanitizer or library assertion abort)",
+  "abort": "ok: D8-R/tmp/claude-0/s/459424957204/scratchpad/l2asan/mutated_src.cpp:87:33: runtime error: shift exponent -16 is negative"
+ }
+]

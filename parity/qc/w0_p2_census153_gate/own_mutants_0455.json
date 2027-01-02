@@ -1,0 +1,170 @@
+[
+ {
+  "file": "dino8-kernel/src/calc_censusonehundredfiftythree.cpp",
+  "line": 19,
+  "original": "std::snprintf(b, sizeof b, \"%.15g\", v);",
+  "mutated": "std::snprintf(b, sizeof b, \"%.15gx\", v);",
+  "status": "killed",
+  "round": "message or word text lengthened by one character"
+ },
+ {
+  "file": "dino8-kernel/src/calc_censusonehundredfiftythree.cpp",
+  "line": 21,
+  "original": "std::snprintf(b, sizeof b, \"%.17g\", v);",
+  "mutated": "std::snprintf(b, sizeof b, \"%.17gx\", v);",
+  "status": "killed",
+  "round": "message or word text lengthened by one character"
+ },
+ {
+  "file": "dino8-kernel/src/calc_censusonehundredfiftythree.cpp",
+  "line": 26,
+  "original": "return std::string(what) + \" needs \" + std::to_string(want) + \" numbers, got \" + std::to_string(got);",
+  "mutated": "return std::string(what) + \" needs x\" + std::to_string(want) + \" numbers, got \" + std::to_string(got);",
+  "status": "killed",
+  "round": "message or word text lengthened by one character"
+ },
+ {
+  "file": "dino8-kernel/src/calc_censusonehundredfiftythree.cpp",
+  "line": 26,
+  "original": "return std::string(what) + \" needs \" + std::to_string(want) + \" numbers, got \" + std::to_string(got);",
+  "mutated": "return std::string(what) + \" needs \" + std::to_string(want) + \" numbers, got x\" + std::to_string(got);",
+  "status": "killed",
+  "round": "message or word text lengthened by one character"
+ },
+ {
+  "file": "dino8-kernel/src/calc_censusonehundredfiftythree.cpp",
+  "line": 32,
+  "original": "if (!std::isfinite(in[i])) return std::string(what) + \" must be finite numbers, got \" + Show(in[i]);",
+  "mutated": "if (!std::isfinite(in[i])) return std::string(what) + \" must be finite numbers, got x\" + Show(in[i]);",
+  "status": "killed",
+  "round": "message or word text lengthened by one character"
+ },
+ {
+  "file": "dino8-kernel/src/calc_censusonehundredfiftythree.cpp",
+  "line": 37,
+  "original": "if (!std::isfinite(v) || v != std::floor(v)) return std::string(what) + \" must be a whole number, got \" + Show(v);",
+  "mutated": "if (!std::isfinite(v) || v != std::floor(v)) return std::string(what) + \" must be a whole number, got x\" + Show(v);",
+  "status": "killed",
+  "round": "message or word text lengthened by one character"
+ },
+ {
+  "file": "dino8-kernel/src/calc_censusonehundredfiftythree.cpp",
+  "line": 38,
+  "original": "if (v < lo || v > hi) return std::string(what) + \" must be \" + Show(lo) + \" to \" + Show(hi) + \", got \" + Show(v);",
+  "mutated": "if (v < lo || v > hi) return std::string(what) + \" must be x\" + Show(lo) + \" to \" + Show(hi) + \", got \" + Show(v);",
+  "status": "killed",
+  "round": "message or word text lengthened by one character"
+ },
+ {
+  "file": "dino8-kernel/src/calc_censusonehundredfiftythree.cpp",
+  "line": 38,
+  "original": "if (v < lo || v > hi) return std::string(what) + \" must be \" + Show(lo) + \" to \" + Show(hi) + \", got \" + Show(v);",
+  "mutated": "if (v < lo || v > hi) return std::string(what) + \" must be \" + Show(lo) + \" to x\" + Show(hi) + \", got \" + Show(v);",
+  "status": "killed",
+  "round": "message or word text lengthened by one character"
+ },
+ {
+  "file": "dino8-kernel/src/calc_censusonehundredfiftythree.cpp",
+  "line": 38,
+  "original": "if (v < lo || v > hi) return std::string(what) + \" must be \" + Show(lo) + \" to \" + Show(hi) + \", got \" + Show(v);",
+  "mutated": "if (v < lo || v > hi) return std::string(what) + \" must be \" + Show(lo) + \" to \" + Show(hi) + \", got x\" + Show(v);",
+  "status": "killed",
+  "round": "message or word text lengthened by one character"
+ },
+ {
+  "file": "dino8-kernel/src/calc_censusonehundredfiftythree.cpp",
+  "line": 346,
+  "original": "std::string m = Whole(first, 1, 2147483647, \"the first position\");",
+  "mutated": "std::string m = Whole(first, 1, 2147483647, \"the first positionx\");",
+  "status": "killed",
+  "round": "message or word text lengthened by one character"
+ },
+ {
+  "file": "dino8-kernel/src/calc_censusonehundredfiftythree.cpp",
+  "line": 346,
+  "original": "std::string m = Whole(first, 1, 2147483647, \"the first position\");",
+  "mutated": "std::string m = Whole(first, 1, 2147483647, \"Zhe first position\");",
+  "status": "killed",
+  "round": "first character of the text changed"
+ },
+ {
+  "file": "dino8-kernel/src/calc_censusonehundredfiftythree.cpp",
+  "line": 348,
+  "original": "m = Whole(count, 0, 2147483647, \"the length\");",
+  "mutated": "m = Whole(count, 0, 2147483647, \"the lengthx\");",
+  "status": "killed",
+  "round": "message or word text lengthened by one character"
+ },
+ {
+  "file": "dino8-kernel/src/calc_censusonehundredfiftythree.cpp",
+  "line": 348,
+  "original": "m = Whole(count, 0, 2147483647, \"the length\");",
+  "mutated": "m = Whole(count, 0, 2147483647, \"Zhe length\");",
+  "status": "killed",
+  "round": "first character of the text changed"
+ },
+ {
+  "file": "dino8-kernel/src/calc_censusonehundredfiftythree.cpp",
+  "line": 38,
+  "original": "if (v < lo || v > hi) return std::string(what) + \" must be \" + Show(lo) + \" to \" + Show(hi) + \", got \" + Show(v);",
+  "mutated": "if (v < lo) return std::string(what) + \" must be \" + Show(lo) + \" to \" + Show(hi) + \", got \" + Show(v);",
+  "status": "killed",
+  "round": "upper bound of a whole number removed (overflow guard)"
+ },
+ {
+  "file": "dino8-kernel/src/calc_censusonehundredfiftythree.cpp",
+  "line": 38,
+  "original": "if (v < lo || v > hi) return std::string(what) + \" must be \" + Show(lo) + \" to \" + Show(hi) + \", got \" + Show(v);",
+  "mutated": "if (v > hi) return std::string(what) + \" must be \" + Show(lo) + \" to \" + Show(hi) + \", got \" + Show(v);",
+  "status": "killed",
+  "round": "lower bound of a whole number removed"
+ },
+ {
+  "file": "dino8-kernel/src/calc_censusonehundredfiftythree.cpp",
+  "line": 37,
+  "original": "if (!std::isfinite(v) || v != std::floor(v)) return std::string(what) + \" must be a whole number, got \" + Show(v);",
+  "mutated": "if (!std::isfinite(v) || false) return std::string(what) + \" must be a whole number, got \" + Show(v);",
+  "status": "killed",
+  "round": "whole-number test removed"
+ },
+ {
+  "file": "dino8-kernel/src/calc_censusonehundredfiftythree.cpp",
+  "line": 37,
+  "original": "if (!std::isfinite(v) || v != std::floor(v)) return std::string(what) + \" must be a whole number, got \" + Show(v);",
+  "mutated": "if (v != std::floor(v)) return std::string(what) + \" must be a whole number, got \" + Show(v);",
+  "status": "killed",
+  "round": "finite test removed from a whole number"
+ },
+ {
+  "file": "dino8-kernel/src/calc_censusonehundredfiftythree.cpp",
+  "line": 20,
+  "original": "if (std::strtod(b, nullptr) == v) return b;",
+  "mutated": "if (true) return b;",
+  "status": "killed",
+  "round": "shortest-digits round trip test removed"
+ },
+ {
+  "file": "dino8-kernel/src/calc_censusonehundredfiftythree.cpp",
+  "line": 19,
+  "original": "std::snprintf(b, sizeof b, \"%.15g\", v);",
+  "mutated": "std::snprintf(b, sizeof b, \"%.10g\", v);",
+  "status": "killed",
+  "round": "fifteen digits cut to ten"
+ },
+ {
+  "file": "dino8-kernel/src/calc_censusonehundredfiftythree.cpp",
+  "line": 346,
+  "original": "std::string m = Whole(first, 1, 2147483647, \"the first position\");",
+  "mutated": "std::string m = Whole(first, 1, 2147483648, \"the first position\");",
+  "status": "killed",
+  "round": "text position limit moved by one"
+ },
+ {
+  "file": "dino8-kernel/src/calc_censusonehundredfiftythree.cpp",
+  "line": 348,
+  "original": "m = Whole(count, 0, 2147483647, \"the length\");",
+  "mutated": "m = Whole(count, 0, 2147483648, \"the length\");",
+  "status": "killed",
+  "round": "text position limit moved by one"
+ }
+]
