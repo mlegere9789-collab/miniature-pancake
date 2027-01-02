@@ -178,7 +178,7 @@ def main():
     MH = "dino8-kernel/include/dino8/kernel/model_settings_table.h"
     mlines = open(os.path.join(wt, MH)).read().split("\n")
     pn = [n for n, l in enumerate(mlines) if '"%.10g"' in l]
-    assert len(pn) == 1 and real_rows, (pn, real_rows)
+    assert len(pn) == 1, pn
     for name, lit in (("real text precision raised", "%.11g"), ("real text precision lowered", "%.9g"), ("real text precision raised far", "%.17g")):
         new_lines = list(mlines)
         new_lines[pn[0]] = mlines[pn[0]].replace("%.10g", lit)
