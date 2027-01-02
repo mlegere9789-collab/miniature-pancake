@@ -529,7 +529,8 @@ def gen_blk_rows(o):
           bad("a star in the middle", "AC1015", name="A*B")]
     for ch in forbidden:
         bb.append(bad("the character %s in a name" % ch, "AC1015", name="A" + ch + "B"))
-        bb.append(bad("a name that is the character %s" % ch, "AC1009", name=ch))
+        if ch != "*":  # a name that is one star is an anonymous name
+            bb.append(bad("a name that is the character %s" % ch, "AC1009", name=ch))
     bb.append(bad("a name beginning with the character /", "AC1015", name="/A"))
     bb.append(bad("a name ending with the character `", "AC1015", name="A`"))
     two = lambda label, v, n1, n2: (label, v, [dict(ok, name=n1, handle="B1", end="B2"), dict(ok, name=n2, handle="C1", end="C2")])

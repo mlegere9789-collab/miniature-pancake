@@ -3301,33 +3301,32 @@ static const BlkDef d606[] = {{";", "0", 0, 0, 0, 0, "", "B1", "B0", "B2", nullp
 static const BlkDef d607[] = {{"A?B", "0", 0, 0, 0, 0, "", "B1", "B0", "B2", nullptr, 0}};
 static const BlkDef d608[] = {{"?", "0", 0, 0, 0, 0, "", "B1", "B0", "B2", nullptr, 0}};
 static const BlkDef d609[] = {{"A*B", "0", 0, 0, 0, 0, "", "B1", "B0", "B2", nullptr, 0}};
-static const BlkDef d610[] = {{"*", "0", 0, 0, 0, 0, "", "B1", "B0", "B2", nullptr, 0}};
-static const BlkDef d611[] = {{"A|B", "0", 0, 0, 0, 0, "", "B1", "B0", "B2", nullptr, 0}};
-static const BlkDef d612[] = {{"|", "0", 0, 0, 0, 0, "", "B1", "B0", "B2", nullptr, 0}};
-static const BlkDef d613[] = {{"A,B", "0", 0, 0, 0, 0, "", "B1", "B0", "B2", nullptr, 0}};
-static const BlkDef d614[] = {{",", "0", 0, 0, 0, 0, "", "B1", "B0", "B2", nullptr, 0}};
-static const BlkDef d615[] = {{"A=B", "0", 0, 0, 0, 0, "", "B1", "B0", "B2", nullptr, 0}};
-static const BlkDef d616[] = {{"=", "0", 0, 0, 0, 0, "", "B1", "B0", "B2", nullptr, 0}};
-static const BlkDef d617[] = {{"A`B", "0", 0, 0, 0, 0, "", "B1", "B0", "B2", nullptr, 0}};
-static const BlkDef d618[] = {{"`", "0", 0, 0, 0, 0, "", "B1", "B0", "B2", nullptr, 0}};
-static const BlkDef d619[] = {{"/A", "0", 0, 0, 0, 0, "", "B1", "B0", "B2", nullptr, 0}};
-static const BlkDef d620[] = {{"A`", "0", 0, 0, 0, 0, "", "B1", "B0", "B2", nullptr, 0}};
-static const BlkDef d621[] = {{"DOOR", "0", 0, 0, 0, 0, "", "B1", "B0", "B2", nullptr, 0},
+static const BlkDef d610[] = {{"A|B", "0", 0, 0, 0, 0, "", "B1", "B0", "B2", nullptr, 0}};
+static const BlkDef d611[] = {{"|", "0", 0, 0, 0, 0, "", "B1", "B0", "B2", nullptr, 0}};
+static const BlkDef d612[] = {{"A,B", "0", 0, 0, 0, 0, "", "B1", "B0", "B2", nullptr, 0}};
+static const BlkDef d613[] = {{",", "0", 0, 0, 0, 0, "", "B1", "B0", "B2", nullptr, 0}};
+static const BlkDef d614[] = {{"A=B", "0", 0, 0, 0, 0, "", "B1", "B0", "B2", nullptr, 0}};
+static const BlkDef d615[] = {{"=", "0", 0, 0, 0, 0, "", "B1", "B0", "B2", nullptr, 0}};
+static const BlkDef d616[] = {{"A`B", "0", 0, 0, 0, 0, "", "B1", "B0", "B2", nullptr, 0}};
+static const BlkDef d617[] = {{"`", "0", 0, 0, 0, 0, "", "B1", "B0", "B2", nullptr, 0}};
+static const BlkDef d618[] = {{"/A", "0", 0, 0, 0, 0, "", "B1", "B0", "B2", nullptr, 0}};
+static const BlkDef d619[] = {{"A`", "0", 0, 0, 0, 0, "", "B1", "B0", "B2", nullptr, 0}};
+static const BlkDef d620[] = {{"DOOR", "0", 0, 0, 0, 0, "", "B1", "B0", "B2", nullptr, 0},
     {"DOOR", "0", 0, 0, 0, 0, "", "C1", "B0", "C2", nullptr, 0}};
-static const BlkDef d622[] = {{"Door", "0", 0, 0, 0, 0, "", "B1", "B0", "B2", nullptr, 0},
+static const BlkDef d621[] = {{"Door", "0", 0, 0, 0, 0, "", "B1", "B0", "B2", nullptr, 0},
     {"DOOR", "0", 0, 0, 0, 0, "", "C1", "B0", "C2", nullptr, 0}};
-static const BlkDef d623[] = {{"abc", "0", 0, 0, 0, 0, "", "B1", "B0", "B2", nullptr, 0},
+static const BlkDef d622[] = {{"abc", "0", 0, 0, 0, 0, "", "B1", "B0", "B2", nullptr, 0},
     {"ABC", "0", 0, 0, 0, 0, "", "C1", "B0", "C2", nullptr, 0}};
-static const BlkDef d624[] = {{"*X1", "0", 0, 0, 0, 0, "", "B1", "B0", "B2", nullptr, 0},
+static const BlkDef d623[] = {{"*X1", "0", 0, 0, 0, 0, "", "B1", "B0", "B2", nullptr, 0},
     {"*x1", "0", 0, 0, 0, 0, "", "C1", "B0", "C2", nullptr, 0}};
-static const BlkDef d625[] = {{"Aa Zz_09", "0", 0, 0, 0, 0, "", "B1", "B0", "B2", nullptr, 0},
+static const BlkDef d624[] = {{"Aa Zz_09", "0", 0, 0, 0, 0, "", "B1", "B0", "B2", nullptr, 0},
     {"aA zZ_09", "0", 0, 0, 0, 0, "", "C1", "B0", "C2", nullptr, 0}};
-static const BlkDef d626[] = {{"A", "0", 0, 0, 0, 0, "", "B1", "B0", "B2", nullptr, 0},
+static const BlkDef d625[] = {{"A", "0", 0, 0, 0, 0, "", "B1", "B0", "B2", nullptr, 0},
     {"B", "0", 0, 0, 0, 0, "", "C1", "B0", "C2", nullptr, 0},
     {"a", "0", 0, 0, 0, 0, "", "D1", "B0", "D2", nullptr, 0}};
-static const BlkDef d627[] = {{"T\303\274r", "0", 0, 0, 0, 0, "", "B1", "B0", "B2", nullptr, 0},
+static const BlkDef d626[] = {{"T\303\274r", "0", 0, 0, 0, 0, "", "B1", "B0", "B2", nullptr, 0},
     {"T\303\274r", "0", 0, 0, 0, 0, "", "C1", "B0", "C2", nullptr, 0}};
-static const BlkBad bb628[] = {{"a BLOCK record inside a definition", "AC1015", d559, 1},
+static const BlkBad bb627[] = {{"a BLOCK record inside a definition", "AC1015", d559, 1},
     {"an ENDBLK record as an entity", "AC1015", d562, 1},
     {"a SECTION record as an entity", "AC1015", d565, 1},
     {"an ENDSEC record as an entity", "AC1015", d568, 1},
@@ -3367,61 +3366,60 @@ static const BlkBad bb628[] = {{"a BLOCK record inside a definition", "AC1015", 
     {"the character ? in a name", "AC1015", d607, 1},
     {"a name that is the character ?", "AC1009", d608, 1},
     {"the character * in a name", "AC1015", d609, 1},
-    {"a name that is the character *", "AC1009", d610, 1},
-    {"the character | in a name", "AC1015", d611, 1},
-    {"a name that is the character |", "AC1009", d612, 1},
-    {"the character , in a name", "AC1015", d613, 1},
-    {"a name that is the character ,", "AC1009", d614, 1},
-    {"the character = in a name", "AC1015", d615, 1},
-    {"a name that is the character =", "AC1009", d616, 1},
-    {"the character ` in a name", "AC1015", d617, 1},
-    {"a name that is the character `", "AC1009", d618, 1},
-    {"a name beginning with the character /", "AC1015", d619, 1},
-    {"a name ending with the character `", "AC1015", d620, 1},
-    {"the same name twice", "AC1015", d621, 2},
-    {"names that differ only by case", "AC1015", d622, 2},
-    {"names that differ only by case, release 12", "AC1009", d623, 2},
-    {"the same anonymous name twice", "AC1015", d624, 2},
-    {"mixed case inside a longer name", "AC1015", d625, 2},
-    {"the first name again after another", "AC1015", d626, 3},
-    {"the same name with a non-ASCII letter", "AC1015", d627, 2}};
-static const Grp g629[] = {{0, "BLOCK"}, {2, "A"}, {70, "0"}, {0, "BLOCK"}, {2, "B"}, {70, "0"}, {0, "ENDBLK"}, {0, "ENDBLK"}};
-static const Grp g630[] = {{0, "ENDBLK"}};
-static const Grp g631[] = {{0, "BLOCK"}, {2, "A"}, {70, "0"}};
-static const Grp g632[] = {{0, "LINE"}, {8, "0"}};
-static const Grp g633[] = {{0, "BLOCK"}, {2, "A"}, {2, "B"}, {70, "0"}, {0, "ENDBLK"}};
-static const Grp g634[] = {{2, "A"}, {0, "BLOCK"}, {2, "A"}, {0, "ENDBLK"}};
-static const Grp g635[] = {{0, "BLOCK"}, {2, "A"}, {70, "0"}, {0, "SECTION"}, {0, "ENDBLK"}};
-static const Grp g636[] = {{0, "BLOCK"}, {2, "A"}, {70, "0"}, {1, "a.dwg"}, {0, "ENDBLK"}};
-static const Grp g637[] = {{0, "BLOCK"}, {2, "A"}, {70, "8"}, {0, "ENDBLK"}};
-static const Grp g638[] = {{0, "BLOCK"}, {2, "A"}, {70, "128"}, {0, "ENDBLK"}};
-static const Grp g639[] = {{0, "BLOCK"}, {70, "0"}, {0, "ENDBLK"}};
-static const Grp g640[] = {{0, "BLOCK"}, {2, "A"}, {70, "0"}, {70, "0"}, {0, "ENDBLK"}};
-static const BadSection bs641[] = {{"a BLOCK inside a block", {g629, 8}},
-    {"an ENDBLK without BLOCK", {g630, 1}},
-    {"a block without ENDBLK", {g631, 3}},
-    {"an entity outside a block", {g632, 2}},
-    {"a BLOCK with two names", {g633, 5}},
-    {"a group before the first record", {g634, 4}},
-    {"a SECTION record inside a block", {g635, 5}},
-    {"a path without the xref flags", {g636, 5}},
-    {"xref flag 8 without a path", {g637, 4}},
-    {"flags above 127", {g638, 4}},
-    {"a BLOCK without a name", {g639, 3}},
-    {"a BLOCK with two 70 groups", {g640, 5}}};
-static const BlkCase bc642[] = {{"blocks on other layers with end handles", "AC1015", d300, 3, {g301, 88}, {b302, 1105}, {b303, 881}, nullptr, 0},
+    {"the character | in a name", "AC1015", d610, 1},
+    {"a name that is the character |", "AC1009", d611, 1},
+    {"the character , in a name", "AC1015", d612, 1},
+    {"a name that is the character ,", "AC1009", d613, 1},
+    {"the character = in a name", "AC1015", d614, 1},
+    {"a name that is the character =", "AC1009", d615, 1},
+    {"the character ` in a name", "AC1015", d616, 1},
+    {"a name that is the character `", "AC1009", d617, 1},
+    {"a name beginning with the character /", "AC1015", d618, 1},
+    {"a name ending with the character `", "AC1015", d619, 1},
+    {"the same name twice", "AC1015", d620, 2},
+    {"names that differ only by case", "AC1015", d621, 2},
+    {"names that differ only by case, release 12", "AC1009", d622, 2},
+    {"the same anonymous name twice", "AC1015", d623, 2},
+    {"mixed case inside a longer name", "AC1015", d624, 2},
+    {"the first name again after another", "AC1015", d625, 3},
+    {"the same name with a non-ASCII letter", "AC1015", d626, 2}};
+static const Grp g628[] = {{0, "BLOCK"}, {2, "A"}, {70, "0"}, {0, "BLOCK"}, {2, "B"}, {70, "0"}, {0, "ENDBLK"}, {0, "ENDBLK"}};
+static const Grp g629[] = {{0, "ENDBLK"}};
+static const Grp g630[] = {{0, "BLOCK"}, {2, "A"}, {70, "0"}};
+static const Grp g631[] = {{0, "LINE"}, {8, "0"}};
+static const Grp g632[] = {{0, "BLOCK"}, {2, "A"}, {2, "B"}, {70, "0"}, {0, "ENDBLK"}};
+static const Grp g633[] = {{2, "A"}, {0, "BLOCK"}, {2, "A"}, {0, "ENDBLK"}};
+static const Grp g634[] = {{0, "BLOCK"}, {2, "A"}, {70, "0"}, {0, "SECTION"}, {0, "ENDBLK"}};
+static const Grp g635[] = {{0, "BLOCK"}, {2, "A"}, {70, "0"}, {1, "a.dwg"}, {0, "ENDBLK"}};
+static const Grp g636[] = {{0, "BLOCK"}, {2, "A"}, {70, "8"}, {0, "ENDBLK"}};
+static const Grp g637[] = {{0, "BLOCK"}, {2, "A"}, {70, "128"}, {0, "ENDBLK"}};
+static const Grp g638[] = {{0, "BLOCK"}, {70, "0"}, {0, "ENDBLK"}};
+static const Grp g639[] = {{0, "BLOCK"}, {2, "A"}, {70, "0"}, {70, "0"}, {0, "ENDBLK"}};
+static const BadSection bs640[] = {{"a BLOCK inside a block", {g628, 8}},
+    {"an ENDBLK without BLOCK", {g629, 1}},
+    {"a block without ENDBLK", {g630, 3}},
+    {"an entity outside a block", {g631, 2}},
+    {"a BLOCK with two names", {g632, 5}},
+    {"a group before the first record", {g633, 4}},
+    {"a SECTION record inside a block", {g634, 5}},
+    {"a path without the xref flags", {g635, 5}},
+    {"xref flag 8 without a path", {g636, 4}},
+    {"flags above 127", {g637, 4}},
+    {"a BLOCK without a name", {g638, 3}},
+    {"a BLOCK with two 70 groups", {g639, 5}}};
+static const BlkCase bc641[] = {{"blocks on other layers with end handles", "AC1015", d300, 3, {g301, 88}, {b302, 1105}, {b303, 881}, nullptr, 0},
     {"release 12 block on a layer", "AC1009", d306, 1, {g307, 18}, {b308, 286}, {b309, 227}, nullptr, 0},
     {"release 2018 block", "AC1032", d310, 1, {g311, 18}, {b312, 327}, {b313, 259}, nullptr, 0}};
+static const BlkDef d642[] = {{"B", "0", 0, 0, 0, 0, "", "B1", "B0", "", nullptr, 0}};
 static const BlkDef d643[] = {{"B", "0", 0, 0, 0, 0, "", "B1", "B0", "", nullptr, 0}};
-static const BlkDef d644[] = {{"B", "0", 0, 0, 0, 0, "", "B1", "B0", "", nullptr, 0}};
-static const BlkBad bb645[] = {{"no end handle (release 2000)", "AC1015", d643, 1},
-    {"no end handle (release 2018)", "AC1032", d644, 1}};
-static const Grp g646[] = {{0, "BLOCK"}, {5, "B1"}, {330, "B0"}, {8, "0"}, {2, "A"}, {70, "0"}, {0, "ENDBLK"}, {5, "B2"}, {330, "OTHER"}, {8, "0"}};
-static const Grp g647[] = {{0, "ENDBLK"}, {5, "B2"}, {330, "B0"}, {8, "0"}};
-static const Grp g648[] = {{0, "BLOCK"}, {5, "B1"}, {330, "B0"}, {8, "0"}, {2, "A"}, {70, "0"}};
-static const BadSection bs649[] = {{"an ENDBLK whose owner differs", {g646, 10}},
-    {"an ENDBLK without BLOCK", {g647, 4}},
-    {"a block without ENDBLK", {g648, 6}}};
+static const BlkBad bb644[] = {{"no end handle (release 2000)", "AC1015", d642, 1},
+    {"no end handle (release 2018)", "AC1032", d643, 1}};
+static const Grp g645[] = {{0, "BLOCK"}, {5, "B1"}, {330, "B0"}, {8, "0"}, {2, "A"}, {70, "0"}, {0, "ENDBLK"}, {5, "B2"}, {330, "OTHER"}, {8, "0"}};
+static const Grp g646[] = {{0, "ENDBLK"}, {5, "B2"}, {330, "B0"}, {8, "0"}};
+static const Grp g647[] = {{0, "BLOCK"}, {5, "B1"}, {330, "B0"}, {8, "0"}, {2, "A"}, {70, "0"}};
+static const BadSection bs648[] = {{"an ENDBLK whose owner differs", {g645, 10}},
+    {"an ENDBLK without BLOCK", {g646, 4}},
+    {"a block without ENDBLK", {g647, 6}}};
 
 static const TabRow kRow_0110 = {"D8-AUTOCAD-DWGFID-0110", tc526, 4, bs537, 10, bt544, 5, nullptr, 0, nullptr, 0, nullptr, 0};
 static const TabRow kRow_0111 = {"D8-AUTOCAD-DWGFID-0111", tc545, 4, nullptr, 0, nullptr, 0, nullptr, 0, nullptr, 0, nullptr, 0};
@@ -3432,8 +3430,8 @@ static const TabRow kRow_0115 = {"D8-AUTOCAD-DWGFID-0115", tc552, 3, nullptr, 0,
 static const TabRow kRow_0116 = {"D8-AUTOCAD-DWGFID-0116", tc553, 2, nullptr, 0, nullptr, 0, nullptr, 0, nullptr, 0, nullptr, 0};
 static const TabRow kRow_0117 = {"D8-AUTOCAD-DWGFID-0117", tc554, 2, nullptr, 0, nullptr, 0, nullptr, 0, nullptr, 0, nullptr, 0};
 static const TabRow kRow_0118 = {"D8-AUTOCAD-DWGFID-0118", tc555, 2, nullptr, 0, nullptr, 0, nullptr, 0, nullptr, 0, nullptr, 0};
-static const BlkRow kRow_0121 = {"D8-AUTOCAD-DWGFID-0121", bc556, 11, bb628, 58, bs641, 12};
-static const BlkRow kRow_0122 = {"D8-AUTOCAD-DWGFID-0122", bc642, 3, bb645, 2, bs649, 3};
+static const BlkRow kRow_0121 = {"D8-AUTOCAD-DWGFID-0121", bc556, 11, bb627, 57, bs640, 12};
+static const BlkRow kRow_0122 = {"D8-AUTOCAD-DWGFID-0122", bc641, 3, bb644, 2, bs648, 3};
 static const FileRow kRow_0223 = {"D8-AUTOCAD-DWGFID-0223", fc512, 14};
 static const ThRow kRow_0224 = {"D8-AUTOCAD-DWGFID-0224", th382, 13, bs381, 14};
 static const VerRow kRow_0001 = {"D8-AUTOCAD-DWGFID-0001", k510, 21, va511, 88, fc513, 35};
