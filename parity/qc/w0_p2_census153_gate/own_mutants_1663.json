@@ -1,0 +1,122 @@
+[
+ {
+  "file": "dino8-kernel/src/calc_censusonehundredfiftythree.cpp",
+  "line": 19,
+  "original": "std::snprintf(b, sizeof b, \"%.15g\", v);",
+  "mutated": "std::snprintf(b, sizeof b, \"%.15gx\", v);",
+  "status": "killed",
+  "round": "message or word text lengthened by one character"
+ },
+ {
+  "file": "dino8-kernel/src/calc_censusonehundredfiftythree.cpp",
+  "line": 21,
+  "original": "std::snprintf(b, sizeof b, \"%.17g\", v);",
+  "mutated": "std::snprintf(b, sizeof b, \"%.17gx\", v);",
+  "status": "killed",
+  "round": "message or word text lengthened by one character"
+ },
+ {
+  "file": "dino8-kernel/src/calc_censusonehundredfiftythree.cpp",
+  "line": 26,
+  "original": "return std::string(what) + \" needs \" + std::to_string(want) + \" numbers, got \" + std::to_string(got);",
+  "mutated": "return std::string(what) + \" needs x\" + std::to_string(want) + \" numbers, got \" + std::to_string(got);",
+  "status": "killed",
+  "round": "message or word text lengthened by one character"
+ },
+ {
+  "file": "dino8-kernel/src/calc_censusonehundredfiftythree.cpp",
+  "line": 26,
+  "original": "return std::string(what) + \" needs \" + std::to_string(want) + \" numbers, got \" + std::to_string(got);",
+  "mutated": "return std::string(what) + \" needs \" + std::to_string(want) + \" numbers, got x\" + std::to_string(got);",
+  "status": "killed",
+  "round": "message or word text lengthened by one character"
+ },
+ {
+  "file": "dino8-kernel/src/calc_censusonehundredfiftythree.cpp",
+  "line": 32,
+  "original": "if (!std::isfinite(in[i])) return std::string(what) + \" must be finite numbers, got \" + Show(in[i]);",
+  "mutated": "if (!std::isfinite(in[i])) return std::string(what) + \" must be finite numbers, got x\" + Show(in[i]);",
+  "status": "killed",
+  "round": "message or word text lengthened by one character"
+ },
+ {
+  "file": "dino8-kernel/src/calc_censusonehundredfiftythree.cpp",
+  "line": 317,
+  "original": "if (in.size() != 7) return Count(\"two points and a tolerance\", 7, in.size());",
+  "mutated": "if (in.size() != 7) return Count(\"two points and a tolerancex\", 7, in.size());",
+  "status": "killed",
+  "round": "message or word text lengthened by one character"
+ },
+ {
+  "file": "dino8-kernel/src/calc_censusonehundredfiftythree.cpp",
+  "line": 317,
+  "original": "if (in.size() != 7) return Count(\"two points and a tolerance\", 7, in.size());",
+  "mutated": "if (in.size() != 7) return Count(\"Zwo points and a tolerance\", 7, in.size());",
+  "status": "killed",
+  "round": "first character of the text changed"
+ },
+ {
+  "file": "dino8-kernel/src/calc_censusonehundredfiftythree.cpp",
+  "line": 318,
+  "original": "std::string m = Finite(in, 0, in.size() - 1, \"a point\");",
+  "mutated": "std::string m = Finite(in, 0, in.size() - 1, \"a pointx\");",
+  "status": "killed",
+  "round": "message or word text lengthened by one character"
+ },
+ {
+  "file": "dino8-kernel/src/calc_censusonehundredfiftythree.cpp",
+  "line": 318,
+  "original": "std::string m = Finite(in, 0, in.size() - 1, \"a point\");",
+  "mutated": "std::string m = Finite(in, 0, in.size() - 1, \"Z point\");",
+  "status": "killed",
+  "round": "first character of the text changed"
+ },
+ {
+  "file": "dino8-kernel/src/calc_censusonehundredfiftythree.cpp",
+  "line": 320,
+  "original": "if (!std::isfinite(in[6]) || in[6] < 0) return \"the tolerance must be a finite number of 0 or more, got \" + Show(in[6]);",
+  "mutated": "if (!std::isfinite(in[6]) || in[6] < 0) return \"the tolerance must be a finite number of 0 or more, got x\" + Show(in[6]);",
+  "status": "killed",
+  "round": "message or word text lengthened by one character"
+ },
+ {
+  "file": "dino8-kernel/src/calc_censusonehundredfiftythree.cpp",
+  "line": 320,
+  "original": "if (!std::isfinite(in[6]) || in[6] < 0) return \"the tolerance must be a finite number of 0 or more, got \" + Show(in[6]);",
+  "mutated": "if (!std::isfinite(in[6]) || in[6] < 0) return \"Zhe tolerance must be a finite number of 0 or more, got \" + Show(in[6]);",
+  "status": "killed",
+  "round": "first character of the text changed"
+ },
+ {
+  "file": "dino8-kernel/src/calc_censusonehundredfiftythree.cpp",
+  "line": 20,
+  "original": "if (std::strtod(b, nullptr) == v) return b;",
+  "mutated": "if (true) return b;",
+  "status": "killed",
+  "round": "shortest-digits round trip test removed"
+ },
+ {
+  "file": "dino8-kernel/src/calc_censusonehundredfiftythree.cpp",
+  "line": 19,
+  "original": "std::snprintf(b, sizeof b, \"%.15g\", v);",
+  "mutated": "std::snprintf(b, sizeof b, \"%.10g\", v);",
+  "status": "killed",
+  "round": "fifteen digits cut to ten"
+ },
+ {
+  "file": "dino8-kernel/src/calc_censusonehundredfiftythree.cpp",
+  "line": 321,
+  "original": "out = {Len3(in[0] - in[3], in[1] - in[4], in[2] - in[5]) <= in[6] ? 1.0 : 0.0};",
+  "mutated": "out = {Len3(in[0] - in[3], in[1] - in[4], in[2] - in[5]) < in[6] ? 1.0 : 0.0};",
+  "status": "killed",
+  "round": "tolerance test made strict"
+ },
+ {
+  "file": "dino8-kernel/src/calc_censusonehundredfiftythree.cpp",
+  "line": 320,
+  "original": "if (!std::isfinite(in[6]) || in[6] < 0) return \"the tolerance must be a finite number of 0 or more, got \" + Show(in[6]);",
+  "mutated": "if (!std::isfinite(in[6]) || in[6] < -1) return \"the tolerance must be a finite number of 0 or more, got \" + Show(in[6]);",
+  "status": "killed",
+  "round": "negative tolerance guard loosened"
+ }
+]
