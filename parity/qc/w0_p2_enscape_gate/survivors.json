@@ -226,15 +226,6 @@
     {
      "file": "dino8-kernel/include/dino8/kernel/outscape_calc.h",
      "line": 329,
-     "operator": "relational",
-     "desc": "> -> >=",
-     "mutated": "if (std::fabs(vAngles.front() + 90.0) > eps || std::fabs(vAngles.back() - 90.0) >= eps) return HorizontalLayout::Unsupported;",
-     "label": "outside the claim",
-     "reason": "type A and B tables (the front-mirrored and front-signed layouts): the claimed tests read type C tables only; left to the remainder row D8-ENSCAPE-SPLITB-5703"
-    },
-    {
-     "file": "dino8-kernel/include/dino8/kernel/outscape_calc.h",
-     "line": 329,
      "operator": "return-default",
      "desc": "return <expr> -> return {}",
      "mutated": "if (std::fabs(vAngles.front() + 90.0) > eps || std::fabs(vAngles.back() - 90.0) > eps) return {};",
@@ -247,6 +238,15 @@
      "operator": "relational",
      "desc": "> -> >=",
      "mutated": "if (std::fabs(vAngles.front() + 90.0) >= eps || std::fabs(vAngles.back() - 90.0) > eps) return HorizontalLayout::Unsupported;",
+     "label": "outside the claim",
+     "reason": "type A and B tables (the front-mirrored and front-signed layouts): the claimed tests read type C tables only; left to the remainder row D8-ENSCAPE-SPLITB-5703"
+    },
+    {
+     "file": "dino8-kernel/include/dino8/kernel/outscape_calc.h",
+     "line": 329,
+     "operator": "relational",
+     "desc": "> -> >=",
+     "mutated": "if (std::fabs(vAngles.front() + 90.0) > eps || std::fabs(vAngles.back() - 90.0) >= eps) return HorizontalLayout::Unsupported;",
      "label": "outside the claim",
      "reason": "type A and B tables (the front-mirrored and front-signed layouts): the claimed tests read type C tables only; left to the remainder row D8-ENSCAPE-SPLITB-5703"
     },
@@ -307,24 +307,6 @@
     {
      "file": "dino8-kernel/include/dino8/kernel/outscape_calc.h",
      "line": 345,
-     "operator": "literal-int",
-     "desc": "0 -> 1",
-     "mutated": "if (h < 1) h += 360.0;",
-     "label": "outside the claim",
-     "reason": "type A and B tables (the front-mirrored and front-signed layouts): the claimed tests read type C tables only; left to the remainder row D8-ENSCAPE-SPLITB-5703"
-    },
-    {
-     "file": "dino8-kernel/include/dino8/kernel/outscape_calc.h",
-     "line": 345,
-     "operator": "relational",
-     "desc": "< -> <=",
-     "mutated": "if (h <= 0) h += 360.0;",
-     "label": "outside the claim",
-     "reason": "type A and B tables (the front-mirrored and front-signed layouts): the claimed tests read type C tables only; left to the remainder row D8-ENSCAPE-SPLITB-5703"
-    },
-    {
-     "file": "dino8-kernel/include/dino8/kernel/outscape_calc.h",
-     "line": 345,
      "operator": "unary-minus",
      "desc": "insert unary minus before 360.0",
      "mutated": "if (h < 0) h += -360.0;",
@@ -351,6 +333,24 @@
     },
     {
      "file": "dino8-kernel/include/dino8/kernel/outscape_calc.h",
+     "line": 345,
+     "operator": "relational",
+     "desc": "< -> <=",
+     "mutated": "if (h <= 0) h += 360.0;",
+     "label": "outside the claim",
+     "reason": "type A and B tables (the front-mirrored and front-signed layouts): the claimed tests read type C tables only; left to the remainder row D8-ENSCAPE-SPLITB-5703"
+    },
+    {
+     "file": "dino8-kernel/include/dino8/kernel/outscape_calc.h",
+     "line": 345,
+     "operator": "literal-int",
+     "desc": "0 -> 1",
+     "mutated": "if (h < 1) h += 360.0;",
+     "label": "outside the claim",
+     "reason": "type A and B tables (the front-mirrored and front-signed layouts): the claimed tests read type C tables only; left to the remainder row D8-ENSCAPE-SPLITB-5703"
+    },
+    {
+     "file": "dino8-kernel/include/dino8/kernel/outscape_calc.h",
      "line": 348,
      "operator": "literal-tolerance",
      "desc": "1e-9 -> 1e-6",
@@ -361,18 +361,18 @@
     {
      "file": "dino8-kernel/include/dino8/kernel/outscape_calc.h",
      "line": 348,
-     "operator": "relational",
-     "desc": "> -> >=",
-     "mutated": "if (h >= 90.0 + 1e-9 || h < -90.0 - 1e-9) return 0.0;",
+     "operator": "return-default",
+     "desc": "return <expr> -> return {}",
+     "mutated": "if (h > 90.0 + 1e-9 || h < -90.0 - 1e-9) return {};",
      "label": "outside the claim",
      "reason": "type A and B tables (the front-mirrored and front-signed layouts): the claimed tests read type C tables only; left to the remainder row D8-ENSCAPE-SPLITB-5703"
     },
     {
      "file": "dino8-kernel/include/dino8/kernel/outscape_calc.h",
      "line": 348,
-     "operator": "return-default",
-     "desc": "return <expr> -> return {}",
-     "mutated": "if (h > 90.0 + 1e-9 || h < -90.0 - 1e-9) return {};",
+     "operator": "relational",
+     "desc": "> -> >=",
+     "mutated": "if (h >= 90.0 + 1e-9 || h < -90.0 - 1e-9) return 0.0;",
      "label": "outside the claim",
      "reason": "type A and B tables (the front-mirrored and front-signed layouts): the claimed tests read type C tables only; left to the remainder row D8-ENSCAPE-SPLITB-5703"
     },
@@ -451,15 +451,6 @@
     {
      "file": "dino8-kernel/include/dino8/kernel/outscape_calc.h",
      "line": 365,
-     "operator": "literal-int",
-     "desc": "1 -> 0",
-     "mutated": "while (h1 + 1 < nh - 0 && hAngles[h1 + 1] < h) ++h1;",
-     "label": "equivalent",
-     "reason": "the horizontal angle is held at the last table angle before the search, so hAngles[h1 + 1] < h is false when h1 + 1 is the last index and the changed bound only decides there (for a single horizontal angle both bounds are false at once); no table makes the loop end differently"
-    },
-    {
-     "file": "dino8-kernel/include/dino8/kernel/outscape_calc.h",
-     "line": 365,
      "operator": "arith",
      "desc": "- -> +",
      "mutated": "while (h1 + 1 < nh + 1 && hAngles[h1 + 1] < h) ++h1;",
@@ -481,6 +472,15 @@
      "operator": "relational",
      "desc": "< -> <=",
      "mutated": "while (h1 + 1 <= nh - 1 && hAngles[h1 + 1] < h) ++h1;",
+     "label": "equivalent",
+     "reason": "the horizontal angle is held at the last table angle before the search, so hAngles[h1 + 1] < h is false when h1 + 1 is the last index and the changed bound only decides there (for a single horizontal angle both bounds are false at once); no table makes the loop end differently"
+    },
+    {
+     "file": "dino8-kernel/include/dino8/kernel/outscape_calc.h",
+     "line": 365,
+     "operator": "literal-int",
+     "desc": "1 -> 0",
+     "mutated": "while (h1 + 1 < nh - 0 && hAngles[h1 + 1] < h) ++h1;",
      "label": "equivalent",
      "reason": "the horizontal angle is held at the last table angle before the search, so hAngles[h1 + 1] < h is false when h1 + 1 is the last index and the changed bound only decides there (for a single horizontal angle both bounds are false at once); no table makes the loop end differently"
     },
