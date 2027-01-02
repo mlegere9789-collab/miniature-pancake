@@ -79,11 +79,12 @@ jobs:
           chmod +x bundle/*
           mkdir -p scratch && cd scratch
           set +e
-          DINO8_TEST_SHARD="${{ matrix.k }}/12" timeout 3000 ../bundle/dino8_kernel_tests > ../shard.log 2> ../shard.err
+          DINO8_TEST_JSONL="$PWD/ev.jsonl" DINO8_EVIDENCE_SHA="${{ github.sha }}" DINO8_TEST_SHARD="${{ matrix.k }}/12" timeout 3000 ../bundle/dino8_kernel_tests > ../shard.log 2> ../shard.err
           rc=$?
           set -e
           echo "shard ${{ matrix.k }}/12 exit=$rc ok=$(grep -c '^ok' ../shard.log) FAILED=$(grep -c '^FAILED' ../shard.err)"
           grep '^FAILED' ../shard.err | sort | uniq -c | head -50 || true
+          python3 ../parity/tools/evidence_summary.py --tests --log kernel=../shard.log ev.jsonl 2>&1 | cut -c1-300 || true
           if [ "${{ matrix.k }}" = "0" ]; then ../bundle/dino8_continuity2_tests 2>&1 | tail -3 || true; fi
           if [ "${{ matrix.k }}" = "1" ] && [ -x ../bundle/dino8_surface_fillet_extra ]; then (../bundle/dino8_surface_fillet_extra > ../fillet_extra.log 2>&1; echo "surface_fillet_extra exit=$? ok=$(grep -c '^ok' ../fillet_extra.log) FAILED=$(grep -c '^FAILED' ../fillet_extra.log)"; grep -E '^\[probe|^FAILED' ../fillet_extra.log | head -40) || true; fi
           cd ..
@@ -211,11 +212,12 @@ jobs:
           NAMES=$(python3 -c "import json;print(' '.join(json.load(open('$JSON'))[${{ matrix.g }}]))")
           echo "group ${{ matrix.g }}: $NAMES"
           set +e
-          bash dino8-app/tests/run_sections.sh -b "$PWD/$BIN" -t 6000 $NAMES > group.log 2>&1
+          DINO8_SECTION_JSONL="$PWD/ev_app.jsonl" DINO8_EVIDENCE_SHA="${{ github.sha }}" bash dino8-app/tests/run_sections.sh -b "$PWD/$BIN" -t 6000 $NAMES > group.log 2>&1
           rc=$?
           set -e
           echo "group ${{ matrix.g }} exit=$rc ok=$(grep -c '^ok' group.log) FAIL=$(grep -c '^FAIL' group.log)"
           grep -E '^FAIL' group.log | sort | uniq -c | head -60 || true
+          python3 parity/tools/evidence_summary.py --tests --log app=group.log ev_app.jsonl 2>&1 | cut -c1-300 || true
           echo "---- FAIL context (3 lines after each FAIL, first 150 lines) ----"
           grep -E -A3 '^FAIL' group.log | cut -c1-300 | head -150 || true
           echo "---- FAIL context (the 'near' lines smoke.sh prints under each FAIL) ----"
