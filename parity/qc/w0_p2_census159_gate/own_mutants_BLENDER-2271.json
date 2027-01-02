@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_limit_settings_censusonehundredfiftynine.h",
+"line": 61,
+"original": "ms::MkChoice(\"sequencer.cache.location\", {\"memory\", \"disk\"}, \"memory\"),",
+"mutated": "ms::MkChoice(\"sequencer.cache.location\", {\"memory\", \"disk\"}, \"disk\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_limit_settings_censusonehundredfiftynine.h",
+"line": 61,
+"original": "ms::MkChoice(\"sequencer.cache.location\", {\"memory\", \"disk\"}, \"memory\"),",
+"mutated": "ms::MkChoice(\"sequencer.cache.locationx\", {\"memory\", \"disk\"}, \"memory\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_limit_settings_censusonehundredfiftynine.h",
+"line": 61,
+"original": "ms::MkChoice(\"sequencer.cache.location\", {\"memory\", \"disk\"}, \"memory\"),",
+"mutated": "ms::MkChoice(\"sequencer.cache.location\", {\"memoryz\", \"disk\"}, \"memory\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_limit_settings_censusonehundredfiftynine.h",
+"line": 61,
+"original": "ms::MkChoice(\"sequencer.cache.location\", {\"memory\", \"disk\"}, \"memory\"),",
+"mutated": "ms::MkChoice(\"sequencer.cache.location\", {\"memory\"}, \"memory\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_limit_settings_censusonehundredfiftynine.h",
+"line": 61,
+"original": "ms::MkChoice(\"sequencer.cache.location\", {\"memory\", \"disk\"}, \"memory\"),",
+"mutated": "ms::MkChoice(\"sequencer.cache.location\", {\"memory\", \"disk\", \"zz\"}, \"memory\"),",
+"status": "killed",
+"round": "word added"
+}
+]

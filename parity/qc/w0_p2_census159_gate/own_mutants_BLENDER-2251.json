@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_limit_settings_censusonehundredfiftynine.h",
+"line": 53,
+"original": "ms::MkSwitch(\"sequencer.strip.show_waveform\", false),",
+"mutated": "ms::MkSwitch(\"sequencer.strip.show_waveform\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_limit_settings_censusonehundredfiftynine.h",
+"line": 53,
+"original": "ms::MkSwitch(\"sequencer.strip.show_waveform\", false),",
+"mutated": "ms::MkSwitch(\"sequencer.strip.show_waveformx\", false),",
+"status": "killed",
+"round": "key renamed"
+}
+]
