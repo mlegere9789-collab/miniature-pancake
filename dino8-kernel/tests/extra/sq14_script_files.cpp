@@ -20,7 +20,7 @@ struct Dirs {
   fs::path root;
   Interp in;
   explicit Dirs(const std::string& tag) {
-    root = fs::canonical(fs::temp_directory_path()) / ("d8_sq14_files_" + tag + "_" + std::to_string(std::chrono::steady_clock::now().time_since_epoch().count()));
+    root = fs::canonical(fs::temp_directory_path()) / ("d8_sq14_files_" + tag);   // a fixed name (removed and made afresh below): the printed expressions then repeat from run to run
     fs::remove_all(root);
     fs::create_directories(root);
     const std::string r = root.string();

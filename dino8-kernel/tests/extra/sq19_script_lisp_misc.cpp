@@ -241,6 +241,8 @@ D8_EXTRA_TEST(Sq19ScriptLisp0314VlCmdf) {
   ExpectError(in, row, "(vl-cmdf \"\" '(0 0))");                                   // the first argument names the command
   ExpectError(in, row, "(vl-cmdf '(0 0) \"x\")");
   ExpectError(in, row, "(vl-cmdf 5)");
+  ExpectErrorHas(in, row, "(vl-cmdf 5 \"x\")", "command failed: 5");                // the text names the first argument, as printed
+  ExpectErrorHas(in, row, "(vl-cmdf '(\"a\") \"x\")", "command failed: (\"a\")");    // a string inside it keeps its quotes
   ExpectError(in, row, "(vl-cmdf nil)");
   ExpectError(in, row, "(vl-cmdf)");
   Report(h.calls.empty(), row, "bad arguments", "the command line was never called", std::to_string(h.calls.size()));
@@ -300,6 +302,8 @@ D8_EXTRA_TEST(Sq19ScriptLisp0136Command) {
   ExpectError(in, row, "(command \"._circle\" (/ 1 0))");
   ExpectError(in, row, "(command \"\" \"x\")");
   ExpectError(in, row, "(command 5 \"x\")");
+  ExpectErrorHas(in, row, "(command 5 \"x\")", "command failed: 5");                   // the text names the first argument, as printed
+  ExpectErrorHas(in, row, "(command '(\"a\") \"x\")", "command failed: (\"a\")");  // a string inside it keeps its quotes
   ExpectError(in, row, "(command \"._circle\" 'center)");
   ExpectError(in, row, "(command)");
   Report(h.calls.empty(), row, "bad arguments", "the command line was never called", std::to_string(h.calls.size()));
