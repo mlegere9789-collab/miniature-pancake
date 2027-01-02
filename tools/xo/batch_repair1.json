@@ -87,10 +87,7 @@
     "parity/qc/w0_p2_repair1_gate/census23_bim3.json"
    ],
    "own_mutants": 0,
-   "own_killed": 0,
-   "split_rows": [
-    "D8-REVIT-SPLITB-8405"
-   ]
+   "own_killed": 0
   },
   {
    "id": "D8-AUTOCAD-CENSUS-0002",
@@ -166,10 +163,7 @@
     "parity/qc/w0_p2_repair1_gate/census27_census27.json"
    ],
    "own_mutants": 0,
-   "own_killed": 0,
-   "split_rows": [
-    "D8-BLENDER-SPLITB-8003"
-   ]
+   "own_killed": 0
   },
   {
    "id": "D8-BLENDER-GRAPH-0052",
@@ -194,10 +188,7 @@
     "parity/qc/w0_p2_repair1_gate/census27_census27.json"
    ],
    "own_mutants": 0,
-   "own_killed": 0,
-   "split_rows": [
-    "D8-BLENDER-SPLITB-8004"
-   ]
+   "own_killed": 0
   },
   {
    "id": "D8-GH-XFORM-0033",
@@ -227,10 +218,7 @@
     "parity/qc/w0_p2_repair1_gate/census24_shapes.json"
    ],
    "own_mutants": 0,
-   "own_killed": 0,
-   "split_rows": [
-    "D8-GH-SPLITB-8525"
-   ]
+   "own_killed": 0
   },
   {
    "id": "D8-BLENDER-GEONODE-0196",
@@ -252,9 +240,6 @@
    ],
    "own_mutants": 0,
    "own_killed": 0,
-   "split_rows": [
-    "D8-BLENDER-SPLITB-7813"
-   ],
    "claim_map": {
     "file": "dino8-kernel/src/geonodes_census17.cpp",
     "functions": {
@@ -296,10 +281,7 @@
     "parity/qc/w0_p2_repair1_gate/animops_family.json"
    ],
    "own_mutants": 0,
-   "own_killed": 0,
-   "split_rows": [
-    "D8-BLENDER-SPLITB-5501"
-   ]
+   "own_killed": 0
   },
   {
    "id": "D8-BLENDER-GRAPH-0021",
@@ -324,10 +306,7 @@
     "parity/qc/w0_p2_repair1_gate/animops_family.json"
    ],
    "own_mutants": 0,
-   "own_killed": 0,
-   "split_rows": [
-    "D8-BLENDER-SPLITB-5502"
-   ]
+   "own_killed": 0
   },
   {
    "id": "D8-BLENDER-GRAPH-0033",
@@ -352,10 +331,7 @@
     "parity/qc/w0_p2_repair1_gate/animops_family.json"
    ],
    "own_mutants": 0,
-   "own_killed": 0,
-   "split_rows": [
-    "D8-BLENDER-SPLITB-5504"
-   ]
+   "own_killed": 0
   },
   {
    "id": "D8-BLENDER-GRAPH-0022",
@@ -380,10 +356,7 @@
     "parity/qc/w0_p2_repair1_gate/animops_family.json"
    ],
    "own_mutants": 0,
-   "own_killed": 0,
-   "split_rows": [
-    "D8-BLENDER-SPLITB-5510"
-   ]
+   "own_killed": 0
   },
   {
    "id": "D8-BLENDER-GRAPH-0041",
@@ -408,10 +381,7 @@
     "parity/qc/w0_p2_repair1_gate/animops_family.json"
    ],
    "own_mutants": 0,
-   "own_killed": 0,
-   "split_rows": [
-    "D8-BLENDER-SPLITB-5511"
-   ]
+   "own_killed": 0
   },
   {
    "id": "D8-BLENDER-POSE-0011",
@@ -432,10 +402,7 @@
     "parity/qc/w0_p2_repair1_gate/animops_family.json"
    ],
    "own_mutants": 0,
-   "own_killed": 0,
-   "split_rows": [
-    "D8-BLENDER-SPLITB-5528"
-   ]
+   "own_killed": 0
   },
   {
    "id": "D8-BLENDER-ANIM-0013",
@@ -460,10 +427,7 @@
     "parity/qc/w0_p2_repair1_gate/animops_family.json"
    ],
    "own_mutants": 0,
-   "own_killed": 0,
-   "split_rows": [
-    "D8-BLENDER-SPLITB-5529"
-   ]
+   "own_killed": 0
   },
   {
    "id": "D8-ARCHICAD-CENSUS-0129",
@@ -496,10 +460,7 @@
     "parity/qc/w0_p2_repair1_gate/census16_arch.json"
    ],
    "own_mutants": 5,
-   "own_killed": 5,
-   "split_rows": [
-    "D8-ARCHICAD-SPLITB-7604"
-   ]
+   "own_killed": 5
   },
   {
    "id": "D8-ARCHICAD-CENSUS-0142",
@@ -536,10 +497,7 @@
     "parity/qc/w0_p2_repair1_gate/census16_grid.json"
    ],
    "own_mutants": 7,
-   "own_killed": 7,
-   "split_rows": [
-    "D8-ARCHICAD-SPLITB-7618"
-   ]
+   "own_killed": 7
   },
   {
    "id": "D8-ARCHICAD-CENSUS-0140",
@@ -572,10 +530,7 @@
     "parity/qc/w0_p2_repair1_gate/census16_grid.json"
    ],
    "own_mutants": 5,
-   "own_killed": 5,
-   "split_rows": [
-    "D8-ARCHICAD-SPLITB-7619"
-   ]
+   "own_killed": 5
   }
  ]
 }
