@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_limit_settings_censusonehundredfiftynine.h",
+"line": 77,
+"original": "ms::MkSwitch(\"node_editor.snap_to_grid\", true),",
+"mutated": "ms::MkSwitch(\"node_editor.snap_to_grid\", false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_limit_settings_censusonehundredfiftynine.h",
+"line": 77,
+"original": "ms::MkSwitch(\"node_editor.snap_to_grid\", true),",
+"mutated": "ms::MkSwitch(\"node_editor.snap_to_gridx\", true),",
+"status": "killed",
+"round": "key renamed"
+}
+]

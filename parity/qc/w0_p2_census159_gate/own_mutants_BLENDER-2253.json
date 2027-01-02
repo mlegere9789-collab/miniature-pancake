@@ -1,0 +1,58 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_limit_settings_censusonehundredfiftynine.h",
+"line": 54,
+"original": "ms::MkWhole(\"sequencer.multicam.source_channel\", 1, 1, 128),",
+"mutated": "ms::MkWhole(\"sequencer.multicam.source_channel\", 2, 1, 128),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_limit_settings_censusonehundredfiftynine.h",
+"line": 54,
+"original": "ms::MkWhole(\"sequencer.multicam.source_channel\", 1, 1, 128),",
+"mutated": "ms::MkWhole(\"sequencer.multicam.source_channelx\", 1, 1, 128),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_limit_settings_censusonehundredfiftynine.h",
+"line": 54,
+"original": "ms::MkWhole(\"sequencer.multicam.source_channel\", 1, 1, 128),",
+"mutated": "ms::MkWhole(\"sequencer.multicam.source_channel\", 1, 2, 128),",
+"status": "killed",
+"round": "lower bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_limit_settings_censusonehundredfiftynine.h",
+"line": 54,
+"original": "ms::MkWhole(\"sequencer.multicam.source_channel\", 1, 1, 128),",
+"mutated": "ms::MkWhole(\"sequencer.multicam.source_channel\", 1, 0, 128),",
+"status": "killed",
+"round": "lower bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_limit_settings_censusonehundredfiftynine.h",
+"line": 54,
+"original": "ms::MkWhole(\"sequencer.multicam.source_channel\", 1, 1, 128),",
+"mutated": "ms::MkWhole(\"sequencer.multicam.source_channel\", 1, 1, 129),",
+"status": "killed",
+"round": "upper bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_limit_settings_censusonehundredfiftynine.h",
+"line": 54,
+"original": "ms::MkWhole(\"sequencer.multicam.source_channel\", 1, 1, 128),",
+"mutated": "ms::MkWhole(\"sequencer.multicam.source_channel\", 1, 1, 127),",
+"status": "killed",
+"round": "upper bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+"line": 217,
+"original": "if (v > lim) { msg = sp.key + \": outside the allowed range\"; return false; }",
+"mutated": "if (false) { msg = sp.key + \": outside the allowed range\"; return false; }",
+"status": "killed",
+"round": "overflow guard neutralised"
+}
+]
