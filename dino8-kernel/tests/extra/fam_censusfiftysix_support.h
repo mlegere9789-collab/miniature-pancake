@@ -90,7 +90,7 @@ inline void CheckSpec(const char* row, const std::vector<KeyCase>& keys, std::si
   k::Settings fresh;
   Ck(fresh.Get(key) == kc->def, row, key, "a fresh store holds the default");
   for (std::size_t i = 0; i < k::kSpecCount; ++i) Ck(fresh.Get(k::kSpecs[i].key) == k::kSpecs[i].def, row, k::kSpecs[i].key, "a fresh store holds the default of every entry");
-  if (sp.kind == k::Kind::Real) CheckRangeHelper(row, key);
+  if (sp.kind == k::Kind::Real || sp.kind == k::Kind::Point3) CheckRangeHelper(row, key);
   std::string canon, msg;
   Ck(k::Validate(sp, kc->def, canon, msg) && canon == kc->def, row, key, "the default is a valid canonical value");
   Ck(fresh.UndoDepth() == 0 && fresh.RedoDepth() == 0, row, key, "a fresh store has no history");

@@ -253,6 +253,7 @@ inline void CheckValueSave(const char* row, const std::vector<ValueCase>& values
   if (vc == nullptr) return;
   k::Settings s;
   s.Set(key, value);
+  Ck(s.Set("app.language", "de").ok, row, value, "another entry is given a value of its own, so that the saved text has more than defaults");
   const std::string text = s.Save();
   bool found = false;
   for (const std::string& line : Lines(text)) {
@@ -262,16 +263,18 @@ inline void CheckValueSave(const char* row, const std::vector<ValueCase>& values
   k::Settings t;
   t.Set(key, vc->start);
   Ck(k::Settings::Load(text, t).ok && t.Get(key) == value, row, value, "the word is back after a load");
+  Ck(t.Get("app.language") == "de", row, value, "so is the other entry");
   Ck(t.Save() == text, row, value, "the whole text is reproduced");
   for (std::size_t i = 0; i < k::kSpecCount; ++i) {
     if (std::string(k::kSpecs[i].key) == key) continue;
     bool has = false;
-    for (const std::string& line : Lines(text)) has = has || line == std::string(k::kSpecs[i].key) + "=" + k::kSpecs[i].def;
+    const std::string want = std::string(k::kSpecs[i].key) == "app.language" ? "de" : k::kSpecs[i].def;   // the entry that was given a value of its own
+    for (const std::string& line : Lines(text)) has = has || line == std::string(k::kSpecs[i].key) + "=" + want;
     Ck(has, row, k::kSpecs[i].key, "the saved text has a line for every other entry");
   }
   k::Settings u;
   u.Set(key, vc->start);
-  Ck(k::Settings::Load("\n" + text + "\n\n", u).ok && u.Get(key) == value, row, value, "blank lines before and after the lines are read");
+  Ck(k::Settings::Load("\n" + text + "\n\n", u).ok && u.Get(key) == value && u.Get("app.language") == "de", row, value, "blank lines before and after the lines are read");
   Ck(u.UndoDepth() == 0 && u.RedoDepth() == 0, row, value, "a loaded document has no history");
   const std::vector<std::string> bad = {"no equals sign", "no.such.key=1", std::string(key) + "=" + value + "x", std::string(key) + "=" + value + "\nno.such.key=1"};
   const std::vector<std::string> start = {"line 1: ", "line 1: ", "line 1: ", "line 2: "};
