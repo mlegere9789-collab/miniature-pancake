@@ -1,0 +1,58 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_limit_settings_censusonehundredfortynine.h",
+"line": 72,
+"original": "ms::MkWhole(\"multicam.sync_frames\", 1, 0, 100),",
+"mutated": "ms::MkWhole(\"multicam.sync_frames\", 2, 0, 100),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_limit_settings_censusonehundredfortynine.h",
+"line": 72,
+"original": "ms::MkWhole(\"multicam.sync_frames\", 1, 0, 100),",
+"mutated": "ms::MkWhole(\"multicam.sync_framesx\", 1, 0, 100),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_limit_settings_censusonehundredfortynine.h",
+"line": 72,
+"original": "ms::MkWhole(\"multicam.sync_frames\", 1, 0, 100),",
+"mutated": "ms::MkWhole(\"multicam.sync_frames\", 1, 1, 100),",
+"status": "killed",
+"round": "lower bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_limit_settings_censusonehundredfortynine.h",
+"line": 72,
+"original": "ms::MkWhole(\"multicam.sync_frames\", 1, 0, 100),",
+"mutated": "ms::MkWhole(\"multicam.sync_frames\", 1, -1, 100),",
+"status": "killed",
+"round": "lower bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_limit_settings_censusonehundredfortynine.h",
+"line": 72,
+"original": "ms::MkWhole(\"multicam.sync_frames\", 1, 0, 100),",
+"mutated": "ms::MkWhole(\"multicam.sync_frames\", 1, 0, 101),",
+"status": "killed",
+"round": "upper bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_limit_settings_censusonehundredfortynine.h",
+"line": 72,
+"original": "ms::MkWhole(\"multicam.sync_frames\", 1, 0, 100),",
+"mutated": "ms::MkWhole(\"multicam.sync_frames\", 1, 0, 99),",
+"status": "killed",
+"round": "upper bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+"line": 217,
+"original": "if (v > lim) { msg = sp.key + \": outside the allowed range\"; return false; }",
+"mutated": "if (false) { msg = sp.key + \": outside the allowed range\"; return false; }",
+"status": "killed",
+"round": "overflow guard neutralised"
+}
+]

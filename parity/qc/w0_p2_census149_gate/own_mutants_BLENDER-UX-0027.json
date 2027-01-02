@@ -1,0 +1,58 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_limit_settings_censusonehundredfortynine.h",
+"line": 87,
+"original": "ms::MkWhole(\"ui.frame_ms_p95\", 50, 1, 1000),",
+"mutated": "ms::MkWhole(\"ui.frame_ms_p95\", 51, 1, 1000),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_limit_settings_censusonehundredfortynine.h",
+"line": 87,
+"original": "ms::MkWhole(\"ui.frame_ms_p95\", 50, 1, 1000),",
+"mutated": "ms::MkWhole(\"ui.frame_ms_p95x\", 50, 1, 1000),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_limit_settings_censusonehundredfortynine.h",
+"line": 87,
+"original": "ms::MkWhole(\"ui.frame_ms_p95\", 50, 1, 1000),",
+"mutated": "ms::MkWhole(\"ui.frame_ms_p95\", 50, 2, 1000),",
+"status": "killed",
+"round": "lower bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_limit_settings_censusonehundredfortynine.h",
+"line": 87,
+"original": "ms::MkWhole(\"ui.frame_ms_p95\", 50, 1, 1000),",
+"mutated": "ms::MkWhole(\"ui.frame_ms_p95\", 50, 0, 1000),",
+"status": "killed",
+"round": "lower bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_limit_settings_censusonehundredfortynine.h",
+"line": 87,
+"original": "ms::MkWhole(\"ui.frame_ms_p95\", 50, 1, 1000),",
+"mutated": "ms::MkWhole(\"ui.frame_ms_p95\", 50, 1, 1001),",
+"status": "killed",
+"round": "upper bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_limit_settings_censusonehundredfortynine.h",
+"line": 87,
+"original": "ms::MkWhole(\"ui.frame_ms_p95\", 50, 1, 1000),",
+"mutated": "ms::MkWhole(\"ui.frame_ms_p95\", 50, 1, 999),",
+"status": "killed",
+"round": "upper bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+"line": 217,
+"original": "if (v > lim) { msg = sp.key + \": outside the allowed range\"; return false; }",
+"mutated": "if (false) { msg = sp.key + \": outside the allowed range\"; return false; }",
+"status": "killed",
+"round": "overflow guard neutralised"
+}
+]
