@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/honeybee_geometry_settings_censusonehundredfiftyseven.h",
+"line": 66,
+"original": "ms::MkChoice(\"hbee.stats.statistic\", {\"peak\", \"sum\", \"average\", \"median\", \"minimum\", \"maximum\", \"cumulative\"}, \"average\"),",
+"mutated": "ms::MkChoice(\"hbee.stats.statistic\", {\"peak\", \"sum\", \"average\", \"median\", \"minimum\", \"maximum\", \"cumulative\"}, \"peak\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/honeybee_geometry_settings_censusonehundredfiftyseven.h",
+"line": 66,
+"original": "ms::MkChoice(\"hbee.stats.statistic\", {\"peak\", \"sum\", \"average\", \"median\", \"minimum\", \"maximum\", \"cumulative\"}, \"average\"),",
+"mutated": "ms::MkChoice(\"hbee.stats.statisticx\", {\"peak\", \"sum\", \"average\", \"median\", \"minimum\", \"maximum\", \"cumulative\"}, \"average\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/honeybee_geometry_settings_censusonehundredfiftyseven.h",
+"line": 66,
+"original": "ms::MkChoice(\"hbee.stats.statistic\", {\"peak\", \"sum\", \"average\", \"median\", \"minimum\", \"maximum\", \"cumulative\"}, \"average\"),",
+"mutated": "ms::MkChoice(\"hbee.stats.statistic\", {\"peakz\", \"sum\", \"average\", \"median\", \"minimum\", \"maximum\", \"cumulative\"}, \"average\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/honeybee_geometry_settings_censusonehundredfiftyseven.h",
+"line": 66,
+"original": "ms::MkChoice(\"hbee.stats.statistic\", {\"peak\", \"sum\", \"average\", \"median\", \"minimum\", \"maximum\", \"cumulative\"}, \"average\"),",
+"mutated": "ms::MkChoice(\"hbee.stats.statistic\", {\"peak\", \"sum\", \"average\", \"median\", \"minimum\", \"maximum\"}, \"average\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/honeybee_geometry_settings_censusonehundredfiftyseven.h",
+"line": 66,
+"original": "ms::MkChoice(\"hbee.stats.statistic\", {\"peak\", \"sum\", \"average\", \"median\", \"minimum\", \"maximum\", \"cumulative\"}, \"average\"),",
+"mutated": "ms::MkChoice(\"hbee.stats.statistic\", {\"peak\", \"sum\", \"average\", \"median\", \"minimum\", \"maximum\", \"cumulative\", \"zz\"}, \"average\"),",
+"status": "killed",
+"round": "word added"
+}
+]
