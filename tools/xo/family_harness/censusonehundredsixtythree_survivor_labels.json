@@ -26,14 +26,8 @@
  {
   "file": "model_settings_table.h",
   "line": 210,
-  "kind": "outside_claim",
-  "reason": "the sign test of the whole-number branch: the mutated index reads the second character for a minus sign, so a text such as -5 is no longer read as a signed number and is refused as not a whole number instead of being read as -5; the only whole-number setting of these rows (options.sync_reminder.minutes, 5 to 1440) has no negative value in range, so every negative text is refused either way (by a different message, which the tests do not pin beyond naming the setting); the acceptance of a negative whole number is not claimed by any row of this batch"
- },
- {
-  "file": "model_settings_table.h",
-  "line": 219,
-  "kind": "outside_claim",
-  "reason": "negating the value after a leading minus sign (two mutants: the test moved to the second character, and the negation removed): only a negative value is affected, and the only whole-number setting of these rows has no negative value in range (a negated and a non-negated text are both refused, as below the lower bound 5 or by the digit rule); the acceptance and canonical spelling of negative whole numbers is not claimed by any row of this batch"
+  "kind": "equivalent",
+  "reason": "whole-number sign test with the mutated index t[1] in place of t[0]: the two versions differ only on texts whose second character is '-' or whose first character is '+' or '-' and whose second is not. (a) A text with t[1]=='-' and a non-sign first character: the mutant skips one character and AllDigits then meets the '-' and refuses it; the original does not skip, AllDigits meets the first character or the '-' and refuses it too (a character before a '-' is a digit only in a text such as 5-5, which both refuse at the '-'); refused either way. (b) A text beginning '-' followed by digits (-N): the mutant reads it as not signed and AllDigits refuses it at the '-'; the original reads it as the negative number -N, and the only whole-number setting of these rows (options.sync_reminder.minutes, 5 to 1440) has no negative value in its range, so -N is below the lower bound and refused as well (by the range message instead of the digit message, both naming the setting, which is all that c3 pins). The tests now offer -5, -30, -722, -1440, -+N, +-N and -0..0N, so the sign handling itself is pinned by the survivor-free line 219 mutants (negation dropped, test moved to t[1]); this line alone is a refuse/refuse difference. A text starting with '+' is read as signed by both versions (the first test is t[0]=='+' in both) and +N is accepted by both, pinned by the '+%d' and '+000...' offers"
  },
  {
   "file": "model_settings_table.h",
