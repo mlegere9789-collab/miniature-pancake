@@ -224,6 +224,10 @@ def offers(spec):
         # digit strings that wrap a 64-bit unsigned value (2^64 + lo, + mid, + hi, 2^63 + 1, 2^65 + 1), plain, with leading zeros and with a plus sign
         for big in (2 ** 64 + lo, 2 ** 64 + mid, 2 ** 64 + hi, 2 ** 63 + 1, 2 ** 65 + 1, 2 ** 64, 2 ** 32 + mid):
             cands += [str(big), "+" + str(big), "0" * 5 + str(big), "+" + "0" * 5 + str(big), "-" + str(big)]
+        # negative texts whose magnitude is inside the range (refused when the range has no negative numbers): the sign is read and applied, so a
+        # dropped negation or a sign test on the wrong character would accept them as positive numbers; doubled signs in both orders
+        for v in (lo, hi, mid, lo + 1, hi - 1):
+            cands += ["-" + str(v), " -" + str(v) + " ", "-" + "0" * 3 + str(v), "-+" + str(v), "+-" + str(v), "+-" + "0" * 3 + str(v), "-+-" + str(v)]
         if lo >= 1:
             cands.append("0")
         if lo <= 0:
@@ -328,6 +332,8 @@ def undo_script(spec, acc):
     do_undo()
     do_undo()  # cursor 1 of 4: three redo entries pending
     assert len(undo) == 1 and len(redo) == 3
+    setv(cur)  # the value it already has, while three redo entries are pending: accepted, the redo entries and both depths stay
+    assert len(undo) == 1 and len(redo) == 3
     setv(alt)  # a new change in the middle of the list discards the three pending redo entries
     assert len(undo) == 2 and len(redo) == 0
     do_undo()
@@ -382,7 +388,8 @@ def load_cases(spec, acc, rej):
     texts = ["", "%s=%s\n" % (key, a1), "%s=%s\n%s=%s\n" % (key, a1, key, a2), "nosuch.key=1\n%s=%s\n" % (key, a1), "%s %s\n" % (key, a1), "  %s = %s  \r\n# comment\n\n%s\n" % (key, a1, "   "),
              "%s=%s\nx" % (key, a1), "%s=%s\n\n\n" % (key, a1), "\n%s=%s" % (key, a1), "x", "%s=%s\r\n%s=zz\r\n" % (key, a1, key), "junk\n%s=%s\n" % (key, a1), "%s=%s\njunk\n" % (key, a1),
              "%s\n" % key, "=%s\n" % a1, "%s=%s" % (key, a1), "# %s=%s\n" % (key, a1),
-             "%s=%s\n%s=%s\n" % (key, a1, key, d)]  # alternative value then the default: the later line, the default, must win
+             "%s=%s\n%s=%s\n" % (key, a1, key, d),
+             "   # %s=%s\n" % (key, a1), "\t# %s=%s\n%s=%s\n" % (key, a1, key, a2)]  # indented comment lines (the comment test reads the trimmed line); alternative value then the default: the later line, the default, must win
     if bad_value is not None:
         texts.append("%s=%s\n" % (key, bad_value.replace("\n", "").replace("\r", "")) if "\n" not in bad_value and "\r" not in bad_value else "%s=zz\n" % key)
         texts.append("%s=%s\n%s=%s\n" % (key, a1, key, "zz" if spec[2] != "t" else "a\001"))
@@ -455,7 +462,7 @@ def build_rows(reg):
             "op": op, "name": name, "does": does, "clauses": cl, "split": "D8-%s-SPLITB-%04d" % (code, SPLIT0 + idx),
             "statement": ("Dino 8 keeps the %s setting (%s) as the model setting %s, %s:" % (name, does, key, type_text(spec))) + (" the word %s is one of its declared words;" % tok if tok else "") + " it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
             "rest": "what the setting does in the application (%s)%s, the reference application's own panel, values, ranges and defaults, and its own file format" % (does, REST_EXTRA.get(rid, "")),
-            "corpus": "fam_censusonehundredsixtythree_tests.cpp: %s offered the oracle's accepted and refused texts, saved and reloaded, loaded from %d settings texts, refused while redo entries are pending, and walked through an undo and redo script" % (key, 28 if spec[2] == "t" else 22),
+            "corpus": "fam_censusonehundredsixtythree_tests.cpp: %s offered the oracle's accepted and refused texts, saved and reloaded, loaded from %d settings texts, refused while redo entries are pending, and walked through an undo and redo script" % (key, 30 if spec[2] == "t" else 24),
         })
     return rows
 
@@ -490,7 +497,7 @@ def emit(reg):
         assert vals
         script = undo_script(spec, acc)
         lc = load_cases(spec, acc, rej)
-        assert len(lc) == (28 if spec[2] == 't' else 22), (r["id"], len(lc))  # the corpus text says so
+        assert len(lc) == (28 if spec[2] == 't' else 24), (r["id"], len(lc))  # the corpus text says so
         D.append("    {%s, %s, '%s', %s, %s," % (q(r["id"]), q(r["key"]), spec[2], q(default_text(spec)), q(r["token"] or "")))
         D.append("     {" + ", ".join(q(w) for w in (spec[4] if spec[2] == "c" else [])) + "},")
         D.append("     {" + ", ".join("{%s, %s}" % (q(a), q(c)) for a, c in acc) + "},")
